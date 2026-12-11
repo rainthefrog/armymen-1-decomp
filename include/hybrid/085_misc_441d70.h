@@ -1,0 +1,5 @@
+#if AM_HYBRID
+#undef SetOrClearBit_g_696ed4_441d70
+#undef SetOrClearBit_g_696ed4_441d90
+#undef SetOrClearBit8OfG696ed4ByEcx1_441db0
+#endif

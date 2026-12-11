@@ -1,0 +1,22 @@
+#if AM_HYBRID
+#undef Set_g_696ee4_Zero_443950
+#undef thunk_Obj696ef4_DeleteAndClear_443960
+#undef Globals696ee4_SetFromArgAndTable4fe71c
+#undef Get_g_696ee4_4439a0
+#undef Smack_OpenIfFileExists
+#undef Movie_SelectNextStateAfterPlayback
+#undef Obj696ef4_DeleteAndClear
+#undef Movie_BuildSmackFileName
+#undef Movie_OpenSmackLogo20
+#undef Game_SetState2_AfterDeletingMovieObject
+#undef Movie_OpenSmackIntro
+#undef Game_SetState3_StartDelay500
+#undef Movie_EnterPlaybackState
+#undef Movie_ExitPlaybackState_443d50
+#undef Movie_OpenRandomOfThreeRecordSmacks
+#undef Movie_EndRestoreHandlersAndSelectState
+#undef Credits_OpenSmackMovie
+#undef Movie_EndRestoreHandlersFromAboutState_443f30
+#undef Obj696ef4_DeleteOnReturnOrEscapeKey
+#undef List4fe4c0_IsCurrentSubRecordNameDifferent
+#endif

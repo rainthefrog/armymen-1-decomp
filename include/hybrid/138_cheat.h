@@ -1,0 +1,14 @@
+#if AM_HYBRID
+#undef Cheat_Succumb_46b840
+#undef Game_FireArmyWinsEventIfSubState1
+#undef FlipAllahMode_Cycle_46b870
+#undef Counter4e3ab8_IncrementMod29_46b8d0
+#undef Cheat_Aeroballistic_46b8e0
+#undef Cheat_Invulnerable_46b8f0
+#undef Cheat_Paralysis_46b910
+#undef Flag4e3abc_Toggle
+#undef Cheat_Pyromancer_46b950
+#undef Cheat_Telekinetic_46b970
+#undef Obj4490d0_SetField0x280Shorts0xc0xeToFFFF_46b9e0
+#undef Cheat_Kahuna_46ba10
+#endif

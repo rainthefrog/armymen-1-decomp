@@ -1,0 +1,13 @@
+#if AM_HYBRID
+#undef Short_ClampInPlace
+#undef Viewport_GetOriginAndSize_40dda0
+#undef Extents4e3034_UpdateMax
+#undef Viewport_Move_40df00
+#undef MousePoint_CopyTo_g_4e3050_40e090
+#undef MousePoint_Delta_40e1e0
+#undef MousePoint_AddScaledDeltaFromOrigin_40e230
+#undef MousePoint_AddDeltaClamped_40e2b0
+#undef Point_OffsetByHeading_40e330
+#undef SetPaddedRectFromPoint_40e400
+#undef ObjE4_40e4e0
+#endif

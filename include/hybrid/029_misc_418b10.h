@@ -1,0 +1,8 @@
+#if AM_HYBRID
+#undef Pal_BuildNearestColourRemapTables
+#undef Table4f75e8_GetEntry_418ba0
+#undef Obj4b4188_GetArray218Entry_418bb0
+#undef Obj4b4188_FillTable4f75e8FromArray218Slots_418bc0
+#undef Load_RunUnitInitStagesOnce
+#undef PlayState_ReleaseTable4fdfd8AndPtrs4f72b0
+#endif

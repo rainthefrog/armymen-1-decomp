@@ -1,0 +1,6 @@
+#if AM_HYBRID
+#undef Obj43b480_InitObj43b480_43b480
+#undef ObjHead_Init_43b4f0
+#undef Obj43b480_InitSpriteAtPointWithDir_43b550
+#undef Obj_AppendToArray0B8CountDC_43b5f0
+#endif

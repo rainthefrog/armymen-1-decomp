@@ -1,0 +1,10 @@
+#if AM_HYBRID
+#undef Records6a99c0_AppendZeroed
+#undef Table6a99c0_FindByLeadingDword
+#undef Records6a99c0_AppendAndInitFromObj_46c3d0
+#undef Obj_ClearFlag0Field7c_46c500
+#undef Array6a99c0_FreeUnflaggedEntries
+#undef Array6a99c0_FreeAllElements
+#undef Net_DispatchMessageType6ToObject
+#undef Net_QueueMessageType6
+#endif

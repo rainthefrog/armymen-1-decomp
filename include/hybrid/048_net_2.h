@@ -1,0 +1,14 @@
+#if AM_HYBRID
+#undef NetConnection_GetSlotStatus_427410
+#undef fn_427440
+#undef StoreOneInDwordArrayAt4ByIndex_427470
+#undef ClearDwordAtIndexFrom4_427480
+#undef fn_427490
+#undef SetField2ec_4274a0
+#undef fn_4274b0
+#undef Table4b4188_RemoveEntryAndShiftDown
+#undef RemovePlayer_427630
+#undef NetConnection_NoFlaggedSlot_427780
+#undef AllValidSlotsHaveFlag2bc_4277d0
+#undef Obj_GetArmyDwordByOwnerBits_427820
+#endif

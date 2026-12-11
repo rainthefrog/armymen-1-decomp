@@ -1,0 +1,22 @@
+#if AM_HYBRID
+#undef Game_ResetFields34And98_441e50
+#undef Event_ShowBriefingAndInstallHandlers_441e70
+#undef Game_SetFlagsAndSendPacket_441ef0
+#undef Map_ReleaseAndLoadImageThenInstallHandlerTable_441f70
+#undef Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_441fe0
+#undef Obj696eac_CreateFromRecords
+#undef Dashboard_FindObjectByKey_442b20
+#undef LoadObjects_Dashboard
+#undef Dashboard_FreeImages
+#undef Obj696eac_Free
+#undef LoadObjects_DashboardSelectTablePair
+#undef Obj696eac_CreateForSelectedRecordTable
+#undef ArmyItems_CollectInto696aa8_443760
+#undef ClearByteG6968e0ReturnAddr_443770
+#undef Obj696eac_SubmitTextEntryIfPresent_443780
+#undef Globals696eb4_ResetIfFlag4b8a88Set
+#undef Brief_ReleaseImageAndLoad
+#undef Map_LoadImage
+#undef Brief_LoadCurrentEntryImage
+#undef Brief_LoadImage
+#endif

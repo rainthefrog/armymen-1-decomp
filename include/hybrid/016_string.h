@@ -1,0 +1,11 @@
+#if AM_HYBRID
+#undef CopyToNames_40e790
+#undef StrSlots_FreeAll_40e7b0
+#undef File_ComputeDwordXorChecksum
+#undef File_ChecksumOfNamePlus_1txt
+#undef DirectDraw_ErrorString
+#undef DirectSound_ErrorString
+#undef DirectSound_ErrorString_ControlNotAvailableCase_40eec0
+#undef Errno_ErrorString
+#undef DirectInput_ErrorString
+#endif

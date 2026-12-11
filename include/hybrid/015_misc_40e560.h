@@ -1,0 +1,6 @@
+#if AM_HYBRID
+#undef Obj_CheckKindValueAtLeast_40e600
+#undef Nop_40e680
+#undef Forward_Rect_ContainsPoint16_WithG_4e2ff4_40e690
+#undef ClearForKeyWhereArmyFieldZero_40e700
+#endif

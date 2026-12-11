@@ -1,0 +1,27 @@
+#if AM_HYBRID
+#undef Obj6a5944_CallStateHandler
+#undef Obj6a5944_GetStateIndex
+#undef Obj6a5944_Create
+#undef Obj462740_ReleaseEntriesAndFree
+#undef Flags16_OrMaskOrClear_462780
+#undef fn_4627a0
+#undef Flags16_MatchesMask_4627b0
+#undef fn_4627f0
+#undef fn_462800
+#undef Obj_SetImageNameIfNotNull_462810
+#undef fn_462830
+#undef Obj6a5944_CopyFields64To6aFromDesc_462840
+#undef fn_462870
+#undef Obj6a5944_SetPos_462880
+#undef fn_4628b0
+#undef Obj_SetImageNameAndLoad_4628c0
+#undef Obj6a5944_BltAndRedrawChildren
+#undef Obj6a5944_Redraw_4629a0
+#undef Obj_CallOn45d100ForEachChild_462a70
+#undef Obj6a5944_ForEachChildUntilNonzero
+#undef Obj6a5050_ValidateEnteredName
+#undef Obj6a5944_BltImageOrFillRect_462d90
+#undef fn_462e60
+#undef Obj6a5944_CreateChildrenFromDescriptor
+#undef Obj6a5944_AddChild_462f30
+#endif

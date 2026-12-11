@@ -1,0 +1,7 @@
+#if AM_HYBRID
+#undef Obj6a5458_ReleaseAndClear_45fd80
+#undef Obj45e2a0_ReleaseGlobal_6a545c
+#undef Obj45e2a0_ReleaseGlobal_6a5460
+#undef Obj45e2a0_ReleaseGlobal_6a5464
+#undef Obj45e2a0_ReleaseGlobal_6a5468
+#endif

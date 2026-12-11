@@ -1,0 +1,24 @@
+#if AM_HYBRID
+#undef Counter4be610_Next
+#undef TimedEventList699268_InsertSorted
+#undef TimedEventList699268_Schedule
+#undef g_699a3c_Get
+#undef TimedEventList699268_Update
+#undef Clear_g_699a3c_g_699a8c_44ecf0
+#undef Nop_44ed00
+#undef Table699278_InitSequentialIds
+#undef Net_SendMsgType0x1b
+#undef fn_44eda0
+#undef Event_Bucket_AddEntry_44ede0
+#undef Event_InvokeRegisteredCallbacks
+#undef Event_InvokeCallbacksForRecord
+#undef List699a90_RemoveNodeAndFree
+#undef Event_AddToList_44efe0
+#undef Event_DispatchOrQueue
+#undef TimedEventList699268_ScheduleWithCounter4be614
+#undef Block699a40_Clear
+#undef RegisterParticipants_AddEntries_44f120
+#undef Lists699a40_FreeAll
+#undef Obj699ad0_ResetGlobalsInitFont
+#undef DeleteGdiObjectsIfNonNull_44f240
+#endif

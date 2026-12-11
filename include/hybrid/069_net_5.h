@@ -1,0 +1,16 @@
+#if AM_HYBRID
+#undef Net_AppendMsgType0xa_438120
+#undef Obj_PlaySoundFromMsgFields_438180
+#undef Msg_PlaySoundFromFieldsIfValue6_4381b0
+#undef fn_4381f0
+#undef fn_438200
+#undef Obj_SetPositionAndCreateNode691968
+#undef Obj_SetAngle8TowardLinkTargetIfInRange_438260
+#undef ArmyItem_SetWordField0x8_4382e0
+#undef Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0
+#undef fn_438490
+#undef ObjId_FindRecord
+#undef Net_SendMsgType2
+#undef ObjId_RemapIdFindRecord_438550
+#undef NetMsg_FindRecordAndDispatch_438580
+#endif

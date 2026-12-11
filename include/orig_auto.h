@@ -1,0 +1,5199 @@
+#ifndef AM_ORIG_AUTO_H
+#define AM_ORIG_AUTO_H
+#include "am.h"
+#if AM_HYBRID
+#define fn_401000 App_Initialize_401000
+#define fn_401010 App_CallConstructor_401010
+#define fn_401020 RegisterAtExit_401020
+#define fn_401030 App_DestructorCall_401030
+#define fn_401040 App_GetMessageMap_401040
+#define fn_401050 App_Constructor
+#define fn_4010a0 App_ScalarDeletingDestructor
+#define fn_4010c0 App_Destructor
+#define fn_401120 App_InitInstance
+#define fn_4014e0 App_MessageLoop
+#define fn_401530 Map_OpenFileDialog
+#define fn_401610 CpuInfo_Detect
+#define fn_401690 Dlg450640_RunModal
+#define fn_4016f0 Vtable4a1698_Destructor_4016f0
+#define fn_401700 CMainFrame_401700
+#define fn_401710 Mem_OperatorDeleteStdcall
+#define fn_401720 CMainFrame_401720
+#define fn_401730 CMainFrame_401730
+#define fn_401740 Audio_InitSettings
+#define fn_401930 Audio_SaveSettings
+#define fn_401a00 Audio_CloseOrFreeTables
+#define fn_401a20 Audio_Open
+#define fn_401c00 Audio_Close
+#define fn_401c30 Audio_FreeAllTablesAndClearOpenFlag
+#define fn_401c80 Audio_LoadByKindAndRegister
+#define fn_401cd0 Table4e21c8_ReleaseAllEntriesMatchingId
+#define fn_401d00 Audio_CreateBufferDispatchByFlags
+#define fn_401d60 Audio_FillBufferById_401d60
+#define fn_401df0 Audio_StartOrCreateEntryById
+#define fn_401f40 Audio_StartEntryById
+#define fn_401fe0 StopEntryById_401fe0
+#define fn_4020e0 Audio_KillEntryTimerChainById
+#define fn_4021c0 Table4d8108_KillEntryById_4021c0
+#define fn_402270 Rec4d8108_ReleaseById
+#define fn_402300 Table4d8108_FindEntryByIdThenCallByTypeBit_402300
+#define fn_402370 Audio_SetEntryVolumeById
+#define fn_4023f0 Get_g_4e2120_4023f0
+#define fn_402400 Set_g_4e2120_AndReturn0_402400
+#define fn_402410 Audio_CreateBuffersFromIdListReversed
+#define fn_4024a0 SetEntryField44Or48ByFlag4_4024a0
+#define fn_4024d0 Audio_SetCategoryVolume
+#define fn_402510 Audio_GetCategoryVolume
+#define fn_402550 CallIfTableOrTimerHasEntry_402550
+#define fn_4025a0 Table4d8108_StopAndReleaseEntriesByCategory
+#define fn_402620 Table4d8108_MuteFlag4Entries
+#define fn_402680 Audio_ReapplyVolumeToFlaggedEntries
+#define fn_4026e0 g_4ab258_Get_4026e0
+#define fn_4026f0 Table4d8108_MuteFlag8Entries
+#define fn_402750 Table4d8108_RestoreFlag8EntriesVolume
+#define fn_4027b0 Global4e3b10_Get_4027b0
+#define fn_4027c0 Table4d8108_MuteFlag1Entries
+#define fn_402820 Table4d8108_RestoreFlag1EntriesVolume
+#define fn_402890 g_4b280c_Get_402890
+#define fn_4028a0 Audio_RegisterHandleInFreeSlot
+#define fn_4028e0 Table4e21c8_ReleaseFirstEntryMatchingId
+#define fn_402930 Audio_AddEntry
+#define fn_402a50 Table4d8108_FindEntryById
+#define fn_402ac0 Audio_FindEntryById
+#define fn_402b40 Table4d8108_ClearEntryById
+#define fn_402bc0 Table4d8108_ReleaseEntryByKey
+#define fn_402c40 Audio_OffsetVolumeById
+#define fn_402d30 NameTables_FindIdByName
+#define fn_402e60 NameTables_FindNameById
+#define fn_402ee0 NameTables_FindNameByEntryKey
+#define fn_402f90 Audio_SetVolumeByDistance
+#define fn_402fe0 Audio_SetVolumeScaledByObjDistance
+#define fn_403030 Audio_PlayBufferScaledByCategory1
+#define fn_4030d0 Audio_StartSoundScaledByDistance
+#define fn_403140 Audio_SetVolumeFromPercent
+#define fn_403190 Obj_DistancePercentOf1500_403190
+#define fn_4031e0 Obj_DistancePercentOf1500OrDefault100
+#define fn_403200 Audio_SetVolumeFromPercentIfValid
+#define fn_403220 Audio_SetVolumeFromPercentPassArg
+#define fn_403270 Audio_AdjustVolumeByPercentStep
+#define fn_4032b0 Event_PlaySoundId_4032b0
+#define fn_4032e0 Rec4d8108_ReleaseByIdIfValid
+#define fn_4032f0 Audio_StartSoundByIdAndFlags
+#define fn_403440 Audio_StopEntryAndKillLinkedById_403440
+#define fn_4034b0 Audio_ReleaseAllEntries
+#define fn_4035c0 Audio_ReleaseGlobalIdEntries
+#define fn_403640 Audio_ReleaseFlaggedEntryTargets
+#define fn_403680 Audio_ServiceEntriesAndTimerEvents
+#define fn_4036e0 Table4d8108_SetCount
+#define fn_4036f0 SetG4e2118FromEcx_4036f0
+#define fn_403700 Global4e2118_Get_403700
+#define fn_403710 Audio_CompactEntryTable
+#define fn_4037c0 Audio_ServiceReleaseCompact_4037c0
+#define fn_4037d0 SetAlignedPtr_4037d0
+#define fn_4037e0 g_4e221c_SetAlignedPtr_4037e0
+#define fn_4037f0 SetAlignedPtr_4037f0
+#define fn_403800 g_4e2da8_SetAlignedPtr_403800
+#define fn_403810 Set_g_4e2218_403810
+#define fn_403820 g_4e2218_SetAlignedPtr_403820
+#define fn_403830 SetFromG4e221c_403830
+#define fn_403840 g_4e2440_SetFromG4e221c_403840
+#define fn_403850 Pal_ResetSystemPaletteUse
+#define fn_403880 CreateSystemPalette
+#define fn_403970 Bitmap_LoadData
+#define fn_403a80 DDraw_SetPrimaryPalette
+#define fn_403ae0 Palette_SetCurrent
+#define fn_403b00 GdiObjectPair_Release
+#define fn_403b30 InitSystemPalette
+#define fn_403eb0 Palette_LoadFinal
+#define fn_403ef0 Palette_LoadFinalUnlessMainFrameFlagSet
+#define fn_403f10 Table696f00_ScatterReadFile256
+#define fn_403f80 Bytes_CopyWithOptionalLookup
+#define fn_403fd0 PointHitTest_403fd0
+#define fn_404040 Rle_HitTestPoint
+#define fn_4040c0 Gfx_DrawRleSprite
+#define fn_4041b0 Gfx_BlitRleRowsToScreenBuffer
+#define fn_4042a0 Gfx_DrawRleSpriteRemap
+#define fn_404390 RemapBackBufferPixels
+#define fn_404610 Rle_FillShapeRunsUnclipped
+#define fn_404660 Rle_FillClippedRuns
+#define fn_404730 Bitmap_EncodeRowRuns_Offsets32
+#define fn_404880 Bitmap_EncodeRowRuns_Offsets16
+#define fn_4049e0 Rows_CopyRunsWithLookup_4049e0
+#define fn_404ae0 RunRows_Copy
+#define fn_404b50 Bitmap_EncodeSkipLiteralRuns
+#define fn_404c80 Vec2s16_AddOffsetFrom4e2de8
+#define fn_404ca0 Point_SubtractGlobalOrigin4e2de8
+#define fn_404cc0 Pts_SubtractGlobalOffset4e2de8_FromTwo
+#define fn_404cf0 Rect_ClipLineSegmentToRect4e2de8
+#define fn_404d40 Point16_ClampOffsetFromPointToSize4e2dec
+#define fn_404d90 Rect_ContainsPoint16
+#define fn_404dd0 Rect16_ContainsPoint16
+#define fn_404e30 Int32_ClampToRange
+#define fn_404e50 Int16_ClampToRange
+#define fn_404e70 Point16_ClampToRectExclusive
+#define fn_404eb0 Point16_SetXToMinus1IfOutsideRect
+#define fn_404ee0 Rect_OffsetClip_404ee0
+#define fn_404fe0 Rect_IntersectInPlace
+#define fn_405050 Rect_Intersect
+#define fn_4050f0 Rect16_IntersectToOutput
+#define fn_4051e0 Rect_ClipLineSegment
+#define fn_405610 Pal_NearestIndex_405610
+#define fn_405680 Palette_GetNearestIndexOrCornerPixel
+#define fn_4056f0 Surface_SetSrcColorKey_4056f0
+#define fn_405710 DDraw_LockBackSurfaceIfUnlocked
+#define fn_405780 DDraw_UnlockBackSurfaceIfLocked
+#define fn_4057b0 Gfx_PutPixelCurrentColor
+#define fn_405830 Gfx_FillBackSurfaceVSpanCurrentColor
+#define fn_4058d0 Gfx_FillBackSurfaceHSpanCurrentColor
+#define fn_405980 Gfx_DrawBackSurfaceRectOutline_405980
+#define fn_405af0 Gfx_DrawLineGdi
+#define fn_405c10 Gdi_DrawLineWithPen
+#define fn_405cf0 Gfx_PutPixel
+#define fn_405d70 Gfx_PutPixelClipped
+#define fn_405e40 Gdi_DrawLineOnPrimarySurfaceDC
+#define fn_405f80 Gfx_PutPixelClippedSurface4e2e48
+#define fn_406030 Display_SetPixelViaSurfaceDC
+#define fn_4060d0 Surface_FillColor_4060d0
+#define fn_406130 Bitmap_CopyDib8
+#define DirectDraw_ShowError_4061f0 DirectDraw_ShowError
+#define fn_4061f0 DirectDraw_ShowError
+#define fn_406210 Surface_ColorFillBlt
+#define fn_406250 DDraw_ClearBuffers
+#define fn_406290 DDraw_ColorFillPrimary
+#define fn_4062d0 DDraw_ColorFillBack
+#define fn_406310 DDraw_BltBackToPrimary
+#define fn_406350 DDraw_FillBackSurfaceRect
+#define fn_406390 DDraw_BltColorFill
+#define fn_406410 DDraw_ColorFillRect_406410
+#define fn_406490 DDraw_CreateOffscreenSurface
+#define fn_406540 DDraw_CreateColorKeyedSurface
+#define fn_406620 Surface4e2e4c_GetDCReturnSelfOrNull_406620
+#define fn_406640 DDraw_ReleaseBackSurfaceDC_406640
+#define fn_406650 DDraw_LockBackSurface
+#define fn_4066a0 DDraw_UnlockBackBuffer
+#define fn_4066c0 DDraw_RemapBackBufferRect_4066c0
+#define fn_406720 Bitmap_ConvertDib
+#define fn_406c50 RunRows_Blit
+#define fn_406cb0 Image_BlitTransparentRunRowsClipped_406cb0
+#define fn_406dc0 RunRows_BlitWithLookup
+#define fn_406e40 WriteTable_406e40
+#define fn_406f50 Pixels_CopyRectThroughLookup
+#define fn_407010 Gfx_SaveBitmapToFile
+#define fn_407220 Gfx_InitBitmapInfoFromSurfaceDesc_407220
+#define fn_407320 Gfx_CreateDibSectionFromSurface
+#define fn_4073d0 Bitmap_WriteFileAndDelete
+#define fn_407460 Game_FrameTick
+#define fn_407690 KeyBinding_DispatchKey
+#define fn_407710 MainWnd_PostClose_407710
+#define fn_407740 Audio_ToggleVolume_407740
+#define fn_407750 ToggleGameField2c_MuteOrRestoreFlag1Entries_407750
+#define fn_407760 WM_COMMAND_32774_Set_g_60c2e0_1_407760
+#define fn_407770 OnCommand40012_407770
+#define fn_4077a0 CMainFrame_CreateObject
+#define fn_407800 CMainFrame_GetRuntimeClass
+#define fn_407810 CMainFrame_407810
+#define fn_407820 CMainFrame_CMainFrame
+#define fn_407920 CMainFrame_407920
+#define fn_407940 CMainFrame_407940
+#define fn_4079b0 CMainFrame_4079b0
+#define fn_407ae0 MainFrame_CenterWindowAndCursor
+#define CMainFrame_GetHwnd_407ca0 CMainFrame_GetWindowHandle
+#define fn_407ca0 CMainFrame_GetWindowHandle
+#define fn_407cb0 CMainFrame_407cb0
+#define fn_407cc0 Display_UpdateMenuAndRects
+#define fn_407eb0 CMainFrame_407eb0
+#define fn_407ec0 CMainFrame_407ec0
+#define fn_407ed0 Display_Init
+#define fn_4083c0 Gfx_DDraw_Release
+#define fn_4083e0 Gfx_ReleaseDDrawObjectsAndRestoreDisplayMode
+#define fn_4084a0 Game_Init
+#define fn_4085b0 Game_Shutdown
+#define fn_408610 Key_MapNavVkToNumpadVk
+#define fn_408640 CMainFrame_OnKeyUp
+#define fn_408700 CMainFrame_OnChar
+#define fn_408720 KeyBinding_ProcessKey
+#define fn_408800 DDraw_FlipToGDISurface
+#define fn_408820 MainFrame_ClearGameFlagsAndRestoreSurfaces
+#define fn_408840 CMainFrame_EnterFullScreen
+#define fn_4088a0 CMainFrame_4088a0
+#define fn_4088c0 CMainFrame_4088c0
+#define CMainFrame_InstallHandlerTable GameWnd_fn_4088e0
+#define fn_4088e0 GameWnd_fn_4088e0
+#define fn_4089b0 CMainFrame_SetKeyDispatchTable_4089b0
+#define fn_4089c0 CMainFrame_4089c0
+#define fn_4089d0 CMainFrame_4089d0
+#define fn_4089e0 CMainFrame_OnLButtonDown
+#define fn_408a10 CMainFrame_OnLButtonUp
+#define fn_408a40 CMainFrame_OnRButtonDown
+#define fn_408a70 CMainFrame_OnRButtonUp
+#define CMainFrame_OnMouseMove GameWnd_OnMouseMove
+#define fn_408aa0 GameWnd_OnMouseMove
+#define fn_408ac0 CMainFrame_WindowProc
+#define fn_409290 Display_RestoreLostSurfaces
+#define fn_409390 CObject_ScalarDeletingDestructor_409390
+#define fn_4093b0 CObject_SetVtable_4093b0
+#define fn_4093c0 CMainFrame_OnPaletteChanged
+#define fn_4093d0 CMainFrame_OnClose
+#define fn_409430 WM_COMMAND_32771_Toggle_g_4e2e70_409430
+#define fn_409440 CMainFrame_OnUpdateCommand32771_SetCheckFrom4e2e70
+#define fn_409460 CMainFrame_Command_32795_409460
+#define fn_409470 CMainFrame_OnUpdateCommand32795_SetCheckFromDword4d8100
+#define fn_409490 WM_COMMAND_32774_Set_g_60c2e0_1_409490
+#define fn_4094a0 CMainFrame_OnUpdateUntrafficable_4094a0
+#define fn_4094b0 CMainFrame_4094b0
+#define fn_409520 Dialog44f710_RunModalLoop
+#define fn_4095c0 Dlg108_Destructor_4095c0
+#define fn_4095d0 CMainFrame_4095d0
+#define fn_409660 Dlg129_Destructor_409660
+#define fn_409670 UI_RunModalDialogRes205WithText
+#define fn_409730 DialogDerived_409730_Destructor
+#define fn_409780 UI_RunModalDialog_409780
+#define fn_409840 DialogDerived_409840_Destructor
+#define CMainFrame_OnTimer GameWnd_OnTimer
+#define fn_409890 GameWnd_OnTimer
+#define fn_4098b0 WM_COMMAND_32778_Set_g_60c2e0_0_4098b0
+#define fn_4098c0 CMainFrame_OnUpdateCommand32778_CallVtableSlot0With1_4098c0
+#define fn_4098d0 CMainFrame_OnCommand32779_Set60c2e0To2_4098d0
+#define fn_4098e0 CMainFrame_OnUpdateCommand32779_CallVtableSlot0With1_4098e0
+#define fn_4098f0 CMainFrame_OnCommand32782_Empty_4098f0
+#define fn_409900 CMainFrame_OnUpdateCommand32782_Empty_409900
+#define fn_409910 CMainFrame_Command_32784_409910
+#define fn_409920 CMainFrame_OnUpdateCommand32784_SetCheckFromByte4fe140
+#define fn_409940 Game_ToggleField24_Thunk_409940
+#define fn_409950 Game_ToggleMute_Thunk_409950
+#define fn_409960 CMainFrame_EmptyCommand_409960
+#define fn_409970 CMainFrame_OnUpdateCommand32797_Empty_409970
+#define fn_409980 Counter4e2e74_IncrementMod3
+#define fn_4099a0 CMainFrame_OnUpdateCommand32798_SetCheckFrom4e2e74
+#define fn_4099c0 CMainFrame_OnCommand32799_Set4fe150To1_4099c0
+#define fn_4099d0 CMainFrame_OnUpdateCommand32799_Enable_4099d0
+#define fn_4099e0 Flag4abb38_ToggleAndSetFlag4e2e70
+#define fn_409a00 CMainFrame_OnUpdateCmd0x8020
+#define fn_409a30 Game_IsField68NonZero
+#define fn_409a50 CMainFrame_OnCommand40012_Set60c2e0To4_409a50
+#define fn_409a60 ShowPads_UpdateUI_409a60
+#define fn_409a70 CMainFrame_OnCommand40017_Set60c2e0To3_409a70
+#define fn_409a80 CMainFrame_OnUpdateCommand40017_409a80
+#define fn_409a90 CMainFrame_Command_40014_409a90
+#define fn_409aa0 CMainFrame_OnUpdateCommand40014_Empty_409aa0
+#define fn_409ab0 CMainFrame_OnCommand40029_Set60c2e0To5_409ab0
+#define fn_409ac0 CMainFrame_OnCommand40030_Set60c2e0To6_409ac0
+#define fn_409ad0 Flag4fe148_Toggle
+#define fn_409af0 CMainFrame_OnUpdateCmd0x9c5f_Flag4fe148
+#define fn_409b10 CMainFrame_409b10
+#define fn_409b40 CMainFrame_OnCmd0x9c60_CycleByte4e2e80
+#define fn_409b60 CMainFrame_OnUpdateCmd0x9c60_Mode4e2e80
+#define fn_409b80 Globals4e2e30_ToggleFlagPair
+#define fn_409be0 CMainFrame_OnUpdateCmd0x9c61_Flag4e2e30
+#define fn_409c00 Flag4e2e3c_Toggle
+#define fn_409c20 CMainFrame_OnUpdateCmd0x9c62_Flag4e2e3c
+#define fn_409c40 Flag4e2e34_Toggle
+#define fn_409c60 CMainFrame_OnUpdateCmd0x9c63_Flag4e2e34
+#define fn_409c80 Flag4e2e38_Toggle
+#define fn_409ca0 CMainFrame_OnUpdateCmd0x9c64_Flag4e2e38
+#define fn_409cc0 CMainFrame_OnCommand40037_Empty_409cc0
+#define fn_409cd0 CMainFrame_OnUpdateCommand40037_Empty_409cd0
+#define fn_409ce0 Obj6a5944_SetFlagsOnAllGroupsAndItems_Then_CallCallbackThenFn4206a0_409ce0
+#define fn_409cf0 Obj4a2ba4_ScalarDeletingDestructor
+#define fn_409d10 Obj4a2ba4_DestructAndDestroyMenu
+#define fn_409d60 CMainFrame_409d60
+#define fn_409d70 Time_StoreCurrentTime_409d70
+#define fn_409d80 Time_StoreCurrentTime
+#define fn_409d90 File_ReadAllWithChecksum
+#define fn_409e80 JoinTextFiles
+#define fn_409ff0 ObjHeader_Load
+#define fn_40a120 Rec4214d0_GetField6_40a120
+#define fn_40a140 Rec4e30ec_Reallocate_40a140
+#define fn_40a660 Map_LoadTileFileAndInitOnce
+#define fn_40a6b0 Rec4e30ec_GrowArray_40a6b0
+#define fn_40a890 Map_ReadFormHeader
+#define fn_40a9a0 Map_Load
+#define fn_40b850 Map_MarkBorderAndValueFCells
+#define fn_40b8c0 Objs4e30ec_BuildPerArmyPointerArrays
+#define fn_40ba00 Army_FreePtrList120AndClear
+#define fn_40ba90 Map_LoadTileFile
+#define fn_40bd50 Map_RestoreLostTileSurface
+#define fn_40bd90 ObjHead_40bd90
+#define fn_40be00 Table4e3564_IsByteLessThan
+#define fn_40be20 Table4af4c0_WalkWithinRange_40be20
+#define fn_40c0f0 Rec4e30ec_InitFromTable_40c0f0
+#define fn_40c1d0 Rec4e30ec_ResolveArmyAndInit_40c1d0
+#define fn_40c310 ImageTables4e3124_ReleaseAndFreeAll
+#define fn_40c3d0 PlayState_FreeAllBuffersAndTables
+#define fn_40c5c0 Set_g_4e30e4_40c5c0
+#define fn_40c5d0 Copy_40c5d0
+#define fn_40c600 Globals4e2e18_CopyTo4e2e00_40c600
+#define fn_40c630 Map_Init_40c630
+#define fn_40c6b0 Table4e31c0_FindEntryAtPoint
+#define fn_40c870 Table4e31c0_FindEntryHitByPoint
+#define fn_40c9e0 Table4e31c0_FindEntryWhoseAdjustedRectContainsPoint
+#define fn_40cb00 Map_FillCellIndexesOfRect
+#define fn_40cb80 Obj_InitCellMask_40cb80
+#define fn_40cc10 Obj_BuildCellMaskFromSurface_40cc10
+#define fn_40ce70 Rec4e30ec_UpdateCells_40ce70
+#define fn_40d0d0 ObjE4_FillRectCellMask_40d0d0
+#define fn_40d1a0 ObjE4_BuildCellMask_40d1a0
+#define fn_40d3a0 ObjE4_BuildCellMaskAndApplyToGrids_40d3a0
+#define fn_40d4a0 Map_GetCellByteAheadOfPointByHeading
+#define fn_40d500 Obj_PlaySoundIfField4Nonzero_40d500
+#define fn_40d530 Counter4e3ab8_IncrementMod29
+#define fn_40d550 PlaySoundFromTable4b0238_40d550
+#define fn_40d5d0 IntArray_ContainsValue
+#define fn_40d6b0 ObjE4_ContainsPoint_40d6b0
+#define fn_40d710 ObjE4_AnyImageMaskBitSetInTileSpan_40d710
+#define fn_40d860 ObjE4_GetBestCellValue_40d860
+#define fn_40d9f0 ObjectAnimation_UpdateFrames_40d9f0
+#define fn_40dab0 JoinTextFiles_FreePrevious_40dab0
+#define fn_40dae0 ObjHeader_LoadAndFreeReplaced
+#define fn_40db10 Map_BuildCellPositionTable_40db10
+#define fn_40dc90 MapPadPosition_Read_40dc90
+#define fn_40dcb0 Short_ClampInPlace
+#define fn_40dcd0 Viewport_UpdateRectFromCenter
+#define fn_40dda0 Viewport_GetOriginAndSize_40dda0
+#define fn_40ddb0 Extents4e3034_UpdateMaxByDistance_40ddb0
+#define fn_40de80 Extents4e3034_UpdateMax
+#define fn_40df00 Viewport_Move_40df00
+#define fn_40e090 MousePoint_CopyTo_g_4e3050_40e090
+#define fn_40e0a0 Vec2s16_ClampLengthTo32
+#define fn_40e100 MousePoint_AddDeltaClamped_40e100
+#define fn_40e1e0 MousePoint_Delta_40e1e0
+#define fn_40e230 MousePoint_AddScaledDeltaFromOrigin_40e230
+#define fn_40e2b0 MousePoint_AddDeltaClamped_40e2b0
+#define fn_40e2d0 Viewport_SetCenterClamped
+#define fn_40e330 Point_OffsetByHeading_40e330
+#define fn_40e400 SetPaddedRectFromPoint_40e400
+#define fn_40e4e0 ObjE4_40e4e0
+#define fn_40e520 Viewport_SetCenterFromObj_40e520
+#define fn_40e560 Rec4e30ec_ClearPosAndGridMask_40e560
+#define fn_40e5c0 Rec4e30ec_SetPosition
+#define fn_40e600 Obj_CheckKindValueAtLeast_40e600
+#define fn_40e680 Nop_40e680
+#define fn_40e690 Forward_Rect_ContainsPoint16_WithG_4e2ff4_40e690
+#define fn_40e6a0 Rec4e30ec_ClearForKey_40e6a0
+#define fn_40e700 ClearForKeyWhereArmyFieldZero_40e700
+#define Table4e2ef8_StoreStringAtIndex_40e730 StrSlots_Set_40e730
+#define fn_40e730 StrSlots_Set_40e730
+#define fn_40e790 CopyToNames_40e790
+#define fn_40e7b0 StrSlots_FreeAll_40e7b0
+#define fn_40e7f0 File_ComputeDwordXorChecksum
+#define fn_40e850 File_ChecksumOfNamePlus_1txt
+#define fn_40e8c0 DirectDraw_ErrorString
+#define fn_40ee30 DirectSound_ErrorString
+#define fn_40eec0 DirectSound_ErrorString_ControlNotAvailableCase_40eec0
+#define fn_40efb0 Errno_ErrorString
+#define fn_40f0a0 DirectInput_ErrorString
+#define fn_40f1c0 Table4e3ad0_AllocAndInitEntries
+#define fn_40f250 Table4e3ad0_FreeAllAndCloseFile
+#define fn_40f2f0 File_OpenAndReadBlock810
+#define fn_40f380 Buf4e3ad4_GetDword4
+#define fn_40f390 Audio_CreateSoundBufferFromWave
+#define fn_40f5d0 Table4e3ad0_PlayEntry
+#define fn_40f650 Table4e3ac8_RestartEntryPlayback
+#define fn_40f6d0 Table4e3ac8_PlayEntryByField14
+#define fn_40f750 Table4e3ad0_SetEntryFlag200Or400_40f750
+#define fn_40f7c0 Table4e3ad0_StopEntryBuffer
+#define fn_40f7f0 Audio_StopEntryByKey_40f7f0
+#define fn_40f820 Table4e3ad0_ClearFlagsByKey_40f820
+#define fn_40f890 Table4e3ad0_FreeEntryById
+#define fn_40f920 Table4e3ac8_ReleaseEntry
+#define fn_40f9b0 Table4e3ac8_ReleaseEntryByField14
+#define fn_40fa40 Table4e3ac8_ReleaseFlaggedEntryByKey
+#define fn_40fab0 Table4e3ac8_ReleaseAllFlaggedEntries
+#define fn_40fb40 Table4e3ac8_ReleaseFileTableAndBuffer
+#define fn_40fb70 Table4e3ad0_GetEntryFrequency
+#define fn_40fbb0 Table4e3ad0_SetEntryFrequency
+#define fn_40fbf0 Table4e3ad0_IdIfFoundAndCall410500Zero_40fbf0
+#define fn_40fc30 SoundRec4e3ad0_SetVolumeById
+#define fn_40fc70 Table4e3ad0_GetEntryPan
+#define fn_40fcb0 Table4e3ad0_SetEntryPan
+#define fn_40fcf0 Table4e3ad0_FindEntryByKey0
+#define fn_40fd30 Table4e3ac8_FindEntryByKey4
+#define fn_40fd70 Table4e3ac8_FindEntryByField14
+#define fn_40fdb0 Table4e3ac8_EntrySoundIdIsRegistered
+#define fn_40fdd0 Table4e3ac8_HasEntryFlag100_40fdd0
+#define fn_40fe20 Table4e3ad0_FindFreeEntry
+#define fn_40fe60 Buf4e3ad4_GetValueByKeyAndOffset
+#define fn_40fec0 g_4b280c_Set_40fec0
+#define fn_40fed0 Get_g_4b280c_40fed0
+#define fn_40fee0 g_4b280c_Toggle_40fee0
+#define fn_40fef0 g_4b2810_Get
+#define fn_40ff00 Table4e3ad0_SetVolumeOnAllEntries
+#define fn_40ff50 Audio_GetEntryTable
+#define fn_40ff70 Audio_Init
+#define fn_410090 Tables4e3ae4_FreeAndCloseFiles
+#define fn_410190 Audio_LoadWave
+#define fn_4103f0 Table4e3ae4_ReleaseRef
+#define fn_4104b0 Obj4e3af4_ReleaseAndClear
+#define fn_4104d0 Audio_GetGlobalPtr4e3af4_4104d0
+#define fn_4104e0 DSBuffer_GetFrequency
+#define fn_4104f0 DSBuffer_SetFrequency
+#define fn_410500 DSBuffer_GetVolume
+#define fn_410510 DSBuffer_SetVolume
+#define fn_410520 DSBuffer_GetPan
+#define fn_410530 DSBuffer_SetPan
+#define fn_410540 DSBuffer_StopIfNonNull
+#define fn_410560 ValidateRiffWave
+#define fn_410650 CheckFmtChunk
+#define fn_410710 Audio_FindDataChunk
+#define fn_4107b0 Table4e3ae4_FindEntryById
+#define fn_410840 Table4e3ae4_HasEntryById
+#define fn_410870 Table4e3ae4_FindEntryByKey0_Status
+#define fn_4108c0 Table4e3ae4_FindFreeSlot
+#define fn_410910 StringTable4e3afc_FindOrAddByTagAndText
+#define fn_410a30 StringTable4e3afc_GetTagById
+#define fn_410a70 StringTable4e3afc_GetStringById
+#define fn_410ab0 Table4e3afc_ReleaseEntryFileAndBuffer
+#define fn_410b20 Table4e3b0c_AllocAndInitEntries
+#define fn_410be0 TimerTable_FreeAll
+#define fn_410c90 File_OpenAndReadFirstBlock_410c90
+#define fn_410d40 Buf4e3b04_GetDword4
+#define fn_410d50 Audio_CreateStreamingBufferFromWave
+#define fn_410ff0 Audio_LockBufferAndPadSilence
+#define fn_411120 Audio_ResetStreamAndFillBuffer
+#define fn_411250 Audio_StartStreamingBuffer
+#define fn_4113c0 Table4e3b0c_SetFlag200Or400Key4_4113c0
+#define fn_411430 Table4e3b0c_SetFlag200Or400Key0xc_411430
+#define fn_4114a0 Timer_KillEntryTimerByKey4_4114a0
+#define fn_411530 Timer_KillEntryTimerById_411530
+#define fn_4115c0 Timer_KillEvent_4115c0
+#define fn_411680 Table4e3b0c_ReleaseEntryByKey4
+#define fn_411720 Timer_FreeEntryById
+#define fn_411820 Table4e3afc_ReleaseEntryAndClear4e3b28_411820
+#define fn_411840 Table4e3b0c_GetEntryFrequencyByKey4
+#define fn_411880 Table4e3b0c_SetEntryFrequencyByKey4
+#define fn_4118c0 Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0
+#define fn_411900 Audio_SetBufferVolumeById
+#define fn_411940 Table4e3b0c_GetEntryPanByKey4
+#define fn_411980 Table4e3b0c_SetEntryPanByKey4
+#define fn_4119c0 Table4e3b0c_TimeKillEventAndFlag80ByField28_4119c0
+#define fn_411a40 Audio_UpdateStreamingBuffer
+#define fn_411df0 Audio_ReadStreamFromDataStart_PadSilence
+#define fn_411f90 Audio_ReadStreamFromCurrentPos_PadSilence
+#define fn_4121a0 Table4e3b0c_FindEntryByKey4
+#define fn_4121e0 Table4e3b0c_FindEntryByKey0xc
+#define fn_412220 Table4e3b0c_FindFreeEntry
+#define fn_412260 Table4e3b0c_FindEntryByField28
+#define fn_4122a0 Buf4e3b04_GetValueByKeyAndOffset
+#define fn_4122f0 Table4e3b0c_HasEntryWithField28
+#define fn_412340 Table4e3b0c_SetEntryField44ByKey4
+#define fn_412370 Table4e3b08_GetEntryField44ById
+#define fn_4123b0 g_4b2834_Set_4123b0
+#define fn_4123c0 Audio_ReturnVolume_4123c0
+#define fn_4123d0 Table4e3b0c_SetVolumeOnAllEntries
+#define fn_412420 Audio_CreateStreamingBufferFromWave_Forward_412420
+#define fn_412440 Audio_FreeTimerAndClearEntryById
+#define fn_412460 Audio_ServiceEntryByIdFlags
+#define fn_4124d0 Audio_ServiceStreamingEntries
+#define fn_412560 Table4e3b0c_GetWord10ByKey0xc
+#define fn_412580 g_4e3b10_Set_412580
+#define fn_412590 Global4e3b10_Get_412590
+#define fn_4125a0 Global4e3b10_Toggle_4125a0
+#define fn_4125c0 Rec4e3b38_ClearAll
+#define fn_4125f0 Obj_SetHalfExtentsFromSize
+#define fn_412610 File_LoadText
+#define fn_4126e0 NamedBitmapTable4e3b38_FindOrLoad
+#define fn_412840 Image_Load
+#define fn_412a00 Sprite_LoadAssets
+#define fn_412e30 Image_InitFromBitmap_412e30
+#define fn_412f70 Obj_Blit_412f70
+#define fn_413050 Obj413050_BltToPrimary
+#define fn_4130e0 Obj413050_Draw
+#define fn_413610 Image_BltToPrimaryClipped_413610
+#define fn_413700 Image_Release
+#define fn_4137d0 Image_GetBounds
+#define fn_413800 Text_CreateFontsAndInitGlyphTables
+#define fn_4138e0 Shutdown_FreePtrArrayAndDeleteGdiTable4e9f48
+#define fn_413900 Surface_RestoreAndGetDC_413900
+#define fn_413940 Gfx_TextOut
+#define fn_4139a0 wrap_SelectObject
+#define fn_4139b0 Gfx_GetTextExtent
+#define fn_4139f0 Gdi_SetTextCharExtraThenMapMode
+#define fn_413a20 Set_g_4b2878_ToTwoMinusEcxNonzero_413a20
+#define fn_413a30 Gfx_DrawText
+#define fn_413be0 Gfx_TextWidth
+#define fn_413c50 Gfx_MeasureText
+#define fn_413cf0 Gfx_SelectFontOnSurfaceDC_413cf0
+#define fn_413d30 Gfx_CreateFontFromStyleBits
+#define fn_413d70 Gdi_DeleteObjectIfNonNull
+#define fn_413d90 Gfx_GetTextExtentViaSurfaceDC
+#define fn_413e00 SetTextColours_413e00
+#define fn_413e20 Surface_SetupTextDC
+#define fn_413e70 Math_InitSinCosTables64
+#define fn_414160 Math_Mod256_414160
+#define fn_414190 Math_AddThenMaskMagnitude0xff
+#define fn_4141b0 Math_SubtractMod256
+#define fn_4141d0 SpriteCatalog_LoadInvisibleAxcOnce
+#define fn_414210 Global4eb2a0_ReleaseAndClear
+#define fn_414230 Math_AngleBetweenShortPoints
+#define fn_4142d0 ObjE4_4142d0
+#define fn_414340 ObjE4_Init_414340
+#define fn_4143b0 ObjE4_SetField80_4143b0
+#define fn_4143c0 Obj_SetField98PlusThousand_4143c0
+#define fn_4143e0 ObjE4_SetField18KeepPrevInField1A_4143e0
+#define fn_414400 ObjE4_SetPointAndDir_414400
+#define fn_414440 ObjE4_SelectEntryById_414440
+#define fn_414660 Obj_SetReturnSeqQuotient_414660
+#define fn_4146c0 ObjE4_SetFieldA0_4146c0
+#define fn_4146f0 ObjE4_ClearAndCreateObject_4146f0
+#define fn_414740 ObjE4_LinkChildAndSetFlag2
+#define fn_414770 ObjE4_SetFlag1Chain_414770
+#define fn_4147c0 ObjE4_ClearBit0Chain_4147c0
+#define fn_414810 ObjE4_SetField0C_414810
+#define fn_414830 ObjE4_SetFrameCallback
+#define fn_414860 ObjE4_ClearCC_D0_414860
+#define fn_414880 ObjE4_SetDirTarget_414880
+#define fn_4148f0 Obj_SetField9eUnlessMinus1_4148f0
+#define fn_414900 ObjE4_SetField9E_414900
+#define fn_414990 ObjE4_SetFieldDC_414990
+#define fn_414ad0 Obj_AdvancePositionByVelocity
+#define fn_414d20 ObjChain_PositionFromParentFrameOffset
+#define fn_414d90 ObjE4_AdvanceFrame_414d90
+#define fn_414f50 Obj_ComputeProjectedPosition
+#define fn_414ff0 ObjE4_AccumulateDirDelta_414ff0
+#define fn_4151a0 ObjChain_PlaceChildrenAtOwnFrameOffset
+#define fn_415200 ObjChain_AdvanceAnimFrames_415200
+#define fn_415400 Obj413050_DrawLinkedChain
+#define fn_4154b0 ObjE4_SetField8_4154b0
+#define fn_4154c0 Obj413050_DrawLinkedList_4154c0
+#define fn_4155b0 ObjE4_ClearBit0ChainThenReleaseEntryArray
+#define fn_4155d0 ObjE4_ClampXYToRegionWithMargin32
+#define CommandList_ShowSmashedErrorIfEntryOver0x20_4157e0 CommandList_Check
+#define fn_4157e0 CommandList_Check
+#define fn_415830 CommandList_CheckSmashed
+#define fn_415840 Obj416430_TurnTurretByMouseOrCommand_415840
+#define fn_415a20 Obj416430_UpdateAngle_415a20
+#define fn_415a80 Obj_AdjustFieldBcByCodeAfter0x3cTicks_415a80
+#define fn_415af0 Obj_RampSpeedWordB8TowardTarget
+#define fn_415cb0 Obj_UpdateSpeedWordB8ByMode
+#define fn_415dc0 Nop_415dc0
+#define fn_415dd0 Table4f7330_LoadFromTable4fe9f4
+#define fn_415e80 Geom_CrossProductSignNonNegative
+#define fn_415ed0 Geom_IsPointInConvexQuad
+#define fn_415f40 Table4eb2a8_Build_415f40
+#define fn_4162d0 Map_AreAllMaskCellsInBoundsAndEmpty
+#define fn_416350 Map_IsCellInBoundsAndEmpty
+#define fn_4163a0 Grid507f78_DecrementByMask16
+#define fn_416430 Obj416430_DecrementMask16_416430
+#define fn_416440 Grid507f78_IncrementByMask16
+#define fn_4164e0 Obj_RunAndClearIfField148Eq2
+#define fn_416510 Obj_IncrementGridMaskAndSetField148
+#define fn_416530 Map_CountMaskCellsAndBlocked
+#define fn_4165d0 Mask16_CountSetBitsAndFailedCellTests
+#define fn_416670 Map_IsCellInBoundsAndByteBelow0f
+#define fn_4166d0 ItemMask_CopyClearingBitsOfOther
+#define fn_4167f0 ItemMask_TestCell
+#define fn_416860 Army_FindItemAtCell
+#define fn_4168e0 Vehicles_Init
+#define fn_416b80 Ptrs4f72b0_ReleaseAll
+#define fn_416c00 Obj_GetPointFromTableEntryPlusPos
+#define fn_416c60 Obj_FireWeapon_416c60
+#define fn_416d10 Obj_StoreFireRangeAndAngle_416d10
+#define fn_416d40 Army_AddDeployUnit_416d40
+#define fn_416ea0 Obj_FreeOwnedBlocksAndSelf
+#define fn_416f40 Obj_ClearAndDeploy_416f40
+#define fn_416fd0 Army_ClaimFreeItemAndDeploy
+#define fn_416ff0 Map_CellIndexIfCheck41adf0AndBit8Set_416ff0
+#define fn_417010 DeployUnit_417010
+#define fn_417250 Army_BuildItemFootprintMask
+#define fn_417330 ArmyItem_SetDword6cWord70_417330
+#define fn_417350 DeployUnit_AndSendNetMsg
+#define fn_417370 Army_ClaimFreeItem
+#define fn_4173d0 DeployUnit_Init_4173d0
+#define fn_4174a0 ItemFootprint_AllCellsPassMapCheck
+#define fn_4175f0 Table4eb2a8_HasArmyEntry_4175f0
+#define fn_4176f0 Obj416430_UpdatePosition_4176f0
+#define fn_417eb0 Obj416430_UpdateAngle_417eb0
+#define fn_417ef0 Obj416430_CollectHits_417ef0
+#define fn_418280 ArmyItem_AdvancePositionAndAnim_418280
+#define fn_4182e0 Obj416430_ApplyDriveFireAndTurret_4182e0
+#define fn_4183f0 Rec_GetCurPercentOfMax_4183f0
+#define fn_418420 ObjE4_ClearAndAppendRecord_418420
+#define fn_418460 Obj416430_Damage_418460
+#define fn_4185f0 Obj416430_EnterState2AndClearArmyLinks_4185f0
+#define fn_4187b0 Obj_ControlLoopedAudioHandle
+#define fn_4188c0 Army_GetItemById
+#define fn_418910 Sarge_EnterOrExitVehicle_418910
+#define fn_418a20 Army_CollectItemsMatchingIdField
+#define fn_418a80 Obj_IsDxAtMostKindValuePlusCellNibble_418a80
+#define fn_418aa0 ReleaseLoopedAudio_418aa0
+#define fn_418ac0 Obj4490d0_ControlLoopedAudioIfField2D0_418ac0
+#define fn_418ae0 Block4f7808_ZeroFill
+#define fn_418b00 Armies_FreeAllWithBufs_418b00
+#define fn_418b10 Pal_BuildNearestColourRemapTables
+#define fn_418ba0 Table4f75e8_GetEntry_418ba0
+#define G4b4188_CallGetArray218Entry_418bb0 Obj4b4188_GetArray218Entry_418bb0
+#define fn_418bb0 Obj4b4188_GetArray218Entry_418bb0
+#define fn_418bc0 Obj4b4188_FillTable4f75e8FromArray218Slots_418bc0
+#define fn_418c20 Load_RunUnitInitStagesOnce
+#define fn_418c90 PlayState_ReleaseTable4fdfd8AndPtrs4f72b0
+#define fn_418cb0 List4fe4c0_MarkCurrentEntryAndTestIsLast
+#define fn_418d10 Table4fe4c0_GetAt4fe71c_418d10
+#define fn_418d20 List4fe4c0_GetCurrentSubRecord
+#define fn_418d50 List4fe4c0_GetCurrentEntryPtr
+#define fn_418d90 Game_SetStateThreeAndSaveAsf_418d90
+#define fn_418dd0 SetField0To5SaveAsfUnlessGameField94_418dd0
+#define fn_418e10 List4fe4c0_AdvanceToNextEntry
+#define fn_418eb0 List4fe4c0_AdvanceToNextEntryAndSaveAsf
+#define fn_418f90 List4fe4c0_AdvanceToNextRecord
+#define fn_4190b0 Globals4fdfb8_SetValuesKeepingPrevious
+#define fn_419120 List4fe4c0_ReadCurrentEntry_419120
+#define fn_419140 List4fe4c0_SelectLastFlaggedSubRecordAndEntry
+#define fn_419230 UpdateStatesAndSaveAsf_419230
+#define fn_419370 List4fe4c0_SelectRecordById
+#define fn_4193a0 List4fe4c0_SelectSubRecordById
+#define fn_4193e0 Rec4fe4c0Sub_SetIndexByKey_4193e0
+#define fn_419430 LoadMissionStatsAndResetArmyTotals_419430
+#define fn_4194f0 Army_ResetTotalsAndPlaceUnitRecords
+#define fn_4195d0 Armies_ClearObjHeadFields10To18_4195d0
+#define fn_419660 Army_Items_Vehicles_Obj_419660
+#define fn_4196e0 UnitRecords_PlaceAll
+#define fn_419910 Army_CreateObjectsFromTable4fdfac
+#define fn_4199e0 Army_InitAllSlots_4199e0
+#define fn_419ba0 PlayState_RunFrameUpdate_419ba0
+#define fn_419c10 Army_RunUpdatesAndAnimFrames_419c10
+#define fn_419c30 Army_UpdateAll_419c30
+#define fn_419c90 Army_ForEachItemRunArmyItem4373c0
+#define fn_419d00 Army_FreeAndClear
+#define fn_419e60 Armies_FreeAndClearAll
+#define fn_419e80 Army_IncrementByteTable4f91a4_419e80
+#define fn_419e90 Army_InitFromSlot_419e90
+#define fn_419ff0 Army_AssignParaItemNames
+#define fn_41a150 Obj4490d0_GetField2d0
+#define Army_GetByIndex_41a160 Army_Get
+#define fn_41a160 Army_Get
+#define fn_41a190 Army_SetDwordAt4f9194
+#define fn_41a1b0 Army_ClearHeadDwordsAt4f9194
+#define fn_41a1e0 Army_GetDwordAt4f9194
+#define fn_41a200 Army_SumItemField68WhereField70AtLeast2
+#define fn_41a240 PlayerTable4f91c4_GetField20
+#define fn_41a260 PlayerTable4f91c4_GetField24
+#define fn_41a280 PlayerTable4f91c4_SumField20ExceptIndex
+#define fn_41a2b0 PlayerTable4f91c4_SumField24ExceptIndex
+#define fn_41a2e0 PlayerTable4f91c4_GetField28
+#define fn_41a300 Army4f91c4_SumFirst4Dwords
+#define fn_41a330 Army_SumOtherSlotsTable4f91b4
+#define fn_41a360 Army4f91c4_GetDwordArrayElement
+#define fn_41a380 Army4f91c4_IncrementDwordArrayElement
+#define fn_41a3c0 Army_GetField198c_41a3c0
+#define fn_41a3e0 SaveMissionData
+#define fn_41a970 Stats_LoadMissionAsf
+#define fn_41ab30 Records_ObjIdLookupSetField0xc_41ab30
+#define fn_41ab80 Table4fe4c0_IsCurrentKeyAtIndexZero
+#define fn_41abd0 Army_FindNextWithFirstDwordSet
+#define fn_41ac10 Army_IsOccupied_41ac10
+#define fn_41ac60 Army_FindNextOccupied_41ac60
+#define fn_41acb0 Units_InitSprites
+#define fn_41ace0 Obj4490d0_SetField0xe0_ThenForward_ResetAndNewObj43b480s_41ace0
+#define fn_41acf0 Army_Init_41acf0
+#define fn_41ad90 ArmyItem_SetDword8aWord8e_41ad90
+#define fn_41adb0 Map_FindCell_Callback_NoChainHit_41adb0
+#define fn_41adf0 Map_CellOrZeroIfBlockedOrKind3HitAt_41adf0
+#define fn_41ae60 DeployUnit_41ae60
+#define fn_41aff0 ArmyItem_41aff0
+#define fn_41b050 DeployUnitAndSendMsg_41b050
+#define fn_41b080 Armies_ResetState_41b080
+#define fn_41b1a0 Army_DispatchToItems_41b1a0
+#define fn_41b270 ArmyItem_StorePos94Cell98ByEdxSelector_41b270
+#define fn_41b310 Army_RunUpdateSequence
+#define fn_41b350 ArmyItem_Dispatch_41b350
+#define fn_41b3d0 ArmyItem_41b3d0
+#define fn_41b440 Army_ReleaseItems
+#define fn_41b480 Table4fdfd8_ReleaseAllAndAnimSeqs
+#define fn_41b500 Army_FindNextWithFirstDwordSetLoop_41b500
+#define fn_41b540 Obj_MaxOf427b50OverSlotsB4
+#define fn_41b590 ArmyItem_FindNearestSlotToPoint
+#define fn_41b690 Army_GetRecordById
+#define fn_41b700 Army_CollectItemIds_41b700
+#define fn_41b750 Army_CollectEntryIdsAndCount_41b750
+#define fn_41b7a0 Army_FindItemAndSetField8a_41b7a0
+#define fn_41b800 Army_FindFirstItem_41b800
+#define fn_41b840 Army_GetEntryCountByIndex_41b840
+#define fn_41b880 ArmyRecords_FindNextEligibleWrapping
+#define fn_41b8e0 Army_FindNextKind345ItemAtTimeA_41b8e0
+#define fn_41b990 ArmyItem_StorePos94AndCell98_41b990
+#define fn_41bb80 ArmyItem_41bb80
+#define fn_41bc40 Units_LoadSprites
+#define fn_41bd90 ArmyItem_Reset_41bd90
+#define fn_41bdb0 ArmyItem_Init_41bdb0
+#define fn_41be40 Obj4490d0_ResetAndNewObj43b480s_41be40
+#define fn_41bec0 Item_Release_41bec0
+#define fn_41bf30 ArmyItem_Unlink_41bf30
+#define fn_41bf60 Armies_SetItemsField70_41bf60
+#define fn_41bfc0 ArmyItem_IsTargetWithinRange_41bfc0
+#define fn_41c120 Obj_GetPositionOrCenteredIfCellBlocked_41c120
+#define fn_41c190 Obj_FindFreeCellNearOffsetPos_41c190
+#define fn_41c230 Armies_ExpireItemsField2bc_41c230
+#define fn_41c2c0 ArmyItem_ChooseDestinationAndRequestWaypoint_41c2c0
+#define fn_41c490 ArmyItem_ReturnE4Field4OrField94_41c490
+#define fn_41c500 GetE4Field4OrField94_41c500
+#define fn_41c570 ArmyItem_FindCellCenter_41c570
+#define fn_41c600 Map_UpdateFarthestCell
+#define fn_41c630 ArmyItem_ReplacePos94Cell98ByDistanceOrRand_41c630
+#define fn_41c7c0 Obj_CheckDistanceAndSendMsg_41c7c0
+#define fn_41c840 Armies_RefreshItemTargets_41c840
+#define fn_41c920 ArmyItem_SetField0x0e4_41c920
+#define fn_41c980 ArmyItem_ResetAndUnlink_41c980
+#define fn_41cbd0 ArmyItem_SetField0xa4ToMinus2_41cbd0
+#define fn_41cc30 Army_ProcessItems
+#define fn_41cd30 Armies_ProcessItemsWithStateOver2
+#define fn_41cd80 Item_UpdatePosition_41cd80
+#define fn_41cdc0 Armies_RecordSightings_41cdc0
+#define fn_41cf20 Army_RecordSighting_41cf20
+#define fn_41d000 Armies_SetObjsField44From41d0c0_41d000
+#define fn_41d0c0 Army_HasOtherArmyWhere449ab0_41d0c0
+#define fn_41d100 Army_DispatchOrQueueEventsForObjs_41d100
+#define fn_41d250 ArmyItem_41d250
+#define fn_41d340 Nop_41d340
+#define fn_41d350 Map_FindCell_41d350
+#define fn_41d390 Map_FindCell_Callback_41d390
+#define fn_41d3a0 Obj_SetSlotMaxGlobalsAndFindCells_41d3a0
+#define fn_41d4b0 Obj_Table50504cShortOfMaxSlotValue_41d4b0
+#define fn_41d520 ObjHead_Distance_41d520
+#define fn_41d570 ArmyItem_41d570
+#define fn_41d7d0 Map_CellOrZeroIfBlocked_41d7d0
+#define fn_41d800 ArmyItem_41d800
+#define fn_41d8a0 ArmyItem_41d8a0
+#define fn_41d940 Army_ItemCellTarget_41d940
+#define fn_41dd10 ArmyItem_41dd10
+#define fn_41dd60 ObjId_SnapPositionToCellCenter
+#define fn_41de30 Army_FindObj4490d0ByField28cOr290
+#define fn_41de60 Army_ForEachItem_41de60
+#define fn_41df50 ArmyItem_Call43b6c0Or43b660_41df50
+#define fn_41dfc0 DispatchUnitDeployment
+#define fn_41e140 Army_Deploy_41e140
+#define fn_41e250 Army_CopyObj1eTo1cOrRaise42dOr42fTo3ByEdx_41e250
+#define fn_41e300 ObjId_DispatchByKind_41e300
+#define fn_41e420 Army_SendMsgType0x19AndFree_41e420
+#define fn_41e530 ObjId_LookupDispatch_41e530
+#define fn_41e580 ArmyItem_CopyFieldsFromItemById
+#define fn_41e6a0 Army_SetRecordField07c_41e6a0
+#define fn_41e6c0 ObjId_ClearKindFlag_41e6c0
+#define fn_41e750 Army_SetFlagByIdKind_41e750
+#define fn_41e7e0 ObjId_HealByPercent
+#define fn_41e8e0 Army_GetRecordById_41e8e0
+#define fn_41e8f0 Army_CallFn41e9c0OnFlaggedItems_41e8f0
+#define fn_41e9c0 Event_ArmyItemStoreObjectPosition_41e9c0
+#define fn_41eac0 SnapPositionAndQueueEvent_41eac0
+#define fn_41eae0 Army_SnapPosThenConsumeKindCounterAndQueueEvent_41eae0
+#define fn_41eb00 ObjId_DispatchByTypeField
+#define fn_41ebf0 Army_SetDwordAt4f9194BothWays_41ebf0
+#define fn_41ec30 Army_ClearDword_41ec30
+#define fn_41ec70 Event_PlaySound_41ec70
+#define fn_41ed40 Event_MoveRecToPosition_41ed40
+#define fn_41ee20 Army_Obj4490d0HasField28cOr290_41ee20
+#define fn_41ee50 Army_IncrementDwordArray_41ee50
+#define fn_41ef00 Event_ClearPosAndGridMaskOfObjId_41ef00
+#define fn_41ef60 Army_CheckObjFields_41ef60
+#define fn_41efb0 Obj_DispatchType3ForAllArmyItemsAndRecs
+#define fn_41f080 Armies_FindEntryByLinearKey
+#define fn_41f110 Obj_HasBits16to21Equal4Or5
+#define fn_41f130 ArmyItem_CellCenterNearProjectedPos_41f130
+#define fn_41f1d0 Map_FindCell_Callback_NoArmyItem_41f1d0
+#define fn_41f260 ArmyItem_SetField0x9cAndResetObjs_41f260
+#define fn_41f320 ReturnConst_0_41f320
+#define fn_41f330 Cursor_WarpToSavedPos
+#define fn_41f380 ProcessMouseInput_41f380
+#define fn_41f480 Input_UpdateMousePos
+#define fn_41f4e0 Input_ReadMouse
+#define fn_41f6f0 DInputDevice_SetPropertyDword
+#define fn_41f730 Joystick_EnumObjectsCallback
+#define fn_41f760 Joystick_EnumDevicesCallback
+#define fn_41f960 Joystick_AcquireDevice
+#define Forward_Input_ReadJoystickState_WithG_4fe178_41f990 Input_ReadJoystickState_4fe178
+#define fn_41f990 Input_ReadJoystickState_4fe178
+#define fn_41f9a0 Joystick_IsDevicePresentAndEnabled
+#define fn_41f9c0 HasJoystick_41f9c0
+#define fn_41f9d0 Point_SubtractGlobalPair4fe178
+#define fn_41f9f0 Input_JoystickButtonName
+#define fn_41fa20 Input_ReadJoystickState
+#define fn_41fbd0 Input_PollKeyboardAnyKey
+#define fn_41fca0 Input_PollKeyboardBindings
+#define fn_41fef0 Input_DispatchJoystickBindings
+#define fn_4200a0 Input_PollJoystickAxesAndFireBoundKeys
+#define fn_420200 Input_InitDirectInput
+#define fn_420370 Objs4fe474_ReleaseAll
+#define fn_4203f0 Set_g_4fe46c_ToAddr_4d0c98_4203f0
+#define fn_420400 Cursor_Init
+#define fn_420440 Globals4fe3f8_ReleaseImageAndReleaseObj4fe49c
+#define fn_420470 Gfx_BltSavedRectToSurface4e2e48
+#define fn_420510 Gfx_Save16x16BlockToSurface4fe49c
+#define fn_4205c0 Gfx_BltSavedRectIfOverlapping
+#define fn_4205f0 Init4fe448_RunOnce
+#define fn_420610 SetSubState_420610
+#define fn_420660 Cursor_SetVisible
+#define fn_4206a0 Gfx_RefreshSavedRectThenBlt
+#define fn_420700 StaticInit_420700
+#define fn_420710 InitFromCwd_ARMYMEN_420710
+#define fn_420720 RegisterAtExit_420720
+#define fn_420730 AtExit_DestroyObj4fe4a0_420730
+#define fn_420740 Obj420740_InitFromCwd
+#define fn_420820 Obj420820_DestroyNodesAndCStrings
+#define fn_4208c0 StrList_FindOrAppendNode
+#define fn_4209a0 StrList_RemoveByString
+#define fn_420a00 StrListNode_DestroyStrings
+#define fn_420a60 DriveManager_FindCdromByVolumeLabel
+#define fn_420b50 DriveManager_420b50
+#define fn_420ba0 StrList_FindNodeByString
+#define fn_420c40 StrListNode_FindFileMatch
+#define fn_420ca0 File_FindFirstMatch
+#define fn_420df0 Path_NormalizeSlashesAndEnsureTrailingSlash
+#define fn_420e40 DriveManager_ChdirDotThenPath
+#define fn_420e70 Rec4fe4c0_AddTextAndStartOrStopSound_420e70
+#define fn_420ef0 SelectTextKey_420ef0
+#define fn_420fc0 Obj696eac_AddWrappedTextForKey
+#define fn_420ff0 Audio_StartSoundByIdWithPercentVolume
+#define fn_421080 Audio_StartMappedSoundForCode
+#define fn_4210f0 Scenario_Parse
+#define fn_421200 Scenario_ParseByteListsAndRecords_421200
+#define fn_4213c0 Obj4fdfac_FreeAll
+#define fn_421420 Slot6dw_FreeBufferAndClear
+#define fn_421440 Tables4fe600_4fe708_Clear
+#define fn_421460 Next_421460
+#define fn_4214d0 Tables4ff2c4_4feaf8_FindRecordByKey
+#define fn_4215a0 Struct20_Swap
+#define fn_4215e0 Table4ff2c4_SortByPackedKey
+#define fn_421670 Table4feaf4_SortByPackedKey
+#define fn_421700 Tables4ff2c4_4feaf4_SortAndFindRecords
+#define fn_4217b0 Ai_LoadDefault
+#define fn_4218a0 Ai_LoadResource
+#define fn_421a00 Ai_FreeData
+#define fn_421a40 Ai_ReadLinesAndDispatchTokenHandlers
+#define fn_421a80 Keyword_LAT
+#define fn_421aa0 Keyword_MLA
+#define fn_421ac0 Keyword_VIS_RANGE
+#define fn_421af0 Keyword_VEHICLE_DANGER
+#define fn_421b10 Keyword_VEHICLE_STANDOFF
+#define fn_421b30 Keyword_TROOPER_TURN_RATE
+#define fn_421b50 Keyword_TROOPER_POSE_RATE
+#define fn_421b70 Keyword_TROOPER_SLIDE_RATE
+#define fn_421b90 Keyword_DEFENSE_RADIUS
+#define fn_421bb0 Keyword_ATTACK_RADIUS
+#define fn_421bd0 Keyword_ATTACK_HUNT_RADIUS
+#define fn_421bf0 Keyword_FOLLOW_RADIUS
+#define fn_421c10 Keyword_FOLLOW_ENGAGED_RADIUS
+#define fn_421c30 Keyword_PARACOUNT
+#define fn_421c50 Keyword_SelectUnitRecord
+#define fn_421c70 Keyword_SelectMenRecord
+#define fn_421c90 Keyword_SelectRecordMode1
+#define fn_421cb0 Keyword_SelectRecordMode2
+#define fn_421cd0 Keyword_TROOPERS
+#define fn_421d20 Keyword_CAPACITY
+#define fn_421d40 Keyword_TROOPS
+#define fn_421d60 Keyword_WEAPON
+#define fn_421e00 Keyword_TROOP_STRENGTH
+#define fn_421e40 Keyword_SPEED
+#define fn_421ef0 Keyword_AMMO
+#define fn_421f30 Keyword_FUEL
+#define fn_421f70 Keyword_RATE_OF_FIRE
+#define fn_421fb0 Record4fe5e4_SetField4To1_421fb0
+#define fn_421fc0 Keyword_GROUND_MISSILE_421fc0
+#define fn_421fd0 Keyword_CONE_421fd0
+#define fn_421fe0 Keyword_AREA_421fe0
+#define fn_421ff0 Keyword_MINIMUM_RANGE
+#define fn_422010 Keyword_MAXIMUM_RANGE
+#define fn_422030 Keyword_VELOCITY
+#define fn_422050 Keyword_Z_VELOCITY
+#define fn_422070 Keyword_COLLISION
+#define fn_422090 Keyword_ARMOR
+#define fn_4220b0 Keyword_PERCENTAGE_DECREASE_RATE
+#define fn_4220d0 Keyword_DAMAGE
+#define fn_4220f0 Keyword_DAMAGE_DECREASE_RATE
+#define fn_422110 Keyword_DRIFT
+#define fn_422130 Keyword_ACCEL
+#define fn_422190 Keyword_TARGET
+#define fn_422210 Keyword_T_0_to_T_15
+#define fn_422230 Keyword_ROCK_to_SITEMS
+#define fn_4222d0 Table4ff2c4_FindOrAddAndReadRecord
+#define fn_4225d0 Keyword_UNIT_POWER
+#define fn_422600 Keyword_UNIT
+#define fn_422640 Script_ReadQuotedNameOrNoUnit_422640
+#define fn_4226a0 Keyword_COMPOSITION
+#define fn_422720 Keyword_BASEDOOR
+#define fn_422790 Keyword_CAMPAIGN
+#define fn_422820 Keyword_SCENARIO
+#define fn_422880 Text_ReadIntFieldAndStoreWord8_422880
+#define fn_422900 Text_ReadQuotedField
+#define fn_422940 Text_ReadIntFieldIntoCurrent
+#define fn_422960 Keyword_MESSAGE
+#define fn_4229e0 Token_MapFile_CopyArg_4229e0
+#define fn_422a00 ObjE4_ReadToken_422a00
+#define fn_422a20 Keyword_MUSIC
+#define fn_422aa0 Keyword_AVI
+#define fn_422ae0 Keyword_KEY
+#define fn_422b10 Table4b3208_FindEntryByToken
+#define fn_422c50 Text_ReadNextToken
+#define fn_422cd0 Text_ReadIntField
+#define fn_422d80 Text_ReadQuotedString_422d80
+#define fn_422e00 Ai_ReadNextLine
+#define fn_422e70 Text_ForceNewlineAtCursor
+#define fn_422e90 Rec4fe4c0_CallTable6a5bb8LookupPerEntryCount_422e90
+#define fn_422f70 Nop_422f70
+#define fn_422f80 Char_IsDigitOrSign
+#define fn_422fa0 Text_IsSeparatorOrNul
+#define fn_422fd0 Text_SkipLeadingBlanksAndSemicolons
+#define fn_423000 Text_FindNextSeparator
+#define fn_423040 Table4fe4c0_FindRecordByWordId
+#define fn_423130 Terrain_FindIndex
+#define fn_423190 Table4fe4c0_FindIndexById
+#define fn_4231d0 Rec4fe4c0_FindSubIndexByWord
+#define fn_423210 Rec4fe4c0Sub_FindIndexByKey
+#define fn_423250 Rec4fe4c0_GetEntryWord6ByGameStateKeys
+#define fn_4232d0 g_4fe708_Get
+#define fn_4232f0 Obj_CallFn43b020OnField0x10IfNonNull_4232f0
+#define fn_423300 ArmyItem_SetDefenderTarget_423300
+#define Rec4273e0_MoveNode fn_4233e0
+#define fn_423400 Obj_SetField0x30FromPtr10Field0c_423400
+#define fn_4234c0 Table691968_RevalidateNodesHavingAllFlagBits_4234c0
+#define fn_423500 Node691968_CreateForOwner
+#define fn_423540 Obj_Unlink_423540
+#define fn_423550 Nop_423550
+#define fn_423560 Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560
+#define fn_423570 Ai_ResetAndLoadDefaults
+#define fn_423590 Ai_ClearStateAndLoadDefault
+#define fn_4235b0 Ai_FreeDataAfterEmptyCall43a3c0_4235b0
+#define fn_423600 Table_GetEntryByKind_423600
+#define fn_423650 Table_GetRecordPtrKind2_423650
+#define fn_423660 Table_GetRecordPtrKind0_423660
+#define fn_423670 Table_GetRecordPtrKind1_423670
+#define fn_423680 Table_GetRecordPtrByKindAndIndex
+#define fn_4236d0 ShowError
+#define fn_423710 Nop_423710
+#define fn_423720 Net_ClassifySlotSampleAverages_423720
+#define fn_4237f0 DDraw_FillBackSurfaceRects_4237f0
+#define fn_4238c0 Rects505348_Init_4238c0
+#define fn_423a20 Game_StaticInit
+#define fn_423a30 Game_ConstructStatic
+#define fn_423a40 Game_RegisterStaticDestructor
+#define fn_423a50 Game_DestroyStatic
+#define fn_423a60 Game_Construct
+#define fn_423b60 Game_ToggleField24
+#define fn_423b80 Game_ToggleField28
+#define fn_423ba0 Game_ToggleMute_423ba0
+#define fn_423bc0 Game_SetFlags
+#define fn_423be0 Game_ClearFlags
+#define fn_423c00 Game_GetFlags
+#define fn_423c10 GameState_RunHandler
+#define fn_423c40 Game_CallHandler14
+#define fn_423c50 Game_TickCountdown
+#define fn_423c60 Game_SetState
+#define fn_423d00 Game_GetState
+#define fn_423d10 Game_GetPrevState
+#define fn_423d20 GameState_Name
+#define fn_423d30 GameState_SetSubState
+#define fn_423ed0 GameState_GetSubState
+#define fn_423ee0 GameState_GetPrevSubState
+#define fn_423ef0 GameState_SubStateName
+#define fn_423f00 Game_CallHandler0c
+#define Nop_423f20 Game_Nop_423f20
+#define fn_423f20 Game_Nop_423f20
+#define fn_423f40 NullState_Enter
+#define fn_423f50 NullState_Leave
+#define fn_423f60 NullState_Handler0c
+#define fn_423f70 NullState_Frame
+#define fn_423f80 NullState_Handler14
+#define fn_423f90 InitState_Enter
+#define fn_423fa0 InitState_Leave
+#define fn_423fb0 InitState_Handler0c
+#define fn_423fc0 InitState_Frame
+#define fn_423fd0 InitState_Handler14
+#define fn_423fe0 PlayState_Enter
+#define fn_424080 PlayState_Leave
+#define fn_4240f0 PlayState_Handler0c
+#define fn_424100 PlayState_Frame
+#define fn_424150 PlayState_Input
+#define fn_4242c0 InitPlayState_Enter
+#define fn_424430 InitPlayState_Leave
+#define fn_424440 InitPlayState_Handler0c
+#define fn_424460 InitPlayState_Frame
+#define fn_424470 InitPlayState_Handler14
+#define fn_424480 Load_RunInitStagesWithProgress
+#define fn_424500 PlayState_FreeResources_424500
+#define fn_424540 ExitPlayState_Enter
+#define fn_424550 ExitPlayState_Leave
+#define fn_424560 ExitPlayState_Handler0c
+#define fn_424570 ExitPlayState_Frame
+#define fn_424580 ExitPlayState_Handler14
+#define fn_424590 GameState2_Enter_424590
+#define fn_4245d0 Game_ClearFlag200AndInstallHandlerTable_4245d0
+#define fn_4245f0 MovieState_Handler0c
+#define fn_424600 MovieState_Frame
+#define fn_424610 MovieState_Handler14
+#define fn_424620 Net_SendStringPacket
+#define fn_424680 Net_SendTextPacket
+#define fn_4246e0 Net_SendStringPacketToTarget
+#define fn_424740 Game_TryEnterSubStateFromList4fe4c0_424740
+#define fn_424870 Script_FireArmyWinsEvent_424870
+#define fn_424910 Game_InitStatsAndEvents_424910
+#define fn_424930 PlaySubState_DispatchStartupEvent_424930
+#define fn_424960 State69dbcc_FreeAll_424960
+#define fn_424970 Audio_StartOrStopFixedSound
+#define fn_424990 Audio_StartOrStopEntryOfTable4fe4c0
+#define fn_4249e0 Audio_StartOrStopSoundOfTable4fe4c0Entry
+#define fn_424ab0 PlayState_DrawFrame_424ab0
+#define fn_424af0 PlayState_UpdateFrame
+#define fn_424b80 PlayState_ScrollViewportAndRefreshWidgets_424b80
+#define fn_424bb0 Table4d8108_MuteActiveCategories
+#define fn_424c00 Audio_OpenAndDispatchPendingFlags
+#define fn_424c70 Game_UpdateInputDelay
+#define fn_424ce0 Net_InitPacketDescriptors
+#define fn_424e30 Net_DispatchQueuedMessage
+#define fn_424f80 Net_ShutdownSession
+#define fn_424fc0 Net_HandleSystemMessageByType
+#define fn_425200 wrap_CreateDialogParamA
+#define fn_425220 Net_SendPacketToPeers
+#define fn_425330 Net_AppendMsgToSendBuffer
+#define fn_425440 Net_DispatchPacketSubMessages
+#define fn_4254c0 Net_SendPacket1_4254c0
+#define fn_425500 Net_ApplyPlayerSlotFlagsMessage
+#define fn_425630 Obj4b4188_StoreSlotAndSendPacket_425630
+#define fn_4256c0 Game_EnterPlaySubState_4256c0
+#define fn_4256d0 Net_StorePlayerFlagAndSendWhenAllSet
+#define fn_425780 Net_SendPacket_SetSubState_425780
+#define fn_4257e0 Net_CountPlayersCallback_4257e0
+#define fn_425800 Net_EnumPlayersWithCallback
+#define fn_425830 Net_AddSlotEntry_425830
+#define fn_425910 Net_QuerySessionAndEnumPlayers
+#define fn_425980 Net_UpdateSessionDescAndSendTrackedPacket
+#define fn_425a10 Net_SnapshotPlayerInfoAndSend
+#define fn_425b50 Lobby_CheckAndPostMessage
+#define fn_425c30 NetMsg_StorePlayerSlotsFromMessage
+#define fn_425df0 Packet506b68_SendWithCode
+#define fn_425e50 SetNonLocalPlayerSlotFlagByMsgValue_425e50
+#define fn_425ec0 g_507ac0_SetAndSendPacketIfNet_425ec0
+#define fn_425ef0 Net_HandleSlotMsgAsHost_425ef0
+#define fn_425f30 Net_StoreMsgValuesInTable674268Entry
+#define fn_425f80 Net_PostMessage46cToWindow_425f80
+#define fn_426090 Net_InitGlobalAndRegisterAtexit_426090
+#define fn_4260a0 Net_InitGlobal_4260a0
+#define fn_4260b0 Net_Atexit_4260b0
+#define fn_4260c0 Net_ResetAndCloseKey
+#define fn_4260d0 Net_Init
+#define fn_426290 Net_CloseDirectPlay
+#define fn_4262b0 Net_CreateDirectPlay
+#define fn_426310 Net_CreateDirectPlayLobby
+#define fn_426340 Net_CreatePlayerAndRegister
+#define fn_426430 Net_CreateSession_426430
+#define fn_4264c0 Net_HasDirectPlayInterface
+#define fn_4264e0 Net_DestroyPlayerAndClearId
+#define fn_426520 Net_EnumPlayers
+#define fn_426560 Net_EnumSessions_426560
+#define fn_4265e0 NetConnection_EnumConnections_4265e0
+#define fn_426630 Obj4b4188_QueryIntoGrowableBuffer
+#define fn_4266c0 Net_SetSessionDesc
+#define fn_4266f0 Net_GetCapsAndSetPacketLimits_4266f0
+#define fn_426770 Net_OpenSessionJoin
+#define fn_426830 Net_ReceiveTracked
+#define fn_426990 Net_Reset
+#define fn_426ae0 Net_SendTracked
+#define NetConnection_HasDirectPlay_426c10 fn_426c10
+#define fn_426c20 Obj_FreeBufferAndReleaseInterface
+#define fn_426c70 Net_ConnectFromLobby
+#define fn_426ee0 Obj4b4188_SetField2a8To1_426ee0
+#define fn_426ef0 GetObj4b4188Field2a8_426ef0
+#define fn_426f00 Net_ResetConnection_426f00
+#define fn_426f20 Obj4b4188_FindNonLocalPlayerSlot
+#define fn_426f60 Obj4b4188_GetArray218Entry_426f60
+#define fn_426f90 Obj4b4188_GetArray218Entry
+#define fn_426fb0 Obj4b4188_FindIndexInArray218
+#define fn_426fe0 Obj4b4188_SetSlots_426fe0
+#define fn_427050 Obj_FindNonLocalPlayerSlot_427050
+#define fn_427060 Obj_GetField240ByIndex_427060
+#define fn_427080 Obj4b4188_LookupValueById
+#define fn_4270d0 Obj4b4188_FindNonLocalPlayerSlot_Forward_4270d0
+#define fn_4270e0 Obj4b4188_LookupByKey
+#define fn_427140 Obj4b4188_RemapIdPlayerBitsViaArray218
+#define fn_427180 Obj4b4188_RemapIdPlayerBitsViaGetValue
+#define fn_4271c0 ArmyColor_Name
+#define fn_4271e0 Obj4b4188_ResetTimers_4271e0
+#define thunk_GetTickCount_427260 fn_427260_GetTickCount
+#define fn_427260 fn_427260_GetTickCount
+#define fn_427270 Timing_UpdateTickStats
+#define fn_4272f0 Timing_RatePerSecondFromTickRing
+#define fn_427370 Timing_EventsPerSecondFromOldestTick
+#define fn_4273b0 FrameTimes_CalcFramesPerSecondFromRing_4273b0
+#define fn_4273e0 Obj4b4188_CountZeroSlots
+#define fn_427410 NetConnection_GetSlotStatus_427410
+#define fn_427470 StoreOneInDwordArrayAt4ByIndex_427470
+#define fn_427480 ClearDwordAtIndexFrom4_427480
+#define NetConnection_GetRegKey_427490 fn_427490
+#define fn_4274a0 SetField2ec_4274a0
+#define fn_4274c0 Table4b4188_RemoveEntryAndShiftDown
+#define fn_427630 RemovePlayer_427630
+#define fn_427780 NetConnection_NoFlaggedSlot_427780
+#define fn_4277d0 AllValidSlotsHaveFlag2bc_4277d0
+#define fn_427820 Obj_GetArmyDwordByOwnerBits_427820
+#define fn_427860 RegSetValueExA_Succeeded_427860
+#define fn_427890 RegSetValueExA_Succeeded
+#define fn_4278c0 CheckRegValue
+#define fn_4278f0 StaticInit_4278f0
+#define fn_427900 ReturnAddrOf_g_507e18_427900
+#define fn_427910 RegisterAtexit_427910
+#define fn_427920 Forward_fn_427940_WithG_507e18_427920
+#define fn_427930 ReturnArg_Ecx_427930
+#define fn_427950 Obj507e18_SetField0
+#define fn_427960 DDraw_PageLockOffscreenSurface
+#define fn_4279c0 Display_Flip
+#define fn_427ab0 ObjId_Pack
+#define fn_427af0 PackedId_Unpack4Fields_427af0
+#define fn_427b40 Obj_GetField0cOfPtr10_OrZero_427b40
+#define fn_427b50 Obj_Kind2SlotsMaxOrTable50504eShort_427b50
+#define fn_427b80 ObjId_Lookup
+#define fn_427c20 ObjId_LookupMemberAddr
+#define fn_427c70 ObjId_ApproxDistanceDifference
+#define fn_427d10 ArmyOfId_GetField0Plus1_427d10
+#define ObjE4_GetFieldBA_427d20 fn_427d20
+#define fn_427d30 Obj416430_GetRequestedSpeed_427d30
+#define fn_427d40 Obj416430_GetField0xbe_427d40
+#define fn_427d50 CalcAngleDeltaFlags_427d50
+#define fn_427dd0 Obj_TargetAimTurn_427dd0
+#define fn_427f30 Army_GetRecordField74ById
+#define fn_427f50 Obj_AdjustFieldBc_427f50
+#define fn_427f60 Forward_Obj_UpdateSpeedWordB8ByMode_427f60
+#define fn_427f70 Call415840WithShortAt8_427f70
+#define fn_427f80 a_5042c4_Get_427f80
+#define fn_427f90 Item_FormatName
+#define fn_427fd0 CSpriteCatalog_CreateObject
+#define fn_428030 CSpriteCatalog_GetRuntimeClass
+#define fn_428040 CSpriteCatalog_RegisterClass_428040
+#define fn_428050 CSpriteCatalog_RegisterClass
+#define fn_428060 CSpriteCatalog_ArchiveReadPtr
+#define fn_428080 CSpriteCatalog_428080
+#define fn_428100 CSpriteCatalog_428100
+#define fn_428120 Obj4a0c08_ScalarDeletingDestructor
+#define fn_428140 thunk_CObArray_Destructor_428140
+#define fn_428150 CSpriteCatalog_428150
+#define fn_428200 Obj_DeleteAllInObArray1c
+#define fn_428240 SpriteCatalog_SetFlags
+#define fn_428250 CSpriteCatalog_428250
+#define fn_428360 CSpriteCatalog_428360
+#define fn_428550 CSpriteCatalog_ReleaseImages
+#define fn_428580 CSpriteCatalog_SetupSlotsFromTable_428580
+#define fn_428900 CSpriteCatalog_428900
+#define fn_428950 Globals507eec_Clear
+#define fn_428970 CSpriteSequence_CreateObject
+#define fn_4289d0 CSpriteSequence_GetRuntimeClass
+#define fn_4289e0 CSpriteSequence_RegisterClass_4289e0
+#define fn_4289f0 CSpriteSequence_RegisterClass
+#define fn_428a00 CSpriteSequence_ArchiveReadPtr
+#define fn_428a20 CSpriteSequence_428a20
+#define fn_428ad0 CSpriteSequence_428ad0
+#define fn_428af0 thunk_CPtrArray_Destructor_428af0
+#define fn_428b00 Obj4a0c38_ScalarDeletingDestructor
+#define fn_428b20 CSpriteSequence_428b20
+#define fn_428c30 CSpriteSequence_428c30
+#define fn_428fe0 CSpriteSequenceMember_Destructor
+#define fn_429040 DwordArray_Serialize
+#define fn_4291d0 CSpriteSequenceMember_ScalarDeletingDestructor
+#define fn_4291f0 Mem_ZeroDwords
+#define fn_429210 CArchive_ReadDword_429210
+#define fn_429250 LoadAxsFile
+#define fn_4293e0 SpriteCatalog_Release
+#define fn_4293f0 CSpriteCatalog_SetupSlotsFromTable_Forward_4293f0
+#define fn_429400 Table429400_ResolveMissingValuesFromSource
+#define fn_4294c0 AnimSeq_DeleteAll
+#define fn_429520 thunk_AfxTryCleanup_429520
+#define fn_429530 Forward_fn_429540_429530
+#define fn_429540 Get_g_4e3aa4_Then_Set_g_507f00_429540
+#define fn_429550 thunk_DebugBreak
+#define fn_429560 Reset_429560
+#define fn_4295c0 ReturnConst_0_4295c0
+#define fn_4295d0 GameState_IfSubState1Every0x4a_4295d0
+#define fn_429640 Army_ResetField0x0ec_429640
+#define fn_4296f0 Obj_AllocField0xe0IfNeededAndCall4300c0_4296f0
+#define fn_429740 Forward_Obj4490d0_UpdateTargetAngle_IfWordField0x1cNonzero_429740
+#define fn_429750 Map_ZeroIfAny3x3BlockPasses_429750
+#define fn_429790 Map_AnyCellIn3x3BlockPasses
+#define fn_429880 PlayState_RunNessieTempleScriptedEventsPerFrame_429880
+#define fn_42a1c0 Rec4e30ec_FindPosition_42a1c0
+#define fn_42a230 Map_IsCellAtLeast0fOrVehicleBlocked
+#define fn_42a260 Grid_CellBlockedTest_42a260
+#define fn_42a300 Map_CellCrossProduct
+#define fn_42a360 Map_TraceCellLine_42a360
+#define fn_42a650 Grid_TraceLineCells
+#define fn_42a7d0 Grid_IsIndexInEdgeMargin
+#define fn_42a820 Map_SetBitsFromStepCounts_42a820
+#define fn_42a880 Map_SetBitsFromEightDirectionStepCounts
+#define fn_42a970 Map_Table4e3554AtLeast15AndTable608434HighNibbleClear_42a970
+#define fn_42a990 Map_CountStepsLeftUntilCellTest
+#define fn_42a9c0 Map_CountStepsRightUntilCellTest
+#define fn_42a9f0 Map_CountStepsDownUntilCellTest
+#define fn_42aa30 Map_CountStepsUpUntilCellTest
+#define fn_42aa70 Map_CountStepsUpLeftUntilCellTest
+#define fn_42aac0 Map_CountStepsUpRightUntilCellTest
+#define fn_42ab10 Map_CountStepsDownLeftUntilCellTest
+#define fn_42ab50 Map_CountStepsDownRightUntilCellTest
+#define fn_42ab90 Map_AllocCellBuffers
+#define fn_42abd0 Map_AllocFourZeroedCellBuffers
+#define fn_42aca0 Map_InitCellGridState
+#define fn_42acd0 Map_InitNeighbourOffsetTables
+#define fn_42ae10 Map_FillBorderMarginCellsWith7f
+#define fn_42ae70 Map_MarkBorderBitsAndAdd0x0fToTable4e3554Neighbours_42ae70
+#define fn_42b040 Map_ClearFlagsAndFreeBuffers
+#define fn_42b0d0 Path_BuildPoints_42b0d0
+#define fn_42b2a0 Map_TraceCellPath_42b2a0
+#define fn_42b3c0 Map_BestCellPath_42b3c0
+#define fn_42b600 Path_FillCellCenterPoints_42b600
+#define fn_42b670 RemoveEqualStepRun_42b670
+#define fn_42b710 Grid_ReturnSelfIfUnblocked_42b710
+#define fn_42b730 Map60c2e4_SetIfBuffersAllocated
+#define fn_42b750 Map_FindCellList_42b750
+#define fn_42b890 Map_IsCellInBorderOrRejectedByCallback
+#define fn_42b8f0 Set_g_60c2e0_Clear_g_60c2e4_ThenForward_Map60c2e4_SetIfBuffersAllocated_WithEcx0_42b8f0
+#define fn_42b910 Map_ApproxDistanceCells
+#define fn_42b970 Map_FindCellChain_42b970
+#define fn_42bb10 Map_UpdateCellNeighbors_42bb10
+#define fn_42c170 Map_WriteEntry507f80ForCell_42c170
+#define fn_42c330 Grid608434_SetBit_42c330
+#define fn_42c370 Set6083d0AndMask608438ByFlags_42c370
+#define fn_42c3f0 Grid_IsIndexInMargin_42c3f0
+#define fn_42c4a0 Map_TraceCellLine
+#define fn_42c790 Grid608424_OrBitIntoIndexAnd8Neighbours
+#define fn_42c880 Map608424_UpdateCellAndNeighbours
+#define fn_42c910 Map608424_SetCellToOrOfNineNeighbourhoodValues
+#define fn_42c9c0 Grid_MaskOfSlotsWithMatchingObjectsAtCell
+#define fn_42ca40 Nop_Ret4_42ca40
+#define fn_42ca50 Map_AreCellsAdjacent
+#define fn_42cab0 ObjE4_CheckPositionLimits_42cab0
+#define fn_42cb80 Flag_PowerOfTwoToIndex
+#define fn_42cc00 ObjList_CompareDrawOrder
+#define fn_42cc70 ObjList_InsertSortedByDrawOrder
+#define fn_42ccf0 Obj_InsertIntoCellsByDrawOrder_42ccf0
+#define fn_42ce30 ObjList_ReorderNodeByDrawOrder_42ce30
+#define fn_42cf60 DList_UnlinkNode
+#define fn_42cfa0 ObjE4_RelinkGridCellsIfMoved_42cfa0
+#define fn_42d2e0 CreateObject
+#define fn_42d420 Obj_ReleaseEntryArrayAndFree_42d420
+#define fn_42d4e0 ObjE4_ForceRelinkGridCells_42d4e0
+#define fn_42d530 ObjE4_42d530
+#define Viewport_RedrawAndBltFastSurface_42d610 Viewport_Update_42d610
+#define fn_42d610 Viewport_Update_42d610
+#define fn_42d710 Viewport_BltFastTiles_42d710
+#define fn_42dba0 Tiles_DrawVisible
+#define fn_42e380 Rects60da6c_RedrawIntersecting
+#define fn_42e3d0 Nop_42e3d0
+#define fn_42e3e0 Viewport_RedrawRect_42e3e0
+#define fn_42e460 DDraw_WithLockedBackSurface_42e460
+#define fn_42e4b0 Viewport_ScrollRedraw_42e4b0
+#define fn_42e670 ObjList60c2f8_InsertSorted
+#define fn_42e950 Grid_DrawObjectsInRectSorted
+#define fn_42ea80 DrawObjectsInRectSorted_42ea80
+#define fn_42ebc0 Gfx_LockSurface4e2e5c
+#define fn_42ec60 Gfx_UnlockSurface4e2e5c
+#define fn_42ec80 UnlockSurface_42ec80
+#define fn_42ecc0 Gfx_DrawSpriteByKind
+#define fn_42eef0 Obj_DrawSpriteByKindClippedToRect
+#define fn_42ef80 Image_Draw
+#define fn_42f120 Obj_DrawImageClippedToRect
+#define fn_42f1d0 Grid_ResizeAndClearCells
+#define fn_42f250 Array2d_ZeroEntriesFreeAndReset
+#define fn_42f2a0 List60da68_Reset
+#define fn_42f2c0 List60da68_AppendRecord
+#define fn_42f350 List60da68_IntersectRect_42f350
+#define fn_42f7d0 BitImage_AnySetBitInClippedRect_42f7d0
+#define fn_42fa60 Mask_TestBitAtPoint
+#define fn_42faf0 Grid_ObjectHitTestPoint
+#define fn_42fc20 Grid_ChainHitsInCellAtPoint
+#define fn_42fca0 Grid_CollectHitsAtPoint
+#define fn_42fce0 Grid_ChainHitsAtPoint_42fce0
+#define fn_42fd20 Rect_Intersects_42fd20
+#define fn_42fd40 Grid_FindOverlapsInRect_42fd40
+#define fn_42ff20 Grids_FindOverlapsInRectAllThree_42ff20
+#define fn_42ff50 Map_ApproxDistanceBetweenPoints
+#define fn_42ffa0 Point_SnapToCellCenter
+#define fn_42ffd0 Grid_CellIndexToCenterXY
+#define fn_430010 Map_CellIndexIfTable608434Bit8Set_430010
+#define fn_430040 Obj_AllocField0xe0Rec1e4AndInit_430040
+#define fn_4300c0 Obj416430_AimTrace_4300c0
+#define fn_430140 Obj416430_FollowPath_430140
+#define fn_4306b0 Forward_Forward_Obj_UpdateSpeedWordB8ByMode_WithEdx0x51_4306b0
+#define fn_4306c0 Obj_Call427f60WithCode3_4306c0
+#define fn_4306d0 Obj_Call427f60WithCode51IfB8GreaterThanB4Else4
+#define fn_430700 Obj_IsDistanceWithinSlotMax_430700
+#define fn_430780 Obj416430_RunRecoveryStages_430780
+#define fn_4308c0 Map_FindCell_4308c0
+#define fn_430910 Map_KeepBestCellByDistanceScore_430910
+#define fn_430970 Obj_SetField0x100Minus2DispatchEvent_430970
+#define fn_4309c0 Obj_TargetAimTrace_4309c0
+#define fn_430b80 Obj4490d0_UpdateTargetAngle_430b80
+#define fn_430bb0 Obj4490d0_ChooseMoveActionTowardDest_430bb0
+#define fn_431030 Obj_IsDistanceWithinSlotMaxB_431030
+#define fn_4310b0 ObjHead_FindNearRec_4310b0
+#define fn_431170 Obj4490d0_ChooseActionByDistanceToPoint_431170
+#define fn_431220 Weapon_SetTargetAngle_431220
+#define fn_431320 Obj_TurnAngleBySideTest_431320
+#define fn_431400 Obj4490d0_ArmyUnit_431400
+#define fn_431420 Obj4490d0_ForEachNearVehicle_431420
+#define fn_4315f0 Rec4e30ec_SetField76_4315f0
+#define fn_431750 Obj4490d0_DecrementField1c_431750
+#define fn_431850 Nop_Ret16_431850
+#define fn_431860 Obj_DecrementField1CClampedAndDispatch_431860
+#define fn_4318d0 Rec4e30ec_SubtractField1cAndMsg_4318d0
+#define fn_431aa0 Rec4e30ec_SubField1cSetField76_431aa0
+#define fn_431b30 Grid_ProcessHits_431b30
+#define fn_431c00 Obj4490d0_FindCellInRings_431c00
+#define fn_431c80 Obj_ApplyDamage_431c80
+#define fn_431e70 Obj_SubtractFromField1cClamped_431e70
+#define fn_431f60 ObjKind_Dispatch3Args_431f60
+#define fn_432010 LinkedRing_CheckFlags70_432010
+#define fn_432050 Obj_DoubleValueIfInAngleRange_432050
+#define fn_4320b0 Obj_Dispatch44f080_Type4_IfArgsMatch
+#define fn_4320e0 Obj_Dispatch44f080_Type3
+#define fn_432100 Rec4e30ec_ApplyDamageToSelectorGroup_432100
+#define fn_432180 Rec4e30ec_PlayBufferByTable4b45b0Entry_432180
+#define fn_432200 Guid_ToBracedWideString
+#define fn_432270 Guid_IsEqual
+#define fn_4322a0 Str_HexDigitValue
+#define fn_4322e0 Guid_ParseHexBytes
+#define fn_432360 Guid_ParseBracedString
+#define fn_432410 wrap_WideCharToMultiByte
+#define fn_432430 wrap_MultiByteToWideChar
+#define fn_432450 GetRandomInRange_432450
+#define fn_432470 Rand_DoubleInRange
+#define fn_4324a0 Math_ApproxDistanceShortPoints
+#define fn_4324d0 wrap_RegSetValueExA_4324d0
+#define fn_4324f0 wrap_RegSetValueExA_4324f0
+#define fn_432510 wrap_RegQueryValueExA
+#define fn_432530 File_ScanToDword
+#define fn_432610 File_FindChunk
+#define fn_4326e0 File_ReadClampedBlock
+#define fn_432750 Net_CreateMutex
+#define fn_432790 NetQueue_GetCount_432790
+#define fn_4327a0 Net_QueueAppend_4327a0
+#define fn_4327e0 Obj_GetField4Field14OrZero_4327e0
+#define fn_4327f0 Net_Queue_PopHead
+#define fn_432830 Net_LockedList_InsertSorted
+#define fn_4328e0 Net_MoveAllToQueue6101d0
+#define fn_432910 Net_SetOrClearNodeFlagsById
+#define fn_432990 Net_Queue_CopyNodeDataById
+#define fn_432a00 NodeList_TakeNodeMatchingMask67b480
+#define fn_432a80 MutexList_Walk_432a80
+#define fn_432ab0 MutexList_RemoveNode
+#define fn_432b40 thunk_GetTickCount_432b40
+#define fn_432b50 GetTickCount_Add_432b50
+#define fn_432b60 Net_ReceiveMsg_432b60
+#define fn_433180 Net_ReceiveThread
+#define fn_4332b0 Net_StopReceiveThread
+#define fn_433360 Handle_Close
+#define fn_433390 Net_StartReceiveThread
+#define fn_4334a0 Net_SendPacket_4334a0
+#define fn_4337d0 Obj_SetGlobalFlagIfMatch_4337d0
+#define fn_4337f0 Net_ProcessQueue
+#define fn_433860 Buf_XorChecksumDwords
+#define fn_433880 LoadAndFormatString
+#define fn_4338e0 wrap_PostMessageA_4338e0
+#define fn_433900 Net_ResetTable674268Entry
+#define fn_433990 Table674268_AddEntry
+#define fn_433af0 Net_FindEntryInTable674268ByFirstDword
+#define fn_433b10 Table674268_FindEntryByLocalId
+#define fn_433b40 Net_RemovePlayer
+#define fn_433c80 Net_LookupEntryValueByFirstDword
+#define fn_433c90 Net_GetTable674268EntryDword18
+#define fn_433ca0 Obj433ca0_ResetFields
+#define fn_433da0 Table674268_ResetActiveEntries_433da0
+#define fn_433df0 Net_AllowIdAfterInterval
+#define fn_433ee0 Net_RemoveRecordByKey
+#define fn_433f70 Samples32_Push
+#define fn_433fa0 Samples32_Average
+#define fn_433fd0 Net_AverageEntry674268Samples
+#define fn_434000 Random_DiscardDraws100MinusEdx_434000
+#define fn_434040 Net_SendDueQueueEntries
+#define fn_434100 Net_SendPendingQueueToPeers
+#define fn_434260 FormatStringAndSetState3Once_434260
+#define fn_434290 SetDwordAt0x420IndexedMod0x78To1_434290
+#define fn_4342b0 ClearDwordAt0x420IndexedMod0x78_4342b0
+#define fn_4342d0 Obj_SetField420IndexedMod78To2_4342d0
+#define fn_4342f0 Net_SetOneAndReturnQuotient_4342f0
+#define fn_434310 ClearDwordAt0x600IndexedMod0x78_434310
+#define fn_434330 SetDwordAt0x600IndexedMod0x78To2_434330
+#define fn_434350 NetMsg_SendSubtype0
+#define fn_434400 NetMsg_SendType10Subtype11
+#define fn_434450 NetMsg_SendSubtype1
+#define fn_4344c0 NetMsg_SendSubtype2
+#define fn_434500 NetMsg_SendSubtype13h
+#define fn_434540 NetMsg_DispatchOnSubtypeWord
+#define fn_4345c0 NetMsg_HandleItemDeploy_4345c0
+#define fn_434640 NetMsg_RecvSubtype2
+#define fn_434660 NetMsg_RecvSubtype13h
+#define fn_434680 NetMsg_RecvSubtype11h
+#define fn_4346e0 NetMsg_DispatchOnKindBits
+#define fn_434870 Nop_434870
+#define fn_434880 Nop_434880
+#define fn_434890 Nop_434890
+#define fn_4348a0 Explosions_Init
+#define fn_434900 ReleaseSpriteCatalog_434900
+#define fn_434930 ObjE4Table67b498_ClearAndCreateAll_434930
+#define fn_434970 Table67b498_FreeAllEntryBuffers
+#define fn_4349a0 Nop_4349a0
+#define fn_4349b0 Obj67b498Pool_InitNextRingSlot
+#define fn_434a40 Noop_434a40
+#define fn_434a50 ObjE4Array67b498_UpdateActiveEntries
+#define fn_434a90 ObjE4_434a90
+#define fn_434af0 ObjList_Dispatch3ArgsToAllExcept
+#define fn_434b90 Obj_PlaySoundWithZeroArg_434b90
+#define fn_434be0 Obj_PlaySound_434be0
+#define fn_4351e0 ArmyItem_AllocObjE4AtField68
+#define fn_435220 ArmyItem_FreeObjE4AtField68
+#define fn_435250 Army_InitNextObjE4_435250
+#define fn_435750 Army_SetNextEntryAndAdvanceIndex_435750
+#define fn_435990 Display_SetPixelIfInRect4e2fd4
+#define fn_435a10 ObjE4_CollectHitsAtPoint_435a10
+#define fn_435c80 Obj_CheckHitHeight_435c80
+#define fn_435dc0 TileGrid_GetCellValuePlusMaxObjValueAtPoint
+#define fn_435e20 Rec435220_AdvanceByDeltaMsAndCollide_435e20
+#define fn_4366e0 Rec435220_SetPosAndPlaySound_4366e0
+#define fn_4367c0 CheckGridHits_4367c0
+#define fn_4368f0 Sprite_AnimateAndMove_4368f0
+#define fn_436e50 Army_UpdateRec435220EntriesByKind_436e50
+#define fn_436ee0 Obj_SetField0x84_436ee0
+#define fn_436ef0 EncodeDeltaBytes_436ef0
+#define fn_4370c0 ArmyItem_4370c0
+#define fn_437110 Net_SendMsgType0xc
+#define fn_437150 Net_SendMsgType1
+#define fn_4371b0 Net_SendMsgType0xf
+#define fn_4371e0 Net_SendMsgType0x10
+#define fn_437210 Msg_HandleTypes1_0xF_0x10_437210
+#define fn_4372f0 Deploy_4372f0
+#define fn_437320 ArmyItem_DeployUnit_437320
+#define fn_437390 Obj437390_DeployRecordById
+#define fn_4373c0 ArmyItem_4373c0
+#define fn_437440 Army_ForEachEntryInSizedBlock_437440
+#define fn_437480 Army_ParseFlaggedEntry_437480
+#define fn_4375a0 Net_SendMsgType6
+#define fn_437610 Net_SendMsgType7
+#define fn_437640 Net_AppendMsgType0x14Array218Entry_437640
+#define fn_437680 Rec4e30ec_ApplyDamageFromMsg_437680
+#define fn_4376d0 FindRecordThenDispatchOnShort2_4376d0
+#define fn_437720 Rec4e30ec_IfF68Is9AndF6aIs11ClearPosElse41ef00_437720
+#define fn_437740 Rec4e30ec_SetPositionFromMsg_437740
+#define fn_4377c0 Obj4377c0_ResetOrGetWaypoint_4377c0
+#define fn_4378f0 Obj4377c0_GetWaypoint_4378f0
+#define fn_437b20 Queue_RemoveFirstDwordShiftDown
+#define fn_437b50 SetThis4To1ThisCFromG4e3aa4This10To0_437b50
+#define fn_437b70 Obj_DrawClippedPathLines
+#define fn_437c80 SetPoint16IfDifferent_437c80
+#define fn_437cb0 Obj_IsCellCrossProductNonNeg_437cb0
+#define fn_437dd0 Point16_AreEqual
+#define fn_437e00 Obj4377c0_SkipVisibleWaypoints_437e00
+#define fn_437fd0 Grid_TraceCellLine
+#define fn_438120 Net_AppendMsgType0xa_438120
+#define fn_438180 Obj_PlaySoundFromMsgFields_438180
+#define fn_4381b0 Msg_PlaySoundFromFieldsIfValue6_4381b0
+#define fn_438210 Obj_SetPositionAndCreateNode691968
+#define fn_438260 Obj_SetAngle8TowardLinkTargetIfInRange_438260
+#define fn_4382e0 ArmyItem_SetWordField0x8_4382e0
+#define fn_4382f0 Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0
+#define fn_4384a0 ObjId_FindRecord
+#define fn_438500 Net_SendMsgType2
+#define fn_438550 ObjId_RemapIdFindRecord_438550
+#define fn_438580 NetMsg_FindRecordAndDispatch_438580
+#define fn_4385b0 Palette_FormatBmpName
+#define fn_4385d0 Obj4385d0_AllocBuildEntryList
+#define fn_438960 Image_LoadCentered
+#define fn_438a90 Obj691960_ReleaseImage_438a90
+#define fn_438ac0 Obj691960_ReleaseImageAndFree
+#define fn_438b00 BackSurface_FillRect_438b00
+#define fn_438b40 Obj_PlotTimedRecordsOnLockedBackSurface
+#define fn_438d30 Gfx_PlotRecordPixelPattern
+#define fn_438fa0 Obj_CallBltToPrimaryWithField5e_438fa0
+#define fn_438fc0 Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0
+#define fn_438ff0 Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0
+#define fn_439020 FloatMinusS5cDivF4cPlusG4e2ff4_439020
+#define fn_439050 FloatMinusS5eDivF50PlusG4e2ff8_439050
+#define fn_439080 Obj691960_UpdateEntryFlags_439080
+#define fn_4393f0 Point_ConvertToShortsInMapBounds_4393f0
+#define fn_439470 Obj691960_ClearEntriesForArmy
+#define fn_4394e0 Obj691960_AddEntryIfAbsent
+#define fn_439570 BlitAndTextSound_439570
+#define fn_4395b0 Obj4395b0_Create
+#define fn_439660 Obj4395b0_SetIndex_439660
+#define fn_439680 Obj4395b0_Free
+#define fn_4396c0 Obj4395b0_SetPointAndDir_4396c0
+#define fn_4396e0 Obj_CallObjE4SetFieldA0ThenStoreField0C_4396e0
+#define fn_439700 Obj_RateLimitedTargetCheck_439700
+#define fn_439800 Obj_CollectHitsAndVisitSurroundingCells_439800
+#define fn_4398d0 Obj_ClearBit30OrCall439970After6000ms_4398d0
+#define fn_439970 Obj_Call446390ThenPlaySound8b_439970
+#define fn_4399d0 Obj_VisitSurroundingCells
+#define fn_439bb0 Obj_ClearHit_439bb0
+#define fn_439c50 Obj4395b0_SetAction_439c50
+#define fn_439f10 Table4b83b0_GetEntryWord2OrOneForCodes15To20_439f10
+#define fn_439f40 Obj4395b0_Code14OrSeq_439f40
+#define fn_439fa0 Obj43b480_ComputeAndStorePos_439fa0
+#define fn_43a0f0 Table4b83b0_GetEntryPtr
+#define fn_43a140 Obj4395b0_GetTable4b83b0Entry8_43a140
+#define fn_43a160 Forward_Obj4395b0_GetTable4b83b0Entry8_43a160
+#define fn_43a170 ObjId_ResolveByTypeNibble
+#define fn_43a190 Obj_ClearByte26AndClearCC_43a190
+#define fn_43a1b0 Obj_ClearByte26_UpdateIfBits22to25Eq5Else447c30
+#define fn_43a1d0 Fire_ProcessOrStoreTargetRange_43a1d0
+#define fn_43a220 Fire_ProcessOrStoreTargetRange_43a220
+#define fn_43a270 Code_Map0B0C0DAtLeastArg2_43a270
+#define fn_43a290 Obj_IsField14In8To10_43a290
+#define fn_43a2b0 Code_Map0B0C0D
+#define fn_43a2e0 Obj_GetPtr1cField10_43a2e0
+#define fn_43a2f0 Obj_Mod256ArgIfIdIn13_31to35_3f_40_43a2f0
+#define fn_43a360 Grid691a00_Init
+#define fn_43a3c0 Nop_43a3c0
+#define fn_43a3d0 Lists691968_FreeAllNodesThenTable691a00
+#define fn_43a420 List691968_AllocAndLinkNodeForObj
+#define fn_43a4c0 Grid691a00_AllocCells
+#define fn_43a550 Table691a00_FreeAllNodeListsAndTable
+#define fn_43a5c0 Grid691a00_AppendNodeToCellList
+#define fn_43a640 ListTable691a00_MoveNode
+#define fn_43a720 RemoveNodeFromTargetList_43a720
+#define fn_43a770 Obj_FindCandidateInOffsetCells_43a770
+#define fn_43a7d0 Obj_FindCandidateInTable691a00_43a7d0
+#define fn_43a970 Obj_HasNonzeroField1cAndIndexEntryAndArmyDwordNot1_43a970
+#define fn_43a9b0 Obj_RevalidateField14AndSetField10_43a9b0
+#define fn_43aa10 Obj_SetField10AndAppendToList_43aa10
+#define fn_43aa60 List691968_UnlinkObjAndFree
+#define fn_43ab60 Lists691968_TickDownByte138
+#define fn_43ab90 DList_UnlinkAndFreeNode
+#define fn_43abd0 List_FindNodeByDataDword
+#define fn_43ac10 Grid6919f8_FindCellListNodeForObj
+#define fn_43ac70 Grid6919f8_ObjPointToCellIndex
+#define fn_43aca0 Grid6919f8_PointToCellIndex
+#define fn_43ad20 ScaledSqOverApproxDist_43ad20
+#define fn_43ae10 Obj_SetCandidateIfNone_43ae10
+#define fn_43ae40 Obj_LoadRecordPairByKind_43ae40
+#define fn_43aec0 Obj_ListContainsPtr
+#define fn_43af00 Table691980_ContainsEntryWithSameDataDword
+#define fn_43af40 Grid691a00_CellHasNodeWithSameKey
+#define fn_43af90 Obj_GetField0xcPtr4OrG4e3aa4_43af90
+#define fn_43afa0 Obj_GetDwordAtField0xcPtrPlus4_43afa0
+#define fn_43afb0 Obj43b480_GetWordField0x8OfField0xc_IfField0x4In1To6_43afb0
+#define fn_43afe0 Obj_GetField0cOfPtr10_OrZero
+#define fn_43b000 GetDword10IfNonNull_43b000
+#define fn_43b020 Obj43b480_JumpTableOnField0x4_43b020
+#define fn_43b060 Obj_ApproxDistanceShortPoints_43b060
+#define fn_43b0a0 Obj_GetField0x010OrG4e3aa4_43b0a0
+#define fn_43b0c0 Grid6919f8_CollectInBoundsOffsetCells
+#define fn_43b110 Obj_SetOrClearFlagBitsField8
+#define fn_43b130 Obj_HasAllFlagBits
+#define fn_43b190 Map_CellIndexFromPixelCoords
+#define fn_43b1b0 Map_ColorFillSquareAtCell
+#define fn_43b220 DDraw_FillWhiteMarkerAtPoint
+#define fn_43b270 DrawBoxAtPoint_43b270
+#define fn_43b2c0 Table4e3564_IsByteAtLeast696840
+#define fn_43b2e0 Obj_CheckDistanceBandThenTraceLine
+#define fn_43b430 Buf6968ac_AllocZeroed
+#define fn_43b480 Obj43b480_InitObj43b480_43b480
+#define fn_43b4f0 ObjHead_Init_43b4f0
+#define fn_43b550 Obj43b480_InitSpriteAtPointWithDir_43b550
+#define fn_43b5f0 Obj_AppendToArray0B8CountDC_43b5f0
+#define fn_43b660 ArmyItem_43b660
+#define fn_43b6c0 ArmyItem_43b6c0
+#define ArmyItem_UpdateFollowTargets_43b710 ArmyItem_Update_43b710
+#define fn_43b710 ArmyItem_Update_43b710
+#define fn_43b780 Obj_GetId_43b780
+#define fn_43b790 ArmyItem_Clear278AndUpdateFollowTargetsOfOthers_43b790
+#define fn_43b810 ArmyItem_ClearObj43b480_43b810
+#define fn_43b8a0 Obj43b480_SetModeFromCellCrossProductOrField8_43b8a0
+#define fn_43b9b0 Round_ThisDownToShiftIfPointsFar_43b9b0
+#define fn_43b9f0 Armies_SetField2b4OnItemsNearPoint
+#define fn_43baf0 ArmyItem_43baf0
+#define fn_43bb30 Obj43b480_UpdateMode_43bb30
+#define fn_43bdd0 Obj43b480_ClearField2b4AfterTimeoutElseSetMode_43bdd0
+#define fn_43be10 Obj43b480_ForEachNearVehicle_43be10
+#define fn_43c0b0 ArmyItem_43c0b0
+#define fn_43c150 Obj43b480_FireWeaponFromSpritePoint_43c150
+#define fn_43c280 Obj_StoreFireRangeAndAngleToTarget_43c280
+#define fn_43c300 Obj43b480_GetPosWithFrameOffset_43c300
+#define fn_43c350 Obj43b480_SubtractField1cAndHandleZero_43c350
+#define fn_43c5a0 Obj43b480_SubtractOrSendMsgType1_43c5a0
+#define fn_43c740 Unit_PlayRandomSoundAndSendMsg
+#define fn_43c810 Obj_StorePosAndSetAction_43c810
+#define fn_43caa0 ArmyItem_FreeObj4395b0Member
+#define fn_43cae0 Obj_FreeMember26c_IfSet
+#define fn_43caf0 Bufs6968ac_6968b0_FreeAll
+#define fn_43cb20 ObjId_FindInArmyItemSlots
+#define Obj43b480_SetModeAndAngleToTarget_43cba0 Obj43b480_Update_43cba0
+#define fn_43cba0 Obj43b480_Update_43cba0
+#define fn_43d0d0 Obj43b480_SetAngleToTargetAndMode_43d0d0
+#define fn_43d2b0 Obj43b480_SetModeAndPosFromCellCenter_43d2b0
+#define fn_43d310 Obj43b480_UpdatePosition_43d310
+#define fn_43d410 Map_AddCellsToListOrCell_43d410
+#define fn_43d430 Map_CellNearListedEntryOrVehicleBlocked_43d430
+#define fn_43d480 Obj43b480_SetField6C_43d480
+#define fn_43d490 List696858_AppendLinkedObjOrMembers
+#define fn_43d510 Map_UpdateBestCellByApproxDistance_43d510
+#define fn_43d570 Obj43b480_CreateLinkedObj446190_43d570
+#define fn_43d5a0 Obj43b480_Remove_43d5a0
+#define fn_43d680 Obj43b480_SetModeAndStorePos_43d680
+#define fn_43d7a0 Obj43b480_Cell_43d7a0
+#define fn_43d900 Obj43b480_UpdatePathThenSetModeAndPos_43d900
+#define fn_43d960 Obj43b480_UpdateFollowTarget_43d960
+#define fn_43daa0 GetTargetPosWithDirOffset_43daa0
+#define fn_43dba0 PrevDirPos_43dba0
+#define fn_43dcc0 Point_CellCornerTowardPoint_43dcc0
+#define fn_43ddc0 Obj43b480_SetModeAndPos_43ddc0
+#define fn_43dfd0 Obj43b480_SetHeadingTowardPoint_43dfd0
+#define fn_43e0f0 Obj_SetWrapped256Field74
+#define fn_43e110 Obj43b480_SetMode_43e110
+#define fn_43e160 Table4b89b0_AnyEntryPasses
+#define fn_43e1c0 Table4b83b0Entry8OfField26c_Code_Map0B0C0DAtLeastEdx_43e1c0
+#define fn_43e1e0 RemapOverlayRect_43e1e0
+#define fn_43e2f0 Table691a10_BuildLineStepDeltaLists
+#define fn_43e440 Map_BuildLineStepDeltas
+#define fn_43e5d0 Ptr6968b0_FreeAndClear
+#define fn_43e5f0 Point16_AddScaledUnitVector64
+#define fn_43e630 Globals6969e0_Init
+#define fn_43e650 Global6969e0_Zero_43e650
+#define fn_43e660 Globals6969e0_SetIfArgBelow2_43e660
+#define fn_43e6c0 Globals6969e0_Clear
+#define fn_43e6e0 Anim_TriangleWavePercent
+#define fn_43e760 Anim_StopTriangleWave_43e760
+#define fn_43e780 Anim_TriangleWavePercentGuarded_43e780
+#define fn_43e790 Obj_GetSlotIndexByKindAndType_43e790
+#define fn_43e840 ArmyItems_Collect_43e840
+#define fn_43e900 DeployUnit_MapCheck_43e900
+#define fn_43ea30 DeployUnitAndSend_43ea30
+#define fn_43ea90 Set_g_696eb4_43ea90
+#define fn_43eaa0 LoadObjects_Cursors
+#define fn_43ec40 ObjSlots_FreeAll_43ec40
+#define fn_43ecc0 Image_ClipCenteredAtPointAndRemap
+#define fn_43ed90 Cursor_SelectSlotAndDrawImage_43ed90
+#define fn_43eef0 Obj_Table50504cToTable50504eTriangleWaveMix_43eef0
+#define fn_43eff0 Point6968d4_StoreClippedProjectedPoint
+#define fn_43f210 MousePoint_AddDeltaClamped
+#define fn_43f270 MousePoint_ClampDelta_43f270
+#define fn_43f3e0 Viewport_SetCenterFromObj_UpdateRect2E0_43f3e0
+#define fn_43f410 Math_CircularAbsDiff256
+#define fn_43f430 PlayState_Scroll_43f430
+#define fn_43f610 ObjSlots_SelectSlot_43f610
+#define fn_43f630 Globals696eb4_ResetIfSubState1
+#define fn_43f670 ObjSlots_MoveG6968b8ToFirstFreeSlotAndSelectSlot0_43f670
+#define fn_43f6c0 Control_Scroll_Toggle_43f6c0
+#define fn_43f740 ObjSlots_SelectSlotByG6968b8KindAndTypeAndSetState2_43f740
+#define fn_43f770 Obj4b4188_CountMatchingSlots1to3
+#define fn_43f7b0 Obj696eac_SubmitTextEntry
+#define fn_43f8a0 Obj696eac_ClearField180CallCMainFrame4089c0With0_43f8a0
+#define fn_43f8f0 Obj696eac_BeginTextEntry
+#define fn_43f970 Obj696eac_ProcessTextEntryChar_43f970
+#define fn_43fae0 Obj696eac_TextEntryExceedsLengthOrWidth_43fae0
+#define fn_43fb20 Widget_HandleHitPartByKind_43fb20
+#define fn_43fd40 FlaggedEntry_BlitText_43fd40
+#define fn_43ffa0 Obj696eacEntry_BltAndDraw_43ffa0
+#define fn_440210 Obj696eac_BlitImageAndEachFlaggedEntry_440210
+#define fn_440260 Obj696eac_BltAndDrawEnabledEntries
+#define fn_4402b0 Obj696eac_RefreshWidgets
+#define fn_440700 Obj696eac_ActivateRegionAtPoint
+#define fn_4407b0 Viewport_AddOffsetToPoint_4407b0
+#define fn_440800 HandlerTable4d0090_LButtonDown_440800
+#define fn_440940 Obj696eac_ActivateAtPoint_440940
+#define fn_440a20 HandlerTable4d0090_LButtonUp_Empty_440a20
+#define fn_440a30 AttackNow_DispatchToSelectedRecord
+#define fn_440a70 DefendNow_DispatchToSelectedRecord
+#define fn_440ab0 Input_DispatchShiftFlag_440ab0
+#define fn_440b20 Input_DispatchShiftFlag_440b20
+#define fn_440b90 Follow_OnKey
+#define fn_440be0 Attack_RandText_440be0
+#define fn_440c70 DefendNow_AddTextAndSelectSlot_440c70
+#define fn_440d00 Sarge_FollowIfActive_440d00
+#define fn_440d30 Army_AddTextSelectSlot_440d30
+#define fn_440dc0 AirStrike_AirSupportCheck_440dc0
+#define fn_440e50 AirRecon_QueueEventAtCursor_440e50
+#define fn_440f10 ArmySelection_SelectNextAndCenterViewport
+#define fn_440f40 Control_Scroll_Perform
+#define fn_440f80 Control_ChatHandler
+#define fn_440fc0 Obj696eac_ToggleScrollAfterClear_440fc0
+#define fn_441000 Control_FireDispatch_441000
+#define fn_4411c0 Dashboard_ActivateRegion_4411c0
+#define fn_441290 HandlerTable4d0090_RButtonUp_Empty_441290
+#define fn_4412a0 Mem_AllocZeroedRowPointerTable
+#define fn_441300 Obj696eac_AddWrappedText
+#define Gfx_DrawMeasuredText_4415a0 Gfx_DrawWrappedText
+#define fn_4415a0 Gfx_DrawWrappedText
+#define fn_4418a0 Gfx_FillRectAndDrawWrappedText_4418a0
+#define fn_441990 Progress_DrawBar_441990
+#define fn_441a40 Nop_441a40
+#define fn_441a50 Obj696eac_AddWrappedText0_441a50
+#define fn_441a60 Dashboard_Entry0Callback_441a60
+#define fn_441ad0 CallSetG69195cIfKind2Owner1_441ad0
+#define fn_441b10 ArmySelection_SetG69195c_441b10
+#define fn_441b30 ArmySelection_ResetG69195c_441b30
+#define fn_441b40 ArmySelection_SelectNextEligible
+#define fn_441b60 Army_SelectWeaponSlot0_ClearGlobals6969e0
+#define fn_441b80 Army_SetCurrentWeaponAndClearGlobals6969e0_441b80
+#define fn_441bb0 Army_SetCurrentWeapon2_441bb0
+#define fn_441be0 ObjSlots_ExchangeG6968b8WithSlot_441be0
+#define fn_441c40 ObjSlots_SelectSlot0_441c40
+#define fn_441c50 ObjSlots_SelectSlot1_441c50
+#define fn_441c60 ObjSlots_ExchangeG6968b8WithSlot_441c60
+#define fn_441c70 ObjSlots_SelectSlot3_441c70
+#define fn_441c80 ObjSlots_SelectSlot4_441c80
+#define fn_441c90 ObjSlots_ExchangeG6968b8WithSlot_441c90
+#define fn_441ca0 ObjSlots_ExchangeG6968b8WithSlot_441ca0
+#define fn_441cb0 ObjSlots_ExchangeSlot7_441cb0
+#define fn_441cc0 ObjSlots_ExchangeG6968b8WithSlot_441cc0
+#define fn_441cd0 ExchangeSlot9_441cd0
+#define fn_441ce0 ObjSlots_ExchangeG6968b8WithSlot_441ce0
+#define fn_441cf0 ObjSlots_SelectSlot0xb_441cf0
+#define fn_441d00 ObjSlots_SelectSlot0xc_441d00
+#define fn_441d10 ObjSlots_ExchangeSlot0xd_441d10
+#define fn_441d20 ExchangeSlot14_441d20
+#define fn_441d30 ObjSlots_SelectSlot0xf_441d30
+#define fn_441d40 ObjSlots_SelectSlot0x10_441d40
+#define fn_441d50 ObjSlots_ExchangeG6968b8WithSlot_441d50
+#define fn_441d60 Nop_441d60
+#define fn_441d70 SetOrClearBit_g_696ed4_441d70
+#define fn_441d90 SetOrClearBit_g_696ed4_441d90
+#define fn_441db0 SetOrClearBit8OfG696ed4ByEcx1_441db0
+#define fn_441dd0 Army_SetDword1OfArmy0IfArgIs1_441dd0
+#define fn_441df0 Army_SetDword2OfArmy0IfArgIs1_441df0
+#define fn_441e20 Army_SetDword3OfArmy0IfArgIs1_441e20
+#define fn_441e50 Game_ResetFields34And98_441e50
+#define fn_441e70 Event_ShowBriefingAndInstallHandlers_441e70
+#define fn_441ef0 Game_SetFlagsAndSendPacket_441ef0
+#define fn_441f70 Map_ReleaseAndLoadImageThenInstallHandlerTable_441f70
+#define fn_441fe0 Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_441fe0
+#define fn_442110 Obj696eac_CreateFromRecords
+#define fn_442b20 Dashboard_FindObjectByKey_442b20
+#define fn_442b80 LoadObjects_Dashboard
+#define fn_443070 Dashboard_FreeImages
+#define fn_443120 Obj696eac_Free
+#define fn_4432a0 LoadObjects_DashboardSelectTablePair
+#define fn_443300 Obj696eac_CreateForSelectedRecordTable
+#define fn_443760 ArmyItems_CollectInto696aa8_443760
+#define fn_443770 ClearByteG6968e0ReturnAddr_443770
+#define fn_443780 Obj696eac_SubmitTextEntryIfPresent_443780
+#define fn_4437b0 Globals696eb4_ResetIfFlag4b8a88Set
+#define fn_4437d0 Brief_ReleaseImageAndLoad
+#define fn_443810 Map_LoadImage
+#define fn_443870 Brief_LoadCurrentEntryImage
+#define fn_443900 Brief_LoadImage
+#define fn_443950 Set_g_696ee4_Zero_443950
+#define fn_443960 thunk_Obj696ef4_DeleteAndClear_443960
+#define fn_443970 Globals696ee4_SetFromArgAndTable4fe71c
+#define fn_4439a0 Get_g_696ee4_4439a0
+#define fn_4439b0 Smack_OpenIfFileExists
+#define fn_443a90 Movie_SelectNextStateAfterPlayback
+#define fn_443b40 Obj696ef4_DeleteAndClear
+#define fn_443b80 Movie_BuildSmackFileName
+#define fn_443c10 Movie_OpenSmackLogo20
+#define fn_443c40 Game_SetState2_AfterDeletingMovieObject
+#define fn_443c60 Movie_OpenSmackIntro
+#define fn_443c90 Game_SetState3_StartDelay500
+#define fn_443cd0 Movie_EnterPlaybackState
+#define fn_443d50 Movie_ExitPlaybackState_443d50
+#define fn_443da0 Movie_OpenRandomOfThreeRecordSmacks
+#define fn_443e40 Movie_EndRestoreHandlersAndSelectState
+#define fn_443ed0 Credits_OpenSmackMovie
+#define fn_443f30 Movie_EndRestoreHandlersFromAboutState_443f30
+#define fn_443f90 Obj696ef4_DeleteOnReturnOrEscapeKey
+#define fn_443fd0 List4fe4c0_IsCurrentSubRecordNameDifferent
+#define fn_444030 File_ReadChecked
+#define fn_444080 File_ReadWordOrZero
+#define fn_4440b0 File_ReadDwordOrZero
+#define fn_4440e0 Bitmap_LoadDibResource
+#define fn_444190 Bitmap_ReadFromFile
+#define fn_444290 Bitmap_ReadAndConvertDib
+#define fn_4442d0 Bitmap_LoadFromFileName
+#define fn_444310 Bitmap_LoadByName
+#define fn_444370 Bitmap_TestMaskBit_444370
+#define fn_4443b0 Bitmap_LoadRunLengthMask
+#define fn_444650 LoadRunLengthMaskToThis30_444650
+#define fn_444660 Image_ZeroAndLoadRunLengthMask_444660
+#define fn_4446d0 Buffer_CopyRowsBottomUp
+#define fn_444730 Bitmap_LoadResourceOrFile
+#define fn_4447b0 Sprite_LoadBitmap
+#define fn_444820 File_ReadFirst16Bytes
+#define fn_444870 Obj_StoreFirst16BytesOfFile
+#define fn_4448c0 File_ReadBlockTranslateRunBytes
+#define Rec4e30ec_LoadObjectsWithProgress_444a30 LoadObjects
+#define fn_444a30 LoadObjects
+#define fn_444db0 LoadObjects_Objects
+#define fn_4450c0 File_Exists
+#define fn_4450f0 LoadObjectsDat
+#define fn_445220 ObjectsDat_Release
+#define fn_4452a0 Objects_MakeKey
+#define fn_4452c0 Objects_FindIndexByKey
+#define fn_445300 DDraw_LoadSurfaceFromFile
+#define fn_4454c0 Objects_LoadEntry
+#define fn_445790 Objects_AcquireByKey
+#define fn_445800 ObjSlots_DecrementRef
+#define fn_445860 DDraw_ReloadLostSurfaces
+#define fn_445a50 Sound_PlayByKindAtPoint_445a50
+#define fn_445c50 Table50504c_GetShort_445c50
+#define fn_445c60 Table50504e_GetShortByIndex_445c60
+#define fn_445c70 Obj_FireWeaponDispatch_445c70
+#define fn_445fe0 GetFireRangeAndAngle_445fe0
+#define fn_4460e0 SetField19_4460e0
+#define fn_4460f0 Obj_AddGlobal4b3f70Field4c_ToField8
+#define fn_446110 Obj_ClearWeaponElapsedMs_446110
+#define fn_446120 Weapon_IntervalElapsed_446120
+#define fn_446140 Value_IsNotOneOf_1_3_7_8_10
+#define fn_446190 Obj446190_Init_446190
+#define fn_446350 Obj_FreeField20Block
+#define fn_446390 Obj_SendMsgType7ThenCall4463b0_446390
+#define fn_4463b0 Rec4e30ec_ClearPosSetFlags64UpdateCell_4463b0
+#define fn_4463e0 Rec4e30ec_SetPosOfFirstFlag20RecAndDispatchOrQueue_4463e0
+#define fn_446530 SetPointAndCell_446530
+#define fn_446600 Army_SnapPointIfOccupied_446600
+#define fn_4466b0 Obj_SetWord0COfPtr20_4466b0
+#define fn_4466c0 Obj_GetWordField0xcOfField0x20_IfBothNonNull_4466c0
+#define fn_446700 ObjE4_SetCurrentImage_446700
+#define fn_446710 Vehicle_GetTypeName
+#define fn_446720 UnitType_Name
+#define fn_446740 TrooperType_Name
+#define fn_446760 GetWeaponString_446760
+#define fn_446830 Item_GetName
+#define fn_4468c0 Army_InitSargeObject
+#define fn_4469b0 Map_IsCellXYInBoundsAndNotBlocked_4469b0
+#define Map_CellNeighboursNotBlockedMask_4469f0 fn_4469f0
+#define fn_446ad0 Map_PointWeightAtLeast0f_446ad0
+#define fn_446bb0 Map_DrawPixelsWeightAtLeast0f_446bb0
+#define fn_446c70 Obj4490d0_StepMoveWithBlockedDirSearch_446c70
+#define fn_447180 Field88PlusMinus8Mod256And0xF8_447180
+#define fn_4471c0 Obj4490d0_TurnHeadingByMouseOrStep_4471c0
+#define fn_447290 Obj_SetField68From6a547cBits_447290
+#define fn_4473a0 ArmySub124_UpdateFields6c70ByTable4b83b0Entry8_4473a0
+#define fn_447400 Army_SetFields6cAnd70IfField2d0Zero_447400
+#define fn_447440 ArmySub124_Init6c70IfField2d0Zero
+#define fn_447480 Obj_SetField68From6a547cBits_447480
+#define fn_4474c0 ArmySub124_UpdateSargeFromInputBits_4474c0
+#define fn_447940 ArmySub124_SyncField68From6cOrClearField70_447940
+#define fn_4479b0 ArmySub124_RunFrameUpdate_4479b0
+#define fn_447a80 Obj_GetPointAdjustedByFrameOrHeading_447a80
+#define fn_447bb0 ClearG697540IfArmyIsOccupied_447bb0
+#define fn_447c30 Obj4490d0_FireOrUseCurrentWeapon_447c30
+#define fn_447d80 Obj_StoreFireRangeAngleAndKind_447d80
+#define fn_447e10 Fire_TraceLine
+#define fn_447fc0 Obj46c390_ApplyDamage_447fc0
+#define fn_448440 Obj_SetKilledAndCountKill_448440
+#define fn_448590 Obj4490d0_ReleaseAndNotify_448590
+#define fn_448650 Obj_Free0x268And0x2c_ZeroShort1c_448650
+#define fn_4486a0 Army_ClearField0x2d0AndFreeString_4486a0
+#define fn_448720 Obj4490d0_ScaleAndClamp_448720
+#define fn_4487e0 DeployUnit
+#define fn_4489c0 DeployUnit_Init
+#define fn_448a20 DeployUnit_NotifyAndCenterViewport
+#define fn_448a70 Obj_SetField2C8_448a70
+#define fn_448a90 Cheat_Telekinetic_SetViewportCenter_448a90
+#define fn_448ae0 Army_EnterVehicle
+#define fn_448b50 Obj4490d0_UnlinkAndPlaceAtNearbyCell
+#define fn_448c80 Map_CellIfNotBlockedAndPointWeightBelow0f_448c80
+#define fn_448cf0 Army0Obj_GetWeaponSlotWord0c
+#define fn_448d30 Army_SetPtrTableEntryField0c_448d30
+#define fn_448d70 Army0Obj_GetWeaponSlotFirstDword
+#define fn_448da0 GetArmy0_448da0
+#define fn_448dc0 Army_CycleWeaponSlotUntilSet
+#define fn_448df0 SetCurrentWeapon
+#define fn_448e60 ArmySub124_GetField2c4ByArmyIndex
+#define fn_448eb0 ArmySub124_IsSargeOrVehicleWeaponReady_448eb0
+#define fn_448ee0 Army0_GetCurPercentOfMax_448ee0
+#define fn_448f30 ArmySub124_GetCurPercentOfMax
+#define fn_448f60 Army0_SetBytes42dTo42fTo3_448f60
+#define fn_448f80 Army_GetField0x42e_448f80
+#define fn_448f90 Army_GetField_42d
+#define fn_448fa0 Army0_GetField42f
+#define fn_448fb0 Army_DecrementCounter_42e
+#define fn_448fd0 Army_DecrementField_42d
+#define fn_448ff0 Army_DecrementField_42f
+#define fn_449010 Army_GetId16To21Minus1_449010
+#define fn_449040 Army0Obj_GetField298
+#define fn_449070 Army0Obj_GetField4
+#define fn_449090 Army_GetField128_449090
+#define fn_4490d0 Army_GetObj4490d0
+#define fn_449100 ObjId_GetArmyObj4490d0
+#define fn_449150 Army_GetField3f4IfField1990Set_449150
+#define fn_449190 Obj_RemoveFromSlotAndDrop_449190
+#define fn_4492b0 Obj_ClassifyTypeToCategory
+#define fn_449330 Obj4490d0_ApplyRecord_449330
+#define fn_4495c0 Obj4490d0_ApplyRecordAndSend_4495c0
+#define fn_4496b0 Army_SendMsgType0x19ForSlot_4496b0
+#define fn_449770 Call_Obj_Free0x268And0x2c_ZeroShort1c_ThenGame_FreeString_449770
+#define fn_449790 Table4b83b0Entry8OfField268_Code_Map0B0C0DAtLeastEdx_449790
+#define fn_4497b0 Army0Obj_BlitImage6975ec0Clipped
+#define fn_4498f0 Obj_UpdateRect2E0FromViewport_4498f0
+#define fn_449940 g_697540_IsNonZero
+#define fn_449950 SetCurrentWeaponIndex_449950
+#define fn_449980 WeaponType_GetIndex_449980
+#define fn_449a00 Army_FindByCellIndex
+#define fn_449a40 Obj4b4188_SetFlagByArrayIndex
+#define fn_449a60 Array697528_ClearEntryForItem
+#define fn_449a80 ReturnConst_5_449a80
+#define fn_449a90 Obj_StoreGameField44AndField4ByIndex_449a90
+#define fn_449ab0 Obj_HasIndexEntry_449ab0
+#define fn_449b10 Obj_WasSightedByArmyIndexRecently_449b10
+#define fn_449bd0 ObjHead_449bd0
+#define fn_449bf0 ObjHead_449bf0
+#define fn_449c80 ObjHead_449c80
+#define fn_449cf0 ObjHead_ClearFields10_12_14_18_449cf0
+#define fn_449d10 ObjHead_449d10
+#define fn_449db0 Obj_GetHighNibbleX4_From4e355c
+#define fn_449e90 ObjHead_449e90
+#define fn_449f20 Obj_GetKindValuePlusCellNibble_449f20
+#define fn_44a030 FormatUnitString
+#define fn_44a2f0 Obj_Call449a90ForSlots0To3
+#define fn_44a330 ObjHead_MoveListNodeIfPosChanged
+#define fn_44a360 Obj_RecordSightingByArmy
+#define fn_44a4e0 Map_AreCellsWithinLimits4bdf1c
+#define fn_44a550 Map_AreCellsWithinLimits4bdf24
+#define fn_44a5c0 ObjHead_SetPositionAndNotifyCellChange
+#define fn_44a5e0 Map_FindFirstCellInExpandingSquareRings
+#define fn_44a8c0 Map_FindFirstCellInRings_Margin14_44a8c0
+#define fn_44aca0 Map_AddCellsToList_44aca0
+#define fn_44add0 Map_AddCellToList
+#define fn_44ae40 Obj5c_SetStringTruncatedAtCtrl
+#define fn_44aed0 Game_FreeString
+#define fn_44aef0 CellCallback_GridAtLeast_44aef0
+#define fn_44af10 ObjHead_44af10
+#define fn_44af90 PairIndexedOffsetList_CallUntilNonzero
+#define fn_44b020 Obj_FindOwningArmyObj4490d0_44b020
+#define fn_44b080 Obj_SetPosNotifyCell_44b080
+#define fn_44b0a0 ObjHead_44b0a0
+#define fn_44b190 Net_AppendMsgType0x14_44b190
+#define fn_44b1f0 Obj4490d0_SendMsg18_44b1f0
+#define fn_44b250 Net_SendMsgType0x19
+#define fn_44b2b0 Net_SendMsg14
+#define fn_44b300 Net_SendMsg15
+#define fn_44b330 Net_AppendMsg_Type1a
+#define fn_44b370 NetMsg_HandleConsumeKindCounter
+#define fn_44b390 NetMsg_DispatchByType
+#define fn_44b410 NetMsg_UpdateArmyObj_44b410
+#define fn_44b4e0 NetMsg_RecvType1_44b4e0
+#define fn_44b550 Army_DispatchItemByKind
+#define fn_44b5f0 NetMsg_ApplyObjectRecord
+#define fn_44b6d0 NetMsg_RecvType14h_44b6d0
+#define fn_44b720 NetMsg_ForwardToArmyObj
+#define fn_44b760 Text_DrawWrappedString
+#define fn_44b920 Rle_DrawText_44b920
+#define fn_44ba60 Font_MeasureString
+#define fn_44bc00 Glyph_RleEncodeFromSurface
+#define fn_44bd60 Text_BuildGlyphTable
+#define fn_44be60 PtrArray6975e0_FreeAllAndReset
+#define fn_44bed0 Text_InitGlyphTables
+#define fn_44bf10 LoadObject_Bmp
+#define fn_44bf90 Sha_LoadObject
+#define fn_44c020 ImagePtr_ReleaseAndClear_44c020
+#define fn_44c060 Table697608_AllocAndInitEntries
+#define fn_44c0d0 List6975f8_FreeAll
+#define fn_44c120 List6975f8_AppendNode
+#define fn_44c180 List6975f8_RemoveNode
+#define fn_44c290 List6975f8_FreeNodesOutsideRect4e2fd4
+#define fn_44c320 InitObjectSlots
+#define fn_44c390 List698d88_FreeAll
+#define fn_44c3e0 Pool698d88_AllocEntry
+#define fn_44c440 Pool698d88_RemoveEntry
+#define fn_44c550 Pool698d88_FreeEntriesOutsideRect4e2fd4
+#define fn_44c5e0 ObjSlotList_InitAllocEntries
+#define fn_44c690 LinkedRecArray_FreeAll
+#define fn_44c710 LinkedRecArray_AppendRecord
+#define fn_44c780 LinkedRecArray_RemoveRecord
+#define fn_44c890 LinkedRecArray_FreeRecordsOutsideRect4e2fd4
+#define fn_44c920 LoadObjects_BmpRowTable
+#define fn_44c9b0 ImagePtrTable4be068_ReleaseAllAndFree
+#define RecArray_MoveRecord_44ca00 RecType0_Update
+#define fn_44ca00 RecType0_Update
+#define fn_44cba0 Rect_AppendRandomizedRecord_44cba0
+#define fn_44ccb0 Rect_AppendRandomizedRecords_44ccb0
+#define fn_44cd10 ImageLists4be1a8_LoadAllBmps
+#define fn_44cda0 ImageLists4be1a8_ReleaseAndFreeAll
+#define RecType1_Increment_RemoveRecord_44cdf0 RecType1_Update
+#define fn_44cdf0 RecType1_Update
+#define fn_44cfa0 Rect_AppendRecordType1WithRandomFieldsIfContainsPoint_44cfa0
+#define fn_44d090 Pool698d88_AllocEntryInitAndAppendRandomRecords_44d090
+#define fn_44d1c0 Rect_AppendRandomFields_44d1c0
+#define fn_44d1f0 Rand_Call44cba0RandomTimes
+#define fn_44d280 Rect_AppendRandomizedOctant_44d280
+#define fn_44d4c0 List6975f8_AppendNodeFromFields4_8_10Set80000001_44d4c0
+#define fn_44d500 Pool698d88_AllocAndFillEntry_44d500
+#define fn_44d540 Objects_LoadBmpFrameTables
+#define fn_44d5d0 ImageLists4be348_ReleaseAndFreeAll_44d5d0
+#define fn_44d620 RecArray698d70_AddType2Rec
+#define fn_44d6d0 ObjId_GetPtrByKind3Or5Or6_44d6d0
+#define RecType2_PlaySoundAfterTimeoutAndRemove_44d720 RecType2_Update
+#define fn_44d720 RecType2_Update
+#define fn_44d7c0 LoadObjects_Flam
+#define fn_44d880 ImageGrid4be3a8_ReleaseAllAndFree
+#define fn_44d8f0 RecArray698d70_AddType3Rec
+#define RecType3_RemoveRecordOrIncrement_44d980 RecType3_Update
+#define fn_44d980 RecType3_Update
+#define fn_44d9c0 Scar_Init
+#define fn_44da20 Array6975f4_ReleaseImagePtrsAndFree
+#define fn_44da60 List6975f8_FillNodeFromTable6975f4_44da60
+#define fn_44dab0 LoadStrpFragFlagObjects
+#define fn_44dbe0 ImageTables6975ec_ReleaseAndFreeAll
+#define fn_44dcc0 Smoke_Init
+#define fn_44dd30 ImagePtrArray6975e8_ReleaseAllAndFree
+#define fn_44dd70 LoadObjects_Misc_fire
+#define fn_44de50 ImageGrid4be518_ReleaseAllAndFree_44de50
+#define fn_44dec0 RecArray698d70_AddType4Rec
+#define RecType4_Stage_44df50 RecType4_Update
+#define fn_44df50 RecType4_Update
+#define fn_44e020 RecArray699248_AddType5Rec
+#define RecType5_SpawnType4RecEveryIntervalUntilDuration_44e0a0 RecType5_Update
+#define fn_44e0a0 RecType5_Update
+#define fn_44e130 Rect_AppendRecord6IfContainsPoint_44e130
+#define RecType6_StepFrameOrRemoveOnTimeout_44e1c0 RecType6_Update
+#define fn_44e1c0 RecType6_Update
+#define fn_44e2c0 Point_AppendRecordIfInRect_44e2c0
+#define fn_44e370 PoolNode_UpdateTimed_44e370
+#define fn_44e4a0 LoadObjects_Misc_para
+#define fn_44e550 ImagePtrArray4be4fc_ReleaseAllAndFree
+#define fn_44e5b0 Army_DrawSlotIconsAndNumbers
+#define fn_44e890 LoadObjects_CallLoaderSequence
+#define fn_44e8c0 ImageStores_ReleaseAndFreeAll
+#define fn_44e900 RecArray_UpdateAllByType
+#define fn_44e9b0 Objects_InitSlotTablesAndTwoLists
+#define fn_44e9f0 RecArrays_FreeAllLists
+#define fn_44ea20 RecArrays_UpdateBothAndFreeArray6a99c0Unflagged
+#define fn_44ea40 RecArray699258_CountType7Records
+#define fn_44ea80 Counter4be610_Next
+#define fn_44ea90 TimedEventList699268_InsertSorted
+#define fn_44eae0 TimedEventList699268_Schedule
+#define fn_44ebb0 g_699a3c_Get
+#define List699268_RunEntriesDueAtTick_44ebc0 TimedEventList699268_Update
+#define fn_44ebc0 TimedEventList699268_Update
+#define fn_44ecf0 Clear_g_699a3c_g_699a8c_44ecf0
+#define fn_44ed00 Nop_44ed00
+#define fn_44ed10 Table699278_InitSequentialIds
+#define fn_44ed40 Net_SendMsgType0x1b
+#define fn_44ede0 Event_Bucket_AddEntry_44ede0
+#define fn_44ee70 Event_InvokeRegisteredCallbacks
+#define fn_44ef30 Event_InvokeCallbacksForRecord
+#define fn_44ef80 List699a90_RemoveNodeAndFree
+#define fn_44efe0 Event_AddToList_44efe0
+#define fn_44f080 Event_DispatchOrQueue
+#define fn_44f0e0 TimedEventList699268_ScheduleWithCounter4be614
+#define fn_44f100 Block699a40_Clear
+#define fn_44f120 RegisterParticipants_AddEntries_44f120
+#define fn_44f150 Lists699a40_FreeAll
+#define fn_44f1e0 Obj699ad0_ResetGlobalsInitFont
+#define fn_44f240 DeleteGdiObjectsIfNonNull_44f240
+#define fn_44f250 DlgWindowProc_NoScreenSave_44f250
+#define fn_44f290 Dlg129_Construct
+#define fn_44f2c0 Dlg129_ScalarDeletingDestructor
+#define fn_44f2e0 Dlg129_DoDataExchange_44f2e0
+#define fn_44f2f0 Dlg129_GetMessageMap_44f2f0
+#define fn_44f300 Dialog_InitServiceProvider
+#define fn_44f480 Dialog_FreeListBoxDataAndEnd
+#define fn_44f4a0 ConnectionDlg_Cmd3f9_ApplySelectedItem
+#define fn_44f580 OnCancel_44f580
+#define fn_44f5c0 wrap_SendMessageA_44f5c0
+#define fn_44f5e0 OnMove_44f5e0
+#define fn_44f610 DlgWindowProc_NoScreenSave_44f610
+#define fn_44f650 Dlg114_Construct
+#define fn_44f670 Dlg114_ScalarDeletingDestructor
+#define fn_44f690 Dlg114_Destructor_44f690
+#define fn_44f6a0 Dlg114_DoDataExchange_44f6a0
+#define fn_44f6b0 GetMessageMap_44f6b0
+#define fn_44f6c0 OnInitDialog_44f6c0
+#define fn_44f6d0 DlgWindowProc_NoScreenSave_44f6d0
+#define fn_44f710 Dlg108_Construct
+#define fn_44f730 Dlg108_ScalarDeletingDestructor
+#define fn_44f750 Dlg108_DoDataExchange_44f750
+#define fn_44f760 Dlg108_GetMessageMap_44f760
+#define fn_44f770 OnInitDialog_44f770
+#define fn_44f810 EndDialog_44f810
+#define fn_44f820 Dlg_OnCommand1017_ApplyRadioChoice
+#define fn_44f930 Dlg108_OnCancel
+#define fn_44f950 Dlg108_OnCommand1027_CheckRadio403
+#define fn_44f990 Dlg108_OnCommand1028_CheckRadio404
+#define fn_44f9e0 Dialog44f710_RunModalBySelector
+#define fn_44fa00 Dlg131_RunModal
+#define fn_44fa60 Dlg131_Destructor_44fa60
+#define fn_44fa70 Dlg130_RunModal
+#define fn_44fad0 Vtable4a15c0_Destructor_44fad0
+#define fn_44fae0 Wnd_DefaultThenRedraw_44fae0
+#define fn_44fb10 DlgWindowProc_NoScreenSave_44fb10
+#define fn_44fb50 Dlg131_Construct
+#define fn_44fb70 Dlg131_ScalarDeletingDestructor
+#define fn_44fb90 Dlg131_DoDataExchange_44fb90
+#define fn_44fba0 GetMessageMap_44fba0
+#define fn_44fbb0 Dialog_InitPlayerSession
+#define fn_44fcb0 EndDialog_44fcb0
+#define fn_44fcc0 Net_SaveLobbyConfig
+#define fn_44fe20 ResetAndCancelDialog
+#define fn_44fe60 GetDlgItemText_44fe60
+#define fn_44fe80 GetDlgItemText_44fe80
+#define fn_44fea0 OnMove_44fea0
+#define fn_44fed0 Wnd_WindowProc_IgnoreScreenSaveSysCommand
+#define fn_44ff10 Dlg130_Construct
+#define fn_44ff30 Vtable4a15c0_ScalarDeletingDestructor
+#define fn_44ff50 Dlg130_DoDataExchange_44ff50
+#define fn_44ff60 GetMessageMap_44ff60
+#define fn_44ff70 Dialog_InitPlayerName
+#define fn_4501b0 Obj699bec_StoreRecordGetTreeSelection
+#define fn_450220 Dlg450220_GetItemTextAndTreeSelection
+#define fn_450260 OnTimer_450260
+#define fn_4503b0 Net_ResetAndEndDialog
+#define fn_450410 ProviderDlg_Cmd3f9_ConnectAndSaveRegistry
+#define fn_4505d0 DlgMap4a0fe0_OnCancel_4505d0
+#define fn_450610 Wnd_DefaultThenRedraw_450610
+#define fn_4506a0 Vtable4a1698_ScalarDeletingDestructor
+#define fn_4506c0 Dlg450640_DoDataExchange_4506c0
+#define fn_4506d0 Dlg450640_GetMessageMap_4506d0
+#define fn_4506e0 OnInitDialog_4506e0
+#define fn_450880 Dlg699bc0_ShowMode0_SelectFirstGetSel
+#define fn_450900 Dlg699bc0_ShowMode1_SelectFirstGetSel
+#define fn_450980 Dlg699bc0_ShowMode2_SelectFirstGetSel
+#define fn_450a00 Dlg699bc0_StopPrevStartSelectedItem_450a00
+#define fn_450aa0 ListBox_DispatchItemDataAtIndex
+#define fn_450b00 OnOK_450b00
+#define fn_450be0 wrap_SendMessageA_450be0
+#define fn_450c10 ConnectionList_AddEntryCallback
+#define fn_450cf0 PlayerName_InsertItem_450cf0
+#define fn_450d10 TreeView_SelectItemFromNode
+#define fn_450db0 Dlg699bc0_FillListBoxFromModeTable
+#define fn_450e20 Dlg_ListBoxAddStringSetItemData
+#define fn_450ec0 Dialog_InitPlayerName_ImageList
+#define fn_450f90 TreeView_MarkFirstMatchingItem
+#define fn_451060 TreeView_InsertItem
+#define fn_451160 TreeView_ResetRootItemParams
+#define fn_451210 Tree699bec_FreeItemDataAndDeleteAll
+#define fn_4512c0 TreeView_FreeItemLParams
+#define fn_451350 ListBox_FreeAllItemData_451350
+#define fn_4513c0 Dlg699bc0_ResetListBoxReleaseItems
+#define fn_451450 InitFont
+#define fn_4515c0 GdiObjects_DeleteGlobals
+#define fn_4515f0 Vtable4a1770_Construct
+#define fn_451610 Vtable4a1770_ScalarDeletingDestructor
+#define fn_451630 Vtable4a1770_Destructor_451630
+#define fn_451640 Vtable4a1770_DoDataExchange_451640
+#define fn_451650 Vtable4a1770_GetMessageMap_451650
+#define fn_451660 OnMove_451660
+#define fn_451690 Vtable4a1848_Construct
+#define fn_4516b0 Vtable4a1848_ScalarDeletingDestructor
+#define fn_4516d0 Vtable4a1848_Destructor_4516d0
+#define fn_4516e0 Vtable4a1848_DoDataExchange_4516e0
+#define fn_4516f0 GetMessageMap_4516f0
+#define fn_451700 OnMove_451700
+#define fn_451730 Dialog205_Ctor
+#define fn_451790 Vtable4a1920_ScalarDeletingDestructor
+#define fn_4517b0 Dialog205_DoDataExchange_4517b0
+#define fn_4517d0 Dialog205_GetMessageMap_4517d0
+#define fn_4517e0 OnInitDialog_SetText455_4517e0
+#define fn_451810 OnMove_RedrawParent_451810
+#define fn_451870 EndDialog_451870
+#define fn_4518e0 Vtable4a19f8_ScalarDeletingDestructor
+#define fn_451900 Ret4_Empty_451900
+#define fn_451920 GetMessageMap_451920
+#define fn_451930 OnInitDialog_SetText455_451930
+#define fn_451960 OnMove_RedrawParent_451960
+#define fn_4519c0 EndDialog_4519c0
+#define fn_4519d0 wrap_EnableWindow_4519d0
+#define fn_4519e0 wrap_EnableWindow_4519e0
+#define fn_4519f0 Str_AtoiNonNegative
+#define fn_451a00 Str_ParseDecimalTimes10_451a00
+#define fn_451aa0 Table699bf8_AppendEntry
+#define fn_451ae0 Script_ProcessItemScript
+#define fn_451ca0 Script_RegisterGameObjects
+#define fn_451dd0 Event_ParseName
+#define fn_4520b0 Table699bf4_GetByIndex
+#define fn_4520d0 Game_SetField7cFromObj4b4188_4520d0
+#define fn_452130 Game_SetArray218Index_452130
+#define fn_4521a0 Game_SetField7cToArray218Index2_4521a0
+#define fn_4521f0 Game_SetField7cToArray218Index3_4521f0
+#define fn_452240 Table69a540_ContainsString
+#define fn_4522b0 ValidateEventName
+#define fn_452460 Event_SelectParam_452460
+#define fn_452480 Event_DispatchEntryByIndex_452480
+#define fn_452d40 Event_RunEntriesByMode
+#define fn_452db0 Script_IsBlankOrCR
+#define fn_452dd0 Script_IsDelimiterChar
+#define fn_452e10 Script_LookupKeyword
+#define fn_452e70 Script_Tokenize
+#define fn_453110 EdxMinus15FloorZeroPlus1_453110
+#define fn_453120 ParseTokens
+#define fn_4532e0 Script_ClassifyToken
+#define fn_4533c0 Script_ParseWeaponType
+#define fn_453820 Script_ParseArmyType
+#define fn_453980 Pack_HighWordPlus0x80PlusLow_453980
+#define fn_453990 Dword_PackEcxHighEdxLow_453990
+#define fn_4539a0 Obj4b4188_TableEntryPlusIndexTimes256
+#define fn_4539c0 Event_FormatDescription
+#define fn_453c80 Event_ParseSpecialName
+#define fn_454540 Script_ProcessEventList
+#define fn_454640 Script_ExpectToken
+#define fn_4546d0 Script_GetItemByName
+#define fn_4548f0 Script_GetMapPadPosition
+#define fn_454a70 GenerateThingToDoFromTokens
+#define fn_457570 Script_ParseCompoundEvent
+#define fn_458070 EventRecords69dbc8_RegisterParticipants
+#define Event_MatchParticipantAndUpdateByMode_458100 Event_Process
+#define fn_458100 Event_Process
+#define fn_4583d0 Event_FormatParticipantDescriptions
+#define fn_458410 Nop_458410
+#define fn_458420 List69dbc8_FreeAll
+#define fn_458460 Obj4589d0_ApplyFrameToObject
+#define fn_458700 Rec458700_FindLastIndexOfValue
+#define fn_458740 EventAction_SelectNext_458740
+#define fn_458880 EventAction_SetFrame_SelectNext_458880
+#define fn_4588f0 EventAction_ResetAndSelectNext_4588f0
+#define fn_458940 Obj4589d0_AdvanceFramesEvery67msAndApply_458940
+#define fn_4589d0 EventAction_RunMatchingRowEntries_4589d0
+#define fn_458a80 Obj4589d0_RunActionOnDamageCrossing_458a80
+#define fn_458ad0 EventAction_RunMatchingRowEntries_Thunk_458ad0
+#define fn_458af0 EventSwitchNode_Callback_458af0
+#define fn_458b00 List69a53c_ForEachNode
+#define fn_458b20 Obj_SetField10FromField0Field8c_458b20
+#define fn_458b30 Obj_ClearByte4_458b30
+#define fn_458b40 EventName_FindOrAdd
+#define fn_458c10 Event_ParseGoStopDone
+#define fn_458d30 GenerateEventFromToken
+#define fn_459ff0 SOBJ_GenerateFromTokensInternal
+#define fn_45a2d0 List69a53c_AddEventBucketEntries
+#define fn_45a430 List69a53c_FreeAll
+#define fn_45a550 Script_ParseSOBJList
+#define fn_45a640 Script_ParsePadsAndEvents
+#define fn_45a770 Nop_Ret8_45a770
+#define fn_45a780 Nop_Ret8_45a780
+#define fn_45a790 Game_InitScriptEvents_45a790
+#define fn_45a950 State69dbcc_FreeAllListsAndBuffers
+#define fn_45a9c0 Obj4b4188_GetSlotStatusById
+#define fn_45a9f0 Obj4b4188_DispatchNotPlayingAndLeftEarlyEvents
+#define fn_45ab40 Event_DispatchStartupEvent
+#define fn_45ab80 ScriptPad_Test_45ab80
+#define fn_45adc0 Compare_EvalRelationByCode
+#define fn_45ae00 Event_DispatchType2_IfRecordField18Matches
+#define fn_45ae30 Event_DispatchType1_IfRecordField14Matches
+#define fn_45ae60 ScriptPad_45ae60
+#define fn_45afb0 ScriptPadList_DispatchEnterEvents_45afb0
+#define fn_45b040 ScriptPadList_Decrement_45b040
+#define fn_45b0b0 Obj_UpdateScriptPadsOnCellChange_45b0b0
+#define fn_45b1f0 Array6a45d0_GetByIndex
+#define fn_45b210 Script_ParsePad
+#define fn_45ba70 Nop_45ba70
+#define fn_45ba80 Array6a45d0_ResetAllTables
+#define fn_45bab0 Buf6a45d0_FreeAllAndClear
+#define fn_45bb00 Table6a45d0_FindIndexByString
+#define fn_45bb80 Pad_GetValueById
+#define fn_45bbc0 Flag6975d0_Toggle
+#define fn_45bbe0 Flag6975d8_Toggle
+#define fn_45bc00 Input_LoadControlConfig_45bc00
+#define fn_45bda0 Screen_ShutdownClearHandlersAndRelease
+#define fn_45be00 TitleScreenState_Handler0c
+#define fn_45be10 TitleScreenState_Frame
+#define fn_45be20 Input_PollDevicesThenCallObj6a5944Callback
+#define fn_45be40 HandlerTable4c5ee8_KeyCallback_45be40
+#define fn_45bff0 Cheat_ClearBuffer
+#define fn_45c020 Cheat_ProcessKey
+#define fn_45c120 HandlerTable4c5f98_LButtonDown_45c120
+#define fn_45c130 HandlerTable4c5f98_LButtonUp_Empty_45c130
+#define fn_45c140 HandlerTable4c5f98_KeyCallback_45c140
+#define fn_45c160 HandlerTable4c5f98_KeyCallbackToggle_45c160
+#define fn_45c190 CMainFrame_ClearHandlerTable_45c190
+#define fn_45c1e0 Screen_OnVk_45c1e0
+#define fn_45c2a0 DDraw_FlipToGDISurfaceAndColorFillPrimary_45c2a0
+#define fn_45c2e0 TestState_Leave
+#define fn_45c300 TestState_Handler0c
+#define fn_45c310 GameStateTable4b3f78_Entry38_45c310
+#define fn_45c320 TestState_Handler14
+#define fn_45c330 GameState_EnterState5
+#define fn_45c390 ScreenStats_KeyCallback_45c390
+#define fn_45c3f0 Image6a4df0_LoadAndBlt_45c3f0
+#define fn_45c450 Image6a4df0_GetBoundsOrNull
+#define fn_45c470 Image6a4df0_ReleaseAndClearLoaded
+#define fn_45c490 Arr6a5058_SetStateOfObjAtPoint
+#define fn_45c4e0 HandlerTable4c5ee8_LButtonUp_Empty_45c4e0
+#define fn_45c4f0 HandlerTable4c5ee8_MouseMove_45c4f0
+#define fn_45c550 IsResourceId
+#define fn_45c570 SetPtr4c613c_GameStart_45c570
+#define fn_45c580 SetPtr4c613c_GameStart_45c580
+#define fn_45c590 SetPtr4c6154_PlayerVsComputer_45c590
+#define fn_45c5a0 SetPtr4c6154_PlayerVsComputer_45c5a0
+#define fn_45c5b0 SetPtr4c616c_PlayerCallsign_45c5b0
+#define fn_45c5c0 SetPtr4c616c_PlayerCallsign_45c5c0
+#define fn_45c5d0 SetPtr4c6184_CampaignSelect_45c5d0
+#define fn_45c5e0 SetPtr4c6184_CampaignSelect_45c5e0
+#define fn_45c5f0 SetPtr4c61b4_GameOptions_45c5f0
+#define fn_45c600 SetPtr4c61b4_GameOptions_45c600
+#define fn_45c610 SetPtr4c61cc_ControlOptions_45c610
+#define fn_45c620 SetPtr4c61cc_ControlOptions_45c620
+#define fn_45c630 SetPtr4c61e4_AudioOptions_45c630
+#define fn_45c640 SetPtr4c61e4_AudioOptions_45c640
+#define fn_45c650 SetPtr4c625c_SFXVolume_45c650
+#define fn_45c660 SetPtr4c625c_SFXVolume_45c660
+#define fn_45c670 SetPtr4c6274_MusicVolume_45c670
+#define fn_45c680 SetPtr4c6274_MusicVolume_45c680
+#define fn_45c690 SetPtr4c628c_VoiceVolume_45c690
+#define fn_45c6a0 SetPtr4c628c_VoiceVolume_45c6a0
+#define fn_45c6b0 SetPtr4c62a4_MissionComplete_45c6b0
+#define fn_45c6c0 SetPtr4c62a4_MissionComplete_45c6c0
+#define fn_45c6d0 SetPtr4c62bc_MissionWon_45c6d0
+#define fn_45c6e0 SetPtr4c62bc_MissionWon_45c6e0
+#define fn_45c6f0 SetPtr4c62d4_MissionFailedStr_45c6f0
+#define fn_45c700 SetPtr4c62d4_MissionFailedStr_45c700
+#define fn_45c710 SetPtr4c62ec_AnyKeyToContinue_45c710
+#define fn_45c720 SetPtr4c62ec_AnyKeyToContinue_45c720
+#define fn_45c730 SetPtr4c631c_SargeActions_45c730
+#define fn_45c740 SetPtr4c631c_SargeActions_45c740
+#define fn_45c750 SetPtr4c634c_BasicGameActions_45c750
+#define fn_45c760 SetPtr4c634c_BasicGameActions_45c760
+#define fn_45c770 SetPtr4c6364_JoystickButtons_45c770
+#define fn_45c780 SetPtr4c6364_JoystickButtons_45c780
+#define fn_45c790 SetPtr4c637c_RotateRight_45c790
+#define fn_45c7a0 SetPtr4c637c_RotateRight_45c7a0
+#define fn_45c7b0 SetPtr4c6394_RotateLeft_45c7b0
+#define fn_45c7c0 SetPtr4c6394_RotateLeft_45c7c0
+#define fn_45c7d0 SetPtr4c63ac_RunForward_45c7d0
+#define fn_45c7e0 SetPtr4c63ac_RunForward_45c7e0
+#define fn_45c7f0 SetPtr4c63c4_WalkForward_45c7f0
+#define fn_45c800 SetPtr4c63c4_WalkForward_45c800
+#define fn_45c810 SetPtr4c63dc_WalkBackward_45c810
+#define fn_45c820 SetPtr4c63dc_WalkBackward_45c820
+#define fn_45c830 SetPtr4c63f4_TurretRight_45c830
+#define fn_45c840 SetPtr4c63f4_TurretRight_45c840
+#define fn_45c850 SetPtr4c640c_TurretLeft_45c850
+#define fn_45c860 SetPtr4c640c_TurretLeft_45c860
+#define fn_45c870 SetPtr4c6424_Fire_45c870
+#define fn_45c880 SetPtr4c6424_Fire_45c880
+#define fn_45c890 SetPtr4c643c_StopBrake_45c890
+#define fn_45c8a0 SetPtr4c643c_StopBrake_45c8a0
+#define fn_45c8b0 SetPtr4c6454_Slow_45c8b0
+#define fn_45c8c0 SetPtr4c6454_Slow_45c8c0
+#define fn_45c8d0 SetPtr4c646c_MainWeapon_45c8d0
+#define fn_45c8e0 SetPtr4c646c_MainWeapon_45c8e0
+#define fn_45c8f0 SetPtr4c6484_HeavyWeapon_45c8f0
+#define fn_45c900 SetPtr4c6484_HeavyWeapon_45c900
+#define fn_45c910 SetPtr4c649c_SpecialItem_45c910
+#define fn_45c920 SetPtr4c649c_SpecialItem_45c920
+#define fn_45c930 SetPtr4c64b4_Dive_45c930
+#define fn_45c940 SetPtr4c64b4_Dive_45c940
+#define fn_45c950 SetPtr4c64cc_RollLeft_45c950
+#define fn_45c960 SetPtr4c64cc_RollLeft_45c960
+#define fn_45c970 SetPtr4c64e4_RollRight_45c970
+#define fn_45c980 SetPtr4c64e4_RollRight_45c980
+#define fn_45c990 SetPtr4c64fc_RaisePosition_45c990
+#define fn_45c9a0 SetPtr4c64fc_RaisePosition_45c9a0
+#define fn_45c9b0 SetPtr4c6514_LowerPosition_45c9b0
+#define fn_45c9c0 SetPtr4c6514_LowerPosition_45c9c0
+#define fn_45c9d0 SetPtr4c652c_Stand_45c9d0
+#define fn_45c9e0 SetPtr4c652c_Stand_45c9e0
+#define fn_45c9f0 SetPtr4c6544_Kneel_45c9f0
+#define fn_45ca00 SetPtr4c6544_Kneel_45ca00
+#define fn_45ca10 SetPtr4c655c_Prone_45ca10
+#define fn_45ca20 SetPtr4c655c_Prone_45ca20
+#define fn_45ca30 StoreEnterVehicleStringAtG4c6574_Thunk_45ca30
+#define fn_45ca40 StoreEnterVehicleStringAtG4c6574_45ca40
+#define fn_45ca50 SetPtr4c658c_DropItem_45ca50
+#define fn_45ca60 SetPtr4c658c_DropItem_45ca60
+#define fn_45ca70 SetPtr4c65a4_Follow_45ca70
+#define fn_45ca80 SetPtr4c65a4_Follow_45ca80
+#define fn_45ca90 SetPtr4c65bc_Attack_45ca90
+#define fn_45caa0 SetPtr4c65bc_Attack_45caa0
+#define fn_45cab0 SetPtr4c65d4_Defend_45cab0
+#define fn_45cac0 SetPtr4c65d4_Defend_45cac0
+#define fn_45cad0 SetPtr4c65ec_AirStrike_45cad0
+#define fn_45cae0 SetPtr4c65ec_AirStrike_45cae0
+#define fn_45caf0 SetPtr4c6604_AirDrop_45caf0
+#define fn_45cb00 SetPtr4c6604_AirDrop_45cb00
+#define fn_45cb10 SetPtr4c661c_Recon_45cb10
+#define fn_45cb20 SetPtr4c661c_Recon_45cb20
+#define fn_45cb30 SetPtr4c6634_FastAttack_45cb30
+#define fn_45cb40 SetPtr4c6634_FastAttack_45cb40
+#define fn_45cb50 SetPtr4c664c_FastDefend_45cb50
+#define fn_45cb60 SetPtr4c664c_FastDefend_45cb60
+#define fn_45cb70 InitSend_45cb70
+#define fn_45cb80 SetPtr4c6664_Send_45cb80
+#define fn_45cb90 SetPtr4c667c_UnitScroll_45cb90
+#define fn_45cba0 SetPtr4c667c_UnitScroll_45cba0
+#define fn_45cbb0 Player_ClearTableAndInit
+#define fn_45cbd0 Arr6a4e40_FreeAll_45cbd0
+#define fn_45cc50 Obj45cc50_Create_45cc50
+#define fn_45cd10 Obj45cd10_ReleaseImageAndChildrenThenFree
+#define fn_45cd80 Arr6a4e40_ReleaseAll
+#define fn_45cdb0 Flags_OrMaskOrClear
+#define fn_45cdd0 ClearBits_45cdd0
+#define fn_45cdf0 Flags_TestAllMaskBitsSet
+#define fn_45ce10 Obj45cc50_StoreShortPairAtA8_45ce10
+#define fn_45ce30 AddrOfField0xA8_45ce30
+#define fn_45ce40 SetTextFromStringOrResource
+#define fn_45cf50 AddrOfField0xC0_45cf50
+#define fn_45cf60 Obj45cc50_SetSums_45cf60
+#define fn_45cf90 AddrOfField0xAC_45cf90
+#define fn_45cfa0 SetThisB0ToEdxReturnZero_45cfa0
+#define Obj45cc50_GetFontIndex_45cfb0 fn_45cfb0
+#define fn_45cfc0 Obj45cc50_SetField0xb4_AndReturn0_45cfc0
+#define Obj45cc50_GetBackgroundColourIndex_45cfd0 fn_45cfd0
+#define fn_45cfe0 Obj45cc50_SetField0xb8_AndReturn0_45cfe0
+#define Obj45cc50_GetTextColourIndex_45cff0 fn_45cff0
+#define fn_45d000 Obj45cc50_LoadImageOrCopyRecByFlags_45d000
+#define fn_45d030 Obj_LoadImageIfNameSet_45d030
+#define fn_45d060 Obj45cc50_CopyFromRec45d060_45d060
+#define fn_45d0a0 Obj45cc50_GetBox_45d0a0
+#define Obj45cc50_GetField0x10_45d0f0 fn_45d0f0
+#define fn_45d100 Obj45d100_CallEachChildUntilNonzero
+#define fn_45d130 Array6a4e40_ForEachChildCall45f680
+#define fn_45d1a0 Obj_ForEachChildCall45f680_45d1a0
+#define fn_45d1d0 Array6a4e40_SetFlagsOnFirstMatchAndChildren
+#define fn_45d220 Array6a4e40_FindFirstMatching
+#define fn_45d280 Obj_ForEachChildUntilNonzero_45d280
+#define fn_45d2b0 Obj45cc50_AppendChild_45d2b0
+#define fn_45d2e0 Arr6a4e40_AppendEntry
+#define fn_45d300 Arr6a4e40_RemoveEntry
+#define fn_45d370 Obj_LoadImageByNameOrResourceId
+#define fn_45d4b0 Obj6a5944Entry_RedrawDirtyWithChildren
+#define fn_45d5a0 Obj45d5a0_BlitOrColorFillRect
+#define fn_45d6c0 Obj6a5944Entry_DrawLabelText
+#define fn_45d780 Obj_IsPointInsideBounds_45d780
+#define fn_45d800 FlagMaskToIndex_45d800
+#define fn_45d850 Obj_ApplyArray6a5458ByFlagBits_45d850
+#define fn_45d8f0 Obj45cc50_AddChildren_45d8f0
+#define fn_45d990 Obj45cc50_InitTextLabelFromRec_45d990
+#define fn_45da00 Obj6a5944_SetChildFromRec_45da00
+#define fn_45da70 Campaign_ClearCountersAndLoadFiles
+#define fn_45da90 Arr6a4f60_FreeAll_45da90
+#define fn_45dac0 Obj45cc50_SetTextAndFlags_45dac0
+#define fn_45dc10 LoadCampaignFiles
+#define fn_45dd60 Obj_SetTextAndFlagsForFirstNIndices_45dd60
+#define fn_45ddb0 Obj_SetTextAndFlags_45ddb0
+#define fn_45de50 PtrList_ClearLow2BitsIfBit0x200_45de50
+#define fn_45de90 Obj_PropagateBit200ToBit0OfChildren_45de90
+#define fn_45ded0 TranslatePositionFields_45ded0
+#define fn_45df70 Obj_SetField3cOfChildrenAndField9c_45df70
+#define fn_45dfb0 Obj45cc50_CallOnChildren_45dfb0
+#define fn_45e000 Player_Init
+#define fn_45e060 Arr6a5058_FreeAll_45e060
+#define fn_45e120 Obj6a5458_ReleaseAllGlobals
+#define fn_45e140 Obj6a5050_CreateAndInit_45e140
+#define fn_45e200 Obj45e200_ReleaseImagesAndFree
+#define fn_45e330 Arr6a5058_ReleaseAll
+#define fn_45e360 Clear_g_6a5470_g_6a5050_AndReturn0_45e360
+#define fn_45e370 Obj6a5050_SetState
+#define fn_45e640 Obj_GetField4_45e640
+#define fn_45e650 Flags_OrMaskOrClearIfZero
+#define fn_45e670 Flags_ClearMaskBitsOrZero
+#define fn_45e6a0 Flags32_MatchesMask_45e6a0
+#define fn_45e6d0 Obj6a5050_SetField0x0C_45e6d0
+#define fn_45e6f0 SetText_45e6f0
+#define fn_45e930 Obj6a5050_SetField10
+#define Obj6a5050_GetField10_45e940 fn_45e940
+#define fn_45e950 Slot6a5458_SetArray14Entry_45e950
+#define fn_45e970 SetImageFromStringOrResource_45e970
+#define fn_45e9d0 Obj6a5050_SetFieldsFromRecord_45e9d0
+#define Obj6a5050_GetAddrOfX_45e9f0 Obj6a5050_GetAddrOfField0x40_45e9f0
+#define fn_45e9f0 Obj6a5050_GetAddrOfField0x40_45e9f0
+#define fn_45ea00 Obj6a5944Entry_StoreRectInSlot
+#define fn_45ea70 Obj6a5050_GetStateRectPtr
+#define fn_45eac0 Obj6a5050_SetField038_45eac0
+#define Obj6a5050_GetField38_45ead0 fn_45ead0
+#define fn_45eae0 Obj_SetField28To34ByIndex_45eae0
+#define fn_45eb30 Obj_DispatchEventToHandlerSlot
+#define fn_45eba0 SetImageFromStringOrResource
+#define fn_45ed90 Obj_IsPointInsideBounds_45ed90
+#define fn_45ef20 Obj_IsPointOutsideBounds_45ef20
+#define fn_45f020 Obj6a5944Entry_DrawIfDirty_45f020
+#define fn_45f280 Gfx_DrawFilledRectWithText
+#define fn_45f480 Obj6a5944Entry_DrawRectColoursAndText
+#define fn_45f570 Arr6a5058_DispatchEventToAll
+#define fn_45f5b0 Obj_DispatchEventReturnsOne_45f5b0
+#define fn_45f5e0 Arr6a5058_FindFirstAcceptedBy45ed90
+#define fn_45f650 Arr6a5058_SetAllStateZero
+#define fn_45f680 Obj6a5050_SetState0_45f680
+#define fn_45f690 Obj6a5470_ResetIfPointOutside_45f690
+#define fn_45f6c0 Arr6a5058_AppendEntry
+#define fn_45f6e0 Arr6a5058_RemoveItem
+#define fn_45f750 Obj_AnyOfBits0x10To0x100Set_45f750
+#define fn_45f7a0 Flags_GetFirstBitIndex_45f7a0
+#define fn_45f800 Obj6a5050_GetOrCreate_45f800
+#define fn_45f8d0 Slot6a5458_CreateAndInit
+#define fn_45f9a0 Obj6a5050_SetArrayRectText_45f9a0
+#define fn_45fa70 Obj6a5050_SetImageSlotsFromStringFields
+#define fn_45fac0 Obj6a5050_SetTextRect_45fac0
+#define fn_45fc90 Obj6a5050_GetField328_45fc90
+#define fn_45fca0 Obj6a5050_TranslatePositionFields
+#define fn_45fd40 Forward_Slot6a5458_CreateAndInit_WithEdx0_WithG_4c8c20_45fd40
+#define fn_45fd50 Forward_Slot6a5458_CreateAndInit_WithEdx1_WithG_4c8d60_45fd50
+#define fn_45fd60 Slot6a5458_CreateAndInit4c8ea0Idx2_45fd60
+#define fn_45fd70 InitSlot4_45fd70
+#define fn_45fd80 Obj6a5458_ReleaseAndClear_45fd80
+#define fn_45fda0 Obj45e2a0_ReleaseGlobal_6a545c
+#define fn_45fdc0 Obj45e2a0_ReleaseGlobal_6a5460
+#define fn_45fde0 Obj45e2a0_ReleaseGlobal_6a5464
+#define fn_45fe00 Obj45e2a0_ReleaseGlobal_6a5468
+#define fn_45fe20 Obj6a5050_HandleKeyChar
+#define fn_460140 Obj6a5050_RestoreDefaultName
+#define fn_460200 Obj6a5050_BeginNameEntry
+#define fn_460260 g_6a5050_Set_460260
+#define fn_460270 G6a5050_Get_460270
+#define fn_460280 Obj6a5050_HandleTextEditKey
+#define fn_4603a0 Obj6a5050_EndTextEntry
+#define fn_460400 Obj6a5050_BeginNameEntryAppendCursor
+#define fn_4604d0 TextEdit_AppendLineToMsgRingAndSendPacket
+#define fn_4605b0 Input_AssignKeyCode_4605b0
+#define fn_4607e0 AssignKey_4607e0
+#define fn_4608f0 Obj6a5050_Clear_4608f0
+#define fn_460940 Obj6a5050_EnterMode2IfIdle
+#define fn_460970 Obj6a5050_EnterMode3IfIdle
+#define fn_4609a0 Input_KeyName
+#define fn_4609f0 Arr6a5058_ForEachCall460a20
+#define fn_460a20 Obj_FirstDwordBit0_460a20
+#define fn_460a30 SBTN_GetString_460a30
+#define fn_460af0 MainWnd_PostClose_460af0
+#define fn_460b10 Control_Right
+#define fn_460b20 Control_Left
+#define fn_460b30 Control_Dive
+#define fn_460b60 Control_RollRight
+#define fn_460b90 Control_RollLeft
+#define fn_460bc0 Control_GunRight
+#define fn_460bf0 Control_GunLeft
+#define fn_460c20 Control_Forward
+#define fn_460c50 Control_Back
+#define fn_460c70 Control_KneelProne
+#define fn_460c80 Control_Slow
+#define fn_460c90 SetBits_g_6a547c_460c90
+#define fn_460ca0 Control_Fire
+#define fn_460d00 Control_MainWeapon
+#define fn_460d20 Control_HeavyWeapon
+#define fn_460d50 Control_SpecialItem
+#define fn_460d80 Army_CycleWeaponSlotIfNotLocked
+#define fn_460dc0 Control_Follow
+#define fn_460dd0 Control_Attack
+#define fn_460e00 Control_Defend
+#define fn_460e30 Control_AttackNow
+#define fn_460e50 Control_DefendNow
+#define fn_460e70 Control_Objective
+#define fn_460e80 Control_ViewMap
+#define fn_460e90 Control_Scroll
+#define fn_460ea0 Control_Chat
+#define fn_460eb0 Control_AirParatroop
+#define fn_460ec0 Control_AirRecon
+#define fn_460ed0 Control_AirStrike
+#define fn_460ee0 Control_NextUnit
+#define fn_460ef0 Input_ToggleCursorColor
+#define fn_460f10 Input_ToggleMouseRight
+#define fn_460f30 Input_LoadCursorColor
+#define fn_460fb0 Input_LoadMouseRight
+#define fn_461030 Input_SaveCursorColor
+#define fn_461070 Input_SaveMouseRight
+#define fn_4610b0 Input_LoadJoystickOn
+#define fn_461140 Input_SaveJoystickOn
+#define fn_461180 Game_HandleEscapeKey_KeyEntry_461180
+#define fn_4611a0 Control_DropItem
+#define fn_4611d0 Control_EnterVehicle
+#define fn_4611e0 Set_g_6a547c_Zero_4611e0
+#define fn_4611f0 Input_LoadKeyConfig
+#define fn_461480 Input_WriteKeyConfig
+#define fn_461970 Input_SelectBindingByteAndRefreshRows
+#define fn_461a20 Input_SetControlConfig
+#define fn_461b60 Rows4d0be4_CopyByteFromMatchingRows
+#define fn_461bd0 LoadObjects_Misc_airs
+#define fn_461c90 Globals6a564c_ClearSeven
+#define fn_461cc0 Globals6a5638_ReleaseImagesAndReset
+#define fn_461cf0 StartPara_461cf0
+#define fn_461d70 TimedOverlays6a5650_DrawAndAdvance
+#define fn_461fd0 Queue6a564c_DispatchFirstAndShift
+#define fn_462030 Army_DeployUnitAndRand_462030
+#define fn_4620a0 TimedOverlay_RunAirSupportEffectByMode_4620a0
+#define fn_462220 Table4e31ec_HasEntryNearPoint
+#define fn_4622d0 DispatchEvent_4622d0
+#define fn_462410 Army_ConsumeKindCounterAndQueueEvent
+#define fn_462500 Army_StoreGameField_462500
+#define fn_4625f0 ObjHead_4625f0
+#define fn_462630 Player_ClearFlagBytesAndTable
+#define fn_462650 FreeBuf6a5944AndReleaseGlobals
+#define fn_462680 Obj6a5944_CallStateHandler
+#define fn_4626e0 Obj6a5944_GetStateIndex
+#define fn_4626f0 Obj6a5944_Create
+#define fn_462740 Obj462740_ReleaseEntriesAndFree
+#define fn_462780 Flags16_OrMaskOrClear_462780
+#define fn_4627b0 Flags16_MatchesMask_4627b0
+#define fn_462810 Obj_SetImageNameIfNotNull_462810
+#define fn_462840 Obj6a5944_CopyFields64To6aFromDesc_462840
+#define fn_462880 Obj6a5944_SetPos_462880
+#define fn_4628c0 Obj_SetImageNameAndLoad_4628c0
+#define fn_462990 Obj6a5944_BltAndRedrawChildren
+#define fn_4629a0 Obj6a5944_Redraw_4629a0
+#define fn_462a70 Obj_CallOn45d100ForEachChild_462a70
+#define fn_462ac0 Obj6a5944_ForEachChildUntilNonzero
+#define fn_462af0 Obj6a5050_ValidateEnteredName
+#define fn_462d90 Obj6a5944_BltImageOrFillRect_462d90
+#define fn_462e70 Obj6a5944_CreateChildrenFromDescriptor
+#define fn_462f30 Obj6a5944_AddChild_462f30
+#define fn_462f70 UI_ReportMissingFile
+#define fn_463030 Audio_MuteFindCdromOpen_463030
+#define fn_4630a0 BootCamp_Load_4630a0
+#define fn_463250 Obj_SetBit800CallStateHandlerAfterAudio463030_463250
+#define fn_463280 Multi_RunDialogThenEnterHostOrRemoteScreen
+#define fn_463370 Btn_Options_463370
+#define fn_463380 Game_HandleEscapeKey
+#define fn_463450 MainWnd_PostClose_463450
+#define fn_4634b0 Btn_Back_4634b0
+#define fn_4634f0 Btn_BackReloadKeyConfig_4634f0
+#define fn_463540 Input_LoadKeyConfigThenCallStateHandler_463540
+#define fn_463580 Game_InstallKeyHandlersAndResetInputDelay
+#define fn_463630 ControlsDeviceScreen_ApplyConfigAndReturnToOptions
+#define fn_4636b0 Btn_TypicalConfig_4636b0
+#define fn_4636d0 RefreshInputRowsSetFlagsSetState_4636d0
+#define fn_463700 Btn_ResetToDefaults_463700
+#define fn_463730 Input_ToggleJoystickOn
+#define fn_4637a0 Btn_Cancel_4637a0
+#define fn_4637f0 Input_SaveAndReloadKeyConfig
+#define fn_463840 Obj6a5944_CallCallbackThenFn4206a0
+#define fn_463870 Obj6a5944_CallCallback_463870
+#define fn_463890 Obj6a5944_TailCallTableHandlerIfSet
+#define fn_4638b0 ScreenTable4d355c_Entry15_Empty_4638b0
+#define fn_4638c0 Obj6a5944_SetFlagsOnAllGroupsAndItems
+#define fn_463900 Screen_CreateFromDesc4d1158_StampTime
+#define fn_463970 OnTimeout5000_463970
+#define fn_463a00 ClearFlag6a5b68ReleaseHeldAndSetSubState0Return0_463a00
+#define fn_463a20 Obj6a5944_CreateWithPlayerStats_463a20
+#define fn_463aa0 Obj6a5050_CancelNameEntry
+#define fn_463b90 Player_StoreNameRowAndUpdateStats
+#define fn_463c10 Title2Screen_Create_463c10
+#define fn_463cc0 Arr6a4f60_FreeAllAndReleaseAudioEntries_463cc0
+#define fn_463ce0 Title2Screen_AdvanceEntryIndex_463ce0
+#define fn_463d40 Obj6a5944_LoadCampaignFiles_463d40
+#define fn_463da0 Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForRest_463da0
+#define fn_463e80 List4fe4c0_SelectRecordFromField38AndEnterState4
+#define fn_463f30 ScreenSelectMission_Construct
+#define fn_464000 G4b3f70_StopAudioOfTable4fe4c0EntryById_464000
+#define fn_464030 Title2Screen_AdvanceG4fe720StopAudioCreate_464030
+#define fn_464060 Obj6a5944_SetTextAndFlagsOfFourGroups_464060
+#define fn_4640a0 MapEntry_CheckFileAndEnterScreen
+#define fn_464240 Screen_CreateFromDesc4d12d8
+#define fn_464280 ReturnConst_0_464280
+#define fn_464290 ScreenOptions_Construct
+#define fn_4642e0 Screen_CreateAudioChannelToggleSliderRowsFromGameFields
+#define fn_464530 StopAudioAndReleaseObj_464530
+#define fn_464550 Credits_Initialize_464550
+#define fn_4645b0 ScreenAbout_Teardown_4645b0
+#define fn_4645d0 Btn_Controls_4645d0
+#define fn_4645e0 Obj6a5944_CallStateHandler0xa_4645e0
+#define fn_4645f0 Btn_TypicalConfiguration_4645f0
+#define fn_464600 Btn_AlternativeConfiguration_464600
+#define fn_464610 Obj6a5944_CallStateHandler0x13_464610
+#define fn_464620 Btn_JoystickConfiguration_464620
+#define fn_464630 Obj6a5944_CallStateHandler0x9_464630
+#define fn_464640 Obj6a5944_CreateFromDescriptor_464640
+#define fn_4646b0 ScreenControls_Construct
+#define fn_464740 Obj462740_ReleaseHeldAndSetSubState0
+#define fn_464760 Screen_CreateAudioChannelToggleSliderRows
+#define fn_4649b0 Screen_CreateAndOpenCreditsMovie
+#define fn_464a30 ScreenPlayAbout_ResetDisplayHandler
+#define fn_464aa0 Obj6a5944_CallStateHandler0xC_ThenMainFrame4089d0_464aa0
+#define fn_464ac0 Btn_Audio_464ac0
+#define fn_464ae0 Game_ClearFlag8AndSetState3_464ae0
+#define fn_464b80 Obj6a5944_CallStateHandler0xe_464b80
+#define fn_464b90 Obj6a5944_CallStateHandler0x11_464b90
+#define fn_464ba0 Obj6a5944_CallStateHandler0x12_464ba0
+#define fn_464bb0 Obj6a5944_CallStateHandler0x13_464bb0
+#define fn_464bc0 Obj6a5944_CallStateHandler0x14_464bc0
+#define fn_464bd0 Obj_SetG2cAndRestoreFlag1EntriesVolume_464bd0
+#define fn_464c20 Obj_ClearG2cAndMuteFlag1Entries_464c20
+#define fn_464c80 Audio_EnableCategory8Setting_464c80
+#define fn_464cd0 Audio_DisableCategory8Setting
+#define AudioMenu_EnableVoice_464d30 Obj6a5050_SetPanelChildState_464d30
+#define fn_464d30 Obj6a5050_SetPanelChildState_464d30
+#define fn_464d80 AudioMenu_DisableCategory4
+#define fn_464de0 AudioMenu_DecreaseCategory1Setting
+#define fn_464e60 AudioMenu_IncreaseCategory1Setting
+#define fn_464ef0 AudioMenu_DecreaseCategory8Setting
+#define fn_464f70 AudioMenu_IncreaseCategory8Setting
+#define fn_465000 AudioMenu_DecreaseCategory4Setting
+#define fn_465080 AudioMenu_IncreaseCategory4Setting
+#define fn_4651a0 Audio_ToggleStreamPlayback_4651a0
+#define fn_465240 EventTimer_ToggleRunning
+#define fn_465300 Game_SaveAsfAndCallMainFrame_465300
+#define fn_465370 Game_SaveAsfThenSelectNextScreen
+#define fn_465470 Outcome_BuildBitmapName
+#define fn_465630 ScreenStats_Construct
+#define fn_465740 ReleaseHeldAndSetSubState0Return1_465740
+#define fn_465750 Game_SetStateOrAdvanceMapEntry_465750
+#define fn_465840 Obj6a5050_PostWmCloseAndResetState
+#define fn_465870 GameState_EnterStatSubState
+#define fn_4658b0 GameState_ResetScreenAndInstallHandlerTableBySubState
+#define fn_465920 ScreenPlayOptions_Enter
+#define fn_465970 G6a5944_ReleaseAndClear
+#define fn_465990 Screen_CreateInputBindingRows_Variant0
+#define fn_465a00 Screen_CreateInputBindingRows_Variant1
+#define fn_465a70 Screen_CreateInputBindingRows_Variant2
+#define fn_465ae0 Input_SetAllBindingRowTexts
+#define fn_465be0 Input_SetAllBindingRowTexts_465be0
+#define fn_465c70 Input_SetBindingRowText
+#define fn_465e00 KeyBinding_SetRowText_465e00
+#define fn_465f30 KeyBinding_FindNameByScanCode
+#define fn_465f90 ActionTable4d0380_GetNameByCodeByte
+#define fn_465ff0 Screen_CreateJoystickToggle
+#define fn_466080 SetTextInt_466080
+#define fn_4660d0 Stats_DeleteAsfFiles
+#define fn_466160 ScreenState_Name
+#define fn_466180 Game_AdvanceToNextMapEntry_466180
+#define fn_4662c0 Lobby_Initialize
+#define fn_4664d0 MainFrame_KillTimerResetState_4664d0
+#define fn_466530 Lobby_RefreshOnFocus
+#define fn_466590 ScreenState6_Construct_StartTimer
+#define fn_466720 MainFrame_KillTimerResetState_466720
+#define fn_466780 Lobby_CheckFocusUpdate
+#define fn_4667e0 Obj6a5050_SetAndSend_4667e0
+#define fn_4668b0 Obj6a5050_ChdirToCampaignsAndSetState_4668b0
+#define fn_4669b0 ResetNetConnectionOpenAudioAndClearGameField0x68_4669b0
+#define fn_466a00 Lobby_LoadRuleFile
+#define fn_466c90 RulList_SetEntryTextsAndMarkCurrent
+#define fn_466e50 Obj6a5944_SetEntryStatesByRulNameMatch
+#define fn_467010 ReturnConst_0_467010
+#define fn_467020 ReturnConst_0_467020
+#define fn_467030 Lobby_UpdateSlotObjectStates
+#define fn_4670e0 Lobby_UpdateSelectedBitmaps
+#define fn_467160 Gfx_TruncateStringToFitWidth
+#define fn_4671c0 Lobby_UpdateItemTexts_4671c0
+#define fn_467200 Lobby_UpdateFourItemTextsFromObj4b4188_467200
+#define fn_4672a0 Net_GetPlayerStatus_4672a0
+#define fn_467330 Lobby_ScanRuleFiles
+#define fn_467720 Net_ReportRemoteMapError
+#define fn_467830 Packet506b68_SendWithCode0_467830
+#define fn_467840 Lobby_RevalidateMapAndLoadImage_467840
+#define fn_4678c0 Lobby_ValidateMap
+#define fn_467a70 Net_ReportRemoteMapErrorForCode
+#define fn_467ad0 TextLines6a570c_DrawInChildRect
+#define fn_467c10 Lobby_UpdateRule
+#define fn_467c90 DrawTextBoxes6a5a50_6a5948_467c90
+#define fn_467e40 ClearAndTestField9cPair_467e40
+#define fn_467e90 Obj_DrawTextLinesThenTextBoxes
+#define fn_467eb0 PtrArray6a5a98_FreeAll
+#define fn_467f00 StrQueue6a570c_AppendLine
+#define fn_467ff0 Gfx_DrawTextWrapped
+#define fn_468360 Obj6a5944List_SetStateZeroExcept_468360
+#define fn_4683a0 Obj6a5944List_SetStateZeroExcept_4683a0
+#define fn_4683e0 Stamp6a5b68_ExpireAfter5000
+#define fn_468420 Global6a5944_GetDwordAtA4PlusE8_468420
+#define fn_468440 Obj6a5050_Init_468440
+#define fn_4684b0 Screens_LoadImageOrTitleLegal
+#define fn_468510 Obj6a5944_IsStateInSet
+#define fn_468560 Lobby_ParseRuleFile
+#define fn_468790 String_CopyTruncateAtFirstDot
+#define fn_4687d0 String_StripTrailingNewline
+#define fn_4687f0 Obj6a5944_CallOn45dfb0ForEachChild
+#define fn_468830 Obj6a5944_StoreFirstNonzeroChildFlag
+#define fn_4688a0 Audio_StartOrStopSwitch_4688a0
+#define fn_468910 Voice_Init
+#define fn_4689e0 Timer_ReleaseAllEntriesAndFreeTables
+#define fn_468a90 File_OpenAndReadFirstBlock_468a90
+#define fn_468b50 Voice_CreateBufferFromWave
+#define fn_468de0 Voice_FillBufferByEntryId
+#define fn_468f10 Voice_FillBufferFromStream
+#define fn_469040 Timer_StartEventTimeSetEvent
+#define fn_4691b0 Table6a5ba8_SetEntryFlag200Or400_4691b0
+#define fn_469220 Timer_SetEventFlag
+#define fn_469290 Timer_KillMmEventAndClearFlags
+#define fn_469320 Timer_KillEvent_469320
+#define fn_4693b0 Timer_KillEntryTimerById_4693b0
+#define fn_469470 Voice_ReleaseEntryById
+#define fn_469510 Timer_KillEventById
+#define fn_469610 IfG6a5bacReleaseEntryFileAndBufferClearG6a5bb0_469610
+#define fn_469630 Table6a5ba8_GetEntryFrequency
+#define fn_469670 Table6a5ba8_SetEntryFrequency
+#define fn_4696b0 Table6a5ba8_GetEntryVolume_4696b0
+#define fn_4696f0 Timer_SetEventBufferVolume
+#define fn_469730 Table6a5ba8_GetEntryPan
+#define fn_469770 Table6a5ba8_SetEntryPan
+#define fn_4697b0 Rec6a5ba8_TimeSetEventCallback
+#define fn_469820 Voice_RefillBuffer
+#define fn_469bd0 Stream_ReadAtOffset
+#define fn_469d50 Voice_ReadFileIntoBufferPadSilence
+#define fn_469f50 Timer_FindEntryById
+#define fn_469f90 Timer_FindEvent
+#define fn_469fd0 Timer_FindFreeEntry
+#define fn_46a010 Timer_FindEntryByMmEventId
+#define fn_46a050 Table6a5b90_LookupValueByKeyOff_46a050
+#define fn_46a0a0 Timer_HasEntryWithMmEventId
+#define fn_46a0f0 Timer_SetEntryField48ById
+#define fn_46a120 Timer_GetEntryField48ById
+#define fn_46a150 Voice_GetVolume_46a150
+#define fn_46a160 Voice_ApplyVolumeToAllEntries
+#define fn_46a1b0 g_4d3b00_Get_46a1b0
+#define fn_46a1d0 Voice_Load
+#define fn_46a3a0 Table6a5bb8_FreeBuffersAndInvalidate
+#define fn_46a3f0 Table6a5bb8_LookupValueByKey
+#define fn_46a440 Voice_CreateBufferFromWave_Forward_46a440
+#define fn_46a460 Timer_KillEventByIdAndCall402b40
+#define fn_46a480 Timer_ProcessEvent_46a480
+#define fn_46a4f0 Timer_ProcessEvents
+#define fn_46a580 Timer_GetEventFlags
+#define fn_46a5a0 g_6a63b8_Set_46a5a0
+#define fn_46a5b0 Global6a63b8_Get_46a5b0
+#define fn_46a5c0 g_6a63b8_Toggle_46a5c0
+#define fn_46a5e0 InitPlayerStats
+#define fn_46a6e0 Nop_46a6e0
+#define fn_46a6f0 Table4fe4c0_SelectIndicesFromObj4b3f70
+#define fn_46a7c0 g_6a6488_Get
+#define fn_46a7d0 g_6a6488_Set_46a7d0
+#define fn_46a7e0 UpdatePlayerStats
+#define fn_46a970 SavePlayerStats
+#define fn_46aa50 SaveAsf
+#define fn_46aaa0 Stats_Load
+#define fn_46acd0 Stats_Save
+#define fn_46afe0 Block6a6490_CopyFrom6a64c0
+#define fn_46b000 Stats_LookupFlagsAndSelectRecord
+#define fn_46b040 Stats_LookupFlagsAndSelectSubRecord
+#define fn_46b080 StatsEntry_LoadDwordFromByteTable
+#define fn_46b0b0 StatsEntry_LoadByteFromByteTable
+#define fn_46b0e0 Table_FindByteByWordKey
+#define fn_46b120 Table_FindByteAtOffset3ByWordKey
+#define fn_46b160 File_LoadStatChunk
+#define fn_46b1d0 Asf_GetSlotRecord
+#define fn_46b280 File_IsMissing
+#define fn_46b2c0 Block6a6490_GetDword1BySelector
+#define fn_46b3e0 CheckNewPlayer
+#define fn_46b470 Table6a63e8_ContainsStringIgnoreCase
+#define fn_46b4b0 Table6a63e8_ClearEntryMatchingString
+#define fn_46b530 Rec4fe4c0_SetBit0OnAllRecordsAndSubentries
+#define fn_46b5c0 Save_WriteFlaggedObjectRecords
+#define fn_46b6c0 Object_LoadAsf
+#define fn_46b750 ObjAsf_ApplyRecordToObject
+#define fn_46b840 Cheat_Succumb_46b840
+#define fn_46b850 Game_FireArmyWinsEventIfSubState1
+#define fn_46b870 FlipAllahMode_Cycle_46b870
+#define fn_46b8d0 Counter4e3ab8_IncrementMod29_46b8d0
+#define fn_46b8e0 Cheat_Aeroballistic_46b8e0
+#define fn_46b8f0 Cheat_Invulnerable_46b8f0
+#define fn_46b910 Cheat_Paralysis_46b910
+#define fn_46b930 Flag4e3abc_Toggle
+#define fn_46b950 Cheat_Pyromancer_46b950
+#define fn_46b970 Cheat_Telekinetic_46b970
+#define fn_46b9e0 Obj4490d0_SetField0x280Shorts0xc0xeToFFFF_46b9e0
+#define fn_46ba10 Cheat_Kahuna_46ba10
+#define fn_46bac0 KeyBindings_InstallListOnce_46bac0
+#define fn_46bb00 Viewport_SetCenterClampedFromG6a6590If6a659c_46bb00
+#define fn_46bb30 Viewport_SetCenterClampedIfG6a659c_46bb30
+#define fn_46bb40 Viewport_StoreArgAndSetCenterFromObj_46bb40
+#define fn_46bb60 MousePoint_AddDeltaClampedIf_g_6a659c_46bb60
+#define fn_46bb90 Nop_46bb90
+#define fn_46bba0 Nop_46bba0
+#define fn_46bbb0 Nop_46bbb0
+#define fn_46bbc0 Nop_46bbc0
+#define fn_46bbd0 SmackVideo_ConstructAndOpen
+#define fn_46bd30 Timer_StopEvent
+#define fn_46bd80 Palette6a65a0_LoadSystemEntriesAndSetFlags
+#define fn_46bdf0 Timer_StartEvent
+#define fn_46beb0 SmackVideo_SetVolume
+#define fn_46bf50 Smack_ApplyPaletteToSurface
+#define fn_46bfc0 Smack_WaitAndStep
+#define fn_46bff0 Smack_ProcessFrame
+#define fn_46c130 Smack_BlitFrameCentered
+#define fn_46c200 TimeSetEventCallback_46c200
+#define fn_46c220 wrap_PostMessageA_46c220
+#define fn_46c240 SetG6a69a0FromEcx_46c240
+#define fn_46c250 Obj6a69a0_CallVtableSlot0AndClearField5_46c250
+#define fn_46c270 Obj6a69a0_ClearFieldAndPostMessage
+#define fn_46c290 ClearG6a69a0_46c290
+#define fn_46c2b0 DDraw_CreateColorKeyedSurface640x480
+#define fn_46c2d0 Records6a99c0_AppendZeroed
+#define fn_46c390 Table6a99c0_FindByLeadingDword
+#define fn_46c3d0 Records6a99c0_AppendAndInitFromObj_46c3d0
+#define fn_46c500 Obj_ClearFlag0Field7c_46c500
+#define fn_46c550 Array6a99c0_FreeUnflaggedEntries
+#define fn_46c5e0 Array6a99c0_FreeAllElements
+#define fn_46c660 Net_DispatchMessageType6ToObject
+#define fn_46c690 Net_QueueMessageType6
+#define fn_46c6d0 ((uint32_t (*)(void))0x46c6d0)
+#define fn_46c6d6 ((uint32_t (*)(void))0x46c6d6)
+#define fn_46da68 ((uint32_t (*)(void))0x46da68)
+#define fn_46da98 ((int32_t (*)(void *, char *, void *, void *))0x46da98)
+#define fn_46da9e ((int32_t (*)(char *, uint32_t, uint32_t, void *))0x46da9e)
+#define fn_46daa4 ((uint32_t (*)(char *, void *))0x46daa4)
+#define fn_46db15 ((uint32_t (*)(void))0x46db15)
+#define fn_46db49 ((uint32_t (*)(void))0x46db49)
+#define fn_46dbab ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x46dbab)
+#define fn_46dbdb ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x46dbdb)
+#define fn_46dc37 ((AM_THISCALL void * (*)(void *))0x46dc37)
+#define lib_mfc_CHandleMap_dtor ((uint32_t (*)(void))0x46dc5b)
+#define fn_46dc5b lib_mfc_CHandleMap_dtor
+#define fn_46dc9c ((uint32_t (*)(void))0x46dc9c)
+#define fn_46dce4 ((AM_STDCALL uint32_t (*)(uint8_t))0x46dce4)
+#define lib_mfc_CFileFind_Close ((AM_THISCALL uint32_t (*)(void *))0x46dd42)
+#define fn_46dd42 lib_mfc_CFileFind_Close
+#define lib_CFileFind_FindFile ((AM_THISCALL uint32_t (*)(void *, char *, uint32_t))0x46dd8c)
+#define fn_46dd8c lib_CFileFind_FindFile
+#define lib_mfc_CFileFind_GetLastAccessTime ((AM_THISCALL uint8_t (*)(int32_t, void *))0x46def8)
+#define fn_46def8 lib_mfc_CFileFind_GetLastAccessTime
+#define lib_mfc_CFileFind_GetLastWriteTime ((AM_THISCALL uint8_t (*)(int32_t, void *))0x46df23)
+#define fn_46df23 lib_mfc_CFileFind_GetLastWriteTime
+#define lib_mfc_CFileFind_GetCreationTime ((AM_THISCALL uint8_t (*)(int32_t, void *))0x46df4e)
+#define fn_46df4e lib_mfc_CFileFind_GetCreationTime
+#define lib_mfc_CFileFind_IsDots ((AM_THISCALL uint32_t (*)(void *))0x46df79)
+#define fn_46df79 lib_mfc_CFileFind_IsDots
+#define lib_CFileFind_FindNextFile ((AM_THISCALL int32_t (*)(int32_t))0x46dfb1)
+#define fn_46dfb1 lib_CFileFind_FindNextFile
+#define lib_mfc_CFileFind_GetFileURL ((AM_STDCALL uint32_t (*)(uint32_t))0x46dfec)
+#define fn_46dfec lib_mfc_CFileFind_GetFileURL
+#define fn_46e065 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46e065)
+#define lib_mfc_CFileFind_GetFilePath ((AM_STDCALL uint32_t (*)(uint32_t))0x46e080)
+#define fn_46e080 lib_mfc_CFileFind_GetFilePath
+#define lib_mfc_CFileFind_GetFileTitle ((AM_STDCALL uint32_t (*)(uint32_t))0x46e116)
+#define fn_46e116 lib_mfc_CFileFind_GetFileTitle
+#define lib_mfc_CFileFind_GetFileName ((AM_STDCALL uint32_t (*)(uint32_t))0x46e1a7)
+#define fn_46e1a7 lib_mfc_CFileFind_GetFileName
+#define fn_46e229 ((AM_THISCALL uint32_t (*)(int32_t, uint16_t))0x46e229)
+#define fn_46e250 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46e250)
+#define fn_46e276 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x46e276)
+#define fn_46e2a9 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x46e2a9)
+#define fn_46e2db ((AM_THISCALL uint32_t (*)(int32_t, uint8_t))0x46e2db)
+#define fn_46e2fe ((AM_THISCALL uint32_t (*)(int32_t, void *))0x46e2fe)
+#define fn_46e32d ((AM_THISCALL uint32_t (*)(void *))0x46e32d)
+#define fn_46e334 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e334)
+#define fn_46e350 ((uint32_t (*)(void))0x46e350)
+#define fn_46e393 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e393)
+#define fn_46e3af ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x46e3af)
+#define fn_46e3d9 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e3d9)
+#define fn_46e3f5 ((AM_THISCALL uint32_t (*)(void *))0x46e3f5)
+#define fn_46e3fc ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x46e3fc)
+#define fn_46e426 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e426)
+#define fn_46e442 ((AM_THISCALL uint32_t (*)(void *))0x46e442)
+#define fn_46e449 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x46e449)
+#define fn_46e473 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e473)
+#define fn_46e48f ((AM_THISCALL uint32_t (*)(void *))0x46e48f)
+#define fn_46e496 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x46e496)
+#define fn_46e4c0 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e4c0)
+#define fn_46e4dc ((AM_THISCALL uint32_t (*)(void *))0x46e4dc)
+#define fn_46e4e3 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e4e3)
+#define fn_46e4ff ((uint32_t (*)(void))0x46e4ff)
+#define fn_46e532 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e532)
+#define fn_46e54e ((uint32_t (*)(void))0x46e54e)
+#define fn_46e581 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e581)
+#define fn_46e59d ((uint32_t (*)(void))0x46e59d)
+#define lib_mfc_CDC_ExtTextOutA ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, uint32_t, void *, char *, uint32_t, void *))0x46e610)
+#define fn_46e610 lib_mfc_CDC_ExtTextOutA
+#define lib_mfc_CDC_TabbedTextOutA ((AM_THISCALL int32_t (*)(int32_t, void *, int32_t, int32_t, char *, int32_t, int32_t, void *, int32_t))0x46e635)
+#define fn_46e635 lib_mfc_CDC_TabbedTextOutA
+#define fn_46e689 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, void *, int32_t, int32_t, int32_t, int32_t, int32_t))0x46e689)
+#define fn_46e6d5 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e6d5)
+#define fn_46e6f1 ((uint32_t (*)(void))0x46e6f1)
+#define fn_46e725 ((uint32_t (*)(void))0x46e725)
+#define lib_mfc_CDragListBox_Dragging ((AM_THISCALL int32_t (*)(void *, uint32_t, uint32_t))0x46e7a0)
+#define fn_46e7a0 lib_mfc_CDragListBox_Dragging
+#define lib_mfc_CDragListBox_Dropped ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x46e7ea)
+#define fn_46e7ea lib_mfc_CDragListBox_Dropped
+#define lib_mfc_CDragListBox_DrawInsert ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x46e8c9)
+#define fn_46e8c9 lib_mfc_CDragListBox_DrawInsert
+#define lib_mfc_CDragListBox_DrawSingle ((AM_STDCALL uint32_t (*)(uint32_t))0x46e8ee)
+#define fn_46e8ee lib_mfc_CDragListBox_DrawSingle
+#define lib_mfc_CDragListBox_OnChildNotify ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, void *, void *))0x46e9e5)
+#define fn_46e9e5 lib_mfc_CDragListBox_OnChildNotify
+#define fn_46eaa7 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46eaa7)
+#define fn_46eae0 ((uint32_t (*)(void))0x46eae0)
+#define lib_mfc_CToolBarCtrl_AddBitmap_46eb18 ((AM_THISCALL int32_t (*)(void *, int32_t, void *))0x46eb18)
+#define fn_46eb18 lib_mfc_CToolBarCtrl_AddBitmap_46eb18
+#define lib_mfc_CToolBarCtrl_AddBitmap_46eb4c ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x46eb4c)
+#define fn_46eb4c lib_mfc_CToolBarCtrl_AddBitmap_46eb4c
+#define lib_mfc_CToolBarCtrl_SaveState ((AM_THISCALL uint32_t (*)(void *, void *, char *, char *))0x46eb83)
+#define fn_46eb83 lib_mfc_CToolBarCtrl_SaveState
+#define lib_mfc_CToolBarCtrl_RestoreState ((AM_THISCALL uint32_t (*)(void *, void *, char *, char *))0x46ebb3)
+#define fn_46ebb3 lib_mfc_CToolBarCtrl_RestoreState
+#define lib_mfc_CToolBarCtrl_AddString ((AM_THISCALL uint32_t (*)(int32_t, void *))0x46ebe3)
+#define fn_46ebe3 lib_mfc_CToolBarCtrl_AddString
+#define lib_mfc_CToolBarCtrl_OnCreate ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46ec09)
+#define fn_46ec09 lib_mfc_CToolBarCtrl_OnCreate
+#define fn_46ec32 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46ec32)
+#define fn_46ec6b ((uint32_t (*)(void))0x46ec6b)
+#define lib_mfc_CStatusBarCtrl_GetText ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x46ecce)
+#define fn_46ecce lib_mfc_CStatusBarCtrl_GetText
+#define lib_mfc_CStatusBarCtrl_GetBorders ((AM_THISCALL int32_t (*)(void *, void *, void *, void *))0x46ed96)
+#define fn_46ed96 lib_mfc_CStatusBarCtrl_GetBorders
+#define fn_46edd3 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x46edd3)
+#define fn_46ee07 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46ee07)
+#define fn_46ee40 ((uint32_t (*)(void))0x46ee40)
+#define lib_mfc_CListCtrl_InsertColumn ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, int32_t, int32_t))0x46ee98)
+#define fn_46ee98 lib_mfc_CListCtrl_InsertColumn
+#define lib_mfc_CListCtrl_InsertItem ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x46eeeb)
+#define fn_46eeeb lib_mfc_CListCtrl_InsertItem
+#define lib_mfc_CListCtrl_HitTest ((AM_THISCALL int32_t (*)(void *, uint32_t, uint32_t, void *))0x46ef37)
+#define fn_46ef37 lib_mfc_CListCtrl_HitTest
+#define lib_mfc_CListCtrl_SetItem ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x46ef6d)
+#define fn_46ef6d lib_mfc_CListCtrl_SetItem
+#define lib_mfc_CListCtrl_GetItemText_46efbb ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x46efbb)
+#define fn_46efbb lib_mfc_CListCtrl_GetItemText_46efbb
+#define lib_mfc_CListCtrl_GetItemText_46f060 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x46f060)
+#define fn_46f060 lib_mfc_CListCtrl_GetItemText_46f060
+#define lib_mfc_CListCtrl_GetItemData ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f0a5)
+#define fn_46f0a5 lib_mfc_CListCtrl_GetItemData
+#define fn_46f0ea ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x46f0ea)
+#define fn_46f118 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f118)
+#define fn_46f151 ((uint32_t (*)(void))0x46f151)
+#define fn_46f1e1 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f1e1)
+#define fn_46f21a ((uint32_t (*)(void))0x46f21a)
+#define lib_mfc_CTreeCtrl_GetItemText ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x46f272)
+#define fn_46f272 lib_mfc_CTreeCtrl_GetItemText
+#define lib_mfc_CTreeCtrl_GetItemImage ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, void *, void *))0x46f312)
+#define fn_46f312 lib_mfc_CTreeCtrl_GetItemImage
+#define lib_mfc_CTreeCtrl_GetItemState ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x46f351)
+#define fn_46f351 lib_mfc_CTreeCtrl_GetItemState
+#define lib_mfc_CTreeCtrl_GetItemData ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f389)
+#define fn_46f389 lib_mfc_CTreeCtrl_GetItemData
+#define lib_mfc_CTreeCtrl_ItemHasChildren ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f3b7)
+#define fn_46f3b7 lib_mfc_CTreeCtrl_ItemHasChildren
+#define lib_mfc_CTreeCtrl_SetItem ((AM_THISCALL int32_t (*)(void *, void *, uint32_t, char *, int32_t, int32_t, uint32_t, uint32_t, int32_t))0x46f3e5)
+#define fn_46f3e5 lib_mfc_CTreeCtrl_SetItem
+#define lib_mfc_CTreeCtrl_InsertItem ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x46f433)
+#define fn_46f433 lib_mfc_CTreeCtrl_InsertItem
+#define lib_mfc_CTreeCtrl_HitTest ((AM_THISCALL void * (*)(void *, uint32_t, uint32_t, void *))0x46f487)
+#define fn_46f487 lib_mfc_CTreeCtrl_HitTest
+#define fn_46f4bd ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f4bd)
+#define fn_46f4f6 ((uint32_t (*)(void))0x46f4f6)
+#define fn_46f575 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f575)
+#define fn_46f5ae ((uint32_t (*)(void))0x46f5ae)
+#define fn_46f612 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f612)
+#define fn_46f64b ((uint32_t (*)(void))0x46f64b)
+#define fn_46f753 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f753)
+#define fn_46f78c ((uint32_t (*)(void))0x46f78c)
+#define fn_46f7c4 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f7c4)
+#define fn_46f7fd ((uint32_t (*)(void))0x46f7fd)
+#define fn_46f838 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x46f838)
+#define fn_46f866 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f866)
+#define fn_46f89f ((uint32_t (*)(void))0x46f89f)
+#define fn_46f90c ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f90c)
+#define fn_46f945 ((uint32_t (*)(void))0x46f945)
+#define fn_46f980 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x46f980)
+#define fn_46f9e8 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f9e8)
+#define fn_46fa21 ((uint32_t (*)(void))0x46fa21)
+#define fn_46fa59 ((uint32_t (*)(void))0x46fa59)
+#define fn_46fa9e ((AM_STDCALL uint32_t (*)(uint8_t))0x46fa9e)
+#define fn_46faba ((uint32_t (*)(void))0x46faba)
+#define fn_46faed ((AM_THISCALL int32_t (*)(int32_t))0x46faed)
+#define lib_mfc_afxMapHIMAGELIST ((uint32_t (*)(void))0x46fb17)
+#define fn_46fb17 lib_mfc_afxMapHIMAGELIST
+#define fn_46fb87 ((AM_THISCALL int32_t (*)(int32_t))0x46fb87)
+#define fn_46fb9d ((uint32_t (*)(void))0x46fb9d)
+#define fn_46fbc7 ((AM_STDCALL uint32_t (*)(uint32_t))0x46fbc7)
+#define lib_mfc_CImageList_Create_46fbe3 ((AM_THISCALL int32_t (*)(void *, int32_t, int32_t, uint32_t, int32_t, int32_t))0x46fbe3)
+#define fn_46fbe3 lib_mfc_CImageList_Create_46fbe3
+#define fn_46fc0b ((AM_STDCALL uint32_t (*)(char *, int32_t, int32_t, uint32_t))0x46fc0b)
+#define fn_46fc3d ((AM_STDCALL uint32_t (*)(char *, int32_t, int32_t, uint32_t))0x46fc3d)
+#define lib_mfc_CImageList_Create_46fc6f ((AM_STDCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x46fc6f)
+#define fn_46fc6f lib_mfc_CImageList_Create_46fc6f
+#define fn_46fca0 ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x46fca0)
+#define lib_mfc_CImageList_Read ((AM_THISCALL uint8_t (*)(int32_t, uint32_t))0x46fccd)
+#define fn_46fccd lib_mfc_CImageList_Read
+#define lib_mfc_CImageList_Write ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46fcfa)
+#define fn_46fcfa lib_mfc_CImageList_Write
+#define fn_46fd1e ((AM_STDCALL uint32_t (*)(uint8_t))0x46fd1e)
+#define fn_46fd3a ((uint32_t (*)(void))0x46fd3a)
+#define lib_mfc_CListBox_GetCurSel ((AM_THISCALL uint32_t (*)(int32_t))0x46fd6d)
+#define fn_46fd6d lib_mfc_CListBox_GetCurSel
+#define fn_46fd80 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fd80)
+#define fn_46fd9c ((AM_STDCALL uint32_t (*)(uint8_t))0x46fd9c)
+#define fn_46fdb8 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fdb8)
+#define fn_46fdd4 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fdd4)
+#define fn_46fdf0 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fdf0)
+#define fn_46fe0c ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe0c)
+#define fn_46fe28 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe28)
+#define fn_46fe44 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe44)
+#define fn_46fe60 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe60)
+#define fn_46fe7c ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe7c)
+#define fn_46fe98 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe98)
+#define fn_46feb4 ((AM_STDCALL uint32_t (*)(uint8_t))0x46feb4)
+#define fn_46fed0 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fed0)
+#define fn_46fef4 ((uint32_t (*)(void))0x46fef4)
+#define fn_46ff25 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff25)
+#define fn_46ff41 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff41)
+#define fn_46ff5d ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff5d)
+#define fn_46ff79 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff79)
+#define fn_46ff95 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff95)
+#define fn_46ffb1 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ffb1)
+#define fn_46ffcd ((AM_THISCALL uint32_t (*)(void *))0x46ffcd)
+#define fn_46ffda ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x46ffda)
+#define lib_mfc_CArchiveStream_Read ((uint32_t (*)(void))0x47003b)
+#define fn_47003b lib_mfc_CArchiveStream_Read
+#define lib_mfc_CArchiveStream_Write ((uint32_t (*)(void))0x470093)
+#define fn_470093 lib_mfc_CArchiveStream_Write
+#define lib_mfc_CArchiveStream_Seek ((uint32_t (*)(void))0x4700ec)
+#define fn_4700ec lib_mfc_CArchiveStream_Seek
+#define lib_crt_onexit ((uint32_t (*)(uint32_t))0x4701c0)
+#define fn_4701c0 lib_crt_onexit
+#define fn_470250 ((int32_t (*)(uint32_t))0x470250)
+#define lib_crt_JumpToContinuation ((uint32_t (*)(void *))0x4702b0)
+#define fn_4702b0 lib_crt_JumpToContinuation
+#define fn_4702f0 ((uint32_t (*)(uint32_t, void *))0x4702f0)
+#define fn_470300 ((uint32_t (*)(uint32_t, void *))0x470300)
+#define fn_470310 ((uint32_t (*)(uint32_t, void *))0x470310)
+#define lib_crt_UnwindNestedFrames ((AM_STDCALL uint32_t (*)(void *, void *))0x470320)
+#define fn_470320 lib_crt_UnwindNestedFrames
+#define lib_crt_CxxFrameHandler ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x470380)
+#define fn_470380 lib_crt_CxxFrameHandler
+#define lib_crt_CallCatchBlock2 ((uint32_t (*)(uint32_t, uint32_t, uint32_t, int32_t, uint32_t))0x4703e0)
+#define fn_4703e0 lib_crt_CallCatchBlock2
+#define lib_crt_CatchGuardHandler ((uint32_t (*)(uint32_t, int32_t, uint32_t))0x470440)
+#define fn_470440 lib_crt_CatchGuardHandler
+#define lib_crt_CallSETranslator ((uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x470470)
+#define fn_470470 lib_crt_CallSETranslator
+#define lib_crt_TranslatorGuardHandler ((uint32_t (*)(int32_t, int32_t, uint32_t))0x470540)
+#define fn_470540 lib_crt_TranslatorGuardHandler
+#define lib_crt_GetRangeOfTrysToCheck ((int32_t (*)(int32_t, int32_t, int32_t, void *, void *))0x4705d0)
+#define fn_4705d0 lib_crt_GetRangeOfTrysToCheck
+#define lib_crt_global_unwind2 ((uint32_t (*)(void *))0x470650)
+#define fn_470650 lib_crt_global_unwind2
+#define lib_crt_local_unwind2 ((uint32_t (*)(int32_t, int32_t))0x470692)
+#define fn_470692 lib_crt_local_unwind2
+#define lib_crt_abnormal_termination ((int32_t (*)(void))0x4706fa)
+#define fn_4706fa lib_crt_abnormal_termination
+#define fn_47071d ((AM_THISCALL uint32_t (*)(uint32_t))0x47071d)
+#define lib_crt_NLG_Notify ((AM_STDCALL uint32_t (*)(uint32_t))0x470726)
+#define fn_470726 lib_crt_NLG_Notify
+#define fn_470740 ((int32_t (*)(char *, char *, uint32_t))0x470740)
+#define lib_strtok ((uint32_t (*)(void *, void *))0x470780)
+#define fn_470780 lib_strtok
+#define lib_free ((uint32_t (*)(void *))0x470870)
+#define fn_470870 lib_free
+#define lib_malloc ((uint32_t (*)(uint32_t))0x4708e0)
+#define fn_4708e0 lib_malloc
+#define lib_crt_nh_malloc ((int32_t (*)(uint32_t, int32_t))0x470900)
+#define fn_470900 lib_crt_nh_malloc
+#define lib_crt_heap_alloc ((void * (*)(int32_t))0x470950)
+#define fn_470950 lib_crt_heap_alloc
+#define lib_crt_atol ((int32_t (*)(void *))0x4709b0)
+#define fn_4709b0 lib_crt_atol
+#define lib_atoi ((uint32_t (*)(uint32_t))0x470a50)
+#define fn_470a50 lib_atoi
+#define lib_itoa ((uint32_t (*)(int32_t, uint32_t, int32_t))0x470b30)
+#define fn_470b30 lib_itoa
+#define lib_crt_xtoa ((uint32_t (*)(uint32_t, char *, uint32_t, int32_t))0x470b70)
+#define fn_470b70 lib_crt_xtoa
+#define lib_fclose ((uint32_t (*)(int32_t))0x470d50)
+#define fn_470d50 lib_fclose
+#define lib_crt_fclose_lk ((uint32_t (*)(int32_t))0x470d90)
+#define fn_470d90 lib_crt_fclose_lk
+#define lib_fread ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x470e00)
+#define fn_470e00 lib_fread
+#define lib_crt_fread ((uint32_t (*)(void *, uint32_t, uint32_t, void *))0x470e40)
+#define fn_470e40 lib_crt_fread
+#define fn_470f80 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x470f80)
+#define lib_fopen ((uint32_t (*)(uint32_t, uint32_t))0x470fc0)
+#define fn_470fc0 lib_fopen
+#define lib_crt_fpmath ((uint32_t (*)(int32_t))0x470fe0)
+#define fn_470fe0 lib_crt_fpmath
+#define fn_471000 ((uint32_t (*)(void))0x471000)
+#define lib_crt_cfltcvt_init ((uint32_t (*)(void))0x471010)
+#define fn_471010 lib_crt_cfltcvt_init
+#define lib_crt_ftol ((int64_t (*)(void))0x471060)
+#define fn_471060 lib_crt_ftol
+#define lib_sprintf ((int (*)(char *, const char *, ...))0x471090)
+#define fn_471090 lib_sprintf
+#define lib_chkstk ((uint32_t (*)(void))0x471100)
+#define fn_471100 lib_chkstk
+#define lib_realloc ((uint32_t (*)(void *, uint32_t))0x471130)
+#define fn_471130 lib_realloc
+#define lib_fwrite ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x4712e0)
+#define fn_4712e0 lib_fwrite
+#define lib_crt_fwrite ((uint32_t (*)(char *, uint32_t, uint32_t, void *))0x471320)
+#define fn_471320 lib_crt_fwrite
+#define lib_time ((uint32_t (*)(void *))0x471470)
+#define fn_471470 lib_time
+#define lib_ftell ((uint32_t (*)(uint32_t))0x4715a0)
+#define fn_4715a0 lib_ftell
+#define lib_crt_ftell_lk ((int32_t (*)(void *))0x4715d0)
+#define fn_4715d0 lib_crt_ftell_lk
+#define lib_fseek ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x471780)
+#define fn_471780 lib_fseek
+#define lib_crt_fseek_lk ((int32_t (*)(int32_t, int32_t, int32_t))0x4717c0)
+#define fn_4717c0 lib_crt_fseek_lk
+#define lib_srand ((uint32_t (*)(uint32_t))0x471860)
+#define fn_471860 lib_srand
+#define lib_rand ((uint32_t (*)(void))0x471870)
+#define fn_471870 lib_rand
+#define lib_crt_strncpy ((char * (*)(char *, char *, uint32_t))0x4718a0)
+#define fn_4718a0 lib_crt_strncpy
+#define lib_asin ((uint32_t (*)(void))0x4719a0)
+#define fn_4719a0 lib_asin
+#define fn_4719bd ((uint32_t (*)(int32_t, uint32_t))0x4719bd)
+#define lib_strnicmp ((uint32_t (*)(void *, char *, int32_t))0x471a70)
+#define fn_471a70 lib_strnicmp
+#define lib_getcwd ((uint32_t (*)(uint32_t, uint32_t))0x471b80)
+#define fn_471b80 lib_getcwd
+#define lib_crt_getdcwd_lk ((char (*)(int32_t, char *, uint32_t))0x471bf0)
+#define fn_471bf0 lib_crt_getdcwd_lk
+#define lib_crt_validdrive ((uint32_t (*)(uint32_t))0x471d20)
+#define fn_471d20 lib_crt_validdrive
+#define fn_471d60 ((char (*)(void *, void *))0x471d60)
+#define lib_chdir ((uint32_t (*)(char *))0x471e30)
+#define fn_471e30 lib_chdir
+#define lib_mbscmp ((int32_t (*)(void *, void *))0x471ed0)
+#define fn_471ed0 lib_mbscmp
+#define lib_fullpath ((char * (*)(char *, char *, char *))0x471fd0)
+#define fn_471fd0 lib_fullpath
+#define lib_makepath ((uint32_t (*)(char *, char *, char *, char *, char *))0x4720a0)
+#define fn_4720a0 lib_makepath
+#define lib_sscanf ((int (*)(const char *, const char *, ...))0x472140)
+#define fn_472140 lib_sscanf
+#define fn_472190 ((char (*)(char *, int32_t, void *))0x472190)
+#define fn_472220 ((uint32_t (*)(void *, uint32_t, uint32_t))0x472220)
+#define lib_crt_type_info_dtor ((AM_THISCALL uint32_t (*)(void *))0x472290)
+#define fn_472290 lib_crt_type_info_dtor
+#define fn_4722c0 ((AM_STDCALL uint32_t (*)(uint8_t))0x4722c0)
+#define lib_memmove ((uint32_t (*)(void *, void *, uint32_t))0x472430)
+#define fn_472430 lib_memmove
+#define lib_fgetpos ((uint32_t (*)(uint32_t, void *))0x472770)
+#define fn_472770 lib_fgetpos
+#define lib_fsetpos ((uint32_t (*)(uint32_t, void *))0x4727a0)
+#define fn_4727a0 lib_fsetpos
+#define lib_crt_cinit ((uint32_t (*)(void))0x4727c0)
+#define fn_4727c0 lib_crt_cinit
+#define lib_exit ((uint32_t (*)(uint32_t))0x4727f0)
+#define fn_4727f0 lib_exit
+#define lib_crt_exit ((uint32_t (*)(int32_t))0x472810)
+#define fn_472810 lib_crt_exit
+#define lib_crt_doexit ((uint32_t (*)(uint32_t, int32_t, int32_t))0x472850)
+#define fn_472850 lib_crt_doexit
+#define fn_472910 ((uint32_t (*)(void))0x472910)
+#define fn_472920 ((uint32_t (*)(void))0x472920)
+#define lib_crt_initterm ((uint32_t (*)(void *, void *))0x472930)
+#define fn_472930 lib_crt_initterm
+#define lib_strstr ((uint32_t (*)(void *, char *))0x472950)
+#define fn_472950 lib_strstr
+#define lib_crt_isspace ((uint32_t (*)(int32_t))0x472ac0)
+#define fn_472ac0 lib_crt_isspace
+#define lib_fflush ((uint32_t (*)(int32_t))0x472ca0)
+#define fn_472ca0 lib_fflush
+#define lib_crt_fflush_lk ((int32_t (*)(int32_t))0x472ce0)
+#define fn_472ce0 lib_crt_fflush_lk
+#define lib_crt_flush ((uint32_t (*)(void *))0x472d20)
+#define fn_472d20 lib_crt_flush
+#define lib_crt_flsall ((int32_t (*)(int32_t))0x472da0)
+#define fn_472da0 lib_crt_flsall
+#define fn_472e60 ((int32_t (*)(void *, void *, uint32_t))0x472e60)
+#define lib_strchr ((uint32_t (*)(void *, char))0x472ec0)
+#define fn_472ec0 lib_strchr
+#define lib_crt_WinMainCRTStartup ((uint32_t (*)(void))0x472f80)
+#define fn_472f80 lib_crt_WinMainCRTStartup
+#define fn_473130 ((uint32_t (*)(int32_t))0x473130)
+#define lib_EH_prolog ((uint32_t (*)(void))0x473160)
+#define fn_473160 lib_EH_prolog
+#define fn_473180 ((char (*)(char *))0x473180)
+#define lib_crt_beginthreadex ((void * (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, void *))0x4731d0)
+#define fn_4731d0 lib_crt_beginthreadex
+#define lib_crt_threadstartex ((uint32_t (*)(void *))0x473250)
+#define fn_473250 lib_crt_threadstartex
+#define lib_crt_endthreadex ((uint32_t (*)(uint32_t))0x473300)
+#define fn_473300 lib_crt_endthreadex
+#define lib_crt_memset ((void * (*)(void *, int32_t, uint32_t))0x473340)
+#define fn_473340 lib_crt_memset
+#define lib_crt_memcmp ((int32_t (*)(void *, void *, uint32_t))0x4733a0)
+#define fn_4733a0 lib_crt_memcmp
+#define fn_473450 ((uint32_t (*)(void *, void *, uint32_t))0x473450)
+#define lib_crt_wcslen ((int32_t (*)(void *))0x473790)
+#define fn_473790 lib_crt_wcslen
+#define lib_crt_mbschr ((uint8_t (*)(void *, uint32_t))0x4737b0)
+#define fn_4737b0 lib_crt_mbschr
+#define lib_crt_mbspbrk ((char (*)(void *, void *))0x473880)
+#define fn_473880 lib_crt_mbspbrk
+#define lib_crt_mbsupr ((uint8_t (*)(void *))0x473930)
+#define fn_473930 lib_crt_mbsupr
+#define lib_crt_mbslwr ((uint8_t (*)(void *))0x4739e0)
+#define fn_4739e0 lib_crt_mbslwr
+#define lib_crt_mbsrev ((uint8_t (*)(void *))0x473a90)
+#define fn_473a90 lib_crt_mbsrev
+#define lib_crt_CxxThrowException ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x473b10)
+#define fn_473b10 lib_crt_CxxThrowException
+#define lib_crt_mbsrchr ((uint8_t (*)(void *, uint32_t))0x473b60)
+#define fn_473b60 lib_crt_mbsrchr
+#define fn_473bf0 ((char * (*)(char *, char *))0x473bf0)
+#define lib_crt_splitpath ((uint32_t (*)(void *, void *, void *, int32_t, void *))0x473ce0)
+#define fn_473ce0 lib_crt_splitpath
+#define lib_crt_mbsinc ((uint8_t (*)(void *))0x473e60)
+#define fn_473e60 lib_crt_mbsinc
+#define lib_crt_expand ((void * (*)(void *, uint32_t))0x473e80)
+#define fn_473e80 lib_crt_expand
+#define lib_crt_msize ((uint32_t (*)(void *))0x473f30)
+#define fn_473f30 lib_crt_msize
+#define fn_473fa0 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t, void *, uint32_t))0x473fa0)
+#define fn_474018 ((uint32_t (*)(void))0x474018)
+#define fn_474040 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t, void *))0x474040)
+#define fn_4740b9 ((uint32_t (*)(void))0x4740b9)
+#define lib_crt_ArrayUnwind ((uint32_t (*)(uint32_t, uint32_t, int32_t, void *))0x4740f0)
+#define fn_4740f0 lib_crt_ArrayUnwind
+#define lib_crt_setmbcp ((uint32_t (*)(uint32_t))0x474180)
+#define fn_474180 lib_crt_setmbcp
+#define lib_crt_getSystemCP ((int32_t (*)(int32_t))0x4743a0)
+#define fn_4743a0 lib_crt_getSystemCP
+#define lib_crt_CPtoLCID ((uint32_t (*)(uint32_t))0x4743f0)
+#define fn_4743f0 lib_crt_CPtoLCID
+#define lib_crt_setSBCS ((uint32_t (*)(void))0x474450)
+#define fn_474450 lib_crt_setSBCS
+#define lib_crt_initmbctable ((uint32_t (*)(void))0x474490)
+#define fn_474490 lib_crt_initmbctable
+#define fn_4744a0 ((int32_t (*)(int32_t))0x4744a0)
+#define lib_crt_strtoxl ((uint32_t (*)(void *, void *, uint32_t, uint32_t))0x4744d0)
+#define fn_4744d0 lib_crt_strtoxl
+#define fn_474760 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x474760)
+#define fn_474790 ((uint32_t (*)(uint32_t))0x474790)
+#define lib_crt_make_time_t ((int32_t (*)(void *, int32_t))0x4747b0)
+#define fn_4747b0 lib_crt_make_time_t
+#define lib_crt_gmtime ((int32_t (*)(void *))0x4749f0)
+#define fn_4749f0 lib_crt_gmtime
+#define lib_crt_localtime ((uint32_t (*)(void *))0x474b60)
+#define fn_474b60 lib_crt_localtime
+#define lib_crt_strftime ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x4752a0)
+#define fn_4752a0 lib_crt_strftime
+#define lib_crt_Strftime ((int32_t (*)(void *, uint32_t, void *, uint32_t, void *))0x4752c0)
+#define fn_4752c0 lib_crt_Strftime
+#define lib_crt_expandtime ((uint32_t (*)(uint8_t, void *, void *, void *, int32_t))0x475410)
+#define fn_475410 lib_crt_expandtime
+#define lib_crt_store_str ((uint32_t (*)(char *, void *, void *))0x4759b0)
+#define fn_4759b0 lib_crt_store_str
+#define lib_crt_store_num ((uint32_t (*)(int32_t, uint32_t, void *, void *))0x4759e0)
+#define fn_4759e0 lib_crt_store_num
+#define lib_crt_store_number ((uint32_t (*)(int32_t, void *, void *))0x475a80)
+#define fn_475a80 lib_crt_store_number
+#define lib_crt_store_winword ((uint32_t (*)(void *, uint32_t, void *, void *, uint32_t))0x475af0)
+#define fn_475af0 lib_crt_store_winword
+#define lib_crt_dosmaperr ((uint32_t (*)(void *))0x475e40)
+#define fn_475e40 lib_crt_dosmaperr
+#define fn_475ec0 ((int32_t (*)(void))0x475ec0)
+#define fn_475ed0 ((int32_t (*)(void))0x475ed0)
+#define lib_crt_InternalCxxFrameHandler ((uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, void *, int32_t, uint32_t, uint32_t))0x475ee0)
+#define fn_475ee0 lib_crt_InternalCxxFrameHandler
+#define lib_crt_FindHandler ((uint32_t (*)(void *, int32_t, uint32_t, uint32_t, int32_t, char, uint32_t, uint32_t))0x475fb0)
+#define fn_475fb0 lib_crt_FindHandler
+#define lib_crt_FindHandlerForForeignException ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, int32_t, uint32_t, uint32_t))0x476270)
+#define fn_476270 lib_crt_FindHandlerForForeignException
+#define lib_crt_FrameUnwindToState ((uint32_t (*)(int32_t, uint32_t, int32_t, int32_t))0x476350)
+#define fn_476350 lib_crt_FrameUnwindToState
+#define lib_crt_CatchIt ((uint32_t (*)(uint32_t, int32_t, uint32_t, uint32_t, uint32_t, int32_t, int32_t, void *, uint32_t, int32_t))0x476430)
+#define fn_476430 lib_crt_CatchIt
+#define lib_crt_CallCatchBlock ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x4764c0)
+#define fn_4764c0 lib_crt_CallCatchBlock
+#define fn_4765b8 ((uint32_t (*)(void))0x4765b8)
+#define lib_crt_BuildCatchObject ((uint32_t (*)(int32_t, int32_t, void *, void *))0x476650)
+#define fn_476650 lib_crt_BuildCatchObject
+#define lib_crt_DestructExceptionObject ((uint32_t (*)(int32_t))0x476860)
+#define fn_476860 lib_crt_DestructExceptionObject
+#define lib_crt_AdjustPointer ((int32_t (*)(int32_t, void *))0x4768e0)
+#define fn_4768e0 lib_crt_AdjustPointer
+#define lib_crt_CallSettingFrame ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t))0x476910)
+#define fn_476910 lib_crt_CallSettingFrame
+#define lib_crt_mtinit ((uint32_t (*)(void))0x476960)
+#define fn_476960 lib_crt_mtinit
+#define lib_crt_initptd ((uint32_t (*)(int32_t))0x4769f0)
+#define fn_4769f0 lib_crt_initptd
+#define lib_crt_getptd ((uint32_t (*)(void))0x476a10)
+#define fn_476a10 lib_crt_getptd
+#define lib_crt_freeptd ((uint32_t (*)(void *))0x476a90)
+#define fn_476a90 lib_crt_freeptd
+#define lib_crt_terminate ((uint32_t (*)(void))0x476b50)
+#define fn_476b50 lib_crt_terminate
+#define fn_476bc7 ((uint32_t (*)(void))0x476bc7)
+#define lib_crt_inconsistency ((uint32_t (*)(void))0x476c00)
+#define fn_476c00 lib_crt_inconsistency
+#define fn_476c6e ((uint32_t (*)(void))0x476c6e)
+#define lib_crt_heap_init ((uint32_t (*)(void))0x476c90)
+#define fn_476c90 lib_crt_heap_init
+#define lib_crt_mtinitlocks ((uint32_t (*)(void))0x476d10)
+#define fn_476d10 lib_crt_mtinitlocks
+#define lib_crt_lock ((uint32_t (*)(int32_t))0x476dc0)
+#define fn_476dc0 lib_crt_lock
+#define lib_crt_unlock ((uint32_t (*)(int32_t))0x476e40)
+#define fn_476e40 lib_crt_unlock
+#define fn_476e60 ((uint32_t (*)(uint32_t))0x476e60)
+#define fn_476ea0 ((uint32_t (*)(int32_t, int32_t))0x476ea0)
+#define fn_476ed0 ((uint32_t (*)(uint32_t))0x476ed0)
+#define fn_476f10 ((uint32_t (*)(int32_t, int32_t))0x476f10)
+#define lib_crt_sbh_new_region ((uint8_t (*)(void))0x476f90)
+#define fn_476f90 lib_crt_sbh_new_region
+#define lib_crt_sbh_release_region ((uint32_t (*)(void *))0x477100)
+#define fn_477100 lib_crt_sbh_release_region
+#define lib_crt_sbh_decommit_pages ((uint32_t (*)(int32_t))0x477160)
+#define fn_477160 lib_crt_sbh_decommit_pages
+#define lib_crt_sbh_find_block ((int32_t (*)(void *, void *, void *))0x477230)
+#define fn_477230 lib_crt_sbh_find_block
+#define lib_crt_sbh_free_block ((uint32_t (*)(int32_t, int32_t, void *))0x477290)
+#define fn_477290 lib_crt_sbh_free_block
+#define lib_crt_sbh_alloc_block ((int32_t (*)(uint32_t))0x4772f0)
+#define fn_4772f0 lib_crt_sbh_alloc_block
+#define lib_crt_sbh_alloc_block_from_page ((int32_t (*)(void *, uint32_t, uint32_t))0x477530)
+#define fn_477530 lib_crt_sbh_alloc_block_from_page
+#define lib_crt_sbh_resize_block ((uint32_t (*)(int32_t, void *, void *, uint32_t))0x4776b0)
+#define fn_4776b0 lib_crt_sbh_resize_block
+#define lib_crt_callnewh ((uint32_t (*)(uint32_t))0x477990)
+#define fn_477990 lib_crt_callnewh
+#define lib_crt_isctype ((uint32_t (*)(int32_t, uint32_t))0x4779b0)
+#define fn_4779b0 lib_crt_isctype
+#define lib_crt_allmul ((AM_STDCALL int64_t (*)(uint32_t, int32_t, uint32_t, int32_t))0x477a50)
+#define fn_477a50 lib_crt_allmul
+#define lib_crt_aulldiv ((AM_STDCALL uint64_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x477a90)
+#define fn_477a90 lib_crt_aulldiv
+#define lib_crt_aullrem ((AM_STDCALL uint64_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x477b00)
+#define fn_477b00 lib_crt_aullrem
+#define lib_crt_close ((uint32_t (*)(uint32_t))0x477b80)
+#define fn_477b80 lib_crt_close
+#define lib_crt_close_lk ((uint32_t (*)(uint32_t))0x477bf0)
+#define fn_477bf0 lib_crt_close_lk
+#define lib_crt_freebuf ((uint32_t (*)(void *))0x477c80)
+#define fn_477c80 lib_crt_freebuf
+#define lib_crt_filbuf ((uint32_t (*)(void *))0x477cc0)
+#define fn_477cc0 lib_crt_filbuf
+#define fn_477db0 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x477db0)
+#define lib_crt_read_lk ((int32_t (*)(uint32_t, char *, uint32_t))0x477e30)
+#define fn_477e30 lib_crt_read_lk
+#define lib_crt_openfile ((uint32_t (*)(uint32_t, char *, uint32_t, void *))0x478060)
+#define fn_478060 lib_crt_openfile
+#define lib_crt_getstream ((uint32_t (*)(void))0x478230)
+#define fn_478230 lib_crt_getstream
+#define lib_crt_setdefaultprecision ((uint32_t (*)(void))0x478310)
+#define fn_478310 lib_crt_setdefaultprecision
+#define lib_crt_ms_p5_test_fdiv ((uint32_t (*)(void))0x478330)
+#define fn_478330 lib_crt_ms_p5_test_fdiv
+#define lib_crt_ms_p5_mp_test_fdiv ((uint32_t (*)(void))0x478380)
+#define fn_478380 lib_crt_ms_p5_mp_test_fdiv
+#define lib_crt_forcdecpt ((uint32_t (*)(char *))0x4783b0)
+#define fn_4783b0 lib_crt_forcdecpt
+#define lib_crt_cftoe ((int32_t (*)(void *, int32_t, int32_t, uint32_t))0x478500)
+#define fn_478500 lib_crt_cftoe
+#define lib_crt_cftoe2 ((uint8_t (*)(void *, int32_t, int32_t, void *, char))0x478580)
+#define fn_478580 lib_crt_cftoe2
+#define lib_crt_cftof ((int32_t (*)(void *, int32_t, int32_t))0x478680)
+#define fn_478680 lib_crt_cftof
+#define lib_crt_cftof2 ((uint8_t (*)(void *, uint32_t, void *, char))0x4786f0)
+#define fn_4786f0 lib_crt_cftof2
+#define lib_crt_cftog ((uint32_t (*)(void *, int32_t, int32_t, uint32_t))0x4787b0)
+#define fn_4787b0 lib_crt_cftog
+#define lib_crt_shift ((uint32_t (*)(char *, int32_t))0x4788e0)
+#define fn_4788e0 lib_crt_shift
+#define lib_crt_flsbuf ((uint32_t (*)(uint32_t, void *))0x478910)
+#define fn_478910 lib_crt_flsbuf
+#define lib_crt_output ((int32_t (*)(uint32_t, char *, void *))0x478a40)
+#define fn_478a40 lib_crt_output
+#define lib_crt_write_char ((uint32_t (*)(uint32_t, void *, void *))0x4793d0)
+#define fn_4793d0 lib_crt_write_char
+#define fn_479420 ((uint32_t (*)(uint32_t, int32_t, uint32_t, void *))0x479420)
+#define lib_crt_write_string ((uint32_t (*)(char *, int32_t, uint32_t, void *))0x479460)
+#define fn_479460 lib_crt_write_string
+#define fn_4794a0 ((uint32_t (*)(void *))0x4794a0)
+#define fn_4794c0 ((uint64_t (*)(void *))0x4794c0)
+#define fn_4794e0 ((uint32_t (*)(void *))0x4794e0)
+#define fn_479500 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x479500)
+#define lib_crt_write_lk ((int32_t (*)(uint32_t, char *, uint32_t))0x479580)
+#define fn_479580 lib_crt_write_lk
+#define lib_crt_loctotime_t ((int32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x479790)
+#define fn_479790 lib_crt_loctotime_t
+#define lib_crt_ioinit ((uint32_t (*)(void))0x479880)
+#define fn_479880 lib_crt_ioinit
+#define fn_479af0 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x479af0)
+#define lib_crt_lseek_lk ((uint32_t (*)(uint32_t, int32_t, uint32_t))0x479b70)
+#define fn_479b70 lib_crt_lseek_lk
+#define lib_crt_startTwoArgErrorHandling ((uint32_t (*)(void))0x479dc0)
+#define fn_479dc0 lib_crt_startTwoArgErrorHandling
+#define lib_crt_startOneArgErrorHandling ((uint32_t (*)(void))0x479dd7)
+#define fn_479dd7 lib_crt_startOneArgErrorHandling
+#define lib_crt_load_CW ((uint32_t (*)(void))0x479e35)
+#define fn_479e35 lib_crt_load_CW
+#define lib_crt_convertTOStoQNaN ((uint32_t (*)(void))0x479e4c)
+#define fn_479e4c lib_crt_convertTOStoQNaN
+#define lib_crt_checkTOS_withFB ((uint32_t (*)(uint32_t, uint32_t))0x479ea8)
+#define fn_479ea8 lib_crt_checkTOS_withFB
+#define lib_crt_math_exit ((uint32_t (*)(void))0x479ecb)
+#define fn_479ecb lib_crt_math_exit
+#define lib_crt_tolower_47a8f0 ((int32_t (*)(int32_t))0x47a8f0)
+#define fn_47a8f0 lib_crt_tolower_47a8f0
+#define lib_crt_tolower ((uint32_t (*)(uint32_t))0x47a980)
+#define fn_47a980 lib_crt_tolower
+#define lib_crt_mbctoupper ((uint32_t (*)(uint32_t))0x47aa80)
+#define fn_47aa80 lib_crt_mbctoupper
+#define lib_crt_mbsdec ((uint8_t (*)(void *, void *))0x47ab10)
+#define fn_47ab10 lib_crt_mbsdec
+#define lib_crt_input ((int32_t (*)(uint32_t, void *, void *))0x47aba0)
+#define fn_47aba0 lib_crt_input
+#define fn_47b8e0 ((uint32_t (*)(uint32_t))0x47b8e0)
+#define lib_crt_inc ((uint32_t (*)(void *))0x47b920)
+#define fn_47b920 lib_crt_inc
+#define lib_crt_un_inc ((uint32_t (*)(int32_t, uint32_t))0x47b950)
+#define fn_47b950 lib_crt_un_inc
+#define lib_crt_whiteout ((uint32_t (*)(void *, uint32_t))0x47b970)
+#define fn_47b970 lib_crt_whiteout
+#define lib_crt_ftelli64 ((uint64_t (*)(uint32_t))0x47b9c0)
+#define fn_47b9c0 lib_crt_ftelli64
+#define lib_crt_ftelli64_lk ((uint64_t (*)(void *))0x47b9f0)
+#define fn_47b9f0 lib_crt_ftelli64_lk
+#define lib_crt_fseeki64 ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x47bbe0)
+#define fn_47bbe0 lib_crt_fseeki64
+#define lib_crt_fseeki64_lk ((uint32_t (*)(int32_t, uint32_t, uint32_t, int32_t))0x47bc20)
+#define fn_47bc20 lib_crt_fseeki64_lk
+#define lib_crt_commit ((uint32_t (*)(uint32_t))0x47bcd0)
+#define fn_47bcd0 lib_crt_commit
+#define lib_crt_stbuf ((uint32_t (*)(void *))0x47be50)
+#define fn_47be50 lib_crt_stbuf
+#define lib_crt_ftbuf ((uint32_t (*)(int32_t, void *))0x47bef0)
+#define fn_47bef0 lib_crt_ftbuf
+#define lib_crt_ismbblead ((uint32_t (*)(uint32_t))0x47c280)
+#define fn_47c280 lib_crt_ismbblead
+#define lib_crt_x_ismbbtype ((uint32_t (*)(uint32_t, uint32_t, uint8_t))0x47c2f0)
+#define fn_47c2f0 lib_crt_x_ismbbtype
+#define lib_crt_setenvp ((uint32_t (*)(void))0x47c330)
+#define fn_47c330 lib_crt_setenvp
+#define lib_crt_setargv ((uint32_t (*)(void))0x47c420)
+#define fn_47c420 lib_crt_setargv
+#define lib_crt_parse_cmdline ((uint32_t (*)(void *, void *, void *, void *, void *))0x47c4c0)
+#define fn_47c4c0 lib_crt_parse_cmdline
+#define lib_crt_crtGetEnvironmentStringsA ((char * (*)(void))0x47c8d0)
+#define fn_47c8d0 lib_crt_crtGetEnvironmentStringsA
+#define lib_crt_seh_longjmp_unwind ((AM_STDCALL uint32_t (*)(int32_t))0x47caf5)
+#define fn_47caf5 lib_crt_seh_longjmp_unwind
+#define lib_crt_FF_MSGBANNER ((uint32_t (*)(void))0x47cb10)
+#define fn_47cb10 lib_crt_FF_MSGBANNER
+#define lib_crt_NMSG_WRITE ((uint32_t (*)(int32_t))0x47cb50)
+#define fn_47cb50 lib_crt_NMSG_WRITE
+#define lib_crt_calloc ((uint32_t (*)(int32_t, int32_t))0x47cd60)
+#define fn_47cd60 lib_crt_calloc
+#define lib_crt_strpbrk ((char * (*)(char *, char *))0x47ce10)
+#define fn_47ce10 lib_crt_strpbrk
+#define lib_crt_crtLCMapStringW ((uint32_t (*)(uint32_t, uint32_t, void *, char *, void *, uint32_t, uint32_t))0x47ce50)
+#define fn_47ce50 lib_crt_crtLCMapStringW
+#define fn_47d060 ((int32_t (*)(void *, int32_t))0x47d060)
+#define lib_crt_crtLCMapStringA ((int32_t (*)(uint32_t, uint32_t, char *, void *, void *, int32_t, uint32_t))0x47d0a0)
+#define fn_47d0a0 lib_crt_crtLCMapStringA
+#define fn_47d2c0 ((int32_t (*)(char *, int32_t))0x47d2c0)
+#define lib_crt_strrev ((char * (*)(char *))0x47d2f0)
+#define fn_47d2f0 lib_crt_strrev
+#define lib_crt_CxxUnhandledExceptionFilter ((AM_STDCALL uint32_t (*)(void *))0x47d320)
+#define fn_47d320 lib_crt_CxxUnhandledExceptionFilter
+#define lib_crt_strrchr ((char * (*)(char *, int32_t))0x47d3b0)
+#define fn_47d3b0 lib_crt_strrchr
+#define lib_crt_mbsnbcpy ((uint8_t (*)(void *, void *, uint32_t))0x47d3e0)
+#define fn_47d3e0 lib_crt_mbsnbcpy
+#define lib_crt_toupper_47d4a0 ((int32_t (*)(int32_t))0x47d4a0)
+#define fn_47d4a0 lib_crt_toupper_47d4a0
+#define lib_crt_toupper ((uint32_t (*)(uint32_t))0x47d530)
+#define fn_47d530 lib_crt_toupper
+#define lib_crt_tzset ((uint32_t (*)(void))0x47d630)
+#define fn_47d630 lib_crt_tzset
+#define lib_crt_tzset_lk ((uint32_t (*)(void))0x47d690)
+#define fn_47d690 lib_crt_tzset_lk
+#define lib_crt_isindst_47d970 ((int32_t (*)(void *))0x47d970)
+#define fn_47d970 lib_crt_isindst_47d970
+#define lib_crt_isindst ((uint8_t (*)(void *))0x47d9a0)
+#define fn_47d9a0 lib_crt_isindst
+#define lib_crt_cvtdate ((uint32_t (*)(int32_t, int32_t, uint32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x47dc10)
+#define fn_47dc10 lib_crt_cvtdate
+#define fn_47ddb0 ((uint8_t (*)(void *, uint32_t))0x47ddb0)
+#define fn_47ddd0 ((uint8_t (*)(void *, uint32_t))0x47ddd0)
+#define lib_crt_ValidateExecute ((uint8_t (*)(uint32_t))0x47ddf0)
+#define fn_47ddf0 lib_crt_ValidateExecute
+#define lib_crt_abort ((uint32_t (*)(void))0x47de10)
+#define fn_47de10 lib_crt_abort
+#define lib_crt_crtGetStringTypeW ((int32_t (*)(uint32_t, void *, int32_t, void *, uint32_t, uint32_t))0x47de30)
+#define fn_47de30 lib_crt_crtGetStringTypeW
+#define lib_crt_crtGetStringTypeA ((int32_t (*)(uint32_t, char *, int32_t, void *, uint32_t, uint32_t))0x47dfc0)
+#define fn_47dfc0 lib_crt_crtGetStringTypeA
+#define lib_crt_alloc_osfhnd ((int32_t (*)(void))0x47e0f0)
+#define fn_47e0f0 lib_crt_alloc_osfhnd
+#define lib_crt_set_osfhnd ((uint32_t (*)(uint32_t, void *))0x47e260)
+#define fn_47e260 lib_crt_set_osfhnd
+#define lib_crt_free_osfhnd ((uint32_t (*)(uint32_t))0x47e310)
+#define fn_47e310 lib_crt_free_osfhnd
+#define lib_crt_get_osfhandle ((uint32_t (*)(uint32_t))0x47e3b0)
+#define fn_47e3b0 lib_crt_get_osfhandle
+#define lib_crt_lock_fhandle ((uint32_t (*)(uint32_t))0x47e4b0)
+#define fn_47e4b0 lib_crt_lock_fhandle
+#define lib_crt_unlock_fhandle ((uint32_t (*)(uint32_t))0x47e520)
+#define fn_47e520 lib_crt_unlock_fhandle
+#define lib_crt_getbuf ((uint32_t (*)(void *))0x47e550)
+#define fn_47e550 lib_crt_getbuf
+#define lib_crt_sopen ((uint32_t (*)(char *, uint32_t, uint32_t, uint32_t))0x47e5d0)
+#define fn_47e5d0 lib_crt_sopen
+#define lib_crt_statusfp ((uint32_t (*)(void))0x47e970)
+#define fn_47e970 lib_crt_statusfp
+#define lib_crt_clearfp ((uint32_t (*)(void))0x47e990)
+#define fn_47e990 lib_crt_clearfp
+#define lib_crt_control87 ((uint32_t (*)(uint32_t, uint32_t))0x47e9b0)
+#define fn_47e9b0 lib_crt_control87
+#define lib_crt_controlfp ((uint32_t (*)(uint32_t, uint32_t))0x47e9f0)
+#define fn_47e9f0 lib_crt_controlfp
+#define lib_crt_abstract_cw ((uint32_t (*)(uint32_t))0x47ea40)
+#define fn_47ea40 lib_crt_abstract_cw
+#define lib_crt_hw_cw ((uint32_t (*)(void))0x47eae0)
+#define fn_47eae0 lib_crt_hw_cw
+#define lib_crt_abstract_sw ((uint32_t (*)(uint8_t))0x47eb70)
+#define fn_47eb70 lib_crt_abstract_sw
+#define lib_crt_ZeroTail ((uint32_t (*)(int32_t, int32_t))0x47ebb0)
+#define fn_47ebb0 lib_crt_ZeroTail
+#define lib_crt_IncMan ((uint32_t (*)(int32_t, int32_t))0x47ec20)
+#define fn_47ec20 lib_crt_IncMan
+#define lib_crt_RoundMan ((uint32_t (*)(int32_t, int32_t))0x47ec90)
+#define fn_47ec90 lib_crt_RoundMan
+#define lib_crt_CopyMan ((uint32_t (*)(int32_t, void *))0x47ed30)
+#define fn_47ed30 lib_crt_CopyMan
+#define lib_crt_FillZeroMan ((uint32_t (*)(void *))0x47ed50)
+#define fn_47ed50 lib_crt_FillZeroMan
+#define lib_crt_IsZeroMan ((uint32_t (*)(void *))0x47ed60)
+#define fn_47ed60 lib_crt_IsZeroMan
+#define lib_crt_ShrMan ((uint32_t (*)(void *, int32_t))0x47ed80)
+#define fn_47ed80 lib_crt_ShrMan
+#define lib_crt_ld12cvt ((uint32_t (*)(void *, void *, void *))0x47ee40)
+#define fn_47ee40 lib_crt_ld12cvt
+#define fn_47f010 ((uint32_t (*)(uint32_t, uint32_t))0x47f010)
+#define fn_47f030 ((uint32_t (*)(uint32_t, uint32_t))0x47f030)
+#define fn_47f0d0 ((uint32_t (*)(uint32_t, uint32_t))0x47f0d0)
+#define fn_47f150 ((uint32_t (*)(uint32_t, uint32_t))0x47f150)
+#define lib_crt_fptostr ((uint32_t (*)(char *, int32_t, int32_t))0x47f190)
+#define fn_47f190 lib_crt_fptostr
+#define lib_crt_fltout2 ((int32_t (*)(uint32_t, uint32_t, void *, char *))0x47f230)
+#define fn_47f230 lib_crt_fltout2
+#define lib_crt_dtold ((uint32_t (*)(void *, void *))0x47f2c0)
+#define fn_47f2c0 lib_crt_dtold
+#define lib_crt_fptrap ((uint32_t (*)(void))0x47f380)
+#define fn_47f380 lib_crt_fptrap
+#define lib_crt_isatty ((uint8_t (*)(uint32_t))0x47f390)
+#define fn_47f390 lib_crt_isatty
+#define lib_crt_wctomb ((uint32_t (*)(uint32_t, uint32_t))0x47f3c0)
+#define fn_47f3c0 lib_crt_wctomb
+#define lib_crt_wctomb_lk ((int32_t (*)(char *, uint32_t))0x47f430)
+#define fn_47f430 lib_crt_wctomb_lk
+#define lib_crt_87except ((uint32_t (*)(int32_t, void *, void *))0x47f4b0)
+#define fn_47f4b0 lib_crt_87except
+#define lib_crt_get_lc_time ((uint32_t (*)(int32_t))0x47f680)
+#define fn_47f680 lib_crt_get_lc_time
+#define lib_crt_free_lc_time ((uint32_t (*)(void *))0x47fa00)
+#define fn_47fa00 lib_crt_free_lc_time
+#define lib_crt_storeTimeFmt ((uint32_t (*)(char *, int32_t))0x47fc40)
+#define fn_47fc40 lib_crt_storeTimeFmt
+#define fn_47ff40 ((uint32_t (*)(char *))0x47ff40)
+#define fn_4801c0 ((uint32_t (*)(char *))0x4801c0)
+#define lib_crt_strcspn ((uint32_t (*)(char *, char *))0x480540)
+#define fn_480540 lib_crt_strcspn
+#define fn_480a80 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x480a80)
+#define lib_crt_mbtowc_lk ((uint32_t (*)(void *, void *, uint32_t))0x480b00)
+#define fn_480b00 lib_crt_mbtowc_lk
+#define lib_crt_allshl ((AM_FASTCALL int64_t (*)(uint32_t, int32_t))0x480c00)
+#define fn_480c00 lib_crt_allshl
+#define lib_crt_ungetc ((uint32_t (*)(uint32_t, void *))0x480c50)
+#define fn_480c50 lib_crt_ungetc
+#define lib_crt_lseeki64 ((uint64_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x480ce0)
+#define fn_480ce0 lib_crt_lseeki64
+#define lib_crt_lseeki64_lk ((uint64_t (*)(uint32_t, int32_t, int32_t, uint32_t))0x480d70)
+#define fn_480d70 lib_crt_lseeki64_lk
+#define lib_crt_crtMessageBoxA ((int32_t (*)(uint32_t, uint32_t, uint32_t))0x480ec0)
+#define fn_480ec0 lib_crt_crtMessageBoxA
+#define fn_480f50 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x480f50)
+#define lib_crt_wcstombs_lk ((uint32_t (*)(char *, void *, uint32_t))0x480fd0)
+#define fn_480fd0 lib_crt_wcstombs_lk
+#define lib_crt_wcsncnt ((int32_t (*)(void *, int32_t))0x4811c0)
+#define fn_4811c0 lib_crt_wcsncnt
+#define lib_crt_getenv_lk ((int32_t (*)(char *))0x481230)
+#define fn_481230 lib_crt_getenv_lk
+#define lib_crt_signal ((int32_t (*)(int32_t, int32_t))0x4812c0)
+#define fn_4812c0 lib_crt_signal
+#define lib_crt_raise ((uint32_t (*)(int32_t))0x481580)
+#define fn_481580 lib_crt_raise
+#define lib_crt_siglookup ((uint32_t (*)(int32_t, uint32_t))0x481790)
+#define fn_481790 lib_crt_siglookup
+#define lib_crt_chsize_lk ((int32_t (*)(void))0x481860)
+#define fn_481860 lib_crt_chsize_lk
+#define lib_crt_addl ((uint32_t (*)(uint32_t, uint32_t, void *))0x4819b0)
+#define fn_4819b0 lib_crt_addl
+#define lib_crt_add_12 ((uint32_t (*)(void *, void *))0x4819e0)
+#define fn_4819e0 lib_crt_add_12
+#define lib_crt_shl_12 ((uint32_t (*)(void *))0x481a50)
+#define fn_481a50 lib_crt_shl_12
+#define lib_crt_shr_12 ((uint32_t (*)(void *))0x481a80)
+#define fn_481a80 lib_crt_shr_12
+#define lib_crt_mtold12 ((uint32_t (*)(char *, int32_t, void *))0x481ab0)
+#define fn_481ab0 lib_crt_mtold12
+#define lib_crt_strgtold12 ((uint32_t (*)(void *, void *, void *, uint32_t, int32_t, int32_t, int32_t))0x481bb0)
+#define fn_481bb0 lib_crt_strgtold12
+#define fn_482390 ((uint32_t (*)(int32_t, uint32_t, uint32_t, int32_t, uint8_t, void *))0x482390)
+#define lib_crt_raise_exc ((uint32_t (*)(void *, void *, uint8_t, uint32_t, void *, void *))0x4829a0)
+#define fn_4829a0 lib_crt_raise_exc
+#define lib_crt_handle_exc ((uint8_t (*)(uint32_t, void *, uint32_t))0x482ce0)
+#define fn_482ce0 lib_crt_handle_exc
+#define lib_crt_set_errno ((uint32_t (*)(int32_t))0x4830c0)
+#define fn_4830c0 lib_crt_set_errno
+#define fn_483160 ((uint32_t (*)(void))0x483160)
+#define lib_crt_statfp ((int32_t (*)(void))0x483170)
+#define fn_483170 lib_crt_statfp
+#define lib_crt_clrfp ((int32_t (*)(void))0x483180)
+#define fn_483180 lib_crt_clrfp
+#define lib_crt_ctrlfp ((int32_t (*)(void))0x4831a0)
+#define fn_4831a0 lib_crt_ctrlfp
+#define lib_crt_set_statfp ((uint32_t (*)(void))0x4831d0)
+#define fn_4831d0 lib_crt_set_statfp
+#define lib_crt_getlocaleinfo ((uint32_t (*)(int32_t, uint32_t, uint32_t, char *))0x483230)
+#define fn_483230 lib_crt_getlocaleinfo
+#define lib_crt_crtGetLocaleInfoW ((int32_t (*)(uint32_t, uint32_t, void *, int32_t, uint32_t))0x4833f0)
+#define fn_4833f0 lib_crt_crtGetLocaleInfoW
+#define lib_crt_crtGetLocaleInfoA ((int32_t (*)(uint32_t, uint32_t, char *, int32_t, uint32_t))0x483520)
+#define fn_483520 lib_crt_crtGetLocaleInfoA
+#define lib_crt_wcstoxl ((uint32_t (*)(void *, void *, uint32_t, uint32_t))0x483680)
+#define fn_483680 lib_crt_wcstoxl
+#define lib_crt_mbsnbicoll ((int32_t (*)(uint32_t, uint32_t, int32_t))0x483880)
+#define fn_483880 lib_crt_mbsnbicoll
+#define lib_crt_wtomb_environ ((uint32_t (*)(void))0x4838c0)
+#define fn_4838c0 lib_crt_wtomb_environ
+#define lib_crt_setmode_lk ((int32_t (*)(uint32_t, int32_t))0x4839b0)
+#define fn_4839b0 lib_crt_setmode_lk
+#define lib_crt_ld12mul ((uint32_t (*)(void *, void *))0x483a20)
+#define fn_483a20 lib_crt_ld12mul
+#define lib_crt_multtenpow12 ((uint32_t (*)(void *, uint32_t, int32_t))0x483ce0)
+#define fn_483ce0 lib_crt_multtenpow12
+#define lib_crt_set_exp ((uint32_t (*)(uint32_t, uint32_t, int16_t))0x483d70)
+#define fn_483d70 lib_crt_set_exp
+#define lib_crt_decomp ((uint32_t (*)(uint32_t, uint32_t, void *))0x483ea0)
+#define fn_483ea0 lib_crt_decomp
+#define lib_crt_towupper_483fa0 ((uint32_t (*)(uint32_t))0x483fa0)
+#define fn_483fa0 lib_crt_towupper_483fa0
+#define lib_crt_towupper ((uint32_t (*)(uint32_t))0x484030)
+#define fn_484030 lib_crt_towupper
+#define lib_crt_iswctype ((uint32_t (*)(uint32_t, uint32_t))0x4840b0)
+#define fn_4840b0 lib_crt_iswctype
+#define lib_crt_crtCompareStringA ((int32_t (*)(uint32_t, uint32_t, void *, void *, void *, int32_t, uint32_t))0x484390)
+#define fn_484390 lib_crt_crtCompareStringA
+#define fn_484660 ((int32_t (*)(char *, int32_t))0x484660)
+#define lib_crt_crtsetenv ((uint32_t (*)(char *, int32_t))0x484690)
+#define fn_484690 lib_crt_crtsetenv
+#define lib_crt_findenv ((int32_t (*)(uint32_t, int32_t))0x4848a0)
+#define fn_4848a0 lib_crt_findenv
+#define fn_484920 ((uint32_t (*)(void *))0x484920)
+#define fn_484bee ((uint32_t (*)(void *, void *, void *, void *))0x484bee)
+#define fn_484f48 ((void * (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x484f48)
+#define fn_484f4e ((int32_t (*)(uint32_t, void *, void *, void *))0x484f4e)
+#define fn_4852d2 ((int16_t (*)(char *, char *, uint32_t))0x4852d2)
+#define fn_4852d8 ((int32_t (*)(void *))0x4852d8)
+#define fn_4852de ((int32_t (*)(void *, void *, char *, void *, void *, uint32_t))0x4852de)
+#define fn_4852e4 ((int32_t (*)(char *, void *, void *))0x4852e4)
+#define lib_ctl3d_LpfnGetDefWndProcNull ((void * (*)(void *))0x485340)
+#define fn_485340 lib_ctl3d_LpfnGetDefWndProcNull
+#define lib_ctl3d_LpfnGetDefWndProc ((void * (*)(void *, int32_t))0x485360)
+#define fn_485360 lib_ctl3d_LpfnGetDefWndProc
+#define lib_ctl3d_SubclassWindow ((uint32_t (*)(void *, int32_t))0x4853b0)
+#define fn_4853b0 lib_ctl3d_SubclassWindow
+#define lib_ctl3d_HookSubclassWindow ((uint32_t (*)(uint32_t, uint32_t))0x485550)
+#define fn_485550 lib_ctl3d_HookSubclassWindow
+#define lib_ctl3d_CleanupSubclass ((uint32_t (*)(void *, uint32_t, uint32_t, void *, uint32_t))0x485590)
+#define fn_485590 lib_ctl3d_CleanupSubclass
+#define lib_ctl3d_DeleteObjectNull ((uint32_t (*)(void *))0x4855f0)
+#define fn_4855f0 lib_ctl3d_DeleteObjectNull
+#define lib_ctl3d_DeleteObjects ((uint32_t (*)(void))0x485610)
+#define fn_485610 lib_ctl3d_DeleteObjects
+#define lib_ctl3d_PatFill ((uint32_t (*)(void *, void *))0x485640)
+#define fn_485640 lib_ctl3d_PatFill
+#define lib_ctl3d_DrawRec3d ((uint32_t (*)(void *, void *, uint16_t, uint16_t, uint16_t))0x485670)
+#define fn_485670 lib_ctl3d_DrawRec3d
+#define lib_ctl3d_DrawInsetRect3d ((uint32_t (*)(uint32_t, void *, uint16_t))0x4857b0)
+#define fn_4857b0 lib_ctl3d_DrawInsetRect3d
+#define lib_ctl3d_MyGetTextExtent ((uint32_t (*)(void *, char *, void *, void *))0x485860)
+#define fn_485860 lib_ctl3d_MyGetTextExtent
+#define lib_ctl3d_Ctl3dRegister ((AM_STDCALL uint32_t (*)(uint32_t))0x485910)
+#define fn_485910 lib_ctl3d_Ctl3dRegister
+#define lib_ctl3d_Ctl3dUnregister ((AM_STDCALL uint32_t (*)(int32_t))0x485980)
+#define fn_485980 lib_ctl3d_Ctl3dUnregister
+#define lib_ctl3d_Ctl3dAutoSubclass ((AM_STDCALL uint32_t (*)(uint32_t))0x485a40)
+#define fn_485a40 lib_ctl3d_Ctl3dAutoSubclass
+#define lib_ctl3d_Ctl3dAutoSubclassEx ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x485a50)
+#define fn_485a50 lib_ctl3d_Ctl3dAutoSubclassEx
+#define lib_ctl3d_Ctl3dIsAutoSubclass ((uint32_t (*)(void))0x485b90)
+#define fn_485b90 lib_ctl3d_Ctl3dIsAutoSubclass
+#define lib_ctl3d_Ctl3dUnAutoSubclass ((uint32_t (*)(void))0x485bc0)
+#define fn_485bc0 lib_ctl3d_Ctl3dUnAutoSubclass
+#define lib_ctl3d_Ctl3dUnsubclassCtl ((AM_STDCALL uint32_t (*)(void *))0x485cc0)
+#define fn_485cc0 lib_ctl3d_Ctl3dUnsubclassCtl
+#define lib_ctl3d_CheckChildSubclass ((uint32_t (*)(void *, uint32_t, uint32_t))0x485ec0)
+#define fn_485ec0 lib_ctl3d_CheckChildSubclass
+#define lib_ctl3d_Ctl3dCheckSubclassDlg ((AM_STDCALL uint32_t (*)(void *, uint16_t))0x485f70)
+#define fn_485f70 lib_ctl3d_Ctl3dCheckSubclassDlg
+#define lib_ctl3d_Ctl3dCtlColorEx ((AM_STDCALL uint32_t (*)(uint32_t, void *, void *))0x486070)
+#define fn_486070 lib_ctl3d_Ctl3dCtlColorEx
+#define lib_ctl3d_Ctl3dDlgFramePaintI ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t, void *, int32_t))0x486150)
+#define fn_486150 lib_ctl3d_Ctl3dDlgFramePaintI
+#define lib_ctl3d_Ctl3dWinIniChange ((uint32_t (*)(void))0x486400)
+#define fn_486400 lib_ctl3d_Ctl3dWinIniChange
+#define lib_ctl3d_FInit3dDialogs ((uint32_t (*)(void))0x4864a0)
+#define fn_4864a0 lib_ctl3d_FInit3dDialogs
+#define lib_ctl3d_End3dDialogs ((uint32_t (*)(void))0x486690)
+#define fn_486690 lib_ctl3d_End3dDialogs
+#define lib_ctl3d_InternalCtl3dColorChange ((uint32_t (*)(int32_t))0x486770)
+#define fn_486770 lib_ctl3d_InternalCtl3dColorChange
+#define lib_ctl3d_Ctl3dDlgProc ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t, void *))0x486900)
+#define fn_486900 lib_ctl3d_Ctl3dDlgProc
+#define lib_ctl3d_DoesChildNeedSubclass ((uint32_t (*)(void *))0x486c30)
+#define fn_486c30 lib_ctl3d_DoesChildNeedSubclass
+#define lib_ctl3d_Ctl3dHook ((AM_STDCALL uint32_t (*)(int32_t, void *, void *))0x486c70)
+#define fn_486c70 lib_ctl3d_Ctl3dHook
+#define lib_ctl3d_FBtn ((uint32_t (*)(uint32_t, uint16_t))0x486e20)
+#define fn_486e20 lib_ctl3d_FBtn
+#define fn_486e50 ((uint8_t (*)(void))0x486e50)
+#define fn_486ea0 ((uint8_t (*)(void))0x486ea0)
+#define lib_ctl3d_DoSubclassCtl ((uint8_t (*)(void *, uint16_t, int16_t, uint32_t))0x487050)
+#define fn_487050 lib_ctl3d_DoSubclassCtl
+#define lib_ctl3d_Inval3dCtl ((uint32_t (*)(void *, int32_t))0x487140)
+#define fn_487140 lib_ctl3d_Inval3dCtl
+#define lib_ctl3d_Val3dCtl ((uint32_t (*)(void *))0x487200)
+#define fn_487200 lib_ctl3d_Val3dCtl
+#define lib_ctl3d_DrawPushButton ((uint32_t (*)(void *, void *, void *, char *, int32_t, int16_t, int32_t))0x487270)
+#define fn_487270 lib_ctl3d_DrawPushButton
+#define lib_ctl3d_BtnPaint ((uint32_t (*)(void *, void *, uint32_t))0x4875b0)
+#define fn_4875b0 lib_ctl3d_BtnPaint
+#define lib_ctl3d_BtnWndProc3d ((AM_STDCALL uint32_t (*)(void *, uint32_t, void *, void *))0x487b00)
+#define fn_487b00 lib_ctl3d_BtnWndProc3d
+#define lib_ctl3d_ListEditPaint3d ((uint32_t (*)(void *, int32_t, int32_t))0x487de0)
+#define fn_487de0 lib_ctl3d_ListEditPaint3d
+#define lib_ctl3d_ShareEditComboWndProc3d ((uint32_t (*)(void *, uint32_t, uint32_t, void *, int32_t))0x488120)
+#define fn_488120 lib_ctl3d_ShareEditComboWndProc3d
+#define lib_ctl3d_SharedListWndProc ((uint32_t (*)(void *, uint32_t, uint32_t, void *, uint32_t))0x4882a0)
+#define fn_4882a0 lib_ctl3d_SharedListWndProc
+#define lib_ctl3d_StaticPrint ((uint32_t (*)(void *, void *, void *, uint32_t))0x488550)
+#define fn_488550 lib_ctl3d_StaticPrint
+#define lib_ctl3d_StaticPaint ((uint32_t (*)(void *, void *))0x488630)
+#define fn_488630 lib_ctl3d_StaticPaint
+#define lib_ctl3d_LibMain ((uint32_t (*)(uint32_t, int32_t))0x488920)
+#define fn_488920 lib_ctl3d_LibMain
+#define lib_ctl3d_LoadUIBitmap ((AM_STDCALL void * (*)(void *, char *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x4889f0)
+#define fn_4889f0 lib_ctl3d_LoadUIBitmap
+#define fn_488bac ((void * (*)(void *))0x488bac)
+#define fn_488bb2 ((int32_t (*)(void *, void *))0x488bb2)
+#define lib_mfc_WinMain ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x488bb8)
+#define fn_488bb8 lib_mfc_WinMain
+#define lib_mfc_AfxInitialize ((AM_STDCALL uint32_t (*)(int32_t, uint32_t))0x488bd0)
+#define fn_488bd0 lib_mfc_AfxInitialize
+#define lib_mfc_AFX_TERM_APP_STATE_ctor ((uint32_t (*)(void))0x488bee)
+#define fn_488bee lib_mfc_AFX_TERM_APP_STATE_ctor
+#define fn_488c15 ((uint32_t (*)(void))0x488c15)
+#define fn_488c1f ((uint32_t (*)(void))0x488c1f)
+#define lib_mfc_CToolTipCtrl_ctor ((uint32_t (*)(void))0x488c3b)
+#define fn_488c3b lib_mfc_CToolTipCtrl_ctor
+#define fn_488c74 ((AM_STDCALL uint32_t (*)(uint8_t))0x488c74)
+#define lib_mfc_CToolTipCtrl_Create ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x488c90)
+#define fn_488c90 lib_mfc_CToolTipCtrl_Create
+#define lib_mfc_CToolTipCtrl_dtor ((uint32_t (*)(void))0x488cdb)
+#define fn_488cdb lib_mfc_CToolTipCtrl_dtor
+#define lib_mfc_CToolTipCtrl_DestroyToolTipCtrl ((AM_THISCALL uint32_t (*)(void *))0x488d22)
+#define fn_488d22 lib_mfc_CToolTipCtrl_DestroyToolTipCtrl
+#define lib_mfc_CToolTipCtrl_OnAddTool ((AM_THISCALL uint32_t (*)(void *, uint32_t, void *))0x488d3c)
+#define fn_488d3c lib_mfc_CToolTipCtrl_OnAddTool
+#define lib_mfc_CToolTipCtrl_OnWindowFromPoint ((AM_STDCALL void * (*)(uint32_t, void *))0x488dc7)
+#define fn_488dc7 lib_mfc_CToolTipCtrl_OnWindowFromPoint
+#define lib_mfc_CToolTipCtrl_AddTool_488e3a ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, int32_t, uint32_t))0x488e3a)
+#define fn_488e3a lib_mfc_CToolTipCtrl_AddTool_488e3a
+#define lib_mfc_CToolTipCtrl_AddTool_488e88 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint16_t, int32_t, uint32_t))0x488e88)
+#define fn_488e88 lib_mfc_CToolTipCtrl_AddTool_488e88
+#define lib_mfc_CToolTipCtrl_DelTool ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x488ee2)
+#define fn_488ee2 lib_mfc_CToolTipCtrl_DelTool
+#define lib_mfc_CToolTipCtrl_GetText ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x488f13)
+#define fn_488f13 lib_mfc_CToolTipCtrl_GetText
+#define lib_mfc_CToolTipCtrl_GetToolInfo ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, uint32_t))0x488f5e)
+#define fn_488f5e lib_mfc_CToolTipCtrl_GetToolInfo
+#define lib_mfc_CToolTipCtrl_HitTest ((AM_THISCALL uint8_t (*)(int32_t, int32_t, uint32_t, uint32_t, uint32_t))0x488f90)
+#define fn_488f90 lib_mfc_CToolTipCtrl_HitTest
+#define lib_mfc_CToolTipCtrl_SetToolRect ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x489003)
+#define fn_489003 lib_mfc_CToolTipCtrl_SetToolRect
+#define lib_mfc_CToolTipCtrl_UpdateTipText_489045 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x489045)
+#define fn_489045 lib_mfc_CToolTipCtrl_UpdateTipText_489045
+#define lib_mfc_CToolTipCtrl_UpdateTipText_48907c ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x48907c)
+#define fn_48907c lib_mfc_CToolTipCtrl_UpdateTipText_48907c
+#define lib_mfc_CToolTipCtrl_FillInToolInfo ((AM_STDCALL uint32_t (*)(void *, int32_t, int32_t))0x4890cc)
+#define fn_4890cc lib_mfc_CToolTipCtrl_FillInToolInfo
+#define lib_mfc_CWnd_EnableToolTips ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48911f)
+#define fn_48911f lib_mfc_CWnd_EnableToolTips
+#define lib_mfc_CWnd_FilterToolTipMessage ((AM_STDCALL uint32_t (*)(uint32_t))0x4891d1)
+#define fn_4891d1 lib_mfc_CWnd_FilterToolTipMessage
+#define lib_mfc_RelayToolTipMessage ((AM_STDCALL uint32_t (*)(int32_t, void *))0x4894cb)
+#define fn_4894cb lib_mfc_RelayToolTipMessage
+#define fn_489550 ((char (*)(char *))0x489550)
+#define lib_mfc_CSimpleException_InitString ((AM_THISCALL uint32_t (*)(void *))0x489718)
+#define fn_489718 lib_mfc_CSimpleException_InitString
+#define fn_489784 ((uint32_t (*)(void))0x489784)
+#define fn_48979f ((uint32_t (*)(void))0x48979f)
+#define lib_mfc_CTime_ctor_4897ba ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x4897ba)
+#define fn_4897ba lib_mfc_CTime_ctor_4897ba
+#define lib_mfc_CTime_ctor_489806 ((AM_THISCALL uint32_t (*)(void *, uint16_t, uint16_t, uint32_t))0x489806)
+#define fn_489806 lib_mfc_CTime_ctor_489806
+#define lib_mfc_CTime_ctor_48986f ((AM_THISCALL uint32_t (*)(void *, void *, uint32_t))0x48986f)
+#define fn_48986f lib_mfc_CTime_ctor_48986f
+#define lib_mfc_CTime_ctor_4898bb ((AM_THISCALL uint32_t (*)(void *, void *, uint32_t))0x4898bb)
+#define fn_4898bb lib_mfc_CTime_ctor_4898bb
+#define lib_mfc_CTime_GetLocalTm ((AM_STDCALL uint32_t (*)(void *))0x489946)
+#define fn_489946 lib_mfc_CTime_GetLocalTm
+#define lib_mfc_CTimeSpan_Format ((AM_THISCALL uint32_t (*)(void *, uint32_t, void *))0x4899b5)
+#define fn_4899b5 lib_mfc_CTimeSpan_Format
+#define fn_489ae1 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489ae1)
+#define fn_489b3d ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489b3d)
+#define fn_489b8e ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489b8e)
+#define fn_489bdf ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489bdf)
+#define fn_489c3b ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489c3b)
+#define lib_CObArray_CObArray ((AM_THISCALL uint32_t (*)(void *))0x489c97)
+#define fn_489c97 lib_CObArray_CObArray
+#define fn_489cae ((AM_STDCALL uint32_t (*)(uint8_t))0x489cae)
+#define fn_489cca ((uint32_t (*)(void))0x489cca)
+#define lib_CObArray_SetSize ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x489d01)
+#define fn_489d01 lib_CObArray_SetSize
+#define fn_489e24 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x489e24)
+#define fn_489e8a ((AM_THISCALL uint32_t (*)(int32_t))0x489e8a)
+#define fn_489ed0 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x489ed0)
+#define fn_489ef7 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, int32_t))0x489ef7)
+#define lib_mfc_CObArray_Serialize ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48a00a)
+#define fn_48a00a lib_mfc_CObArray_Serialize
+#define lib_CPtrArray_CPtrArray ((AM_THISCALL uint32_t (*)(void *))0x48a07a)
+#define fn_48a07a lib_CPtrArray_CPtrArray
+#define fn_48a091 ((AM_STDCALL uint32_t (*)(uint8_t))0x48a091)
+#define fn_48a0ad ((uint32_t (*)(void))0x48a0ad)
+#define lib_CPtrArray_SetSize ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x48a0e4)
+#define fn_48a0e4 lib_CPtrArray_SetSize
+#define fn_48a207 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x48a207)
+#define fn_48a26d ((AM_THISCALL uint32_t (*)(int32_t))0x48a26d)
+#define fn_48a2b3 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x48a2b3)
+#define fn_48a2da ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, int32_t))0x48a2da)
+#define fn_48a3ed ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48a3ed)
+#define fn_48a410 ((AM_STDCALL uint32_t (*)(uint8_t))0x48a410)
+#define fn_48a42c ((AM_THISCALL uint32_t (*)(int32_t))0x48a42c)
+#define fn_48a44c ((uint32_t (*)(void))0x48a44c)
+#define fn_48a47f ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x48a47f)
+#define fn_48a4d4 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48a4d4)
+#define fn_48a4ed ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48a4ed)
+#define fn_48a517 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48a517)
+#define fn_48a589 ((AM_THISCALL int32_t (*)(int32_t))0x48a589)
+#define fn_48a64d ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48a64d)
+#define fn_48a6a6 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, void *))0x48a6a6)
+#define lib_mfc_CPlex_Create ((AM_STDCALL uint32_t (*)(void *, int32_t, int32_t))0x48a6c9)
+#define fn_48a6c9 lib_mfc_CPlex_Create
+#define lib_mfc_CPlex_FreeDataChain ((AM_THISCALL uint32_t (*)(void *))0x48a6e9)
+#define fn_48a6e9 lib_mfc_CPlex_FreeDataChain
+#define fn_48a726 ((AM_STDCALL uint32_t (*)(uint8_t))0x48a726)
+#define fn_48a742 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x48a742)
+#define fn_48a788 ((AM_THISCALL uint32_t (*)(int32_t))0x48a788)
+#define fn_48a7b3 ((uint32_t (*)(void))0x48a7b3)
+#define lib_mfc_CMapPtrToPtr_NewAssoc ((AM_THISCALL uint32_t (*)(int32_t))0x48a7e6)
+#define fn_48a7e6 lib_mfc_CMapPtrToPtr_NewAssoc
+#define fn_48a830 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48a830)
+#define fn_48a849 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, void *))0x48a849)
+#define lib_mfc_CMapPtrToPtr_GetValueAt ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48a87b)
+#define fn_48a87b lib_mfc_CMapPtrToPtr_GetValueAt
+#define fn_48a8ae ((AM_STDCALL uint8_t (*)(uint32_t, void *))0x48a8ae)
+#define fn_48a8d0 ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48a8d0)
+#define fn_48a920 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48a920)
+#define lib_mfc_CMapPtrToPtr_GetNextAssoc ((AM_THISCALL uint32_t (*)(int32_t, void *, void *, void *))0x48a962)
+#define fn_48a962 lib_mfc_CMapPtrToPtr_GetNextAssoc
+#define fn_48a9fb ((AM_STDCALL uint32_t (*)(uint8_t))0x48a9fb)
+#define fn_48aa17 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x48aa17)
+#define fn_48aa5d ((AM_THISCALL uint32_t (*)(int32_t))0x48aa5d)
+#define fn_48aaaf ((uint32_t (*)(void))0x48aaaf)
+#define fn_48aae2 ((AM_THISCALL uint32_t (*)(int32_t))0x48aae2)
+#define fn_48ab42 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48ab42)
+#define fn_48ab6b ((AM_THISCALL uint32_t (*)(int32_t, char *, void *))0x48ab6b)
+#define fn_48abc5 ((AM_STDCALL uint8_t (*)(uint32_t, void *))0x48abc5)
+#define fn_48abe7 ((AM_STDCALL uint8_t (*)(uint32_t, void *))0x48abe7)
+#define fn_48ac09 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48ac09)
+#define fn_48ac6b ((AM_THISCALL uint32_t (*)(int32_t, char *))0x48ac6b)
+#define fn_48acd3 ((AM_THISCALL uint32_t (*)(int32_t, void *, uint32_t, void *))0x48acd3)
+#define lib_CWinApp_Run ((AM_THISCALL uint32_t (*)(int32_t))0x48ad44)
+#define fn_48ad44 lib_CWinApp_Run
+#define lib_mfc_CWinApp_WinHelpA ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x48ad66)
+#define fn_48ad66 lib_mfc_CWinApp_WinHelpA
+#define lib_mfc_CWinApp_OnIdle ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x48ae14)
+#define fn_48ae14 lib_mfc_CWinApp_OnIdle
+#define lib_mfc_CWinApp_DevModeChange ((AM_THISCALL uint32_t (*)(void *, char *))0x48ae7a)
+#define fn_48ae7a lib_mfc_CWinApp_DevModeChange
+#define lib_mfc_AfxThreadEntry ((uint32_t (*)(void))0x48af27)
+#define fn_48af27 lib_mfc_AfxThreadEntry
+#define lib_mfc_AfxGetThread ((uint32_t (*)(void))0x48b05c)
+#define fn_48b05c lib_mfc_AfxGetThread
+#define lib_mfc_AfxBeginThread ((AM_STDCALL int32_t (*)(uint32_t, int32_t, uint32_t, uint32_t, uint32_t))0x48b0f5)
+#define fn_48b0f5 lib_mfc_AfxBeginThread
+#define lib_mfc_AfxEndThread ((AM_STDCALL uint32_t (*)(uint32_t, int32_t))0x48b157)
+#define fn_48b157 lib_mfc_AfxEndThread
+#define lib_mfc_AfxInitThread ((uint32_t (*)(void))0x48b19f)
+#define fn_48b19f lib_mfc_AfxInitThread
+#define lib_mfc_AfxTermThread ((AM_STDCALL uint32_t (*)(int32_t))0x48b1fe)
+#define fn_48b1fe lib_mfc_AfxTermThread
+#define lib_mfc_CWinThread_CreateThread ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x48b262)
+#define fn_48b262 lib_mfc_CWinThread_CreateThread
+#define lib_mfc_CWinThread_Run ((AM_THISCALL uint32_t (*)(void *))0x48b36d)
+#define fn_48b36d lib_mfc_CWinThread_Run
+#define lib_mfc_CWinThread_OnIdle ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x48b450)
+#define fn_48b450 lib_mfc_CWinThread_OnIdle
+#define lib_mfc_CWinThread_DispatchThreadMessageEx ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48b567)
+#define fn_48b567 lib_mfc_CWinThread_DispatchThreadMessageEx
+#define lib_mfc_CWinThread_ProcessWndProcException ((AM_STDCALL int32_t (*)(void *, void *))0x48b6c5)
+#define fn_48b6c5 lib_mfc_CWinThread_ProcessWndProcException
+#define lib_mfc_CWinThread_ProcessMessageFilter ((AM_STDCALL uint32_t (*)(int32_t, void *))0x48b742)
+#define fn_48b742 lib_mfc_CWinThread_ProcessMessageFilter
+#define lib_mfc_IsHelpKey ((AM_STDCALL uint32_t (*)(int32_t))0x48b889)
+#define fn_48b889 lib_mfc_IsHelpKey
+#define lib_CWinThread_PumpMessage ((AM_THISCALL uint32_t (*)(void *))0x48b8ef)
+#define fn_48b8ef lib_CWinThread_PumpMessage
+#define lib_mfc_CCmdTarget_ctor ((AM_THISCALL uint32_t (*)(void *))0x48b92f)
+#define fn_48b92f lib_mfc_CCmdTarget_ctor
+#define fn_48b94f ((AM_STDCALL uint32_t (*)(uint8_t))0x48b94f)
+#define lib_mfc_CCmdTarget_dtor ((uint32_t (*)(void))0x48b96b)
+#define fn_48b96b lib_mfc_CCmdTarget_dtor
+#define lib_mfc_CCmdTarget_OnCmdMsg ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, int32_t, uint32_t))0x48b9a7)
+#define fn_48b9a7 lib_mfc_CCmdTarget_OnCmdMsg
+#define lib_mfc_DispatchCmdMsg ((uint32_t (*)(uint32_t, void *, uint32_t, void *, void *, uint32_t, void *))0x48babf)
+#define fn_48babf lib_mfc_DispatchCmdMsg
+#define lib_mfc_CCmdTarget_BeginWaitCursor ((uint32_t (*)(void))0x48bc07)
+#define fn_48bc07 lib_mfc_CCmdTarget_BeginWaitCursor
+#define lib_mfc_CCmdTarget_EndWaitCursor ((uint32_t (*)(void))0x48bc1c)
+#define fn_48bc1c lib_mfc_CCmdTarget_EndWaitCursor
+#define lib_mfc_CCmdTarget_OnFinalRelease ((AM_THISCALL uint32_t (*)(void *))0x48bc5e)
+#define fn_48bc5e lib_mfc_CCmdTarget_OnFinalRelease
+#define lib_mfc_CCmdTarget_GetRoutingFrame ((uint32_t (*)(void))0x48bcbb)
+#define fn_48bcbb lib_mfc_CCmdTarget_GetRoutingFrame
+#define lib_mfc_CCmdUI_ctor ((AM_THISCALL uint32_t (*)(void *))0x48bcc7)
+#define fn_48bcc7 lib_mfc_CCmdUI_ctor
+#define lib_mfc_CCmdUI_Enable ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48bced)
+#define fn_48bced lib_mfc_CCmdUI_Enable
+#define lib_mfc_CCmdUI_SetCheck ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48bd7d)
+#define fn_48bd7d lib_mfc_CCmdUI_SetCheck
+#define lib_mfc_CCmdUI_SetRadio ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48bddf)
+#define fn_48bddf lib_mfc_CCmdUI_SetRadio
+#define lib_mfc_CCmdUI_SetText ((AM_THISCALL uint32_t (*)(int32_t, char *))0x48be31)
+#define fn_48be31 lib_mfc_CCmdUI_SetText
+#define lib_mfc_CCmdUI_DoUpdate ((AM_THISCALL uint32_t (*)(void *, void *, int32_t))0x48be87)
+#define fn_48be87 lib_mfc_CCmdUI_DoUpdate
+#define lib_mfc_AfxSetNewHandler ((AM_STDCALL uint32_t (*)(uint32_t))0x48beff)
+#define fn_48beff lib_mfc_AfxSetNewHandler
+#define lib_operator_new ((int32_t (*)(uint32_t))0x48bf13)
+#define fn_48bf13 lib_operator_new
+#define lib_operator_delete ((uint32_t (*)(uint32_t))0x48bf4f)
+#define fn_48bf4f lib_operator_delete
+#define lib_mfc_CWnd_CheckRadioButton ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t))0x48bfa9)
+#define fn_48bfa9 lib_mfc_CWnd_CheckRadioButton
+#define lib_CWnd_GetDlgItem ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48bfdb)
+#define fn_48bfdb lib_CWnd_GetDlgItem
+#define lib_mfc_CWnd_GetDlgItemInt ((AM_THISCALL uint32_t (*)(int32_t, int32_t, void *, int32_t))0x48c033)
+#define fn_48c033 lib_mfc_CWnd_GetDlgItemInt
+#define lib_CWnd_GetDlgItemText ((AM_THISCALL uint32_t (*)(int32_t, int32_t, char *, int32_t))0x48c065)
+#define fn_48c065 lib_CWnd_GetDlgItemText
+#define lib_CWnd_SendDlgItemMessage ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, uint32_t, void *))0x48c09a)
+#define fn_48c09a lib_CWnd_SendDlgItemMessage
+#define lib_mfc_CWnd_SetDlgItemInt ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, int32_t))0x48c0d5)
+#define fn_48c0d5 lib_mfc_CWnd_SetDlgItemInt
+#define lib_CWnd_SetDlgItemText ((AM_THISCALL uint32_t (*)(int32_t, int32_t, char *))0x48c10a)
+#define fn_48c10a lib_CWnd_SetDlgItemText
+#define lib_mfc_CWnd_IsDlgButtonChecked ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48c139)
+#define fn_48c139 lib_mfc_CWnd_IsDlgButtonChecked
+#define lib_mfc_CWnd_ScrollWindowEx ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t, void *, void *, int32_t, void *, uint32_t))0x48c160)
+#define fn_48c160 lib_mfc_CWnd_ScrollWindowEx
+#define lib_mfc_CWnd_IsDialogMessageA ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48c1af)
+#define fn_48c1af lib_mfc_CWnd_IsDialogMessageA
+#define lib_mfc_CWnd_GetStyle ((AM_THISCALL uint32_t (*)(int32_t))0x48c1e2)
+#define fn_48c1e2 lib_mfc_CWnd_GetStyle
+#define lib_mfc_CWnd_GetExStyle ((AM_THISCALL uint32_t (*)(int32_t))0x48c1fc)
+#define fn_48c1fc lib_mfc_CWnd_GetExStyle
+#define lib_CWnd_ModifyStyle ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x48c216)
+#define fn_48c216 lib_CWnd_ModifyStyle
+#define lib_mfc_CWnd_ModifyStyleEx_48c24a ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x48c24a)
+#define fn_48c24a lib_mfc_CWnd_ModifyStyleEx_48c24a
+#define lib_CWnd_SetWindowText ((AM_THISCALL uint32_t (*)(int32_t, char *))0x48c27e)
+#define fn_48c27e lib_CWnd_SetWindowText
+#define lib_mfc_CWnd_MoveWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x48c333)
+#define fn_48c333 lib_mfc_CWnd_MoveWindow
+#define lib_CWnd_SetWindowPos ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, uint32_t))0x48c374)
+#define fn_48c374 lib_CWnd_SetWindowPos
+#define lib_CWnd_ShowWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48c3c3)
+#define fn_48c3c3 lib_CWnd_ShowWindow
+#define lib_mfc_CWnd_IsWindowEnabled ((AM_THISCALL uint32_t (*)(int32_t))0x48c3ea)
+#define fn_48c3ea lib_mfc_CWnd_IsWindowEnabled
+#define lib_mfc_CWnd_EnableWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48c405)
+#define fn_48c405 lib_mfc_CWnd_EnableWindow
+#define lib_CWnd_SetFocus ((AM_THISCALL uint32_t (*)(int32_t))0x48c42c)
+#define fn_48c42c lib_CWnd_SetFocus
+#define lib_mfc_CWnd_GetDSCCursor ((AM_THISCALL uint32_t (*)(int32_t))0x48c4b4)
+#define fn_48c4b4 lib_mfc_CWnd_GetDSCCursor
+#define lib_mfc_CWnd_AttachControlSite_48c50d ((AM_THISCALL uint32_t (*)(void *, void *))0x48c50d)
+#define fn_48c50d lib_mfc_CWnd_AttachControlSite_48c50d
+#define lib_mfc_CWnd_AttachControlSite_48c53d ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48c53d)
+#define fn_48c53d lib_mfc_CWnd_AttachControlSite_48c53d
+#define fn_48c582 ((uint8_t (*)(void))0x48c582)
+#define fn_48c588 ((AM_THISCALL uint32_t (*)(void *))0x48c588)
+#define lib_CString_CString_const_CString ((AM_THISCALL uint32_t (*)(void *, void *))0x48c598)
+#define fn_48c598 lib_CString_CString_const_CString
+#define lib_mfc_CString_AllocBuffer ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48c5cf)
+#define fn_48c5cf lib_mfc_CString_AllocBuffer
+#define lib_mfc_CString_Release_48c609 ((AM_THISCALL uint32_t (*)(void *))0x48c609)
+#define fn_48c609 lib_mfc_CString_Release_48c609
+#define lib_mfc_CString_Release_48c63b ((AM_STDCALL uint32_t (*)(void *))0x48c63b)
+#define fn_48c63b lib_mfc_CString_Release_48c63b
+#define lib_mfc_CString_Empty ((AM_THISCALL uint32_t (*)(void *))0x48c65e)
+#define fn_48c65e lib_mfc_CString_Empty
+#define lib_mfc_CString_CopyBeforeWrite ((AM_THISCALL uint32_t (*)(void *))0x48c67c)
+#define fn_48c67c lib_mfc_CString_CopyBeforeWrite
+#define lib_mfc_CString_AllocBeforeWrite ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48c6aa)
+#define fn_48c6aa lib_mfc_CString_AllocBeforeWrite
+#define fn_48c6d3 ((AM_THISCALL uint32_t (*)(void *))0x48c6d3)
+#define lib_mfc_CString_AllocCopy ((AM_THISCALL uint32_t (*)(void *, void *, int32_t, int32_t, int32_t))0x48c6fc)
+#define fn_48c6fc lib_mfc_CString_AllocCopy
+#define lib_CString_CString_LPCSTR ((AM_THISCALL uint32_t (*)(void *, char *))0x48c741)
+#define fn_48c741 lib_CString_CString_LPCSTR
+#define lib_mfc_CString_ctor ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48c79f)
+#define fn_48c79f lib_mfc_CString_ctor
+#define lib_mfc_CString_AssignCopy ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t))0x48c7ed)
+#define fn_48c7ed lib_mfc_CString_AssignCopy
+#define lib_mfc_CString_op_assign_48c81a ((AM_THISCALL uint32_t (*)(void *, void *))0x48c81a)
+#define fn_48c81a lib_mfc_CString_op_assign_48c81a
+#define fn_48c869 ((AM_STDCALL uint32_t (*)(char *))0x48c869)
+#define lib_mfc_CString_op_assign_48c890 ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48c890)
+#define fn_48c890 lib_mfc_CString_op_assign_48c890
+#define lib_mfc_CString_ConcatCopy ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, int32_t, uint32_t))0x48c8d1)
+#define fn_48c8d1 lib_mfc_CString_ConcatCopy
+#define fn_48c912 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x48c912)
+#define fn_48c978 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x48c978)
+#define fn_48c9ec ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x48c9ec)
+#define lib_mfc_CString_ConcatInPlace ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t))0x48ca60)
+#define fn_48ca60 lib_mfc_CString_ConcatInPlace
+#define fn_48cabf ((AM_STDCALL uint32_t (*)(char *))0x48cabf)
+#define fn_48cae6 ((AM_STDCALL uint32_t (*)(uint32_t))0x48cae6)
+#define lib_CString_operator_const_CString ((AM_STDCALL uint32_t (*)(void *))0x48cafb)
+#define fn_48cafb lib_CString_operator_const_CString
+#define lib_mfc_CString_GetBuffer ((AM_THISCALL int32_t (*)(void *, int32_t))0x48cb13)
+#define fn_48cb13 lib_mfc_CString_GetBuffer
+#define lib_mfc_CString_ReleaseBuffer ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48cb62)
+#define fn_48cb62 lib_mfc_CString_ReleaseBuffer
+#define lib_mfc_CString_GetBufferSetLength ((AM_THISCALL int32_t (*)(void *, int32_t))0x48cb8a)
+#define fn_48cb8a lib_mfc_CString_GetBufferSetLength
+#define lib_mfc_CString_LockBuffer ((AM_THISCALL uint32_t (*)(void *))0x48cbdd)
+#define fn_48cbdd lib_mfc_CString_LockBuffer
+#define fn_48cc24 ((AM_THISCALL int32_t (*)(void *, uint32_t))0x48cc24)
+#define fn_48cc43 ((AM_THISCALL uint32_t (*)(void *))0x48cc43)
+#define fn_48cc55 ((AM_THISCALL uint32_t (*)(void *))0x48cc55)
+#define fn_48cc67 ((AM_THISCALL uint32_t (*)(void *))0x48cc67)
+#define fn_48cc79 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint8_t))0x48cc79)
+#define fn_48cc92 ((AM_THISCALL uint32_t (*)(void *))0x48cc92)
+#define fn_48cca6 ((AM_THISCALL uint32_t (*)(void *))0x48cca6)
+#define lib_mfc_wcstombsz ((int32_t (*)(char *, void *, int32_t))0x48ccba)
+#define fn_48ccba lib_mfc_wcstombsz
+#define lib_mfc_mbstowcsz ((int32_t (*)(void *, char *, int32_t))0x48ccf0)
+#define fn_48ccf0 lib_mfc_mbstowcsz
+#define lib_mfc_AfxA2WHelper ((AM_STDCALL void * (*)(void *, char *, int32_t))0x48cd25)
+#define fn_48cd25 lib_mfc_AfxA2WHelper
+#define fn_48ce51 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t, uint32_t, uint32_t))0x48ce51)
+#define lib_mfc_CDialog_ctor_48ced6 ((AM_THISCALL uint32_t (*)(void *))0x48ced6)
+#define fn_48ced6 lib_mfc_CDialog_ctor_48ced6
+#define fn_48cef8 ((AM_THISCALL uint32_t (*)(void *, uint8_t))0x48cef8)
+#define fn_48cf14 ((AM_THISCALL uint32_t (*)(void *))0x48cf14)
+#define lib_mfc_CDialog_Create ((AM_THISCALL uint32_t (*)(int32_t, char *, uint32_t))0x48cf52)
+#define fn_48cf52 lib_mfc_CDialog_Create
+#define lib_mfc_CDialog_CreateIndirect_48cfb4 ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48cfb4)
+#define fn_48cfb4 lib_mfc_CDialog_CreateIndirect_48cfb4
+#define lib_mfc_CDialog_CreateIndirect_48cfed ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t, uint32_t, uint32_t))0x48cfed)
+#define fn_48cfed lib_mfc_CDialog_CreateIndirect_48cfed
+#define lib_mfc_CWnd_CreateDlg ((AM_STDCALL uint32_t (*)(char *, uint32_t))0x48d018)
+#define fn_48d018 lib_mfc_CWnd_CreateDlg
+#define lib_mfc_CWnd_CreateDlgIndirect ((uint8_t (*)(void))0x48d06e)
+#define fn_48d06e lib_mfc_CWnd_CreateDlgIndirect
+#define lib_mfc_CDialog_ctor_48d29e ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48d29e)
+#define fn_48d29e lib_mfc_CDialog_ctor_48d29e
+#define lib_CDialog_CDialog ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48d2e0)
+#define fn_48d2e0 lib_CDialog_CDialog
+#define lib_mfc_CDialog_PreModal ((AM_THISCALL uint32_t (*)(int32_t))0x48d354)
+#define fn_48d354 lib_mfc_CDialog_PreModal
+#define lib_mfc_CDialog_PostModal ((AM_THISCALL uint32_t (*)(int32_t))0x48d38b)
+#define fn_48d38b lib_mfc_CDialog_PostModal
+#define lib_CDialog_DoModal ((int32_t (*)(void))0x48d3c9)
+#define fn_48d3c9 lib_CDialog_DoModal
+#define lib_CDialog_EndDialog ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48d52e)
+#define fn_48d52e lib_CDialog_EndDialog
+#define lib_mfc_CDialog_HandleInitDialog ((AM_THISCALL int32_t (*)(void *, uint32_t, uint32_t))0x48d576)
+#define fn_48d576 lib_mfc_CDialog_HandleInitDialog
+#define lib_mfc_AfxHelpEnabled ((uint32_t (*)(void))0x48d5fe)
+#define fn_48d5fe lib_mfc_AfxHelpEnabled
+#define lib_CDialog_OnInitDialog ((AM_THISCALL uint32_t (*)(int32_t))0x48d655)
+#define fn_48d655 lib_CDialog_OnInitDialog
+#define fn_48d6ba ((uint32_t (*)(void))0x48d6ba)
+#define fn_48d6d3 ((uint32_t (*)(void))0x48d6d3)
+#define lib_mfc_CDialog_CheckAutoCenter ((AM_THISCALL uint32_t (*)(int32_t))0x48d6db)
+#define fn_48d6db lib_mfc_CDialog_CheckAutoCenter
+#define fn_48d7d8 ((uint32_t (*)(void))0x48d7d8)
+#define fn_48d7e5 ((uint32_t (*)(void))0x48d7e5)
+#define fn_48d816 ((uint32_t (*)(void))0x48d816)
+#define fn_48d823 ((uint32_t (*)(void))0x48d823)
+#define fn_48d854 ((uint32_t (*)(void))0x48d854)
+#define fn_48d861 ((uint32_t (*)(void))0x48d861)
+#define fn_48d892 ((uint32_t (*)(void))0x48d892)
+#define fn_48d89f ((uint32_t (*)(void))0x48d89f)
+#define lib_mfc_CWnd_ctor_48d8c6 ((AM_THISCALL uint32_t (*)(void *))0x48d8c6)
+#define fn_48d8c6 lib_mfc_CWnd_ctor_48d8c6
+#define fn_48d8f0 ((AM_THISCALL void * (*)(void *, uint32_t))0x48d8f0)
+#define lib_mfc_CWnd_ctor_48d90c ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48d90c)
+#define fn_48d90c lib_mfc_CWnd_ctor_48d90c
+#define lib_mfc_CWnd_ModifyStyle ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x48d940)
+#define fn_48d940 lib_mfc_CWnd_ModifyStyle
+#define lib_mfc_AfxModifyStyle ((AM_STDCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x48d95a)
+#define fn_48d95a lib_mfc_AfxModifyStyle
+#define lib_mfc_CWnd_ModifyStyleEx_48d9a9 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x48d9a9)
+#define fn_48d9a9 lib_mfc_CWnd_ModifyStyleEx_48d9a9
+#define lib_mfc_AfxCallWndProc ((uint32_t (*)(void))0x48d9c3)
+#define fn_48d9c3 lib_mfc_AfxCallWndProc
+#define lib_mfc_AfxPreInitDialog ((AM_STDCALL uint32_t (*)(int32_t, void *, void *))0x48dab3)
+#define fn_48dab3 lib_mfc_AfxPreInitDialog
+#define lib_mfc_AfxPostInitDialog ((AM_STDCALL uint32_t (*)(void *, void *, uint32_t))0x48dad6)
+#define fn_48dad6 lib_mfc_AfxPostInitDialog
+#define lib_mfc_CWnd_GetCurrentMessage ((int32_t (*)(void))0x48db4f)
+#define fn_48db4f lib_mfc_CWnd_GetCurrentMessage
+#define lib_CWnd_Default ((AM_THISCALL uint32_t (*)(void *))0x48db84)
+#define fn_48db84 lib_CWnd_Default
+#define fn_48dbab ((uint32_t (*)(void))0x48dbab)
+#define lib_mfc_afxMapHWND ((uint32_t (*)(void))0x48dbbf)
+#define fn_48dbbf lib_mfc_afxMapHWND
+#define lib_CWnd_FromHandle ((AM_STDCALL uint32_t (*)(uint32_t))0x48dc2f)
+#define fn_48dc2f lib_CWnd_FromHandle
+#define fn_48dc57 ((AM_STDCALL uint32_t (*)(uint32_t))0x48dc57)
+#define lib_mfc_CWnd_Attach ((AM_THISCALL uint8_t (*)(void *, int32_t))0x48dc73)
+#define fn_48dc73 lib_mfc_CWnd_Attach
+#define lib_mfc_CWnd_Detach ((AM_THISCALL int32_t (*)(int32_t))0x48dcac)
+#define fn_48dcac lib_mfc_CWnd_Detach
+#define lib_mfc_AfxWndProc ((AM_STDCALL uint32_t (*)(uint32_t, int32_t, uint32_t, uint32_t))0x48dcdb)
+#define fn_48dcdb lib_mfc_AfxWndProc
+#define fn_48dd0a ((uint32_t (*)(void))0x48dd0a)
+#define lib_mfc_AfxActivationWndProc ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x48dd10)
+#define fn_48dd10 lib_mfc_AfxActivationWndProc
+#define lib_mfc_AfxHandleActivate ((AM_STDCALL uint32_t (*)(int32_t, uint32_t, int32_t))0x48de5d)
+#define fn_48de5d lib_mfc_AfxHandleActivate
+#define lib_mfc_AfxHandleSetCursor ((AM_STDCALL uint32_t (*)(uint32_t, int32_t, int32_t))0x48debe)
+#define fn_48debe lib_mfc_AfxHandleSetCursor
+#define lib_mfc_AfxGrayBackgroundWndProc ((AM_STDCALL uint32_t (*)(uint32_t, int32_t, uint32_t, uint32_t))0x48df36)
+#define fn_48df36 lib_mfc_AfxGrayBackgroundWndProc
+#define lib_mfc_AfxCbtFilterHook ((AM_STDCALL uint32_t (*)(int32_t, void *, void *))0x48dfb2)
+#define fn_48dfb2 lib_mfc_AfxCbtFilterHook
+#define lib_mfc_AfxHookWindowCreate ((AM_STDCALL uint32_t (*)(int32_t))0x48e140)
+#define fn_48e140 lib_mfc_AfxHookWindowCreate
+#define lib_mfc_AfxUnhookWindowCreate ((uint32_t (*)(void))0x48e18c)
+#define fn_48e18c lib_mfc_AfxUnhookWindowCreate
+#define lib_mfc_CWnd_CreateEx_48e1ce ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, void *, int32_t, uint32_t, uint32_t))0x48e1ce)
+#define fn_48e1ce lib_mfc_CWnd_CreateEx_48e1ce
+#define lib_mfc_CWnd_CreateEx_48e215 ((AM_THISCALL uint8_t (*)(void *, uint32_t, char *, char *, uint32_t, int32_t, int32_t, int32_t, int32_t, void *, void *, void *))0x48e215)
+#define fn_48e215 lib_mfc_CWnd_CreateEx_48e215
+#define lib_mfc_CWnd_PreCreateWindow ((AM_STDCALL uint32_t (*)(int32_t))0x48e2d9)
+#define fn_48e2d9 lib_mfc_CWnd_PreCreateWindow
+#define lib_mfc_CWnd_Create ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, void *, int32_t, uint32_t, uint32_t))0x48e30b)
+#define fn_48e30b lib_mfc_CWnd_Create
+#define lib_mfc_CWnd_dtor ((AM_THISCALL uint32_t (*)(void *))0x48e357)
+#define fn_48e357 lib_mfc_CWnd_dtor
+#define lib_mfc_CWnd_OnDestroy ((AM_THISCALL uint32_t (*)(int32_t))0x48e3d3)
+#define fn_48e3d3 lib_mfc_CWnd_OnDestroy
+#define lib_mfc_CWnd_OnNcDestroy ((AM_THISCALL uint32_t (*)(void *))0x48e3f1)
+#define fn_48e3f1 lib_mfc_CWnd_OnNcDestroy
+#define lib_CWnd_DestroyWindow ((AM_THISCALL int32_t (*)(int32_t))0x48e51a)
+#define fn_48e51a lib_CWnd_DestroyWindow
+#define lib_mfc_CWnd_DefWindowProcA ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, void *))0x48e567)
+#define fn_48e567 lib_mfc_CWnd_DefWindowProcA
+#define lib_mfc_CWnd_PreTranslateMessage ((AM_STDCALL uint32_t (*)(uint32_t))0x48e5b2)
+#define fn_48e5b2 lib_mfc_CWnd_PreTranslateMessage
+#define lib_mfc_CWnd_CancelToolTips ((AM_STDCALL uint32_t (*)(int32_t))0x48e5d1)
+#define fn_48e5d1 lib_mfc_CWnd_CancelToolTips
+#define lib_mfc_CWnd_OnToolHitTest ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, void *))0x48e62e)
+#define fn_48e62e lib_mfc_CWnd_OnToolHitTest
+#define lib_mfc_CWnd_GetWindowTextA ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48e69f)
+#define fn_48e69f lib_mfc_CWnd_GetWindowTextA
+#define lib_mfc_CWnd_OnCompareItem ((AM_STDCALL int32_t (*)(uint32_t, int32_t))0x48e7c2)
+#define fn_48e7c2 lib_mfc_CWnd_OnCompareItem
+#define fn_48e80c ((AM_STDCALL int32_t (*)(uint32_t, int32_t, uint32_t))0x48e80c)
+#define fn_48e837 ((AM_STDCALL int32_t (*)(uint32_t, int32_t, uint32_t))0x48e837)
+#define lib_mfc_CMenu_TrackPopupMenu ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t, int32_t, int32_t, void *))0x48e862)
+#define fn_48e862 lib_mfc_CMenu_TrackPopupMenu
+#define lib_mfc_CWnd_OnMeasureItem ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, void *))0x48e8b6)
+#define fn_48e8b6 lib_mfc_CWnd_OnMeasureItem
+#define lib_mfc_FindPopupMenuFromID ((int32_t (*)(int32_t, uint32_t))0x48e92f)
+#define fn_48e92f lib_mfc_FindPopupMenuFromID
+#define lib_mfc_AfxRegisterClass ((AM_STDCALL uint32_t (*)(uint32_t))0x48e992)
+#define fn_48e992 lib_mfc_AfxRegisterClass
+#define lib_AfxRegisterWndClass ((AM_STDCALL char * (*)(uint32_t, void *, void *, void *))0x48ea3b)
+#define fn_48ea3b lib_AfxRegisterWndClass
+#define lib_mfc_CWnd_OnNTCtlColor ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48eaef)
+#define fn_48eaef lib_mfc_CWnd_OnNTCtlColor
+#define lib_mfc_CWnd_WinHelpA ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x48eb2b)
+#define fn_48eb2b lib_mfc_CWnd_WinHelpA
+#define lib_mfc_AfxFindMessageEntry ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t))0x48ec11)
+#define fn_48ec11 lib_mfc_AfxFindMessageEntry
+#define lib_CWnd_WindowProc ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t))0x48ec66)
+#define fn_48ec66 lib_CWnd_WindowProc
+#define lib_mfc_CWnd_OnWndMsg ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x48eca8)
+#define fn_48eca8 lib_mfc_CWnd_OnWndMsg
+#define lib_mfc_CTestCmdUI_ctor ((AM_THISCALL uint32_t (*)(void *))0x48f21a)
+#define fn_48f21a lib_mfc_CTestCmdUI_ctor
+#define lib_mfc_CWnd_OnCommand ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x48f24d)
+#define fn_48f24d lib_mfc_CWnd_OnCommand
+#define lib_mfc_CWnd_OnNotify ((AM_THISCALL uint32_t (*)(void *, uint32_t, void *, uint32_t))0x48f2d9)
+#define fn_48f2d9 lib_mfc_CWnd_OnNotify
+#define lib_mfc_CWnd_GetParentFrame ((AM_THISCALL int32_t (*)(int32_t))0x48f353)
+#define fn_48f353 lib_mfc_CWnd_GetParentFrame
+#define lib_mfc_AfxGetParentOwner ((AM_STDCALL void * (*)(void *))0x48f397)
+#define fn_48f397 lib_mfc_AfxGetParentOwner
+#define lib_mfc_CWnd_GetTopLevelParent ((AM_THISCALL uint32_t (*)(int32_t))0x48f3dc)
+#define fn_48f3dc lib_mfc_CWnd_GetTopLevelParent
+#define lib_mfc_CWnd_GetParentOwner ((AM_THISCALL uint32_t (*)(int32_t))0x48f43b)
+#define fn_48f43b lib_mfc_CWnd_GetParentOwner
+#define lib_mfc_CWnd_IsTopParentActive ((uint8_t (*)(void))0x48f482)
+#define fn_48f482 lib_mfc_CWnd_IsTopParentActive
+#define lib_mfc_CWnd_ActivateTopParent ((AM_THISCALL uint32_t (*)(void *))0x48f4b6)
+#define fn_48f4b6 lib_mfc_CWnd_ActivateTopParent
+#define lib_mfc_CWnd_GetTopLevelFrame ((AM_THISCALL int32_t (*)(void *))0x48f4f3)
+#define fn_48f4f3 lib_mfc_CWnd_GetTopLevelFrame
+#define lib_mfc_CWnd_GetSafeOwner ((AM_STDCALL uint32_t (*)(int32_t, void *))0x48f537)
+#define fn_48f537 lib_mfc_CWnd_GetSafeOwner
+#define lib_mfc_CWnd_GetDescendantWindow ((AM_STDCALL int32_t (*)(void *, int32_t, int32_t))0x48f5d7)
+#define fn_48f5d7 lib_mfc_CWnd_GetDescendantWindow
+#define lib_mfc_CWnd_SendMessageToDescendants ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t, void *, int32_t, int32_t))0x48f650)
+#define fn_48f650 lib_mfc_CWnd_SendMessageToDescendants
+#define fn_48f6d2 ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t, int32_t))0x48f6d2)
+#define lib_mfc_CWnd_GetScrollPos ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48f702)
+#define fn_48f702 lib_mfc_CWnd_GetScrollPos
+#define lib_mfc_CWnd_SetScrollRange ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t, int32_t, int32_t))0x48f72a)
+#define fn_48f72a lib_mfc_CWnd_SetScrollRange
+#define fn_48f75d ((AM_THISCALL uint32_t (*)(void *, int32_t, void *, void *))0x48f75d)
+#define lib_mfc_CWnd_EnableScrollBarCtrl ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t))0x48f78d)
+#define fn_48f78d lib_mfc_CWnd_EnableScrollBarCtrl
+#define lib_mfc_CWnd_SetScrollInfo ((AM_THISCALL uint32_t (*)(void *, int32_t, void *, int32_t))0x48f7d0)
+#define fn_48f7d0 lib_mfc_CWnd_SetScrollInfo
+#define lib_mfc_CWnd_GetScrollInfo ((AM_THISCALL int32_t (*)(void *, int32_t, void *, uint32_t))0x48f81d)
+#define fn_48f81d lib_mfc_CWnd_GetScrollInfo
+#define lib_mfc_CWnd_GetScrollLimit ((AM_STDCALL int32_t (*)(uint32_t))0x48f86a)
+#define fn_48f86a lib_mfc_CWnd_GetScrollLimit
+#define lib_mfc_CWnd_ScrollWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, void *, void *))0x48f8ae)
+#define fn_48f8ae lib_mfc_CWnd_ScrollWindow
+#define lib_mfc_CWnd_RepositionBars ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, int32_t, void *, void *, int32_t))0x48f96b)
+#define fn_48f96b lib_mfc_CWnd_RepositionBars
+#define lib_mfc_AfxRepositionWindow ((AM_STDCALL uint32_t (*)(void *, void *, void *))0x48faa5)
+#define fn_48faa5 lib_mfc_AfxRepositionWindow
+#define lib_mfc_CWnd_CalcWindowRect ((AM_STDCALL uint32_t (*)(void *, int32_t))0x48fb3f)
+#define fn_48fb3f lib_mfc_CWnd_CalcWindowRect
+#define lib_mfc_CWnd_HandleFloatingSysCommand ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t))0x48fb6a)
+#define fn_48fb6a lib_mfc_CWnd_HandleFloatingSysCommand
+#define lib_mfc_CWnd_WalkPreTranslateTree ((AM_STDCALL uint32_t (*)(void *, void *))0x48fc24)
+#define fn_48fc24 lib_mfc_CWnd_WalkPreTranslateTree
+#define lib_mfc_CWnd_SendChildNotifyLastMsg ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48fc66)
+#define fn_48fc66 lib_mfc_CWnd_SendChildNotifyLastMsg
+#define lib_mfc_CWnd_ReflectLastMsg ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x48fc93)
+#define fn_48fc93 lib_mfc_CWnd_ReflectLastMsg
+#define lib_mfc_CWnd_OnChildNotify ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, void *, void *))0x48fd37)
+#define fn_48fd37 lib_mfc_CWnd_OnChildNotify
+#define lib_mfc_CWnd_ReflectChildNotify ((AM_STDCALL uint32_t (*)(uint32_t, void *, int32_t, void *))0x48fd92)
+#define fn_48fd92 lib_mfc_CWnd_ReflectChildNotify
+#define lib_mfc_CWnd_OnSysColorChange ((AM_THISCALL uint32_t (*)(int32_t))0x48fed7)
+#define fn_48fed7 lib_mfc_CWnd_OnSysColorChange
+#define lib_mfc_CWnd_OnSettingChange ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48ff61)
+#define fn_48ff61 lib_mfc_CWnd_OnSettingChange
+#define lib_mfc_CWnd_OnWinIniChange ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48ffb5)
+#define fn_48ffb5 lib_mfc_CWnd_OnWinIniChange
+#define lib_mfc_CWnd_OnDevModeChange ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x490001)
+#define fn_490001 lib_mfc_CWnd_OnDevModeChange
+#define lib_mfc_CWnd_OnHelpInfo ((AM_STDCALL uint32_t (*)(uint32_t))0x490056)
+#define fn_490056 lib_mfc_CWnd_OnHelpInfo
+#define lib_mfc_CWnd_OnDisplayChange ((AM_THISCALL int32_t (*)(void *, uint32_t, int32_t))0x4900ba)
+#define fn_4900ba lib_mfc_CWnd_OnDisplayChange
+#define lib_mfc_CWnd_OnDragList ((AM_STDCALL int32_t (*)(uint32_t, int32_t))0x490107)
+#define fn_490107 lib_mfc_CWnd_OnDragList
+#define fn_490131 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t))0x490131)
+#define fn_490152 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t))0x490152)
+#define lib_mfc_CWnd_OnEnterIdle ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x490173)
+#define fn_490173 lib_mfc_CWnd_OnEnterIdle
+#define lib_mfc_CWnd_OnCtlColor ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x4901bd)
+#define fn_4901bd lib_mfc_CWnd_OnCtlColor
+#define lib_mfc_CWnd_OnGrayCtlColor ((AM_STDCALL int32_t (*)(int32_t, int32_t, uint32_t))0x4901e4)
+#define fn_4901e4 lib_mfc_CWnd_OnGrayCtlColor
+#define lib_mfc_CWnd_GrayCtlColor ((AM_STDCALL uint32_t (*)(void *, uint32_t, int32_t, void *, uint32_t))0x490247)
+#define fn_490247 lib_mfc_CWnd_GrayCtlColor
+#define lib_mfc_CWnd_UpdateData ((uint32_t (*)(void))0x4902c4)
+#define fn_4902c4 lib_mfc_CWnd_UpdateData
+#define lib_mfc_CDataExchange_ctor ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x490367)
+#define fn_490367 lib_mfc_CDataExchange_ctor
+#define lib_mfc_CWnd_CenterWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49037d)
+#define fn_49037d lib_mfc_CWnd_CenterWindow
+#define lib_mfc_CWnd_ExecuteDlgInit_4904fb ((AM_STDCALL uint32_t (*)(char *))0x4904fb)
+#define fn_4904fb lib_mfc_CWnd_ExecuteDlgInit_4904fb
+#define lib_mfc_CWnd_ExecuteDlgInit_49054b ((AM_THISCALL uint16_t (*)(int32_t, void *))0x49054b)
+#define fn_49054b lib_mfc_CWnd_ExecuteDlgInit_49054b
+#define lib_mfc_CWnd_UpdateDialogControls ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x4905d5)
+#define fn_4905d5 lib_mfc_CWnd_UpdateDialogControls
+#define lib_mfc_CWnd_PreTranslateInput ((AM_STDCALL uint32_t (*)(int32_t))0x4906da)
+#define fn_4906da lib_mfc_CWnd_PreTranslateInput
+#define lib_mfc_CWnd_RunModalLoop ((AM_THISCALL int32_t (*)(void *, uint8_t))0x49070a)
+#define fn_49070a lib_mfc_CWnd_RunModalLoop
+#define lib_mfc_AfxEndDeferRegisterClass ((AM_STDCALL int32_t (*)(uint8_t))0x490894)
+#define fn_490894 lib_mfc_AfxEndDeferRegisterClass
+#define lib_mfc_RegisterWithIcon ((AM_STDCALL uint32_t (*)(int32_t, uint32_t, uint16_t))0x4909ce)
+#define fn_4909ce lib_mfc_RegisterWithIcon
+#define lib_mfc_CFrameWnd_IsTracking ((AM_THISCALL uint32_t (*)(int32_t))0x490a16)
+#define fn_490a16 lib_mfc_CFrameWnd_IsTracking
+#define lib_mfc_CWnd_SubclassCtl3d ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x490a35)
+#define fn_490a35 lib_mfc_CWnd_SubclassCtl3d
+#define lib_mfc_CWnd_SubclassDlg3d ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x490a7f)
+#define fn_490a7f lib_mfc_CWnd_SubclassDlg3d
+#define lib_mfc_CWnd_UnsubclassWindow ((AM_THISCALL uint32_t (*)(void *))0x490b6e)
+#define fn_490b6e lib_mfc_CWnd_UnsubclassWindow
+#define lib_mfc_CObject_IsKindOf ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x490b9c)
+#define fn_490b9c lib_mfc_CObject_IsKindOf
+#define lib_mfc_AfxDynamicDownCast ((int32_t (*)(uint32_t, int32_t))0x490bae)
+#define fn_490bae lib_mfc_AfxDynamicDownCast
+#define lib_mfc_CRuntimeClass_CreateObject ((uint32_t (*)(void))0x490bce)
+#define fn_490bce lib_mfc_CRuntimeClass_CreateObject
+#define lib_AfxClassInit ((AM_STDCALL uint32_t (*)(uint32_t))0x490c27)
+#define fn_490c27 lib_AfxClassInit
+#define lib_mfc_CRuntimeClass_IsDerivedFrom ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x490c53)
+#define fn_490c53 lib_mfc_CRuntimeClass_IsDerivedFrom
+#define fn_490c6c ((uint32_t (*)(void))0x490c6c)
+#define lib_mfc_afxMapHMENU ((uint32_t (*)(void))0x490c80)
+#define fn_490c80 lib_mfc_afxMapHMENU
+#define lib_CMenu_FromHandle ((AM_STDCALL uint32_t (*)(uint32_t))0x490cf0)
+#define fn_490cf0 lib_CMenu_FromHandle
+#define fn_490d06 ((AM_STDCALL uint32_t (*)(uint32_t))0x490d06)
+#define lib_CMenu_Attach ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x490d22)
+#define fn_490d22 lib_CMenu_Attach
+#define lib_CMenu_Detach ((AM_THISCALL int32_t (*)(int32_t))0x490d4f)
+#define fn_490d4f lib_CMenu_Detach
+#define lib_CMenu_DestroyMenu ((AM_THISCALL int32_t (*)(int32_t))0x490d79)
+#define fn_490d79 lib_CMenu_DestroyMenu
+#define fn_490d95 ((uint32_t (*)(void))0x490d95)
+#define fn_490dd5 ((AM_STDCALL uint32_t (*)(uint8_t))0x490dd5)
+#define lib_mfc_CFile_ctor_490df1 ((AM_STDCALL uint32_t (*)(uint32_t))0x490df1)
+#define fn_490df1 lib_mfc_CFile_ctor_490df1
+#define lib_mfc_CFile_ctor_490e35 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x490e35)
+#define fn_490e35 lib_mfc_CFile_ctor_490e35
+#define fn_490edf ((uint32_t (*)(void))0x490edf)
+#define lib_mfc_CFile_Duplicate ((int32_t (*)(void))0x490f2d)
+#define fn_490f2d lib_mfc_CFile_Duplicate
+#define fn_490fbe ((AM_THISCALL char * (*)(int32_t, char *, uint32_t, int32_t))0x490fbe)
+#define lib_mfc_CFile_Read ((AM_THISCALL uint32_t (*)(int32_t, void *, uint32_t))0x4910e6)
+#define fn_4910e6 lib_mfc_CFile_Read
+#define lib_mfc_CFile_Write ((AM_THISCALL uint32_t (*)(int32_t, void *, uint32_t))0x491120)
+#define fn_491120 lib_mfc_CFile_Write
+#define lib_mfc_CFile_Close ((AM_THISCALL uint32_t (*)(int32_t))0x4911e4)
+#define fn_4911e4 lib_mfc_CFile_Close
+#define lib_mfc_CFile_Abort ((AM_THISCALL uint32_t (*)(int32_t))0x491225)
+#define fn_491225 lib_mfc_CFile_Abort
+#define lib_mfc_CFile_SetLength ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x491297)
+#define fn_491297 lib_mfc_CFile_SetLength
+#define lib_mfc_CFile_GetLength ((AM_THISCALL uint32_t (*)(void *))0x4912c3)
+#define fn_4912c3 lib_mfc_CFile_GetLength
+#define lib_mfc_CFile_Rename ((AM_STDCALL uint32_t (*)(char *, char *))0x4912f3)
+#define fn_4912f3 lib_mfc_CFile_Rename
+#define lib_mfc_CFile_Remove ((AM_STDCALL uint32_t (*)(char *))0x491315)
+#define fn_491315 lib_mfc_CFile_Remove
+#define fn_491333 ((AM_THISCALL uint32_t (*)(void *))0x491333)
+#define lib_mfc_AFX_COM_CreateInstance ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x491341)
+#define fn_491341 lib_mfc_AFX_COM_CreateInstance
+#define lib_mfc_AFX_COM_GetClassObject ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t))0x491383)
+#define fn_491383 lib_mfc_AFX_COM_GetClassObject
+#define lib_mfc_AfxStringFromCLSID ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x49144f)
+#define fn_49144f lib_mfc_AfxStringFromCLSID
+#define lib_mfc_AfxGetInProcServer ((AM_STDCALL uint8_t (*)(void *, uint32_t))0x4914be)
+#define fn_4914be lib_mfc_AfxGetInProcServer
+#define lib_mfc_AfxResolveShortcut ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49156a)
+#define fn_49156a lib_mfc_AfxResolveShortcut
+#define lib_mfc_AfxFullPath ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x4916b4)
+#define fn_4916b4 lib_mfc_AfxFullPath
+#define lib_mfc_AfxGetRoot ((AM_STDCALL uint32_t (*)(char *, uint32_t))0x49178d)
+#define fn_49178d lib_mfc_AfxGetRoot
+#define lib_mfc_AfxComparePath ((AM_STDCALL uint32_t (*)(char *, char *))0x491853)
+#define fn_491853 lib_mfc_AfxComparePath
+#define lib_mfc_AfxGetFileTitle ((AM_STDCALL int32_t (*)(char *, char *, uint32_t))0x491916)
+#define fn_491916 lib_mfc_AfxGetFileTitle
+#define lib_mfc_AfxGetModuleShortFileName ((AM_STDCALL uint32_t (*)(void *, uint32_t))0x49196c)
+#define fn_49196c lib_mfc_AfxGetModuleShortFileName
+#define lib_mfc_CException_ctor ((AM_THISCALL uint32_t (*)(void *))0x4919c6)
+#define fn_4919c6 lib_mfc_CException_ctor
+#define fn_4919d6 ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x4919d6)
+#define lib_CException_Delete ((AM_THISCALL uint32_t (*)(void *))0x4919e8)
+#define fn_4919e8 lib_CException_Delete
+#define lib_mfc_CException_ReportError ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x491a1b)
+#define fn_491a1b lib_mfc_CException_ReportError
+#define fn_491a70 ((AM_THISCALL uint32_t (*)(void *))0x491a70)
+#define lib_AfxGetExceptionContext ((int32_t (*)(void))0x491a86)
+#define fn_491a86 lib_AfxGetExceptionContext
+#define lib_AfxTryCleanup ((uint32_t (*)(void))0x491aae)
+#define fn_491aae lib_AfxTryCleanup
+#define fn_491b98 ((AM_STDCALL uint32_t (*)(uint8_t))0x491b98)
+#define lib_mfc_CString_vector_deleting_dtor ((AM_THISCALL uint32_t (*)(int32_t, uint8_t))0x491bb4)
+#define fn_491bb4 lib_mfc_CString_vector_deleting_dtor
+#define lib_mfc_CRecentFileList_dtor ((uint32_t (*)(void))0x491bf0)
+#define fn_491bf0 lib_mfc_CRecentFileList_dtor
+#define lib_mfc_CRecentFileList_Add ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x491c4d)
+#define fn_491c4d lib_mfc_CRecentFileList_Add
+#define lib_mfc_CRecentFileList_Remove ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x491cb9)
+#define fn_491cb9 lib_mfc_CRecentFileList_Remove
+#define lib_mfc_CRecentFileList_GetDisplayName ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t, char *, int32_t, uint32_t))0x491cf4)
+#define fn_491cf4 lib_mfc_CRecentFileList_GetDisplayName
+#define lib_mfc_CRecentFileList_UpdateMenu ((AM_STDCALL uint32_t (*)(uint32_t))0x491dfd)
+#define fn_491dfd lib_mfc_CRecentFileList_UpdateMenu
+#define lib_mfc_CRecentFileList_WriteList ((AM_THISCALL uint32_t (*)(int32_t))0x492047)
+#define fn_492047 lib_mfc_CRecentFileList_WriteList
+#define lib_mfc_CRecentFileList_ReadList ((uint32_t (*)(void))0x4920c5)
+#define fn_4920c5 lib_mfc_CRecentFileList_ReadList
+#define lib_mfc_AbbreviateName ((uint32_t (*)(char *, int32_t, int32_t))0x492161)
+#define fn_492161 lib_mfc_AbbreviateName
+#define lib_mfc_AUX_DATA_UpdateSysColors ((AM_THISCALL uint32_t (*)(int32_t))0x49223e)
+#define fn_49223e lib_mfc_AUX_DATA_UpdateSysColors
+#define lib_mfc_AUX_DATA_UpdateSysMetrics ((AM_THISCALL uint32_t (*)(int32_t))0x492282)
+#define fn_492282 lib_mfc_AUX_DATA_UpdateSysMetrics
+#define lib_mfc_CString_LoadStringA ((AM_STDCALL uint8_t (*)(uint32_t))0x4922da)
+#define fn_4922da lib_mfc_CString_LoadStringA
+#define lib_mfc_AfxLoadString ((AM_STDCALL uint32_t (*)(uint32_t, char *, int32_t))0x49235e)
+#define fn_49235e lib_mfc_AfxLoadString
+#define lib_mfc_AfxExtractSubString ((AM_STDCALL uint32_t (*)(uint32_t, char *, int32_t, char))0x492385)
+#define fn_492385 lib_mfc_AfxExtractSubString
+#define fn_4923fd ((uint32_t (*)(void))0x4923fd)
+#define lib_mfc_AfxUnlockTempMaps ((AM_STDCALL uint8_t (*)(int32_t))0x492406)
+#define fn_492406 lib_mfc_AfxUnlockTempMaps
+#define lib_mfc_CHandleMap_ctor ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t))0x4924f4)
+#define fn_4924f4 lib_mfc_CHandleMap_ctor
+#define lib_mfc_CHandleMap_FromHandle ((int32_t (*)(void))0x492550)
+#define fn_492550 lib_mfc_CHandleMap_FromHandle
+#define lib_mfc_CHandleMap_DeleteTemp ((AM_THISCALL uint32_t (*)(int32_t))0x49262b)
+#define fn_49262b lib_mfc_CHandleMap_DeleteTemp
+#define lib_mfc_CDialogTemplate_ctor_49268c ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49268c)
+#define fn_49268c lib_mfc_CDialogTemplate_ctor_49268c
+#define lib_mfc_CDialogTemplate_ctor_4926bb ((AM_THISCALL uint32_t (*)(void *, void *))0x4926bb)
+#define fn_4926bb lib_mfc_CDialogTemplate_ctor_4926bb
+#define lib_mfc_CDialogTemplate_SetTemplate ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x4926fc)
+#define fn_4926fc lib_mfc_CDialogTemplate_SetTemplate
+#define fn_49275c ((AM_THISCALL uint32_t (*)(void *))0x49275c)
+#define lib_mfc_CDialogTemplate_Load ((AM_STDCALL uint32_t (*)(char *))0x49276a)
+#define fn_49276a lib_mfc_CDialogTemplate_Load
+#define fn_4927bf ((AM_THISCALL uint32_t (*)(void *))0x4927bf)
+#define lib_mfc_CDialogTemplate_HasFont ((AM_THISCALL uint32_t (*)(void *))0x4927c5)
+#define fn_4927c5 lib_mfc_CDialogTemplate_HasFont
+#define lib_mfc_CDialogTemplate_GetFontSizeField ((uint32_t (*)(int32_t))0x4927f0)
+#define fn_4927f0 lib_mfc_CDialogTemplate_GetFontSizeField
+#define lib_mfc_CDialogTemplate_GetTemplateSize ((int32_t (*)(void *))0x492846)
+#define fn_492846 lib_mfc_CDialogTemplate_GetTemplateSize
+#define lib_mfc_CDialogTemplate_GetFont_4928fd ((uint32_t (*)(void *, uint32_t, void *))0x4928fd)
+#define fn_4928fd lib_mfc_CDialogTemplate_GetFont_4928fd
+#define lib_mfc_CDialogTemplate_GetFont_49296c ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x49296c)
+#define fn_49296c lib_mfc_CDialogTemplate_GetFont_49296c
+#define lib_mfc_CDialogTemplate_SetFont ((AM_THISCALL uint32_t (*)(void *, char *, uint16_t))0x49299a)
+#define fn_49299a lib_mfc_CDialogTemplate_SetFont
+#define lib_mfc_CDialogTemplate_SetSystemFont ((AM_STDCALL uint32_t (*)(int32_t))0x492ab1)
+#define fn_492ab1 lib_mfc_CDialogTemplate_SetSystemFont
+#define lib_mfc_CDialogTemplate_GetSizeInDialogUnits ((AM_THISCALL uint32_t (*)(void *, void *))0x492b42)
+#define fn_492b42 lib_mfc_CDialogTemplate_GetSizeInDialogUnits
+#define lib_mfc_CDialogTemplate_GetSizeInPixels ((AM_STDCALL uint32_t (*)(uint32_t))0x492b82)
+#define fn_492b82 lib_mfc_CDialogTemplate_GetSizeInPixels
+#define lib_mfc_ConvertDialogUnitsToPixels ((uint32_t (*)(char *, uint32_t, int32_t, int32_t, void *))0x492c27)
+#define fn_492c27 lib_mfc_ConvertDialogUnitsToPixels
+#define fn_492d28 ((AM_STDCALL uint32_t (*)(uint32_t))0x492d28)
+#define fn_492daa ((AM_STDCALL uint32_t (*)(uint32_t))0x492daa)
+#define lib_mfc_CFile_GetFilePath ((AM_STDCALL uint32_t (*)(uint32_t))0x492e2c)
+#define fn_492e2c lib_mfc_CFile_GetFilePath
+#define lib_mfc_CFile_GetStatus_492e5b ((AM_THISCALL uint32_t (*)(int32_t, void *))0x492e5b)
+#define fn_492e5b lib_mfc_CFile_GetStatus_492e5b
+#define lib_mfc_CFile_GetStatus_492f35 ((AM_STDCALL uint32_t (*)(char *, void *))0x492f35)
+#define fn_492f35 lib_mfc_CFile_GetStatus_492f35
+#define lib_mfc_AfxTimeToFileTime ((uint32_t (*)(uint32_t, void *))0x492fe7)
+#define fn_492fe7 lib_mfc_AfxTimeToFileTime
+#define lib_mfc_CFile_SetStatus ((AM_STDCALL uint32_t (*)(char *, void *))0x493096)
+#define fn_493096 lib_mfc_CFile_SetStatus
+#define lib_mfc_CFileException_ThrowOsError ((AM_STDCALL uint32_t (*)(int32_t, uint32_t))0x4931e3)
+#define fn_4931e3 lib_mfc_CFileException_ThrowOsError
+#define lib_mfc_CFileException_GetErrorMessage ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x493228)
+#define fn_493228 lib_mfc_CFileException_GetErrorMessage
+#define lib_mfc_AfxThrowFileException ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x4932c8)
+#define fn_4932c8 lib_mfc_AfxThrowFileException
+#define lib_mfc_CFileException_OsErrorToException ((AM_STDCALL uint32_t (*)(uint32_t))0x49339d)
+#define fn_49339d lib_mfc_CFileException_OsErrorToException
+#define lib_mfc_AfxWinMain ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x4935d2)
+#define fn_4935d2 lib_mfc_AfxWinMain
+#define lib_mfc_CArchive_CheckCount ((AM_THISCALL uint32_t (*)(int32_t))0x49364a)
+#define fn_49364a lib_mfc_CArchive_CheckCount
+#define lib_mfc_CArchive_WriteObject ((AM_THISCALL uint32_t (*)(int32_t, void *))0x49365e)
+#define fn_49365e lib_mfc_CArchive_WriteObject
+#define lib_CArchive_ReadObject ((AM_THISCALL int32_t (*)(uint32_t, int32_t))0x4936db)
+#define fn_4936db lib_CArchive_ReadObject
+#define lib_mfc_CArchive_MapObject ((AM_STDCALL uint32_t (*)(uint32_t))0x493792)
+#define fn_493792 lib_mfc_CArchive_MapObject
+#define lib_mfc_CArchive_WriteClass ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49388a)
+#define fn_49388a lib_mfc_CArchive_WriteClass
+#define lib_mfc_CArchive_ReadClass ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t))0x49391b)
+#define fn_49391b lib_mfc_CArchive_ReadClass
+#define fn_493aff ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x493aff)
+#define lib_operator_CArchive_CString ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x493b79)
+#define fn_493b79 lib_operator_CArchive_CString
+#define lib_mfc_ReadStringLength ((AM_STDCALL uint32_t (*)(uint32_t))0x493c16)
+#define fn_493c16 lib_mfc_ReadStringLength
+#define lib_mfc_SerializeElements ((AM_STDCALL uint32_t (*)(int32_t, int32_t, int32_t))0x493c6d)
+#define fn_493c6d lib_mfc_SerializeElements
+#define lib_mfc_CRuntimeClass_Load ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x493cbb)
+#define fn_493cbb lib_mfc_CRuntimeClass_Load
+#define lib_mfc_CRuntimeClass_Store ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x493d4b)
+#define fn_493d4b lib_mfc_CRuntimeClass_Store
+#define fn_493d83 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x493d83)
+#define fn_493e5f ((uint32_t (*)(void))0x493e5f)
+#define lib_mfc_CArchive_Abort ((AM_THISCALL uint32_t (*)(int32_t))0x493ea5)
+#define fn_493ea5 lib_mfc_CArchive_Abort
+#define lib_mfc_CArchive_Close ((AM_THISCALL uint32_t (*)(int32_t))0x493ee7)
+#define fn_493ee7 lib_mfc_CArchive_Close
+#define lib_CArchive_Read ((AM_THISCALL int32_t (*)(int32_t, int32_t, uint32_t))0x493ef5)
+#define fn_493ef5 lib_CArchive_Read
+#define lib_CArchive_Write ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x494003)
+#define fn_494003 lib_CArchive_Write
+#define lib_mfc_CArchive_Flush ((AM_THISCALL uint32_t (*)(int32_t))0x494093)
+#define fn_494093 lib_mfc_CArchive_Flush
+#define lib_CArchive_FillBuffer ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49410d)
+#define fn_49410d lib_CArchive_FillBuffer
+#define lib_mfc_CArchive_WriteString ((AM_STDCALL uint32_t (*)(char *))0x49422d)
+#define fn_49422d lib_mfc_CArchive_WriteString
+#define lib_mfc_CArchive_ReadString_49424a ((int32_t (*)(void))0x49424a)
+#define fn_49424a lib_mfc_CArchive_ReadString_49424a
+#define lib_mfc_CArchive_ReadString_494301 ((AM_STDCALL uint8_t (*)(void *))0x494301)
+#define fn_494301 lib_mfc_CArchive_ReadString_494301
+#define lib_mfc_AfxCustomLogFont ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x49439c)
+#define fn_49439c lib_mfc_AfxCustomLogFont
+#define lib_mfc_AfxIsComboBoxControl ((AM_STDCALL uint8_t (*)(void *, uint32_t))0x494414)
+#define fn_494414 lib_mfc_AfxIsComboBoxControl
+#define lib_mfc_AfxCompareClassName ((AM_STDCALL uint8_t (*)(void *, char *))0x49445e)
+#define fn_49445e lib_mfc_AfxCompareClassName
+#define lib_mfc_AfxChildWindowFromPoint ((AM_STDCALL void * (*)(void *, int32_t, int32_t))0x494489)
+#define fn_494489 lib_mfc_AfxChildWindowFromPoint
+#define lib_mfc_AfxSetWindowText ((AM_STDCALL uint32_t (*)(void *, char *))0x4944fe)
+#define fn_4944fe lib_mfc_AfxSetWindowText
+#define lib_mfc_AfxDeleteObject ((AM_STDCALL uint32_t (*)(void *))0x494556)
+#define fn_494556 lib_mfc_AfxDeleteObject
+#define lib_mfc_AfxCancelModes ((AM_STDCALL uint32_t (*)(void *))0x49456f)
+#define fn_49456f lib_mfc_AfxCancelModes
+#define lib_mfc_AfxGlobalFree ((AM_STDCALL uint32_t (*)(void *))0x4945e6)
+#define fn_4945e6 lib_mfc_AfxGlobalFree
+#define lib_mfc_CDC_ctor ((AM_THISCALL uint32_t (*)(void *))0x49466e)
+#define fn_49466e lib_mfc_CDC_ctor
+#define fn_494682 ((AM_STDCALL uint32_t (*)(uint8_t))0x494682)
+#define fn_49469e ((uint32_t (*)(void))0x49469e)
+#define lib_mfc_afxMapHDC ((uint32_t (*)(void))0x4946b2)
+#define fn_4946b2 lib_mfc_afxMapHDC
+#define fn_494722 ((AM_STDCALL uint32_t (*)(uint32_t))0x494722)
+#define lib_mfc_CDC_Attach ((AM_THISCALL uint8_t (*)(void *, int32_t))0x494738)
+#define fn_494738 lib_mfc_CDC_Attach
+#define lib_mfc_CDC_Detach ((AM_THISCALL int32_t (*)(void *))0x49476f)
+#define fn_49476f lib_mfc_CDC_Detach
+#define lib_mfc_CDC_dtor ((uint32_t (*)(void))0x4947b6)
+#define fn_4947b6 lib_mfc_CDC_dtor
+#define lib_mfc_CDC_StartDocA ((AM_THISCALL uint32_t (*)(int32_t, char *))0x494814)
+#define fn_494814 lib_mfc_CDC_StartDocA
+#define lib_mfc_CDC_RestoreDC ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494883)
+#define fn_494883 lib_mfc_CDC_RestoreDC
+#define lib_mfc_CDC_SelectStockObject ((AM_THISCALL uint32_t (*)(int32_t, void *))0x4948d8)
+#define fn_4948d8 lib_mfc_CDC_SelectStockObject
+#define fn_49491d ((AM_THISCALL uint32_t (*)(int32_t, void *))0x49491d)
+#define fn_494970 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x494970)
+#define fn_4949c3 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x4949c3)
+#define fn_494a16 ((AM_THISCALL void * (*)(int32_t, void *))0x494a16)
+#define fn_494a86 ((AM_THISCALL uint32_t (*)(uint32_t, uint32_t))0x494a86)
+#define fn_494abe ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494abe)
+#define fn_494af6 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494af6)
+#define fn_494b2e ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494b2e)
+#define fn_494b66 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494b66)
+#define fn_494b9e ((AM_THISCALL uint32_t (*)(uint32_t, uint32_t))0x494b9e)
+#define fn_494bd6 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494bd6)
+#define fn_494c0e ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494c0e)
+#define fn_494c5a ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494c5a)
+#define fn_494ca6 ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494ca6)
+#define fn_494cf2 ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t, int32_t, int32_t))0x494cf2)
+#define fn_494d4a ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494d4a)
+#define fn_494d96 ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494d96)
+#define fn_494de2 ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494de2)
+#define fn_494e2e ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t, int32_t, int32_t))0x494e2e)
+#define fn_494e96 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494e96)
+#define fn_494ee4 ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t))0x494ee4)
+#define fn_494f2e ((AM_THISCALL int32_t (*)(int32_t, void *))0x494f2e)
+#define fn_494f7a ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t))0x494f7a)
+#define fn_494fc4 ((AM_THISCALL int32_t (*)(int32_t, void *))0x494fc4)
+#define fn_495010 ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t))0x495010)
+#define fn_49504e ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t))0x49504e)
+#define fn_49508c ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x49508c)
+#define lib_mfc_CDC_LineTo ((AM_THISCALL int32_t (*)(void *, int32_t, int32_t))0x4950d8)
+#define fn_4950d8 lib_mfc_CDC_LineTo
+#define lib_mfc_CDC_SetTextAlign ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49510d)
+#define fn_49510d lib_mfc_CDC_SetTextAlign
+#define fn_495141 ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t))0x495141)
+#define fn_49517f ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x49517f)
+#define fn_4951b7 ((AM_THISCALL uint32_t (*)(uint32_t, uint32_t))0x4951b7)
+#define lib_mfc_CDC_ArcTo ((AM_THISCALL int32_t (*)(void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x4951ef)
+#define fn_4951ef lib_mfc_CDC_ArcTo
+#define fn_495247 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x495247)
+#define lib_mfc_CDC_PolyDraw ((AM_THISCALL int32_t (*)(void *, void *, void *, int32_t))0x49527f)
+#define fn_49527f lib_mfc_CDC_PolyDraw
+#define fn_4952c8 ((AM_THISCALL int32_t (*)(int32_t, void *, void *))0x4952c8)
+#define fn_49530e ((AM_THISCALL int32_t (*)(int32_t, void *))0x49530e)
+#define fn_495346 ((AM_THISCALL int32_t (*)(int32_t, void *, void *))0x495346)
+#define lib_mfc_CDC_SelectClipPath ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49538c)
+#define fn_49538c lib_mfc_CDC_SelectClipPath
+#define lib_mfc_CDC_SelectClipRgn ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t))0x4953ea)
+#define fn_4953ea lib_mfc_CDC_SelectClipRgn
+#define lib_mfc_AfxEnumMetaFileProc ((AM_STDCALL uint32_t (*)(void *, void *, void *, uint32_t, void *))0x49543e)
+#define fn_49543e lib_mfc_AfxEnumMetaFileProc
+#define lib_mfc_CDC_PlayMetaFile ((AM_THISCALL int32_t (*)(void *, void *))0x495672)
+#define fn_495672 lib_mfc_CDC_PlayMetaFile
+#define lib_mfc_CDC_LPtoDP ((AM_THISCALL uint32_t (*)(int32_t, void *))0x4956ab)
+#define fn_4956ab lib_mfc_CDC_LPtoDP
+#define lib_mfc_CDC_DPtoLP ((AM_THISCALL uint32_t (*)(int32_t, void *))0x495714)
+#define fn_495714 lib_mfc_CDC_DPtoLP
+#define fn_49577d ((AM_STDCALL uint32_t (*)(uint32_t))0x49577d)
+#define fn_4957d3 ((AM_STDCALL uint32_t (*)(uint8_t))0x4957d3)
+#define fn_4957ef ((uint32_t (*)(void))0x4957ef)
+#define fn_495831 ((AM_STDCALL uint32_t (*)(uint32_t))0x495831)
+#define fn_495887 ((AM_STDCALL uint32_t (*)(uint8_t))0x495887)
+#define fn_4958a3 ((uint32_t (*)(void))0x4958a3)
+#define lib_mfc_CPaintDC_ctor ((AM_STDCALL uint32_t (*)(uint32_t))0x4958e5)
+#define fn_4958e5 lib_mfc_CPaintDC_ctor
+#define fn_49593b ((AM_THISCALL void * (*)(void *, uint32_t))0x49593b)
+#define lib_mfc_CPaintDC_dtor ((AM_THISCALL uint32_t (*)(void *))0x495957)
+#define fn_495957 lib_mfc_CPaintDC_dtor
+#define fn_49599e ((uint32_t (*)(void))0x49599e)
+#define lib_mfc_afxMapHGDIOBJ ((uint32_t (*)(void))0x4959b2)
+#define fn_4959b2 lib_mfc_afxMapHGDIOBJ
+#define fn_495a22 ((AM_STDCALL uint32_t (*)(uint32_t))0x495a22)
+#define fn_495a38 ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x495a38)
+#define fn_495a65 ((AM_THISCALL int32_t (*)(int32_t))0x495a65)
+#define fn_495a8f ((AM_THISCALL int32_t (*)(int32_t))0x495a8f)
+#define lib_mfc_CPen_ctor ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x495af5)
+#define fn_495af5 lib_mfc_CPen_ctor
+#define lib_mfc_CBrush_ctor_495b4b ((AM_STDCALL uint32_t (*)(uint32_t))0x495b4b)
+#define fn_495b4b lib_mfc_CBrush_ctor_495b4b
+#define lib_mfc_CBrush_ctor_495b95 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x495b95)
+#define fn_495b95 lib_mfc_CBrush_ctor_495b95
+#define lib_mfc_CBrush_ctor_495be2 ((AM_STDCALL uint32_t (*)(uint32_t))0x495be2)
+#define fn_495be2 lib_mfc_CBrush_ctor_495be2
+#define lib_mfc_CBrush_CreateDIBPatternBrush ((AM_THISCALL int32_t (*)(void *, void *, uint32_t))0x495c2f)
+#define fn_495c2f lib_mfc_CBrush_CreateDIBPatternBrush
+#define fn_495c61 ((uint32_t (*)(void))0x495c61)
+#define fn_495c7c ((uint32_t (*)(void))0x495c7c)
+#define lib_mfc_AfxGetMouseScrollLines ((uint32_t (*)(void *))0x495c9d)
+#define fn_495c9d lib_mfc_AfxGetMouseScrollLines
+#define lib_mfc_CScrollView_ctor ((AM_THISCALL uint32_t (*)(void *))0x495e14)
+#define fn_495e14 lib_mfc_CScrollView_ctor
+#define fn_495e3b ((AM_STDCALL uint32_t (*)(uint8_t))0x495e3b)
+#define fn_495e57 ((AM_THISCALL uint32_t (*)(void *))0x495e57)
+#define lib_mfc_CScrollView_OnPrepareDC ((AM_THISCALL uint32_t (*)(int32_t, void *, uint32_t))0x495e62)
+#define fn_495e62 lib_mfc_CScrollView_OnPrepareDC
+#define lib_mfc_CScrollView_SetScaleToFitSize ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x495f38)
+#define fn_495f38 lib_mfc_CScrollView_SetScaleToFitSize
+#define lib_mfc_CScrollView_SetScrollSizes ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x495fc3)
+#define fn_495fc3 lib_mfc_CScrollView_SetScrollSizes
+#define lib_mfc_CScrollView_GetScrollPosition ((AM_STDCALL uint32_t (*)(uint32_t))0x4960f5)
+#define fn_4960f5 lib_mfc_CScrollView_GetScrollPosition
+#define lib_mfc_CScrollView_ScrollToPosition ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x496179)
+#define fn_496179 lib_mfc_CScrollView_ScrollToPosition
+#define lib_mfc_CScrollView_GetDeviceScrollPosition ((AM_THISCALL uint32_t (*)(int32_t, void *))0x49621a)
+#define fn_49621a lib_mfc_CScrollView_GetDeviceScrollPosition
+#define lib_mfc_CScrollView_ScrollToDevicePosition ((AM_STDCALL uint32_t (*)(int32_t, int32_t))0x4962cc)
+#define fn_4962cc lib_mfc_CScrollView_ScrollToDevicePosition
+#define lib_mfc_CScrollView_FillOutsideRect ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x49631e)
+#define fn_49631e lib_mfc_CScrollView_FillOutsideRect
+#define lib_mfc_CScrollView_ResizeParentToFit ((AM_THISCALL uint32_t (*)(void *, int32_t))0x4963a1)
+#define fn_4963a1 lib_mfc_CScrollView_ResizeParentToFit
+#define lib_mfc_CScrollView_OnSize ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x4964ba)
+#define fn_4964ba lib_mfc_CScrollView_OnSize
+#define lib_mfc_CScrollView_CenterOnPoint ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x4964e2)
+#define fn_4964e2 lib_mfc_CScrollView_CenterOnPoint
+#define lib_mfc_CScrollView_GetScrollBarSizes ((AM_THISCALL uint32_t (*)(void *, void *))0x496590)
+#define fn_496590 lib_mfc_CScrollView_GetScrollBarSizes
+#define lib_mfc_CScrollView_GetTrueClientSize ((AM_THISCALL uint32_t (*)(int32_t, void *, void *))0x4965ea)
+#define fn_4965ea lib_mfc_CScrollView_GetTrueClientSize
+#define lib_mfc_CScrollView_GetScrollBarState ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, void *, void *, void *, int32_t))0x49665f)
+#define fn_49665f lib_mfc_CScrollView_GetScrollBarState
+#define lib_mfc_CScrollView_UpdateBars ((AM_THISCALL uint32_t (*)(int32_t))0x49671b)
+#define fn_49671b lib_mfc_CScrollView_UpdateBars
+#define lib_mfc_CScrollView_CalcWindowRect ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t))0x496891)
+#define fn_496891 lib_mfc_CScrollView_CalcWindowRect
+#define lib_mfc_CScrollView_OnHScroll ((AM_THISCALL uint32_t (*)(void *, uint8_t, uint32_t, int32_t))0x496918)
+#define fn_496918 lib_mfc_CScrollView_OnHScroll
+#define lib_mfc_CScrollView_OnVScroll ((AM_THISCALL uint32_t (*)(void *, uint8_t, uint32_t, int32_t))0x49695c)
+#define fn_49695c lib_mfc_CScrollView_OnVScroll
+#define lib_mfc_CScrollView_DoMouseWheel ((AM_THISCALL int32_t (*)(void *, uint32_t, int16_t, uint32_t, uint32_t))0x4969d7)
+#define fn_4969d7 lib_mfc_CScrollView_DoMouseWheel
+#define lib_mfc_CScrollView_OnScroll ((AM_THISCALL int32_t (*)(void *, uint32_t, int32_t, int32_t))0x496afb)
+#define fn_496afb lib_mfc_CScrollView_OnScroll
+#define lib_mfc_CScrollView_OnScrollBy ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t, int32_t))0x496bcb)
+#define fn_496bcb lib_mfc_CScrollView_OnScrollBy
+#define lib_mfc_CArchiveException_GetErrorMessage ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x496cce)
+#define fn_496cce lib_mfc_CArchiveException_GetErrorMessage
+#define lib_mfc_AfxThrowArchiveException ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x496d6e)
+#define fn_496d6e lib_mfc_AfxThrowArchiveException
+#define lib_mfc_CView_ctor ((AM_THISCALL uint32_t (*)(void *))0x496def)
+#define fn_496def lib_mfc_CView_ctor
+#define fn_496e05 ((AM_STDCALL uint32_t (*)(uint8_t))0x496e05)
+#define lib_mfc_CView_dtor ((uint32_t (*)(void))0x496e21)
+#define fn_496e21 lib_mfc_CView_dtor
+#define lib_mfc_CView_PreCreateWindow ((AM_STDCALL uint32_t (*)(int32_t))0x496e61)
+#define fn_496e61 lib_mfc_CView_PreCreateWindow
+#define lib_mfc_CView_OnCreate ((AM_THISCALL uint32_t (*)(uint32_t, void *))0x496eb4)
+#define fn_496eb4 lib_mfc_CView_OnCreate
+#define lib_mfc_CView_OnDestroy ((AM_THISCALL uint32_t (*)(int32_t))0x496ee4)
+#define fn_496ee4 lib_mfc_CView_OnDestroy
+#define lib_mfc_CView_OnCmdMsg ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x496f87)
+#define fn_496f87 lib_mfc_CView_OnCmdMsg
+#define lib_mfc_CView_OnPaint ((uint32_t (*)(void))0x496fee)
+#define fn_496fee lib_mfc_CView_OnPaint
+#define lib_mfc_CView_OnMouseActivate ((AM_THISCALL int32_t (*)(void *, uint32_t, uint32_t, uint32_t))0x497098)
+#define fn_497098 lib_mfc_CView_OnMouseActivate
+#define lib_mfc_CView_GetParentSplitter ((AM_STDCALL uint32_t (*)(int32_t, int32_t))0x49712d)
+#define fn_49712d lib_mfc_CView_GetParentSplitter
+#define lib_mfc_CView_GetScrollBarCtrl ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49718b)
+#define fn_49718b lib_mfc_CView_GetScrollBarCtrl
+#define lib_mfc_CView_OnPrepareDC ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x4972ac)
+#define fn_4972ac lib_mfc_CView_OnPrepareDC
+#define lib_mfc_CView_OnEndPrintPreview ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, void *))0x4972dd)
+#define fn_4972dd lib_mfc_CView_OnEndPrintPreview
+#define fn_4973fe ((AM_STDCALL uint32_t (*)(uint8_t))0x4973fe)
+#define lib_mfc_CCtrlView_PreCreateWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49741a)
+#define fn_49741a lib_mfc_CCtrlView_PreCreateWindow
+#define fn_4974d9 ((AM_STDCALL uint32_t (*)(uint8_t))0x4974d9)
+#define lib_mfc_CDocument_dtor ((uint32_t (*)(void))0x4974f5)
+#define fn_4974f5 lib_mfc_CDocument_dtor
+#define lib_mfc_CDocument_DisconnectViews ((AM_THISCALL uint32_t (*)(int32_t))0x497569)
+#define fn_497569 lib_mfc_CDocument_DisconnectViews
+#define lib_mfc_CDocument_SetTitle ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x49758a)
+#define fn_49758a lib_mfc_CDocument_SetTitle
+#define lib_mfc_CDocument_CanCloseFrame ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x4976c7)
+#define fn_4976c7 lib_mfc_CDocument_CanCloseFrame
+#define lib_mfc_CDocument_SetPathName ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x497715)
+#define fn_497715 lib_mfc_CDocument_SetPathName
+#define lib_mfc_CDocument_OnFileClose ((AM_THISCALL uint32_t (*)(void *))0x497791)
+#define fn_497791 lib_mfc_CDocument_OnFileClose
+#define lib_mfc_CDocument_DoFileSave ((AM_THISCALL uint32_t (*)(void *))0x4977c1)
+#define fn_4977c1 lib_mfc_CDocument_DoFileSave
+#define lib_mfc_CDocument_SaveModified ((uint32_t (*)(void))0x497979)
+#define fn_497979 lib_mfc_CDocument_SaveModified
+#define lib_mfc_CDocument_ReportSaveLoadException ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x497a94)
+#define fn_497a94 lib_mfc_CDocument_ReportSaveLoadException
+#define lib_mfc_CMirrorFile_Open ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x497c04)
+#define fn_497c04 lib_mfc_CMirrorFile_Open
+#define lib_mfc_CMirrorFile_Abort ((AM_THISCALL uint32_t (*)(int32_t))0x497dcb)
+#define fn_497dcb lib_mfc_CMirrorFile_Abort
+#define lib_mfc_CDocument_GetFile ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t))0x497e3e)
+#define fn_497e3e lib_mfc_CDocument_GetFile
+#define fn_497eb4 ((AM_STDCALL uint32_t (*)(uint8_t))0x497eb4)
+#define lib_mfc_CMirrorFile_dtor ((uint32_t (*)(void))0x497ed0)
+#define fn_497ed0 lib_mfc_CMirrorFile_dtor
+#define lib_mfc_CDocument_OnNewDocument ((AM_THISCALL uint32_t (*)(void *))0x497f2a)
+#define fn_497f2a lib_mfc_CDocument_OnNewDocument
+#define lib_mfc_CDocument_OnCloseDocument ((AM_THISCALL uint32_t (*)(void *))0x4982bf)
+#define fn_4982bf lib_mfc_CDocument_OnCloseDocument
+#define lib_mfc_CDocument_AddView ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49831a)
+#define fn_49831a lib_mfc_CDocument_AddView
+#define lib_mfc_CDocument_RemoveView ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49833a)
+#define fn_49833a lib_mfc_CDocument_RemoveView
+#define lib_mfc_CDocument_UpdateAllViews ((AM_THISCALL uint32_t (*)(void *, void *, uint32_t, uint32_t))0x498381)
+#define fn_498381 lib_mfc_CDocument_UpdateAllViews
+#define lib_mfc_CDocument_SendInitialUpdate ((AM_THISCALL uint32_t (*)(void *))0x4983c4)
+#define fn_4983c4 lib_mfc_CDocument_SendInitialUpdate
+#define lib_mfc_CDocument_OnCmdMsg ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x4983f7)
+#define fn_4983f7 lib_mfc_CDocument_OnCmdMsg
+#define lib_mfc_CWinApp_HideApplication ((AM_THISCALL uint32_t (*)(int32_t))0x49843a)
+#define fn_49843a lib_mfc_CWinApp_HideApplication
+#define lib_mfc_CWinApp_DoWaitCursor ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49846c)
+#define fn_49846c lib_mfc_CWinApp_DoWaitCursor
+#define lib_mfc_CWinApp_EnableModeless ((AM_STDCALL uint32_t (*)(uint32_t))0x4984cb)
+#define fn_4984cb lib_mfc_CWinApp_EnableModeless
+#define lib_mfc_CWinApp_DoMessageBox ((AM_THISCALL int32_t (*)(void *, char *, uint32_t, int32_t))0x4984f9)
+#define fn_4984f9 lib_mfc_CWinApp_DoMessageBox
+#define lib_AfxMessageBox ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x4985b3)
+#define fn_4985b3 lib_AfxMessageBox
+#define lib_mfc_AfxMessageBox ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x4985d4)
+#define fn_4985d4 lib_mfc_AfxMessageBox
+#define lib_mfc_CWinApp_AddToRecentFileList ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x498686)
+#define fn_498686 lib_mfc_CWinApp_AddToRecentFileList
+#define lib_mfc_CWinApp_CloseAllDocuments ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x4986d3)
+#define fn_4986d3 lib_mfc_CWinApp_CloseAllDocuments
+#define lib_mfc_CWinApp_WriteProfileInt ((AM_THISCALL uint32_t (*)(int32_t, char *, char *, uint32_t))0x49875e)
+#define fn_49875e lib_mfc_CWinApp_WriteProfileInt
+#define lib_mfc_CWinApp_WriteProfileStringA ((AM_THISCALL uint32_t (*)(int32_t, char *, char *, void *))0x4987d3)
+#define fn_4987d3 lib_mfc_CWinApp_WriteProfileStringA
+#define lib_mfc_CWinApp_WriteProfileBinary ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, char *, void *, uint32_t))0x498873)
+#define fn_498873 lib_mfc_CWinApp_WriteProfileBinary
+#define lib_mfc_AfxFormatStrings_498914 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x498914)
+#define fn_498914 lib_mfc_AfxFormatStrings_498914
+#define lib_mfc_AfxFormatStrings_49894e ((AM_STDCALL uint32_t (*)(void *, void *, int32_t, int32_t))0x49894e)
+#define fn_49894e lib_mfc_AfxFormatStrings_49894e
+#define lib_mfc_AfxFormatString1 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x498a4d)
+#define fn_498a4d lib_mfc_AfxFormatString1
+#define lib_mfc_AfxFormatString2 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x498a64)
+#define fn_498a64 lib_mfc_AfxFormatString2
+#define lib_mfc_CWinApp_DoPromptFileName ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x498aa5)
+#define fn_498aa5 lib_mfc_CWinApp_DoPromptFileName
+#define lib_CFrameWnd_CFrameWnd ((uint32_t (*)(void))0x498b49)
+#define fn_498b49 lib_CFrameWnd_CFrameWnd
+#define fn_498c0f ((AM_STDCALL uint32_t (*)(uint8_t))0x498c0f)
+#define fn_498c2b ((uint32_t (*)(void))0x498c2b)
+#define fn_498c92 ((AM_THISCALL uint32_t (*)(uint32_t))0x498c92)
+#define fn_498cb6 ((AM_THISCALL uint32_t (*)(uint32_t))0x498cb6)
+#define lib_mfc_CFrameWnd_LoadAccelTable ((AM_THISCALL uint8_t (*)(int32_t, char *))0x498cda)
+#define fn_498cda lib_mfc_CFrameWnd_LoadAccelTable
+#define lib_CFrameWnd_OnPaletteChanged ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x498da7)
+#define fn_498da7 lib_CFrameWnd_OnPaletteChanged
+#define lib_mfc_CFrameWnd_OnQueryNewPalette ((AM_THISCALL uint32_t (*)(int32_t))0x498dc3)
+#define fn_498dc3 lib_mfc_CFrameWnd_OnQueryNewPalette
+#define lib_mfc_CFrameWnd_OnSetCursor ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x498e4f)
+#define fn_498e4f lib_mfc_CFrameWnd_OnSetCursor
+#define lib_mfc_CFrameWnd_OnCommandHelp ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t))0x498e79)
+#define fn_498e79 lib_mfc_CFrameWnd_OnCommandHelp
+#define lib_mfc_AfxIsDescendant ((AM_STDCALL uint32_t (*)(void *, void *))0x498f5a)
+#define fn_498f5a lib_mfc_AfxIsDescendant
+#define lib_mfc_CFrameWnd_EndModalState ((AM_THISCALL uint32_t (*)(int32_t))0x4990a7)
+#define fn_4990a7 lib_mfc_CFrameWnd_EndModalState
+#define lib_mfc_CFrameWnd_ShowOwnedWindows ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x499116)
+#define fn_499116 lib_mfc_CFrameWnd_ShowOwnedWindows
+#define lib_mfc_CFrameWnd_OnEnable ((AM_THISCALL uint32_t (*)(void *, int32_t))0x4991b8)
+#define fn_4991b8 lib_mfc_CFrameWnd_OnEnable
+#define lib_mfc_CFrameWnd_NotifyFloatingWindows ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x499276)
+#define fn_499276 lib_mfc_CFrameWnd_NotifyFloatingWindows
+#define lib_mfc_CFrameWnd_PreCreateWindow ((AM_STDCALL uint32_t (*)(int32_t))0x499320)
+#define fn_499320 lib_mfc_CFrameWnd_PreCreateWindow
+#define lib_CFrameWnd_Create ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, void *, int32_t, char *, uint32_t, uint32_t))0x499378)
+#define fn_499378 lib_CFrameWnd_Create
+#define lib_mfc_CFrameWnd_CreateView ((AM_STDCALL int32_t (*)(uint32_t, uint32_t))0x499410)
+#define fn_499410 lib_mfc_CFrameWnd_CreateView
+#define lib_mfc_CFrameWnd_OnCreateHelper ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x4994b9)
+#define fn_4994b9 lib_mfc_CFrameWnd_OnCreateHelper
+#define lib_mfc_CFrameWnd_GetIconWndClass ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint16_t))0x499508)
+#define fn_499508 lib_mfc_CFrameWnd_GetIconWndClass
+#define lib_mfc_CFrameWnd_LoadFrame ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49958b)
+#define fn_49958b lib_mfc_CFrameWnd_LoadFrame
+#define lib_mfc_CFrameWnd_InitialUpdateFrame ((AM_THISCALL uint32_t (*)(void *, void *, int32_t))0x4996b0)
+#define fn_4996b0 lib_mfc_CFrameWnd_InitialUpdateFrame
+#define lib_CFrameWnd_OnClose ((AM_THISCALL uint32_t (*)(void *))0x499772)
+#define fn_499772 lib_CFrameWnd_OnClose
+#define lib_mfc_CFrameWnd_OnDestroy ((AM_THISCALL uint32_t (*)(int32_t))0x49987b)
+#define fn_49987b lib_mfc_CFrameWnd_OnDestroy
+#define lib_mfc_CFrameWnd_OnCmdMsg ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x4998eb)
+#define fn_4998eb lib_mfc_CFrameWnd_OnCmdMsg
+#define lib_mfc_CFrameWnd_OnActivate ((AM_THISCALL uint32_t (*)(void *, int32_t, void *, int32_t))0x499a25)
+#define fn_499a25 lib_mfc_CFrameWnd_OnActivate
+#define lib_mfc_CFrameWnd_OnNcActivate ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x499af9)
+#define fn_499af9 lib_mfc_CFrameWnd_OnNcActivate
+#define lib_mfc_CFrameWnd_OnSysCommand ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x499b30)
+#define fn_499b30 lib_mfc_CFrameWnd_OnSysCommand
+#define lib_mfc_CFrameWnd_OnDropFiles ((AM_THISCALL uint32_t (*)(int32_t, void *))0x499bc7)
+#define fn_499bc7 lib_mfc_CFrameWnd_OnDropFiles
+#define lib_mfc_CFrameWnd_OnQueryEndSession ((AM_THISCALL uint32_t (*)(int32_t))0x499c42)
+#define fn_499c42 lib_mfc_CFrameWnd_OnQueryEndSession
+#define lib_mfc_CFrameWnd_OnEndSession ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x499c63)
+#define fn_499c63 lib_mfc_CFrameWnd_OnEndSession
+#define lib_mfc_CFrameWnd_OnDDEInitiate ((AM_STDCALL uint32_t (*)(void *, uint32_t))0x499c97)
+#define fn_499c97 lib_mfc_CFrameWnd_OnDDEInitiate
+#define lib_mfc_CFrameWnd_OnDDEExecute ((AM_THISCALL uint32_t (*)(int32_t, void *, void *))0x499d52)
+#define fn_499d52 lib_mfc_CFrameWnd_OnDDEExecute
+#define lib_mfc_CFrameWnd_GetActiveView ((AM_THISCALL uint32_t (*)(int32_t))0x499e08)
+#define fn_499e08 lib_mfc_CFrameWnd_GetActiveView
+#define lib_mfc_CFrameWnd_SetActiveView ((AM_THISCALL uint32_t (*)(void *, void *, int32_t))0x499e0f)
+#define fn_499e0f lib_mfc_CFrameWnd_SetActiveView
+#define lib_mfc_CFrameWnd_ShowControlBar ((AM_STDCALL uint32_t (*)(void *, int32_t, int32_t))0x499e94)
+#define fn_499e94 lib_mfc_CFrameWnd_ShowControlBar
+#define lib_mfc_CFrameWnd_OnInitMenuPopup ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, int32_t))0x499f8f)
+#define fn_499f8f lib_mfc_CFrameWnd_OnInitMenuPopup
+#define lib_mfc_CFrameWnd_OnMenuSelect ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t))0x49a0f4)
+#define fn_49a0f4 lib_mfc_CFrameWnd_OnMenuSelect
+#define lib_mfc_CFrameWnd_OnSetMessageString ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x49a24a)
+#define fn_49a24a lib_mfc_CFrameWnd_OnSetMessageString
+#define lib_mfc_CFrameWnd_OnEnterIdle ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x49a32f)
+#define fn_49a32f lib_mfc_CFrameWnd_OnEnterIdle
+#define lib_mfc_CFrameWnd_SetMessageText ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49a377)
+#define fn_49a377 lib_mfc_CFrameWnd_SetMessageText
+#define lib_mfc_CFrameWnd_DestroyDockBars ((uint32_t (*)(void))0x49a38e)
+#define fn_49a38e lib_mfc_CFrameWnd_DestroyDockBars
+#define lib_mfc_CFrameWnd_OnToolTipText ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x49a4b9)
+#define fn_49a4b9 lib_mfc_CFrameWnd_OnToolTipText
+#define lib_mfc_CFrameWnd_OnUpdateContextHelp ((AM_THISCALL uint32_t (*)(int32_t, void *))0x49a5fb)
+#define fn_49a5fb lib_mfc_CFrameWnd_OnUpdateContextHelp
+#define lib_mfc_CFrameWnd_OnUpdateFrameTitle ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49a62a)
+#define fn_49a62a lib_mfc_CFrameWnd_OnUpdateFrameTitle
+#define lib_mfc_CFrameWnd_UpdateFrameTitleForDocument ((AM_THISCALL uint32_t (*)(int32_t, char *))0x49a66e)
+#define fn_49a66e lib_mfc_CFrameWnd_UpdateFrameTitleForDocument
+#define lib_mfc_CFrameWnd_OnSetPreviewMode ((AM_THISCALL uint32_t (*)(void *, int32_t, void *))0x49a76b)
+#define fn_49a76b lib_mfc_CFrameWnd_OnSetPreviewMode
+#define lib_mfc_CFrameWnd_OnIdleUpdateCmdUI ((AM_THISCALL uint32_t (*)(void *))0x49a99a)
+#define fn_49a99a lib_mfc_CFrameWnd_OnIdleUpdateCmdUI
+#define lib_mfc_CFrameWnd_RecalcLayout ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49aa0c)
+#define fn_49aa0c lib_mfc_CFrameWnd_RecalcLayout
+#define lib_mfc_CFrameWnd_NegotiateBorderSpace ((AM_THISCALL uint32_t (*)(int32_t, int32_t, void *))0x49aaf9)
+#define fn_49aaf9 lib_mfc_CFrameWnd_NegotiateBorderSpace
+#define lib_mfc_CFrameWnd_OnSize ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t))0x49ab73)
+#define fn_49ab73 lib_mfc_CFrameWnd_OnSize
+#define lib_mfc_CFrameWnd_OnRegisteredMouseWheel ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x49aba8)
+#define fn_49aba8 lib_mfc_CFrameWnd_OnRegisteredMouseWheel
+#define lib_mfc_CFrameWnd_BringToTop ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49aca0)
+#define fn_49aca0 lib_mfc_CFrameWnd_BringToTop
+#define lib_mfc_CControlBar_GetDockingFrame ((AM_THISCALL int32_t (*)(int32_t))0x49accf)
+#define fn_49accf lib_mfc_CControlBar_GetDockingFrame
+#define lib_mfc_CControlBar_IsFloating ((AM_THISCALL int32_t (*)(void *))0x49ace0)
+#define fn_49ace0 lib_mfc_CControlBar_IsFloating
+#define lib_mfc_AfxOleCanExitApp ((uint8_t (*)(void))0x49ad51)
+#define fn_49ad51 lib_mfc_AfxOleCanExitApp
+#define lib_mfc_AfxOleSetUserCtrl ((AM_STDCALL uint32_t (*)(uint32_t))0x49ad8a)
+#define fn_49ad8a lib_mfc_AfxOleSetUserCtrl
+#define fn_49ad99 ((uint32_t (*)(void))0x49ad99)
+#define fn_49ada2 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x49ada2)
+#define fn_49adc4 ((uint32_t (*)(void))0x49adc4)
+#define fn_49adfc ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x49adfc)
+#define fn_49ae1e ((uint32_t (*)(void))0x49ae1e)
+#define lib_mfc_CWnd_GetCheckedRadioButton ((AM_STDCALL int32_t (*)(int32_t, int32_t))0x49ae56)
+#define fn_49ae56 lib_mfc_CWnd_GetCheckedRadioButton
+#define fn_49ae81 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x49ae81)
+#define fn_49aed0 ((uint32_t (*)(void))0x49aed0)
+#define lib_mfc_CListBox_OnChildNotify ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, void *))0x49af26)
+#define fn_49af26 lib_mfc_CListBox_OnChildNotify
+#define lib_mfc_CListBox_GetText ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x49afbf)
+#define fn_49afbf lib_mfc_CListBox_GetText
+#define fn_49b05b ((uint32_t (*)(void))0x49b05b)
+#define lib_mfc_CComboBox_OnChildNotify ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, void *))0x49b0a1)
+#define fn_49b0a1 lib_mfc_CComboBox_OnChildNotify
+#define fn_49b16c ((uint32_t (*)(void))0x49b16c)
+#define fn_49b1c5 ((uint32_t (*)(void))0x49b1c5)
+#define fn_49b207 ((uint32_t (*)(void))0x49b207)
+#define fn_49b208 ((uint32_t (*)(void))0x49b208)
+#define lib_mfc_CDC_DPtoHIMETRIC ((AM_THISCALL uint32_t (*)(void *, void *))0x49b21f)
+#define fn_49b21f lib_mfc_CDC_DPtoHIMETRIC
+#define lib_mfc_CDC_HIMETRICtoDP ((AM_THISCALL uint32_t (*)(void *, void *))0x49b2b0)
+#define fn_49b2b0 lib_mfc_CDC_HIMETRICtoDP
+#define fn_49b341 ((AM_STDCALL uint32_t (*)(uint32_t))0x49b341)
+#define fn_49b35c ((AM_STDCALL uint32_t (*)(uint32_t))0x49b35c)
+#define lib_mfc_CDC_GetHalftoneBrush ((uint32_t (*)(void))0x49b377)
+#define fn_49b377 lib_mfc_CDC_GetHalftoneBrush
+#define lib_mfc_CDC_DrawDragRect ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x49b3ea)
+#define fn_49b3ea lib_mfc_CDC_DrawDragRect
+#define lib_mfc_CDC_FillSolidRect_49b6ff ((AM_THISCALL uint32_t (*)(void *, void *, uint32_t))0x49b6ff)
+#define fn_49b6ff lib_mfc_CDC_FillSolidRect_49b6ff
+#define lib_mfc_CDC_FillSolidRect_49b729 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, uint32_t))0x49b729)
+#define fn_49b729 lib_mfc_CDC_FillSolidRect_49b729
+#define lib_mfc_CDC_Draw3dRect ((AM_STDCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, uint32_t, uint32_t))0x49b7a0)
+#define fn_49b7a0 lib_mfc_CDC_Draw3dRect
+#define lib_mfc_CFont_CreatePointFont ((AM_STDCALL uint32_t (*)(uint32_t, char *, uint32_t))0x49b80a)
+#define fn_49b80a lib_mfc_CFont_CreatePointFont
+#define lib_mfc_CFont_CreatePointFontIndirect ((AM_STDCALL uint32_t (*)(void *, int32_t))0x49b84f)
+#define fn_49b84f lib_mfc_CFont_CreatePointFontIndirect
+#define lib_mfc_CRect_MulDiv ((AM_THISCALL uint32_t (*)(void *, void *, int32_t, int32_t))0x49b982)
+#define fn_49b982 lib_mfc_CRect_MulDiv
+#define fn_49b9e1 ((AM_THISCALL uint32_t (*)(void *))0x49b9e1)
+#define fn_49b9ea ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49b9ea)
+#define lib_CWinApp_CWinApp ((AM_STDCALL uint32_t (*)(uint32_t))0x49ba05)
+#define fn_49ba05 lib_CWinApp_CWinApp
+#define fn_49baef ((AM_STDCALL uint32_t (*)(uint8_t))0x49baef)
+#define lib_mfc_CWinApp_ParseCommandLine ((AM_STDCALL uint32_t (*)(void *))0x49bbcb)
+#define fn_49bbcb lib_mfc_CWinApp_ParseCommandLine
+#define lib_mfc_CCommandLineInfo_ctor ((uint32_t (*)(void))0x49bc29)
+#define fn_49bc29 lib_mfc_CCommandLineInfo_ctor
+#define fn_49bc98 ((AM_STDCALL uint32_t (*)(uint8_t))0x49bc98)
+#define lib_mfc_CCommandLineInfo_dtor ((uint32_t (*)(void))0x49bcb4)
+#define fn_49bcb4 lib_mfc_CCommandLineInfo_dtor
+#define lib_mfc_CCommandLineInfo_ParseParamFlag ((AM_THISCALL uint32_t (*)(int32_t, char *))0x49bd3a)
+#define fn_49bd3a lib_mfc_CCommandLineInfo_ParseParamFlag
+#define lib_mfc_CCommandLineInfo_ParseParamNotFlag ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49bdf8)
+#define fn_49bdf8 lib_mfc_CCommandLineInfo_ParseParamNotFlag
+#define lib_mfc_CCommandLineInfo_ParseLast ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49be48)
+#define fn_49be48 lib_mfc_CCommandLineInfo_ParseLast
+#define fn_49be77 ((uint32_t (*)(void))0x49be77)
+#define lib_mfc_CWinApp_SaveStdProfileSettings ((AM_THISCALL uint32_t (*)(int32_t))0x49bfac)
+#define fn_49bfac lib_mfc_CWinApp_SaveStdProfileSettings
+#define lib_mfc_CWinApp_ExitInstance ((AM_THISCALL uint32_t (*)(int32_t))0x49bfe8)
+#define fn_49bfe8 lib_mfc_CWinApp_ExitInstance
+#define fn_49c02e ((uint32_t (*)(void))0x49c02e)
+#define fn_49c02f ((uint32_t (*)(void))0x49c02f)
+#define fn_49c08e ((AM_THISCALL void * (*)(void *, uint32_t))0x49c08e)
+#define lib_mfc_CWinThread_ctor ((uint32_t (*)(void))0x49c0aa)
+#define fn_49c0aa lib_mfc_CWinThread_ctor
+#define lib_mfc_CWinThread_CommonConstruct ((AM_THISCALL uint32_t (*)(int32_t))0x49c0e7)
+#define fn_49c0e7 lib_mfc_CWinThread_CommonConstruct
+#define lib_mfc_AfxLoadDotBitmap ((uint32_t (*)(void))0x49c11f)
+#define fn_49c11f lib_mfc_AfxLoadDotBitmap
+#define lib_CWinApp_Enable3dControlsStatic ((uint32_t (*)(void))0x49c205)
+#define fn_49c205 lib_CWinApp_Enable3dControlsStatic
+#define lib_mfc_AFX_THREAD_STATE_ctor ((AM_THISCALL uint32_t (*)(void *))0x49c33b)
+#define fn_49c33b lib_mfc_AFX_THREAD_STATE_ctor
+#define fn_49c352 ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49c352)
+#define lib_mfc_AFX_THREAD_STATE_dtor ((uint32_t (*)(void))0x49c36d)
+#define fn_49c36d lib_mfc_AFX_THREAD_STATE_dtor
+#define fn_49c378 ((AM_THISCALL uint32_t (*)(void *))0x49c378)
+#define fn_49c3e7 ((uint32_t (*)(void))0x49c3e7)
+#define fn_49c401 ((uint32_t (*)(void))0x49c401)
+#define fn_49c402 ((uint32_t (*)(void))0x49c402)
+#define lib_mfc_AFX_MODULE_STATE_ctor ((AM_THISCALL uint32_t (*)(void *, uint8_t))0x49c41d)
+#define fn_49c41d lib_mfc_AFX_MODULE_STATE_ctor
+#define fn_49c481 ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49c481)
+#define lib_mfc_AFX_MODULE_STATE_dtor ((uint32_t (*)(void))0x49c49c)
+#define fn_49c49c lib_mfc_AFX_MODULE_STATE_dtor
+#define lib_mfc_AFX_MODULE_THREAD_STATE_ctor ((uint32_t (*)(void))0x49c54f)
+#define fn_49c54f lib_mfc_AFX_MODULE_THREAD_STATE_ctor
+#define fn_49c5ba ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49c5ba)
+#define lib_mfc_AFX_MODULE_THREAD_STATE_dtor ((uint32_t (*)(void))0x49c5d5)
+#define fn_49c5d5 lib_mfc_AFX_MODULE_THREAD_STATE_dtor
+#define fn_49c6bc ((uint32_t (*)(void))0x49c6bc)
+#define fn_49c6bd ((uint32_t (*)(void))0x49c6bd)
+#define fn_49c72a ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49c72a)
+#define fn_49c745 ((uint32_t (*)(void))0x49c745)
+#define lib_AfxGetModuleState ((uint32_t (*)(void))0x49c74a)
+#define fn_49c74a lib_AfxGetModuleState
+#define lib_mfc_AfxGetModuleThreadState ((uint32_t (*)(void))0x49c770)
+#define fn_49c770 lib_mfc_AfxGetModuleThreadState
+#define lib_mfc_CTypeLibCache_Unlock ((AM_THISCALL uint32_t (*)(void *))0x49c787)
+#define fn_49c787 lib_mfc_CTypeLibCache_Unlock
+#define fn_49c86c ((uint32_t (*)(void))0x49c86c)
+#define fn_49c87e ((uint32_t (*)(void))0x49c87e)
+#define fn_49c8a4 ((uint32_t (*)(void))0x49c8a4)
+#define fn_49c8b6 ((uint32_t (*)(void))0x49c8b6)
+#define lib_mfc_CSimpleList_AddHead ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49c8cc)
+#define fn_49c8cc lib_mfc_CSimpleList_AddHead
+#define lib_mfc_CSimpleList_Remove ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49c8df)
+#define fn_49c8df lib_mfc_CSimpleList_Remove
+#define fn_49c92a ((AM_STDCALL void * (*)(uint32_t))0x49c92a)
+#define fn_49c948 ((AM_STDCALL uint32_t (*)(void *))0x49c948)
+#define lib_mfc_CThreadSlotData_ctor ((AM_THISCALL uint32_t (*)(void *))0x49c95c)
+#define fn_49c95c lib_mfc_CThreadSlotData_ctor
+#define lib_mfc_CThreadSlotData_dtor ((AM_THISCALL uint32_t (*)(void *))0x49c99e)
+#define fn_49c99e lib_mfc_CThreadSlotData_dtor
+#define lib_mfc_CThreadSlotData_AllocSlot ((AM_THISCALL int32_t (*)(int32_t))0x49c9f5)
+#define fn_49c9f5 lib_mfc_CThreadSlotData_AllocSlot
+#define lib_mfc_CThreadSlotData_FreeSlot ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49cb07)
+#define fn_49cb07 lib_mfc_CThreadSlotData_FreeSlot
+#define lib_mfc_CThreadSlotData_SetValue ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t))0x49cb64)
+#define fn_49cb64 lib_mfc_CThreadSlotData_SetValue
+#define fn_49cc32 ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49cc32)
+#define fn_49cc4d ((AM_THISCALL uint32_t (*)(void *))0x49cc4d)
+#define lib_mfc_CThreadSlotData_AssignInstance ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49cc54)
+#define fn_49cc54 lib_mfc_CThreadSlotData_AssignInstance
+#define lib_mfc_CThreadSlotData_DeleteValues_49cc95 ((AM_THISCALL uint32_t (*)(void *, void *, int32_t))0x49cc95)
+#define fn_49cc95 lib_mfc_CThreadSlotData_DeleteValues_49cc95
+#define lib_mfc_CThreadSlotData_DeleteValues_49cd1d ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x49cd1d)
+#define fn_49cd1d lib_mfc_CThreadSlotData_DeleteValues_49cd1d
+#define lib_mfc_CThreadLocalObject_GetData ((AM_THISCALL int32_t (*)(void *, void *))0x49cd76)
+#define fn_49cd76 lib_mfc_CThreadLocalObject_GetData
+#define lib_mfc_CThreadLocalObject_GetDataNA ((AM_THISCALL uint32_t (*)(void *))0x49cded)
+#define fn_49cded lib_mfc_CThreadLocalObject_GetDataNA
+#define lib_mfc_CThreadLocalObject_dtor ((AM_THISCALL uint32_t (*)(void *))0x49ce1a)
+#define fn_49ce1a lib_mfc_CThreadLocalObject_dtor
+#define lib_mfc_CProcessLocalObject_GetData ((int32_t (*)(void))0x49ce38)
+#define fn_49ce38 lib_mfc_CProcessLocalObject_GetData
+#define lib_mfc_CProcessLocalObject_dtor ((AM_THISCALL uint32_t (*)(void *))0x49cea3)
+#define fn_49cea3 lib_mfc_CProcessLocalObject_dtor
+#define lib_mfc_AfxTermLocalData ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x49cede)
+#define fn_49cede lib_mfc_AfxTermLocalData
+#define lib_mfc_CWinApp_SetRegistryKey_49cf27 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49cf27)
+#define fn_49cf27 lib_mfc_CWinApp_SetRegistryKey_49cf27
+#define lib_mfc_CWinApp_SetRegistryKey_49cf5f ((AM_STDCALL uint32_t (*)(uint32_t))0x49cf5f)
+#define fn_49cf5f lib_mfc_CWinApp_SetRegistryKey_49cf5f
+#define lib_mfc_CWinApp_GetAppRegistryKey ((AM_THISCALL void * (*)(int32_t))0x49cf92)
+#define fn_49cf92 lib_mfc_CWinApp_GetAppRegistryKey
+#define lib_mfc_CWinApp_GetSectionKey ((AM_STDCALL void * (*)(char *))0x49d026)
+#define fn_49d026 lib_mfc_CWinApp_GetSectionKey
+#define lib_mfc_CWinApp_GetProfileIntA ((AM_THISCALL uint32_t (*)(uint32_t, char *, char *, uint32_t))0x49d06c)
+#define fn_49d06c lib_mfc_CWinApp_GetProfileIntA
+#define lib_mfc_CWinApp_GetProfileStringA ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49d0d8)
+#define fn_49d0d8 lib_mfc_CWinApp_GetProfileStringA
+#define lib_mfc_CWinApp_GetProfileBinary ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49d1ea)
+#define fn_49d1ea lib_mfc_CWinApp_GetProfileBinary
+#define fn_49d315 ((uint32_t (*)(void))0x49d315)
+#define fn_49d327 ((uint32_t (*)(void))0x49d327)
+#define fn_49d34d ((uint32_t (*)(void))0x49d34d)
+#define fn_49d35f ((uint32_t (*)(void))0x49d35f)
+#define lib_mfc_AfxCriticalInit ((int32_t (*)(void))0x49d403)
+#define fn_49d403 lib_mfc_AfxCriticalInit
+#define lib_mfc_AfxLockGlobals ((AM_STDCALL uint32_t (*)(int32_t))0x49d49f)
+#define fn_49d49f lib_mfc_AfxLockGlobals
+#define lib_mfc_AfxUnlockGlobals ((AM_STDCALL uint32_t (*)(int32_t))0x49d50f)
+#define fn_49d50f lib_mfc_AfxUnlockGlobals
+#define fn_49d53a ((uint32_t (*)(void))0x49d53a)
+#define fn_49d544 ((uint32_t (*)(void))0x49d544)
+#define lib_mfc_AfxEnableWin40Compatibility ((uint32_t (*)(void))0x49d55a)
+#define fn_49d55a lib_mfc_AfxEnableWin40Compatibility
+#define lib_mfc_AfxEnableWin31Compatibility ((uint32_t (*)(void))0x49d58a)
+#define fn_49d58a lib_mfc_AfxEnableWin31Compatibility
+#define lib_mfc_AUX_DATA_ctor ((AM_THISCALL uint32_t (*)(int32_t))0x49d5ac)
+#define fn_49d5ac lib_mfc_AUX_DATA_ctor
+#define lib_mfc_AFX_CTL3D_STATE_dtor ((uint32_t (*)(void))0x49d647)
+#define fn_49d647 lib_mfc_AFX_CTL3D_STATE_dtor
+#define lib_mfc_AFX_CTL3D_THREAD_dtor ((uint32_t (*)(void))0x49d68e)
+#define fn_49d68e lib_mfc_AFX_CTL3D_THREAD_dtor
+#define fn_49d7fa ((uint32_t (*)(void))0x49d7fa)
+#define fn_49d7fb ((uint32_t (*)(void))0x49d7fb)
+#define fn_49d820 ((uint32_t (*)(void))0x49d820)
+#define fn_49d821 ((uint32_t (*)(void))0x49d821)
+#define lib_mfc_AfxWinInit ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49d85a)
+#define fn_49d85a lib_mfc_AfxWinInit
+#define lib_mfc_CWinApp_SetCurrentHandles ((AM_THISCALL uint32_t (*)(int32_t))0x49d8bd)
+#define fn_49d8bd lib_mfc_CWinApp_SetCurrentHandles
+#define lib_mfc_AfxGetFileName ((AM_STDCALL int32_t (*)(char *, char *, int32_t))0x49d9da)
+#define fn_49d9da lib_mfc_AfxGetFileName
+#define lib_mfc_AFX_WIN_STATE_dtor ((uint32_t (*)(void))0x49daf8)
+#define fn_49daf8 lib_mfc_AFX_WIN_STATE_dtor
+#define lib_mfc_AfxPostQuitMessage ((AM_STDCALL uint32_t (*)(int32_t))0x49db2f)
+#define fn_49db2f lib_mfc_AfxPostQuitMessage
+#define lib_mfc_CWinThread_dtor ((AM_THISCALL uint32_t (*)(void *))0x49db52)
+#define fn_49db52 lib_mfc_CWinThread_dtor
+#define lib_mfc_AfxWinTerm ((uint32_t (*)(void))0x49dbab)
+#define fn_49dbab lib_mfc_AfxWinTerm
+#endif
+#endif

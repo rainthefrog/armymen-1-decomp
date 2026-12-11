@@ -1,0 +1,17 @@
+#if AM_HYBRID
+#undef Obj4b4188_FindNonLocalPlayerSlot
+#undef Obj4b4188_GetArray218Entry_426f60
+#undef fn_426f80
+#undef Obj4b4188_GetArray218Entry
+#undef Obj4b4188_FindIndexInArray218
+#undef Obj4b4188_SetSlots_426fe0
+#undef Obj_FindNonLocalPlayerSlot_427050
+#undef Obj_GetField240ByIndex_427060
+#undef Obj4b4188_LookupValueById
+#undef Obj4b4188_FindNonLocalPlayerSlot_Forward_4270d0
+#undef Obj4b4188_LookupByKey
+#undef Obj4b4188_RemapIdPlayerBitsViaArray218
+#undef Obj4b4188_RemapIdPlayerBitsViaGetValue
+#undef ArmyColor_Name
+#undef Obj4b4188_ResetTimers_4271e0
+#endif

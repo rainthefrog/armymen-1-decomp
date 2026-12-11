@@ -1,0 +1,17 @@
+#if AM_HYBRID
+#undef Palette_FormatBmpName
+#undef Obj4385d0_AllocBuildEntryList
+#undef Image_LoadCentered
+#undef Obj691960_ReleaseImage_438a90
+#undef Obj691960_ReleaseImageAndFree
+#undef BackSurface_FillRect_438b00
+#undef Obj_PlotTimedRecordsOnLockedBackSurface
+#undef Gfx_PlotRecordPixelPattern
+#undef Obj_CallBltToPrimaryWithField5e_438fa0
+#undef Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0
+#undef Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0
+#undef FloatMinusS5cDivF4cPlusG4e2ff4_439020
+#undef FloatMinusS5eDivF50PlusG4e2ff8_439050
+#undef Obj691960_UpdateEntryFlags_439080
+#undef Point_ConvertToShortsInMapBounds_4393f0
+#endif

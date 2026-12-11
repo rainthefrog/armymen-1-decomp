@@ -1,0 +1,9 @@
+#if AM_HYBRID
+#undef Obj6a5944List_SetStateZeroExcept_468360
+#undef Obj6a5944List_SetStateZeroExcept_4683a0
+#undef Stamp6a5b68_ExpireAfter5000
+#undef Global6a5944_GetDwordAtA4PlusE8_468420
+#undef Obj6a5050_Init_468440
+#undef Screens_LoadImageOrTitleLegal
+#undef Obj6a5944_IsStateInSet
+#endif

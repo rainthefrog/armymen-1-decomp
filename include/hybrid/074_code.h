@@ -1,0 +1,16 @@
+#if AM_HYBRID
+#undef Obj4395b0_SetAction_439c50
+#undef Table4b83b0_GetEntryWord2OrOneForCodes15To20_439f10
+#undef Obj43b480_ComputeAndStorePos_439fa0
+#undef Table4b83b0_GetEntryPtr
+#undef ObjId_ResolveByTypeNibble
+#undef Obj_ClearByte26AndClearCC_43a190
+#undef Obj_ClearByte26_UpdateIfBits22to25Eq5Else447c30
+#undef Fire_ProcessOrStoreTargetRange_43a1d0
+#undef Fire_ProcessOrStoreTargetRange_43a220
+#undef Code_Map0B0C0DAtLeastArg2_43a270
+#undef Obj_IsField14In8To10_43a290
+#undef Code_Map0B0C0D
+#undef Obj_GetPtr1cField10_43a2e0
+#undef Obj_Mod256ArgIfIdIn13_31to35_3f_40_43a2f0
+#endif

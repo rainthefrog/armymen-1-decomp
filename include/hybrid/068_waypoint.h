@@ -1,0 +1,12 @@
+#if AM_HYBRID
+#undef Obj4377c0_ResetOrGetWaypoint_4377c0
+#undef Obj4377c0_GetWaypoint_4378f0
+#undef Queue_RemoveFirstDwordShiftDown
+#undef SetThis4To1ThisCFromG4e3aa4This10To0_437b50
+#undef Obj_DrawClippedPathLines
+#undef SetPoint16IfDifferent_437c80
+#undef Obj_IsCellCrossProductNonNeg_437cb0
+#undef Point16_AreEqual
+#undef Obj4377c0_SkipVisibleWaypoints_437e00
+#undef Grid_TraceCellLine
+#endif

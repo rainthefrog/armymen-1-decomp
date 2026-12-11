@@ -1,0 +1,25 @@
+#if AM_HYBRID
+#undef Cursor_WarpToSavedPos
+#undef ProcessMouseInput_41f380
+#undef Input_UpdateMousePos
+#undef Input_ReadMouse
+#undef DInputDevice_SetPropertyDword
+#undef Joystick_EnumObjectsCallback
+#undef Joystick_EnumDevicesCallback
+#undef Joystick_AcquireDevice
+#undef Input_ReadJoystickState_4fe178
+#undef Point_SubtractGlobalPair4fe178
+#undef Input_JoystickButtonName
+#undef Input_ReadJoystickState
+#undef Input_PollKeyboardAnyKey
+#undef Input_PollKeyboardBindings
+#undef Input_DispatchJoystickBindings
+#undef Input_PollJoystickAxesAndFireBoundKeys
+#undef Input_InitDirectInput
+#undef Objs4fe474_ReleaseAll
+#undef Cursor_Init
+#undef Globals4fe3f8_ReleaseImageAndReleaseObj4fe49c
+#undef Gfx_BltSavedRectIfOverlapping
+#undef SetSubState_420610
+#undef Cursor_SetVisible
+#endif

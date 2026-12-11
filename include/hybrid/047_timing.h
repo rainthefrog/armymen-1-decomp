@@ -1,0 +1,8 @@
+#if AM_HYBRID
+#undef fn_427260_GetTickCount
+#undef Timing_UpdateTickStats
+#undef Timing_RatePerSecondFromTickRing
+#undef Timing_EventsPerSecondFromOldestTick
+#undef FrameTimes_CalcFramesPerSecondFromRing_4273b0
+#undef Obj4b4188_CountZeroSlots
+#endif
