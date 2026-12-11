@@ -10,8 +10,9 @@
 #include "hybrid/126_misc_464bd0.h"
 
 /* 0x464bd0 */
-AM_THISCALL uint32_t Obj_SetG2cAndRestoreFlag1EntriesVolume_464bd0(void *arg_1)
+uint32_t ObjUntyped::Obj_SetG2cAndRestoreFlag1EntriesVolume_464bd0(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x464bd0);
     struct Obj45cc50 *group;
     struct Obj6a5050 *object;
@@ -30,8 +31,9 @@ AM_THISCALL uint32_t Obj_SetG2cAndRestoreFlag1EntriesVolume_464bd0(void *arg_1)
 }
 
 /* 0x464c20 */
-AM_THISCALL uint32_t Obj_ClearG2cAndMuteFlag1Entries_464c20(struct Obj6a5050 *self)
+uint32_t Obj6a5050::Obj_ClearG2cAndMuteFlag1Entries_464c20(void)
 {
+    struct Obj6a5050 * self = this;
     AM_TRACE(0x464c20);
     g_game->sfx_enabled = 0;
     Table4d8108_MuteFlag1Entries();

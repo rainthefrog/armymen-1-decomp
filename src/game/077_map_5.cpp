@@ -13,7 +13,7 @@
 #include "hybrid/077_map_5.h"
 
 /* 0x43b190 */
-AM_FASTCALL int32_t Map_CellIndexFromPixelCoords(int32_t arg_1, int32_t arg_2)
+int32_t AM_FASTCALL Map_CellIndexFromPixelCoords(int32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x43b190);
     int32_t eax = arg_2;
@@ -27,8 +27,9 @@ AM_FASTCALL int32_t Map_CellIndexFromPixelCoords(int32_t arg_1, int32_t arg_2)
 }
 
 /* 0x43b1b0 */
-AM_THISCALL uint32_t Map_ColorFillSquareAtCell(uint32_t arg_1)
+uint32_t ObjUntyped::Map_ColorFillSquareAtCell(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x43b1b0);
     uint32_t loc_14;
     uint32_t loc_10;
@@ -61,7 +62,7 @@ AM_THISCALL uint32_t Map_ColorFillSquareAtCell(uint32_t arg_1)
 
     loc_c = quotient2;
 
-    Point_SubtractGlobalOrigin4e2de8(&loc_4);
+    ((struct ObjUntyped *)(&loc_4))->Point_SubtractGlobalOrigin4e2de8();
 
     val1 = (int32_t)(loc_4 & 0xffff);
     val2 = (int32_t)(loc_8 & 0xffff);
@@ -77,13 +78,13 @@ AM_THISCALL uint32_t Map_ColorFillSquareAtCell(uint32_t arg_1)
 }
 
 /* 0x43b220 */
-AM_FASTCALL uint32_t DDraw_FillWhiteMarkerAtPoint(int16_t arg_1, int16_t arg_2)
+uint32_t AM_FASTCALL DDraw_FillWhiteMarkerAtPoint(int16_t arg_1, int16_t arg_2)
 {
     AM_TRACE(0x43b220);
     {
         int16_t cx = arg_1;
         int16_t dx = arg_2;
-        Point_SubtractGlobalOrigin4e2de8(&cx);
+        ((struct ObjUntyped *)(&cx))->Point_SubtractGlobalOrigin4e2de8();
     }
     {
         struct tagRECT rect;
@@ -99,11 +100,11 @@ AM_FASTCALL uint32_t DDraw_FillWhiteMarkerAtPoint(int16_t arg_1, int16_t arg_2)
 }
 
 /* 0x43b270 */
-AM_STDCALL uint32_t DrawBoxAtPoint_43b270(uint32_t arg_1)
+uint32_t AM_STDCALL DrawBoxAtPoint_43b270(uint32_t arg_1)
 {
     AM_TRACE(0x43b270);
     struct tagRECT rect;
-    Point_SubtractGlobalOrigin4e2de8(&rect);
+    ((struct ObjUntyped *)(&rect))->Point_SubtractGlobalOrigin4e2de8();
     int16_t x = (int16_t)(arg_1 & 0xFFFF);
     int16_t y = (int16_t)((arg_1 >> 16) & 0xFFFF);
     rect.left = x - 5;

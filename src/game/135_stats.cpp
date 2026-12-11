@@ -75,7 +75,7 @@ uint32_t InitPlayerStats(void)
 
             loc_4 = 0x12;
 
-            CheckRegValue(g_obj_4b4188, ebp_val, (unsigned int)(dst), (unsigned int)(&loc_4));
+            ((struct NetConnection *)(g_obj_4b4188))->CheckRegValue(ebp_val, (unsigned int)(dst), (unsigned int)(&loc_4));
 
             if (*dst == 0) {
                 const char *s = (const char *)s_4bd368;
@@ -107,7 +107,7 @@ uint32_t InitPlayerStats(void)
                     len2++;
                 }
 
-                RegSetValueExA_Succeeded(g_obj_4b4188, ebp_val, (unsigned int)(dst), len2);
+                ((struct NetConnection *)(g_obj_4b4188))->RegSetValueExA_Succeeded(ebp_val, (unsigned int)(dst), len2);
             }
 
             src += 4;
@@ -116,7 +116,7 @@ uint32_t InitPlayerStats(void)
         } while ((int32_t)src < (int32_t)src_end);
     }
 
-    g_6a6488_Set_46a7d0(0);
+    ((struct ObjUntyped *)(0))->g_6a6488_Set_46a7d0();
 
     UpdatePlayerStats(-1, 1, 0);
 
@@ -136,7 +136,7 @@ uint32_t Table4fe4c0_SelectIndicesFromObj4b3f70(void)
     AM_TRACE(0x46a6f0);
 
     struct Game *g = g_game;
-    int32_t idx = Table4fe4c0_FindIndexById((uint32_t)g->record_id);
+    int32_t idx = ((struct ObjUntyped *)((uint32_t)g->record_id))->Table4fe4c0_FindIndexById();
     g_currentEntryIndex = (uint32_t)idx;
 
     if (idx != -1 && g->net_role == 0) {
@@ -168,15 +168,16 @@ uint32_t g_6a6488_Get(void)
 }
 
 /* 0x46a7d0 */
-AM_THISCALL uint32_t g_6a6488_Set_46a7d0(uint32_t arg_1)
+uint32_t ObjUntyped::g_6a6488_Set_46a7d0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x46a7d0);
     g_selectedPlayerIndex = arg_1;
     return 0;
 }
 
 /* 0x46a7e0 */
-AM_FASTCALL uint32_t UpdatePlayerStats(int32_t row, uint32_t flags, int32_t save)
+uint32_t AM_FASTCALL UpdatePlayerStats(int32_t row, uint32_t flags, int32_t save)
 {
     AM_TRACE(0x46a7e0);
     uint32_t result = flags & 1;
@@ -188,9 +189,7 @@ AM_FASTCALL uint32_t UpdatePlayerStats(int32_t row, uint32_t flags, int32_t save
                 result = strlen(g_playerName) + 1;
                 strcpy(dst, g_playerName);
             } else {
-                result = RegSetValueExA_Succeeded(g_obj_4b4188, ((uint32_t *)a_4d3b30)[row],
-                                                  (uint32_t)(uintptr_t)g_playerNames[row],
-                                                  strlen(g_playerNames[row]));
+                result = ((struct NetConnection *)(g_obj_4b4188))->RegSetValueExA_Succeeded(((uint32_t *)a_4d3b30)[row], (uint32_t)(uintptr_t)g_playerNames[row], strlen(g_playerNames[row]));
             }
         }
         return result;
@@ -202,28 +201,27 @@ AM_FASTCALL uint32_t UpdatePlayerStats(int32_t row, uint32_t flags, int32_t save
             result = 0;
         } else {
             uint32_t size = 0x11;
-            result = CheckRegValue(g_obj_4b4188, ((uint32_t *)a_4d3b30)[row],
-                                   (uint32_t)(uintptr_t)g_playerNames[row], (uint32_t)(uintptr_t)&size);
+            result = ((struct NetConnection *)(g_obj_4b4188))->CheckRegValue(((uint32_t *)a_4d3b30)[row], (uint32_t)(uintptr_t)g_playerNames[row], (uint32_t)(uintptr_t)&size);
         }
     }
     if ((flags & 2) && row == -1) {
         g_playerStats = g_game->key;
-        g_6a6494 = Army_SumItemField68WhereField70AtLeast2(0);
-        g_6a6498 = PlayerTable4f91c4_GetField20(0);
-        g_6a649c = PlayerTable4f91c4_GetField24(0);
-        g_6a64a4 = PlayerTable4f91c4_SumField20ExceptIndex(0);
-        g_6a64a8 = PlayerTable4f91c4_SumField24ExceptIndex(0);
-        g_6a64a0 = PlayerTable4f91c4_GetField28(0);
-        g_6a64ac = Army_GetField198c_41a3c0(0);
-        g_6a64b0 = Army4f91c4_SumFirst4Dwords(0);
-        result = Army_SumOtherSlotsTable4f91b4(0);
+        g_6a6494 = ((struct ObjUntyped *)(0))->Army_SumItemField68WhereField70AtLeast2();
+        g_6a6498 = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_GetField20();
+        g_6a649c = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_GetField24();
+        g_6a64a4 = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_SumField20ExceptIndex();
+        g_6a64a8 = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_SumField24ExceptIndex();
+        g_6a64a0 = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_GetField28();
+        g_6a64ac = ((struct ObjUntyped *)(0))->Army_GetField198c_41a3c0();
+        g_6a64b0 = ((struct ObjUntyped *)(0))->Army4f91c4_SumFirst4Dwords();
+        result = ((struct ObjUntyped *)(0))->Army_SumOtherSlotsTable4f91b4();
         g_6a64b4 = result;
     }
     return result;
 }
 
 /* 0x46a970 */
-AM_FASTCALL uint32_t SavePlayerStats(int32_t player, uint32_t value)
+uint32_t AM_FASTCALL SavePlayerStats(int32_t player, uint32_t value)
 {
     struct Game *game;
     char filename[16];
@@ -244,7 +242,7 @@ AM_FASTCALL uint32_t SavePlayerStats(int32_t player, uint32_t value)
                 (uint32_t)player & 0xffffU);
     UpdatePlayerStats(player, 1U, 0);
     UpdatePlayerStats(-1, 2U, 0);
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4b2d88);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b2d88))->DriveManager_ChdirDotThenPath();
 
     file = lib_fopen((uint32_t)(uintptr_t)filename, (uint32_t)(uintptr_t)a_4abb30);
     if (file == 0)
@@ -253,12 +251,12 @@ AM_FASTCALL uint32_t SavePlayerStats(int32_t player, uint32_t value)
     lib_fwrite((uint32_t)(uintptr_t)&header_magic, 4U, 1U, file);
     lib_fwrite((uint32_t)(uintptr_t)&header_value, 4U, 1U, file);
     lib_fwrite((uint32_t)(uintptr_t)a_6a6490, 0x28U, 1U, file);
-    SaveMissionData(file);
+    ((struct ObjUntyped *)(file))->SaveMissionData();
     return lib_fclose((int32_t)file);
 }
 
 /* 0x46aa50 */
-AM_FASTCALL uint32_t SaveAsf(int32_t row, uint32_t dx, uint32_t a, uint32_t b)
+uint32_t AM_FASTCALL SaveAsf(int32_t row, uint32_t dx, uint32_t a, uint32_t b)
 {
     AM_TRACE(0x46aa50);
     char name[32];
@@ -279,7 +277,7 @@ uint32_t Stats_Load(void)
 
     memset(entries, 0, sizeof(entries));
     lib_sprintf(name, s_4d3b70, g_playerNames[g_6a6488_Get()]);
-    DriveManager_ChdirDotThenPath((int32_t)(intptr_t)s_4b2d88);
+    ((struct ObjUntyped *)((int32_t)(intptr_t)s_4b2d88))->DriveManager_ChdirDotThenPath();
     f = (struct CrtFile *)lib_fopen((uint32_t)name, (uint32_t)a_4abaf8);
     if (f != NULL) {
         if (File_ScanToDword(f, 0x43525453)) {
@@ -330,7 +328,7 @@ uint32_t Stats_Load(void)
 }
 
 /* 0x46acd0 */
-AM_FASTCALL uint32_t Stats_Save(uint32_t filename, uint32_t key, int16_t leaf_key, int32_t bump)
+uint32_t AM_FASTCALL Stats_Save(uint32_t filename, uint32_t key, int16_t leaf_key, int32_t bump)
 {
     AM_TRACE(0x46acd0);
     struct WordKeyByteEntry entries[256];
@@ -353,7 +351,7 @@ AM_FASTCALL uint32_t Stats_Save(uint32_t filename, uint32_t key, int16_t leaf_ke
     }
 
     memset(entries, 0, sizeof(entries));
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4b2d88);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b2d88))->DriveManager_ChdirDotThenPath();
     file = (struct CrtFile *)(uintptr_t)lib_fopen(filename, (uint32_t)(uintptr_t)a_4abaf8);
     count = 0;
     if (file != NULL) {
@@ -378,7 +376,7 @@ AM_FASTCALL uint32_t Stats_Save(uint32_t filename, uint32_t key, int16_t leaf_ke
         lib_fclose((int32_t)(uintptr_t)file);
     }
 
-    rec = g_4fe4c0_table[Table4fe4c0_FindIndexById(key16)];
+    rec = g_4fe4c0_table[((struct ObjUntyped *)(key16))->Table4fe4c0_FindIndexById()];
     sub = &rec->sub_entries[Rec4fe4c0_FindSubIndexByWord(rec, (uint32_t)g_game->sub_record_id)];
     leaf = &sub->leaf_entries[Rec4fe4c0Sub_FindIndexByKey(sub, (uint32_t)(uint16_t)leaf_key)];
 
@@ -413,7 +411,7 @@ AM_FASTCALL uint32_t Stats_Save(uint32_t filename, uint32_t key, int16_t leaf_ke
         count++;
     }
 
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4b2d88);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b2d88))->DriveManager_ChdirDotThenPath();
     file = (struct CrtFile *)(uintptr_t)lib_fopen(filename, (uint32_t)(uintptr_t)a_4abb30);
     if (file == NULL)
         return 0;
@@ -448,9 +446,7 @@ uint32_t Block6a6490_CopyFrom6a64c0(void)
 }
 
 /* 0x46b000 */
-AM_FASTCALL uint32_t Stats_LookupFlagsAndSelectRecord(struct AiDefaultRecord *self,
-                               const struct Entry46b0e0 *table,
-                               int32_t count)
+uint32_t AM_FASTCALL Stats_LookupFlagsAndSelectRecord(struct AiDefaultRecord *self, const struct Entry46b0e0 *table, int32_t count)
 {
     int32_t loc_0 = 0;
     uint32_t result;
@@ -464,7 +460,7 @@ AM_FASTCALL uint32_t Stats_LookupFlagsAndSelectRecord(struct AiDefaultRecord *se
 
     result = (uint32_t)loc_0 & 5u;
     if (result == 5u)
-        result = List4fe4c0_SelectRecordById((uint32_t)self->record_id);
+        result = ((struct ObjUntyped *)((uint32_t)self->record_id))->List4fe4c0_SelectRecordById();
     return result;
 }
 
@@ -474,7 +470,7 @@ struct Obj46b040 {
 };
 
 /* 0x46b040 */
-AM_FASTCALL void Stats_LookupFlagsAndSelectSubRecord(struct Obj46b040 *self, void *table, int32_t count)
+void AM_FASTCALL Stats_LookupFlagsAndSelectSubRecord(struct Obj46b040 *self, void *table, int32_t count)
 {
   AM_TRACE(0x46b040);
   uint32_t val = 0;
@@ -484,7 +480,7 @@ AM_FASTCALL void Stats_LookupFlagsAndSelectSubRecord(struct Obj46b040 *self, voi
     self->field_0x00 = val;
   }
   if ((val & 5U) == 5U) {
-    List4fe4c0_SelectSubRecordById((uint32_t)self->field_0x04);
+    ((struct ObjUntyped *)((uint32_t)self->field_0x04))->List4fe4c0_SelectSubRecordById();
   }
 }
 
@@ -496,7 +492,7 @@ struct Obj46b080 {
 };
 
 /* 0x46b080 */
-AM_FASTCALL uint32_t StatsEntry_LoadDwordFromByteTable(struct Obj46b080 *obj, void *table, int32_t count)
+uint32_t AM_FASTCALL StatsEntry_LoadDwordFromByteTable(struct Obj46b080 *obj, void *table, int32_t count)
 {
     AM_TRACE(0x46b080);
     int32_t val = 0;
@@ -509,8 +505,7 @@ AM_FASTCALL uint32_t StatsEntry_LoadDwordFromByteTable(struct Obj46b080 *obj, vo
 }
 
 /* 0x46b0b0 */
-AM_FASTCALL uint32_t StatsEntry_LoadByteFromByteTable(struct AiDefaultLeafRecord *leaf, uint16_t *table,
-                               uint32_t count)
+uint32_t AM_FASTCALL StatsEntry_LoadByteFromByteTable(struct AiDefaultLeafRecord *leaf, uint16_t *table, uint32_t count)
 {
     uint8_t local_m3;
     uint32_t result;
@@ -533,8 +528,7 @@ struct Entry46b0e0 {
 AM_STATIC_ASSERT(sizeof(struct Entry46b0e0) == 4, "Entry46b0e0 size");
 
 /* 0x46b0e0 */
-AM_FASTCALL uint32_t Table_FindByteByWordKey(uint16_t key, const struct Entry46b0e0 *table,
-                               int32_t count, int32_t *out_val)
+uint32_t AM_FASTCALL Table_FindByteByWordKey(uint16_t key, const struct Entry46b0e0 *table, int32_t count, int32_t *out_val)
 {
     AM_TRACE(0x46b0e0);
     int32_t i = 0;
@@ -559,7 +553,7 @@ AM_FASTCALL uint32_t Table_FindByteByWordKey(uint16_t key, const struct Entry46b
 }
 
 /* 0x46b120 */
-AM_FASTCALL uint32_t Table_FindByteAtOffset3ByWordKey(uint16_t key, void *table, int32_t count, uint8_t *out)
+uint32_t AM_FASTCALL Table_FindByteAtOffset3ByWordKey(uint16_t key, void *table, int32_t count, uint8_t *out)
 {
     AM_TRACE(0x46b120);
     struct WordKeyByteEntry *entry = (struct WordKeyByteEntry *)(table);
@@ -580,14 +574,14 @@ AM_FASTCALL uint32_t Table_FindByteAtOffset3ByWordKey(uint16_t key, void *table,
 }
 
 /* 0x46b160 */
-AM_FASTCALL uint32_t File_LoadStatChunk(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL File_LoadStatChunk(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x46b160);
     struct CrtFile *file;
     uint32_t result = 1;
     uint32_t max_len;
 
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4b2d88);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b2d88))->DriveManager_ChdirDotThenPath();
     file = (struct CrtFile *)(uintptr_t)lib_fopen(arg_2,
             (uint32_t)(uintptr_t)a_4abaf8);
     if (file == NULL)
@@ -603,7 +597,7 @@ AM_FASTCALL uint32_t File_LoadStatChunk(uint32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x46b1d0 */
-AM_FASTCALL void * Asf_GetSlotRecord(int32_t arg_1, uint16_t arg_2)
+void * AM_FASTCALL Asf_GetSlotRecord(int32_t arg_1, uint16_t arg_2)
 {
     AM_TRACE(0x46b1d0);
 
@@ -656,11 +650,11 @@ AM_FASTCALL void * Asf_GetSlotRecord(int32_t arg_1, uint16_t arg_2)
 }
 
 /* 0x46b280 */
-AM_FASTCALL uint32_t File_IsMissing(const char *name)
+uint32_t AM_FASTCALL File_IsMissing(const char *name)
 {
     AM_TRACE(0x46b280);
     uint32_t missing = 1;
-    DriveManager_ChdirDotThenPath((int32_t)s_4b2d88);
+    ((struct ObjUntyped *)((int32_t)s_4b2d88))->DriveManager_ChdirDotThenPath();
     uint32_t stream = lib_fopen((uint32_t)name, (uint32_t)a_4abaf8);
     if (stream != 0) {
         lib_fclose(stream);
@@ -670,8 +664,9 @@ AM_FASTCALL uint32_t File_IsMissing(const char *name)
 }
 
 /* 0x46b2c0 */
-AM_THISCALL uint32_t Block6a6490_GetDword1BySelector(int32_t arg_1)
+uint32_t ObjUntyped::Block6a6490_GetDword1BySelector(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b2c0);
     if (arg_1 != -1) {
         return ((struct Data6a6430 *)a_6a6430)->field_0x004;

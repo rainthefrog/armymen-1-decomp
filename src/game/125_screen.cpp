@@ -13,38 +13,40 @@
 #include "hybrid/125_screen.h"
 
 /* 0x463c10 */
-AM_THISCALL uint32_t Title2Screen_Create_463c10(void * arg_1)
+uint32_t ObjUntyped::Title2Screen_Create_463c10(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x463c10);
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     g_game->map_loaded = 0;
     if (g_campaignCount != 0 && (int32_t)(g_currentEntryIndex + 4) < (int32_t)g_campaignCount) {
         uint32_t esi = (unsigned int)(Obj6a5944_Create((uint32_t)a_4d15dc, (uint32_t)g_4d15d8));
         Obj6a5944_CreateChildrenFromDescriptor((struct Obj6a5944 *)((void *)esi), (const struct Rec462e70 *)((int32_t)a_4d15d8));
-        Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForRest_463da0(esi);
+        ((struct Obj6a5944 *)(esi))->Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForRest_463da0();
         ((struct Obj4490d0 *)esi)->field_0x010 = 1;
         *(uint32_t *)arg_1 = esi;
-        SetSubState_420610(0);
+        ((struct ObjUntyped *)(0))->SetSubState_420610();
         return 0;
     }
     uint32_t esi = (unsigned int)(Obj6a5944_Create((uint32_t)a_4d145c, (uint32_t)g_4d1458));
     Obj6a5944_CreateChildrenFromDescriptor((struct Obj6a5944 *)((void *)esi), (const struct Rec462e70 *)((int32_t)a_4d1458));
-    Obj6a5944_LoadCampaignFiles_463d40(esi);
+    ((struct Obj6a5944 *)(esi))->Obj6a5944_LoadCampaignFiles_463d40();
     ((struct Obj4490d0 *)esi)->field_0x010 = 1;
     *(uint32_t *)arg_1 = esi;
-    SetSubState_420610(0);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
     return 0;
 }
 
 /* 0x463cc0 */
-AM_THISCALL uint32_t Arr6a4f60_FreeAllAndReleaseAudioEntries_463cc0(uint32_t arg_1)
+uint32_t ObjUntyped::Arr6a4f60_FreeAllAndReleaseAudioEntries_463cc0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x463cc0);
     uint32_t esi;
     esi = arg_1;
     Arr6a4f60_FreeAll_45da90();
     Audio_ReleaseAllEntries();
-    Obj462740_ReleaseHeldAndSetSubState0((void *)esi);
+    ((struct ObjUntyped *)((void *)esi))->Obj462740_ReleaseHeldAndSetSubState0();
     return 0;
 }
 
@@ -60,27 +62,28 @@ uint32_t Title2Screen_AdvanceEntryIndex_463ce0(void)
 
     if ((int32_t)ecx < (int32_t)g_campaignCount) {
         g_currentEntryIndex = esi;
-        Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForRest_463da0(g_lobby);
+        ((struct Obj6a5944 *)(g_lobby))->Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForRest_463da0();
         return 0;
     }
 
-    Arr6a4f60_FreeAllAndReleaseAudioEntries_463cc0(&g_lobby);
+    ((struct ObjUntyped *)(&g_lobby))->Arr6a4f60_FreeAllAndReleaseAudioEntries_463cc0();
     g_currentEntryIndex = esi;
-    Title2Screen_Create_463c10(&g_lobby);
+    ((struct ObjUntyped *)(&g_lobby))->Title2Screen_Create_463c10();
     return 0;
 }
 
 /* 0x463d40 */
-AM_THISCALL uint32_t Obj6a5944_LoadCampaignFiles_463d40(struct Obj6a5944 *this)
+uint32_t Obj6a5944::Obj6a5944_LoadCampaignFiles_463d40(void)
 {
+    struct Obj6a5944 * self_ = this;
     struct Obj45cc50 *base;
     struct Obj6a5050 *obj;
     int32_t i;
 
     AM_TRACE(0x463d40);
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
-    base = this->children[0];
-    i = (int32_t)Campaign_ClearCountersAndLoadFiles(base);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
+    base = self_->children[0];
+    i = (int32_t)((struct Obj45cc50 *)(base))->Campaign_ClearCountersAndLoadFiles();
     while (i < (int32_t)g_campaignCount) {
         obj = (struct Obj6a5050 *)base->children[i];
         Flags_OrMaskOrClearIfZero(obj, 1);
@@ -91,8 +94,9 @@ AM_THISCALL uint32_t Obj6a5944_LoadCampaignFiles_463d40(struct Obj6a5944 *this)
 }
 
 /* 0x463da0 */
-AM_THISCALL uint32_t Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForRest_463da0(struct Obj6a5944 *arg_1)
+uint32_t Obj6a5944::Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForRest_463da0(void)
 {
+    struct Obj6a5944 * arg_1 = this;
     AM_TRACE(0x463da0);
     struct Obj45cc50 *base;
     void **slots;
@@ -101,7 +105,7 @@ AM_THISCALL uint32_t Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForR
     uint32_t i;
     uint32_t idx;
 
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
 
     base = arg_1->children[0];
     slots = base->children;
@@ -115,7 +119,7 @@ AM_THISCALL uint32_t Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForR
                 obj = (struct Obj4490d0 *)slots[idx];
                 SetText_45e6f0(obj, (char *)rec->unknown_0x00c);
                 Obj6a5050_SetField038_45eac0((struct Obj6a5050 *)((int32_t)(uintptr_t)obj), rec->record_id);
-                Obj_SetField28To34ByIndex_45eae0((void *)(uintptr_t)obj, 2, (uint32_t)(uintptr_t)List4fe4c0_SelectRecordFromField38AndEnterState4);
+                Obj_SetField28To34ByIndex_45eae0((void *)(uintptr_t)obj, 2, (uint32_t)(uintptr_t)am_fnaddr_of(&Game::List4fe4c0_SelectRecordFromField38AndEnterState4));
                 obj->field_0x03c = 1;
                 idx++;
             }
@@ -137,8 +141,9 @@ AM_THISCALL uint32_t Obj6a5944_SetTextOfChildrenForNonzero4fe4c0EntriesFlagsForR
 }
 
 /* 0x463e80 */
-AM_THISCALL uint32_t List4fe4c0_SelectRecordFromField38AndEnterState4(struct Game *arg_1)
+uint32_t Game::List4fe4c0_SelectRecordFromField38AndEnterState4(void)
 {
+    struct Game * arg_1 = this;
     struct AiDefaultRecord *record;
     struct AiDefaultSubRecord *sub;
 
@@ -146,7 +151,7 @@ AM_THISCALL uint32_t List4fe4c0_SelectRecordFromField38AndEnterState4(struct Gam
 
     g_leafEntryIndex = 0;
     g_subRecordIndex = 0;
-    g_currentEntryIndex = Table4fe4c0_FindIndexById((uint32_t)arg_1->sub_state);
+    g_currentEntryIndex = ((struct ObjUntyped *)((uint32_t)arg_1->sub_state))->Table4fe4c0_FindIndexById();
     record = g_4fe4c0_table[g_currentEntryIndex];
     g_6a5a90 = (uint32_t)record;
 
@@ -156,13 +161,14 @@ AM_THISCALL uint32_t List4fe4c0_SelectRecordFromField38AndEnterState4(struct Gam
     g_game->key = sub->leaf_entries[g_leafEntryIndex].key;
 
     Globals4fdfb8_SetValuesKeepingPrevious((int32_t)g_currentEntryIndex, (int32_t)g_subRecordIndex, (int32_t)g_leafEntryIndex);
-    Obj6a5944_CallStateHandler(4);
+    ((struct ObjUntyped *)(4))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
 /* 0x463f30 */
-AM_THISCALL uint32_t ScreenSelectMission_Construct(void *self)
+uint32_t ObjUntyped::ScreenSelectMission_Construct(void)
 {
+    void * self = (void *)this;
     AM_TRACE(0x463f30);
     int32_t count = (int32_t)(g_4fe718 - (g_subRecordIndex & ~3u));
     const struct Rec462e70 *desc;
@@ -181,34 +187,35 @@ AM_THISCALL uint32_t ScreenSelectMission_Construct(void *self)
     else
         desc = (const struct Rec462e70 *)self;
 
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     screen = Obj6a5944_Create((uint32_t)(uintptr_t)&desc->field_0x004,
                        desc->field_0x000);
     Obj6a5944_CreateChildrenFromDescriptor(screen, desc);
 
-    index = Table4fe4c0_FindIndexById(((struct Game *)(uintptr_t)g_4b3f70)->record_id);
+    index = ((struct ObjUntyped *)(((struct Game *)(uintptr_t)g_4b3f70)->record_id))->Table4fe4c0_FindIndexById();
     record = g_4fe4c0_table[index];
     if (Obj_SetImageNameAndLoad_4628c0(screen, record->image_name) != 0)
         return 0xffffffffu;
 
-    Obj6a5944_SetTextAndFlagsOfFourGroups_464060(screen);
+    ((struct Obj6a5944 *)(screen))->Obj6a5944_SetTextAndFlagsOfFourGroups_464060();
     screen->needs_redraw = 1;
     *(struct Obj6a5944 **)self = screen;
     Audio_OpenAndDispatchPendingFlags();
     Audio_StartSoundByIdAndFlags(record->sound_id, 0x808, 0);
-    SetSubState_420610(1);
+    ((struct ObjUntyped *)(1))->SetSubState_420610();
     return 0;
 }
 
 /* 0x464000 */
-AM_THISCALL uint32_t G4b3f70_StopAudioOfTable4fe4c0EntryById_464000(uint32_t arg_1)
+uint32_t ObjUntyped::G4b3f70_StopAudioOfTable4fe4c0EntryById_464000(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x464000);
     struct Game *game = g_game;
-    int32_t index = Table4fe4c0_FindIndexById(game->record_id);
+    int32_t index = ((struct ObjUntyped *)(game->record_id))->Table4fe4c0_FindIndexById();
     struct AiDefaultRecord *entry = g_4fe4c0_table[index];
-    Audio_StopEntryAndKillLinkedById_403440(entry->sound_id);
-    Obj462740_ReleaseHeldAndSetSubState0((void *)(uintptr_t)arg_1);
+    ((struct ObjUntyped *)(entry->sound_id))->Audio_StopEntryAndKillLinkedById_403440();
+    ((struct ObjUntyped *)((void *)(uintptr_t)arg_1))->Obj462740_ReleaseHeldAndSetSubState0();
     return 0;
 }
 
@@ -217,14 +224,15 @@ uint32_t Title2Screen_AdvanceG4fe720StopAudioCreate_464030(void)
 {
     AM_TRACE(0x464030);
     g_subRecordIndex = g_subRecordIndex + 4;
-    G4b3f70_StopAudioOfTable4fe4c0EntryById_464000((uint32_t)a_6a5944);
-    Title2Screen_Create_463c10(a_6a5944);
+    ((struct ObjUntyped *)((uint32_t)a_6a5944))->G4b3f70_StopAudioOfTable4fe4c0EntryById_464000();
+    ((struct ObjUntyped *)(a_6a5944))->Title2Screen_Create_463c10();
     return 0;
 }
 
 /* 0x464060 */
-AM_THISCALL void Obj6a5944_SetTextAndFlagsOfFourGroups_464060(struct Obj6a5944 *screen)
+void Obj6a5944::Obj6a5944_SetTextAndFlagsOfFourGroups_464060(void)
 {
+    struct Obj6a5944 * screen = this;
     AM_TRACE(0x464060);
 
     uint32_t base = g_subRecordIndex & ~3u;
@@ -235,8 +243,9 @@ AM_THISCALL void Obj6a5944_SetTextAndFlagsOfFourGroups_464060(struct Obj6a5944 *
 }
 
 /* 0x4640a0 */
-AM_THISCALL uint32_t MapEntry_CheckFileAndEnterScreen(struct Obj6a5050 *obj)
+uint32_t Obj6a5050::MapEntry_CheckFileAndEnterScreen(void)
 {
+    struct Obj6a5050 * obj = this;
     AM_TRACE(0x4640a0);
 
     g_game->key = obj->field_0x038 & 0xffff;
@@ -255,8 +264,8 @@ AM_THISCALL uint32_t MapEntry_CheckFileAndEnterScreen(struct Obj6a5050 *obj)
         uint16_t previous_key = (uint16_t)(g_game->key - 1);
         if (CheckNewPlayer(g_6a6488_Get(), previous_key) == 0) {
             CString message;
-            lib_CString_CString_LPCSTR(&message, (char *)s_4d3a50);
-            UI_ReportMissingFile((uint32_t)obj, (uint32_t)message.data);
+            ((struct ObjUntyped *)(&message))->lib_CString_CString_LPCSTR((char *)s_4d3a50);
+            ((struct ObjUntyped *)((uint32_t)obj))->UI_ReportMissingFile((uint32_t)message.data);
             return 1;
         }
     }
@@ -264,33 +273,34 @@ AM_THISCALL uint32_t MapEntry_CheckFileAndEnterScreen(struct Obj6a5050 *obj)
     char path[0x40];
     strcpy(path, leaf->mission_string);
     memcpy(path + strlen(path), s_4d3a38, strlen(s_4d3a38) + 1);
-    CString_AssignSz(&g_game->map_name, path);
-    DriveManager_ChdirDotThenPath((int32_t)s_4b03f0);
+    ((struct ObjUntyped *)(&g_game->map_name))->CString_AssignSz(path);
+    ((struct ObjUntyped *)((int32_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
 
-    if (File_Exists(g_game->map_name.data) == 0) {
+    if (((struct ObjUntyped *)(g_game->map_name.data))->File_Exists() == 0) {
         CString message;
-        lib_CString_CString_const_CString(&message, &g_game->map_name);
-        UI_ReportMissingFile((uint32_t)obj, (uint32_t)message.data);
+        ((struct ObjUntyped *)(&message))->lib_CString_CString_const_CString(&g_game->map_name);
+        ((struct ObjUntyped *)((uint32_t)obj))->UI_ReportMissingFile((uint32_t)message.data);
         return 1;
     }
 
-    Obj6a5944_CallStateHandler(-1);
+    ((struct ObjUntyped *)(-1))->Obj6a5944_CallStateHandler();
     DDraw_ColorFillPrimary();
-    CMainFrame_4094b0(g_main_wnd);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4094b0();
     return 1;
 }
 
 /* 0x464240 */
-AM_THISCALL uint32_t Screen_CreateFromDesc4d12d8(void * arg_1)
+uint32_t ObjUntyped::Screen_CreateFromDesc4d12d8(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x464240);
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     uint32_t edx = g_4d12d8;
     struct Obj6a5944 *esi = Obj6a5944_Create((uint32_t)a_4d12dc, edx);
     Obj6a5944_CreateChildrenFromDescriptor(esi, (const struct Rec462e70 *)((int32_t)a_4d12d8));
     ((struct Obj4490d0 *)esi)->field_0x010 = 1;
     *(uint32_t *)arg_1 = (unsigned int)(esi);
-    SetSubState_420610(0);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
     return 0;
 }
 
@@ -302,30 +312,32 @@ uint32_t ReturnConst_0_464280(void)
 }
 
 /* 0x464290 */
-AM_THISCALL uint32_t ScreenOptions_Construct(void * arg_1)
+uint32_t ObjUntyped::ScreenOptions_Construct(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x464290);
     DDraw_ClearBuffers();
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     struct Obj6a5944 *ecx = Obj6a5944_Create((uint32_t)a_4d1a5c, (uint32_t)g_4d1a58);
     Obj6a5944_CreateChildrenFromDescriptor((struct Obj6a5944 *)((void *)ecx), (const struct Rec462e70 *)((int32_t)a_4d1a58));
     ecx->needs_redraw = 1;
     *(struct Obj6a5944 **)arg_1 = ecx;
-    SetSubState_420610(0);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
     return 0;
 }
 
 /* 0x4642e0 */
-AM_THISCALL uint32_t Screen_CreateAudioChannelToggleSliderRowsFromGameFields(struct Obj6a5944 **out_screen)
+uint32_t ObjUntyped::Screen_CreateAudioChannelToggleSliderRowsFromGameFields(void)
 {
+    struct Obj6a5944 ** out_screen = (struct Obj6a5944 **)this;
     AM_TRACE(0x4642e0);
 
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     Audio_Close();
 
     struct Obj6a5944 *screen = Obj6a5944_Create((uint32_t)a_4d1d5c, g_4d1d58);
     Obj6a5944_CreateChildrenFromDescriptor(screen, (const struct Rec462e70 *)&g_4d1d58);
-    Audio_Open((uint32_t)g_main_wnd->hwnd);
+    ((struct ObjUntyped *)((uint32_t)g_main_wnd->hwnd))->Audio_Open();
 
     if (g_4e3ac8 != 0) {
         int32_t handle = Audio_CreateBufferDispatchByFlags(g_4e2130, 0x401, 0, 0x801);
@@ -345,8 +357,8 @@ AM_THISCALL uint32_t Screen_CreateAudioChannelToggleSliderRowsFromGameFields(str
 
     {
         void *slider = screen->children[2]->children[1];
-        uint32_t vol = Audio_GetCategoryVolume(1);
-        uint16_t *pos = (uint16_t *)Obj6a5050_GetAddrOfField0x40_45e9f0((int32_t)slider);
+        uint32_t vol = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
+        uint16_t *pos = (uint16_t *)((struct ObjUntyped *)((int32_t)slider))->Obj6a5050_GetAddrOfField0x40_45e9f0();
         *pos = (uint16_t)(*pos + (vol - 100));
         Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)slider, pos);
     }
@@ -369,8 +381,8 @@ AM_THISCALL uint32_t Screen_CreateAudioChannelToggleSliderRowsFromGameFields(str
 
     {
         void *slider = screen->children[5]->children[1];
-        uint32_t vol = Audio_GetCategoryVolume(8);
-        uint16_t *pos = (uint16_t *)Obj6a5050_GetAddrOfField0x40_45e9f0((int32_t)slider);
+        uint32_t vol = ((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
+        uint16_t *pos = (uint16_t *)((struct ObjUntyped *)((int32_t)slider))->Obj6a5050_GetAddrOfField0x40_45e9f0();
         *pos = (uint16_t)(*pos + (vol - 100));
         Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)slider, pos);
     }
@@ -393,53 +405,56 @@ AM_THISCALL uint32_t Screen_CreateAudioChannelToggleSliderRowsFromGameFields(str
 
     {
         void *slider = screen->children[8]->children[1];
-        uint32_t vol = Audio_GetCategoryVolume(4);
-        uint16_t *pos = (uint16_t *)Obj6a5050_GetAddrOfField0x40_45e9f0((int32_t)slider);
+        uint32_t vol = ((struct ObjUntyped *)(4))->Audio_GetCategoryVolume();
+        uint16_t *pos = (uint16_t *)((struct ObjUntyped *)((int32_t)slider))->Obj6a5050_GetAddrOfField0x40_45e9f0();
         *pos = (uint16_t)(*pos + (vol - 100));
         Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)slider, pos);
     }
 
     screen->needs_redraw = 1;
     *out_screen = screen;
-    SetSubState_420610(1);
+    ((struct ObjUntyped *)(1))->SetSubState_420610();
 
     return 0;
 }
 
 /* 0x464530 */
-AM_THISCALL uint32_t StopAudioAndReleaseObj_464530(uint32_t arg_1)
+uint32_t ObjUntyped::StopAudioAndReleaseObj_464530(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x464530);
     Table4d8108_StopAndReleaseEntriesByCategory();
     Audio_SaveSettings();
-    Obj462740_ReleaseHeldAndSetSubState0((void *)arg_1);
+    ((struct ObjUntyped *)((void *)arg_1))->Obj462740_ReleaseHeldAndSetSubState0();
     return 0;
 }
 
 /* 0x464550 */
-AM_THISCALL uint32_t Credits_Initialize_464550(void *arg_1)
+uint32_t ObjUntyped::Credits_Initialize_464550(void)
 {
+    void * arg_1 = (void *)this;
     struct Obj6a5944 *object;
 
     AM_TRACE(0x464550);
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     object = Obj6a5944_Create((uint32_t)(uintptr_t)a_4d0fdc, g_4d0fd8);
     Obj6a5944_CreateChildrenFromDescriptor(object, (const struct Rec462e70 *)&g_4d0fd8);
     object->needs_redraw = 1;
     *(struct Obj6a5944 **)arg_1 = object;
     Table4d8108_MuteActiveCategories();
-    SetSubState_420610(0);
-    Globals696ee4_SetFromArgAndTable4fe71c(4);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
+    ((struct ObjUntyped *)(4))->Globals696ee4_SetFromArgAndTable4fe71c();
     Credits_OpenSmackMovie();
     return 0;
 }
 
 /* 0x4645b0 */
-AM_THISCALL uint32_t ScreenAbout_Teardown_4645b0(uint32_t arg_1)
+uint32_t ObjUntyped::ScreenAbout_Teardown_4645b0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4645b0);
-    Obj462740_ReleaseHeldAndSetSubState0((void *)arg_1);
-    SetSubState_420610(1);
+    ((struct ObjUntyped *)((void *)arg_1))->Obj462740_ReleaseHeldAndSetSubState0();
+    ((struct ObjUntyped *)(1))->SetSubState_420610();
     Audio_OpenAndDispatchPendingFlags();
     return 0;
 }
@@ -448,7 +463,7 @@ AM_THISCALL uint32_t ScreenAbout_Teardown_4645b0(uint32_t arg_1)
 uint32_t Btn_Controls_4645d0(void)
 {
     AM_TRACE(0x4645d0);
-    Obj6a5944_CallStateHandler(8);
+    ((struct ObjUntyped *)(8))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
@@ -456,7 +471,7 @@ uint32_t Btn_Controls_4645d0(void)
 uint32_t Obj6a5944_CallStateHandler0xa_4645e0(void)
 {
     AM_TRACE(0x4645e0);
-    Obj6a5944_CallStateHandler(0xa);
+    ((struct ObjUntyped *)(0xa))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
@@ -464,7 +479,7 @@ uint32_t Obj6a5944_CallStateHandler0xa_4645e0(void)
 uint32_t Btn_TypicalConfiguration_4645f0(void)
 {
     AM_TRACE(0x4645f0);
-    Obj6a5944_CallStateHandler(0x11);
+    ((struct ObjUntyped *)(0x11))->Obj6a5944_CallStateHandler();
     return 0x1;
 }
 
@@ -472,7 +487,7 @@ uint32_t Btn_TypicalConfiguration_4645f0(void)
 uint32_t Btn_AlternativeConfiguration_464600(void)
 {
     AM_TRACE(0x464600);
-    Obj6a5944_CallStateHandler(0x12);
+    ((struct ObjUntyped *)(0x12))->Obj6a5944_CallStateHandler();
     return 0x1;
 }
 
@@ -480,7 +495,7 @@ uint32_t Btn_AlternativeConfiguration_464600(void)
 uint32_t Obj6a5944_CallStateHandler0x13_464610(void)
 {
     AM_TRACE(0x464610);
-    Obj6a5944_CallStateHandler(0x13);
+    ((struct ObjUntyped *)(0x13))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
@@ -488,7 +503,7 @@ uint32_t Obj6a5944_CallStateHandler0x13_464610(void)
 uint32_t Btn_JoystickConfiguration_464620(void)
 {
     AM_TRACE(0x464620);
-    Obj6a5944_CallStateHandler(0x14);
+    ((struct ObjUntyped *)(0x14))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
@@ -496,15 +511,16 @@ uint32_t Btn_JoystickConfiguration_464620(void)
 uint32_t Obj6a5944_CallStateHandler0x9_464630(void)
 {
     AM_TRACE(0x464630);
-    Obj6a5944_CallStateHandler(0x9);
+    ((struct ObjUntyped *)(0x9))->Obj6a5944_CallStateHandler();
     return 0x1;
 }
 
 /* 0x464640 */
-AM_THISCALL uint32_t Obj6a5944_CreateFromDescriptor_464640(void *arg_1)
+uint32_t ObjUntyped::Obj6a5944_CreateFromDescriptor_464640(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x464640);
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     struct Obj6a5944 *context = Obj6a5944_Create((uint32_t)a_4d24dc, g_4d24d8);
     Obj6a5944_CreateChildrenFromDescriptor(context, (const struct Rec462e70 *)&g_4d24d8);
 
@@ -516,7 +532,7 @@ AM_THISCALL uint32_t Obj6a5944_CreateFromDescriptor_464640(void *arg_1)
 
     context->needs_redraw = 1;
     *(struct Obj6a5944 **)arg_1 = context;
-    SetSubState_420610(1);
+    ((struct ObjUntyped *)(1))->SetSubState_420610();
     return 0;
 }
 
@@ -525,18 +541,19 @@ struct Fn4646b0This {
 };
 
 /* 0x4646b0 */
-AM_THISCALL uint32_t ScreenControls_Construct(void *this)
+uint32_t ObjUntyped::ScreenControls_Construct(void)
 {
+    void * self_ = (void *)this;
     AM_TRACE(0x4646b0);
 
     struct Rec462e70 *desc;
     struct Obj6a5944 *context;
     struct Obj45cc50 *group;
-    struct Fn4646b0This *self = (struct Fn4646b0This *)this;
+    struct Fn4646b0This *self = (struct Fn4646b0This *)self_;
     uint32_t state;
 
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4abbd0);
-    state = (uint32_t)Game_GetState(g_game);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
+    state = (uint32_t)((struct Game *)(g_game))->Game_GetState();
     if (state == 5U) {
         desc = (struct Rec462e70 *)(uintptr_t)a_4d2658;
     } else {
@@ -555,35 +572,37 @@ AM_THISCALL uint32_t ScreenControls_Construct(void *this)
         group->needs_redraw = 1U;
     }
     Obj6a5050_SetState((struct Obj6a5050 *)group->children[g_controlConfigIndex], 1U);
-    SetSubState_420610(1);
+    ((struct ObjUntyped *)(1))->SetSubState_420610();
     return 0U;
 }
 
 /* 0x464740 */
-AM_THISCALL uint32_t Obj462740_ReleaseHeldAndSetSubState0(void * arg_1)
+uint32_t ObjUntyped::Obj462740_ReleaseHeldAndSetSubState0(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x464740);
     if (arg_1 != NULL) {
-        Obj462740_ReleaseEntriesAndFree(*(int32_t *)arg_1);
+        ((struct ObjUntyped *)(*(int32_t *)arg_1))->Obj462740_ReleaseEntriesAndFree();
         *(int32_t *)arg_1 = 0;
     }
-    SetSubState_420610(0);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
     return 0;
 }
 
 /* 0x464760 */
-AM_THISCALL uint32_t Screen_CreateAudioChannelToggleSliderRows(struct Obj6a5944 **out)
+uint32_t ObjUntyped::Screen_CreateAudioChannelToggleSliderRows(void)
 {
+    struct Obj6a5944 ** out = (struct Obj6a5944 **)this;
     AM_TRACE(0x464760);
 
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     Table4d8108_MuteActiveCategories();
     Table4d8108_StopAndReleaseEntriesByCategory();
     Audio_OpenAndDispatchPendingFlags();
 
     struct Obj6a5944 *context = Obj6a5944_Create((uint32_t)(uintptr_t)a_4d27dc, g_4d27d8);
     Obj6a5944_CreateChildrenFromDescriptor(context, (const struct Rec462e70 *)&g_4d27d8);
-    Audio_Open((uint32_t)(uintptr_t)g_main_wnd->hwnd);
+    ((struct ObjUntyped *)((uint32_t)(uintptr_t)g_main_wnd->hwnd))->Audio_Open();
 
     if (g_4e3ac8 != 0) {
         int32_t handle = Audio_CreateBufferDispatchByFlags(g_4e2130, 0x401, 0, 0x801);
@@ -595,14 +614,14 @@ AM_THISCALL uint32_t Screen_CreateAudioChannelToggleSliderRows(struct Obj6a5944 
     }
 
     struct Obj45cc50 *group = context->children[1];
-    struct Obj6a5050 *toggle = g_4b280c_Get_402890() != 0
+    struct Obj6a5050 * toggle = (struct Obj6a5050 *)g_4b280c_Get_402890() != 0
         ? (struct Obj6a5050 *)(group->children[0])
         : (struct Obj6a5050 *)(group->children[1]);
     Obj6a5050_SetState(toggle, 2);
 
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(context->children[2]->children[1]);
-    uint32_t offset = Audio_GetCategoryVolume(1) - 100u;
-    uint16_t *coords = (uint16_t *)(uintptr_t)Obj6a5050_GetAddrOfField0x40_45e9f0((int32_t)(uintptr_t)obj);
+    uint32_t offset = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume() - 100u;
+    uint16_t *coords = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
     *coords = (uint16_t)(*coords + offset);
     Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)(uintptr_t)obj, coords);
 
@@ -622,8 +641,8 @@ AM_THISCALL uint32_t Screen_CreateAudioChannelToggleSliderRows(struct Obj6a5944 
     Obj6a5050_SetState(toggle, 2);
 
     obj = (struct Obj6a5050 *)(context->children[5]->children[1]);
-    offset = Audio_GetCategoryVolume(8) - 100u;
-    coords = (uint16_t *)(uintptr_t)Obj6a5050_GetAddrOfField0x40_45e9f0((int32_t)(uintptr_t)obj);
+    offset = ((struct ObjUntyped *)(8))->Audio_GetCategoryVolume() - 100u;
+    coords = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
     *coords = (uint16_t)(*coords + offset);
     Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)(uintptr_t)obj, coords);
 
@@ -643,14 +662,14 @@ AM_THISCALL uint32_t Screen_CreateAudioChannelToggleSliderRows(struct Obj6a5944 
     Obj6a5050_SetState(toggle, 2);
 
     obj = (struct Obj6a5050 *)(context->children[8]->children[1]);
-    offset = Audio_GetCategoryVolume(4) - 100u;
-    coords = (uint16_t *)(uintptr_t)Obj6a5050_GetAddrOfField0x40_45e9f0((int32_t)(uintptr_t)obj);
+    offset = ((struct ObjUntyped *)(4))->Audio_GetCategoryVolume() - 100u;
+    coords = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
     *coords = (uint16_t)(*coords + offset);
     Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)(uintptr_t)obj, coords);
 
     context->needs_redraw = 1;
     *out = context;
-    SetSubState_420610(1);
+    ((struct ObjUntyped *)(1))->SetSubState_420610();
     return 0;
 }
 
@@ -659,43 +678,45 @@ struct Fn4649b0This {
 };
 
 /* 0x4649b0 */
-AM_THISCALL uint32_t Screen_CreateAndOpenCreditsMovie(void *this)
+uint32_t ObjUntyped::Screen_CreateAndOpenCreditsMovie(void)
 {
+    void * self_ = (void *)this;
     AM_TRACE(0x4649b0);
-    struct Fn4649b0This *self = (struct Fn4649b0This *)this;
+    struct Fn4649b0This *self = (struct Fn4649b0This *)self_;
     struct Obj6a5944 *context;
 
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
     context = Obj6a5944_Create((uint32_t)(uintptr_t)a_4d0fdc, g_4d0fd8);
     Obj6a5944_CreateChildrenFromDescriptor(context, (const struct Rec462e70 *)(uintptr_t)&g_4d0fd8);
     context->needs_redraw = 1;
     self->field_0x000 = context;
     Table4d8108_MuteActiveCategories();
-    SetSubState_420610(0);
-    CMainFrame_fn_4088e0(g_main_wnd, a_4c5ee8);
-    CMainFrame_4089d0((struct GameWnd *)g_main_wnd, (uint32_t)(uintptr_t)ScreenStats_KeyCallback_45c390);
-    CMainFrame_4088a0(g_main_wnd);
-    Globals696ee4_SetFromArgAndTable4fe71c(4);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(a_4c5ee8);
+    ((struct ObjUntyped *)((struct GameWnd *)g_main_wnd))->CMainFrame_4089d0((uint32_t)(uintptr_t)ScreenStats_KeyCallback_45c390);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4088a0();
+    ((struct ObjUntyped *)(4))->Globals696ee4_SetFromArgAndTable4fe71c();
     Credits_OpenSmackMovie();
     return 0;
 }
 
 /* 0x464a30 */
-AM_THISCALL uint32_t ScreenPlayAbout_ResetDisplayHandler(uint32_t arg_1)
+uint32_t ObjUntyped::ScreenPlayAbout_ResetDisplayHandler(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x464a30);
-    Obj462740_ReleaseHeldAndSetSubState0((void *)arg_1);
+    ((struct ObjUntyped *)((void *)arg_1))->Obj462740_ReleaseHeldAndSetSubState0();
     DDraw_ClearBuffers();
-    Palette_LoadFinal((uint32_t)g_obj_4e2f59);
-    SetSubState_420610(1);
+    ((struct ObjUntyped *)((uint32_t)g_obj_4e2f59))->Palette_LoadFinal();
+    ((struct ObjUntyped *)(1))->SetSubState_420610();
     Audio_OpenAndDispatchPendingFlags();
-    if (GameState_GetSubState(g_game) == 2) {
-        GameWnd_fn_4088e0(g_main_wnd, g_data_4d00b8);
+    if (((struct Game *)(g_game))->GameState_GetSubState() == 2) {
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(g_data_4d00b8);
     } else {
-        GameWnd_fn_4088e0(g_main_wnd, g_data_4d0090);
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(g_data_4d0090);
     }
-    CMainFrame_4089d0(g_main_wnd, 0);
-    CMainFrame_4088c0(g_main_wnd);
+    ((struct ObjUntyped *)(g_main_wnd))->CMainFrame_4089d0(0);
+    ((struct ObjUntyped *)(g_main_wnd))->CMainFrame_4088c0();
     return 0;
 }
 
@@ -703,8 +724,8 @@ AM_THISCALL uint32_t ScreenPlayAbout_ResetDisplayHandler(uint32_t arg_1)
 uint32_t Obj6a5944_CallStateHandler0xC_ThenMainFrame4089d0_464aa0(void)
 {
     AM_TRACE(0x464aa0);
-    Obj6a5944_CallStateHandler(0xc);
-    CMainFrame_4089d0((struct GameWnd *)g_main_wnd, 0);
+    ((struct ObjUntyped *)(0xc))->Obj6a5944_CallStateHandler();
+    ((struct ObjUntyped *)((struct GameWnd *)g_main_wnd))->CMainFrame_4089d0(0);
     return 1;
 }
 
@@ -712,30 +733,31 @@ uint32_t Obj6a5944_CallStateHandler0xC_ThenMainFrame4089d0_464aa0(void)
 uint32_t Btn_Audio_464ac0(void)
 {
     AM_TRACE(0x464ac0);
-    Obj6a5944_CallStateHandler(0xd);
-    CMainFrame_4089d0((struct GameWnd *)g_main_wnd, 0);
+    ((struct ObjUntyped *)(0xd))->Obj6a5944_CallStateHandler();
+    ((struct ObjUntyped *)((struct GameWnd *)g_main_wnd))->CMainFrame_4089d0(0);
     return 1;
 }
 
 /* 0x464ae0 */
-AM_THISCALL uint32_t Game_ClearFlag8AndSetState3_464ae0(uint32_t arg_1)
+uint32_t ObjUntyped::Game_ClearFlag8AndSetState3_464ae0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x464ae0);
     (void)arg_1;
 
     Table4d8108_StopAndReleaseEntriesByCategory();
-    SetSubState_420610(0);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
     DDraw_ClearBuffers();
-    Game_ClearFlags(g_game, 8);
+    ((struct Game *)(g_game))->Game_ClearFlags(8);
     if (g_game->net_role != 0) {
         Net_SendPacket1_4254c0(0, 8);
-        Net_ResetConnection_426f00(g_obj_4b4188);
+        ((struct NetConnection *)(g_obj_4b4188))->Net_ResetConnection_426f00();
     }
-    CMainFrame_4089d0((struct GameWnd *)g_main_wnd, 0);
-    Obj6a5944_CallStateHandler(-1);
-    GameState_SetSubState(g_game, 0);
-    Game_SetState(g_game, 3);
-    Obj6a5944_CallStateHandler(1);
+    ((struct ObjUntyped *)((struct GameWnd *)g_main_wnd))->CMainFrame_4089d0(0);
+    ((struct ObjUntyped *)(-1))->Obj6a5944_CallStateHandler();
+    ((struct Game *)(g_game))->GameState_SetSubState(0);
+    ((struct Game *)(g_game))->Game_SetState(3);
+    ((struct ObjUntyped *)(1))->Obj6a5944_CallStateHandler();
     if (g_obj_4b4188->connected != 0) {
         return MainWnd_PostClose_463450();
     }
@@ -746,7 +768,7 @@ AM_THISCALL uint32_t Game_ClearFlag8AndSetState3_464ae0(uint32_t arg_1)
 uint32_t Obj6a5944_CallStateHandler0xe_464b80(void)
 {
     AM_TRACE(0x464b80);
-    Obj6a5944_CallStateHandler(0xe);
+    ((struct ObjUntyped *)(0xe))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
@@ -754,7 +776,7 @@ uint32_t Obj6a5944_CallStateHandler0xe_464b80(void)
 uint32_t Obj6a5944_CallStateHandler0x11_464b90(void)
 {
     AM_TRACE(0x464b90);
-    Obj6a5944_CallStateHandler(0x11);
+    ((struct ObjUntyped *)(0x11))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
@@ -762,7 +784,7 @@ uint32_t Obj6a5944_CallStateHandler0x11_464b90(void)
 uint32_t Obj6a5944_CallStateHandler0x12_464ba0(void)
 {
     AM_TRACE(0x464ba0);
-    Obj6a5944_CallStateHandler(0x12);
+    ((struct ObjUntyped *)(0x12))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
@@ -770,7 +792,7 @@ uint32_t Obj6a5944_CallStateHandler0x12_464ba0(void)
 uint32_t Obj6a5944_CallStateHandler0x13_464bb0(void)
 {
     AM_TRACE(0x464bb0);
-    Obj6a5944_CallStateHandler(0x13);
+    ((struct ObjUntyped *)(0x13))->Obj6a5944_CallStateHandler();
     return 1;
 }
 
@@ -778,6 +800,6 @@ uint32_t Obj6a5944_CallStateHandler0x13_464bb0(void)
 uint32_t Obj6a5944_CallStateHandler0x14_464bc0(void)
 {
     AM_TRACE(0x464bc0);
-    Obj6a5944_CallStateHandler(0x14);
+    ((struct ObjUntyped *)(0x14))->Obj6a5944_CallStateHandler();
     return 1;
 }

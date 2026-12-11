@@ -13,8 +13,7 @@
 #include "hybrid/068_waypoint.h"
 
 /* 0x4377c0 */
-AM_FASTCALL uint32_t Obj4377c0_ResetOrGetWaypoint_4377c0(struct PathFollower *path, uint32_t flags,
-                              uint32_t target, uint32_t position, uint32_t unused)
+uint32_t AM_FASTCALL Obj4377c0_ResetOrGetWaypoint_4377c0(struct PathFollower *path, uint32_t flags, uint32_t target, uint32_t position, uint32_t unused)
 {
     AM_TRACE(0x4377c0);
     (void)unused;
@@ -28,7 +27,7 @@ AM_FASTCALL uint32_t Obj4377c0_ResetOrGetWaypoint_4377c0(struct PathFollower *pa
         uint32_t frame = g_505d0c;
         if ((uint32_t)path->last_update_frame != frame) {
             path->last_update_frame = frame;
-            return Obj4377c0_GetWaypoint_4378f0(path, position);
+            return ((struct PathFollower *)(path))->Obj4377c0_GetWaypoint_4378f0(position);
         }
 
         int32_t width = g_4e368c;
@@ -51,7 +50,7 @@ AM_FASTCALL uint32_t Obj4377c0_ResetOrGetWaypoint_4377c0(struct PathFollower *pa
     path->route_failed = 0;
     path->skip_waypoints_delay = 0;
     if ((uint16_t)position != 0 && (uint16_t)target != 0) {
-        Obj4377c0_GetWaypoint_4378f0(path, position);
+        ((struct PathFollower *)(path))->Obj4377c0_GetWaypoint_4378f0(position);
     }
     return path->reset_point;
 }
@@ -64,8 +63,9 @@ static int32_t cell_of(uint32_t point)
 }
 
 /* 0x4378f0 */
-AM_THISCALL uint32_t Obj4377c0_GetWaypoint_4378f0(struct PathFollower *path, uint32_t position)
+uint32_t PathFollower::Obj4377c0_GetWaypoint_4378f0(uint32_t position)
 {
+    struct PathFollower * path = this;
     uint32_t route[2000];
     uint32_t target;
     int32_t position_cell;
@@ -86,13 +86,13 @@ AM_THISCALL uint32_t Obj4377c0_GetWaypoint_4378f0(struct PathFollower *path, uin
         return g_4e3aa4;
     }
     if (position_cell == target_cell) {
-        SetThis4To1ThisCFromG4e3aa4This10To0_437b50((int32_t)(uintptr_t)path);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)path))->SetThis4To1ThisCFromG4e3aa4This10To0_437b50();
         return g_4e3aa4;
     }
     waypoint_cell = cell_of(path->reset_point);
     if (waypoint_cell == position_cell) {
         path->reset_point = g_4e3aa4;
-    } else if (Obj_IsCellCrossProductNonNeg_437cb0((int32_t)(uintptr_t)path, position) != 0) {
+    } else if (((struct PathFollower *)((int32_t)(uintptr_t)path))->Obj_IsCellCrossProductNonNeg_437cb0(position) != 0) {
         if (Map_ApproxDistanceCells((uint32_t)waypoint_cell, (uint32_t)position_cell) >= 2) {
             path->queued_waypoint_count = 0;
         }
@@ -105,7 +105,7 @@ AM_THISCALL uint32_t Obj4377c0_GetWaypoint_4378f0(struct PathFollower *path, uin
         if (path->skip_waypoints_delay != 0) {
             path->skip_waypoints_delay--;
         }
-        Queue_RemoveFirstDwordShiftDown((int32_t)(uintptr_t)path, position);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)path))->Queue_RemoveFirstDwordShiftDown(position);
         if (path->field_0x00c_low != 0) {
             goto	finish;
         }
@@ -119,7 +119,7 @@ AM_THISCALL uint32_t Obj4377c0_GetWaypoint_4378f0(struct PathFollower *path, uin
     count = (int16_t)route[0];
     if (count == 0) {
         if (g_4e2e74 != 0) {
-            ObjId_Lookup(path->unit_id);
+            ((struct ObjUntyped *)(path->unit_id))->ObjId_Lookup();
         }
         Obj4377c0_ResetOrGetWaypoint_4377c0(path, path->flags, target, g_4e3aa4, 0);
         path->route_failed = -1;
@@ -135,7 +135,7 @@ AM_THISCALL uint32_t Obj4377c0_GetWaypoint_4378f0(struct PathFollower *path, uin
 finish:
     path->waypoint = (int32_t)position;
     if (path->skip_waypoints_delay == 0) {
-        Obj4377c0_SkipVisibleWaypoints_437e00(path);
+        ((struct PathFollower *)(path))->Obj4377c0_SkipVisibleWaypoints_437e00();
     }
     if (path->field_0x00c_low != 0) {
         path->field_0x00c_low = (int16_t)((path->field_0x00c_low & 0xfff0) + 8);
@@ -145,20 +145,22 @@ finish:
 }
 
 /* 0x437b20 */
-AM_THISCALL uint32_t Queue_RemoveFirstDwordShiftDown(int32_t arg_1, uint32_t arg_2)
+uint32_t ObjUntyped::Queue_RemoveFirstDwordShiftDown(uint32_t arg_2)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x437b20);
-    struct NetConnection *this = (struct NetConnection *)arg_1;
-    uint32_t tmp = this->field_0x014;
-    this->field_0x00c = tmp;
-    lib_memmove(&this->field_0x014, &this->field_0x018, this->field_0x010 * 4u - 4u);
-    this->field_0x010 = this->field_0x010 - 1;
+    struct NetConnection *self_ = (struct NetConnection *)arg_1;
+    uint32_t tmp = self_->field_0x014;
+    self_->field_0x00c = tmp;
+    lib_memmove(&self_->field_0x014, &self_->field_0x018, self_->field_0x010 * 4u - 4u);
+    self_->field_0x010 = self_->field_0x010 - 1;
     return 0;
 }
 
 /* 0x437b50 */
-AM_THISCALL uint32_t SetThis4To1ThisCFromG4e3aa4This10To0_437b50(int32_t arg_1)
+uint32_t ObjUntyped::SetThis4To1ThisCFromG4e3aa4This10To0_437b50(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x437b50);
     struct PathFollower *obj = (struct PathFollower *)arg_1;
     obj->arrived = 1;
@@ -168,8 +170,7 @@ AM_THISCALL uint32_t SetThis4To1ThisCFromG4e3aa4This10To0_437b50(int32_t arg_1)
 }
 
 /* 0x437b70 */
-AM_FASTCALL uint32_t Obj_DrawClippedPathLines(int32_t arg_1, void *arg_2,
-                                              uint32_t arg_3, uint32_t arg_4)
+uint32_t AM_FASTCALL Obj_DrawClippedPathLines(int32_t arg_1, void *arg_2, uint32_t arg_3, uint32_t arg_4)
 {
     AM_TRACE(0x437b70);
     struct PathFollower *path = (struct PathFollower *)arg_2;
@@ -207,8 +208,9 @@ AM_FASTCALL uint32_t Obj_DrawClippedPathLines(int32_t arg_1, void *arg_2,
 }
 
 /* 0x437c80 */
-AM_THISCALL uint32_t SetPoint16IfDifferent_437c80(void * arg_1, uint32_t arg_2)
+uint32_t ObjUntyped::SetPoint16IfDifferent_437c80(uint32_t arg_2)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x437c80);
     uint32_t result;
     result = Point16_AreEqual(*(uint32_t *)arg_1, arg_2);
@@ -224,8 +226,9 @@ end:
 }
 
 /* 0x437cb0 */
-AM_THISCALL uint32_t Obj_IsCellCrossProductNonNeg_437cb0(struct PathFollower *path, uint32_t position)
+uint32_t PathFollower::Obj_IsCellCrossProductNonNeg_437cb0(uint32_t position)
 {
+    struct PathFollower * path = this;
     AM_TRACE(0x437cb0);
 
     int16_t waypoint[2] = {
@@ -258,7 +261,7 @@ AM_THISCALL uint32_t Obj_IsCellCrossProductNonNeg_437cb0(struct PathFollower *pa
 }
 
 /* 0x437dd0 */
-AM_STDCALL uint32_t Point16_AreEqual(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Point16_AreEqual(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x437dd0);
     if (((uint16_t)arg_1 == (uint16_t)arg_2) && ((arg_1 >> 16) == (arg_2 >> 16))) {
@@ -279,8 +282,9 @@ static int fn_437e00_visible(int32_t a, int32_t b, int32_t either)
 }
 
 /* 0x437e00 */
-AM_THISCALL void Obj4377c0_SkipVisibleWaypoints_437e00(struct PathFollower *path)
+void PathFollower::Obj4377c0_SkipVisibleWaypoints_437e00(void)
 {
+    struct PathFollower * path = this;
     AM_TRACE(0x437e00);
 
     int32_t cell;
@@ -320,7 +324,7 @@ AM_THISCALL void Obj4377c0_SkipVisibleWaypoints_437e00(struct PathFollower *path
 typedef AM_THISCALL uint32_t (*CellTestFn437fd0)(uint32_t cell);
 
 /* 0x437fd0 */
-AM_FASTCALL uint32_t Grid_TraceCellLine(uint32_t arg_1, uint32_t arg_2, int32_t arg_3)
+uint32_t AM_FASTCALL Grid_TraceCellLine(uint32_t arg_1, uint32_t arg_2, int32_t arg_3)
 {
     uint32_t width;
     uint32_t col0;
@@ -357,13 +361,13 @@ AM_FASTCALL uint32_t Grid_TraceCellLine(uint32_t arg_1, uint32_t arg_2, int32_t 
         acc_col += dcol;
         cell = col0 + (uint32_t)(acc_row / steps + (int32_t)row0) * g_4e368c
              + (uint32_t)(acc_col / steps);
-        if (((CellTestFn437fd0)g_cellTestFn)(cell) == 0)
+        if ((((struct ObjUntyped *)(cell))->*am_pmf_at((const void *)(g_cellTestFn), (uint32_t (ObjUntyped::**)(void))0))() == 0)
             continue;
         if (arg_3 == 0)
             return 0;
         point[0] = (int16_t)(cell % g_4e368c);
         point[1] = (int16_t)(cell / g_4e368c);
-        for (obj = (struct Obj42ff20 *)(uintptr_t)Grid_CollectHitsAtPoint(point); obj != NULL; obj = obj->field_0x060) {
+        for (obj = (struct Obj42ff20 *)(uintptr_t)((struct ObjUntyped *)(point))->Grid_CollectHitsAtPoint(); obj != NULL; obj = obj->field_0x060) {
             if (OBJID_KIND(obj->head.field_0x000) == 3) {
                 point[0] = 0;
                 break;

@@ -12,8 +12,9 @@
 #include "hybrid/051_misc_427960.h"
 
 /* 0x427960 */
-AM_THISCALL uint32_t DDraw_PageLockOffscreenSurface(void * arg_1)
+uint32_t ObjUntyped::DDraw_PageLockOffscreenSurface(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x427960);
     uint32_t *ecx = (uint32_t *)arg_1;
     uint32_t v1;
@@ -37,8 +38,9 @@ AM_THISCALL uint32_t DDraw_PageLockOffscreenSurface(void * arg_1)
 }
 
 /* 0x4279c0 */
-AM_THISCALL uint32_t Display_Flip(struct Display *self)
+uint32_t Display::Display_Flip(void)
 {
+    struct Display * self = this;
     AM_TRACE(0x4279c0);
     struct CMainFrame *main_wnd = g_main_wnd;
     if (main_wnd->flipped_to_gdi != 0)
@@ -71,7 +73,7 @@ AM_THISCALL uint32_t Display_Flip(struct Display *self)
         } else {
             MSG msg;
             if (peek_message(&msg, NULL, 0, 0, PM_NOREMOVE) &&
-                lib_CWinThread_PumpMessage(g_app) == 0) {
+                ((struct ObjUntyped *)(g_app))->lib_CWinThread_PumpMessage() == 0) {
                 imp_PostQuitMessage((int)msg.wParam);
                 return 0;
             }

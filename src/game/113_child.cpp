@@ -13,16 +13,17 @@
 #include "hybrid/113_child.h"
 
 /* 0x45d100 */
-AM_THISCALL uint32_t Obj45d100_CallEachChildUntilNonzero(struct Obj45cc50 *this)
+uint32_t Obj45cc50::Obj45d100_CallEachChildUntilNonzero(void)
 {
+    struct Obj45cc50 * self_ = this;
     AM_TRACE(0x45d100);
     int32_t i = 0;
-    void **p = this->children;
+    void **p = self_->children;
     uint32_t ret = 0;
 
-    while (i < this->count) {
+    while (i < self_->count) {
         if (*p != NULL) {
-            ret = Obj_DispatchEventReturnsOne_45f5b0((uint32_t)(uintptr_t)*p);
+            ret = ((struct ObjUntyped *)((uint32_t)(uintptr_t)*p))->Obj_DispatchEventReturnsOne_45f5b0();
         }
         ++i;
         ++p;
@@ -34,7 +35,7 @@ AM_THISCALL uint32_t Obj45d100_CallEachChildUntilNonzero(struct Obj45cc50 *this)
 }
 
 /* 0x45d130 */
-AM_FASTCALL uint32_t Array6a4e40_ForEachChildCall45f680(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Array6a4e40_ForEachChildCall45f680(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45d130);
     uint32_t count = g_6a4fe0;
@@ -52,7 +53,7 @@ AM_FASTCALL uint32_t Array6a4e40_ForEachChildCall45f680(uint32_t arg_1, uint32_t
             void **sub_ptr = &obj->handler_event2;
             int32_t j = 0;
             do {
-                Obj6a5050_SetState0_45f680(sub_ptr[j]);
+                ((struct ObjUntyped *)(sub_ptr[j]))->Obj6a5050_SetState0_45f680();
                 j++;
             } while (j < sub_count);
         }
@@ -63,16 +64,16 @@ AM_FASTCALL uint32_t Array6a4e40_ForEachChildCall45f680(uint32_t arg_1, uint32_t
 }
 
 /* 0x45d1a0 */
-AM_FASTCALL uint32_t Obj_ForEachChildCall45f680_45d1a0(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Obj_ForEachChildCall45f680_45d1a0(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45d1a0);
-    struct Obj45cc50 *this = (struct Obj45cc50 *)(uintptr_t)arg_1;
-    int32_t count = this->count;
+    struct Obj45cc50 *self_ = (struct Obj45cc50 *)(uintptr_t)arg_1;
+    int32_t count = self_->count;
     int32_t i = 0;
     (void)arg_2;
     if (count > 0) {
         do {
-            Obj6a5050_SetState0_45f680(this->children[i]);
+            ((struct ObjUntyped *)(self_->children[i]))->Obj6a5050_SetState0_45f680();
             i++;
         } while (i < count);
     }
@@ -80,14 +81,15 @@ AM_FASTCALL uint32_t Obj_ForEachChildCall45f680_45d1a0(int32_t arg_1, uint32_t a
 }
 
 /* 0x45d1d0 */
-AM_THISCALL uint32_t Array6a4e40_SetFlagsOnFirstMatchAndChildren(struct Obj45cc50 *this)
+uint32_t Obj45cc50::Array6a4e40_SetFlagsOnFirstMatchAndChildren(void)
 {
+    struct Obj45cc50 * self_ = this;
     struct Obj45cc50 *group;
     int32_t count;
     int32_t i;
 
     AM_TRACE(0x45d1d0);
-    group = (struct Obj45cc50 *)(uintptr_t)Array6a4e40_FindFirstMatching((uint32_t)(uintptr_t)this);
+    group = (struct Obj45cc50 *)(uintptr_t)((struct ObjUntyped *)((uint32_t)(uintptr_t)self_))->Array6a4e40_FindFirstMatching();
     if (group == NULL)
         return 0;
 
@@ -104,8 +106,9 @@ AM_THISCALL uint32_t Array6a4e40_SetFlagsOnFirstMatchAndChildren(struct Obj45cc5
 }
 
 /* 0x45d220 */
-AM_THISCALL uint32_t Array6a4e40_FindFirstMatching(uint32_t arg_1)
+uint32_t ObjUntyped::Array6a4e40_FindFirstMatching(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x45d220);
     int32_t index = 0;
     int found = 0;
@@ -129,8 +132,9 @@ AM_THISCALL uint32_t Array6a4e40_FindFirstMatching(uint32_t arg_1)
 }
 
 /* 0x45d280 */
-AM_THISCALL int32_t Obj_ForEachChildUntilNonzero_45d280(int32_t arg_1)
+int32_t ObjUntyped::Obj_ForEachChildUntilNonzero_45d280(void)
 {
+    int32_t arg_1 = (int32_t)this;
     struct Obj6a5050 *obj;
     int32_t index;
     int32_t result;
@@ -143,7 +147,7 @@ AM_THISCALL int32_t Obj_ForEachChildUntilNonzero_45d280(int32_t arg_1)
     }
     index = 0;
     while (index < (int32_t)obj->count) {
-        result = (int32_t)Obj6a5050_GetField328_45fc90(obj->entry_values[index]);
+        result = (int32_t)((struct ObjUntyped *)(obj->entry_values[index]))->Obj6a5050_GetField328_45fc90();
         index++;
         if (result != 0) {
             break;
@@ -153,7 +157,7 @@ AM_THISCALL int32_t Obj_ForEachChildUntilNonzero_45d280(int32_t arg_1)
 }
 
 /* 0x45d2b0 */
-AM_FASTCALL uint32_t Obj45cc50_AppendChild_45d2b0(struct Obj45cc50 *arg_1, struct Obj6a5050 *arg_2)
+uint32_t AM_FASTCALL Obj45cc50_AppendChild_45d2b0(struct Obj45cc50 *arg_1, struct Obj6a5050 *arg_2)
 {
     AM_TRACE(0x45d2b0);
     arg_1->children[arg_1->count] = arg_2;
@@ -164,8 +168,9 @@ AM_FASTCALL uint32_t Obj45cc50_AppendChild_45d2b0(struct Obj45cc50 *arg_1, struc
 }
 
 /* 0x45d2e0 */
-AM_THISCALL uint32_t Arr6a4e40_AppendEntry(uint32_t arg_1)
+uint32_t ObjUntyped::Arr6a4e40_AppendEntry(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x45d2e0);
     ((uint32_t *)a_6a4e40)[g_6a4fe0] = arg_1;
     g_6a4fe0 = g_6a4fe0 + 1;
@@ -173,8 +178,9 @@ AM_THISCALL uint32_t Arr6a4e40_AppendEntry(uint32_t arg_1)
 }
 
 /* 0x45d300 */
-AM_THISCALL uint32_t Arr6a4e40_RemoveEntry(uint32_t arg_1)
+uint32_t ObjUntyped::Arr6a4e40_RemoveEntry(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x45d300);
     uint32_t *list = (uint32_t *)a_6a4e40;
     int32_t count = (int32_t)g_6a4fe0;
@@ -212,13 +218,13 @@ AM_THISCALL uint32_t Arr6a4e40_RemoveEntry(uint32_t arg_1)
 }
 
 /* 0x45d370 */
-AM_FASTCALL uint32_t Obj_LoadImageByNameOrResourceId(struct Obj45cc50 *obj, char *name)
+uint32_t AM_FASTCALL Obj_LoadImageByNameOrResourceId(struct Obj45cc50 *obj, char *name)
 {
     AM_TRACE(0x45d370);
     uint32_t mode = 0x40 + ((obj->field_0x000 & 8) != 8);
 
     if (obj->name[0] != 0) {
-        Image_Release(&obj->image);
+        ((struct Image *)(&obj->image))->Image_Release();
         obj->name[0] = 0;
     }
 
@@ -230,7 +236,7 @@ AM_FASTCALL uint32_t Obj_LoadImageByNameOrResourceId(struct Obj45cc50 *obj, char
             strcpy(obj->name, name);
         obj->name[len] = 0;
 
-        if (IsResourceId((uint32_t)name) != 0) {
+        if (((struct ObjUntyped *)((uint32_t)name))->IsResourceId() != 0) {
             obj->name[len] = 0;
             obj->resource_id = name;
             if (Image_Load(&obj->image, (const char *)((uint32_t)name), mode) == 0)
@@ -250,20 +256,22 @@ AM_FASTCALL uint32_t Obj_LoadImageByNameOrResourceId(struct Obj45cc50 *obj, char
 }
 
 /* 0x45d4a0 */
-AM_THISCALL uint32_t fn_45d4a0(int32_t this_)
+uint32_t ObjUntyped::fn_45d4a0(void)
 {
+    int32_t this_ = (int32_t)this;
     AM_TRACE(0x45d4a0);
     struct Obj45cc50 *self = (struct Obj45cc50 *)(uintptr_t)this_;
     return self->needs_redraw;
 }
 
 /* 0x45d4b0 */
-AM_THISCALL uint32_t Obj6a5944Entry_RedrawDirtyWithChildren(struct Obj45cc50 *obj)
+uint32_t Obj45cc50::Obj6a5944Entry_RedrawDirtyWithChildren(void)
 {
+    struct Obj45cc50 * obj = this;
     AM_TRACE(0x45d4b0);
 
     if ((obj->field_0x000 & 0x8000000U) != 0x8000000U) {
-        const int16_t *box = (const int16_t *)(uintptr_t)Obj45d5a0_BlitOrColorFillRect(obj);
+        const int16_t *box = (const int16_t *)(uintptr_t)((struct Obj45cc50 *)(obj))->Obj45d5a0_BlitOrColorFillRect();
         RECT rect;
 
         rect.left = (int32_t)obj->origin_x + (int32_t)obj->placement_x + (int32_t)box[0];
@@ -272,16 +280,16 @@ AM_THISCALL uint32_t Obj6a5944Entry_RedrawDirtyWithChildren(struct Obj45cc50 *ob
         rect.bottom = (int32_t)box[3] + rect.top;
 
         if (obj->needs_redraw != 0) {
-            Gfx_BltSavedRectIfOverlapping((uint32_t)(uintptr_t)&rect);
+            ((struct ObjUntyped *)((uint32_t)(uintptr_t)&rect))->Gfx_BltSavedRectIfOverlapping();
             if ((obj->field_0x000 & 0x8000000U) != 0x8000000U) {
-                Obj6a5944Entry_DrawLabelText(obj);
+                ((struct Obj45cc50 *)(obj))->Obj6a5944Entry_DrawLabelText();
             }
         }
 
         for (int32_t i = 0; i < obj->count; i++) {
             struct Obj6a5050 *child = (struct Obj6a5050 *)obj->children[i];
             if (child != NULL && child->needs_redraw != 0) {
-                Obj6a5944Entry_DrawIfDirty_45f020(child);
+                ((struct Obj6a5050 *)(child))->Obj6a5944Entry_DrawIfDirty_45f020();
             }
         }
     }
@@ -298,8 +306,9 @@ uint32_t fn_45d590(void)
 }
 
 /* 0x45d5a0 */
-AM_THISCALL uint32_t Obj45d5a0_BlitOrColorFillRect(struct Obj45cc50 *obj)
+uint32_t Obj45cc50::Obj45d5a0_BlitOrColorFillRect(void)
 {
+    struct Obj45cc50 * obj = this;
     int32_t rc[4];
     int32_t x, y;
     uint32_t *table = (uint32_t *)a_4cf8e0;
@@ -313,7 +322,7 @@ AM_THISCALL uint32_t Obj45d5a0_BlitOrColorFillRect(struct Obj45cc50 *obj)
         rc[1] = y;
         rc[2] = (int32_t)obj->box_width + x;
         rc[3] = (int32_t)obj->box_height + y;
-        Gfx_BltSavedRectIfOverlapping((uint32_t)(uintptr_t)rc);
+        ((struct ObjUntyped *)((uint32_t)(uintptr_t)rc))->Gfx_BltSavedRectIfOverlapping();
         Obj413050_BltToPrimary(&obj->image, rc[0], rc[1]);
         return (uint32_t)(uintptr_t)&obj->box_x_offset;
     }
@@ -328,13 +337,14 @@ AM_THISCALL uint32_t Obj45d5a0_BlitOrColorFillRect(struct Obj45cc50 *obj)
     if ((obj->field_0x000 & 4) == 4)
         DDraw_BltColorFill((const struct tagRECT *)rc, table[obj->field_0x00c_u32]);
     else
-        DDraw_ColorFillRect_406410((const struct tagRECT *)rc);
+        ((struct ObjUntyped *)((const struct tagRECT *)rc))->DDraw_ColorFillRect_406410();
     return (uint32_t)(uintptr_t)&obj->box_x_offset;
 }
 
 /* 0x45d6c0 */
-AM_THISCALL uint32_t Obj6a5944Entry_DrawLabelText(struct Obj45cc50 *obj)
+uint32_t Obj45cc50::Obj6a5944Entry_DrawLabelText(void)
 {
+    struct Obj45cc50 * obj = this;
     uint32_t *table = (uint32_t *)a_4cf8e0;
     int32_t x;
     int32_t y;
@@ -353,7 +363,7 @@ AM_THISCALL uint32_t Obj6a5944Entry_DrawLabelText(struct Obj45cc50 *obj)
     value_b8 = table[obj->text_colour_index];
     value_b4 = table[obj->background_colour_index];
 
-    Set_g_4b2878_ToTwoMinusEcxNonzero_413a20(obj->background_colour_index == 0 ? 1 : 0);
+    ((struct ObjUntyped *)(obj->background_colour_index == 0 ? 1 : 0))->Set_g_4b2878_ToTwoMinusEcxNonzero_413a20();
     SetTextColours_413e00(value_b8, value_b4);
 
     return Gfx_DrawText(g_primarySurface,
@@ -365,7 +375,7 @@ AM_THISCALL uint32_t Obj6a5944Entry_DrawLabelText(struct Obj45cc50 *obj)
 }
 
 /* 0x45d780 */
-AM_FASTCALL uint32_t Obj_IsPointInsideBounds_45d780(const struct Obj45cc50 *arg_1, const POINTS *arg_2)
+uint32_t AM_FASTCALL Obj_IsPointInsideBounds_45d780(const struct Obj45cc50 *arg_1, const struct tagPOINTS *arg_2)
 {
     uint32_t flags;
     uint16_t box_x;
@@ -410,7 +420,7 @@ AM_FASTCALL uint32_t Obj_IsPointInsideBounds_45d780(const struct Obj45cc50 *arg_
 }
 
 /* 0x45d800 */
-AM_FASTCALL uint32_t FlagMaskToIndex_45d800(void * arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL FlagMaskToIndex_45d800(void *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45d800);
     uint32_t eax = 0xffffffff;
@@ -432,8 +442,9 @@ AM_FASTCALL uint32_t FlagMaskToIndex_45d800(void * arg_1, uint32_t arg_2)
 }
 
 /* 0x45d850 */
-AM_THISCALL uint32_t Obj_ApplyArray6a5458ByFlagBits_45d850(uint32_t arg_1)
+uint32_t ObjUntyped::Obj_ApplyArray6a5458ByFlagBits_45d850(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x45d850);
     uint32_t var_eax;
     uint32_t var_ecx;
@@ -474,7 +485,7 @@ AM_THISCALL uint32_t Obj_ApplyArray6a5458ByFlagBits_45d850(uint32_t arg_1)
 }
 
 /* 0x45d8f0 */
-AM_FASTCALL uint32_t Obj45cc50_AddChildren_45d8f0(struct Obj45cc50 *arg_1, struct Rec45d000 *arg_2)
+uint32_t AM_FASTCALL Obj45cc50_AddChildren_45d8f0(struct Obj45cc50 *arg_1, struct Rec45d000 *arg_2)
 {
     int32_t i;
     int16_t box[4];
@@ -504,7 +515,7 @@ AM_FASTCALL uint32_t Obj45cc50_AddChildren_45d8f0(struct Obj45cc50 *arg_1, struc
 }
 
 /* 0x45d990 */
-AM_FASTCALL void Obj45cc50_InitTextLabelFromRec_45d990(struct Obj45cc50 *arg_1, struct Rec45d990 *arg_2)
+void AM_FASTCALL Obj45cc50_InitTextLabelFromRec_45d990(struct Obj45cc50 *arg_1, struct Rec45d990 *arg_2)
 {
     AM_TRACE(0x45d990);
     uint32_t mode = Obj6a5944_GetStateIndex();
@@ -512,7 +523,7 @@ AM_FASTCALL void Obj45cc50_InitTextLabelFromRec_45d990(struct Obj45cc50 *arg_1, 
     if (mode == 5 || mode == 6) {
         idx = 4;
     } else {
-        idx = (int32_t)(int16_t)Obj4b4188_GetArray218Entry_418bb0(0);
+        idx = (int32_t)(int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
     }
     struct Rec4c8290 *rec = g_textLabelRecs[idx];
     Obj45cc50_SetSums_45cf60(arg_1, arg_2);
@@ -524,7 +535,7 @@ AM_FASTCALL void Obj45cc50_InitTextLabelFromRec_45d990(struct Obj45cc50 *arg_1, 
 }
 
 /* 0x45da00 */
-AM_FASTCALL void Obj6a5944_SetChildFromRec_45da00(struct Obj6a5050 *arg_1, int32_t arg_2)
+void AM_FASTCALL Obj6a5944_SetChildFromRec_45da00(struct Obj6a5050 *arg_1, int32_t arg_2)
 {
     int16_t rec_idx;
     struct Rec4c8290 *rec;
@@ -532,7 +543,7 @@ AM_FASTCALL void Obj6a5944_SetChildFromRec_45da00(struct Obj6a5050 *arg_1, int32
     struct Obj45cc50 *group;
 
     AM_TRACE(0x45da00);
-    rec_idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(0U);
+    rec_idx = (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
     rec = g_textLabelRecs[rec_idx];
     slot = (uint32_t)arg_1->field_0x038;
     if ((slot >> 31) != 0U) {

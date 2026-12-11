@@ -16,9 +16,9 @@
 #define SMACK_OPEN_FLAGS_SET   0x1fe440
 
 /* 0x46bbd0 */
-AM_THISCALL uint32_t SmackVideo_ConstructAndOpen(struct SmackMovie *self, char *path, uint32_t width, uint32_t height,
-                               uint32_t flag)
+uint32_t SmackMovie::SmackVideo_ConstructAndOpen(char *path, uint32_t width, uint32_t height, uint32_t flag)
 {
+    struct SmackMovie * self = this;
     struct Smack *smack;
 
     AM_TRACE(0x46bbd0);
@@ -74,8 +74,9 @@ AM_THISCALL uint32_t SmackVideo_ConstructAndOpen(struct SmackMovie *self, char *
 }
 
 /* 0x46bd30 */
-AM_THISCALL uint32_t Timer_StopEvent(struct SmackMovie *self)
+uint32_t SmackMovie::Timer_StopEvent(void)
 {
+    struct SmackMovie * self = this;
     uint32_t smack_handle;
     IDirectDrawSurface *surface;
 
@@ -132,8 +133,9 @@ uint32_t Palette6a65a0_LoadSystemEntriesAndSetFlags(void)
 }
 
 /* 0x46bdf0 */
-AM_THISCALL uint32_t Timer_StartEvent(struct SmackMovie *self, uint32_t unused)
+uint32_t SmackMovie::Timer_StartEvent(uint32_t unused)
 {
+    struct SmackMovie * self = this;
     uint32_t timer_id;
     struct SmackMovie *old_obj;
 
@@ -154,14 +156,14 @@ AM_THISCALL uint32_t Timer_StartEvent(struct SmackMovie *self, uint32_t unused)
         self->timer_event_id = timer_id;
         if (timer_id != 0) {
             self->timer_running = 1;
-            Cursor_SetVisible(0);
-            SetSubState_420610(0);
+            ((struct ObjUntyped *)(0))->Cursor_SetVisible();
+            ((struct ObjUntyped *)(0))->SetSubState_420610();
             return 1;
         }
 
         old_obj = g_obj_6a69a0;
         if (old_obj != NULL) {
-            Timer_StopEvent(old_obj);
+            ((struct SmackMovie *)(old_obj))->Timer_StopEvent();
             lib_operator_delete((uint32_t)(uintptr_t)old_obj);
         }
         g_obj_6a69a0 = NULL;
@@ -172,8 +174,9 @@ AM_THISCALL uint32_t Timer_StartEvent(struct SmackMovie *self, uint32_t unused)
 }
 
 /* 0x46beb0 */
-AM_THISCALL void SmackVideo_SetVolume(struct SmackMovie *self, uint32_t volume)
+void SmackMovie::SmackVideo_SetVolume(uint32_t volume)
 {
+    struct SmackMovie * self = this;
     AM_TRACE(0x46beb0);
 
     if (g_6a99a8 != 0) {
@@ -188,9 +191,9 @@ AM_THISCALL void SmackVideo_SetVolume(struct SmackMovie *self, uint32_t volume)
 }
 
 /* 0x46bf50 */
-AM_THISCALL uint32_t Smack_ApplyPaletteToSurface(struct SmackMovie *arg_1,
-                               struct Obj46bf50Source *arg_2)
+uint32_t SmackMovie::Smack_ApplyPaletteToSurface(struct Obj46bf50Source *arg_2)
 {
+    struct SmackMovie * arg_1 = this;
     AM_TRACE(0x46bf50);
 
     const uint8_t *src = arg_1->movie_handle->frame_bytes;
@@ -224,38 +227,40 @@ AM_THISCALL uint32_t Smack_ApplyPaletteToSurface(struct SmackMovie *arg_1,
 }
 
 /* 0x46bfc0 */
-AM_THISCALL uint32_t Smack_WaitAndStep(struct SmackMovie *self)
+uint32_t SmackMovie::Smack_WaitAndStep(void)
 {
+    struct SmackMovie * self = this;
     AM_TRACE(0x46bfc0);
 
     if (self->playing != 0) {
         if (imp_SmackWait(self->movie_handle) == 0) {
-            Smack_ProcessFrame(self, (uint32_t)(uintptr_t)g_primarySurface);
+            ((struct SmackMovie *)(self))->Smack_ProcessFrame((uint32_t)(uintptr_t)g_primarySurface);
         }
     }
     return 1;
 }
 
 /* 0x46bff0 */
-AM_THISCALL void Smack_ProcessFrame(struct SmackMovie *self, uint32_t dst_surface)
+void SmackMovie::Smack_ProcessFrame(uint32_t dst_surface)
 {
+    struct SmackMovie * self = this;
     AM_TRACE(0x46bff0);
     DDSURFACEDESC ddsd;
     HWND main_hwnd;
     IDirectDrawSurface *surface = (IDirectDrawSurface *)(uintptr_t)dst_surface;
 
-    main_hwnd = (HWND)(uintptr_t)CMainFrame_GetWindowHandle((int32_t)(uintptr_t)g_main_wnd);
+    main_hwnd = (HWND)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)g_main_wnd))->CMainFrame_GetWindowHandle();
     if (imp_GetFocus() != main_hwnd)
         return;
 
     if (self->movie_handle->field_0x068 != 0 && self->surface_type == 0) {
-        Smack_ApplyPaletteToSurface(self, (struct Obj46bf50Source *)(surface));
+        ((struct SmackMovie *)(self))->Smack_ApplyPaletteToSurface((struct Obj46bf50Source *)(surface));
         if (IDirectDrawSurface_Lock(self->dd_surface, NULL, &ddsd, DDLOCK_WAIT, NULL)
                 == DDERR_SURFACELOST) {
             if (IDirectDrawSurface_Restore(self->dd_surface) != 0)
                 return;
             IDirectDrawSurface_SetPalette(self->dd_surface, g_4e2db4_ddpalette);
-            Smack_ApplyPaletteToSurface(self, (struct Obj46bf50Source *)(surface));
+            ((struct SmackMovie *)(self))->Smack_ApplyPaletteToSurface((struct Obj46bf50Source *)(surface));
         }
     }
 
@@ -271,7 +276,7 @@ AM_THISCALL void Smack_ProcessFrame(struct SmackMovie *self, uint32_t dst_surfac
                       ddsd.lpSurface, self->surface_type);
     imp_SmackDoFrame(self->movie_handle);
     IDirectDrawSurface_Unlock(self->dd_surface, NULL);
-    Smack_BlitFrameCentered(self, surface);
+    ((struct SmackMovie *)(self))->Smack_BlitFrameCentered(surface);
 
     if (self->movie_handle->frame_index == self->movie_handle->last_frame - 1) {
         self->playing = 0;
@@ -282,8 +287,9 @@ AM_THISCALL void Smack_ProcessFrame(struct SmackMovie *self, uint32_t dst_surfac
 }
 
 /* 0x46c130 */
-AM_THISCALL void Smack_BlitFrameCentered(struct SmackMovie *self, IDirectDrawSurface *dst_surface)
+void SmackMovie::Smack_BlitFrameCentered(struct IDirectDrawSurface *dst_surface)
 {
+    struct SmackMovie * self = this;
     struct Smack *smack;
     uint32_t left;
     uint32_t top;
@@ -320,7 +326,7 @@ AM_THISCALL void Smack_BlitFrameCentered(struct SmackMovie *self, IDirectDrawSur
 }
 
 /* 0x46c200 */
-AM_STDCALL uint32_t TimeSetEventCallback_46c200(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_STDCALL TimeSetEventCallback_46c200(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
     AM_TRACE(0x46c200);
     uint32_t *ptr = (uint32_t *)g_6a69a0;
@@ -338,8 +344,9 @@ uint32_t wrap_PostMessageA_46c220(void)
 }
 
 /* 0x46c240 */
-AM_THISCALL uint32_t SetG6a69a0FromEcx_46c240(uint32_t arg_1)
+uint32_t ObjUntyped::SetG6a69a0FromEcx_46c240(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x46c240);
     g_6a69a0 = arg_1;
     return 0;

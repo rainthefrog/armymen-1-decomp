@@ -14,8 +14,9 @@
 #include "hybrid/136_misc_46b2e0.h"
 
 /* 0x46b2e0 */
-AM_THISCALL uint32_t fn_46b2e0(int32_t arg_1)
+uint32_t ObjUntyped::fn_46b2e0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b2e0);
     void *ptr;
     if (arg_1 == -1) {
@@ -27,8 +28,9 @@ AM_THISCALL uint32_t fn_46b2e0(int32_t arg_1)
 }
 
 /* 0x46b300 */
-AM_THISCALL uint32_t fn_46b300(int32_t arg_1)
+uint32_t ObjUntyped::fn_46b300(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b300);
     void *ptr;
     if (arg_1 == -1) {
@@ -40,8 +42,9 @@ AM_THISCALL uint32_t fn_46b300(int32_t arg_1)
 }
 
 /* 0x46b320 */
-AM_THISCALL uint32_t fn_46b320(int32_t arg_1)
+uint32_t ObjUntyped::fn_46b320(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b320);
     void *ptr;
     if (arg_1 == -1) {
@@ -53,8 +56,9 @@ AM_THISCALL uint32_t fn_46b320(int32_t arg_1)
 }
 
 /* 0x46b340 */
-AM_THISCALL uint32_t fn_46b340(int32_t arg_1)
+uint32_t ObjUntyped::fn_46b340(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b340);
     void *ptr;
     if (arg_1 == -1) {
@@ -66,8 +70,9 @@ AM_THISCALL uint32_t fn_46b340(int32_t arg_1)
 }
 
 /* 0x46b360 */
-AM_THISCALL uint32_t fn_46b360(int32_t arg_1)
+uint32_t ObjUntyped::fn_46b360(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b360);
     void *ptr;
     if (arg_1 == -1) {
@@ -79,8 +84,9 @@ AM_THISCALL uint32_t fn_46b360(int32_t arg_1)
 }
 
 /* 0x46b380 */
-AM_THISCALL uint32_t fn_46b380(int32_t arg_1)
+uint32_t ObjUntyped::fn_46b380(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b380);
     void *ptr;
     if (arg_1 == -1) {
@@ -92,8 +98,9 @@ AM_THISCALL uint32_t fn_46b380(int32_t arg_1)
 }
 
 /* 0x46b3a0 */
-AM_THISCALL uint32_t fn_46b3a0(int32_t arg_1)
+uint32_t ObjUntyped::fn_46b3a0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b3a0);
     void *ptr;
     if (arg_1 == -1) {
@@ -105,8 +112,9 @@ AM_THISCALL uint32_t fn_46b3a0(int32_t arg_1)
 }
 
 /* 0x46b3c0 */
-AM_THISCALL uint32_t fn_46b3c0(int32_t arg_1)
+uint32_t ObjUntyped::fn_46b3c0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x46b3c0);
     void *target;
     if (arg_1 == -1) {
@@ -118,7 +126,7 @@ AM_THISCALL uint32_t fn_46b3c0(int32_t arg_1)
 }
 
 /* 0x46b3e0 */
-AM_FASTCALL uint32_t CheckNewPlayer(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL CheckNewPlayer(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x46b3e0);
     const char *name = g_playerNames[arg_1];
@@ -130,8 +138,9 @@ AM_FASTCALL uint32_t CheckNewPlayer(int32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x46b470 */
-AM_THISCALL int32_t Table6a63e8_ContainsStringIgnoreCase(uint32_t arg_1)
+int32_t ObjUntyped::Table6a63e8_ContainsStringIgnoreCase(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x46b470);
     int32_t edi = 0;
     char *esi = (char *)a_6a63e8;
@@ -151,8 +160,9 @@ AM_THISCALL int32_t Table6a63e8_ContainsStringIgnoreCase(uint32_t arg_1)
 }
 
 /* 0x46b4b0 */
-AM_THISCALL uint32_t Table6a63e8_ClearEntryMatchingString(void *arg_1)
+uint32_t ObjUntyped::Table6a63e8_ClearEntryMatchingString(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x46b4b0);
 
     uint32_t loc_0;

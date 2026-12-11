@@ -12,7 +12,7 @@
 #include "hybrid/026_geom.h"
 
 /* 0x415e80 */
-AM_STDCALL uint32_t Geom_CrossProductSignNonNegative(uint32_t a1, uint32_t a2, uint32_t a3)
+uint32_t AM_STDCALL Geom_CrossProductSignNonNegative(uint32_t a1, uint32_t a2, uint32_t a3)
 {
     AM_TRACE(0x415e80);
 
@@ -34,7 +34,7 @@ AM_STDCALL uint32_t Geom_CrossProductSignNonNegative(uint32_t a1, uint32_t a2, u
 }
 
 /* 0x415ed0 */
-AM_STDCALL uint32_t Geom_IsPointInConvexQuad(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_STDCALL Geom_IsPointInConvexQuad(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
     AM_TRACE(0x415ed0);
     uint32_t eax;

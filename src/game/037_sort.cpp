@@ -29,8 +29,9 @@ uint32_t Tables4fe600_4fe708_Clear(void)
 }
 
 /* 0x421460 */
-AM_THISCALL uint32_t Next_421460(void *arg_1)
+uint32_t ObjUntyped::Next_421460(void)
 {
+    void * arg_1 = (void *)this;
     uintptr_t address = (uintptr_t)arg_1;
     uintptr_t end;
     struct AiKeyEntry *entry;
@@ -61,7 +62,7 @@ AM_THISCALL uint32_t Next_421460(void *arg_1)
 }
 
 /* 0x4214d0 */
-AM_FASTCALL struct AiKeyEntry *Tables4ff2c4_4feaf8_FindRecordByKey(int32_t key_part1, int32_t key_part2, int32_t key_part3)
+struct AiKeyEntry * AM_FASTCALL Tables4ff2c4_4feaf8_FindRecordByKey(int32_t key_part1, int32_t key_part2, int32_t key_part3)
 {
     int32_t key1;
     int32_t key2;
@@ -113,7 +114,7 @@ AM_FASTCALL struct AiKeyEntry *Tables4ff2c4_4feaf8_FindRecordByKey(int32_t key_p
 }
 
 /* 0x4215a0 */
-AM_FASTCALL uint32_t Struct20_Swap(void * a, void * b)
+uint32_t AM_FASTCALL Struct20_Swap(void *a, void *b)
 {
     AM_TRACE(0x4215a0);
     uint32_t local_buf[5];
@@ -271,8 +272,9 @@ uint32_t Tables4ff2c4_4feaf4_SortAndFindRecords(void)
 }
 
 /* 0x4217b0 */
-AM_THISCALL uint32_t Ai_LoadDefault(uint32_t this)
+uint32_t ObjUntyped::Ai_LoadDefault(void)
 {
+    uint32_t self_ = (uint32_t)this;
     const char *src;
     char *dst;
     uint32_t len;
@@ -309,7 +311,7 @@ AM_THISCALL uint32_t Ai_LoadDefault(uint32_t this)
         g_aiResourceData = result;
         Ai_ReadLinesAndDispatchTokenHandlers();
     } else {
-        DriveManager_ChdirDotThenPath((int32_t)this);
+        ((struct ObjUntyped *)((int32_t)self_))->DriveManager_ChdirDotThenPath();
         result = (uint32_t)(uintptr_t)lib_fopen((uint32_t)(uintptr_t)g_4bd2a0_name,
                                                 (uint32_t)(uintptr_t)s_4b03d0);
         g_4fe5f8 = result;
@@ -332,8 +334,9 @@ cleanup:
 }
 
 /* 0x4218a0 */
-AM_THISCALL void Ai_LoadResource(const char *name)
+void ObjUntyped::Ai_LoadResource(void)
 {
+    const char * name = (const char *)this;
     AM_TRACE(0x4218a0);
     char saved[252];
     if (g_4fe70c != 0)

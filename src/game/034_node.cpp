@@ -25,7 +25,7 @@ uint32_t StaticInit_420700(void)
 uint32_t InitFromCwd_ARMYMEN_420710(void)
 {
     AM_TRACE(0x420710);
-    return (uint32_t)Obj420740_InitFromCwd((struct DriveManager *)a_4fe4a0, (const char *)s_4b31bc);
+    return (uint32_t)((struct DriveManager *)((struct DriveManager *)a_4fe4a0))->Obj420740_InitFromCwd((const char *)s_4b31bc);
 }
 
 /* 0x420720 */
@@ -39,22 +39,23 @@ int RegisterAtExit_420720(void)
 uint32_t AtExit_DestroyObj4fe4a0_420730(void)
 {
     AM_TRACE(0x420730);
-    return Obj420820_DestroyNodesAndCStrings(a_4fe4a0);
+    return ((struct DriveManager *)(a_4fe4a0))->Obj420820_DestroyNodesAndCStrings();
 }
 
 /* 0x420740 */
-AM_THISCALL struct DriveManager *Obj420740_InitFromCwd(struct DriveManager *self, const char *target)
+struct DriveManager * DriveManager::Obj420740_InitFromCwd(const char *target)
 {
+    struct DriveManager * self = this;
     char cwd[0x104];
 
     AM_TRACE(0x420740);
-    CString_Construct(&self->current_drive);
-    CString_Construct(&self->cwd);
-    CString_Construct(&self->volume_label);
-    CString_AssignSz(&self->volume_label, target);
-    DriveManager_FindCdromByVolumeLabel(self, self->volume_label.data);
+    ((struct ObjUntyped *)(&self->current_drive))->CString_Construct();
+    ((struct ObjUntyped *)(&self->cwd))->CString_Construct();
+    ((struct ObjUntyped *)(&self->volume_label))->CString_Construct();
+    ((struct ObjUntyped *)(&self->volume_label))->CString_AssignSz(target);
+    ((struct DriveManager *)(self))->DriveManager_FindCdromByVolumeLabel(self->volume_label.data);
     lib_getcwd((uint32_t)(uintptr_t)cwd, 0x104U);
-    CString_AssignSz(&self->cwd, cwd);
+    ((struct ObjUntyped *)(&self->cwd))->CString_AssignSz(cwd);
     self->drive_list_tail = NULL;
     self->drive_list_head = NULL;
     if (lib_strnicmp(self->current_drive.data, cwd, 3) == 0) {
@@ -64,47 +65,49 @@ AM_THISCALL struct DriveManager *Obj420740_InitFromCwd(struct DriveManager *self
 }
 
 /* 0x420820 */
-AM_THISCALL uint32_t Obj420820_DestroyNodesAndCStrings(struct DriveManager *this)
+uint32_t DriveManager::Obj420820_DestroyNodesAndCStrings(void)
 {
+    struct DriveManager * self_ = this;
     AM_TRACE(0x420820);
-    struct DriveNode *node = this->drive_list_head;
+    struct DriveNode *node = self_->drive_list_head;
     struct DriveNode *next;
 
     while (node != NULL) {
         next = node->next;
-        CString_Destruct(&node->root_dir);
-        CString_Destruct(&node->volume_path);
+        ((struct ObjUntyped *)(&node->root_dir))->CString_Destruct();
+        ((struct ObjUntyped *)(&node->volume_path))->CString_Destruct();
         lib_operator_delete((uint32_t)(uintptr_t)node);
         node = next;
     }
-    CString_Destruct(&this->volume_label);
-    CString_Destruct(&this->cwd);
-    CString_Destruct(&this->current_drive);
+    ((struct ObjUntyped *)(&self_->volume_label))->CString_Destruct();
+    ((struct ObjUntyped *)(&self_->cwd))->CString_Destruct();
+    ((struct ObjUntyped *)(&self_->current_drive))->CString_Destruct();
     return 0;
 }
 
 /* 0x4208c0 */
-AM_THISCALL uint32_t StrList_FindOrAppendNode(struct DriveManager *self, uint32_t a2)
+uint32_t DriveManager::StrList_FindOrAppendNode(uint32_t a2)
 {
+    struct DriveManager * self = this;
     struct DriveNode *found;
     struct DriveNode *node;
     struct DriveNode *tail;
 
     AM_TRACE(0x4208c0);
-    found = (struct DriveNode *)(uintptr_t)StrList_FindNodeByString((int32_t)(uintptr_t)self, (const char *)(a2));
+    found = (struct DriveNode *)(uintptr_t)((struct DriveManager *)((int32_t)(uintptr_t)self))->StrList_FindNodeByString((const char *)(a2));
     if (found != NULL) {
         return (uint32_t)(uintptr_t)found->root_dir.data;
     }
 
     node = (struct DriveNode *)(uintptr_t)lib_operator_new(0x18);
     if (node != NULL) {
-        CString_Construct(&node->volume_path);
-        CString_Construct(&node->root_dir);
+        ((struct ObjUntyped *)(&node->volume_path))->CString_Construct();
+        ((struct ObjUntyped *)(&node->root_dir))->CString_Construct();
     }
-    CString_AssignSz(&node->volume_path, (const char *)(uintptr_t)a2);
+    ((struct ObjUntyped *)(&node->volume_path))->CString_AssignSz((const char *)(uintptr_t)a2);
     Path_NormalizeSlashesAndEnsureTrailingSlash(&node->volume_path);
     node->volume_path_length = CString_Header(&node->volume_path)->nDataLength;
-    StrListNode_FindFileMatch((int32_t)(uintptr_t)self, (struct DriveNode *)((uint32_t)(uintptr_t)node));
+    ((struct DriveManager *)((int32_t)(uintptr_t)self))->StrListNode_FindFileMatch((struct DriveNode *)((uint32_t)(uintptr_t)node));
 
     tail = self->drive_list_tail;
     if (tail != NULL) {
@@ -120,11 +123,12 @@ AM_THISCALL uint32_t StrList_FindOrAppendNode(struct DriveManager *self, uint32_
 }
 
 /* 0x4209a0 */
-AM_THISCALL uint32_t StrList_RemoveByString(struct DriveManager *self, const char *path)
+uint32_t DriveManager::StrList_RemoveByString(const char *path)
 {
+    struct DriveManager * self = this;
     AM_TRACE(0x4209a0);
 
-    struct DriveNode *node = StrList_FindNodeByString(self, path);
+    struct DriveNode *node = ((struct DriveManager *)(self))->StrList_FindNodeByString(path);
 
     if (node == NULL) {
         return 0;
@@ -146,26 +150,28 @@ AM_THISCALL uint32_t StrList_RemoveByString(struct DriveManager *self, const cha
         node->next->prev_node = node->prev_node;
     }
 
-    StrListNode_DestroyStrings(node);
+    ((struct DriveNode *)(node))->StrListNode_DestroyStrings();
     lib_operator_delete((uint32_t)node);
 
     return 1;
 }
 
 /* 0x420a00 */
-AM_THISCALL void StrListNode_DestroyStrings(struct DriveNode *self)
+void DriveNode::StrListNode_DestroyStrings(void)
 {
+    struct DriveNode * self = this;
     AM_TRACE(0x420a00);
-    CString_Destruct(&self->root_dir);
-    CString_Destruct(&self->volume_path);
+    ((struct ObjUntyped *)(&self->root_dir))->CString_Destruct();
+    ((struct ObjUntyped *)(&self->volume_path))->CString_Destruct();
 }
 
 /* 0x420a50 */
-AM_THISCALL uint32_t fn_420a50(int32_t arg_1)
+uint32_t ObjUntyped::fn_420a50(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x420a50);
-    struct NetConnection *this = (struct NetConnection *)arg_1;
-    void **ptr = (void ** )(this->field_0x010);
+    struct NetConnection *self_ = (struct NetConnection *)arg_1;
+    void **ptr = (void ** )(self_->field_0x010);
     while (ptr != 0) {
         ptr = *(void ***)ptr;
     }
@@ -173,8 +179,9 @@ AM_THISCALL uint32_t fn_420a50(int32_t arg_1)
 }
 
 /* 0x420a60 */
-AM_THISCALL uint32_t DriveManager_FindCdromByVolumeLabel(struct DriveManager *self, char *target)
+uint32_t DriveManager::DriveManager_FindCdromByVolumeLabel(char *target)
 {
+    struct DriveManager * self = this;
     char *volume_name;
     char *drive_strings;
     char *drive_strings_alloc;
@@ -206,7 +213,7 @@ AM_THISCALL uint32_t DriveManager_FindCdromByVolumeLabel(struct DriveManager *se
         }
 
         if (status == 0U)
-            CString_AssignSz(&self->current_drive, drive_strings);
+            ((struct ObjUntyped *)(&self->current_drive))->CString_AssignSz(drive_strings);
 
         do {
             ++drive_strings;
@@ -221,12 +228,13 @@ AM_THISCALL uint32_t DriveManager_FindCdromByVolumeLabel(struct DriveManager *se
 }
 
 /* 0x420b50 */
-AM_THISCALL int32_t DriveManager_420b50(struct DriveManager *self, uint32_t a2)
+int32_t DriveManager::DriveManager_420b50(uint32_t a2)
 {
+    struct DriveManager * self = this;
     int32_t result;
 
     AM_TRACE(0x420b50);
-    result = (int32_t)StrList_FindOrAppendNode((int32_t)(uintptr_t)self, a2);
+    result = (int32_t)((struct DriveManager *)((int32_t)(uintptr_t)self))->StrList_FindOrAppendNode(a2);
     self->current_path = result;
     if (result != 0) {
         lib_chdir((char *)(uintptr_t)result);
@@ -235,25 +243,27 @@ AM_THISCALL int32_t DriveManager_420b50(struct DriveManager *self, uint32_t a2)
 }
 
 /* 0x420b80 */
-AM_THISCALL uint32_t fn_420b80(struct DriveManager *this, uint32_t a2)
+uint32_t DriveManager::fn_420b80(uint32_t a2)
 {
+    struct DriveManager * self_ = this;
     AM_TRACE(0x420b80);
 
-    DriveManager_420b50(this, (uint32_t)a_4b31c4);
-    return DriveManager_420b50(this, a2);
+    ((struct DriveManager *)(self_))->DriveManager_420b50((uint32_t)a_4b31c4);
+    return ((struct DriveManager *)(self_))->DriveManager_420b50(a2);
 }
 
 /* 0x420ba0 */
-AM_THISCALL struct DriveNode *StrList_FindNodeByString(struct DriveManager *self, const char *path)
+struct DriveNode * DriveManager::StrList_FindNodeByString(const char *path)
 {
+    struct DriveManager * self = this;
     struct CString local_str;
     struct DriveNode *cur;
     int32_t len;
 
     AM_TRACE(0x420ba0);
     cur = self->drive_list_head;
-    CString_Construct(&local_str);
-    CString_AssignSz(&local_str, path);
+    ((struct ObjUntyped *)(&local_str))->CString_Construct();
+    ((struct ObjUntyped *)(&local_str))->CString_AssignSz(path);
     Path_NormalizeSlashesAndEnsureTrailingSlash(&local_str);
     len = CString_Header(&local_str)->nDataLength;
     while (cur != NULL) {
@@ -263,29 +273,31 @@ AM_THISCALL struct DriveNode *StrList_FindNodeByString(struct DriveManager *self
         }
         cur = cur->next;
     }
-    CString_Destruct(&local_str);
+    ((struct ObjUntyped *)(&local_str))->CString_Destruct();
     return cur;
 }
 
 /* 0x420c40 */
-AM_THISCALL uint32_t StrListNode_FindFileMatch(struct DriveManager *self, struct DriveNode *search)
+uint32_t DriveManager::StrListNode_FindFileMatch(struct DriveNode *search)
 {
+    struct DriveManager * self = this;
     AM_TRACE(0x420c40);
     if (self->skip_cwd_search == 0) {
-        if (File_FindFirstMatch(self, &self->cwd, search) != 0) {
+        if (((struct DriveManager *)(self))->File_FindFirstMatch(&self->cwd, search) != 0) {
             return 1;
         }
     }
-    if (File_FindFirstMatch(self, &self->current_drive, search) != 0) {
+    if (((struct DriveManager *)(self))->File_FindFirstMatch(&self->current_drive, search) != 0) {
         return 1;
     }
-    CString_SetAt(&search->root_dir, 0, 0);
+    ((struct ObjUntyped *)(&search->root_dir))->CString_SetAt(0, 0);
     return 0;
 }
 
 /* 0x420ca0 */
-AM_THISCALL uint32_t File_FindFirstMatch(struct DriveManager *self, CString *directory, struct DriveNode *search)
+uint32_t DriveManager::File_FindFirstMatch(CString *directory, struct DriveNode *search)
 {
+    struct DriveManager * self = this;
     AM_TRACE(0x420ca0);
     struct CFileFind finder;
     char pattern[MAX_PATH];
@@ -295,10 +307,10 @@ AM_THISCALL uint32_t File_FindFirstMatch(struct DriveManager *self, CString *dir
     uint32_t found;
 
     (void)self;
-    lib_CFileFind_CFileFind(&finder);
+    ((struct CFileFind *)(&finder))->lib_CFileFind_CFileFind();
     lib_makepath(pattern, NULL, directory->data, search->volume_path.data, NULL);
     lib_fullpath(full_path, pattern, (char *)(sizeof(full_path)));
-    CString_AssignSz(&search->root_dir, full_path);
+    ((struct ObjUntyped *)(&search->root_dir))->CString_AssignSz(full_path);
     Path_NormalizeSlashesAndEnsureTrailingSlash(&search->root_dir);
     search->root_directory_length = CString_Header(&search->root_dir)->nDataLength;
 
@@ -309,33 +321,34 @@ AM_THISCALL uint32_t File_FindFirstMatch(struct DriveManager *self, CString *dir
     while ((*dest++ = *source++) != '\0')
         ;
 
-    found = lib_CFileFind_FindFile(&finder, pattern, 0) &&
-            lib_CFileFind_FindNextFile(&finder);
-    CFileFind_Destruct(&finder);
+    found = ((struct ObjUntyped *)(&finder))->lib_CFileFind_FindFile(pattern, 0) &&
+            ((struct ObjUntyped *)(&finder))->lib_CFileFind_FindNextFile();
+    ((struct CFileFind *)(&finder))->fn_46dd00();
     return found;
 }
 
 /* 0x420df0 */
-AM_STDCALL void Path_NormalizeSlashesAndEnsureTrailingSlash(CString *path)
+void AM_STDCALL Path_NormalizeSlashesAndEnsureTrailingSlash(CString *path)
 {
     AM_TRACE(0x420df0);
     int len = CString_Header(path)->nDataLength;
     for (int i = 0; i < len; i++)
         if (path->data[i] == '\\')
-            CString_SetAt(path, i, '/');
+            ((struct ObjUntyped *)(path))->CString_SetAt(i, '/');
     if (path->data[len - 1] != '/')
-        CString_AppendSz(path, (const char *)0x4b31cc);
+        ((struct ObjUntyped *)(path))->CString_AppendSz((const char *)0x4b31cc);
 }
 
 /* 0x420e40 */
-AM_THISCALL uint32_t DriveManager_ChdirDotThenPath(int32_t arg_1)
+uint32_t ObjUntyped::DriveManager_ChdirDotThenPath(void)
 {
+    int32_t arg_1 = (int32_t)this;
     uint32_t result;
 
     AM_TRACE(0x420e40);
-    result = (uint32_t)DriveManager_420b50((int32_t)(uintptr_t)a_4fe4a0, (uint32_t)(uintptr_t)a_4b31c4);
+    result = (uint32_t)((struct DriveManager *)((int32_t)(uintptr_t)a_4fe4a0))->DriveManager_420b50((uint32_t)(uintptr_t)a_4b31c4);
     if (arg_1 != 0) {
-        result = (uint32_t)DriveManager_420b50((int32_t)(uintptr_t)a_4fe4a0, (uint32_t)arg_1);
+        result = (uint32_t)((struct DriveManager *)((int32_t)(uintptr_t)a_4fe4a0))->DriveManager_420b50((uint32_t)arg_1);
     }
     return result;
 }

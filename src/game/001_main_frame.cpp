@@ -12,28 +12,29 @@
 #include "hybrid/001_main_frame.h"
 
 /* 0x401700 */
-AM_STDCALL uint32_t CMainFrame_401700(uint32_t arg_1)
+uint32_t AM_STDCALL CMainFrame_401700(uint32_t arg_1)
 {
     AM_TRACE(0x401700);
     return 4;
 }
 
 /* 0x401710 */
-AM_STDCALL uint32_t Mem_OperatorDeleteStdcall(uint32_t arg_1)
+uint32_t AM_STDCALL Mem_OperatorDeleteStdcall(uint32_t arg_1)
 {
     AM_TRACE(0x401710);
     return lib_operator_delete(arg_1);
 }
 
 /* 0x401720 */
-AM_THISCALL void CMainFrame_401720(struct CMainFrame *this)
+void CMainFrame::CMainFrame_401720(void)
 {
+    struct CMainFrame * self_ = this;
     AM_TRACE(0x401720);
-    (void)this;
+    (void)self_;
 }
 
 /* 0x401730 */
-AM_STDCALL uint32_t CMainFrame_401730(uint32_t arg_1)
+uint32_t AM_STDCALL CMainFrame_401730(uint32_t arg_1)
 {
     AM_TRACE(0x401730);
     return 0x4;

@@ -25,7 +25,7 @@ void Game_StaticInit(void)
 void Game_ConstructStatic(void)
 {
     AM_TRACE(0x423a30);
-    Game_Construct(g_game_instance);
+    ((struct Game *)(g_game_instance))->Game_Construct();
 }
 
 /* 0x423a40 */
@@ -39,17 +39,18 @@ void Game_RegisterStaticDestructor(void)
 void Game_DestroyStatic(void)
 {
     AM_TRACE(0x423a50);
-    Game_Destruct(g_game_instance);
+    ((struct Game *)(g_game_instance))->Game_Destruct();
 }
 
 /* 0x423a60 */
-AM_THISCALL struct Game *Game_Construct(struct Game *game)
+struct Game * Game::Game_Construct(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423a60);
-    CString_Construct(&game->map_name);
-    CString_Construct(&game->string_5c);
+    ((struct ObjUntyped *)(&game->map_name))->CString_Construct();
+    ((struct ObjUntyped *)(&game->string_5c))->CString_Construct();
     game->prev_state = 0;
-    Game_SetState(game, GAME_INIT_STATE);
+    ((struct Game *)(game))->Game_SetState(GAME_INIT_STATE);
     game->music_enabled = 1;
     game->voice_enabled = 1;
     game->sfx_enabled = 1;
@@ -60,7 +61,7 @@ AM_THISCALL struct Game *Game_Construct(struct Game *game)
     game->field_0x018 = 0;
     game->boot_camp_active = 0;
     game->has_capture_game_entry = 0;
-    CString_AssignSz(&game->map_name, s_4b414c);
+    ((struct ObjUntyped *)(&game->map_name))->CString_AssignSz(s_4b414c);
     game->net_role = 0;
     game->record_id = 0;
     game->sub_record_id = 0;
@@ -71,8 +72,9 @@ AM_THISCALL struct Game *Game_Construct(struct Game *game)
 }
 
 /* 0x423b60 */
-AM_THISCALL void Game_ToggleField24(struct Game *game)
+void Game::Game_ToggleField24(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423b60);
     game->music_enabled ^= 1;
     if (game->music_enabled == 0)
@@ -82,8 +84,9 @@ AM_THISCALL void Game_ToggleField24(struct Game *game)
 }
 
 /* 0x423b80 */
-AM_THISCALL void Game_ToggleField28(struct Game *game)
+void Game::Game_ToggleField28(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423b80);
     game->voice_enabled ^= 1;
     if (game->voice_enabled == 0)
@@ -93,8 +96,9 @@ AM_THISCALL void Game_ToggleField28(struct Game *game)
 }
 
 /* 0x423ba0 */
-AM_THISCALL uint32_t Game_ToggleMute_423ba0(struct Game *game)
+uint32_t Game::Game_ToggleMute_423ba0(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423ba0);
     game->sfx_enabled ^= 1;
     if (game->sfx_enabled == 0) {
@@ -106,60 +110,67 @@ AM_THISCALL uint32_t Game_ToggleMute_423ba0(struct Game *game)
 }
 
 /* 0x423bc0 */
-AM_THISCALL uint32_t Game_SetFlags(struct Game *game, uint32_t bits)
+uint32_t Game::Game_SetFlags(uint32_t bits)
 {
+    struct Game * game = this;
     AM_TRACE(0x423bc0);
     game->flags |= bits;
     return game->flags;
 }
 
 /* 0x423be0 */
-AM_THISCALL uint32_t Game_ClearFlags(struct Game *game, uint32_t bits)
+uint32_t Game::Game_ClearFlags(uint32_t bits)
 {
+    struct Game * game = this;
     AM_TRACE(0x423be0);
     game->flags &= ~bits;
     return game->flags;
 }
 
 /* 0x423c00 */
-AM_THISCALL uint32_t Game_GetFlags(struct Game *game)
+uint32_t Game::Game_GetFlags(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423c00);
     return game->flags;
 }
 
 /* 0x423c10 */
-AM_THISCALL void GameState_RunHandler(struct Game *game)
+void Game::GameState_RunHandler(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423c10);
     if (game->frame_handler == NULL)
         return;
-    void *wnd = CMainFrame_GetWindowHandle(g_main_wnd);
+    void * wnd = (void *)((struct ObjUntyped *)(g_main_wnd))->CMainFrame_GetWindowHandle();
     if ((void *)imp_GetFocus() == wnd)
         game->frame_handler();
 }
 
 /* 0x423c40 */
-AM_THISCALL void Game_CallHandler14(struct Game *game)
+void Game::Game_CallHandler14(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423c40);
     if (game->handler_14 != NULL)
-        game->handler_14(game);
+        (((struct Game *)(game))->*(game->handler_14))();
 }
 
 /* 0x423c50 */
-AM_THISCALL void Game_TickCountdown(struct Game *game)
+void Game::Game_TickCountdown(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423c50);
     if (game->countdown_ms != 0)
         game->countdown_ms -= (int)game->frame_delta_ms;
 }
 
 /* 0x423c60 */
-AM_THISCALL void Game_SetState(struct Game *game, int state)
+void Game::Game_SetState(int state)
 {
+    struct Game * game = this;
     AM_TRACE(0x423c60);
-    Game_SetFlags(game, GAME_FLAG_SETSTATE_RUNNING);
+    ((struct Game *)(game))->Game_SetFlags(GAME_FLAG_SETSTATE_RUNNING);
     game->prev_state = game->state;
     game->state = state;
     if (state >= GAME_STATE_COUNT)
@@ -183,25 +194,27 @@ AM_THISCALL void Game_SetState(struct Game *game, int state)
     }
     if (cur->enter != NULL)
         cur->enter(game->prev_state);
-    Game_ClearFlags(g_game, GAME_FLAG_SETSTATE_RUNNING);
+    ((struct Game *)(g_game))->Game_ClearFlags(GAME_FLAG_SETSTATE_RUNNING);
 }
 
 /* 0x423d00 */
-AM_THISCALL int Game_GetState(struct Game *game)
+int Game::Game_GetState(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423d00);
     return game->state;
 }
 
 /* 0x423d10 */
-AM_THISCALL int Game_GetPrevState(struct Game *game)
+int Game::Game_GetPrevState(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423d10);
     return game->prev_state;
 }
 
 /* 0x423d20 */
-AM_FASTCALL const char *GameState_Name(int state)
+const char * AM_FASTCALL GameState_Name(int state)
 {
     AM_TRACE(0x423d20);
     return g_game_state_names[state];
@@ -232,9 +245,9 @@ static void enter_sub_state(int sub_state)
 {
     switch ((unsigned)sub_state) {
     case PLAY_SUB_STATE:
-        SetSubState_420610(0);
+        ((struct ObjUntyped *)(0))->SetSubState_420610();
         Input_ReadJoystickState_4fe178();
-        CMainFrame_fn_4088e0(g_main_wnd, g_data_4d0090);
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(g_data_4d0090);
         g_key_bindings = g_key_bindings_4d0c98;
         g_key_bindings_saved = NULL;
         g_4b8a88 = 0;
@@ -246,15 +259,15 @@ static void enter_sub_state(int sub_state)
             PlaySubState_DispatchStartupEvent_424930();
             if (g_game->net_role == 0) {
                 uint16_t value = Rec4fe4c0_GetEntryWord6ByGameStateKeys();
-                Army_GetObj4490d0(0)->field_0x298 = value;
+                ((struct ObjUntyped *)(0))->Army_GetObj4490d0()->field_0x298 = value;
             }
         }
-        Obj4b4188_ResetTimers_4271e0(g_obj_4b4188);
+        ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_ResetTimers_4271e0();
         break;
     case PLAY_SETUP_SUB_STATE:
-        SetSubState_420610(0);
+        ((struct ObjUntyped *)(0))->SetSubState_420610();
         g_4e2e10 = 4;
-        CMainFrame_fn_4088e0(g_main_wnd, g_data_4d00b8);
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(g_data_4d00b8);
         g_key_bindings = g_key_bindings_4d0c88;
         g_key_bindings_saved = NULL;
         Set_g_6a547c_Zero_4611e0();
@@ -271,8 +284,9 @@ static void enter_sub_state(int sub_state)
 }
 
 /* 0x423d30 */
-AM_THISCALL void GameState_SetSubState(struct Game *game, int sub_state)
+void Game::GameState_SetSubState(int sub_state)
 {
+    struct Game * game = this;
     AM_TRACE(0x423d30);
     leave_sub_state(game->sub_state);
     enter_sub_state(sub_state);
@@ -281,38 +295,42 @@ AM_THISCALL void GameState_SetSubState(struct Game *game, int sub_state)
 }
 
 /* 0x423ed0 */
-AM_THISCALL int GameState_GetSubState(struct Game *game)
+int Game::GameState_GetSubState(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423ed0);
     return game->sub_state;
 }
 
 /* 0x423ee0 */
-AM_THISCALL int GameState_GetPrevSubState(struct Game *game)
+int Game::GameState_GetPrevSubState(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423ee0);
     return game->prev_sub_state;
 }
 
 /* 0x423ef0 */
-AM_FASTCALL const char *GameState_SubStateName(int sub_state)
+const char * AM_FASTCALL GameState_SubStateName(int sub_state)
 {
     AM_TRACE(0x423ef0);
     return g_sub_state_names[sub_state];
 }
 
 /* 0x423f00 */
-AM_THISCALL intptr_t Game_CallHandler0c(struct Game *game)
+intptr_t Game::Game_CallHandler0c(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423f00);
     if (game->handler_0c != NULL)
-        return game->handler_0c(game);
+        return (((struct Game *)(game))->*(game->handler_0c))();
     return (intptr_t)game;
 }
 
 /* 0x423f20 */
-AM_THISCALL void Game_Nop_423f20(struct Game *game)
+void Game::Game_Nop_423f20(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x423f20);
 }
@@ -322,27 +340,28 @@ void fn_423f30(void)
 {
     AM_TRACE(0x423f30);
     Net_InitPacketDescriptors();
-    Obj4b4188_QueryIntoGrowableBuffer(g_obj_4b4188);
+    ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_QueryIntoGrowableBuffer();
 }
 
 /* 0x423f40 */
-AM_FASTCALL void NullState_Enter(int prev_state)
+void AM_FASTCALL NullState_Enter(int prev_state)
 {
     (void)prev_state;
     AM_TRACE(0x423f40);
-    CMainFrame_fn_4088e0(g_main_wnd, NULL);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(NULL);
 }
 
 /* 0x423f50 */
-AM_FASTCALL void NullState_Leave(int next_state)
+void AM_FASTCALL NullState_Leave(int next_state)
 {
     (void)next_state;
     AM_TRACE(0x423f50);
 }
 
 /* 0x423f60 */
-AM_THISCALL int NullState_Handler0c(struct Game *game)
+int Game::NullState_Handler0c(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x423f60);
     return 1;
@@ -355,30 +374,32 @@ void NullState_Frame(void)
 }
 
 /* 0x423f80 */
-AM_THISCALL void NullState_Handler14(struct Game *game)
+void Game::NullState_Handler14(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x423f80);
 }
 
 /* 0x423f90 */
-AM_FASTCALL void InitState_Enter(int prev_state)
+void AM_FASTCALL InitState_Enter(int prev_state)
 {
     (void)prev_state;
     AM_TRACE(0x423f90);
-    CMainFrame_fn_4088e0(g_main_wnd, NULL);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(NULL);
 }
 
 /* 0x423fa0 */
-AM_FASTCALL void InitState_Leave(int next_state)
+void AM_FASTCALL InitState_Leave(int next_state)
 {
     (void)next_state;
     AM_TRACE(0x423fa0);
 }
 
 /* 0x423fb0 */
-AM_THISCALL int InitState_Handler0c(struct Game *game)
+int Game::InitState_Handler0c(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x423fb0);
     return 1;
@@ -391,36 +412,37 @@ void InitState_Frame(void)
 }
 
 /* 0x423fd0 */
-AM_THISCALL void InitState_Handler14(struct Game *game)
+void Game::InitState_Handler14(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x423fd0);
 }
 
 /* 0x423fe0 */
-AM_FASTCALL void PlayState_Enter(int prev_state)
+void AM_FASTCALL PlayState_Enter(int prev_state)
 {
     (void)prev_state;
     AM_TRACE(0x423fe0);
     g_game->in_play_enter = 1;
-    Palette_SetCurrent(g_main_wnd->sub_0x0f0);
+    ((struct GdiObjectPair *)(g_main_wnd->sub_0x0f0))->Palette_SetCurrent();
     Copy_40c5d0();
     Set_g_696eb4_43ea90();
-    Obj691960_UpdateEntryFlags_439080(g_obj_691960);
+    ((struct MapView *)(g_obj_691960))->Obj691960_UpdateEntryFlags_439080();
     DDraw_ClearBuffers();
     Audio_OpenAndDispatchPendingFlags();
     if (g_game->net_role != 0) {
-        Game_ClearFlags(g_game, 0x4000);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x4000);
         Net_SendPacket1_4254c0(0, 0x4000);
         Net_SendPacket1_4254c0(0, 0x4000);
-        Game_ClearFlags(g_game, 8);
+        ((struct Game *)(g_game))->Game_ClearFlags(8);
         Net_SendPacket1_4254c0(0, 8);
     }
     g_game->in_play_enter = 0;
 }
 
 /* 0x424080 */
-AM_FASTCALL void PlayState_Leave(int next_state)
+void AM_FASTCALL PlayState_Leave(int next_state)
 {
     (void)next_state;
     AM_TRACE(0x424080);
@@ -431,7 +453,7 @@ AM_FASTCALL void PlayState_Leave(int next_state)
     Table67b498_FreeAllEntryBuffers();
     Global6969e0_Zero_43e650();
     Obj696eac_Free();
-    Obj691960_ReleaseImageAndFree(g_obj_691960);
+    ((struct ObjUntyped *)(g_obj_691960))->Obj691960_ReleaseImageAndFree();
     g_obj_691960 = NULL;
     RecArrays_FreeAllLists();
     Nop_415dc0();
@@ -446,8 +468,9 @@ AM_FASTCALL void PlayState_Leave(int next_state)
 }
 
 /* 0x4240f0 */
-AM_THISCALL int PlayState_Handler0c(struct Game *game)
+int Game::PlayState_Handler0c(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x4240f0);
     return Load_RunInitStagesWithProgress();
@@ -488,7 +511,7 @@ static void restore_bindings(void)
 
 static void select_bindings_by_flags(void)
 {
-    if (Game_GetFlags(g_game) != 0)
+    if (((struct Game *)(g_game))->Game_GetFlags() != 0)
         use_temporary_bindings();
     else
         restore_bindings();
@@ -496,7 +519,7 @@ static void select_bindings_by_flags(void)
 
 static void input_any_key(int use_temporary_list)
 {
-    Input_ReadMouse(1);
+    ((struct ObjUntyped *)(1))->Input_ReadMouse();
     if (use_temporary_list)
         use_temporary_bindings();
     Input_PollKeyboardAnyKey();
@@ -505,8 +528,9 @@ static void input_any_key(int use_temporary_list)
 }
 
 /* 0x424150 */
-AM_THISCALL void PlayState_Input(struct Game *game)
+void Game::PlayState_Input(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x424150);
     g_mouse_dx = 0;
@@ -518,7 +542,7 @@ AM_THISCALL void PlayState_Input(struct Game *game)
             return;
         }
         select_bindings_by_flags();
-        Input_ReadMouse(0);
+        ((struct ObjUntyped *)(0))->Input_ReadMouse();
         Input_PollKeyboardBindings();
         Input_DispatchJoystickBindings();
         PlayState_UpdateFrame();
@@ -528,39 +552,39 @@ AM_THISCALL void PlayState_Input(struct Game *game)
             input_any_key(0);
             return;
         }
-        Input_ReadMouse(0);
+        ((struct ObjUntyped *)(0))->Input_ReadMouse();
         select_bindings_by_flags();
         Input_PollKeyboardBindings();
         Input_DispatchJoystickBindings();
-        if (Game_GetFlags(g_game) == 0)
+        if (((struct Game *)(g_game))->Game_GetFlags() == 0)
             PlayState_ScrollViewportAndRefreshWidgets_424b80();
         return;
     case PLAY_OPTIONS_SUB_STATE:
     case STAT_SUB_STATE:
-        Input_ReadMouse(0);
+        ((struct ObjUntyped *)(0))->Input_ReadMouse();
         Obj6a5944_CallCallback_463870();
         return;
     }
 }
 
 /* 0x4242c0 */
-AM_FASTCALL void InitPlayState_Enter(int prev_state)
+void AM_FASTCALL InitPlayState_Enter(int prev_state)
 {
     (void)prev_state;
     AM_TRACE(0x4242c0);
     if (g_obj_4b4188->net_session_active != 0) {
-        Game_SetFlags(g_game, 0x4000);
+        ((struct Game *)(g_game))->Game_SetFlags(0x4000);
         Net_SendPacket1_4254c0(1, 0x4000);
         g_obj_4b4188->field_0x2ac = 0;
-        Obj4b4188_StoreSlotAndSendPacket_425630(0);
+        ((struct ObjUntyped *)(0))->Obj4b4188_StoreSlotAndSendPacket_425630();
     }
     Table4d8108_MuteActiveCategories();
-    SetSubState_420610(0);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
     Screens_LoadImageOrTitleLegal();
     Block4f7808_ZeroFill();
-    ((am_fn_ecx_edx)Map_Load)((intptr_t)g_game->map_name.data, (intptr_t)g_game);
+    ((am_fn_ecx_edx)(void *)am_fnaddr_of(&ObjUntyped::Map_Load))((intptr_t)g_game->map_name.data, (intptr_t)g_game);
     Progress_DrawBar_441990(0x258, LOAD_PROGRESS_TOTAL);
-    Ai_ResetAndLoadDefaults(g_obj_4e2f59);
+    ((struct ObjUntyped *)(g_obj_4e2f59))->Ai_ResetAndLoadDefaults();
     Progress_DrawBar_441990(0x3e8, LOAD_PROGRESS_TOTAL);
     Table4f7330_LoadFromTable4fe9f4();
     Obj4b4188_FillTable4f75e8FromArray218Slots_418bc0();
@@ -583,8 +607,8 @@ AM_FASTCALL void InitPlayState_Enter(int prev_state)
     Map_BuildCellPositionTable_40db10();
     g_game->map_loaded = 1;
     Progress_DrawBar_441990(0x4a38, LOAD_PROGRESS_TOTAL);
-    GameState_SetSubState(g_game, g_game->net_role != 0 ? PLAY_SETUP_SUB_STATE : PLAY_SUB_STATE);
-    Game_SetState(g_game, GAME_PLAY_STATE);
+    ((struct Game *)(g_game))->GameState_SetSubState(g_game->net_role != 0 ? PLAY_SETUP_SUB_STATE : PLAY_SUB_STATE);
+    ((struct Game *)(g_game))->Game_SetState(GAME_PLAY_STATE);
     if (g_game->net_role == 0) {
         g_game->input_delay = 2;
         g_game->on_input_delay_done = Game_SetFlagsAndSendPacket_441ef0;
@@ -592,15 +616,16 @@ AM_FASTCALL void InitPlayState_Enter(int prev_state)
 }
 
 /* 0x424430 */
-AM_FASTCALL void InitPlayState_Leave(int next_state)
+void AM_FASTCALL InitPlayState_Leave(int next_state)
 {
     (void)next_state;
     AM_TRACE(0x424430);
 }
 
 /* 0x424440 */
-AM_THISCALL int InitPlayState_Handler0c(struct Game *game)
+int Game::InitPlayState_Handler0c(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x424440);
     return 1;
@@ -619,8 +644,9 @@ void InitPlayState_Frame(void)
 }
 
 /* 0x424470 */
-AM_THISCALL void InitPlayState_Handler14(struct Game *game)
+void Game::InitPlayState_Handler14(void)
 {
+    struct Game * game = this;
     (void)game;
     AM_TRACE(0x424470);
 }
@@ -638,7 +664,7 @@ uint32_t Load_RunInitStagesWithProgress(void)
     Progress_DrawBar_441990((int)((void *)0x3a34), (int)((void *)0x4e20));
     Explosions_Init();
     Progress_DrawBar_441990((int)((void *)0x3c8c), (int)((void *)0x4e20));
-    Image_LoadCentered(g_obj_691960);
+    ((struct MapView *)(g_obj_691960))->Image_LoadCentered();
     SpriteCatalog_LoadInvisibleAxcOnce();
     LoadObjects_Cursors();
     Progress_DrawBar_441990((int)((void *)0x3e80), (int)((void *)0x4e20));
@@ -650,10 +676,10 @@ uint32_t PlayState_FreeResources_424500(void)
 {
     AM_TRACE(0x424500);
     ObjSlots_FreeAll_43ec40();
-    Image_Release(a_505c70);
+    ((struct Image *)(a_505c70))->Image_Release();
     ReleaseSpriteCatalog_434900();
     Global4eb2a0_ReleaseAndClear();
-    Obj691960_ReleaseImage_438a90(g_obj_691960);
+    ((struct MapView *)(g_obj_691960))->Obj691960_ReleaseImage_438a90();
     Dashboard_FreeImages();
     PlayState_ReleaseTable4fdfd8AndPtrs4f72b0();
     ImageStores_ReleaseAndFreeAll();
@@ -665,7 +691,7 @@ uint32_t PlayState_FreeResources_424500(void)
 uint32_t ExitPlayState_Enter(void)
 {
     AM_TRACE(0x424540);
-    GameWnd_fn_4088e0(g_main_wnd, (void *)0);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0((void *)0);
     return 0;
 }
 
@@ -702,10 +728,10 @@ uint32_t GameState2_Enter_424590(void)
 {
     AM_TRACE(0x424590);
 
-    Game_SetFlags(g_game, 0x200);
+    ((struct Game *)(g_game))->Game_SetFlags(0x200);
     DDraw_ColorFillPrimary();
-    SetSubState_420610(0);
-    GameWnd_fn_4088e0(g_main_wnd, a_4bcc70);
+    ((struct ObjUntyped *)(0))->SetSubState_420610();
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(a_4bcc70);
 
     uint32_t index = Get_g_696ee4_4439a0();
     uint32_t (*handler)(void) =
@@ -717,8 +743,8 @@ uint32_t GameState2_Enter_424590(void)
 uint32_t Game_ClearFlag200AndInstallHandlerTable_4245d0(void)
 {
     AM_TRACE(0x4245d0);
-    Game_ClearFlags(g_game, 0x200);
-    GameWnd_fn_4088e0(g_main_wnd, 0x0);
+    ((struct Game *)(g_game))->Game_ClearFlags(0x200);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(0x0);
     return 0;
 }
 
@@ -744,8 +770,9 @@ uint32_t MovieState_Handler14(void)
 }
 
 /* 0x424620 */
-AM_THISCALL uint32_t Net_SendStringPacket(char *arg_1)
+uint32_t ObjUntyped::Net_SendStringPacket(void)
 {
+    char * arg_1 = (char *)this;
     AM_TRACE(0x424620);
     uint32_t length = 0;
 
@@ -765,8 +792,9 @@ AM_THISCALL uint32_t Net_SendStringPacket(char *arg_1)
 }
 
 /* 0x424680 */
-AM_THISCALL uint32_t Net_SendTextPacket(char *str)
+uint32_t ObjUntyped::Net_SendTextPacket(void)
 {
+    char * str = (char *)this;
     AM_TRACE(0x424680);
 
     char *edi = str;
@@ -798,23 +826,24 @@ AM_THISCALL uint32_t Net_SendTextPacket(char *str)
 }
 
 /* 0x4246e0 */
-AM_FASTCALL int32_t Net_SendStringPacketToTarget(char *arg_1, int32_t arg_2)
+int32_t AM_FASTCALL Net_SendStringPacketToTarget(char *arg_1, int32_t arg_2)
 {
     AM_TRACE(0x4246e0);
     if (strlen(arg_1) > 0x100) {
         arg_1[0xff] = '\0';
     }
     strcpy((char *)a_505d28, arg_1);
-    uint32_t dest = Obj_GetField240ByIndex_427060(g_obj_4b4188, arg_2);
+    uint32_t dest = ((struct NetConnection *)(g_obj_4b4188))->Obj_GetField240ByIndex_427060(arg_2);
     return Net_SendPacket_4334a0(&g_textPacketDescriptor, (int32_t)dest, 0);
 }
 
 /* 0x424740 */
-AM_THISCALL uint32_t Game_TryEnterSubStateFromList4fe4c0_424740(int32_t arg_1)
+uint32_t ObjUntyped::Game_TryEnterSubStateFromList4fe4c0_424740(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x424740);
     ArmyItem_SetField0x9cAndResetObjs_41f260();
-    Audio_StartOrStopSoundOfTable4fe4c0Entry(1);
+    ((struct ObjUntyped *)(1))->Audio_StartOrStopSoundOfTable4fe4c0Entry();
     ReleaseLoopedAudio_418aa0();
     Table4d8108_StopAndReleaseEntriesByCategory();
     g_696ea8 = 0;
@@ -822,7 +851,7 @@ AM_THISCALL uint32_t Game_TryEnterSubStateFromList4fe4c0_424740(int32_t arg_1)
     g_game->field_0x020 = arg_1;
     if (g_game->net_role == 0) {
         if (List4fe4c0_MarkCurrentEntryAndTestIsLast() != 0) {
-            if (List4fe4c0_IsCurrentSubRecordNameDifferent(arg_1) != 0) {
+            if (((struct ObjUntyped *)(arg_1))->List4fe4c0_IsCurrentSubRecordNameDifferent() != 0) {
                 if (Army0_GetCurPercentOfMax_448ee0() != 0) {
                     uint32_t idx = g_currentEntryIndex;
                     uint32_t offset = g_subRecordIndex;
@@ -831,11 +860,11 @@ AM_THISCALL uint32_t Game_TryEnterSubStateFromList4fe4c0_424740(int32_t arg_1)
                     uint32_t addr = base + (offset * 0x3f0) + 0x1a4 + (offset2 * 200);
                     int val = (-(arg_1 != 0) & 0xfffffffe) + 5;
                     *(uint32_t *)addr = val;
-                    GameState_SetSubState(g_game, 0);
-                    Obj6a5944_CallStateHandler(-1);
-                    Audio_Open((uint32_t)g_main_wnd->hwnd);
-                    Globals696ee4_SetFromArgAndTable4fe71c(arg_1 != 0 ? 2 : 3);
-                    Game_SetState(g_game, 2);
+                    ((struct Game *)(g_game))->GameState_SetSubState(0);
+                    ((struct ObjUntyped *)(-1))->Obj6a5944_CallStateHandler();
+                    ((struct ObjUntyped *)((uint32_t)g_main_wnd->hwnd))->Audio_Open();
+                    ((struct ObjUntyped *)(arg_1 != 0 ? 2 : 3))->Globals696ee4_SetFromArgAndTable4fe71c();
+                    ((struct Game *)(g_game))->Game_SetState(2);
                     g_4fe464 = 0;
                     uint32_t tick = imp_GetTickCount();
                     g_game->music_enabled = tick + 0x19;
@@ -844,18 +873,19 @@ AM_THISCALL uint32_t Game_TryEnterSubStateFromList4fe4c0_424740(int32_t arg_1)
             }
         }
     }
-    GameState_SetSubState(g_game, 4);
+    ((struct Game *)(g_game))->GameState_SetSubState(4);
     return 0;
 }
 
 /* 0x424870 */
-AM_THISCALL uint32_t Script_FireArmyWinsEvent_424870(uint32_t arg_1)
+uint32_t ObjUntyped::Script_FireArmyWinsEvent_424870(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x424870);
     uint32_t event_type;
     uint32_t event_id;
 
-    event_type = Obj4b4188_GetArray218Entry(g_obj_4b4188, (int32_t)arg_1);
+    event_type = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_GetArray218Entry((int32_t)arg_1);
 
     if (event_type > 3) {
         return 0;
@@ -863,19 +893,19 @@ AM_THISCALL uint32_t Script_FireArmyWinsEvent_424870(uint32_t arg_1)
 
     switch (event_type) {
     case 0:
-        event_id = ValidateEventName(s_4b4178);
+        event_id = ((struct ObjUntyped *)(s_4b4178))->ValidateEventName();
         Event_InvokeRegisteredCallbacks(8, (int32_t)event_id, 0, 0, 0);
         break;
     case 1:
-        event_id = ValidateEventName(s_4b4170);
+        event_id = ((struct ObjUntyped *)(s_4b4170))->ValidateEventName();
         Event_InvokeRegisteredCallbacks(8, (int32_t)event_id, 0, 0, 0);
         break;
     case 2:
-        event_id = ValidateEventName(s_4b4164);
+        event_id = ((struct ObjUntyped *)(s_4b4164))->ValidateEventName();
         Event_InvokeRegisteredCallbacks(8, (int32_t)event_id, 0, 0, 0);
         break;
     case 3:
-        event_id = ValidateEventName(s_4b4158);
+        event_id = ((struct ObjUntyped *)(s_4b4158))->ValidateEventName();
         Event_InvokeRegisteredCallbacks(8, (int32_t)event_id, 0, 0, 0);
         break;
     }
@@ -891,7 +921,7 @@ uint32_t Game_InitStatsAndEvents_424910(void)
     g_505d10 = 0;
     ((am_fn_void)0x419430)();
     ArmyItems_CollectInto696aa8_443760();
-    return Game_InitScriptEvents_45a790(g_leafEntryIndex);
+    return ((struct ObjUntyped *)(g_leafEntryIndex))->Game_InitScriptEvents_45a790();
 }
 
 /* 0x424930 */
@@ -913,19 +943,21 @@ uint32_t State69dbcc_FreeAll_424960(void)
 }
 
 /* 0x424970 */
-AM_THISCALL uint32_t Audio_StartOrStopFixedSound(int32_t arg_1)
+uint32_t ObjUntyped::Audio_StartOrStopFixedSound(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x424970);
     if (arg_1 == 0)
         return (uint32_t)Audio_StartSoundByIdAndFlags(0x7d0, 0x808, 0);
-    return Audio_StopEntryAndKillLinkedById_403440(0x7d0);
+    return ((struct ObjUntyped *)(0x7d0))->Audio_StopEntryAndKillLinkedById_403440();
 }
 
 /* 0x424990 */
-AM_THISCALL uint32_t Audio_StartOrStopEntryOfTable4fe4c0(int32_t flag)
+uint32_t ObjUntyped::Audio_StartOrStopEntryOfTable4fe4c0(void)
 {
+    int32_t flag = (int32_t)this;
     AM_TRACE(0x424990);
-    int32_t index = Table4fe4c0_FindIndexById((uint32_t)g_game->record_id);
+    int32_t index = ((struct ObjUntyped *)((uint32_t)g_game->record_id))->Table4fe4c0_FindIndexById();
     if (index == -1)
         return (uint32_t)index;
 
@@ -934,7 +966,7 @@ AM_THISCALL uint32_t Audio_StartOrStopEntryOfTable4fe4c0(int32_t flag)
         return 0;
 
     if (flag != 0)
-        return Audio_StopEntryAndKillLinkedById_403440(rec->sound_id);
+        return ((struct ObjUntyped *)(rec->sound_id))->Audio_StopEntryAndKillLinkedById_403440();
     return (uint32_t)Audio_StartSoundByIdAndFlags(rec->sound_id, 0x808, 0);
 }
 
@@ -953,9 +985,9 @@ uint32_t PlayState_DrawFrame_424ab0(void)
     TimedOverlays6a5650_DrawAndAdvance();
     Army_DrawSlotIconsAndNumbers();
     Net_ClassifySlotSampleAverages_423720();
-    Obj696eac_BlitImageAndEachFlaggedEntry_440210(g_dashboard);
+    ((struct Dashboard *)(g_dashboard))->Obj696eac_BlitImageAndEachFlaggedEntry_440210();
     BlitAndTextSound_439570();
-    Obj_PlotTimedRecordsOnLockedBackSurface(g_obj_691960);
+    ((struct MapView *)(g_obj_691960))->Obj_PlotTimedRecordsOnLockedBackSurface();
     Anim_TriangleWavePercentGuarded_43e780();
     Cursor_SelectSlotAndDrawImage_43ed90();
     PlayState_RunNessieTempleScriptedEventsPerFrame_429880();
@@ -966,7 +998,7 @@ uint32_t PlayState_DrawFrame_424ab0(void)
 void PlayState_UpdateFrame(void)
 {
     AM_TRACE(0x424af0);
-    if (Game_GetFlags(g_game) == 0 && g_game->in_play_enter == 0) {
+    if (((struct Game *)(g_game))->Game_GetFlags() == 0 && g_game->in_play_enter == 0) {
         g_505d0c++;
         TimedEventList699268_Update();
         PlayState_RunFrameUpdate_419ba0();
@@ -974,20 +1006,20 @@ void PlayState_UpdateFrame(void)
         PlayState_Scroll_43f430();
         Viewport_UpdateRectFromCenter();
         if ((int32_t)g_505d0c % 12 == 0)
-            Obj691960_UpdateEntryFlags_439080(g_obj_691960);
+            ((struct MapView *)(g_obj_691960))->Obj691960_UpdateEntryFlags_439080();
     }
     Obj696eac_RefreshWidgets();
     if (g_505d10 == 1)
-        Game_TryEnterSubStateFromList4fe4c0_424740(g_game->boot_camp_active == 0 ? 1 : 0);
+        ((struct ObjUntyped *)(g_game->boot_camp_active == 0 ? 1 : 0))->Game_TryEnterSubStateFromList4fe4c0_424740();
     else if (g_505d10 == 2)
-        Game_TryEnterSubStateFromList4fe4c0_424740(0);
+        ((struct ObjUntyped *)(0))->Game_TryEnterSubStateFromList4fe4c0_424740();
 }
 
 /* 0x424b80 */
 uint32_t PlayState_ScrollViewportAndRefreshWidgets_424b80(void)
 {
     AM_TRACE(0x424b80);
-    uint32_t eax = Game_GetFlags(g_game);
+    uint32_t eax = ((struct Game *)(g_game))->Game_GetFlags();
     if (eax == 0) {
         uint32_t ecx = g_4b3f70;
         if (ecx != 0) {
@@ -1026,7 +1058,7 @@ uint32_t Table4d8108_MuteActiveCategories(void)
 uint32_t Audio_OpenAndDispatchPendingFlags(void)
 {
     AM_TRACE(0x424c00);
-    Audio_Open((uint32_t)g_main_wnd->hwnd);
+    ((struct ObjUntyped *)((uint32_t)g_main_wnd->hwnd))->Audio_Open();
 
     if (g_audioPendingBits & 1u) {
         g_audioPendingBits &= ~1u;
@@ -1055,7 +1087,7 @@ uint32_t Game_UpdateInputDelay(void)
     uint32_t result = 0;
 
     if (delay == 0) {
-        if (Game_GetFlags(game) & 0x307)
+        if (((struct Game *)(game))->Game_GetFlags() & 0x307)
             result = 1;
     } else if (delay != -1) {
         if (delay < 500) {

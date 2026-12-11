@@ -24,7 +24,7 @@ uint32_t StaticInit_4278f0(void)
 uint32_t ReturnAddrOf_g_507e18_427900(void)
 {
     AM_TRACE(0x427900);
-    return ReturnArg_Ecx_427930(a_507e18);
+    return ((struct ObjUntyped *)(a_507e18))->ReturnArg_Ecx_427930();
 }
 
 /* 0x427910 */
@@ -42,15 +42,17 @@ uint32_t Forward_fn_427940_WithG_507e18_427920(void)
 }
 
 /* 0x427930 */
-AM_THISCALL uint32_t ReturnArg_Ecx_427930(uint32_t arg_1)
+uint32_t ObjUntyped::ReturnArg_Ecx_427930(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x427930);
     return arg_1;
 }
 
 /* 0x427950 */
-AM_THISCALL void Obj507e18_SetField0(struct Display *obj, int32_t value)
+void Display::Obj507e18_SetField0(int32_t value)
 {
+    struct Display * obj = this;
     AM_TRACE(0x427950);
     obj->fullscreen = value;
 }

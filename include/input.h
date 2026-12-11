@@ -13,7 +13,7 @@ enum KeyBindingMode {
 struct KeyBinding {
     uint8_t key;
     uint8_t unknown_0x01[3];
-    AM_FASTCALL void (*handler)(uint8_t key, uint32_t flags);
+    void (AM_FASTCALL *handler)(uint8_t key, uint32_t flags);
     int mode;
     uint8_t modifier_down;
     uint8_t modifier_up;

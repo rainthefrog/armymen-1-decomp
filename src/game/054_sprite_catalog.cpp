@@ -20,7 +20,7 @@ AM_EXTERN_C_BEGIN
 
 #define AM_NEW_OBJECT(T) (new T)
 
-struct CSpriteCatalog *CSpriteCatalog_CreateObject(void)
+struct CSpriteCatalog * CSpriteCatalog_CreateObject(void)
 {
     AM_TRACE(0x427fd0);
 
@@ -54,10 +54,10 @@ uint32_t CSpriteCatalog_RegisterClass(void)
 }
 
 /* 0x428060 */
-AM_STDCALL uint32_t CSpriteCatalog_ArchiveReadPtr(uint32_t arg_1, void * arg_2)
+uint32_t AM_STDCALL CSpriteCatalog_ArchiveReadPtr(uint32_t arg_1, void *arg_2)
 {
     AM_TRACE(0x428060);
-    uint32_t result = lib_CArchive_ReadObject(arg_1, (int32_t)(uintptr_t)a_4b4290);
+    uint32_t result = ((struct ObjUntyped *)(arg_1))->lib_CArchive_ReadObject((int32_t)(uintptr_t)a_4b4290);
     *(uint32_t *)arg_2 = result;
     return arg_1;
 }
@@ -68,8 +68,8 @@ CSpriteCatalog::CSpriteCatalog()
     AM_TRACE(0x428080);
 
     struct CSpriteCatalog *self = AM_THIS;
-    CString_Construct(&self->name);
-    lib_CObArray_CObArray(&self->objects);
+    ((struct ObjUntyped *)(&self->name))->CString_Construct();
+    ((struct ObjUntyped *)(&self->objects))->lib_CObArray_CObArray();
     self->objects.vtable = (const struct CObArrayVtable *)a_4a0c08;
     self->entries = NULL;
     self->objects_size = 0;
@@ -87,11 +87,12 @@ CSpriteCatalog::~CSpriteCatalog()
 }
 
 /* 0x428120 */
-AM_THISCALL uint32_t Obj4a0c08_ScalarDeletingDestructor(uint32_t arg_1, uint8_t arg_2)
+uint32_t ObjUntyped::Obj4a0c08_ScalarDeletingDestructor(uint8_t arg_2)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x428120);
     uint32_t esi = arg_1;
-    thunk_CObArray_Destructor_428140((struct CObArray *)(uintptr_t)esi);
+    ((struct CObArray *)((struct CObArray *)(uintptr_t)esi))->thunk_CObArray_Destructor_428140();
     if (arg_2 & 0x1) {
         lib_operator_delete(esi);
     }
@@ -99,10 +100,11 @@ AM_THISCALL uint32_t Obj4a0c08_ScalarDeletingDestructor(uint32_t arg_1, uint8_t 
 }
 
 /* 0x428140 */
-AM_THISCALL void thunk_CObArray_Destructor_428140(struct CObArray *array)
+void CObArray::thunk_CObArray_Destructor_428140(void)
 {
+    struct CObArray * array = this;
     AM_TRACE(0x428140);
-    CObArray_Destruct(array);
+    ((struct CObArray *)(array))->CObArray_Destruct();
 }
 
 /* 0x428150 */
@@ -125,7 +127,7 @@ void CSpriteCatalog::CSpriteCatalog_428150(void)
     }
 
     if (self->entries != NULL) {
-        CSpriteCatalog_ReleaseImages((int32_t)self);
+        ((struct ObjUntyped *)((int32_t)self))->CSpriteCatalog_ReleaseImages();
         lib_operator_delete((uint32_t)self->entries);
     }
 
@@ -134,8 +136,8 @@ void CSpriteCatalog::CSpriteCatalog_428150(void)
         self->slot_table = NULL;
     }
 
-    CObArray_Destruct(&self->objects);
-    CString_Destruct(&self->name);
+    ((struct CObArray *)(&self->objects))->CObArray_Destruct();
+    ((struct ObjUntyped *)(&self->name))->CString_Destruct();
 
 }
 
@@ -156,7 +158,7 @@ uint32_t CSpriteCatalog::Obj_DeleteAllInObArray1c(void)
             i++;
         } while (i <= (int32_t)((uint32_t)self->objects.size - 1u));
     }
-    return lib_CObArray_SetSize((int32_t)(uintptr_t)&self->objects, 0, -1);
+    return ((struct ObjUntyped *)((int32_t)(uintptr_t)&self->objects))->lib_CObArray_SetSize(0, -1);
 }
 
 /* 0x428240 */
@@ -180,7 +182,7 @@ void CSpriteCatalog::Serialize(struct CArchive *ar)
     uint32_t flags;
 
     if (ar->cursor + 4 > ar->end) {
-        lib_CArchive_FillBuffer((int32_t)(uintptr_t)ar, (uint32_t)(ar->cursor - ar->end) + 4);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_FillBuffer((uint32_t)(ar->cursor - ar->end) + 4);
     }
     ar->cursor += 4;
 
@@ -188,15 +190,15 @@ void CSpriteCatalog::Serialize(struct CArchive *ar)
                                                                       &self_->name);
 
     if (ar2->cursor + 4 > ar2->end) {
-        lib_CArchive_FillBuffer((int32_t)(uintptr_t)ar2, (uint32_t)(ar2->cursor - ar2->end) + 4);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar2))->lib_CArchive_FillBuffer((uint32_t)(ar2->cursor - ar2->end) + 4);
     }
     self_->objects_size = *(int32_t *)ar2->cursor;
     ar2->cursor += 4;
 
-    lib_CObArray_SetSize((int32_t)(uintptr_t)&self_->objects, self_->objects_size, -1);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)&self_->objects))->lib_CObArray_SetSize(self_->objects_size, -1);
     (self_->objects.*self_->objects.vtable->slot_0x08)(ar);
 
-    lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)&tag, 4);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&tag, 4);
     if (crt_strncmp((const char *)&tag, s_4b42b8, 4) == 0) {
         flags = self_->flags | 0x8000;
         self_->flags = flags;
@@ -208,14 +210,15 @@ void CSpriteCatalog::Serialize(struct CArchive *ar)
         self_->flags = flags;
     }
 
-    lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)&tail, 4);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&tail, 4);
 
     self_->CSpriteCatalog_428360(ar);
 }
 
 /* 0x428330 */
-AM_THISCALL uint32_t fn_428330(void * arg_1, void * arg_2)
+uint32_t ObjUntyped::fn_428330(void *arg_2)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x428330);
     uint32_t *dst = (uint32_t *)arg_1;
     const uint32_t *src = (const uint32_t *)arg_2;
@@ -250,25 +253,22 @@ uint32_t CSpriteCatalog::CSpriteCatalog_428360(struct CArchive *ar)
     uint32_t cursor = (uint32_t)(uintptr_t)ar->cursor;
     uint32_t end = (uint32_t)(uintptr_t)ar->end;
     if (cursor + 4u > end) {
-        lib_CArchive_FillBuffer((int32_t)(uintptr_t)ar, cursor + 4u - end);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_FillBuffer(cursor + 4u - end);
     }
     int32_t entry_count;
     memcpy(&entry_count, ar->cursor, sizeof entry_count);
     self->entry_count = entry_count;
     ar->cursor = (uint8_t *)(uintptr_t)((uint32_t)(uintptr_t)ar->cursor + 4u);
-    lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)&file_header,
-                      sizeof file_header);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&file_header, sizeof file_header);
 
     info = (struct BitmapInfo256 *)(uintptr_t)lib_operator_new(sizeof *info);
-    lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)&info->header,
-                      sizeof info->header);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&info->header, sizeof info->header);
     if (info->header.biClrUsed == 0) {
         info->header.biClrUsed = 256;
     }
     colors = info->header.biClrUsed;
     memset(info->palette, 0, sizeof info->palette);
-    lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)info->palette,
-                      colors * sizeof info->palette[0]);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)info->palette, colors * sizeof info->palette[0]);
 
     g_507eec += (uint32_t)self->entry_count * sizeof *self->entries;
     self->entries = (struct CSpriteCatalogEntry *)(uintptr_t)lib_operator_new(
@@ -276,11 +276,10 @@ uint32_t CSpriteCatalog::CSpriteCatalog_428360(struct CArchive *ar)
 
     for (int32_t entry_index = 0; entry_index < self->entry_count; ++entry_index) {
         rec.flags = self->flags;
-        lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)&info->header,
-                          sizeof info->header);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&info->header, sizeof info->header);
         uint32_t size = info->header.biSizeImage;
         void *pixels = (void *)(uintptr_t)lib_operator_new(size);
-        lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)pixels, size);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)pixels, size);
 
         int32_t image_size = Image_InitFromBitmap_412e30(
             &self->entries[entry_index].image, (uint32_t)(uintptr_t)info,
@@ -291,12 +290,12 @@ uint32_t CSpriteCatalog::CSpriteCatalog_428360(struct CArchive *ar)
             ((uint8_t *)&self->entries[entry_index].image.flags)[1] |= 1;
         }
         if ((self->flags & 0x200) != 0) {
-            lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)&size, sizeof size);
+            ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&size, sizeof size);
             if ((int32_t)size > 0) {
                 void *extra = (void *)(uintptr_t)lib_malloc(size);
                 self->entries[entry_index].image.field_0x030 = extra;
                 if (extra != NULL) {
-                    lib_CArchive_Read((int32_t)(uintptr_t)ar, (int32_t)(uintptr_t)extra, size);
+                    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)extra, size);
                     g_507ef0 += size;
                 }
             }
@@ -310,8 +309,9 @@ uint32_t CSpriteCatalog::CSpriteCatalog_428360(struct CArchive *ar)
 }
 
 /* 0x428550 */
-AM_THISCALL uint32_t CSpriteCatalog_ReleaseImages(int32_t arg_1)
+uint32_t ObjUntyped::CSpriteCatalog_ReleaseImages(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x428550);
     int32_t *esi = (int32_t *)arg_1;
     int32_t count = esi[1];
@@ -321,7 +321,7 @@ AM_THISCALL uint32_t CSpriteCatalog_ReleaseImages(int32_t arg_1)
     if (count > 0) {
         do {
             int32_t ecx = esi[2] + ebx;
-            Image_Release((struct Image *)ecx);
+            ((struct Image *)((struct Image *)ecx))->Image_Release();
             edi++;
             ebx += 0x48;
         } while (edi < count);
@@ -486,7 +486,7 @@ uint32_t Globals507eec_Clear(void)
 }
 
 /* 0x428970 */
-struct CSpriteSequence *CSpriteSequence_CreateObject(void)
+struct CSpriteSequence * CSpriteSequence_CreateObject(void)
 {
     AM_TRACE(0x428970);
     return AM_NEW_OBJECT(CSpriteSequence);
@@ -520,10 +520,10 @@ uint32_t CSpriteSequence_RegisterClass(void)
 }
 
 /* 0x428a00 */
-AM_STDCALL uint32_t CSpriteSequence_ArchiveReadPtr(uint32_t arg_1, void * arg_2)
+uint32_t AM_STDCALL CSpriteSequence_ArchiveReadPtr(uint32_t arg_1, void *arg_2)
 {
     AM_TRACE(0x428a00);
-    uint32_t eax = lib_CArchive_ReadObject(arg_1, (int32_t)(uintptr_t)a_4b42c0);
+    uint32_t eax = ((struct ObjUntyped *)(arg_1))->lib_CArchive_ReadObject((int32_t)(uintptr_t)a_4b42c0);
     *(uint32_t *)arg_2 = eax;
     return arg_1;
 }
@@ -533,17 +533,17 @@ CSpriteSequence::CSpriteSequence()
 {
     AM_TRACE(0x428a20);
     struct CSpriteSequence *seq = AM_THIS;
-    CString_Construct(&seq->field_0x004);
+    ((struct ObjUntyped *)(&seq->field_0x004))->CString_Construct();
     seq->member_vtable = g_vtbl_4a0c50;
     seq->field_0x028 = 0;
     seq->growth = 0;
     seq->element_capacity = 0;
     seq->element_count = 0;
-    lib_CPtrArray_CPtrArray(&seq->pairs);
+    ((struct ObjUntyped *)(&seq->pairs))->lib_CPtrArray_CPtrArray();
     seq->pairs.vtable = g_vtbl_4a0c38;
-    lib_CPtrArray_CPtrArray(&seq->points);
+    ((struct ObjUntyped *)(&seq->points))->lib_CPtrArray_CPtrArray();
     seq->points.vtable = g_vtbl_4a0c38;
-    lib_CPtrArray_CPtrArray(&seq->field_0x060);
+    ((struct ObjUntyped *)(&seq->field_0x060))->lib_CPtrArray_CPtrArray();
     seq->field_0x060.vtable = g_vtbl_4a0c38;
     seq->field_0x074 = 0;
 }
@@ -559,12 +559,13 @@ CSpriteSequence::~CSpriteSequence()
 uint32_t thunk_CPtrArray_Destructor_428af0(void)
 {
     AM_TRACE(0x428af0);
-    return CPtrArray_Destruct();
+    return fn_48a0ad();
 }
 
 /* 0x428b00 */
-AM_THISCALL uint32_t Obj4a0c38_ScalarDeletingDestructor(uint32_t arg_1, uint8_t arg_2)
+uint32_t ObjUntyped::Obj4a0c38_ScalarDeletingDestructor(uint8_t arg_2)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x428b00);
     uint32_t esi = arg_1;
     uint32_t eax = thunk_CPtrArray_Destructor_428af0();
@@ -605,16 +606,16 @@ void CSpriteSequence::CSpriteSequence_428b20(void)
         } while (i <= self->field_0x060.size - 1);
     }
 
-    ((AM_THISCALL uint32_t (*)(struct CPtrArray *))CPtrArray_Destruct)(&self->field_0x060);
-    ((AM_THISCALL uint32_t (*)(struct CPtrArray *))CPtrArray_Destruct)(&self->points);
-    ((AM_THISCALL uint32_t (*)(struct CPtrArray *))CPtrArray_Destruct)(&self->pairs);
+    (((struct ObjUntyped *)(&self->field_0x060))->*am_pmf_at((const void *)(fn_48a0ad), (uint32_t (ObjUntyped::**)(void))0))();
+    (((struct ObjUntyped *)(&self->points))->*am_pmf_at((const void *)(fn_48a0ad), (uint32_t (ObjUntyped::**)(void))0))();
+    (((struct ObjUntyped *)(&self->pairs))->*am_pmf_at((const void *)(fn_48a0ad), (uint32_t (ObjUntyped::**)(void))0))();
 
     self->member_vtable = g_vtbl_4a0c50;
     if (self->field_0x028 != 0)
         lib_operator_delete((uint32_t)self->field_0x028);
 
     self->member_vtable = (const struct CSpriteSequenceMemberVtable *)(g_vtbl_4a1cc4);
-    fn_48c6d3(&self->field_0x004);
+    ((struct ObjUntyped *)(&self->field_0x004))->fn_48c6d3();
 }
 
 struct SpriteSequencePair {
@@ -627,7 +628,7 @@ static void read_sequence_dword(struct CArchive *archive, uint32_t *destination)
     uint32_t next = (uint32_t)(uintptr_t)archive->cursor + 4u;
     uint32_t end = (uint32_t)(uintptr_t)archive->end;
     if (next > end)
-        lib_CArchive_FillBuffer((int32_t)(uintptr_t)archive, next - end);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_FillBuffer(next - end);
 
     memcpy(destination, archive->cursor, sizeof(*destination));
     archive->cursor += sizeof(*destination);
@@ -652,17 +653,17 @@ void CSpriteSequence::Serialize(struct CArchive *archive)
 
     int32_t archive_address = (int32_t)(uintptr_t)archive;
     uint32_t version;
-    CArchive_ReadDword_429210(archive, &version);
+    ((struct CArchive *)(archive))->CArchive_ReadDword_429210(&version);
     struct CArchive *stream = (struct CArchive *)(uintptr_t)
         lib_operator_CArchive_CString((uint32_t)archive_address, &seq->field_0x004);
     read_sequence_dword(stream, &seq->slot_key);
-    stream = CArchive_ReadDword_429210(stream, &seq->frame_index);
-    stream = CArchive_ReadDword_429210(stream, &seq->frames_per_second);
-    stream = CArchive_ReadDword_429210(stream, &seq->field_0x014);
-    stream = CArchive_ReadDword_429210(stream, (uint32_t *)&seq->entry_count);
-    CArchive_ReadDword_429210(stream, (uint32_t *)&seq->entry_count_multiplier);
+    stream = ((struct CArchive *)(stream))->CArchive_ReadDword_429210(&seq->frame_index);
+    stream = ((struct CArchive *)(stream))->CArchive_ReadDword_429210(&seq->frames_per_second);
+    stream = ((struct CArchive *)(stream))->CArchive_ReadDword_429210(&seq->field_0x014);
+    stream = ((struct CArchive *)(stream))->CArchive_ReadDword_429210((uint32_t *)&seq->entry_count);
+    ((struct CArchive *)(stream))->CArchive_ReadDword_429210((uint32_t *)&seq->entry_count_multiplier);
     if (version == 3)
-        CArchive_ReadDword_429210(archive, &seq->version);
+        ((struct CArchive *)(archive))->CArchive_ReadDword_429210(&seq->version);
     else
         seq->version = 0;
 
@@ -710,11 +711,10 @@ void CSpriteSequence::Serialize(struct CArchive *archive)
         seq->element_count = count;
     }
 
-    lib_CPtrArray_SetSize((int32_t)(uintptr_t)&seq->pairs, seq->entry_count, -1);
-    lib_CPtrArray_SetSize((int32_t)(uintptr_t)&seq->points, seq->entry_count, -1);
-    lib_CPtrArray_SetSize((int32_t)(uintptr_t)&seq->field_0x060,
-                          (int32_t)((uint32_t)seq->entry_count_multiplier * (uint32_t)seq->entry_count), -1);
-    seq->member_vtable->slot_2(&seq->member_vtable, archive);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)&seq->pairs))->lib_CPtrArray_SetSize(seq->entry_count, -1);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)&seq->points))->lib_CPtrArray_SetSize(seq->entry_count, -1);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)&seq->field_0x060))->lib_CPtrArray_SetSize((int32_t)((uint32_t)seq->entry_count_multiplier * (uint32_t)seq->entry_count), -1);
+    (((struct ObjUntyped *)(&seq->member_vtable))->*(seq->member_vtable->slot_2))(archive);
 
     for (int32_t i = 0; i < seq->entry_count; ++i) {
         struct SpriteSequencePair *pair = read_sequence_pair(archive);
@@ -732,8 +732,9 @@ void CSpriteSequence::Serialize(struct CArchive *archive)
 }
 
 /* 0x428fe0 */
-AM_THISCALL void CSpriteSequenceMember_Destructor(struct CSpriteSequenceMember *self)
+void CSpriteSequenceMember::CSpriteSequenceMember_Destructor(void)
 {
+    struct CSpriteSequenceMember * self = this;
     AM_TRACE(0x428fe0);
 
     self->vtable = g_vtbl_4a0c50;
@@ -744,14 +745,15 @@ AM_THISCALL void CSpriteSequenceMember_Destructor(struct CSpriteSequenceMember *
 }
 
 /* 0x429040 */
-AM_THISCALL void DwordArray_Serialize(struct CSpriteSequenceMember *self, struct CArchive *ar)
+void CSpriteSequenceMember::DwordArray_Serialize(struct CArchive *ar)
 {
+    struct CSpriteSequenceMember * self = this;
     AM_TRACE(0x429040);
 
     if (!(ar->mode & 1)) {
-        lib_CArchive_WriteCount(ar, self->size);
+        ((struct CArchive *)(ar))->lib_CArchive_WriteCount(self->size);
     } else {
-        int32_t count = lib_CArchive_ReadCount(ar);
+        int32_t count = ((struct CArchive *)(ar))->lib_CArchive_ReadCount();
         if (count == 0) {
             if (self->data != NULL) {
                 lib_operator_delete((uint32_t)self->data);
@@ -799,17 +801,18 @@ AM_THISCALL void DwordArray_Serialize(struct CSpriteSequenceMember *self, struct
     }
 
     if (!(ar->mode & 1)) {
-        lib_CArchive_Write((int32_t)ar, (int32_t)self->data, self->size << 2);
+        ((struct ObjUntyped *)((int32_t)ar))->lib_CArchive_Write((int32_t)self->data, self->size << 2);
     } else {
-        lib_CArchive_Read((int32_t)ar, (int32_t)self->data, self->size * 4);
+        ((struct ObjUntyped *)((int32_t)ar))->lib_CArchive_Read((int32_t)self->data, self->size * 4);
     }
 }
 
 /* 0x4291d0 */
-AM_THISCALL uint32_t CSpriteSequenceMember_ScalarDeletingDestructor(uint32_t arg_1, uint8_t arg_2)
+uint32_t ObjUntyped::CSpriteSequenceMember_ScalarDeletingDestructor(uint8_t arg_2)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4291d0);
-    CSpriteSequenceMember_Destructor((struct CSpriteSequenceMember *)(uintptr_t)arg_1);
+    ((struct CSpriteSequenceMember *)((struct CSpriteSequenceMember *)(uintptr_t)arg_1))->CSpriteSequenceMember_Destructor();
     if (arg_2 & 0x1) {
         lib_operator_delete(arg_1);
     }
@@ -817,7 +820,7 @@ AM_THISCALL uint32_t CSpriteSequenceMember_ScalarDeletingDestructor(uint32_t arg
 }
 
 /* 0x4291f0 */
-AM_STDCALL uint32_t Mem_ZeroDwords(void * arg_1, int32_t arg_2)
+uint32_t AM_STDCALL Mem_ZeroDwords(void *arg_1, int32_t arg_2)
 {
     AM_TRACE(0x4291f0);
     uint32_t *edi = (uint32_t *)arg_1;
@@ -833,11 +836,12 @@ AM_STDCALL uint32_t Mem_ZeroDwords(void * arg_1, int32_t arg_2)
 }
 
 /* 0x429210 */
-AM_THISCALL struct CArchive *CArchive_ReadDword_429210(struct CArchive *self, uint32_t *out)
+struct CArchive * CArchive::CArchive_ReadDword_429210(uint32_t *out)
 {
+    struct CArchive * self = this;
     AM_TRACE(0x429210);
     if ((uintptr_t)self->cursor + 4 > (uintptr_t)self->end) {
-        lib_CArchive_FillBuffer((int32_t)self, (uint32_t)((uintptr_t)self->cursor - (uintptr_t)self->end + 4));
+        ((struct ObjUntyped *)((int32_t)self))->lib_CArchive_FillBuffer((uint32_t)((uintptr_t)self->cursor - (uintptr_t)self->end + 4));
     }
     *out = *(uint32_t *)self->cursor;
     self->cursor += 4;
@@ -845,7 +849,7 @@ AM_THISCALL struct CArchive *CArchive_ReadDword_429210(struct CArchive *self, ui
 }
 
 /* 0x429250 */
-AM_FASTCALL int32_t LoadAxsFile(char *path, uint32_t flags)
+int32_t AM_FASTCALL LoadAxsFile(char *path, uint32_t flags)
 {
     AM_TRACE(0x429250);
     struct CFile file;
@@ -856,9 +860,9 @@ AM_FASTCALL int32_t LoadAxsFile(char *path, uint32_t flags)
     uint32_t result = 0;
     uint32_t len;
 
-    lib_CFile_ctor(&file);
-    if (lib_CFile_Open_member(&file, path, 0, NULL) == 0) {
-        lib_CFile_dtor(&file);
+    ((struct ObjUntyped *)(&file))->lib_CFile_ctor();
+    if (((struct ObjUntyped *)(&file))->lib_CFile_Open_member(path, 0, NULL) == 0) {
+        ((struct ObjUntyped *)(&file))->lib_CFile_dtor();
         return 0;
     }
 
@@ -873,13 +877,13 @@ AM_FASTCALL int32_t LoadAxsFile(char *path, uint32_t flags)
 
     catalog->SpriteCatalog_SetFlags(flags);
 
-    lib_ExceptionLink_ctor(&exception_link);
-    lib_CArchive_ctor(&archive, &file, 1, 0x1000, NULL);
+    ((struct ObjUntyped *)(&exception_link))->lib_ExceptionLink_ctor();
+    ((struct CArchive *)(&archive))->lib_CArchive_ctor(&file, 1, 0x1000, NULL);
     catalog->Serialize(&archive);
-    lib_CArchive_dtor(&archive);
+    ((struct CArchive *)(&archive))->lib_CArchive_dtor();
     lib_AfxTryCleanup();
 
-    lib_CFile_dtor(&file);
+    ((struct ObjUntyped *)(&file))->lib_CFile_dtor();
     return (int32_t)result;
 }
 
@@ -894,15 +898,16 @@ void CSpriteCatalog::SpriteCatalog_Release(void)
 }
 
 /* 0x4293f0 */
-AM_FASTCALL uint32_t CSpriteCatalog_SetupSlotsFromTable_Forward_4293f0(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL CSpriteCatalog_SetupSlotsFromTable_Forward_4293f0(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x4293f0);
     return ((struct CSpriteCatalog *)(uintptr_t)arg_1)->CSpriteCatalog_SetupSlotsFromTable_428580((struct CatalogSlotTable *)((void *)arg_2));
 }
 
 /* 0x429400 */
-AM_THISCALL uint32_t Table429400_ResolveMissingValuesFromSource(struct Rec429400Table *tbl, struct Rec429400Table *src)
+uint32_t Rec429400Table::Table429400_ResolveMissingValuesFromSource(struct Rec429400Table *src)
 {
+    struct Rec429400Table * tbl = this;
     AM_TRACE(0x429400);
 
     uint32_t result = 1;
@@ -938,8 +943,9 @@ AM_THISCALL uint32_t Table429400_ResolveMissingValuesFromSource(struct Rec429400
 }
 
 /* 0x4294c0 */
-AM_THISCALL uint32_t AnimSeq_DeleteAll(struct ObjE4SeqTable *table)
+uint32_t ObjE4SeqTable::AnimSeq_DeleteAll(void)
 {
+    struct ObjE4SeqTable * table = this;
     AM_TRACE(0x4294c0);
     uint32_t result = 1;
     int32_t count = table->entry_count;

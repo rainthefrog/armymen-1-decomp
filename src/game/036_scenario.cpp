@@ -20,7 +20,7 @@ struct ScenarioInput4210f0 {
 };
 
 /* 0x4210f0 */
-AM_FASTCALL int32_t Scenario_Parse(char *input_arg, uint32_t cursor_arg)
+int32_t AM_FASTCALL Scenario_Parse(char *input_arg, uint32_t cursor_arg)
 {
     AM_TRACE(0x4210f0);
     struct ScenarioInput4210f0 *input = (struct ScenarioInput4210f0 *)input_arg;
@@ -61,7 +61,7 @@ AM_FASTCALL int32_t Scenario_Parse(char *input_arg, uint32_t cursor_arg)
         record->field_0x00c = header.field_0x00c;
 
         for (army = 0; army < 4; ++army) {
-            uint32_t index = Obj4b4188_FindIndexInArray218(g_obj_4b4188, (int32_t)army);
+            uint32_t index = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218((int32_t)army);
             int32_t used = Scenario_ParseByteListsAndRecords_421200(&record->armies[index], cursor);
             cursor += used;
         }
@@ -75,7 +75,7 @@ AM_FASTCALL int32_t Scenario_Parse(char *input_arg, uint32_t cursor_arg)
 }
 
 /* 0x421200 */
-AM_FASTCALL int32_t Scenario_ParseByteListsAndRecords_421200(struct ScenarioGroupArmy *out, const uint8_t *data)
+int32_t AM_FASTCALL Scenario_ParseByteListsAndRecords_421200(struct ScenarioGroupArmy *out, const uint8_t *data)
 {
     AM_TRACE(0x421200);
     uint32_t used = 8;
@@ -176,7 +176,7 @@ uint32_t Obj4fdfac_FreeAll(void)
         if (count > 0) {
             for (uint16_t group = 0; group < count; ++group) {
                 for (uint32_t army = 0; army < 4; ++army) {
-                    Slot6dw_FreeBufferAndClear(&records[group].armies[army]);
+                    ((struct ObjUntyped *)(&records[group].armies[army]))->Slot6dw_FreeBufferAndClear();
                 }
             }
         }
@@ -190,8 +190,9 @@ uint32_t Obj4fdfac_FreeAll(void)
 }
 
 /* 0x421420 */
-AM_THISCALL uint32_t Slot6dw_FreeBufferAndClear(void * arg_1)
+uint32_t ObjUntyped::Slot6dw_FreeBufferAndClear(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x421420);
     struct NetConnection * obj;
     obj = (struct NetConnection *)arg_1;

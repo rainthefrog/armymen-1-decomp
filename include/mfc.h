@@ -14,10 +14,10 @@ typedef struct CStringData {
 
 struct CCmdUI;
 struct CCmdUI_vtbl {
-    AM_THISCALL void (*Enable)(struct CCmdUI *self, int32_t on);
-    AM_THISCALL void (*SetCheck)(struct CCmdUI *self, int32_t check);
-    AM_THISCALL void (*SetRadio)(struct CCmdUI *self, int32_t on);
-    AM_THISCALL void (*SetText)(struct CCmdUI *self, const char *text);
+    void (CCmdUI::*Enable)(int32_t on);
+    void (CCmdUI::*SetCheck)(int32_t check);
+    void (CCmdUI::*SetRadio)(int32_t on);
+    void (CCmdUI::*SetText)(const char *text);
 };
 struct CCmdUI {
     const struct CCmdUI_vtbl *vtbl;
@@ -26,6 +26,7 @@ struct CCmdUI {
 struct CFileFind {
     const void *vtable;
     unsigned char storage[0x18];
+    AM_METHODS(CFileFind)
 };
 
 struct TreeViewWnd {
@@ -47,6 +48,7 @@ struct CrtFile {
     int _charbuf;
     int _bufsiz;
     char *_tmpfname;
+    AM_METHODS(CrtFile)
 };
 #define CRT_IOEOF 0x10
 #define CRT_IOERR 0x20

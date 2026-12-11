@@ -13,14 +13,15 @@
 #include "hybrid/111_misc_45ce30.h"
 
 /* 0x45ce30 */
-AM_THISCALL int32_t AddrOfField0xA8_45ce30(int32_t arg_1)
+int32_t ObjUntyped::AddrOfField0xA8_45ce30(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x45ce30);
     return arg_1 + 0xa8;
 }
 
 /* 0x45ce40 */
-AM_FASTCALL uint32_t SetTextFromStringOrResource(struct Obj45cc50 *arg_1, char *arg_2)
+uint32_t AM_FASTCALL SetTextFromStringOrResource(struct Obj45cc50 *arg_1, char *arg_2)
 {
     uint32_t result = 1U;
     uint32_t length;
@@ -36,7 +37,7 @@ AM_FASTCALL uint32_t SetTextFromStringOrResource(struct Obj45cc50 *arg_1, char *
         length = 0x40U;
     }
 
-    if (IsResourceId((uint32_t)(uintptr_t)arg_2) != 0U) {
+    if (((struct ObjUntyped *)((uint32_t)(uintptr_t)arg_2))->IsResourceId() != 0U) {
         arg_1->text_resource_id = (uint32_t)(uintptr_t)arg_2;
         if (imp_LoadStringA((HINSTANCE)(uintptr_t)g_moduleInstance, (UINT)(uintptr_t)arg_2,
                             &arg_1->text[0], 0x40) == 0) {
@@ -67,14 +68,15 @@ AM_FASTCALL uint32_t SetTextFromStringOrResource(struct Obj45cc50 *arg_1, char *
 }
 
 /* 0x45cf50 */
-AM_THISCALL int32_t AddrOfField0xC0_45cf50(int32_t arg_1)
+int32_t ObjUntyped::AddrOfField0xC0_45cf50(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x45cf50);
     return arg_1 + 0xc0;
 }
 
 /* 0x45cf60 */
-AM_FASTCALL uint32_t Obj45cc50_SetSums_45cf60(struct Obj45cc50 * arg_1, void * arg_2)
+uint32_t AM_FASTCALL Obj45cc50_SetSums_45cf60(struct Obj45cc50 *arg_1, void *arg_2)
 {
     AM_TRACE(0x45cf60);
     int16_t val0 = arg_1->origin_x;
@@ -86,14 +88,15 @@ AM_FASTCALL uint32_t Obj45cc50_SetSums_45cf60(struct Obj45cc50 * arg_1, void * a
 }
 
 /* 0x45cf90 */
-AM_THISCALL int32_t AddrOfField0xAC_45cf90(int32_t arg_1)
+int32_t ObjUntyped::AddrOfField0xAC_45cf90(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x45cf90);
     return arg_1 + 0xac;
 }
 
 /* 0x45cfa0 */
-AM_FASTCALL uint32_t SetThisB0ToEdxReturnZero_45cfa0(struct Obj45cc50 * arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL SetThisB0ToEdxReturnZero_45cfa0(struct Obj45cc50 *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45cfa0);
     arg_1->font_index = arg_2;
@@ -101,14 +104,15 @@ AM_FASTCALL uint32_t SetThisB0ToEdxReturnZero_45cfa0(struct Obj45cc50 * arg_1, u
 }
 
 /* 0x45cfb0 */
-AM_THISCALL uint32_t fn_45cfb0(struct Obj45cc50 *self)
+uint32_t Obj45cc50::fn_45cfb0(void)
 {
+    struct Obj45cc50 * self = this;
     AM_TRACE(0x45cfb0);
     return self->font_index;
 }
 
 /* 0x45cfc0 */
-AM_FASTCALL uint32_t Obj45cc50_SetField0xb4_AndReturn0_45cfc0(struct Obj45cc50 * arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Obj45cc50_SetField0xb4_AndReturn0_45cfc0(struct Obj45cc50 *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45cfc0);
     arg_1->background_colour_index = arg_2;

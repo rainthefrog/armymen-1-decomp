@@ -13,8 +13,9 @@
 #include "hybrid/130_state_2.h"
 
 /* 0x468360 */
-AM_THISCALL uint32_t Obj6a5944List_SetStateZeroExcept_468360(struct Obj6a5050 *keep)
+uint32_t Obj6a5050::Obj6a5944List_SetStateZeroExcept_468360(void)
 {
+    struct Obj6a5050 * keep = this;
     AM_TRACE(0x468360);
     struct Obj45cc50 *group = g_lobby->children[0];
     int32_t count = group->count;
@@ -34,8 +35,9 @@ AM_THISCALL uint32_t Obj6a5944List_SetStateZeroExcept_468360(struct Obj6a5050 *k
 }
 
 /* 0x4683a0 */
-AM_THISCALL uint32_t Obj6a5944List_SetStateZeroExcept_4683a0(struct Obj6a5050 *arg_1)
+uint32_t Obj6a5050::Obj6a5944List_SetStateZeroExcept_4683a0(void)
 {
+    struct Obj6a5050 * arg_1 = this;
     AM_TRACE(0x4683a0);
     struct Obj45cc50 *group = g_lobby->children[0];
     uint32_t result = (uint32_t)(uintptr_t)group;
@@ -90,7 +92,7 @@ uint32_t Obj6a5050_Init_468440(void)
         edi += 4;
         ecx--;
     } while (ecx != 0);
-    Obj6a5050_BeginNameEntryAppendCursor(esi);
+    ((struct ObjUntyped *)(esi))->Obj6a5050_BeginNameEntryAppendCursor();
     ((struct Game *)esi)->music_enabled = 3;
     ((struct Game *)esi)->sfx_enabled = 1;
     g_6a5050 = (struct Obj6a5050 *)esi;
@@ -112,7 +114,7 @@ uint32_t Screens_LoadImageOrTitleLegal(void)
 
     AM_TRACE(0x4684b0);
     DDraw_ClearBuffers();
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
 
     if (g_game->net_role == 0) {
         struct AiDefaultRecord *rec = g_4fe4c0_table[g_currentEntryIndex];

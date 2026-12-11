@@ -2879,2321 +2879,960 @@
 #define fn_46c5e0 Array6a99c0_FreeAllElements
 #define fn_46c660 Net_DispatchMessageType6ToObject
 #define fn_46c690 Net_QueueMessageType6
-#define fn_46c6d0 ((uint32_t (*)(void))0x46c6d0)
-#define fn_46c6d6 ((uint32_t (*)(void))0x46c6d6)
-#define fn_46da68 ((uint32_t (*)(void))0x46da68)
-#define fn_46da98 ((int32_t (*)(void *, char *, void *, void *))0x46da98)
-#define fn_46da9e ((int32_t (*)(char *, uint32_t, uint32_t, void *))0x46da9e)
-#define fn_46daa4 ((uint32_t (*)(char *, void *))0x46daa4)
-#define fn_46db15 ((uint32_t (*)(void))0x46db15)
-#define fn_46db49 ((uint32_t (*)(void))0x46db49)
-#define fn_46dbab ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x46dbab)
-#define fn_46dbdb ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x46dbdb)
-#define fn_46dc37 ((AM_THISCALL void * (*)(void *))0x46dc37)
-#define lib_mfc_CHandleMap_dtor ((uint32_t (*)(void))0x46dc5b)
 #define fn_46dc5b lib_mfc_CHandleMap_dtor
-#define fn_46dc9c ((uint32_t (*)(void))0x46dc9c)
-#define fn_46dce4 ((AM_STDCALL uint32_t (*)(uint8_t))0x46dce4)
-#define lib_mfc_CFileFind_Close ((AM_THISCALL uint32_t (*)(void *))0x46dd42)
 #define fn_46dd42 lib_mfc_CFileFind_Close
-#define lib_CFileFind_FindFile ((AM_THISCALL uint32_t (*)(void *, char *, uint32_t))0x46dd8c)
 #define fn_46dd8c lib_CFileFind_FindFile
-#define lib_mfc_CFileFind_GetLastAccessTime ((AM_THISCALL uint8_t (*)(int32_t, void *))0x46def8)
 #define fn_46def8 lib_mfc_CFileFind_GetLastAccessTime
-#define lib_mfc_CFileFind_GetLastWriteTime ((AM_THISCALL uint8_t (*)(int32_t, void *))0x46df23)
 #define fn_46df23 lib_mfc_CFileFind_GetLastWriteTime
-#define lib_mfc_CFileFind_GetCreationTime ((AM_THISCALL uint8_t (*)(int32_t, void *))0x46df4e)
 #define fn_46df4e lib_mfc_CFileFind_GetCreationTime
-#define lib_mfc_CFileFind_IsDots ((AM_THISCALL uint32_t (*)(void *))0x46df79)
 #define fn_46df79 lib_mfc_CFileFind_IsDots
-#define lib_CFileFind_FindNextFile ((AM_THISCALL int32_t (*)(int32_t))0x46dfb1)
 #define fn_46dfb1 lib_CFileFind_FindNextFile
-#define lib_mfc_CFileFind_GetFileURL ((AM_STDCALL uint32_t (*)(uint32_t))0x46dfec)
 #define fn_46dfec lib_mfc_CFileFind_GetFileURL
-#define fn_46e065 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46e065)
-#define lib_mfc_CFileFind_GetFilePath ((AM_STDCALL uint32_t (*)(uint32_t))0x46e080)
 #define fn_46e080 lib_mfc_CFileFind_GetFilePath
-#define lib_mfc_CFileFind_GetFileTitle ((AM_STDCALL uint32_t (*)(uint32_t))0x46e116)
 #define fn_46e116 lib_mfc_CFileFind_GetFileTitle
-#define lib_mfc_CFileFind_GetFileName ((AM_STDCALL uint32_t (*)(uint32_t))0x46e1a7)
 #define fn_46e1a7 lib_mfc_CFileFind_GetFileName
-#define fn_46e229 ((AM_THISCALL uint32_t (*)(int32_t, uint16_t))0x46e229)
-#define fn_46e250 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46e250)
-#define fn_46e276 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x46e276)
-#define fn_46e2a9 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x46e2a9)
-#define fn_46e2db ((AM_THISCALL uint32_t (*)(int32_t, uint8_t))0x46e2db)
-#define fn_46e2fe ((AM_THISCALL uint32_t (*)(int32_t, void *))0x46e2fe)
-#define fn_46e32d ((AM_THISCALL uint32_t (*)(void *))0x46e32d)
-#define fn_46e334 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e334)
-#define fn_46e350 ((uint32_t (*)(void))0x46e350)
-#define fn_46e393 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e393)
-#define fn_46e3af ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x46e3af)
-#define fn_46e3d9 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e3d9)
-#define fn_46e3f5 ((AM_THISCALL uint32_t (*)(void *))0x46e3f5)
-#define fn_46e3fc ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x46e3fc)
-#define fn_46e426 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e426)
-#define fn_46e442 ((AM_THISCALL uint32_t (*)(void *))0x46e442)
-#define fn_46e449 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x46e449)
-#define fn_46e473 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e473)
-#define fn_46e48f ((AM_THISCALL uint32_t (*)(void *))0x46e48f)
-#define fn_46e496 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x46e496)
-#define fn_46e4c0 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e4c0)
-#define fn_46e4dc ((AM_THISCALL uint32_t (*)(void *))0x46e4dc)
-#define fn_46e4e3 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e4e3)
-#define fn_46e4ff ((uint32_t (*)(void))0x46e4ff)
-#define fn_46e532 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e532)
-#define fn_46e54e ((uint32_t (*)(void))0x46e54e)
-#define fn_46e581 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e581)
-#define fn_46e59d ((uint32_t (*)(void))0x46e59d)
-#define lib_mfc_CDC_ExtTextOutA ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, uint32_t, void *, char *, uint32_t, void *))0x46e610)
 #define fn_46e610 lib_mfc_CDC_ExtTextOutA
-#define lib_mfc_CDC_TabbedTextOutA ((AM_THISCALL int32_t (*)(int32_t, void *, int32_t, int32_t, char *, int32_t, int32_t, void *, int32_t))0x46e635)
 #define fn_46e635 lib_mfc_CDC_TabbedTextOutA
-#define fn_46e689 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, void *, int32_t, int32_t, int32_t, int32_t, int32_t))0x46e689)
-#define fn_46e6d5 ((AM_STDCALL uint32_t (*)(uint8_t))0x46e6d5)
-#define fn_46e6f1 ((uint32_t (*)(void))0x46e6f1)
-#define fn_46e725 ((uint32_t (*)(void))0x46e725)
-#define lib_mfc_CDragListBox_Dragging ((AM_THISCALL int32_t (*)(void *, uint32_t, uint32_t))0x46e7a0)
 #define fn_46e7a0 lib_mfc_CDragListBox_Dragging
-#define lib_mfc_CDragListBox_Dropped ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x46e7ea)
 #define fn_46e7ea lib_mfc_CDragListBox_Dropped
-#define lib_mfc_CDragListBox_DrawInsert ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x46e8c9)
 #define fn_46e8c9 lib_mfc_CDragListBox_DrawInsert
-#define lib_mfc_CDragListBox_DrawSingle ((AM_STDCALL uint32_t (*)(uint32_t))0x46e8ee)
 #define fn_46e8ee lib_mfc_CDragListBox_DrawSingle
-#define lib_mfc_CDragListBox_OnChildNotify ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, void *, void *))0x46e9e5)
 #define fn_46e9e5 lib_mfc_CDragListBox_OnChildNotify
-#define fn_46eaa7 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46eaa7)
-#define fn_46eae0 ((uint32_t (*)(void))0x46eae0)
-#define lib_mfc_CToolBarCtrl_AddBitmap_46eb18 ((AM_THISCALL int32_t (*)(void *, int32_t, void *))0x46eb18)
 #define fn_46eb18 lib_mfc_CToolBarCtrl_AddBitmap_46eb18
-#define lib_mfc_CToolBarCtrl_AddBitmap_46eb4c ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x46eb4c)
 #define fn_46eb4c lib_mfc_CToolBarCtrl_AddBitmap_46eb4c
-#define lib_mfc_CToolBarCtrl_SaveState ((AM_THISCALL uint32_t (*)(void *, void *, char *, char *))0x46eb83)
 #define fn_46eb83 lib_mfc_CToolBarCtrl_SaveState
-#define lib_mfc_CToolBarCtrl_RestoreState ((AM_THISCALL uint32_t (*)(void *, void *, char *, char *))0x46ebb3)
 #define fn_46ebb3 lib_mfc_CToolBarCtrl_RestoreState
-#define lib_mfc_CToolBarCtrl_AddString ((AM_THISCALL uint32_t (*)(int32_t, void *))0x46ebe3)
 #define fn_46ebe3 lib_mfc_CToolBarCtrl_AddString
-#define lib_mfc_CToolBarCtrl_OnCreate ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46ec09)
 #define fn_46ec09 lib_mfc_CToolBarCtrl_OnCreate
-#define fn_46ec32 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46ec32)
-#define fn_46ec6b ((uint32_t (*)(void))0x46ec6b)
-#define lib_mfc_CStatusBarCtrl_GetText ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x46ecce)
 #define fn_46ecce lib_mfc_CStatusBarCtrl_GetText
-#define lib_mfc_CStatusBarCtrl_GetBorders ((AM_THISCALL int32_t (*)(void *, void *, void *, void *))0x46ed96)
 #define fn_46ed96 lib_mfc_CStatusBarCtrl_GetBorders
-#define fn_46edd3 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x46edd3)
-#define fn_46ee07 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46ee07)
-#define fn_46ee40 ((uint32_t (*)(void))0x46ee40)
-#define lib_mfc_CListCtrl_InsertColumn ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, int32_t, int32_t))0x46ee98)
 #define fn_46ee98 lib_mfc_CListCtrl_InsertColumn
-#define lib_mfc_CListCtrl_InsertItem ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x46eeeb)
 #define fn_46eeeb lib_mfc_CListCtrl_InsertItem
-#define lib_mfc_CListCtrl_HitTest ((AM_THISCALL int32_t (*)(void *, uint32_t, uint32_t, void *))0x46ef37)
 #define fn_46ef37 lib_mfc_CListCtrl_HitTest
-#define lib_mfc_CListCtrl_SetItem ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x46ef6d)
 #define fn_46ef6d lib_mfc_CListCtrl_SetItem
-#define lib_mfc_CListCtrl_GetItemText_46efbb ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x46efbb)
 #define fn_46efbb lib_mfc_CListCtrl_GetItemText_46efbb
-#define lib_mfc_CListCtrl_GetItemText_46f060 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x46f060)
 #define fn_46f060 lib_mfc_CListCtrl_GetItemText_46f060
-#define lib_mfc_CListCtrl_GetItemData ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f0a5)
 #define fn_46f0a5 lib_mfc_CListCtrl_GetItemData
-#define fn_46f0ea ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x46f0ea)
-#define fn_46f118 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f118)
-#define fn_46f151 ((uint32_t (*)(void))0x46f151)
-#define fn_46f1e1 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f1e1)
-#define fn_46f21a ((uint32_t (*)(void))0x46f21a)
-#define lib_mfc_CTreeCtrl_GetItemText ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x46f272)
 #define fn_46f272 lib_mfc_CTreeCtrl_GetItemText
-#define lib_mfc_CTreeCtrl_GetItemImage ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, void *, void *))0x46f312)
 #define fn_46f312 lib_mfc_CTreeCtrl_GetItemImage
-#define lib_mfc_CTreeCtrl_GetItemState ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x46f351)
 #define fn_46f351 lib_mfc_CTreeCtrl_GetItemState
-#define lib_mfc_CTreeCtrl_GetItemData ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f389)
 #define fn_46f389 lib_mfc_CTreeCtrl_GetItemData
-#define lib_mfc_CTreeCtrl_ItemHasChildren ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f3b7)
 #define fn_46f3b7 lib_mfc_CTreeCtrl_ItemHasChildren
-#define lib_mfc_CTreeCtrl_SetItem ((AM_THISCALL int32_t (*)(void *, void *, uint32_t, char *, int32_t, int32_t, uint32_t, uint32_t, int32_t))0x46f3e5)
 #define fn_46f3e5 lib_mfc_CTreeCtrl_SetItem
-#define lib_mfc_CTreeCtrl_InsertItem ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x46f433)
 #define fn_46f433 lib_mfc_CTreeCtrl_InsertItem
-#define lib_mfc_CTreeCtrl_HitTest ((AM_THISCALL void * (*)(void *, uint32_t, uint32_t, void *))0x46f487)
 #define fn_46f487 lib_mfc_CTreeCtrl_HitTest
-#define fn_46f4bd ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46f4bd)
-#define fn_46f4f6 ((uint32_t (*)(void))0x46f4f6)
-#define fn_46f575 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f575)
-#define fn_46f5ae ((uint32_t (*)(void))0x46f5ae)
-#define fn_46f612 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f612)
-#define fn_46f64b ((uint32_t (*)(void))0x46f64b)
-#define fn_46f753 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f753)
-#define fn_46f78c ((uint32_t (*)(void))0x46f78c)
-#define fn_46f7c4 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f7c4)
-#define fn_46f7fd ((uint32_t (*)(void))0x46f7fd)
-#define fn_46f838 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x46f838)
-#define fn_46f866 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f866)
-#define fn_46f89f ((uint32_t (*)(void))0x46f89f)
-#define fn_46f90c ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f90c)
-#define fn_46f945 ((uint32_t (*)(void))0x46f945)
-#define fn_46f980 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x46f980)
-#define fn_46f9e8 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x46f9e8)
-#define fn_46fa21 ((uint32_t (*)(void))0x46fa21)
-#define fn_46fa59 ((uint32_t (*)(void))0x46fa59)
-#define fn_46fa9e ((AM_STDCALL uint32_t (*)(uint8_t))0x46fa9e)
-#define fn_46faba ((uint32_t (*)(void))0x46faba)
-#define fn_46faed ((AM_THISCALL int32_t (*)(int32_t))0x46faed)
-#define lib_mfc_afxMapHIMAGELIST ((uint32_t (*)(void))0x46fb17)
 #define fn_46fb17 lib_mfc_afxMapHIMAGELIST
-#define fn_46fb87 ((AM_THISCALL int32_t (*)(int32_t))0x46fb87)
-#define fn_46fb9d ((uint32_t (*)(void))0x46fb9d)
-#define fn_46fbc7 ((AM_STDCALL uint32_t (*)(uint32_t))0x46fbc7)
-#define lib_mfc_CImageList_Create_46fbe3 ((AM_THISCALL int32_t (*)(void *, int32_t, int32_t, uint32_t, int32_t, int32_t))0x46fbe3)
 #define fn_46fbe3 lib_mfc_CImageList_Create_46fbe3
-#define fn_46fc0b ((AM_STDCALL uint32_t (*)(char *, int32_t, int32_t, uint32_t))0x46fc0b)
-#define fn_46fc3d ((AM_STDCALL uint32_t (*)(char *, int32_t, int32_t, uint32_t))0x46fc3d)
-#define lib_mfc_CImageList_Create_46fc6f ((AM_STDCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x46fc6f)
 #define fn_46fc6f lib_mfc_CImageList_Create_46fc6f
-#define fn_46fca0 ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x46fca0)
-#define lib_mfc_CImageList_Read ((AM_THISCALL uint8_t (*)(int32_t, uint32_t))0x46fccd)
 #define fn_46fccd lib_mfc_CImageList_Read
-#define lib_mfc_CImageList_Write ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x46fcfa)
 #define fn_46fcfa lib_mfc_CImageList_Write
-#define fn_46fd1e ((AM_STDCALL uint32_t (*)(uint8_t))0x46fd1e)
-#define fn_46fd3a ((uint32_t (*)(void))0x46fd3a)
-#define lib_mfc_CListBox_GetCurSel ((AM_THISCALL uint32_t (*)(int32_t))0x46fd6d)
 #define fn_46fd6d lib_mfc_CListBox_GetCurSel
-#define fn_46fd80 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fd80)
-#define fn_46fd9c ((AM_STDCALL uint32_t (*)(uint8_t))0x46fd9c)
-#define fn_46fdb8 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fdb8)
-#define fn_46fdd4 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fdd4)
-#define fn_46fdf0 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fdf0)
-#define fn_46fe0c ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe0c)
-#define fn_46fe28 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe28)
-#define fn_46fe44 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe44)
-#define fn_46fe60 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe60)
-#define fn_46fe7c ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe7c)
-#define fn_46fe98 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fe98)
-#define fn_46feb4 ((AM_STDCALL uint32_t (*)(uint8_t))0x46feb4)
-#define fn_46fed0 ((AM_STDCALL uint32_t (*)(uint8_t))0x46fed0)
-#define fn_46fef4 ((uint32_t (*)(void))0x46fef4)
-#define fn_46ff25 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff25)
-#define fn_46ff41 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff41)
-#define fn_46ff5d ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff5d)
-#define fn_46ff79 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff79)
-#define fn_46ff95 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ff95)
-#define fn_46ffb1 ((AM_STDCALL uint32_t (*)(uint8_t))0x46ffb1)
-#define fn_46ffcd ((AM_THISCALL uint32_t (*)(void *))0x46ffcd)
-#define fn_46ffda ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x46ffda)
-#define lib_mfc_CArchiveStream_Read ((uint32_t (*)(void))0x47003b)
 #define fn_47003b lib_mfc_CArchiveStream_Read
-#define lib_mfc_CArchiveStream_Write ((uint32_t (*)(void))0x470093)
 #define fn_470093 lib_mfc_CArchiveStream_Write
-#define lib_mfc_CArchiveStream_Seek ((uint32_t (*)(void))0x4700ec)
 #define fn_4700ec lib_mfc_CArchiveStream_Seek
-#define lib_crt_onexit ((uint32_t (*)(uint32_t))0x4701c0)
 #define fn_4701c0 lib_crt_onexit
-#define fn_470250 ((int32_t (*)(uint32_t))0x470250)
-#define lib_crt_JumpToContinuation ((uint32_t (*)(void *))0x4702b0)
 #define fn_4702b0 lib_crt_JumpToContinuation
-#define fn_4702f0 ((uint32_t (*)(uint32_t, void *))0x4702f0)
-#define fn_470300 ((uint32_t (*)(uint32_t, void *))0x470300)
-#define fn_470310 ((uint32_t (*)(uint32_t, void *))0x470310)
-#define lib_crt_UnwindNestedFrames ((AM_STDCALL uint32_t (*)(void *, void *))0x470320)
 #define fn_470320 lib_crt_UnwindNestedFrames
-#define lib_crt_CxxFrameHandler ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x470380)
 #define fn_470380 lib_crt_CxxFrameHandler
-#define lib_crt_CallCatchBlock2 ((uint32_t (*)(uint32_t, uint32_t, uint32_t, int32_t, uint32_t))0x4703e0)
 #define fn_4703e0 lib_crt_CallCatchBlock2
-#define lib_crt_CatchGuardHandler ((uint32_t (*)(uint32_t, int32_t, uint32_t))0x470440)
 #define fn_470440 lib_crt_CatchGuardHandler
-#define lib_crt_CallSETranslator ((uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x470470)
 #define fn_470470 lib_crt_CallSETranslator
-#define lib_crt_TranslatorGuardHandler ((uint32_t (*)(int32_t, int32_t, uint32_t))0x470540)
 #define fn_470540 lib_crt_TranslatorGuardHandler
-#define lib_crt_GetRangeOfTrysToCheck ((int32_t (*)(int32_t, int32_t, int32_t, void *, void *))0x4705d0)
 #define fn_4705d0 lib_crt_GetRangeOfTrysToCheck
-#define lib_crt_global_unwind2 ((uint32_t (*)(void *))0x470650)
 #define fn_470650 lib_crt_global_unwind2
-#define lib_crt_local_unwind2 ((uint32_t (*)(int32_t, int32_t))0x470692)
 #define fn_470692 lib_crt_local_unwind2
-#define lib_crt_abnormal_termination ((int32_t (*)(void))0x4706fa)
 #define fn_4706fa lib_crt_abnormal_termination
-#define fn_47071d ((AM_THISCALL uint32_t (*)(uint32_t))0x47071d)
-#define lib_crt_NLG_Notify ((AM_STDCALL uint32_t (*)(uint32_t))0x470726)
 #define fn_470726 lib_crt_NLG_Notify
-#define fn_470740 ((int32_t (*)(char *, char *, uint32_t))0x470740)
-#define lib_strtok ((uint32_t (*)(void *, void *))0x470780)
 #define fn_470780 lib_strtok
-#define lib_free ((uint32_t (*)(void *))0x470870)
 #define fn_470870 lib_free
-#define lib_malloc ((uint32_t (*)(uint32_t))0x4708e0)
 #define fn_4708e0 lib_malloc
-#define lib_crt_nh_malloc ((int32_t (*)(uint32_t, int32_t))0x470900)
 #define fn_470900 lib_crt_nh_malloc
-#define lib_crt_heap_alloc ((void * (*)(int32_t))0x470950)
 #define fn_470950 lib_crt_heap_alloc
-#define lib_crt_atol ((int32_t (*)(void *))0x4709b0)
 #define fn_4709b0 lib_crt_atol
-#define lib_atoi ((uint32_t (*)(uint32_t))0x470a50)
 #define fn_470a50 lib_atoi
-#define lib_itoa ((uint32_t (*)(int32_t, uint32_t, int32_t))0x470b30)
 #define fn_470b30 lib_itoa
-#define lib_crt_xtoa ((uint32_t (*)(uint32_t, char *, uint32_t, int32_t))0x470b70)
 #define fn_470b70 lib_crt_xtoa
-#define lib_fclose ((uint32_t (*)(int32_t))0x470d50)
 #define fn_470d50 lib_fclose
-#define lib_crt_fclose_lk ((uint32_t (*)(int32_t))0x470d90)
 #define fn_470d90 lib_crt_fclose_lk
-#define lib_fread ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x470e00)
 #define fn_470e00 lib_fread
-#define lib_crt_fread ((uint32_t (*)(void *, uint32_t, uint32_t, void *))0x470e40)
 #define fn_470e40 lib_crt_fread
-#define fn_470f80 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x470f80)
-#define lib_fopen ((uint32_t (*)(uint32_t, uint32_t))0x470fc0)
 #define fn_470fc0 lib_fopen
-#define lib_crt_fpmath ((uint32_t (*)(int32_t))0x470fe0)
 #define fn_470fe0 lib_crt_fpmath
-#define fn_471000 ((uint32_t (*)(void))0x471000)
-#define lib_crt_cfltcvt_init ((uint32_t (*)(void))0x471010)
 #define fn_471010 lib_crt_cfltcvt_init
-#define lib_crt_ftol ((int64_t (*)(void))0x471060)
 #define fn_471060 lib_crt_ftol
-#define lib_sprintf ((int (*)(char *, const char *, ...))0x471090)
 #define fn_471090 lib_sprintf
-#define lib_chkstk ((uint32_t (*)(void))0x471100)
 #define fn_471100 lib_chkstk
-#define lib_realloc ((uint32_t (*)(void *, uint32_t))0x471130)
 #define fn_471130 lib_realloc
-#define lib_fwrite ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x4712e0)
 #define fn_4712e0 lib_fwrite
-#define lib_crt_fwrite ((uint32_t (*)(char *, uint32_t, uint32_t, void *))0x471320)
 #define fn_471320 lib_crt_fwrite
-#define lib_time ((uint32_t (*)(void *))0x471470)
 #define fn_471470 lib_time
-#define lib_ftell ((uint32_t (*)(uint32_t))0x4715a0)
 #define fn_4715a0 lib_ftell
-#define lib_crt_ftell_lk ((int32_t (*)(void *))0x4715d0)
 #define fn_4715d0 lib_crt_ftell_lk
-#define lib_fseek ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x471780)
 #define fn_471780 lib_fseek
-#define lib_crt_fseek_lk ((int32_t (*)(int32_t, int32_t, int32_t))0x4717c0)
 #define fn_4717c0 lib_crt_fseek_lk
-#define lib_srand ((uint32_t (*)(uint32_t))0x471860)
 #define fn_471860 lib_srand
-#define lib_rand ((uint32_t (*)(void))0x471870)
 #define fn_471870 lib_rand
-#define lib_crt_strncpy ((char * (*)(char *, char *, uint32_t))0x4718a0)
 #define fn_4718a0 lib_crt_strncpy
-#define lib_asin ((uint32_t (*)(void))0x4719a0)
 #define fn_4719a0 lib_asin
-#define fn_4719bd ((uint32_t (*)(int32_t, uint32_t))0x4719bd)
-#define lib_strnicmp ((uint32_t (*)(void *, char *, int32_t))0x471a70)
 #define fn_471a70 lib_strnicmp
-#define lib_getcwd ((uint32_t (*)(uint32_t, uint32_t))0x471b80)
 #define fn_471b80 lib_getcwd
-#define lib_crt_getdcwd_lk ((char (*)(int32_t, char *, uint32_t))0x471bf0)
 #define fn_471bf0 lib_crt_getdcwd_lk
-#define lib_crt_validdrive ((uint32_t (*)(uint32_t))0x471d20)
 #define fn_471d20 lib_crt_validdrive
-#define fn_471d60 ((char (*)(void *, void *))0x471d60)
-#define lib_chdir ((uint32_t (*)(char *))0x471e30)
 #define fn_471e30 lib_chdir
-#define lib_mbscmp ((int32_t (*)(void *, void *))0x471ed0)
 #define fn_471ed0 lib_mbscmp
-#define lib_fullpath ((char * (*)(char *, char *, char *))0x471fd0)
 #define fn_471fd0 lib_fullpath
-#define lib_makepath ((uint32_t (*)(char *, char *, char *, char *, char *))0x4720a0)
 #define fn_4720a0 lib_makepath
-#define lib_sscanf ((int (*)(const char *, const char *, ...))0x472140)
 #define fn_472140 lib_sscanf
-#define fn_472190 ((char (*)(char *, int32_t, void *))0x472190)
-#define fn_472220 ((uint32_t (*)(void *, uint32_t, uint32_t))0x472220)
-#define lib_crt_type_info_dtor ((AM_THISCALL uint32_t (*)(void *))0x472290)
 #define fn_472290 lib_crt_type_info_dtor
-#define fn_4722c0 ((AM_STDCALL uint32_t (*)(uint8_t))0x4722c0)
-#define lib_memmove ((uint32_t (*)(void *, void *, uint32_t))0x472430)
 #define fn_472430 lib_memmove
-#define lib_fgetpos ((uint32_t (*)(uint32_t, void *))0x472770)
 #define fn_472770 lib_fgetpos
-#define lib_fsetpos ((uint32_t (*)(uint32_t, void *))0x4727a0)
 #define fn_4727a0 lib_fsetpos
-#define lib_crt_cinit ((uint32_t (*)(void))0x4727c0)
 #define fn_4727c0 lib_crt_cinit
-#define lib_exit ((uint32_t (*)(uint32_t))0x4727f0)
 #define fn_4727f0 lib_exit
-#define lib_crt_exit ((uint32_t (*)(int32_t))0x472810)
 #define fn_472810 lib_crt_exit
-#define lib_crt_doexit ((uint32_t (*)(uint32_t, int32_t, int32_t))0x472850)
 #define fn_472850 lib_crt_doexit
-#define fn_472910 ((uint32_t (*)(void))0x472910)
-#define fn_472920 ((uint32_t (*)(void))0x472920)
-#define lib_crt_initterm ((uint32_t (*)(void *, void *))0x472930)
 #define fn_472930 lib_crt_initterm
-#define lib_strstr ((uint32_t (*)(void *, char *))0x472950)
 #define fn_472950 lib_strstr
-#define lib_crt_isspace ((uint32_t (*)(int32_t))0x472ac0)
 #define fn_472ac0 lib_crt_isspace
-#define lib_fflush ((uint32_t (*)(int32_t))0x472ca0)
 #define fn_472ca0 lib_fflush
-#define lib_crt_fflush_lk ((int32_t (*)(int32_t))0x472ce0)
 #define fn_472ce0 lib_crt_fflush_lk
-#define lib_crt_flush ((uint32_t (*)(void *))0x472d20)
 #define fn_472d20 lib_crt_flush
-#define lib_crt_flsall ((int32_t (*)(int32_t))0x472da0)
 #define fn_472da0 lib_crt_flsall
-#define fn_472e60 ((int32_t (*)(void *, void *, uint32_t))0x472e60)
-#define lib_strchr ((uint32_t (*)(void *, char))0x472ec0)
 #define fn_472ec0 lib_strchr
-#define lib_crt_WinMainCRTStartup ((uint32_t (*)(void))0x472f80)
 #define fn_472f80 lib_crt_WinMainCRTStartup
-#define fn_473130 ((uint32_t (*)(int32_t))0x473130)
-#define lib_EH_prolog ((uint32_t (*)(void))0x473160)
 #define fn_473160 lib_EH_prolog
-#define fn_473180 ((char (*)(char *))0x473180)
-#define lib_crt_beginthreadex ((void * (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, void *))0x4731d0)
 #define fn_4731d0 lib_crt_beginthreadex
-#define lib_crt_threadstartex ((uint32_t (*)(void *))0x473250)
 #define fn_473250 lib_crt_threadstartex
-#define lib_crt_endthreadex ((uint32_t (*)(uint32_t))0x473300)
 #define fn_473300 lib_crt_endthreadex
-#define lib_crt_memset ((void * (*)(void *, int32_t, uint32_t))0x473340)
 #define fn_473340 lib_crt_memset
-#define lib_crt_memcmp ((int32_t (*)(void *, void *, uint32_t))0x4733a0)
 #define fn_4733a0 lib_crt_memcmp
-#define fn_473450 ((uint32_t (*)(void *, void *, uint32_t))0x473450)
-#define lib_crt_wcslen ((int32_t (*)(void *))0x473790)
 #define fn_473790 lib_crt_wcslen
-#define lib_crt_mbschr ((uint8_t (*)(void *, uint32_t))0x4737b0)
 #define fn_4737b0 lib_crt_mbschr
-#define lib_crt_mbspbrk ((char (*)(void *, void *))0x473880)
 #define fn_473880 lib_crt_mbspbrk
-#define lib_crt_mbsupr ((uint8_t (*)(void *))0x473930)
 #define fn_473930 lib_crt_mbsupr
-#define lib_crt_mbslwr ((uint8_t (*)(void *))0x4739e0)
 #define fn_4739e0 lib_crt_mbslwr
-#define lib_crt_mbsrev ((uint8_t (*)(void *))0x473a90)
 #define fn_473a90 lib_crt_mbsrev
-#define lib_crt_CxxThrowException ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x473b10)
 #define fn_473b10 lib_crt_CxxThrowException
-#define lib_crt_mbsrchr ((uint8_t (*)(void *, uint32_t))0x473b60)
 #define fn_473b60 lib_crt_mbsrchr
-#define fn_473bf0 ((char * (*)(char *, char *))0x473bf0)
-#define lib_crt_splitpath ((uint32_t (*)(void *, void *, void *, int32_t, void *))0x473ce0)
 #define fn_473ce0 lib_crt_splitpath
-#define lib_crt_mbsinc ((uint8_t (*)(void *))0x473e60)
 #define fn_473e60 lib_crt_mbsinc
-#define lib_crt_expand ((void * (*)(void *, uint32_t))0x473e80)
 #define fn_473e80 lib_crt_expand
-#define lib_crt_msize ((uint32_t (*)(void *))0x473f30)
 #define fn_473f30 lib_crt_msize
-#define fn_473fa0 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t, void *, uint32_t))0x473fa0)
-#define fn_474018 ((uint32_t (*)(void))0x474018)
-#define fn_474040 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t, void *))0x474040)
-#define fn_4740b9 ((uint32_t (*)(void))0x4740b9)
-#define lib_crt_ArrayUnwind ((uint32_t (*)(uint32_t, uint32_t, int32_t, void *))0x4740f0)
 #define fn_4740f0 lib_crt_ArrayUnwind
-#define lib_crt_setmbcp ((uint32_t (*)(uint32_t))0x474180)
 #define fn_474180 lib_crt_setmbcp
-#define lib_crt_getSystemCP ((int32_t (*)(int32_t))0x4743a0)
 #define fn_4743a0 lib_crt_getSystemCP
-#define lib_crt_CPtoLCID ((uint32_t (*)(uint32_t))0x4743f0)
 #define fn_4743f0 lib_crt_CPtoLCID
-#define lib_crt_setSBCS ((uint32_t (*)(void))0x474450)
 #define fn_474450 lib_crt_setSBCS
-#define lib_crt_initmbctable ((uint32_t (*)(void))0x474490)
 #define fn_474490 lib_crt_initmbctable
-#define fn_4744a0 ((int32_t (*)(int32_t))0x4744a0)
-#define lib_crt_strtoxl ((uint32_t (*)(void *, void *, uint32_t, uint32_t))0x4744d0)
 #define fn_4744d0 lib_crt_strtoxl
-#define fn_474760 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x474760)
-#define fn_474790 ((uint32_t (*)(uint32_t))0x474790)
-#define lib_crt_make_time_t ((int32_t (*)(void *, int32_t))0x4747b0)
 #define fn_4747b0 lib_crt_make_time_t
-#define lib_crt_gmtime ((int32_t (*)(void *))0x4749f0)
 #define fn_4749f0 lib_crt_gmtime
-#define lib_crt_localtime ((uint32_t (*)(void *))0x474b60)
 #define fn_474b60 lib_crt_localtime
-#define lib_crt_strftime ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x4752a0)
 #define fn_4752a0 lib_crt_strftime
-#define lib_crt_Strftime ((int32_t (*)(void *, uint32_t, void *, uint32_t, void *))0x4752c0)
 #define fn_4752c0 lib_crt_Strftime
-#define lib_crt_expandtime ((uint32_t (*)(uint8_t, void *, void *, void *, int32_t))0x475410)
 #define fn_475410 lib_crt_expandtime
-#define lib_crt_store_str ((uint32_t (*)(char *, void *, void *))0x4759b0)
 #define fn_4759b0 lib_crt_store_str
-#define lib_crt_store_num ((uint32_t (*)(int32_t, uint32_t, void *, void *))0x4759e0)
 #define fn_4759e0 lib_crt_store_num
-#define lib_crt_store_number ((uint32_t (*)(int32_t, void *, void *))0x475a80)
 #define fn_475a80 lib_crt_store_number
-#define lib_crt_store_winword ((uint32_t (*)(void *, uint32_t, void *, void *, uint32_t))0x475af0)
 #define fn_475af0 lib_crt_store_winword
-#define lib_crt_dosmaperr ((uint32_t (*)(void *))0x475e40)
 #define fn_475e40 lib_crt_dosmaperr
-#define fn_475ec0 ((int32_t (*)(void))0x475ec0)
-#define fn_475ed0 ((int32_t (*)(void))0x475ed0)
-#define lib_crt_InternalCxxFrameHandler ((uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, void *, int32_t, uint32_t, uint32_t))0x475ee0)
 #define fn_475ee0 lib_crt_InternalCxxFrameHandler
-#define lib_crt_FindHandler ((uint32_t (*)(void *, int32_t, uint32_t, uint32_t, int32_t, char, uint32_t, uint32_t))0x475fb0)
 #define fn_475fb0 lib_crt_FindHandler
-#define lib_crt_FindHandlerForForeignException ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, int32_t, uint32_t, uint32_t))0x476270)
 #define fn_476270 lib_crt_FindHandlerForForeignException
-#define lib_crt_FrameUnwindToState ((uint32_t (*)(int32_t, uint32_t, int32_t, int32_t))0x476350)
 #define fn_476350 lib_crt_FrameUnwindToState
-#define lib_crt_CatchIt ((uint32_t (*)(uint32_t, int32_t, uint32_t, uint32_t, uint32_t, int32_t, int32_t, void *, uint32_t, int32_t))0x476430)
 #define fn_476430 lib_crt_CatchIt
-#define lib_crt_CallCatchBlock ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x4764c0)
 #define fn_4764c0 lib_crt_CallCatchBlock
-#define fn_4765b8 ((uint32_t (*)(void))0x4765b8)
-#define lib_crt_BuildCatchObject ((uint32_t (*)(int32_t, int32_t, void *, void *))0x476650)
 #define fn_476650 lib_crt_BuildCatchObject
-#define lib_crt_DestructExceptionObject ((uint32_t (*)(int32_t))0x476860)
 #define fn_476860 lib_crt_DestructExceptionObject
-#define lib_crt_AdjustPointer ((int32_t (*)(int32_t, void *))0x4768e0)
 #define fn_4768e0 lib_crt_AdjustPointer
-#define lib_crt_CallSettingFrame ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t))0x476910)
 #define fn_476910 lib_crt_CallSettingFrame
-#define lib_crt_mtinit ((uint32_t (*)(void))0x476960)
 #define fn_476960 lib_crt_mtinit
-#define lib_crt_initptd ((uint32_t (*)(int32_t))0x4769f0)
 #define fn_4769f0 lib_crt_initptd
-#define lib_crt_getptd ((uint32_t (*)(void))0x476a10)
 #define fn_476a10 lib_crt_getptd
-#define lib_crt_freeptd ((uint32_t (*)(void *))0x476a90)
 #define fn_476a90 lib_crt_freeptd
-#define lib_crt_terminate ((uint32_t (*)(void))0x476b50)
 #define fn_476b50 lib_crt_terminate
-#define fn_476bc7 ((uint32_t (*)(void))0x476bc7)
-#define lib_crt_inconsistency ((uint32_t (*)(void))0x476c00)
 #define fn_476c00 lib_crt_inconsistency
-#define fn_476c6e ((uint32_t (*)(void))0x476c6e)
-#define lib_crt_heap_init ((uint32_t (*)(void))0x476c90)
 #define fn_476c90 lib_crt_heap_init
-#define lib_crt_mtinitlocks ((uint32_t (*)(void))0x476d10)
 #define fn_476d10 lib_crt_mtinitlocks
-#define lib_crt_lock ((uint32_t (*)(int32_t))0x476dc0)
 #define fn_476dc0 lib_crt_lock
-#define lib_crt_unlock ((uint32_t (*)(int32_t))0x476e40)
 #define fn_476e40 lib_crt_unlock
-#define fn_476e60 ((uint32_t (*)(uint32_t))0x476e60)
-#define fn_476ea0 ((uint32_t (*)(int32_t, int32_t))0x476ea0)
-#define fn_476ed0 ((uint32_t (*)(uint32_t))0x476ed0)
-#define fn_476f10 ((uint32_t (*)(int32_t, int32_t))0x476f10)
-#define lib_crt_sbh_new_region ((uint8_t (*)(void))0x476f90)
 #define fn_476f90 lib_crt_sbh_new_region
-#define lib_crt_sbh_release_region ((uint32_t (*)(void *))0x477100)
 #define fn_477100 lib_crt_sbh_release_region
-#define lib_crt_sbh_decommit_pages ((uint32_t (*)(int32_t))0x477160)
 #define fn_477160 lib_crt_sbh_decommit_pages
-#define lib_crt_sbh_find_block ((int32_t (*)(void *, void *, void *))0x477230)
 #define fn_477230 lib_crt_sbh_find_block
-#define lib_crt_sbh_free_block ((uint32_t (*)(int32_t, int32_t, void *))0x477290)
 #define fn_477290 lib_crt_sbh_free_block
-#define lib_crt_sbh_alloc_block ((int32_t (*)(uint32_t))0x4772f0)
 #define fn_4772f0 lib_crt_sbh_alloc_block
-#define lib_crt_sbh_alloc_block_from_page ((int32_t (*)(void *, uint32_t, uint32_t))0x477530)
 #define fn_477530 lib_crt_sbh_alloc_block_from_page
-#define lib_crt_sbh_resize_block ((uint32_t (*)(int32_t, void *, void *, uint32_t))0x4776b0)
 #define fn_4776b0 lib_crt_sbh_resize_block
-#define lib_crt_callnewh ((uint32_t (*)(uint32_t))0x477990)
 #define fn_477990 lib_crt_callnewh
-#define lib_crt_isctype ((uint32_t (*)(int32_t, uint32_t))0x4779b0)
 #define fn_4779b0 lib_crt_isctype
-#define lib_crt_allmul ((AM_STDCALL int64_t (*)(uint32_t, int32_t, uint32_t, int32_t))0x477a50)
 #define fn_477a50 lib_crt_allmul
-#define lib_crt_aulldiv ((AM_STDCALL uint64_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x477a90)
 #define fn_477a90 lib_crt_aulldiv
-#define lib_crt_aullrem ((AM_STDCALL uint64_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x477b00)
 #define fn_477b00 lib_crt_aullrem
-#define lib_crt_close ((uint32_t (*)(uint32_t))0x477b80)
 #define fn_477b80 lib_crt_close
-#define lib_crt_close_lk ((uint32_t (*)(uint32_t))0x477bf0)
 #define fn_477bf0 lib_crt_close_lk
-#define lib_crt_freebuf ((uint32_t (*)(void *))0x477c80)
 #define fn_477c80 lib_crt_freebuf
-#define lib_crt_filbuf ((uint32_t (*)(void *))0x477cc0)
 #define fn_477cc0 lib_crt_filbuf
-#define fn_477db0 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x477db0)
-#define lib_crt_read_lk ((int32_t (*)(uint32_t, char *, uint32_t))0x477e30)
 #define fn_477e30 lib_crt_read_lk
-#define lib_crt_openfile ((uint32_t (*)(uint32_t, char *, uint32_t, void *))0x478060)
 #define fn_478060 lib_crt_openfile
-#define lib_crt_getstream ((uint32_t (*)(void))0x478230)
 #define fn_478230 lib_crt_getstream
-#define lib_crt_setdefaultprecision ((uint32_t (*)(void))0x478310)
 #define fn_478310 lib_crt_setdefaultprecision
-#define lib_crt_ms_p5_test_fdiv ((uint32_t (*)(void))0x478330)
 #define fn_478330 lib_crt_ms_p5_test_fdiv
-#define lib_crt_ms_p5_mp_test_fdiv ((uint32_t (*)(void))0x478380)
 #define fn_478380 lib_crt_ms_p5_mp_test_fdiv
-#define lib_crt_forcdecpt ((uint32_t (*)(char *))0x4783b0)
 #define fn_4783b0 lib_crt_forcdecpt
-#define lib_crt_cftoe ((int32_t (*)(void *, int32_t, int32_t, uint32_t))0x478500)
 #define fn_478500 lib_crt_cftoe
-#define lib_crt_cftoe2 ((uint8_t (*)(void *, int32_t, int32_t, void *, char))0x478580)
 #define fn_478580 lib_crt_cftoe2
-#define lib_crt_cftof ((int32_t (*)(void *, int32_t, int32_t))0x478680)
 #define fn_478680 lib_crt_cftof
-#define lib_crt_cftof2 ((uint8_t (*)(void *, uint32_t, void *, char))0x4786f0)
 #define fn_4786f0 lib_crt_cftof2
-#define lib_crt_cftog ((uint32_t (*)(void *, int32_t, int32_t, uint32_t))0x4787b0)
 #define fn_4787b0 lib_crt_cftog
-#define lib_crt_shift ((uint32_t (*)(char *, int32_t))0x4788e0)
 #define fn_4788e0 lib_crt_shift
-#define lib_crt_flsbuf ((uint32_t (*)(uint32_t, void *))0x478910)
 #define fn_478910 lib_crt_flsbuf
-#define lib_crt_output ((int32_t (*)(uint32_t, char *, void *))0x478a40)
 #define fn_478a40 lib_crt_output
-#define lib_crt_write_char ((uint32_t (*)(uint32_t, void *, void *))0x4793d0)
 #define fn_4793d0 lib_crt_write_char
-#define fn_479420 ((uint32_t (*)(uint32_t, int32_t, uint32_t, void *))0x479420)
-#define lib_crt_write_string ((uint32_t (*)(char *, int32_t, uint32_t, void *))0x479460)
 #define fn_479460 lib_crt_write_string
-#define fn_4794a0 ((uint32_t (*)(void *))0x4794a0)
-#define fn_4794c0 ((uint64_t (*)(void *))0x4794c0)
-#define fn_4794e0 ((uint32_t (*)(void *))0x4794e0)
-#define fn_479500 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x479500)
-#define lib_crt_write_lk ((int32_t (*)(uint32_t, char *, uint32_t))0x479580)
 #define fn_479580 lib_crt_write_lk
-#define lib_crt_loctotime_t ((int32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x479790)
 #define fn_479790 lib_crt_loctotime_t
-#define lib_crt_ioinit ((uint32_t (*)(void))0x479880)
 #define fn_479880 lib_crt_ioinit
-#define fn_479af0 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x479af0)
-#define lib_crt_lseek_lk ((uint32_t (*)(uint32_t, int32_t, uint32_t))0x479b70)
 #define fn_479b70 lib_crt_lseek_lk
-#define lib_crt_startTwoArgErrorHandling ((uint32_t (*)(void))0x479dc0)
 #define fn_479dc0 lib_crt_startTwoArgErrorHandling
-#define lib_crt_startOneArgErrorHandling ((uint32_t (*)(void))0x479dd7)
 #define fn_479dd7 lib_crt_startOneArgErrorHandling
-#define lib_crt_load_CW ((uint32_t (*)(void))0x479e35)
 #define fn_479e35 lib_crt_load_CW
-#define lib_crt_convertTOStoQNaN ((uint32_t (*)(void))0x479e4c)
 #define fn_479e4c lib_crt_convertTOStoQNaN
-#define lib_crt_checkTOS_withFB ((uint32_t (*)(uint32_t, uint32_t))0x479ea8)
 #define fn_479ea8 lib_crt_checkTOS_withFB
-#define lib_crt_math_exit ((uint32_t (*)(void))0x479ecb)
 #define fn_479ecb lib_crt_math_exit
-#define lib_crt_tolower_47a8f0 ((int32_t (*)(int32_t))0x47a8f0)
 #define fn_47a8f0 lib_crt_tolower_47a8f0
-#define lib_crt_tolower ((uint32_t (*)(uint32_t))0x47a980)
 #define fn_47a980 lib_crt_tolower
-#define lib_crt_mbctoupper ((uint32_t (*)(uint32_t))0x47aa80)
 #define fn_47aa80 lib_crt_mbctoupper
-#define lib_crt_mbsdec ((uint8_t (*)(void *, void *))0x47ab10)
 #define fn_47ab10 lib_crt_mbsdec
-#define lib_crt_input ((int32_t (*)(uint32_t, void *, void *))0x47aba0)
 #define fn_47aba0 lib_crt_input
-#define fn_47b8e0 ((uint32_t (*)(uint32_t))0x47b8e0)
-#define lib_crt_inc ((uint32_t (*)(void *))0x47b920)
 #define fn_47b920 lib_crt_inc
-#define lib_crt_un_inc ((uint32_t (*)(int32_t, uint32_t))0x47b950)
 #define fn_47b950 lib_crt_un_inc
-#define lib_crt_whiteout ((uint32_t (*)(void *, uint32_t))0x47b970)
 #define fn_47b970 lib_crt_whiteout
-#define lib_crt_ftelli64 ((uint64_t (*)(uint32_t))0x47b9c0)
 #define fn_47b9c0 lib_crt_ftelli64
-#define lib_crt_ftelli64_lk ((uint64_t (*)(void *))0x47b9f0)
 #define fn_47b9f0 lib_crt_ftelli64_lk
-#define lib_crt_fseeki64 ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x47bbe0)
 #define fn_47bbe0 lib_crt_fseeki64
-#define lib_crt_fseeki64_lk ((uint32_t (*)(int32_t, uint32_t, uint32_t, int32_t))0x47bc20)
 #define fn_47bc20 lib_crt_fseeki64_lk
-#define lib_crt_commit ((uint32_t (*)(uint32_t))0x47bcd0)
 #define fn_47bcd0 lib_crt_commit
-#define lib_crt_stbuf ((uint32_t (*)(void *))0x47be50)
 #define fn_47be50 lib_crt_stbuf
-#define lib_crt_ftbuf ((uint32_t (*)(int32_t, void *))0x47bef0)
 #define fn_47bef0 lib_crt_ftbuf
-#define lib_crt_ismbblead ((uint32_t (*)(uint32_t))0x47c280)
 #define fn_47c280 lib_crt_ismbblead
-#define lib_crt_x_ismbbtype ((uint32_t (*)(uint32_t, uint32_t, uint8_t))0x47c2f0)
 #define fn_47c2f0 lib_crt_x_ismbbtype
-#define lib_crt_setenvp ((uint32_t (*)(void))0x47c330)
 #define fn_47c330 lib_crt_setenvp
-#define lib_crt_setargv ((uint32_t (*)(void))0x47c420)
 #define fn_47c420 lib_crt_setargv
-#define lib_crt_parse_cmdline ((uint32_t (*)(void *, void *, void *, void *, void *))0x47c4c0)
 #define fn_47c4c0 lib_crt_parse_cmdline
-#define lib_crt_crtGetEnvironmentStringsA ((char * (*)(void))0x47c8d0)
 #define fn_47c8d0 lib_crt_crtGetEnvironmentStringsA
-#define lib_crt_seh_longjmp_unwind ((AM_STDCALL uint32_t (*)(int32_t))0x47caf5)
 #define fn_47caf5 lib_crt_seh_longjmp_unwind
-#define lib_crt_FF_MSGBANNER ((uint32_t (*)(void))0x47cb10)
 #define fn_47cb10 lib_crt_FF_MSGBANNER
-#define lib_crt_NMSG_WRITE ((uint32_t (*)(int32_t))0x47cb50)
 #define fn_47cb50 lib_crt_NMSG_WRITE
-#define lib_crt_calloc ((uint32_t (*)(int32_t, int32_t))0x47cd60)
 #define fn_47cd60 lib_crt_calloc
-#define lib_crt_strpbrk ((char * (*)(char *, char *))0x47ce10)
 #define fn_47ce10 lib_crt_strpbrk
-#define lib_crt_crtLCMapStringW ((uint32_t (*)(uint32_t, uint32_t, void *, char *, void *, uint32_t, uint32_t))0x47ce50)
 #define fn_47ce50 lib_crt_crtLCMapStringW
-#define fn_47d060 ((int32_t (*)(void *, int32_t))0x47d060)
-#define lib_crt_crtLCMapStringA ((int32_t (*)(uint32_t, uint32_t, char *, void *, void *, int32_t, uint32_t))0x47d0a0)
 #define fn_47d0a0 lib_crt_crtLCMapStringA
-#define fn_47d2c0 ((int32_t (*)(char *, int32_t))0x47d2c0)
-#define lib_crt_strrev ((char * (*)(char *))0x47d2f0)
 #define fn_47d2f0 lib_crt_strrev
-#define lib_crt_CxxUnhandledExceptionFilter ((AM_STDCALL uint32_t (*)(void *))0x47d320)
 #define fn_47d320 lib_crt_CxxUnhandledExceptionFilter
-#define lib_crt_strrchr ((char * (*)(char *, int32_t))0x47d3b0)
 #define fn_47d3b0 lib_crt_strrchr
-#define lib_crt_mbsnbcpy ((uint8_t (*)(void *, void *, uint32_t))0x47d3e0)
 #define fn_47d3e0 lib_crt_mbsnbcpy
-#define lib_crt_toupper_47d4a0 ((int32_t (*)(int32_t))0x47d4a0)
 #define fn_47d4a0 lib_crt_toupper_47d4a0
-#define lib_crt_toupper ((uint32_t (*)(uint32_t))0x47d530)
 #define fn_47d530 lib_crt_toupper
-#define lib_crt_tzset ((uint32_t (*)(void))0x47d630)
 #define fn_47d630 lib_crt_tzset
-#define lib_crt_tzset_lk ((uint32_t (*)(void))0x47d690)
 #define fn_47d690 lib_crt_tzset_lk
-#define lib_crt_isindst_47d970 ((int32_t (*)(void *))0x47d970)
 #define fn_47d970 lib_crt_isindst_47d970
-#define lib_crt_isindst ((uint8_t (*)(void *))0x47d9a0)
 #define fn_47d9a0 lib_crt_isindst
-#define lib_crt_cvtdate ((uint32_t (*)(int32_t, int32_t, uint32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x47dc10)
 #define fn_47dc10 lib_crt_cvtdate
-#define fn_47ddb0 ((uint8_t (*)(void *, uint32_t))0x47ddb0)
-#define fn_47ddd0 ((uint8_t (*)(void *, uint32_t))0x47ddd0)
-#define lib_crt_ValidateExecute ((uint8_t (*)(uint32_t))0x47ddf0)
 #define fn_47ddf0 lib_crt_ValidateExecute
-#define lib_crt_abort ((uint32_t (*)(void))0x47de10)
 #define fn_47de10 lib_crt_abort
-#define lib_crt_crtGetStringTypeW ((int32_t (*)(uint32_t, void *, int32_t, void *, uint32_t, uint32_t))0x47de30)
 #define fn_47de30 lib_crt_crtGetStringTypeW
-#define lib_crt_crtGetStringTypeA ((int32_t (*)(uint32_t, char *, int32_t, void *, uint32_t, uint32_t))0x47dfc0)
 #define fn_47dfc0 lib_crt_crtGetStringTypeA
-#define lib_crt_alloc_osfhnd ((int32_t (*)(void))0x47e0f0)
 #define fn_47e0f0 lib_crt_alloc_osfhnd
-#define lib_crt_set_osfhnd ((uint32_t (*)(uint32_t, void *))0x47e260)
 #define fn_47e260 lib_crt_set_osfhnd
-#define lib_crt_free_osfhnd ((uint32_t (*)(uint32_t))0x47e310)
 #define fn_47e310 lib_crt_free_osfhnd
-#define lib_crt_get_osfhandle ((uint32_t (*)(uint32_t))0x47e3b0)
 #define fn_47e3b0 lib_crt_get_osfhandle
-#define lib_crt_lock_fhandle ((uint32_t (*)(uint32_t))0x47e4b0)
 #define fn_47e4b0 lib_crt_lock_fhandle
-#define lib_crt_unlock_fhandle ((uint32_t (*)(uint32_t))0x47e520)
 #define fn_47e520 lib_crt_unlock_fhandle
-#define lib_crt_getbuf ((uint32_t (*)(void *))0x47e550)
 #define fn_47e550 lib_crt_getbuf
-#define lib_crt_sopen ((uint32_t (*)(char *, uint32_t, uint32_t, uint32_t))0x47e5d0)
 #define fn_47e5d0 lib_crt_sopen
-#define lib_crt_statusfp ((uint32_t (*)(void))0x47e970)
 #define fn_47e970 lib_crt_statusfp
-#define lib_crt_clearfp ((uint32_t (*)(void))0x47e990)
 #define fn_47e990 lib_crt_clearfp
-#define lib_crt_control87 ((uint32_t (*)(uint32_t, uint32_t))0x47e9b0)
 #define fn_47e9b0 lib_crt_control87
-#define lib_crt_controlfp ((uint32_t (*)(uint32_t, uint32_t))0x47e9f0)
 #define fn_47e9f0 lib_crt_controlfp
-#define lib_crt_abstract_cw ((uint32_t (*)(uint32_t))0x47ea40)
 #define fn_47ea40 lib_crt_abstract_cw
-#define lib_crt_hw_cw ((uint32_t (*)(void))0x47eae0)
 #define fn_47eae0 lib_crt_hw_cw
-#define lib_crt_abstract_sw ((uint32_t (*)(uint8_t))0x47eb70)
 #define fn_47eb70 lib_crt_abstract_sw
-#define lib_crt_ZeroTail ((uint32_t (*)(int32_t, int32_t))0x47ebb0)
 #define fn_47ebb0 lib_crt_ZeroTail
-#define lib_crt_IncMan ((uint32_t (*)(int32_t, int32_t))0x47ec20)
 #define fn_47ec20 lib_crt_IncMan
-#define lib_crt_RoundMan ((uint32_t (*)(int32_t, int32_t))0x47ec90)
 #define fn_47ec90 lib_crt_RoundMan
-#define lib_crt_CopyMan ((uint32_t (*)(int32_t, void *))0x47ed30)
 #define fn_47ed30 lib_crt_CopyMan
-#define lib_crt_FillZeroMan ((uint32_t (*)(void *))0x47ed50)
 #define fn_47ed50 lib_crt_FillZeroMan
-#define lib_crt_IsZeroMan ((uint32_t (*)(void *))0x47ed60)
 #define fn_47ed60 lib_crt_IsZeroMan
-#define lib_crt_ShrMan ((uint32_t (*)(void *, int32_t))0x47ed80)
 #define fn_47ed80 lib_crt_ShrMan
-#define lib_crt_ld12cvt ((uint32_t (*)(void *, void *, void *))0x47ee40)
 #define fn_47ee40 lib_crt_ld12cvt
-#define fn_47f010 ((uint32_t (*)(uint32_t, uint32_t))0x47f010)
-#define fn_47f030 ((uint32_t (*)(uint32_t, uint32_t))0x47f030)
-#define fn_47f0d0 ((uint32_t (*)(uint32_t, uint32_t))0x47f0d0)
-#define fn_47f150 ((uint32_t (*)(uint32_t, uint32_t))0x47f150)
-#define lib_crt_fptostr ((uint32_t (*)(char *, int32_t, int32_t))0x47f190)
 #define fn_47f190 lib_crt_fptostr
-#define lib_crt_fltout2 ((int32_t (*)(uint32_t, uint32_t, void *, char *))0x47f230)
 #define fn_47f230 lib_crt_fltout2
-#define lib_crt_dtold ((uint32_t (*)(void *, void *))0x47f2c0)
 #define fn_47f2c0 lib_crt_dtold
-#define lib_crt_fptrap ((uint32_t (*)(void))0x47f380)
 #define fn_47f380 lib_crt_fptrap
-#define lib_crt_isatty ((uint8_t (*)(uint32_t))0x47f390)
 #define fn_47f390 lib_crt_isatty
-#define lib_crt_wctomb ((uint32_t (*)(uint32_t, uint32_t))0x47f3c0)
 #define fn_47f3c0 lib_crt_wctomb
-#define lib_crt_wctomb_lk ((int32_t (*)(char *, uint32_t))0x47f430)
 #define fn_47f430 lib_crt_wctomb_lk
-#define lib_crt_87except ((uint32_t (*)(int32_t, void *, void *))0x47f4b0)
 #define fn_47f4b0 lib_crt_87except
-#define lib_crt_get_lc_time ((uint32_t (*)(int32_t))0x47f680)
 #define fn_47f680 lib_crt_get_lc_time
-#define lib_crt_free_lc_time ((uint32_t (*)(void *))0x47fa00)
 #define fn_47fa00 lib_crt_free_lc_time
-#define lib_crt_storeTimeFmt ((uint32_t (*)(char *, int32_t))0x47fc40)
 #define fn_47fc40 lib_crt_storeTimeFmt
-#define fn_47ff40 ((uint32_t (*)(char *))0x47ff40)
-#define fn_4801c0 ((uint32_t (*)(char *))0x4801c0)
-#define lib_crt_strcspn ((uint32_t (*)(char *, char *))0x480540)
 #define fn_480540 lib_crt_strcspn
-#define fn_480a80 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x480a80)
-#define lib_crt_mbtowc_lk ((uint32_t (*)(void *, void *, uint32_t))0x480b00)
 #define fn_480b00 lib_crt_mbtowc_lk
-#define lib_crt_allshl ((AM_FASTCALL int64_t (*)(uint32_t, int32_t))0x480c00)
 #define fn_480c00 lib_crt_allshl
-#define lib_crt_ungetc ((uint32_t (*)(uint32_t, void *))0x480c50)
 #define fn_480c50 lib_crt_ungetc
-#define lib_crt_lseeki64 ((uint64_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x480ce0)
 #define fn_480ce0 lib_crt_lseeki64
-#define lib_crt_lseeki64_lk ((uint64_t (*)(uint32_t, int32_t, int32_t, uint32_t))0x480d70)
 #define fn_480d70 lib_crt_lseeki64_lk
-#define lib_crt_crtMessageBoxA ((int32_t (*)(uint32_t, uint32_t, uint32_t))0x480ec0)
 #define fn_480ec0 lib_crt_crtMessageBoxA
-#define fn_480f50 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x480f50)
-#define lib_crt_wcstombs_lk ((uint32_t (*)(char *, void *, uint32_t))0x480fd0)
 #define fn_480fd0 lib_crt_wcstombs_lk
-#define lib_crt_wcsncnt ((int32_t (*)(void *, int32_t))0x4811c0)
 #define fn_4811c0 lib_crt_wcsncnt
-#define lib_crt_getenv_lk ((int32_t (*)(char *))0x481230)
 #define fn_481230 lib_crt_getenv_lk
-#define lib_crt_signal ((int32_t (*)(int32_t, int32_t))0x4812c0)
 #define fn_4812c0 lib_crt_signal
-#define lib_crt_raise ((uint32_t (*)(int32_t))0x481580)
 #define fn_481580 lib_crt_raise
-#define lib_crt_siglookup ((uint32_t (*)(int32_t, uint32_t))0x481790)
 #define fn_481790 lib_crt_siglookup
-#define lib_crt_chsize_lk ((int32_t (*)(void))0x481860)
 #define fn_481860 lib_crt_chsize_lk
-#define lib_crt_addl ((uint32_t (*)(uint32_t, uint32_t, void *))0x4819b0)
 #define fn_4819b0 lib_crt_addl
-#define lib_crt_add_12 ((uint32_t (*)(void *, void *))0x4819e0)
 #define fn_4819e0 lib_crt_add_12
-#define lib_crt_shl_12 ((uint32_t (*)(void *))0x481a50)
 #define fn_481a50 lib_crt_shl_12
-#define lib_crt_shr_12 ((uint32_t (*)(void *))0x481a80)
 #define fn_481a80 lib_crt_shr_12
-#define lib_crt_mtold12 ((uint32_t (*)(char *, int32_t, void *))0x481ab0)
 #define fn_481ab0 lib_crt_mtold12
-#define lib_crt_strgtold12 ((uint32_t (*)(void *, void *, void *, uint32_t, int32_t, int32_t, int32_t))0x481bb0)
 #define fn_481bb0 lib_crt_strgtold12
-#define fn_482390 ((uint32_t (*)(int32_t, uint32_t, uint32_t, int32_t, uint8_t, void *))0x482390)
-#define lib_crt_raise_exc ((uint32_t (*)(void *, void *, uint8_t, uint32_t, void *, void *))0x4829a0)
 #define fn_4829a0 lib_crt_raise_exc
-#define lib_crt_handle_exc ((uint8_t (*)(uint32_t, void *, uint32_t))0x482ce0)
 #define fn_482ce0 lib_crt_handle_exc
-#define lib_crt_set_errno ((uint32_t (*)(int32_t))0x4830c0)
 #define fn_4830c0 lib_crt_set_errno
-#define fn_483160 ((uint32_t (*)(void))0x483160)
-#define lib_crt_statfp ((int32_t (*)(void))0x483170)
 #define fn_483170 lib_crt_statfp
-#define lib_crt_clrfp ((int32_t (*)(void))0x483180)
 #define fn_483180 lib_crt_clrfp
-#define lib_crt_ctrlfp ((int32_t (*)(void))0x4831a0)
 #define fn_4831a0 lib_crt_ctrlfp
-#define lib_crt_set_statfp ((uint32_t (*)(void))0x4831d0)
 #define fn_4831d0 lib_crt_set_statfp
-#define lib_crt_getlocaleinfo ((uint32_t (*)(int32_t, uint32_t, uint32_t, char *))0x483230)
 #define fn_483230 lib_crt_getlocaleinfo
-#define lib_crt_crtGetLocaleInfoW ((int32_t (*)(uint32_t, uint32_t, void *, int32_t, uint32_t))0x4833f0)
 #define fn_4833f0 lib_crt_crtGetLocaleInfoW
-#define lib_crt_crtGetLocaleInfoA ((int32_t (*)(uint32_t, uint32_t, char *, int32_t, uint32_t))0x483520)
 #define fn_483520 lib_crt_crtGetLocaleInfoA
-#define lib_crt_wcstoxl ((uint32_t (*)(void *, void *, uint32_t, uint32_t))0x483680)
 #define fn_483680 lib_crt_wcstoxl
-#define lib_crt_mbsnbicoll ((int32_t (*)(uint32_t, uint32_t, int32_t))0x483880)
 #define fn_483880 lib_crt_mbsnbicoll
-#define lib_crt_wtomb_environ ((uint32_t (*)(void))0x4838c0)
 #define fn_4838c0 lib_crt_wtomb_environ
-#define lib_crt_setmode_lk ((int32_t (*)(uint32_t, int32_t))0x4839b0)
 #define fn_4839b0 lib_crt_setmode_lk
-#define lib_crt_ld12mul ((uint32_t (*)(void *, void *))0x483a20)
 #define fn_483a20 lib_crt_ld12mul
-#define lib_crt_multtenpow12 ((uint32_t (*)(void *, uint32_t, int32_t))0x483ce0)
 #define fn_483ce0 lib_crt_multtenpow12
-#define lib_crt_set_exp ((uint32_t (*)(uint32_t, uint32_t, int16_t))0x483d70)
 #define fn_483d70 lib_crt_set_exp
-#define lib_crt_decomp ((uint32_t (*)(uint32_t, uint32_t, void *))0x483ea0)
 #define fn_483ea0 lib_crt_decomp
-#define lib_crt_towupper_483fa0 ((uint32_t (*)(uint32_t))0x483fa0)
 #define fn_483fa0 lib_crt_towupper_483fa0
-#define lib_crt_towupper ((uint32_t (*)(uint32_t))0x484030)
 #define fn_484030 lib_crt_towupper
-#define lib_crt_iswctype ((uint32_t (*)(uint32_t, uint32_t))0x4840b0)
 #define fn_4840b0 lib_crt_iswctype
-#define lib_crt_crtCompareStringA ((int32_t (*)(uint32_t, uint32_t, void *, void *, void *, int32_t, uint32_t))0x484390)
 #define fn_484390 lib_crt_crtCompareStringA
-#define fn_484660 ((int32_t (*)(char *, int32_t))0x484660)
-#define lib_crt_crtsetenv ((uint32_t (*)(char *, int32_t))0x484690)
 #define fn_484690 lib_crt_crtsetenv
-#define lib_crt_findenv ((int32_t (*)(uint32_t, int32_t))0x4848a0)
 #define fn_4848a0 lib_crt_findenv
-#define fn_484920 ((uint32_t (*)(void *))0x484920)
-#define fn_484bee ((uint32_t (*)(void *, void *, void *, void *))0x484bee)
-#define fn_484f48 ((void * (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t))0x484f48)
-#define fn_484f4e ((int32_t (*)(uint32_t, void *, void *, void *))0x484f4e)
-#define fn_4852d2 ((int16_t (*)(char *, char *, uint32_t))0x4852d2)
-#define fn_4852d8 ((int32_t (*)(void *))0x4852d8)
-#define fn_4852de ((int32_t (*)(void *, void *, char *, void *, void *, uint32_t))0x4852de)
-#define fn_4852e4 ((int32_t (*)(char *, void *, void *))0x4852e4)
-#define lib_ctl3d_LpfnGetDefWndProcNull ((void * (*)(void *))0x485340)
 #define fn_485340 lib_ctl3d_LpfnGetDefWndProcNull
-#define lib_ctl3d_LpfnGetDefWndProc ((void * (*)(void *, int32_t))0x485360)
 #define fn_485360 lib_ctl3d_LpfnGetDefWndProc
-#define lib_ctl3d_SubclassWindow ((uint32_t (*)(void *, int32_t))0x4853b0)
 #define fn_4853b0 lib_ctl3d_SubclassWindow
-#define lib_ctl3d_HookSubclassWindow ((uint32_t (*)(uint32_t, uint32_t))0x485550)
 #define fn_485550 lib_ctl3d_HookSubclassWindow
-#define lib_ctl3d_CleanupSubclass ((uint32_t (*)(void *, uint32_t, uint32_t, void *, uint32_t))0x485590)
 #define fn_485590 lib_ctl3d_CleanupSubclass
-#define lib_ctl3d_DeleteObjectNull ((uint32_t (*)(void *))0x4855f0)
 #define fn_4855f0 lib_ctl3d_DeleteObjectNull
-#define lib_ctl3d_DeleteObjects ((uint32_t (*)(void))0x485610)
 #define fn_485610 lib_ctl3d_DeleteObjects
-#define lib_ctl3d_PatFill ((uint32_t (*)(void *, void *))0x485640)
 #define fn_485640 lib_ctl3d_PatFill
-#define lib_ctl3d_DrawRec3d ((uint32_t (*)(void *, void *, uint16_t, uint16_t, uint16_t))0x485670)
 #define fn_485670 lib_ctl3d_DrawRec3d
-#define lib_ctl3d_DrawInsetRect3d ((uint32_t (*)(uint32_t, void *, uint16_t))0x4857b0)
 #define fn_4857b0 lib_ctl3d_DrawInsetRect3d
-#define lib_ctl3d_MyGetTextExtent ((uint32_t (*)(void *, char *, void *, void *))0x485860)
 #define fn_485860 lib_ctl3d_MyGetTextExtent
-#define lib_ctl3d_Ctl3dRegister ((AM_STDCALL uint32_t (*)(uint32_t))0x485910)
 #define fn_485910 lib_ctl3d_Ctl3dRegister
-#define lib_ctl3d_Ctl3dUnregister ((AM_STDCALL uint32_t (*)(int32_t))0x485980)
 #define fn_485980 lib_ctl3d_Ctl3dUnregister
-#define lib_ctl3d_Ctl3dAutoSubclass ((AM_STDCALL uint32_t (*)(uint32_t))0x485a40)
 #define fn_485a40 lib_ctl3d_Ctl3dAutoSubclass
-#define lib_ctl3d_Ctl3dAutoSubclassEx ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x485a50)
 #define fn_485a50 lib_ctl3d_Ctl3dAutoSubclassEx
-#define lib_ctl3d_Ctl3dIsAutoSubclass ((uint32_t (*)(void))0x485b90)
 #define fn_485b90 lib_ctl3d_Ctl3dIsAutoSubclass
-#define lib_ctl3d_Ctl3dUnAutoSubclass ((uint32_t (*)(void))0x485bc0)
 #define fn_485bc0 lib_ctl3d_Ctl3dUnAutoSubclass
-#define lib_ctl3d_Ctl3dUnsubclassCtl ((AM_STDCALL uint32_t (*)(void *))0x485cc0)
 #define fn_485cc0 lib_ctl3d_Ctl3dUnsubclassCtl
-#define lib_ctl3d_CheckChildSubclass ((uint32_t (*)(void *, uint32_t, uint32_t))0x485ec0)
 #define fn_485ec0 lib_ctl3d_CheckChildSubclass
-#define lib_ctl3d_Ctl3dCheckSubclassDlg ((AM_STDCALL uint32_t (*)(void *, uint16_t))0x485f70)
 #define fn_485f70 lib_ctl3d_Ctl3dCheckSubclassDlg
-#define lib_ctl3d_Ctl3dCtlColorEx ((AM_STDCALL uint32_t (*)(uint32_t, void *, void *))0x486070)
 #define fn_486070 lib_ctl3d_Ctl3dCtlColorEx
-#define lib_ctl3d_Ctl3dDlgFramePaintI ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t, void *, int32_t))0x486150)
 #define fn_486150 lib_ctl3d_Ctl3dDlgFramePaintI
-#define lib_ctl3d_Ctl3dWinIniChange ((uint32_t (*)(void))0x486400)
 #define fn_486400 lib_ctl3d_Ctl3dWinIniChange
-#define lib_ctl3d_FInit3dDialogs ((uint32_t (*)(void))0x4864a0)
 #define fn_4864a0 lib_ctl3d_FInit3dDialogs
-#define lib_ctl3d_End3dDialogs ((uint32_t (*)(void))0x486690)
 #define fn_486690 lib_ctl3d_End3dDialogs
-#define lib_ctl3d_InternalCtl3dColorChange ((uint32_t (*)(int32_t))0x486770)
 #define fn_486770 lib_ctl3d_InternalCtl3dColorChange
-#define lib_ctl3d_Ctl3dDlgProc ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t, void *))0x486900)
 #define fn_486900 lib_ctl3d_Ctl3dDlgProc
-#define lib_ctl3d_DoesChildNeedSubclass ((uint32_t (*)(void *))0x486c30)
 #define fn_486c30 lib_ctl3d_DoesChildNeedSubclass
-#define lib_ctl3d_Ctl3dHook ((AM_STDCALL uint32_t (*)(int32_t, void *, void *))0x486c70)
 #define fn_486c70 lib_ctl3d_Ctl3dHook
-#define lib_ctl3d_FBtn ((uint32_t (*)(uint32_t, uint16_t))0x486e20)
 #define fn_486e20 lib_ctl3d_FBtn
-#define fn_486e50 ((uint8_t (*)(void))0x486e50)
-#define fn_486ea0 ((uint8_t (*)(void))0x486ea0)
-#define lib_ctl3d_DoSubclassCtl ((uint8_t (*)(void *, uint16_t, int16_t, uint32_t))0x487050)
 #define fn_487050 lib_ctl3d_DoSubclassCtl
-#define lib_ctl3d_Inval3dCtl ((uint32_t (*)(void *, int32_t))0x487140)
 #define fn_487140 lib_ctl3d_Inval3dCtl
-#define lib_ctl3d_Val3dCtl ((uint32_t (*)(void *))0x487200)
 #define fn_487200 lib_ctl3d_Val3dCtl
-#define lib_ctl3d_DrawPushButton ((uint32_t (*)(void *, void *, void *, char *, int32_t, int16_t, int32_t))0x487270)
 #define fn_487270 lib_ctl3d_DrawPushButton
-#define lib_ctl3d_BtnPaint ((uint32_t (*)(void *, void *, uint32_t))0x4875b0)
 #define fn_4875b0 lib_ctl3d_BtnPaint
-#define lib_ctl3d_BtnWndProc3d ((AM_STDCALL uint32_t (*)(void *, uint32_t, void *, void *))0x487b00)
 #define fn_487b00 lib_ctl3d_BtnWndProc3d
-#define lib_ctl3d_ListEditPaint3d ((uint32_t (*)(void *, int32_t, int32_t))0x487de0)
 #define fn_487de0 lib_ctl3d_ListEditPaint3d
-#define lib_ctl3d_ShareEditComboWndProc3d ((uint32_t (*)(void *, uint32_t, uint32_t, void *, int32_t))0x488120)
 #define fn_488120 lib_ctl3d_ShareEditComboWndProc3d
-#define lib_ctl3d_SharedListWndProc ((uint32_t (*)(void *, uint32_t, uint32_t, void *, uint32_t))0x4882a0)
 #define fn_4882a0 lib_ctl3d_SharedListWndProc
-#define lib_ctl3d_StaticPrint ((uint32_t (*)(void *, void *, void *, uint32_t))0x488550)
 #define fn_488550 lib_ctl3d_StaticPrint
-#define lib_ctl3d_StaticPaint ((uint32_t (*)(void *, void *))0x488630)
 #define fn_488630 lib_ctl3d_StaticPaint
-#define lib_ctl3d_LibMain ((uint32_t (*)(uint32_t, int32_t))0x488920)
 #define fn_488920 lib_ctl3d_LibMain
-#define lib_ctl3d_LoadUIBitmap ((AM_STDCALL void * (*)(void *, char *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x4889f0)
 #define fn_4889f0 lib_ctl3d_LoadUIBitmap
-#define fn_488bac ((void * (*)(void *))0x488bac)
-#define fn_488bb2 ((int32_t (*)(void *, void *))0x488bb2)
-#define lib_mfc_WinMain ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x488bb8)
 #define fn_488bb8 lib_mfc_WinMain
-#define lib_mfc_AfxInitialize ((AM_STDCALL uint32_t (*)(int32_t, uint32_t))0x488bd0)
 #define fn_488bd0 lib_mfc_AfxInitialize
-#define lib_mfc_AFX_TERM_APP_STATE_ctor ((uint32_t (*)(void))0x488bee)
 #define fn_488bee lib_mfc_AFX_TERM_APP_STATE_ctor
-#define fn_488c15 ((uint32_t (*)(void))0x488c15)
-#define fn_488c1f ((uint32_t (*)(void))0x488c1f)
-#define lib_mfc_CToolTipCtrl_ctor ((uint32_t (*)(void))0x488c3b)
 #define fn_488c3b lib_mfc_CToolTipCtrl_ctor
-#define fn_488c74 ((AM_STDCALL uint32_t (*)(uint8_t))0x488c74)
-#define lib_mfc_CToolTipCtrl_Create ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x488c90)
 #define fn_488c90 lib_mfc_CToolTipCtrl_Create
-#define lib_mfc_CToolTipCtrl_dtor ((uint32_t (*)(void))0x488cdb)
 #define fn_488cdb lib_mfc_CToolTipCtrl_dtor
-#define lib_mfc_CToolTipCtrl_DestroyToolTipCtrl ((AM_THISCALL uint32_t (*)(void *))0x488d22)
 #define fn_488d22 lib_mfc_CToolTipCtrl_DestroyToolTipCtrl
-#define lib_mfc_CToolTipCtrl_OnAddTool ((AM_THISCALL uint32_t (*)(void *, uint32_t, void *))0x488d3c)
 #define fn_488d3c lib_mfc_CToolTipCtrl_OnAddTool
-#define lib_mfc_CToolTipCtrl_OnWindowFromPoint ((AM_STDCALL void * (*)(uint32_t, void *))0x488dc7)
 #define fn_488dc7 lib_mfc_CToolTipCtrl_OnWindowFromPoint
-#define lib_mfc_CToolTipCtrl_AddTool_488e3a ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, int32_t, uint32_t))0x488e3a)
 #define fn_488e3a lib_mfc_CToolTipCtrl_AddTool_488e3a
-#define lib_mfc_CToolTipCtrl_AddTool_488e88 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint16_t, int32_t, uint32_t))0x488e88)
 #define fn_488e88 lib_mfc_CToolTipCtrl_AddTool_488e88
-#define lib_mfc_CToolTipCtrl_DelTool ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x488ee2)
 #define fn_488ee2 lib_mfc_CToolTipCtrl_DelTool
-#define lib_mfc_CToolTipCtrl_GetText ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x488f13)
 #define fn_488f13 lib_mfc_CToolTipCtrl_GetText
-#define lib_mfc_CToolTipCtrl_GetToolInfo ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, uint32_t))0x488f5e)
 #define fn_488f5e lib_mfc_CToolTipCtrl_GetToolInfo
-#define lib_mfc_CToolTipCtrl_HitTest ((AM_THISCALL uint8_t (*)(int32_t, int32_t, uint32_t, uint32_t, uint32_t))0x488f90)
 #define fn_488f90 lib_mfc_CToolTipCtrl_HitTest
-#define lib_mfc_CToolTipCtrl_SetToolRect ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x489003)
 #define fn_489003 lib_mfc_CToolTipCtrl_SetToolRect
-#define lib_mfc_CToolTipCtrl_UpdateTipText_489045 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x489045)
 #define fn_489045 lib_mfc_CToolTipCtrl_UpdateTipText_489045
-#define lib_mfc_CToolTipCtrl_UpdateTipText_48907c ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x48907c)
 #define fn_48907c lib_mfc_CToolTipCtrl_UpdateTipText_48907c
-#define lib_mfc_CToolTipCtrl_FillInToolInfo ((AM_STDCALL uint32_t (*)(void *, int32_t, int32_t))0x4890cc)
 #define fn_4890cc lib_mfc_CToolTipCtrl_FillInToolInfo
-#define lib_mfc_CWnd_EnableToolTips ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48911f)
 #define fn_48911f lib_mfc_CWnd_EnableToolTips
-#define lib_mfc_CWnd_FilterToolTipMessage ((AM_STDCALL uint32_t (*)(uint32_t))0x4891d1)
 #define fn_4891d1 lib_mfc_CWnd_FilterToolTipMessage
-#define lib_mfc_RelayToolTipMessage ((AM_STDCALL uint32_t (*)(int32_t, void *))0x4894cb)
 #define fn_4894cb lib_mfc_RelayToolTipMessage
-#define fn_489550 ((char (*)(char *))0x489550)
-#define lib_mfc_CSimpleException_InitString ((AM_THISCALL uint32_t (*)(void *))0x489718)
 #define fn_489718 lib_mfc_CSimpleException_InitString
-#define fn_489784 ((uint32_t (*)(void))0x489784)
-#define fn_48979f ((uint32_t (*)(void))0x48979f)
-#define lib_mfc_CTime_ctor_4897ba ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x4897ba)
 #define fn_4897ba lib_mfc_CTime_ctor_4897ba
-#define lib_mfc_CTime_ctor_489806 ((AM_THISCALL uint32_t (*)(void *, uint16_t, uint16_t, uint32_t))0x489806)
 #define fn_489806 lib_mfc_CTime_ctor_489806
-#define lib_mfc_CTime_ctor_48986f ((AM_THISCALL uint32_t (*)(void *, void *, uint32_t))0x48986f)
 #define fn_48986f lib_mfc_CTime_ctor_48986f
-#define lib_mfc_CTime_ctor_4898bb ((AM_THISCALL uint32_t (*)(void *, void *, uint32_t))0x4898bb)
 #define fn_4898bb lib_mfc_CTime_ctor_4898bb
-#define lib_mfc_CTime_GetLocalTm ((AM_STDCALL uint32_t (*)(void *))0x489946)
 #define fn_489946 lib_mfc_CTime_GetLocalTm
-#define lib_mfc_CTimeSpan_Format ((AM_THISCALL uint32_t (*)(void *, uint32_t, void *))0x4899b5)
 #define fn_4899b5 lib_mfc_CTimeSpan_Format
-#define fn_489ae1 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489ae1)
-#define fn_489b3d ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489b3d)
-#define fn_489b8e ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489b8e)
-#define fn_489bdf ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489bdf)
-#define fn_489c3b ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x489c3b)
-#define lib_CObArray_CObArray ((AM_THISCALL uint32_t (*)(void *))0x489c97)
 #define fn_489c97 lib_CObArray_CObArray
-#define fn_489cae ((AM_STDCALL uint32_t (*)(uint8_t))0x489cae)
-#define fn_489cca ((uint32_t (*)(void))0x489cca)
-#define lib_CObArray_SetSize ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x489d01)
 #define fn_489d01 lib_CObArray_SetSize
-#define fn_489e24 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x489e24)
-#define fn_489e8a ((AM_THISCALL uint32_t (*)(int32_t))0x489e8a)
-#define fn_489ed0 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x489ed0)
-#define fn_489ef7 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, int32_t))0x489ef7)
-#define lib_mfc_CObArray_Serialize ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48a00a)
 #define fn_48a00a lib_mfc_CObArray_Serialize
-#define lib_CPtrArray_CPtrArray ((AM_THISCALL uint32_t (*)(void *))0x48a07a)
 #define fn_48a07a lib_CPtrArray_CPtrArray
-#define fn_48a091 ((AM_STDCALL uint32_t (*)(uint8_t))0x48a091)
-#define fn_48a0ad ((uint32_t (*)(void))0x48a0ad)
-#define lib_CPtrArray_SetSize ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x48a0e4)
 #define fn_48a0e4 lib_CPtrArray_SetSize
-#define fn_48a207 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x48a207)
-#define fn_48a26d ((AM_THISCALL uint32_t (*)(int32_t))0x48a26d)
-#define fn_48a2b3 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x48a2b3)
-#define fn_48a2da ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, int32_t))0x48a2da)
-#define fn_48a3ed ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48a3ed)
-#define fn_48a410 ((AM_STDCALL uint32_t (*)(uint8_t))0x48a410)
-#define fn_48a42c ((AM_THISCALL uint32_t (*)(int32_t))0x48a42c)
-#define fn_48a44c ((uint32_t (*)(void))0x48a44c)
-#define fn_48a47f ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x48a47f)
-#define fn_48a4d4 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48a4d4)
-#define fn_48a4ed ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48a4ed)
-#define fn_48a517 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48a517)
-#define fn_48a589 ((AM_THISCALL int32_t (*)(int32_t))0x48a589)
-#define fn_48a64d ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48a64d)
-#define fn_48a6a6 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, void *))0x48a6a6)
-#define lib_mfc_CPlex_Create ((AM_STDCALL uint32_t (*)(void *, int32_t, int32_t))0x48a6c9)
 #define fn_48a6c9 lib_mfc_CPlex_Create
-#define lib_mfc_CPlex_FreeDataChain ((AM_THISCALL uint32_t (*)(void *))0x48a6e9)
 #define fn_48a6e9 lib_mfc_CPlex_FreeDataChain
-#define fn_48a726 ((AM_STDCALL uint32_t (*)(uint8_t))0x48a726)
-#define fn_48a742 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x48a742)
-#define fn_48a788 ((AM_THISCALL uint32_t (*)(int32_t))0x48a788)
-#define fn_48a7b3 ((uint32_t (*)(void))0x48a7b3)
-#define lib_mfc_CMapPtrToPtr_NewAssoc ((AM_THISCALL uint32_t (*)(int32_t))0x48a7e6)
 #define fn_48a7e6 lib_mfc_CMapPtrToPtr_NewAssoc
-#define fn_48a830 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48a830)
-#define fn_48a849 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, void *))0x48a849)
-#define lib_mfc_CMapPtrToPtr_GetValueAt ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48a87b)
 #define fn_48a87b lib_mfc_CMapPtrToPtr_GetValueAt
-#define fn_48a8ae ((AM_STDCALL uint8_t (*)(uint32_t, void *))0x48a8ae)
-#define fn_48a8d0 ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48a8d0)
-#define fn_48a920 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48a920)
-#define lib_mfc_CMapPtrToPtr_GetNextAssoc ((AM_THISCALL uint32_t (*)(int32_t, void *, void *, void *))0x48a962)
 #define fn_48a962 lib_mfc_CMapPtrToPtr_GetNextAssoc
-#define fn_48a9fb ((AM_STDCALL uint32_t (*)(uint8_t))0x48a9fb)
-#define fn_48aa17 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x48aa17)
-#define fn_48aa5d ((AM_THISCALL uint32_t (*)(int32_t))0x48aa5d)
-#define fn_48aaaf ((uint32_t (*)(void))0x48aaaf)
-#define fn_48aae2 ((AM_THISCALL uint32_t (*)(int32_t))0x48aae2)
-#define fn_48ab42 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48ab42)
-#define fn_48ab6b ((AM_THISCALL uint32_t (*)(int32_t, char *, void *))0x48ab6b)
-#define fn_48abc5 ((AM_STDCALL uint8_t (*)(uint32_t, void *))0x48abc5)
-#define fn_48abe7 ((AM_STDCALL uint8_t (*)(uint32_t, void *))0x48abe7)
-#define fn_48ac09 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48ac09)
-#define fn_48ac6b ((AM_THISCALL uint32_t (*)(int32_t, char *))0x48ac6b)
-#define fn_48acd3 ((AM_THISCALL uint32_t (*)(int32_t, void *, uint32_t, void *))0x48acd3)
-#define lib_CWinApp_Run ((AM_THISCALL uint32_t (*)(int32_t))0x48ad44)
 #define fn_48ad44 lib_CWinApp_Run
-#define lib_mfc_CWinApp_WinHelpA ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x48ad66)
 #define fn_48ad66 lib_mfc_CWinApp_WinHelpA
-#define lib_mfc_CWinApp_OnIdle ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x48ae14)
 #define fn_48ae14 lib_mfc_CWinApp_OnIdle
-#define lib_mfc_CWinApp_DevModeChange ((AM_THISCALL uint32_t (*)(void *, char *))0x48ae7a)
 #define fn_48ae7a lib_mfc_CWinApp_DevModeChange
-#define lib_mfc_AfxThreadEntry ((uint32_t (*)(void))0x48af27)
 #define fn_48af27 lib_mfc_AfxThreadEntry
-#define lib_mfc_AfxGetThread ((uint32_t (*)(void))0x48b05c)
 #define fn_48b05c lib_mfc_AfxGetThread
-#define lib_mfc_AfxBeginThread ((AM_STDCALL int32_t (*)(uint32_t, int32_t, uint32_t, uint32_t, uint32_t))0x48b0f5)
 #define fn_48b0f5 lib_mfc_AfxBeginThread
-#define lib_mfc_AfxEndThread ((AM_STDCALL uint32_t (*)(uint32_t, int32_t))0x48b157)
 #define fn_48b157 lib_mfc_AfxEndThread
-#define lib_mfc_AfxInitThread ((uint32_t (*)(void))0x48b19f)
 #define fn_48b19f lib_mfc_AfxInitThread
-#define lib_mfc_AfxTermThread ((AM_STDCALL uint32_t (*)(int32_t))0x48b1fe)
 #define fn_48b1fe lib_mfc_AfxTermThread
-#define lib_mfc_CWinThread_CreateThread ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x48b262)
 #define fn_48b262 lib_mfc_CWinThread_CreateThread
-#define lib_mfc_CWinThread_Run ((AM_THISCALL uint32_t (*)(void *))0x48b36d)
 #define fn_48b36d lib_mfc_CWinThread_Run
-#define lib_mfc_CWinThread_OnIdle ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x48b450)
 #define fn_48b450 lib_mfc_CWinThread_OnIdle
-#define lib_mfc_CWinThread_DispatchThreadMessageEx ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48b567)
 #define fn_48b567 lib_mfc_CWinThread_DispatchThreadMessageEx
-#define lib_mfc_CWinThread_ProcessWndProcException ((AM_STDCALL int32_t (*)(void *, void *))0x48b6c5)
 #define fn_48b6c5 lib_mfc_CWinThread_ProcessWndProcException
-#define lib_mfc_CWinThread_ProcessMessageFilter ((AM_STDCALL uint32_t (*)(int32_t, void *))0x48b742)
 #define fn_48b742 lib_mfc_CWinThread_ProcessMessageFilter
-#define lib_mfc_IsHelpKey ((AM_STDCALL uint32_t (*)(int32_t))0x48b889)
 #define fn_48b889 lib_mfc_IsHelpKey
-#define lib_CWinThread_PumpMessage ((AM_THISCALL uint32_t (*)(void *))0x48b8ef)
 #define fn_48b8ef lib_CWinThread_PumpMessage
-#define lib_mfc_CCmdTarget_ctor ((AM_THISCALL uint32_t (*)(void *))0x48b92f)
 #define fn_48b92f lib_mfc_CCmdTarget_ctor
-#define fn_48b94f ((AM_STDCALL uint32_t (*)(uint8_t))0x48b94f)
-#define lib_mfc_CCmdTarget_dtor ((uint32_t (*)(void))0x48b96b)
 #define fn_48b96b lib_mfc_CCmdTarget_dtor
-#define lib_mfc_CCmdTarget_OnCmdMsg ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, int32_t, uint32_t))0x48b9a7)
 #define fn_48b9a7 lib_mfc_CCmdTarget_OnCmdMsg
-#define lib_mfc_DispatchCmdMsg ((uint32_t (*)(uint32_t, void *, uint32_t, void *, void *, uint32_t, void *))0x48babf)
 #define fn_48babf lib_mfc_DispatchCmdMsg
-#define lib_mfc_CCmdTarget_BeginWaitCursor ((uint32_t (*)(void))0x48bc07)
 #define fn_48bc07 lib_mfc_CCmdTarget_BeginWaitCursor
-#define lib_mfc_CCmdTarget_EndWaitCursor ((uint32_t (*)(void))0x48bc1c)
 #define fn_48bc1c lib_mfc_CCmdTarget_EndWaitCursor
-#define lib_mfc_CCmdTarget_OnFinalRelease ((AM_THISCALL uint32_t (*)(void *))0x48bc5e)
 #define fn_48bc5e lib_mfc_CCmdTarget_OnFinalRelease
-#define lib_mfc_CCmdTarget_GetRoutingFrame ((uint32_t (*)(void))0x48bcbb)
 #define fn_48bcbb lib_mfc_CCmdTarget_GetRoutingFrame
-#define lib_mfc_CCmdUI_ctor ((AM_THISCALL uint32_t (*)(void *))0x48bcc7)
 #define fn_48bcc7 lib_mfc_CCmdUI_ctor
-#define lib_mfc_CCmdUI_Enable ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48bced)
 #define fn_48bced lib_mfc_CCmdUI_Enable
-#define lib_mfc_CCmdUI_SetCheck ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48bd7d)
 #define fn_48bd7d lib_mfc_CCmdUI_SetCheck
-#define lib_mfc_CCmdUI_SetRadio ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48bddf)
 #define fn_48bddf lib_mfc_CCmdUI_SetRadio
-#define lib_mfc_CCmdUI_SetText ((AM_THISCALL uint32_t (*)(int32_t, char *))0x48be31)
 #define fn_48be31 lib_mfc_CCmdUI_SetText
-#define lib_mfc_CCmdUI_DoUpdate ((AM_THISCALL uint32_t (*)(void *, void *, int32_t))0x48be87)
 #define fn_48be87 lib_mfc_CCmdUI_DoUpdate
-#define lib_mfc_AfxSetNewHandler ((AM_STDCALL uint32_t (*)(uint32_t))0x48beff)
 #define fn_48beff lib_mfc_AfxSetNewHandler
-#define lib_operator_new ((int32_t (*)(uint32_t))0x48bf13)
 #define fn_48bf13 lib_operator_new
-#define lib_operator_delete ((uint32_t (*)(uint32_t))0x48bf4f)
 #define fn_48bf4f lib_operator_delete
-#define lib_mfc_CWnd_CheckRadioButton ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t))0x48bfa9)
 #define fn_48bfa9 lib_mfc_CWnd_CheckRadioButton
-#define lib_CWnd_GetDlgItem ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48bfdb)
 #define fn_48bfdb lib_CWnd_GetDlgItem
-#define lib_mfc_CWnd_GetDlgItemInt ((AM_THISCALL uint32_t (*)(int32_t, int32_t, void *, int32_t))0x48c033)
 #define fn_48c033 lib_mfc_CWnd_GetDlgItemInt
-#define lib_CWnd_GetDlgItemText ((AM_THISCALL uint32_t (*)(int32_t, int32_t, char *, int32_t))0x48c065)
 #define fn_48c065 lib_CWnd_GetDlgItemText
-#define lib_CWnd_SendDlgItemMessage ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, uint32_t, void *))0x48c09a)
 #define fn_48c09a lib_CWnd_SendDlgItemMessage
-#define lib_mfc_CWnd_SetDlgItemInt ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, int32_t))0x48c0d5)
 #define fn_48c0d5 lib_mfc_CWnd_SetDlgItemInt
-#define lib_CWnd_SetDlgItemText ((AM_THISCALL uint32_t (*)(int32_t, int32_t, char *))0x48c10a)
 #define fn_48c10a lib_CWnd_SetDlgItemText
-#define lib_mfc_CWnd_IsDlgButtonChecked ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48c139)
 #define fn_48c139 lib_mfc_CWnd_IsDlgButtonChecked
-#define lib_mfc_CWnd_ScrollWindowEx ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t, void *, void *, int32_t, void *, uint32_t))0x48c160)
 #define fn_48c160 lib_mfc_CWnd_ScrollWindowEx
-#define lib_mfc_CWnd_IsDialogMessageA ((AM_THISCALL uint32_t (*)(int32_t, void *))0x48c1af)
 #define fn_48c1af lib_mfc_CWnd_IsDialogMessageA
-#define lib_mfc_CWnd_GetStyle ((AM_THISCALL uint32_t (*)(int32_t))0x48c1e2)
 #define fn_48c1e2 lib_mfc_CWnd_GetStyle
-#define lib_mfc_CWnd_GetExStyle ((AM_THISCALL uint32_t (*)(int32_t))0x48c1fc)
 #define fn_48c1fc lib_mfc_CWnd_GetExStyle
-#define lib_CWnd_ModifyStyle ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x48c216)
 #define fn_48c216 lib_CWnd_ModifyStyle
-#define lib_mfc_CWnd_ModifyStyleEx_48c24a ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x48c24a)
 #define fn_48c24a lib_mfc_CWnd_ModifyStyleEx_48c24a
-#define lib_CWnd_SetWindowText ((AM_THISCALL uint32_t (*)(int32_t, char *))0x48c27e)
 #define fn_48c27e lib_CWnd_SetWindowText
-#define lib_mfc_CWnd_MoveWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x48c333)
 #define fn_48c333 lib_mfc_CWnd_MoveWindow
-#define lib_CWnd_SetWindowPos ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, uint32_t))0x48c374)
 #define fn_48c374 lib_CWnd_SetWindowPos
-#define lib_CWnd_ShowWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48c3c3)
 #define fn_48c3c3 lib_CWnd_ShowWindow
-#define lib_mfc_CWnd_IsWindowEnabled ((AM_THISCALL uint32_t (*)(int32_t))0x48c3ea)
 #define fn_48c3ea lib_mfc_CWnd_IsWindowEnabled
-#define lib_mfc_CWnd_EnableWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48c405)
 #define fn_48c405 lib_mfc_CWnd_EnableWindow
-#define lib_CWnd_SetFocus ((AM_THISCALL uint32_t (*)(int32_t))0x48c42c)
 #define fn_48c42c lib_CWnd_SetFocus
-#define lib_mfc_CWnd_GetDSCCursor ((AM_THISCALL uint32_t (*)(int32_t))0x48c4b4)
 #define fn_48c4b4 lib_mfc_CWnd_GetDSCCursor
-#define lib_mfc_CWnd_AttachControlSite_48c50d ((AM_THISCALL uint32_t (*)(void *, void *))0x48c50d)
 #define fn_48c50d lib_mfc_CWnd_AttachControlSite_48c50d
-#define lib_mfc_CWnd_AttachControlSite_48c53d ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x48c53d)
 #define fn_48c53d lib_mfc_CWnd_AttachControlSite_48c53d
-#define fn_48c582 ((uint8_t (*)(void))0x48c582)
-#define fn_48c588 ((AM_THISCALL uint32_t (*)(void *))0x48c588)
-#define lib_CString_CString_const_CString ((AM_THISCALL uint32_t (*)(void *, void *))0x48c598)
 #define fn_48c598 lib_CString_CString_const_CString
-#define lib_mfc_CString_AllocBuffer ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48c5cf)
 #define fn_48c5cf lib_mfc_CString_AllocBuffer
-#define lib_mfc_CString_Release_48c609 ((AM_THISCALL uint32_t (*)(void *))0x48c609)
 #define fn_48c609 lib_mfc_CString_Release_48c609
-#define lib_mfc_CString_Release_48c63b ((AM_STDCALL uint32_t (*)(void *))0x48c63b)
 #define fn_48c63b lib_mfc_CString_Release_48c63b
-#define lib_mfc_CString_Empty ((AM_THISCALL uint32_t (*)(void *))0x48c65e)
 #define fn_48c65e lib_mfc_CString_Empty
-#define lib_mfc_CString_CopyBeforeWrite ((AM_THISCALL uint32_t (*)(void *))0x48c67c)
 #define fn_48c67c lib_mfc_CString_CopyBeforeWrite
-#define lib_mfc_CString_AllocBeforeWrite ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48c6aa)
 #define fn_48c6aa lib_mfc_CString_AllocBeforeWrite
-#define fn_48c6d3 ((AM_THISCALL uint32_t (*)(void *))0x48c6d3)
-#define lib_mfc_CString_AllocCopy ((AM_THISCALL uint32_t (*)(void *, void *, int32_t, int32_t, int32_t))0x48c6fc)
 #define fn_48c6fc lib_mfc_CString_AllocCopy
-#define lib_CString_CString_LPCSTR ((AM_THISCALL uint32_t (*)(void *, char *))0x48c741)
 #define fn_48c741 lib_CString_CString_LPCSTR
-#define lib_mfc_CString_ctor ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48c79f)
 #define fn_48c79f lib_mfc_CString_ctor
-#define lib_mfc_CString_AssignCopy ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t))0x48c7ed)
 #define fn_48c7ed lib_mfc_CString_AssignCopy
-#define lib_mfc_CString_op_assign_48c81a ((AM_THISCALL uint32_t (*)(void *, void *))0x48c81a)
 #define fn_48c81a lib_mfc_CString_op_assign_48c81a
-#define fn_48c869 ((AM_STDCALL uint32_t (*)(char *))0x48c869)
-#define lib_mfc_CString_op_assign_48c890 ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48c890)
 #define fn_48c890 lib_mfc_CString_op_assign_48c890
-#define lib_mfc_CString_ConcatCopy ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, int32_t, uint32_t))0x48c8d1)
 #define fn_48c8d1 lib_mfc_CString_ConcatCopy
-#define fn_48c912 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x48c912)
-#define fn_48c978 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x48c978)
-#define fn_48c9ec ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x48c9ec)
-#define lib_mfc_CString_ConcatInPlace ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t))0x48ca60)
 #define fn_48ca60 lib_mfc_CString_ConcatInPlace
-#define fn_48cabf ((AM_STDCALL uint32_t (*)(char *))0x48cabf)
-#define fn_48cae6 ((AM_STDCALL uint32_t (*)(uint32_t))0x48cae6)
-#define lib_CString_operator_const_CString ((AM_STDCALL uint32_t (*)(void *))0x48cafb)
 #define fn_48cafb lib_CString_operator_const_CString
-#define lib_mfc_CString_GetBuffer ((AM_THISCALL int32_t (*)(void *, int32_t))0x48cb13)
 #define fn_48cb13 lib_mfc_CString_GetBuffer
-#define lib_mfc_CString_ReleaseBuffer ((AM_THISCALL uint32_t (*)(void *, int32_t))0x48cb62)
 #define fn_48cb62 lib_mfc_CString_ReleaseBuffer
-#define lib_mfc_CString_GetBufferSetLength ((AM_THISCALL int32_t (*)(void *, int32_t))0x48cb8a)
 #define fn_48cb8a lib_mfc_CString_GetBufferSetLength
-#define lib_mfc_CString_LockBuffer ((AM_THISCALL uint32_t (*)(void *))0x48cbdd)
 #define fn_48cbdd lib_mfc_CString_LockBuffer
-#define fn_48cc24 ((AM_THISCALL int32_t (*)(void *, uint32_t))0x48cc24)
-#define fn_48cc43 ((AM_THISCALL uint32_t (*)(void *))0x48cc43)
-#define fn_48cc55 ((AM_THISCALL uint32_t (*)(void *))0x48cc55)
-#define fn_48cc67 ((AM_THISCALL uint32_t (*)(void *))0x48cc67)
-#define fn_48cc79 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint8_t))0x48cc79)
-#define fn_48cc92 ((AM_THISCALL uint32_t (*)(void *))0x48cc92)
-#define fn_48cca6 ((AM_THISCALL uint32_t (*)(void *))0x48cca6)
-#define lib_mfc_wcstombsz ((int32_t (*)(char *, void *, int32_t))0x48ccba)
 #define fn_48ccba lib_mfc_wcstombsz
-#define lib_mfc_mbstowcsz ((int32_t (*)(void *, char *, int32_t))0x48ccf0)
 #define fn_48ccf0 lib_mfc_mbstowcsz
-#define lib_mfc_AfxA2WHelper ((AM_STDCALL void * (*)(void *, char *, int32_t))0x48cd25)
 #define fn_48cd25 lib_mfc_AfxA2WHelper
-#define fn_48ce51 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t, uint32_t, uint32_t))0x48ce51)
-#define lib_mfc_CDialog_ctor_48ced6 ((AM_THISCALL uint32_t (*)(void *))0x48ced6)
 #define fn_48ced6 lib_mfc_CDialog_ctor_48ced6
-#define fn_48cef8 ((AM_THISCALL uint32_t (*)(void *, uint8_t))0x48cef8)
-#define fn_48cf14 ((AM_THISCALL uint32_t (*)(void *))0x48cf14)
-#define lib_mfc_CDialog_Create ((AM_THISCALL uint32_t (*)(int32_t, char *, uint32_t))0x48cf52)
 #define fn_48cf52 lib_mfc_CDialog_Create
-#define lib_mfc_CDialog_CreateIndirect_48cfb4 ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48cfb4)
 #define fn_48cfb4 lib_mfc_CDialog_CreateIndirect_48cfb4
-#define lib_mfc_CDialog_CreateIndirect_48cfed ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t, uint32_t, uint32_t))0x48cfed)
 #define fn_48cfed lib_mfc_CDialog_CreateIndirect_48cfed
-#define lib_mfc_CWnd_CreateDlg ((AM_STDCALL uint32_t (*)(char *, uint32_t))0x48d018)
 #define fn_48d018 lib_mfc_CWnd_CreateDlg
-#define lib_mfc_CWnd_CreateDlgIndirect ((uint8_t (*)(void))0x48d06e)
 #define fn_48d06e lib_mfc_CWnd_CreateDlgIndirect
-#define lib_mfc_CDialog_ctor_48d29e ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48d29e)
 #define fn_48d29e lib_mfc_CDialog_ctor_48d29e
-#define lib_CDialog_CDialog ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48d2e0)
 #define fn_48d2e0 lib_CDialog_CDialog
-#define lib_mfc_CDialog_PreModal ((AM_THISCALL uint32_t (*)(int32_t))0x48d354)
 #define fn_48d354 lib_mfc_CDialog_PreModal
-#define lib_mfc_CDialog_PostModal ((AM_THISCALL uint32_t (*)(int32_t))0x48d38b)
 #define fn_48d38b lib_mfc_CDialog_PostModal
-#define lib_CDialog_DoModal ((int32_t (*)(void))0x48d3c9)
 #define fn_48d3c9 lib_CDialog_DoModal
-#define lib_CDialog_EndDialog ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48d52e)
 #define fn_48d52e lib_CDialog_EndDialog
-#define lib_mfc_CDialog_HandleInitDialog ((AM_THISCALL int32_t (*)(void *, uint32_t, uint32_t))0x48d576)
 #define fn_48d576 lib_mfc_CDialog_HandleInitDialog
-#define lib_mfc_AfxHelpEnabled ((uint32_t (*)(void))0x48d5fe)
 #define fn_48d5fe lib_mfc_AfxHelpEnabled
-#define lib_CDialog_OnInitDialog ((AM_THISCALL uint32_t (*)(int32_t))0x48d655)
 #define fn_48d655 lib_CDialog_OnInitDialog
-#define fn_48d6ba ((uint32_t (*)(void))0x48d6ba)
-#define fn_48d6d3 ((uint32_t (*)(void))0x48d6d3)
-#define lib_mfc_CDialog_CheckAutoCenter ((AM_THISCALL uint32_t (*)(int32_t))0x48d6db)
 #define fn_48d6db lib_mfc_CDialog_CheckAutoCenter
-#define fn_48d7d8 ((uint32_t (*)(void))0x48d7d8)
-#define fn_48d7e5 ((uint32_t (*)(void))0x48d7e5)
-#define fn_48d816 ((uint32_t (*)(void))0x48d816)
-#define fn_48d823 ((uint32_t (*)(void))0x48d823)
-#define fn_48d854 ((uint32_t (*)(void))0x48d854)
-#define fn_48d861 ((uint32_t (*)(void))0x48d861)
-#define fn_48d892 ((uint32_t (*)(void))0x48d892)
-#define fn_48d89f ((uint32_t (*)(void))0x48d89f)
-#define lib_mfc_CWnd_ctor_48d8c6 ((AM_THISCALL uint32_t (*)(void *))0x48d8c6)
 #define fn_48d8c6 lib_mfc_CWnd_ctor_48d8c6
-#define fn_48d8f0 ((AM_THISCALL void * (*)(void *, uint32_t))0x48d8f0)
-#define lib_mfc_CWnd_ctor_48d90c ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48d90c)
 #define fn_48d90c lib_mfc_CWnd_ctor_48d90c
-#define lib_mfc_CWnd_ModifyStyle ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x48d940)
 #define fn_48d940 lib_mfc_CWnd_ModifyStyle
-#define lib_mfc_AfxModifyStyle ((AM_STDCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x48d95a)
 #define fn_48d95a lib_mfc_AfxModifyStyle
-#define lib_mfc_CWnd_ModifyStyleEx_48d9a9 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x48d9a9)
 #define fn_48d9a9 lib_mfc_CWnd_ModifyStyleEx_48d9a9
-#define lib_mfc_AfxCallWndProc ((uint32_t (*)(void))0x48d9c3)
 #define fn_48d9c3 lib_mfc_AfxCallWndProc
-#define lib_mfc_AfxPreInitDialog ((AM_STDCALL uint32_t (*)(int32_t, void *, void *))0x48dab3)
 #define fn_48dab3 lib_mfc_AfxPreInitDialog
-#define lib_mfc_AfxPostInitDialog ((AM_STDCALL uint32_t (*)(void *, void *, uint32_t))0x48dad6)
 #define fn_48dad6 lib_mfc_AfxPostInitDialog
-#define lib_mfc_CWnd_GetCurrentMessage ((int32_t (*)(void))0x48db4f)
 #define fn_48db4f lib_mfc_CWnd_GetCurrentMessage
-#define lib_CWnd_Default ((AM_THISCALL uint32_t (*)(void *))0x48db84)
 #define fn_48db84 lib_CWnd_Default
-#define fn_48dbab ((uint32_t (*)(void))0x48dbab)
-#define lib_mfc_afxMapHWND ((uint32_t (*)(void))0x48dbbf)
 #define fn_48dbbf lib_mfc_afxMapHWND
-#define lib_CWnd_FromHandle ((AM_STDCALL uint32_t (*)(uint32_t))0x48dc2f)
 #define fn_48dc2f lib_CWnd_FromHandle
-#define fn_48dc57 ((AM_STDCALL uint32_t (*)(uint32_t))0x48dc57)
-#define lib_mfc_CWnd_Attach ((AM_THISCALL uint8_t (*)(void *, int32_t))0x48dc73)
 #define fn_48dc73 lib_mfc_CWnd_Attach
-#define lib_mfc_CWnd_Detach ((AM_THISCALL int32_t (*)(int32_t))0x48dcac)
 #define fn_48dcac lib_mfc_CWnd_Detach
-#define lib_mfc_AfxWndProc ((AM_STDCALL uint32_t (*)(uint32_t, int32_t, uint32_t, uint32_t))0x48dcdb)
 #define fn_48dcdb lib_mfc_AfxWndProc
-#define fn_48dd0a ((uint32_t (*)(void))0x48dd0a)
-#define lib_mfc_AfxActivationWndProc ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x48dd10)
 #define fn_48dd10 lib_mfc_AfxActivationWndProc
-#define lib_mfc_AfxHandleActivate ((AM_STDCALL uint32_t (*)(int32_t, uint32_t, int32_t))0x48de5d)
 #define fn_48de5d lib_mfc_AfxHandleActivate
-#define lib_mfc_AfxHandleSetCursor ((AM_STDCALL uint32_t (*)(uint32_t, int32_t, int32_t))0x48debe)
 #define fn_48debe lib_mfc_AfxHandleSetCursor
-#define lib_mfc_AfxGrayBackgroundWndProc ((AM_STDCALL uint32_t (*)(uint32_t, int32_t, uint32_t, uint32_t))0x48df36)
 #define fn_48df36 lib_mfc_AfxGrayBackgroundWndProc
-#define lib_mfc_AfxCbtFilterHook ((AM_STDCALL uint32_t (*)(int32_t, void *, void *))0x48dfb2)
 #define fn_48dfb2 lib_mfc_AfxCbtFilterHook
-#define lib_mfc_AfxHookWindowCreate ((AM_STDCALL uint32_t (*)(int32_t))0x48e140)
 #define fn_48e140 lib_mfc_AfxHookWindowCreate
-#define lib_mfc_AfxUnhookWindowCreate ((uint32_t (*)(void))0x48e18c)
 #define fn_48e18c lib_mfc_AfxUnhookWindowCreate
-#define lib_mfc_CWnd_CreateEx_48e1ce ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, void *, int32_t, uint32_t, uint32_t))0x48e1ce)
 #define fn_48e1ce lib_mfc_CWnd_CreateEx_48e1ce
-#define lib_mfc_CWnd_CreateEx_48e215 ((AM_THISCALL uint8_t (*)(void *, uint32_t, char *, char *, uint32_t, int32_t, int32_t, int32_t, int32_t, void *, void *, void *))0x48e215)
 #define fn_48e215 lib_mfc_CWnd_CreateEx_48e215
-#define lib_mfc_CWnd_PreCreateWindow ((AM_STDCALL uint32_t (*)(int32_t))0x48e2d9)
 #define fn_48e2d9 lib_mfc_CWnd_PreCreateWindow
-#define lib_mfc_CWnd_Create ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, void *, int32_t, uint32_t, uint32_t))0x48e30b)
 #define fn_48e30b lib_mfc_CWnd_Create
-#define lib_mfc_CWnd_dtor ((AM_THISCALL uint32_t (*)(void *))0x48e357)
 #define fn_48e357 lib_mfc_CWnd_dtor
-#define lib_mfc_CWnd_OnDestroy ((AM_THISCALL uint32_t (*)(int32_t))0x48e3d3)
 #define fn_48e3d3 lib_mfc_CWnd_OnDestroy
-#define lib_mfc_CWnd_OnNcDestroy ((AM_THISCALL uint32_t (*)(void *))0x48e3f1)
 #define fn_48e3f1 lib_mfc_CWnd_OnNcDestroy
-#define lib_CWnd_DestroyWindow ((AM_THISCALL int32_t (*)(int32_t))0x48e51a)
 #define fn_48e51a lib_CWnd_DestroyWindow
-#define lib_mfc_CWnd_DefWindowProcA ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, void *))0x48e567)
 #define fn_48e567 lib_mfc_CWnd_DefWindowProcA
-#define lib_mfc_CWnd_PreTranslateMessage ((AM_STDCALL uint32_t (*)(uint32_t))0x48e5b2)
 #define fn_48e5b2 lib_mfc_CWnd_PreTranslateMessage
-#define lib_mfc_CWnd_CancelToolTips ((AM_STDCALL uint32_t (*)(int32_t))0x48e5d1)
 #define fn_48e5d1 lib_mfc_CWnd_CancelToolTips
-#define lib_mfc_CWnd_OnToolHitTest ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, void *))0x48e62e)
 #define fn_48e62e lib_mfc_CWnd_OnToolHitTest
-#define lib_mfc_CWnd_GetWindowTextA ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x48e69f)
 #define fn_48e69f lib_mfc_CWnd_GetWindowTextA
-#define lib_mfc_CWnd_OnCompareItem ((AM_STDCALL int32_t (*)(uint32_t, int32_t))0x48e7c2)
 #define fn_48e7c2 lib_mfc_CWnd_OnCompareItem
-#define fn_48e80c ((AM_STDCALL int32_t (*)(uint32_t, int32_t, uint32_t))0x48e80c)
-#define fn_48e837 ((AM_STDCALL int32_t (*)(uint32_t, int32_t, uint32_t))0x48e837)
-#define lib_mfc_CMenu_TrackPopupMenu ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t, int32_t, int32_t, void *))0x48e862)
 #define fn_48e862 lib_mfc_CMenu_TrackPopupMenu
-#define lib_mfc_CWnd_OnMeasureItem ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, void *))0x48e8b6)
 #define fn_48e8b6 lib_mfc_CWnd_OnMeasureItem
-#define lib_mfc_FindPopupMenuFromID ((int32_t (*)(int32_t, uint32_t))0x48e92f)
 #define fn_48e92f lib_mfc_FindPopupMenuFromID
-#define lib_mfc_AfxRegisterClass ((AM_STDCALL uint32_t (*)(uint32_t))0x48e992)
 #define fn_48e992 lib_mfc_AfxRegisterClass
-#define lib_AfxRegisterWndClass ((AM_STDCALL char * (*)(uint32_t, void *, void *, void *))0x48ea3b)
 #define fn_48ea3b lib_AfxRegisterWndClass
-#define lib_mfc_CWnd_OnNTCtlColor ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48eaef)
 #define fn_48eaef lib_mfc_CWnd_OnNTCtlColor
-#define lib_mfc_CWnd_WinHelpA ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x48eb2b)
 #define fn_48eb2b lib_mfc_CWnd_WinHelpA
-#define lib_mfc_AfxFindMessageEntry ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t))0x48ec11)
 #define fn_48ec11 lib_mfc_AfxFindMessageEntry
-#define lib_CWnd_WindowProc ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t))0x48ec66)
 #define fn_48ec66 lib_CWnd_WindowProc
-#define lib_mfc_CWnd_OnWndMsg ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x48eca8)
 #define fn_48eca8 lib_mfc_CWnd_OnWndMsg
-#define lib_mfc_CTestCmdUI_ctor ((AM_THISCALL uint32_t (*)(void *))0x48f21a)
 #define fn_48f21a lib_mfc_CTestCmdUI_ctor
-#define lib_mfc_CWnd_OnCommand ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x48f24d)
 #define fn_48f24d lib_mfc_CWnd_OnCommand
-#define lib_mfc_CWnd_OnNotify ((AM_THISCALL uint32_t (*)(void *, uint32_t, void *, uint32_t))0x48f2d9)
 #define fn_48f2d9 lib_mfc_CWnd_OnNotify
-#define lib_mfc_CWnd_GetParentFrame ((AM_THISCALL int32_t (*)(int32_t))0x48f353)
 #define fn_48f353 lib_mfc_CWnd_GetParentFrame
-#define lib_mfc_AfxGetParentOwner ((AM_STDCALL void * (*)(void *))0x48f397)
 #define fn_48f397 lib_mfc_AfxGetParentOwner
-#define lib_mfc_CWnd_GetTopLevelParent ((AM_THISCALL uint32_t (*)(int32_t))0x48f3dc)
 #define fn_48f3dc lib_mfc_CWnd_GetTopLevelParent
-#define lib_mfc_CWnd_GetParentOwner ((AM_THISCALL uint32_t (*)(int32_t))0x48f43b)
 #define fn_48f43b lib_mfc_CWnd_GetParentOwner
-#define lib_mfc_CWnd_IsTopParentActive ((uint8_t (*)(void))0x48f482)
 #define fn_48f482 lib_mfc_CWnd_IsTopParentActive
-#define lib_mfc_CWnd_ActivateTopParent ((AM_THISCALL uint32_t (*)(void *))0x48f4b6)
 #define fn_48f4b6 lib_mfc_CWnd_ActivateTopParent
-#define lib_mfc_CWnd_GetTopLevelFrame ((AM_THISCALL int32_t (*)(void *))0x48f4f3)
 #define fn_48f4f3 lib_mfc_CWnd_GetTopLevelFrame
-#define lib_mfc_CWnd_GetSafeOwner ((AM_STDCALL uint32_t (*)(int32_t, void *))0x48f537)
 #define fn_48f537 lib_mfc_CWnd_GetSafeOwner
-#define lib_mfc_CWnd_GetDescendantWindow ((AM_STDCALL int32_t (*)(void *, int32_t, int32_t))0x48f5d7)
 #define fn_48f5d7 lib_mfc_CWnd_GetDescendantWindow
-#define lib_mfc_CWnd_SendMessageToDescendants ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t, void *, int32_t, int32_t))0x48f650)
 #define fn_48f650 lib_mfc_CWnd_SendMessageToDescendants
-#define fn_48f6d2 ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t, int32_t))0x48f6d2)
-#define lib_mfc_CWnd_GetScrollPos ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48f702)
 #define fn_48f702 lib_mfc_CWnd_GetScrollPos
-#define lib_mfc_CWnd_SetScrollRange ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t, int32_t, int32_t))0x48f72a)
 #define fn_48f72a lib_mfc_CWnd_SetScrollRange
-#define fn_48f75d ((AM_THISCALL uint32_t (*)(void *, int32_t, void *, void *))0x48f75d)
-#define lib_mfc_CWnd_EnableScrollBarCtrl ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t))0x48f78d)
 #define fn_48f78d lib_mfc_CWnd_EnableScrollBarCtrl
-#define lib_mfc_CWnd_SetScrollInfo ((AM_THISCALL uint32_t (*)(void *, int32_t, void *, int32_t))0x48f7d0)
 #define fn_48f7d0 lib_mfc_CWnd_SetScrollInfo
-#define lib_mfc_CWnd_GetScrollInfo ((AM_THISCALL int32_t (*)(void *, int32_t, void *, uint32_t))0x48f81d)
 #define fn_48f81d lib_mfc_CWnd_GetScrollInfo
-#define lib_mfc_CWnd_GetScrollLimit ((AM_STDCALL int32_t (*)(uint32_t))0x48f86a)
 #define fn_48f86a lib_mfc_CWnd_GetScrollLimit
-#define lib_mfc_CWnd_ScrollWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, void *, void *))0x48f8ae)
 #define fn_48f8ae lib_mfc_CWnd_ScrollWindow
-#define lib_mfc_CWnd_RepositionBars ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, int32_t, void *, void *, int32_t))0x48f96b)
 #define fn_48f96b lib_mfc_CWnd_RepositionBars
-#define lib_mfc_AfxRepositionWindow ((AM_STDCALL uint32_t (*)(void *, void *, void *))0x48faa5)
 #define fn_48faa5 lib_mfc_AfxRepositionWindow
-#define lib_mfc_CWnd_CalcWindowRect ((AM_STDCALL uint32_t (*)(void *, int32_t))0x48fb3f)
 #define fn_48fb3f lib_mfc_CWnd_CalcWindowRect
-#define lib_mfc_CWnd_HandleFloatingSysCommand ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t))0x48fb6a)
 #define fn_48fb6a lib_mfc_CWnd_HandleFloatingSysCommand
-#define lib_mfc_CWnd_WalkPreTranslateTree ((AM_STDCALL uint32_t (*)(void *, void *))0x48fc24)
 #define fn_48fc24 lib_mfc_CWnd_WalkPreTranslateTree
-#define lib_mfc_CWnd_SendChildNotifyLastMsg ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48fc66)
 #define fn_48fc66 lib_mfc_CWnd_SendChildNotifyLastMsg
-#define lib_mfc_CWnd_ReflectLastMsg ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x48fc93)
 #define fn_48fc93 lib_mfc_CWnd_ReflectLastMsg
-#define lib_mfc_CWnd_OnChildNotify ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, void *, void *))0x48fd37)
 #define fn_48fd37 lib_mfc_CWnd_OnChildNotify
-#define lib_mfc_CWnd_ReflectChildNotify ((AM_STDCALL uint32_t (*)(uint32_t, void *, int32_t, void *))0x48fd92)
 #define fn_48fd92 lib_mfc_CWnd_ReflectChildNotify
-#define lib_mfc_CWnd_OnSysColorChange ((AM_THISCALL uint32_t (*)(int32_t))0x48fed7)
 #define fn_48fed7 lib_mfc_CWnd_OnSysColorChange
-#define lib_mfc_CWnd_OnSettingChange ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x48ff61)
 #define fn_48ff61 lib_mfc_CWnd_OnSettingChange
-#define lib_mfc_CWnd_OnWinIniChange ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x48ffb5)
 #define fn_48ffb5 lib_mfc_CWnd_OnWinIniChange
-#define lib_mfc_CWnd_OnDevModeChange ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x490001)
 #define fn_490001 lib_mfc_CWnd_OnDevModeChange
-#define lib_mfc_CWnd_OnHelpInfo ((AM_STDCALL uint32_t (*)(uint32_t))0x490056)
 #define fn_490056 lib_mfc_CWnd_OnHelpInfo
-#define lib_mfc_CWnd_OnDisplayChange ((AM_THISCALL int32_t (*)(void *, uint32_t, int32_t))0x4900ba)
 #define fn_4900ba lib_mfc_CWnd_OnDisplayChange
-#define lib_mfc_CWnd_OnDragList ((AM_STDCALL int32_t (*)(uint32_t, int32_t))0x490107)
 #define fn_490107 lib_mfc_CWnd_OnDragList
-#define fn_490131 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t))0x490131)
-#define fn_490152 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, int32_t))0x490152)
-#define lib_mfc_CWnd_OnEnterIdle ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x490173)
 #define fn_490173 lib_mfc_CWnd_OnEnterIdle
-#define lib_mfc_CWnd_OnCtlColor ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x4901bd)
 #define fn_4901bd lib_mfc_CWnd_OnCtlColor
-#define lib_mfc_CWnd_OnGrayCtlColor ((AM_STDCALL int32_t (*)(int32_t, int32_t, uint32_t))0x4901e4)
 #define fn_4901e4 lib_mfc_CWnd_OnGrayCtlColor
-#define lib_mfc_CWnd_GrayCtlColor ((AM_STDCALL uint32_t (*)(void *, uint32_t, int32_t, void *, uint32_t))0x490247)
 #define fn_490247 lib_mfc_CWnd_GrayCtlColor
-#define lib_mfc_CWnd_UpdateData ((uint32_t (*)(void))0x4902c4)
 #define fn_4902c4 lib_mfc_CWnd_UpdateData
-#define lib_mfc_CDataExchange_ctor ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x490367)
 #define fn_490367 lib_mfc_CDataExchange_ctor
-#define lib_mfc_CWnd_CenterWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49037d)
 #define fn_49037d lib_mfc_CWnd_CenterWindow
-#define lib_mfc_CWnd_ExecuteDlgInit_4904fb ((AM_STDCALL uint32_t (*)(char *))0x4904fb)
 #define fn_4904fb lib_mfc_CWnd_ExecuteDlgInit_4904fb
-#define lib_mfc_CWnd_ExecuteDlgInit_49054b ((AM_THISCALL uint16_t (*)(int32_t, void *))0x49054b)
 #define fn_49054b lib_mfc_CWnd_ExecuteDlgInit_49054b
-#define lib_mfc_CWnd_UpdateDialogControls ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x4905d5)
 #define fn_4905d5 lib_mfc_CWnd_UpdateDialogControls
-#define lib_mfc_CWnd_PreTranslateInput ((AM_STDCALL uint32_t (*)(int32_t))0x4906da)
 #define fn_4906da lib_mfc_CWnd_PreTranslateInput
-#define lib_mfc_CWnd_RunModalLoop ((AM_THISCALL int32_t (*)(void *, uint8_t))0x49070a)
 #define fn_49070a lib_mfc_CWnd_RunModalLoop
-#define lib_mfc_AfxEndDeferRegisterClass ((AM_STDCALL int32_t (*)(uint8_t))0x490894)
 #define fn_490894 lib_mfc_AfxEndDeferRegisterClass
-#define lib_mfc_RegisterWithIcon ((AM_STDCALL uint32_t (*)(int32_t, uint32_t, uint16_t))0x4909ce)
 #define fn_4909ce lib_mfc_RegisterWithIcon
-#define lib_mfc_CFrameWnd_IsTracking ((AM_THISCALL uint32_t (*)(int32_t))0x490a16)
 #define fn_490a16 lib_mfc_CFrameWnd_IsTracking
-#define lib_mfc_CWnd_SubclassCtl3d ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x490a35)
 #define fn_490a35 lib_mfc_CWnd_SubclassCtl3d
-#define lib_mfc_CWnd_SubclassDlg3d ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x490a7f)
 #define fn_490a7f lib_mfc_CWnd_SubclassDlg3d
-#define lib_mfc_CWnd_UnsubclassWindow ((AM_THISCALL uint32_t (*)(void *))0x490b6e)
 #define fn_490b6e lib_mfc_CWnd_UnsubclassWindow
-#define lib_mfc_CObject_IsKindOf ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x490b9c)
 #define fn_490b9c lib_mfc_CObject_IsKindOf
-#define lib_mfc_AfxDynamicDownCast ((int32_t (*)(uint32_t, int32_t))0x490bae)
 #define fn_490bae lib_mfc_AfxDynamicDownCast
-#define lib_mfc_CRuntimeClass_CreateObject ((uint32_t (*)(void))0x490bce)
 #define fn_490bce lib_mfc_CRuntimeClass_CreateObject
-#define lib_AfxClassInit ((AM_STDCALL uint32_t (*)(uint32_t))0x490c27)
 #define fn_490c27 lib_AfxClassInit
-#define lib_mfc_CRuntimeClass_IsDerivedFrom ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x490c53)
 #define fn_490c53 lib_mfc_CRuntimeClass_IsDerivedFrom
-#define fn_490c6c ((uint32_t (*)(void))0x490c6c)
-#define lib_mfc_afxMapHMENU ((uint32_t (*)(void))0x490c80)
 #define fn_490c80 lib_mfc_afxMapHMENU
-#define lib_CMenu_FromHandle ((AM_STDCALL uint32_t (*)(uint32_t))0x490cf0)
 #define fn_490cf0 lib_CMenu_FromHandle
-#define fn_490d06 ((AM_STDCALL uint32_t (*)(uint32_t))0x490d06)
-#define lib_CMenu_Attach ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x490d22)
 #define fn_490d22 lib_CMenu_Attach
-#define lib_CMenu_Detach ((AM_THISCALL int32_t (*)(int32_t))0x490d4f)
 #define fn_490d4f lib_CMenu_Detach
-#define lib_CMenu_DestroyMenu ((AM_THISCALL int32_t (*)(int32_t))0x490d79)
 #define fn_490d79 lib_CMenu_DestroyMenu
-#define fn_490d95 ((uint32_t (*)(void))0x490d95)
-#define fn_490dd5 ((AM_STDCALL uint32_t (*)(uint8_t))0x490dd5)
-#define lib_mfc_CFile_ctor_490df1 ((AM_STDCALL uint32_t (*)(uint32_t))0x490df1)
 #define fn_490df1 lib_mfc_CFile_ctor_490df1
-#define lib_mfc_CFile_ctor_490e35 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x490e35)
 #define fn_490e35 lib_mfc_CFile_ctor_490e35
-#define fn_490edf ((uint32_t (*)(void))0x490edf)
-#define lib_mfc_CFile_Duplicate ((int32_t (*)(void))0x490f2d)
 #define fn_490f2d lib_mfc_CFile_Duplicate
-#define fn_490fbe ((AM_THISCALL char * (*)(int32_t, char *, uint32_t, int32_t))0x490fbe)
-#define lib_mfc_CFile_Read ((AM_THISCALL uint32_t (*)(int32_t, void *, uint32_t))0x4910e6)
 #define fn_4910e6 lib_mfc_CFile_Read
-#define lib_mfc_CFile_Write ((AM_THISCALL uint32_t (*)(int32_t, void *, uint32_t))0x491120)
 #define fn_491120 lib_mfc_CFile_Write
-#define lib_mfc_CFile_Close ((AM_THISCALL uint32_t (*)(int32_t))0x4911e4)
 #define fn_4911e4 lib_mfc_CFile_Close
-#define lib_mfc_CFile_Abort ((AM_THISCALL uint32_t (*)(int32_t))0x491225)
 #define fn_491225 lib_mfc_CFile_Abort
-#define lib_mfc_CFile_SetLength ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x491297)
 #define fn_491297 lib_mfc_CFile_SetLength
-#define lib_mfc_CFile_GetLength ((AM_THISCALL uint32_t (*)(void *))0x4912c3)
 #define fn_4912c3 lib_mfc_CFile_GetLength
-#define lib_mfc_CFile_Rename ((AM_STDCALL uint32_t (*)(char *, char *))0x4912f3)
 #define fn_4912f3 lib_mfc_CFile_Rename
-#define lib_mfc_CFile_Remove ((AM_STDCALL uint32_t (*)(char *))0x491315)
 #define fn_491315 lib_mfc_CFile_Remove
-#define fn_491333 ((AM_THISCALL uint32_t (*)(void *))0x491333)
-#define lib_mfc_AFX_COM_CreateInstance ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x491341)
 #define fn_491341 lib_mfc_AFX_COM_CreateInstance
-#define lib_mfc_AFX_COM_GetClassObject ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t))0x491383)
 #define fn_491383 lib_mfc_AFX_COM_GetClassObject
-#define lib_mfc_AfxStringFromCLSID ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x49144f)
 #define fn_49144f lib_mfc_AfxStringFromCLSID
-#define lib_mfc_AfxGetInProcServer ((AM_STDCALL uint8_t (*)(void *, uint32_t))0x4914be)
 #define fn_4914be lib_mfc_AfxGetInProcServer
-#define lib_mfc_AfxResolveShortcut ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49156a)
 #define fn_49156a lib_mfc_AfxResolveShortcut
-#define lib_mfc_AfxFullPath ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x4916b4)
 #define fn_4916b4 lib_mfc_AfxFullPath
-#define lib_mfc_AfxGetRoot ((AM_STDCALL uint32_t (*)(char *, uint32_t))0x49178d)
 #define fn_49178d lib_mfc_AfxGetRoot
-#define lib_mfc_AfxComparePath ((AM_STDCALL uint32_t (*)(char *, char *))0x491853)
 #define fn_491853 lib_mfc_AfxComparePath
-#define lib_mfc_AfxGetFileTitle ((AM_STDCALL int32_t (*)(char *, char *, uint32_t))0x491916)
 #define fn_491916 lib_mfc_AfxGetFileTitle
-#define lib_mfc_AfxGetModuleShortFileName ((AM_STDCALL uint32_t (*)(void *, uint32_t))0x49196c)
 #define fn_49196c lib_mfc_AfxGetModuleShortFileName
-#define lib_mfc_CException_ctor ((AM_THISCALL uint32_t (*)(void *))0x4919c6)
 #define fn_4919c6 lib_mfc_CException_ctor
-#define fn_4919d6 ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x4919d6)
-#define lib_CException_Delete ((AM_THISCALL uint32_t (*)(void *))0x4919e8)
 #define fn_4919e8 lib_CException_Delete
-#define lib_mfc_CException_ReportError ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x491a1b)
 #define fn_491a1b lib_mfc_CException_ReportError
-#define fn_491a70 ((AM_THISCALL uint32_t (*)(void *))0x491a70)
-#define lib_AfxGetExceptionContext ((int32_t (*)(void))0x491a86)
 #define fn_491a86 lib_AfxGetExceptionContext
-#define lib_AfxTryCleanup ((uint32_t (*)(void))0x491aae)
 #define fn_491aae lib_AfxTryCleanup
-#define fn_491b98 ((AM_STDCALL uint32_t (*)(uint8_t))0x491b98)
-#define lib_mfc_CString_vector_deleting_dtor ((AM_THISCALL uint32_t (*)(int32_t, uint8_t))0x491bb4)
 #define fn_491bb4 lib_mfc_CString_vector_deleting_dtor
-#define lib_mfc_CRecentFileList_dtor ((uint32_t (*)(void))0x491bf0)
 #define fn_491bf0 lib_mfc_CRecentFileList_dtor
-#define lib_mfc_CRecentFileList_Add ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x491c4d)
 #define fn_491c4d lib_mfc_CRecentFileList_Add
-#define lib_mfc_CRecentFileList_Remove ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x491cb9)
 #define fn_491cb9 lib_mfc_CRecentFileList_Remove
-#define lib_mfc_CRecentFileList_GetDisplayName ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t, char *, int32_t, uint32_t))0x491cf4)
 #define fn_491cf4 lib_mfc_CRecentFileList_GetDisplayName
-#define lib_mfc_CRecentFileList_UpdateMenu ((AM_STDCALL uint32_t (*)(uint32_t))0x491dfd)
 #define fn_491dfd lib_mfc_CRecentFileList_UpdateMenu
-#define lib_mfc_CRecentFileList_WriteList ((AM_THISCALL uint32_t (*)(int32_t))0x492047)
 #define fn_492047 lib_mfc_CRecentFileList_WriteList
-#define lib_mfc_CRecentFileList_ReadList ((uint32_t (*)(void))0x4920c5)
 #define fn_4920c5 lib_mfc_CRecentFileList_ReadList
-#define lib_mfc_AbbreviateName ((uint32_t (*)(char *, int32_t, int32_t))0x492161)
 #define fn_492161 lib_mfc_AbbreviateName
-#define lib_mfc_AUX_DATA_UpdateSysColors ((AM_THISCALL uint32_t (*)(int32_t))0x49223e)
 #define fn_49223e lib_mfc_AUX_DATA_UpdateSysColors
-#define lib_mfc_AUX_DATA_UpdateSysMetrics ((AM_THISCALL uint32_t (*)(int32_t))0x492282)
 #define fn_492282 lib_mfc_AUX_DATA_UpdateSysMetrics
-#define lib_mfc_CString_LoadStringA ((AM_STDCALL uint8_t (*)(uint32_t))0x4922da)
 #define fn_4922da lib_mfc_CString_LoadStringA
-#define lib_mfc_AfxLoadString ((AM_STDCALL uint32_t (*)(uint32_t, char *, int32_t))0x49235e)
 #define fn_49235e lib_mfc_AfxLoadString
-#define lib_mfc_AfxExtractSubString ((AM_STDCALL uint32_t (*)(uint32_t, char *, int32_t, char))0x492385)
 #define fn_492385 lib_mfc_AfxExtractSubString
-#define fn_4923fd ((uint32_t (*)(void))0x4923fd)
-#define lib_mfc_AfxUnlockTempMaps ((AM_STDCALL uint8_t (*)(int32_t))0x492406)
 #define fn_492406 lib_mfc_AfxUnlockTempMaps
-#define lib_mfc_CHandleMap_ctor ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t))0x4924f4)
 #define fn_4924f4 lib_mfc_CHandleMap_ctor
-#define lib_mfc_CHandleMap_FromHandle ((int32_t (*)(void))0x492550)
 #define fn_492550 lib_mfc_CHandleMap_FromHandle
-#define lib_mfc_CHandleMap_DeleteTemp ((AM_THISCALL uint32_t (*)(int32_t))0x49262b)
 #define fn_49262b lib_mfc_CHandleMap_DeleteTemp
-#define lib_mfc_CDialogTemplate_ctor_49268c ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49268c)
 #define fn_49268c lib_mfc_CDialogTemplate_ctor_49268c
-#define lib_mfc_CDialogTemplate_ctor_4926bb ((AM_THISCALL uint32_t (*)(void *, void *))0x4926bb)
 #define fn_4926bb lib_mfc_CDialogTemplate_ctor_4926bb
-#define lib_mfc_CDialogTemplate_SetTemplate ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x4926fc)
 #define fn_4926fc lib_mfc_CDialogTemplate_SetTemplate
-#define fn_49275c ((AM_THISCALL uint32_t (*)(void *))0x49275c)
-#define lib_mfc_CDialogTemplate_Load ((AM_STDCALL uint32_t (*)(char *))0x49276a)
 #define fn_49276a lib_mfc_CDialogTemplate_Load
-#define fn_4927bf ((AM_THISCALL uint32_t (*)(void *))0x4927bf)
-#define lib_mfc_CDialogTemplate_HasFont ((AM_THISCALL uint32_t (*)(void *))0x4927c5)
 #define fn_4927c5 lib_mfc_CDialogTemplate_HasFont
-#define lib_mfc_CDialogTemplate_GetFontSizeField ((uint32_t (*)(int32_t))0x4927f0)
 #define fn_4927f0 lib_mfc_CDialogTemplate_GetFontSizeField
-#define lib_mfc_CDialogTemplate_GetTemplateSize ((int32_t (*)(void *))0x492846)
 #define fn_492846 lib_mfc_CDialogTemplate_GetTemplateSize
-#define lib_mfc_CDialogTemplate_GetFont_4928fd ((uint32_t (*)(void *, uint32_t, void *))0x4928fd)
 #define fn_4928fd lib_mfc_CDialogTemplate_GetFont_4928fd
-#define lib_mfc_CDialogTemplate_GetFont_49296c ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x49296c)
 #define fn_49296c lib_mfc_CDialogTemplate_GetFont_49296c
-#define lib_mfc_CDialogTemplate_SetFont ((AM_THISCALL uint32_t (*)(void *, char *, uint16_t))0x49299a)
 #define fn_49299a lib_mfc_CDialogTemplate_SetFont
-#define lib_mfc_CDialogTemplate_SetSystemFont ((AM_STDCALL uint32_t (*)(int32_t))0x492ab1)
 #define fn_492ab1 lib_mfc_CDialogTemplate_SetSystemFont
-#define lib_mfc_CDialogTemplate_GetSizeInDialogUnits ((AM_THISCALL uint32_t (*)(void *, void *))0x492b42)
 #define fn_492b42 lib_mfc_CDialogTemplate_GetSizeInDialogUnits
-#define lib_mfc_CDialogTemplate_GetSizeInPixels ((AM_STDCALL uint32_t (*)(uint32_t))0x492b82)
 #define fn_492b82 lib_mfc_CDialogTemplate_GetSizeInPixels
-#define lib_mfc_ConvertDialogUnitsToPixels ((uint32_t (*)(char *, uint32_t, int32_t, int32_t, void *))0x492c27)
 #define fn_492c27 lib_mfc_ConvertDialogUnitsToPixels
-#define fn_492d28 ((AM_STDCALL uint32_t (*)(uint32_t))0x492d28)
-#define fn_492daa ((AM_STDCALL uint32_t (*)(uint32_t))0x492daa)
-#define lib_mfc_CFile_GetFilePath ((AM_STDCALL uint32_t (*)(uint32_t))0x492e2c)
 #define fn_492e2c lib_mfc_CFile_GetFilePath
-#define lib_mfc_CFile_GetStatus_492e5b ((AM_THISCALL uint32_t (*)(int32_t, void *))0x492e5b)
 #define fn_492e5b lib_mfc_CFile_GetStatus_492e5b
-#define lib_mfc_CFile_GetStatus_492f35 ((AM_STDCALL uint32_t (*)(char *, void *))0x492f35)
 #define fn_492f35 lib_mfc_CFile_GetStatus_492f35
-#define lib_mfc_AfxTimeToFileTime ((uint32_t (*)(uint32_t, void *))0x492fe7)
 #define fn_492fe7 lib_mfc_AfxTimeToFileTime
-#define lib_mfc_CFile_SetStatus ((AM_STDCALL uint32_t (*)(char *, void *))0x493096)
 #define fn_493096 lib_mfc_CFile_SetStatus
-#define lib_mfc_CFileException_ThrowOsError ((AM_STDCALL uint32_t (*)(int32_t, uint32_t))0x4931e3)
 #define fn_4931e3 lib_mfc_CFileException_ThrowOsError
-#define lib_mfc_CFileException_GetErrorMessage ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x493228)
 #define fn_493228 lib_mfc_CFileException_GetErrorMessage
-#define lib_mfc_AfxThrowFileException ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x4932c8)
 #define fn_4932c8 lib_mfc_AfxThrowFileException
-#define lib_mfc_CFileException_OsErrorToException ((AM_STDCALL uint32_t (*)(uint32_t))0x49339d)
 #define fn_49339d lib_mfc_CFileException_OsErrorToException
-#define lib_mfc_AfxWinMain ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x4935d2)
 #define fn_4935d2 lib_mfc_AfxWinMain
-#define lib_mfc_CArchive_CheckCount ((AM_THISCALL uint32_t (*)(int32_t))0x49364a)
 #define fn_49364a lib_mfc_CArchive_CheckCount
-#define lib_mfc_CArchive_WriteObject ((AM_THISCALL uint32_t (*)(int32_t, void *))0x49365e)
 #define fn_49365e lib_mfc_CArchive_WriteObject
-#define lib_CArchive_ReadObject ((AM_THISCALL int32_t (*)(uint32_t, int32_t))0x4936db)
 #define fn_4936db lib_CArchive_ReadObject
-#define lib_mfc_CArchive_MapObject ((AM_STDCALL uint32_t (*)(uint32_t))0x493792)
 #define fn_493792 lib_mfc_CArchive_MapObject
-#define lib_mfc_CArchive_WriteClass ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49388a)
 #define fn_49388a lib_mfc_CArchive_WriteClass
-#define lib_mfc_CArchive_ReadClass ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t))0x49391b)
 #define fn_49391b lib_mfc_CArchive_ReadClass
-#define fn_493aff ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x493aff)
-#define lib_operator_CArchive_CString ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x493b79)
 #define fn_493b79 lib_operator_CArchive_CString
-#define lib_mfc_ReadStringLength ((AM_STDCALL uint32_t (*)(uint32_t))0x493c16)
 #define fn_493c16 lib_mfc_ReadStringLength
-#define lib_mfc_SerializeElements ((AM_STDCALL uint32_t (*)(int32_t, int32_t, int32_t))0x493c6d)
 #define fn_493c6d lib_mfc_SerializeElements
-#define lib_mfc_CRuntimeClass_Load ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x493cbb)
 #define fn_493cbb lib_mfc_CRuntimeClass_Load
-#define lib_mfc_CRuntimeClass_Store ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x493d4b)
 #define fn_493d4b lib_mfc_CRuntimeClass_Store
-#define fn_493d83 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x493d83)
-#define fn_493e5f ((uint32_t (*)(void))0x493e5f)
-#define lib_mfc_CArchive_Abort ((AM_THISCALL uint32_t (*)(int32_t))0x493ea5)
 #define fn_493ea5 lib_mfc_CArchive_Abort
-#define lib_mfc_CArchive_Close ((AM_THISCALL uint32_t (*)(int32_t))0x493ee7)
 #define fn_493ee7 lib_mfc_CArchive_Close
-#define lib_CArchive_Read ((AM_THISCALL int32_t (*)(int32_t, int32_t, uint32_t))0x493ef5)
 #define fn_493ef5 lib_CArchive_Read
-#define lib_CArchive_Write ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x494003)
 #define fn_494003 lib_CArchive_Write
-#define lib_mfc_CArchive_Flush ((AM_THISCALL uint32_t (*)(int32_t))0x494093)
 #define fn_494093 lib_mfc_CArchive_Flush
-#define lib_CArchive_FillBuffer ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49410d)
 #define fn_49410d lib_CArchive_FillBuffer
-#define lib_mfc_CArchive_WriteString ((AM_STDCALL uint32_t (*)(char *))0x49422d)
 #define fn_49422d lib_mfc_CArchive_WriteString
-#define lib_mfc_CArchive_ReadString_49424a ((int32_t (*)(void))0x49424a)
 #define fn_49424a lib_mfc_CArchive_ReadString_49424a
-#define lib_mfc_CArchive_ReadString_494301 ((AM_STDCALL uint8_t (*)(void *))0x494301)
 #define fn_494301 lib_mfc_CArchive_ReadString_494301
-#define lib_mfc_AfxCustomLogFont ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x49439c)
 #define fn_49439c lib_mfc_AfxCustomLogFont
-#define lib_mfc_AfxIsComboBoxControl ((AM_STDCALL uint8_t (*)(void *, uint32_t))0x494414)
 #define fn_494414 lib_mfc_AfxIsComboBoxControl
-#define lib_mfc_AfxCompareClassName ((AM_STDCALL uint8_t (*)(void *, char *))0x49445e)
 #define fn_49445e lib_mfc_AfxCompareClassName
-#define lib_mfc_AfxChildWindowFromPoint ((AM_STDCALL void * (*)(void *, int32_t, int32_t))0x494489)
 #define fn_494489 lib_mfc_AfxChildWindowFromPoint
-#define lib_mfc_AfxSetWindowText ((AM_STDCALL uint32_t (*)(void *, char *))0x4944fe)
 #define fn_4944fe lib_mfc_AfxSetWindowText
-#define lib_mfc_AfxDeleteObject ((AM_STDCALL uint32_t (*)(void *))0x494556)
 #define fn_494556 lib_mfc_AfxDeleteObject
-#define lib_mfc_AfxCancelModes ((AM_STDCALL uint32_t (*)(void *))0x49456f)
 #define fn_49456f lib_mfc_AfxCancelModes
-#define lib_mfc_AfxGlobalFree ((AM_STDCALL uint32_t (*)(void *))0x4945e6)
 #define fn_4945e6 lib_mfc_AfxGlobalFree
-#define lib_mfc_CDC_ctor ((AM_THISCALL uint32_t (*)(void *))0x49466e)
 #define fn_49466e lib_mfc_CDC_ctor
-#define fn_494682 ((AM_STDCALL uint32_t (*)(uint8_t))0x494682)
-#define fn_49469e ((uint32_t (*)(void))0x49469e)
-#define lib_mfc_afxMapHDC ((uint32_t (*)(void))0x4946b2)
 #define fn_4946b2 lib_mfc_afxMapHDC
-#define fn_494722 ((AM_STDCALL uint32_t (*)(uint32_t))0x494722)
-#define lib_mfc_CDC_Attach ((AM_THISCALL uint8_t (*)(void *, int32_t))0x494738)
 #define fn_494738 lib_mfc_CDC_Attach
-#define lib_mfc_CDC_Detach ((AM_THISCALL int32_t (*)(void *))0x49476f)
 #define fn_49476f lib_mfc_CDC_Detach
-#define lib_mfc_CDC_dtor ((uint32_t (*)(void))0x4947b6)
 #define fn_4947b6 lib_mfc_CDC_dtor
-#define lib_mfc_CDC_StartDocA ((AM_THISCALL uint32_t (*)(int32_t, char *))0x494814)
 #define fn_494814 lib_mfc_CDC_StartDocA
-#define lib_mfc_CDC_RestoreDC ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494883)
 #define fn_494883 lib_mfc_CDC_RestoreDC
-#define lib_mfc_CDC_SelectStockObject ((AM_THISCALL uint32_t (*)(int32_t, void *))0x4948d8)
 #define fn_4948d8 lib_mfc_CDC_SelectStockObject
-#define fn_49491d ((AM_THISCALL uint32_t (*)(int32_t, void *))0x49491d)
-#define fn_494970 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x494970)
-#define fn_4949c3 ((AM_THISCALL uint32_t (*)(int32_t, void *))0x4949c3)
-#define fn_494a16 ((AM_THISCALL void * (*)(int32_t, void *))0x494a16)
-#define fn_494a86 ((AM_THISCALL uint32_t (*)(uint32_t, uint32_t))0x494a86)
-#define fn_494abe ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494abe)
-#define fn_494af6 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494af6)
-#define fn_494b2e ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494b2e)
-#define fn_494b66 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494b66)
-#define fn_494b9e ((AM_THISCALL uint32_t (*)(uint32_t, uint32_t))0x494b9e)
-#define fn_494bd6 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494bd6)
-#define fn_494c0e ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494c0e)
-#define fn_494c5a ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494c5a)
-#define fn_494ca6 ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494ca6)
-#define fn_494cf2 ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t, int32_t, int32_t))0x494cf2)
-#define fn_494d4a ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494d4a)
-#define fn_494d96 ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494d96)
-#define fn_494de2 ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x494de2)
-#define fn_494e2e ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t, int32_t, int32_t))0x494e2e)
-#define fn_494e96 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x494e96)
-#define fn_494ee4 ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t))0x494ee4)
-#define fn_494f2e ((AM_THISCALL int32_t (*)(int32_t, void *))0x494f2e)
-#define fn_494f7a ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t))0x494f7a)
-#define fn_494fc4 ((AM_THISCALL int32_t (*)(int32_t, void *))0x494fc4)
-#define fn_495010 ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t))0x495010)
-#define fn_49504e ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t))0x49504e)
-#define fn_49508c ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t, int32_t))0x49508c)
-#define lib_mfc_CDC_LineTo ((AM_THISCALL int32_t (*)(void *, int32_t, int32_t))0x4950d8)
 #define fn_4950d8 lib_mfc_CDC_LineTo
-#define lib_mfc_CDC_SetTextAlign ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49510d)
 #define fn_49510d lib_mfc_CDC_SetTextAlign
-#define fn_495141 ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t))0x495141)
-#define fn_49517f ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x49517f)
-#define fn_4951b7 ((AM_THISCALL uint32_t (*)(uint32_t, uint32_t))0x4951b7)
-#define lib_mfc_CDC_ArcTo ((AM_THISCALL int32_t (*)(void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))0x4951ef)
 #define fn_4951ef lib_mfc_CDC_ArcTo
-#define fn_495247 ((AM_THISCALL int32_t (*)(int32_t, int32_t))0x495247)
-#define lib_mfc_CDC_PolyDraw ((AM_THISCALL int32_t (*)(void *, void *, void *, int32_t))0x49527f)
 #define fn_49527f lib_mfc_CDC_PolyDraw
-#define fn_4952c8 ((AM_THISCALL int32_t (*)(int32_t, void *, void *))0x4952c8)
-#define fn_49530e ((AM_THISCALL int32_t (*)(int32_t, void *))0x49530e)
-#define fn_495346 ((AM_THISCALL int32_t (*)(int32_t, void *, void *))0x495346)
-#define lib_mfc_CDC_SelectClipPath ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49538c)
 #define fn_49538c lib_mfc_CDC_SelectClipPath
-#define lib_mfc_CDC_SelectClipRgn ((AM_THISCALL int32_t (*)(int32_t, int32_t, int32_t))0x4953ea)
 #define fn_4953ea lib_mfc_CDC_SelectClipRgn
-#define lib_mfc_AfxEnumMetaFileProc ((AM_STDCALL uint32_t (*)(void *, void *, void *, uint32_t, void *))0x49543e)
 #define fn_49543e lib_mfc_AfxEnumMetaFileProc
-#define lib_mfc_CDC_PlayMetaFile ((AM_THISCALL int32_t (*)(void *, void *))0x495672)
 #define fn_495672 lib_mfc_CDC_PlayMetaFile
-#define lib_mfc_CDC_LPtoDP ((AM_THISCALL uint32_t (*)(int32_t, void *))0x4956ab)
 #define fn_4956ab lib_mfc_CDC_LPtoDP
-#define lib_mfc_CDC_DPtoLP ((AM_THISCALL uint32_t (*)(int32_t, void *))0x495714)
 #define fn_495714 lib_mfc_CDC_DPtoLP
-#define fn_49577d ((AM_STDCALL uint32_t (*)(uint32_t))0x49577d)
-#define fn_4957d3 ((AM_STDCALL uint32_t (*)(uint8_t))0x4957d3)
-#define fn_4957ef ((uint32_t (*)(void))0x4957ef)
-#define fn_495831 ((AM_STDCALL uint32_t (*)(uint32_t))0x495831)
-#define fn_495887 ((AM_STDCALL uint32_t (*)(uint8_t))0x495887)
-#define fn_4958a3 ((uint32_t (*)(void))0x4958a3)
-#define lib_mfc_CPaintDC_ctor ((AM_STDCALL uint32_t (*)(uint32_t))0x4958e5)
 #define fn_4958e5 lib_mfc_CPaintDC_ctor
-#define fn_49593b ((AM_THISCALL void * (*)(void *, uint32_t))0x49593b)
-#define lib_mfc_CPaintDC_dtor ((AM_THISCALL uint32_t (*)(void *))0x495957)
 #define fn_495957 lib_mfc_CPaintDC_dtor
-#define fn_49599e ((uint32_t (*)(void))0x49599e)
-#define lib_mfc_afxMapHGDIOBJ ((uint32_t (*)(void))0x4959b2)
 #define fn_4959b2 lib_mfc_afxMapHGDIOBJ
-#define fn_495a22 ((AM_STDCALL uint32_t (*)(uint32_t))0x495a22)
-#define fn_495a38 ((AM_THISCALL uint8_t (*)(int32_t, int32_t))0x495a38)
-#define fn_495a65 ((AM_THISCALL int32_t (*)(int32_t))0x495a65)
-#define fn_495a8f ((AM_THISCALL int32_t (*)(int32_t))0x495a8f)
-#define lib_mfc_CPen_ctor ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x495af5)
 #define fn_495af5 lib_mfc_CPen_ctor
-#define lib_mfc_CBrush_ctor_495b4b ((AM_STDCALL uint32_t (*)(uint32_t))0x495b4b)
 #define fn_495b4b lib_mfc_CBrush_ctor_495b4b
-#define lib_mfc_CBrush_ctor_495b95 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x495b95)
 #define fn_495b95 lib_mfc_CBrush_ctor_495b95
-#define lib_mfc_CBrush_ctor_495be2 ((AM_STDCALL uint32_t (*)(uint32_t))0x495be2)
 #define fn_495be2 lib_mfc_CBrush_ctor_495be2
-#define lib_mfc_CBrush_CreateDIBPatternBrush ((AM_THISCALL int32_t (*)(void *, void *, uint32_t))0x495c2f)
 #define fn_495c2f lib_mfc_CBrush_CreateDIBPatternBrush
-#define fn_495c61 ((uint32_t (*)(void))0x495c61)
-#define fn_495c7c ((uint32_t (*)(void))0x495c7c)
-#define lib_mfc_AfxGetMouseScrollLines ((uint32_t (*)(void *))0x495c9d)
 #define fn_495c9d lib_mfc_AfxGetMouseScrollLines
-#define lib_mfc_CScrollView_ctor ((AM_THISCALL uint32_t (*)(void *))0x495e14)
 #define fn_495e14 lib_mfc_CScrollView_ctor
-#define fn_495e3b ((AM_STDCALL uint32_t (*)(uint8_t))0x495e3b)
-#define fn_495e57 ((AM_THISCALL uint32_t (*)(void *))0x495e57)
-#define lib_mfc_CScrollView_OnPrepareDC ((AM_THISCALL uint32_t (*)(int32_t, void *, uint32_t))0x495e62)
 #define fn_495e62 lib_mfc_CScrollView_OnPrepareDC
-#define lib_mfc_CScrollView_SetScaleToFitSize ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x495f38)
 #define fn_495f38 lib_mfc_CScrollView_SetScaleToFitSize
-#define lib_mfc_CScrollView_SetScrollSizes ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x495fc3)
 #define fn_495fc3 lib_mfc_CScrollView_SetScrollSizes
-#define lib_mfc_CScrollView_GetScrollPosition ((AM_STDCALL uint32_t (*)(uint32_t))0x4960f5)
 #define fn_4960f5 lib_mfc_CScrollView_GetScrollPosition
-#define lib_mfc_CScrollView_ScrollToPosition ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x496179)
 #define fn_496179 lib_mfc_CScrollView_ScrollToPosition
-#define lib_mfc_CScrollView_GetDeviceScrollPosition ((AM_THISCALL uint32_t (*)(int32_t, void *))0x49621a)
 #define fn_49621a lib_mfc_CScrollView_GetDeviceScrollPosition
-#define lib_mfc_CScrollView_ScrollToDevicePosition ((AM_STDCALL uint32_t (*)(int32_t, int32_t))0x4962cc)
 #define fn_4962cc lib_mfc_CScrollView_ScrollToDevicePosition
-#define lib_mfc_CScrollView_FillOutsideRect ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x49631e)
 #define fn_49631e lib_mfc_CScrollView_FillOutsideRect
-#define lib_mfc_CScrollView_ResizeParentToFit ((AM_THISCALL uint32_t (*)(void *, int32_t))0x4963a1)
 #define fn_4963a1 lib_mfc_CScrollView_ResizeParentToFit
-#define lib_mfc_CScrollView_OnSize ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))0x4964ba)
 #define fn_4964ba lib_mfc_CScrollView_OnSize
-#define lib_mfc_CScrollView_CenterOnPoint ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t))0x4964e2)
 #define fn_4964e2 lib_mfc_CScrollView_CenterOnPoint
-#define lib_mfc_CScrollView_GetScrollBarSizes ((AM_THISCALL uint32_t (*)(void *, void *))0x496590)
 #define fn_496590 lib_mfc_CScrollView_GetScrollBarSizes
-#define lib_mfc_CScrollView_GetTrueClientSize ((AM_THISCALL uint32_t (*)(int32_t, void *, void *))0x4965ea)
 #define fn_4965ea lib_mfc_CScrollView_GetTrueClientSize
-#define lib_mfc_CScrollView_GetScrollBarState ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, void *, void *, void *, int32_t))0x49665f)
 #define fn_49665f lib_mfc_CScrollView_GetScrollBarState
-#define lib_mfc_CScrollView_UpdateBars ((AM_THISCALL uint32_t (*)(int32_t))0x49671b)
 #define fn_49671b lib_mfc_CScrollView_UpdateBars
-#define lib_mfc_CScrollView_CalcWindowRect ((AM_THISCALL uint32_t (*)(int32_t, void *, int32_t))0x496891)
 #define fn_496891 lib_mfc_CScrollView_CalcWindowRect
-#define lib_mfc_CScrollView_OnHScroll ((AM_THISCALL uint32_t (*)(void *, uint8_t, uint32_t, int32_t))0x496918)
 #define fn_496918 lib_mfc_CScrollView_OnHScroll
-#define lib_mfc_CScrollView_OnVScroll ((AM_THISCALL uint32_t (*)(void *, uint8_t, uint32_t, int32_t))0x49695c)
 #define fn_49695c lib_mfc_CScrollView_OnVScroll
-#define lib_mfc_CScrollView_DoMouseWheel ((AM_THISCALL int32_t (*)(void *, uint32_t, int16_t, uint32_t, uint32_t))0x4969d7)
 #define fn_4969d7 lib_mfc_CScrollView_DoMouseWheel
-#define lib_mfc_CScrollView_OnScroll ((AM_THISCALL int32_t (*)(void *, uint32_t, int32_t, int32_t))0x496afb)
 #define fn_496afb lib_mfc_CScrollView_OnScroll
-#define lib_mfc_CScrollView_OnScrollBy ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t, int32_t))0x496bcb)
 #define fn_496bcb lib_mfc_CScrollView_OnScrollBy
-#define lib_mfc_CArchiveException_GetErrorMessage ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x496cce)
 #define fn_496cce lib_mfc_CArchiveException_GetErrorMessage
-#define lib_mfc_AfxThrowArchiveException ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x496d6e)
 #define fn_496d6e lib_mfc_AfxThrowArchiveException
-#define lib_mfc_CView_ctor ((AM_THISCALL uint32_t (*)(void *))0x496def)
 #define fn_496def lib_mfc_CView_ctor
-#define fn_496e05 ((AM_STDCALL uint32_t (*)(uint8_t))0x496e05)
-#define lib_mfc_CView_dtor ((uint32_t (*)(void))0x496e21)
 #define fn_496e21 lib_mfc_CView_dtor
-#define lib_mfc_CView_PreCreateWindow ((AM_STDCALL uint32_t (*)(int32_t))0x496e61)
 #define fn_496e61 lib_mfc_CView_PreCreateWindow
-#define lib_mfc_CView_OnCreate ((AM_THISCALL uint32_t (*)(uint32_t, void *))0x496eb4)
 #define fn_496eb4 lib_mfc_CView_OnCreate
-#define lib_mfc_CView_OnDestroy ((AM_THISCALL uint32_t (*)(int32_t))0x496ee4)
 #define fn_496ee4 lib_mfc_CView_OnDestroy
-#define lib_mfc_CView_OnCmdMsg ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x496f87)
 #define fn_496f87 lib_mfc_CView_OnCmdMsg
-#define lib_mfc_CView_OnPaint ((uint32_t (*)(void))0x496fee)
 #define fn_496fee lib_mfc_CView_OnPaint
-#define lib_mfc_CView_OnMouseActivate ((AM_THISCALL int32_t (*)(void *, uint32_t, uint32_t, uint32_t))0x497098)
 #define fn_497098 lib_mfc_CView_OnMouseActivate
-#define lib_mfc_CView_GetParentSplitter ((AM_STDCALL uint32_t (*)(int32_t, int32_t))0x49712d)
 #define fn_49712d lib_mfc_CView_GetParentSplitter
-#define lib_mfc_CView_GetScrollBarCtrl ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49718b)
 #define fn_49718b lib_mfc_CView_GetScrollBarCtrl
-#define lib_mfc_CView_OnPrepareDC ((AM_STDCALL uint32_t (*)(uint32_t, void *))0x4972ac)
 #define fn_4972ac lib_mfc_CView_OnPrepareDC
-#define lib_mfc_CView_OnEndPrintPreview ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, void *))0x4972dd)
 #define fn_4972dd lib_mfc_CView_OnEndPrintPreview
-#define fn_4973fe ((AM_STDCALL uint32_t (*)(uint8_t))0x4973fe)
-#define lib_mfc_CCtrlView_PreCreateWindow ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49741a)
 #define fn_49741a lib_mfc_CCtrlView_PreCreateWindow
-#define fn_4974d9 ((AM_STDCALL uint32_t (*)(uint8_t))0x4974d9)
-#define lib_mfc_CDocument_dtor ((uint32_t (*)(void))0x4974f5)
 #define fn_4974f5 lib_mfc_CDocument_dtor
-#define lib_mfc_CDocument_DisconnectViews ((AM_THISCALL uint32_t (*)(int32_t))0x497569)
 #define fn_497569 lib_mfc_CDocument_DisconnectViews
-#define lib_mfc_CDocument_SetTitle ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x49758a)
 #define fn_49758a lib_mfc_CDocument_SetTitle
-#define lib_mfc_CDocument_CanCloseFrame ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x4976c7)
 #define fn_4976c7 lib_mfc_CDocument_CanCloseFrame
-#define lib_mfc_CDocument_SetPathName ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x497715)
 #define fn_497715 lib_mfc_CDocument_SetPathName
-#define lib_mfc_CDocument_OnFileClose ((AM_THISCALL uint32_t (*)(void *))0x497791)
 #define fn_497791 lib_mfc_CDocument_OnFileClose
-#define lib_mfc_CDocument_DoFileSave ((AM_THISCALL uint32_t (*)(void *))0x4977c1)
 #define fn_4977c1 lib_mfc_CDocument_DoFileSave
-#define lib_mfc_CDocument_SaveModified ((uint32_t (*)(void))0x497979)
 #define fn_497979 lib_mfc_CDocument_SaveModified
-#define lib_mfc_CDocument_ReportSaveLoadException ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x497a94)
 #define fn_497a94 lib_mfc_CDocument_ReportSaveLoadException
-#define lib_mfc_CMirrorFile_Open ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x497c04)
 #define fn_497c04 lib_mfc_CMirrorFile_Open
-#define lib_mfc_CMirrorFile_Abort ((AM_THISCALL uint32_t (*)(int32_t))0x497dcb)
 #define fn_497dcb lib_mfc_CMirrorFile_Abort
-#define lib_mfc_CDocument_GetFile ((AM_STDCALL int32_t (*)(uint32_t, uint32_t, uint32_t))0x497e3e)
 #define fn_497e3e lib_mfc_CDocument_GetFile
-#define fn_497eb4 ((AM_STDCALL uint32_t (*)(uint8_t))0x497eb4)
-#define lib_mfc_CMirrorFile_dtor ((uint32_t (*)(void))0x497ed0)
 #define fn_497ed0 lib_mfc_CMirrorFile_dtor
-#define lib_mfc_CDocument_OnNewDocument ((AM_THISCALL uint32_t (*)(void *))0x497f2a)
 #define fn_497f2a lib_mfc_CDocument_OnNewDocument
-#define lib_mfc_CDocument_OnCloseDocument ((AM_THISCALL uint32_t (*)(void *))0x4982bf)
 #define fn_4982bf lib_mfc_CDocument_OnCloseDocument
-#define lib_mfc_CDocument_AddView ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49831a)
 #define fn_49831a lib_mfc_CDocument_AddView
-#define lib_mfc_CDocument_RemoveView ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49833a)
 #define fn_49833a lib_mfc_CDocument_RemoveView
-#define lib_mfc_CDocument_UpdateAllViews ((AM_THISCALL uint32_t (*)(void *, void *, uint32_t, uint32_t))0x498381)
 #define fn_498381 lib_mfc_CDocument_UpdateAllViews
-#define lib_mfc_CDocument_SendInitialUpdate ((AM_THISCALL uint32_t (*)(void *))0x4983c4)
 #define fn_4983c4 lib_mfc_CDocument_SendInitialUpdate
-#define lib_mfc_CDocument_OnCmdMsg ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x4983f7)
 #define fn_4983f7 lib_mfc_CDocument_OnCmdMsg
-#define lib_mfc_CWinApp_HideApplication ((AM_THISCALL uint32_t (*)(int32_t))0x49843a)
 #define fn_49843a lib_mfc_CWinApp_HideApplication
-#define lib_mfc_CWinApp_DoWaitCursor ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49846c)
 #define fn_49846c lib_mfc_CWinApp_DoWaitCursor
-#define lib_mfc_CWinApp_EnableModeless ((AM_STDCALL uint32_t (*)(uint32_t))0x4984cb)
 #define fn_4984cb lib_mfc_CWinApp_EnableModeless
-#define lib_mfc_CWinApp_DoMessageBox ((AM_THISCALL int32_t (*)(void *, char *, uint32_t, int32_t))0x4984f9)
 #define fn_4984f9 lib_mfc_CWinApp_DoMessageBox
-#define lib_AfxMessageBox ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x4985b3)
 #define fn_4985b3 lib_AfxMessageBox
-#define lib_mfc_AfxMessageBox ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x4985d4)
 #define fn_4985d4 lib_mfc_AfxMessageBox
-#define lib_mfc_CWinApp_AddToRecentFileList ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x498686)
 #define fn_498686 lib_mfc_CWinApp_AddToRecentFileList
-#define lib_mfc_CWinApp_CloseAllDocuments ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x4986d3)
 #define fn_4986d3 lib_mfc_CWinApp_CloseAllDocuments
-#define lib_mfc_CWinApp_WriteProfileInt ((AM_THISCALL uint32_t (*)(int32_t, char *, char *, uint32_t))0x49875e)
 #define fn_49875e lib_mfc_CWinApp_WriteProfileInt
-#define lib_mfc_CWinApp_WriteProfileStringA ((AM_THISCALL uint32_t (*)(int32_t, char *, char *, void *))0x4987d3)
 #define fn_4987d3 lib_mfc_CWinApp_WriteProfileStringA
-#define lib_mfc_CWinApp_WriteProfileBinary ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, char *, void *, uint32_t))0x498873)
 #define fn_498873 lib_mfc_CWinApp_WriteProfileBinary
-#define lib_mfc_AfxFormatStrings_498914 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x498914)
 #define fn_498914 lib_mfc_AfxFormatStrings_498914
-#define lib_mfc_AfxFormatStrings_49894e ((AM_STDCALL uint32_t (*)(void *, void *, int32_t, int32_t))0x49894e)
 #define fn_49894e lib_mfc_AfxFormatStrings_49894e
-#define lib_mfc_AfxFormatString1 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x498a4d)
 #define fn_498a4d lib_mfc_AfxFormatString1
-#define lib_mfc_AfxFormatString2 ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x498a64)
 #define fn_498a64 lib_mfc_AfxFormatString2
-#define lib_mfc_CWinApp_DoPromptFileName ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x498aa5)
 #define fn_498aa5 lib_mfc_CWinApp_DoPromptFileName
-#define lib_CFrameWnd_CFrameWnd ((uint32_t (*)(void))0x498b49)
 #define fn_498b49 lib_CFrameWnd_CFrameWnd
-#define fn_498c0f ((AM_STDCALL uint32_t (*)(uint8_t))0x498c0f)
-#define fn_498c2b ((uint32_t (*)(void))0x498c2b)
-#define fn_498c92 ((AM_THISCALL uint32_t (*)(uint32_t))0x498c92)
-#define fn_498cb6 ((AM_THISCALL uint32_t (*)(uint32_t))0x498cb6)
-#define lib_mfc_CFrameWnd_LoadAccelTable ((AM_THISCALL uint8_t (*)(int32_t, char *))0x498cda)
 #define fn_498cda lib_mfc_CFrameWnd_LoadAccelTable
-#define lib_CFrameWnd_OnPaletteChanged ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x498da7)
 #define fn_498da7 lib_CFrameWnd_OnPaletteChanged
-#define lib_mfc_CFrameWnd_OnQueryNewPalette ((AM_THISCALL uint32_t (*)(int32_t))0x498dc3)
 #define fn_498dc3 lib_mfc_CFrameWnd_OnQueryNewPalette
-#define lib_mfc_CFrameWnd_OnSetCursor ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x498e4f)
 #define fn_498e4f lib_mfc_CFrameWnd_OnSetCursor
-#define lib_mfc_CFrameWnd_OnCommandHelp ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, int32_t))0x498e79)
 #define fn_498e79 lib_mfc_CFrameWnd_OnCommandHelp
-#define lib_mfc_AfxIsDescendant ((AM_STDCALL uint32_t (*)(void *, void *))0x498f5a)
 #define fn_498f5a lib_mfc_AfxIsDescendant
-#define lib_mfc_CFrameWnd_EndModalState ((AM_THISCALL uint32_t (*)(int32_t))0x4990a7)
 #define fn_4990a7 lib_mfc_CFrameWnd_EndModalState
-#define lib_mfc_CFrameWnd_ShowOwnedWindows ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x499116)
 #define fn_499116 lib_mfc_CFrameWnd_ShowOwnedWindows
-#define lib_mfc_CFrameWnd_OnEnable ((AM_THISCALL uint32_t (*)(void *, int32_t))0x4991b8)
 #define fn_4991b8 lib_mfc_CFrameWnd_OnEnable
-#define lib_mfc_CFrameWnd_NotifyFloatingWindows ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x499276)
 #define fn_499276 lib_mfc_CFrameWnd_NotifyFloatingWindows
-#define lib_mfc_CFrameWnd_PreCreateWindow ((AM_STDCALL uint32_t (*)(int32_t))0x499320)
 #define fn_499320 lib_mfc_CFrameWnd_PreCreateWindow
-#define lib_CFrameWnd_Create ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, void *, int32_t, char *, uint32_t, uint32_t))0x499378)
 #define fn_499378 lib_CFrameWnd_Create
-#define lib_mfc_CFrameWnd_CreateView ((AM_STDCALL int32_t (*)(uint32_t, uint32_t))0x499410)
 #define fn_499410 lib_mfc_CFrameWnd_CreateView
-#define lib_mfc_CFrameWnd_OnCreateHelper ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t))0x4994b9)
 #define fn_4994b9 lib_mfc_CFrameWnd_OnCreateHelper
-#define lib_mfc_CFrameWnd_GetIconWndClass ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint16_t))0x499508)
 #define fn_499508 lib_mfc_CFrameWnd_GetIconWndClass
-#define lib_mfc_CFrameWnd_LoadFrame ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49958b)
 #define fn_49958b lib_mfc_CFrameWnd_LoadFrame
-#define lib_mfc_CFrameWnd_InitialUpdateFrame ((AM_THISCALL uint32_t (*)(void *, void *, int32_t))0x4996b0)
 #define fn_4996b0 lib_mfc_CFrameWnd_InitialUpdateFrame
-#define lib_CFrameWnd_OnClose ((AM_THISCALL uint32_t (*)(void *))0x499772)
 #define fn_499772 lib_CFrameWnd_OnClose
-#define lib_mfc_CFrameWnd_OnDestroy ((AM_THISCALL uint32_t (*)(int32_t))0x49987b)
 #define fn_49987b lib_mfc_CFrameWnd_OnDestroy
-#define lib_mfc_CFrameWnd_OnCmdMsg ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x4998eb)
 #define fn_4998eb lib_mfc_CFrameWnd_OnCmdMsg
-#define lib_mfc_CFrameWnd_OnActivate ((AM_THISCALL uint32_t (*)(void *, int32_t, void *, int32_t))0x499a25)
 #define fn_499a25 lib_mfc_CFrameWnd_OnActivate
-#define lib_mfc_CFrameWnd_OnNcActivate ((AM_THISCALL uint32_t (*)(void *, uint32_t))0x499af9)
 #define fn_499af9 lib_mfc_CFrameWnd_OnNcActivate
-#define lib_mfc_CFrameWnd_OnSysCommand ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x499b30)
 #define fn_499b30 lib_mfc_CFrameWnd_OnSysCommand
-#define lib_mfc_CFrameWnd_OnDropFiles ((AM_THISCALL uint32_t (*)(int32_t, void *))0x499bc7)
 #define fn_499bc7 lib_mfc_CFrameWnd_OnDropFiles
-#define lib_mfc_CFrameWnd_OnQueryEndSession ((AM_THISCALL uint32_t (*)(int32_t))0x499c42)
 #define fn_499c42 lib_mfc_CFrameWnd_OnQueryEndSession
-#define lib_mfc_CFrameWnd_OnEndSession ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x499c63)
 #define fn_499c63 lib_mfc_CFrameWnd_OnEndSession
-#define lib_mfc_CFrameWnd_OnDDEInitiate ((AM_STDCALL uint32_t (*)(void *, uint32_t))0x499c97)
 #define fn_499c97 lib_mfc_CFrameWnd_OnDDEInitiate
-#define lib_mfc_CFrameWnd_OnDDEExecute ((AM_THISCALL uint32_t (*)(int32_t, void *, void *))0x499d52)
 #define fn_499d52 lib_mfc_CFrameWnd_OnDDEExecute
-#define lib_mfc_CFrameWnd_GetActiveView ((AM_THISCALL uint32_t (*)(int32_t))0x499e08)
 #define fn_499e08 lib_mfc_CFrameWnd_GetActiveView
-#define lib_mfc_CFrameWnd_SetActiveView ((AM_THISCALL uint32_t (*)(void *, void *, int32_t))0x499e0f)
 #define fn_499e0f lib_mfc_CFrameWnd_SetActiveView
-#define lib_mfc_CFrameWnd_ShowControlBar ((AM_STDCALL uint32_t (*)(void *, int32_t, int32_t))0x499e94)
 #define fn_499e94 lib_mfc_CFrameWnd_ShowControlBar
-#define lib_mfc_CFrameWnd_OnInitMenuPopup ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t, int32_t))0x499f8f)
 #define fn_499f8f lib_mfc_CFrameWnd_OnInitMenuPopup
-#define lib_mfc_CFrameWnd_OnMenuSelect ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t))0x49a0f4)
 #define fn_49a0f4 lib_mfc_CFrameWnd_OnMenuSelect
-#define lib_mfc_CFrameWnd_OnSetMessageString ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x49a24a)
 #define fn_49a24a lib_mfc_CFrameWnd_OnSetMessageString
-#define lib_mfc_CFrameWnd_OnEnterIdle ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x49a32f)
 #define fn_49a32f lib_mfc_CFrameWnd_OnEnterIdle
-#define lib_mfc_CFrameWnd_SetMessageText ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49a377)
 #define fn_49a377 lib_mfc_CFrameWnd_SetMessageText
-#define lib_mfc_CFrameWnd_DestroyDockBars ((uint32_t (*)(void))0x49a38e)
 #define fn_49a38e lib_mfc_CFrameWnd_DestroyDockBars
-#define lib_mfc_CFrameWnd_OnToolTipText ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t))0x49a4b9)
 #define fn_49a4b9 lib_mfc_CFrameWnd_OnToolTipText
-#define lib_mfc_CFrameWnd_OnUpdateContextHelp ((AM_THISCALL uint32_t (*)(int32_t, void *))0x49a5fb)
 #define fn_49a5fb lib_mfc_CFrameWnd_OnUpdateContextHelp
-#define lib_mfc_CFrameWnd_OnUpdateFrameTitle ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49a62a)
 #define fn_49a62a lib_mfc_CFrameWnd_OnUpdateFrameTitle
-#define lib_mfc_CFrameWnd_UpdateFrameTitleForDocument ((AM_THISCALL uint32_t (*)(int32_t, char *))0x49a66e)
 #define fn_49a66e lib_mfc_CFrameWnd_UpdateFrameTitleForDocument
-#define lib_mfc_CFrameWnd_OnSetPreviewMode ((AM_THISCALL uint32_t (*)(void *, int32_t, void *))0x49a76b)
 #define fn_49a76b lib_mfc_CFrameWnd_OnSetPreviewMode
-#define lib_mfc_CFrameWnd_OnIdleUpdateCmdUI ((AM_THISCALL uint32_t (*)(void *))0x49a99a)
 #define fn_49a99a lib_mfc_CFrameWnd_OnIdleUpdateCmdUI
-#define lib_mfc_CFrameWnd_RecalcLayout ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49aa0c)
 #define fn_49aa0c lib_mfc_CFrameWnd_RecalcLayout
-#define lib_mfc_CFrameWnd_NegotiateBorderSpace ((AM_THISCALL uint32_t (*)(int32_t, int32_t, void *))0x49aaf9)
 #define fn_49aaf9 lib_mfc_CFrameWnd_NegotiateBorderSpace
-#define lib_mfc_CFrameWnd_OnSize ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t))0x49ab73)
 #define fn_49ab73 lib_mfc_CFrameWnd_OnSize
-#define lib_mfc_CFrameWnd_OnRegisteredMouseWheel ((AM_THISCALL uint32_t (*)(int32_t, int32_t, uint32_t))0x49aba8)
 #define fn_49aba8 lib_mfc_CFrameWnd_OnRegisteredMouseWheel
-#define lib_mfc_CFrameWnd_BringToTop ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49aca0)
 #define fn_49aca0 lib_mfc_CFrameWnd_BringToTop
-#define lib_mfc_CControlBar_GetDockingFrame ((AM_THISCALL int32_t (*)(int32_t))0x49accf)
 #define fn_49accf lib_mfc_CControlBar_GetDockingFrame
-#define lib_mfc_CControlBar_IsFloating ((AM_THISCALL int32_t (*)(void *))0x49ace0)
 #define fn_49ace0 lib_mfc_CControlBar_IsFloating
-#define lib_mfc_AfxOleCanExitApp ((uint8_t (*)(void))0x49ad51)
 #define fn_49ad51 lib_mfc_AfxOleCanExitApp
-#define lib_mfc_AfxOleSetUserCtrl ((AM_STDCALL uint32_t (*)(uint32_t))0x49ad8a)
 #define fn_49ad8a lib_mfc_AfxOleSetUserCtrl
-#define fn_49ad99 ((uint32_t (*)(void))0x49ad99)
-#define fn_49ada2 ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x49ada2)
-#define fn_49adc4 ((uint32_t (*)(void))0x49adc4)
-#define fn_49adfc ((AM_THISCALL uint32_t (*)(void *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x49adfc)
-#define fn_49ae1e ((uint32_t (*)(void))0x49ae1e)
-#define lib_mfc_CWnd_GetCheckedRadioButton ((AM_STDCALL int32_t (*)(int32_t, int32_t))0x49ae56)
 #define fn_49ae56 lib_mfc_CWnd_GetCheckedRadioButton
-#define fn_49ae81 ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, uint32_t))0x49ae81)
-#define fn_49aed0 ((uint32_t (*)(void))0x49aed0)
-#define lib_mfc_CListBox_OnChildNotify ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, void *))0x49af26)
 #define fn_49af26 lib_mfc_CListBox_OnChildNotify
-#define lib_mfc_CListBox_GetText ((AM_THISCALL uint32_t (*)(int32_t, uint32_t, uint32_t))0x49afbf)
 #define fn_49afbf lib_mfc_CListBox_GetText
-#define fn_49b05b ((uint32_t (*)(void))0x49b05b)
-#define lib_mfc_CComboBox_OnChildNotify ((AM_THISCALL uint32_t (*)(void *, int32_t, uint32_t, uint32_t, void *))0x49b0a1)
 #define fn_49b0a1 lib_mfc_CComboBox_OnChildNotify
-#define fn_49b16c ((uint32_t (*)(void))0x49b16c)
-#define fn_49b1c5 ((uint32_t (*)(void))0x49b1c5)
-#define fn_49b207 ((uint32_t (*)(void))0x49b207)
-#define fn_49b208 ((uint32_t (*)(void))0x49b208)
-#define lib_mfc_CDC_DPtoHIMETRIC ((AM_THISCALL uint32_t (*)(void *, void *))0x49b21f)
 #define fn_49b21f lib_mfc_CDC_DPtoHIMETRIC
-#define lib_mfc_CDC_HIMETRICtoDP ((AM_THISCALL uint32_t (*)(void *, void *))0x49b2b0)
 #define fn_49b2b0 lib_mfc_CDC_HIMETRICtoDP
-#define fn_49b341 ((AM_STDCALL uint32_t (*)(uint32_t))0x49b341)
-#define fn_49b35c ((AM_STDCALL uint32_t (*)(uint32_t))0x49b35c)
-#define lib_mfc_CDC_GetHalftoneBrush ((uint32_t (*)(void))0x49b377)
 #define fn_49b377 lib_mfc_CDC_GetHalftoneBrush
-#define lib_mfc_CDC_DrawDragRect ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0x49b3ea)
 #define fn_49b3ea lib_mfc_CDC_DrawDragRect
-#define lib_mfc_CDC_FillSolidRect_49b6ff ((AM_THISCALL uint32_t (*)(void *, void *, uint32_t))0x49b6ff)
 #define fn_49b6ff lib_mfc_CDC_FillSolidRect_49b6ff
-#define lib_mfc_CDC_FillSolidRect_49b729 ((AM_THISCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, uint32_t))0x49b729)
 #define fn_49b729 lib_mfc_CDC_FillSolidRect_49b729
-#define lib_mfc_CDC_Draw3dRect ((AM_STDCALL uint32_t (*)(int32_t, int32_t, int32_t, int32_t, uint32_t, uint32_t))0x49b7a0)
 #define fn_49b7a0 lib_mfc_CDC_Draw3dRect
-#define lib_mfc_CFont_CreatePointFont ((AM_STDCALL uint32_t (*)(uint32_t, char *, uint32_t))0x49b80a)
 #define fn_49b80a lib_mfc_CFont_CreatePointFont
-#define lib_mfc_CFont_CreatePointFontIndirect ((AM_STDCALL uint32_t (*)(void *, int32_t))0x49b84f)
 #define fn_49b84f lib_mfc_CFont_CreatePointFontIndirect
-#define lib_mfc_CRect_MulDiv ((AM_THISCALL uint32_t (*)(void *, void *, int32_t, int32_t))0x49b982)
 #define fn_49b982 lib_mfc_CRect_MulDiv
-#define fn_49b9e1 ((AM_THISCALL uint32_t (*)(void *))0x49b9e1)
-#define fn_49b9ea ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49b9ea)
-#define lib_CWinApp_CWinApp ((AM_STDCALL uint32_t (*)(uint32_t))0x49ba05)
 #define fn_49ba05 lib_CWinApp_CWinApp
-#define fn_49baef ((AM_STDCALL uint32_t (*)(uint8_t))0x49baef)
-#define lib_mfc_CWinApp_ParseCommandLine ((AM_STDCALL uint32_t (*)(void *))0x49bbcb)
 #define fn_49bbcb lib_mfc_CWinApp_ParseCommandLine
-#define lib_mfc_CCommandLineInfo_ctor ((uint32_t (*)(void))0x49bc29)
 #define fn_49bc29 lib_mfc_CCommandLineInfo_ctor
-#define fn_49bc98 ((AM_STDCALL uint32_t (*)(uint8_t))0x49bc98)
-#define lib_mfc_CCommandLineInfo_dtor ((uint32_t (*)(void))0x49bcb4)
 #define fn_49bcb4 lib_mfc_CCommandLineInfo_dtor
-#define lib_mfc_CCommandLineInfo_ParseParamFlag ((AM_THISCALL uint32_t (*)(int32_t, char *))0x49bd3a)
 #define fn_49bd3a lib_mfc_CCommandLineInfo_ParseParamFlag
-#define lib_mfc_CCommandLineInfo_ParseParamNotFlag ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49bdf8)
 #define fn_49bdf8 lib_mfc_CCommandLineInfo_ParseParamNotFlag
-#define lib_mfc_CCommandLineInfo_ParseLast ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49be48)
 #define fn_49be48 lib_mfc_CCommandLineInfo_ParseLast
-#define fn_49be77 ((uint32_t (*)(void))0x49be77)
-#define lib_mfc_CWinApp_SaveStdProfileSettings ((AM_THISCALL uint32_t (*)(int32_t))0x49bfac)
 #define fn_49bfac lib_mfc_CWinApp_SaveStdProfileSettings
-#define lib_mfc_CWinApp_ExitInstance ((AM_THISCALL uint32_t (*)(int32_t))0x49bfe8)
 #define fn_49bfe8 lib_mfc_CWinApp_ExitInstance
-#define fn_49c02e ((uint32_t (*)(void))0x49c02e)
-#define fn_49c02f ((uint32_t (*)(void))0x49c02f)
-#define fn_49c08e ((AM_THISCALL void * (*)(void *, uint32_t))0x49c08e)
-#define lib_mfc_CWinThread_ctor ((uint32_t (*)(void))0x49c0aa)
 #define fn_49c0aa lib_mfc_CWinThread_ctor
-#define lib_mfc_CWinThread_CommonConstruct ((AM_THISCALL uint32_t (*)(int32_t))0x49c0e7)
 #define fn_49c0e7 lib_mfc_CWinThread_CommonConstruct
-#define lib_mfc_AfxLoadDotBitmap ((uint32_t (*)(void))0x49c11f)
 #define fn_49c11f lib_mfc_AfxLoadDotBitmap
-#define lib_CWinApp_Enable3dControlsStatic ((uint32_t (*)(void))0x49c205)
 #define fn_49c205 lib_CWinApp_Enable3dControlsStatic
-#define lib_mfc_AFX_THREAD_STATE_ctor ((AM_THISCALL uint32_t (*)(void *))0x49c33b)
 #define fn_49c33b lib_mfc_AFX_THREAD_STATE_ctor
-#define fn_49c352 ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49c352)
-#define lib_mfc_AFX_THREAD_STATE_dtor ((uint32_t (*)(void))0x49c36d)
 #define fn_49c36d lib_mfc_AFX_THREAD_STATE_dtor
-#define fn_49c378 ((AM_THISCALL uint32_t (*)(void *))0x49c378)
-#define fn_49c3e7 ((uint32_t (*)(void))0x49c3e7)
-#define fn_49c401 ((uint32_t (*)(void))0x49c401)
-#define fn_49c402 ((uint32_t (*)(void))0x49c402)
-#define lib_mfc_AFX_MODULE_STATE_ctor ((AM_THISCALL uint32_t (*)(void *, uint8_t))0x49c41d)
 #define fn_49c41d lib_mfc_AFX_MODULE_STATE_ctor
-#define fn_49c481 ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49c481)
-#define lib_mfc_AFX_MODULE_STATE_dtor ((uint32_t (*)(void))0x49c49c)
 #define fn_49c49c lib_mfc_AFX_MODULE_STATE_dtor
-#define lib_mfc_AFX_MODULE_THREAD_STATE_ctor ((uint32_t (*)(void))0x49c54f)
 #define fn_49c54f lib_mfc_AFX_MODULE_THREAD_STATE_ctor
-#define fn_49c5ba ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49c5ba)
-#define lib_mfc_AFX_MODULE_THREAD_STATE_dtor ((uint32_t (*)(void))0x49c5d5)
 #define fn_49c5d5 lib_mfc_AFX_MODULE_THREAD_STATE_dtor
-#define fn_49c6bc ((uint32_t (*)(void))0x49c6bc)
-#define fn_49c6bd ((uint32_t (*)(void))0x49c6bd)
-#define fn_49c72a ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49c72a)
-#define fn_49c745 ((uint32_t (*)(void))0x49c745)
-#define lib_AfxGetModuleState ((uint32_t (*)(void))0x49c74a)
 #define fn_49c74a lib_AfxGetModuleState
-#define lib_mfc_AfxGetModuleThreadState ((uint32_t (*)(void))0x49c770)
 #define fn_49c770 lib_mfc_AfxGetModuleThreadState
-#define lib_mfc_CTypeLibCache_Unlock ((AM_THISCALL uint32_t (*)(void *))0x49c787)
 #define fn_49c787 lib_mfc_CTypeLibCache_Unlock
-#define fn_49c86c ((uint32_t (*)(void))0x49c86c)
-#define fn_49c87e ((uint32_t (*)(void))0x49c87e)
-#define fn_49c8a4 ((uint32_t (*)(void))0x49c8a4)
-#define fn_49c8b6 ((uint32_t (*)(void))0x49c8b6)
-#define lib_mfc_CSimpleList_AddHead ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49c8cc)
 #define fn_49c8cc lib_mfc_CSimpleList_AddHead
-#define lib_mfc_CSimpleList_Remove ((AM_THISCALL uint32_t (*)(void *, int32_t))0x49c8df)
 #define fn_49c8df lib_mfc_CSimpleList_Remove
-#define fn_49c92a ((AM_STDCALL void * (*)(uint32_t))0x49c92a)
-#define fn_49c948 ((AM_STDCALL uint32_t (*)(void *))0x49c948)
-#define lib_mfc_CThreadSlotData_ctor ((AM_THISCALL uint32_t (*)(void *))0x49c95c)
 #define fn_49c95c lib_mfc_CThreadSlotData_ctor
-#define lib_mfc_CThreadSlotData_dtor ((AM_THISCALL uint32_t (*)(void *))0x49c99e)
 #define fn_49c99e lib_mfc_CThreadSlotData_dtor
-#define lib_mfc_CThreadSlotData_AllocSlot ((AM_THISCALL int32_t (*)(int32_t))0x49c9f5)
 #define fn_49c9f5 lib_mfc_CThreadSlotData_AllocSlot
-#define lib_mfc_CThreadSlotData_FreeSlot ((AM_THISCALL uint32_t (*)(int32_t, int32_t))0x49cb07)
 #define fn_49cb07 lib_mfc_CThreadSlotData_FreeSlot
-#define lib_mfc_CThreadSlotData_SetValue ((AM_THISCALL uint32_t (*)(void *, int32_t, int32_t))0x49cb64)
 #define fn_49cb64 lib_mfc_CThreadSlotData_SetValue
-#define fn_49cc32 ((AM_THISCALL uint32_t (*)(uint32_t, uint8_t))0x49cc32)
-#define fn_49cc4d ((AM_THISCALL uint32_t (*)(void *))0x49cc4d)
-#define lib_mfc_CThreadSlotData_AssignInstance ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49cc54)
 #define fn_49cc54 lib_mfc_CThreadSlotData_AssignInstance
-#define lib_mfc_CThreadSlotData_DeleteValues_49cc95 ((AM_THISCALL uint32_t (*)(void *, void *, int32_t))0x49cc95)
 #define fn_49cc95 lib_mfc_CThreadSlotData_DeleteValues_49cc95
-#define lib_mfc_CThreadSlotData_DeleteValues_49cd1d ((AM_THISCALL uint32_t (*)(void *, uint32_t, int32_t))0x49cd1d)
 #define fn_49cd1d lib_mfc_CThreadSlotData_DeleteValues_49cd1d
-#define lib_mfc_CThreadLocalObject_GetData ((AM_THISCALL int32_t (*)(void *, void *))0x49cd76)
 #define fn_49cd76 lib_mfc_CThreadLocalObject_GetData
-#define lib_mfc_CThreadLocalObject_GetDataNA ((AM_THISCALL uint32_t (*)(void *))0x49cded)
 #define fn_49cded lib_mfc_CThreadLocalObject_GetDataNA
-#define lib_mfc_CThreadLocalObject_dtor ((AM_THISCALL uint32_t (*)(void *))0x49ce1a)
 #define fn_49ce1a lib_mfc_CThreadLocalObject_dtor
-#define lib_mfc_CProcessLocalObject_GetData ((int32_t (*)(void))0x49ce38)
 #define fn_49ce38 lib_mfc_CProcessLocalObject_GetData
-#define lib_mfc_CProcessLocalObject_dtor ((AM_THISCALL uint32_t (*)(void *))0x49cea3)
 #define fn_49cea3 lib_mfc_CProcessLocalObject_dtor
-#define lib_mfc_AfxTermLocalData ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t))0x49cede)
 #define fn_49cede lib_mfc_AfxTermLocalData
-#define lib_mfc_CWinApp_SetRegistryKey_49cf27 ((AM_THISCALL uint32_t (*)(int32_t, uint32_t))0x49cf27)
 #define fn_49cf27 lib_mfc_CWinApp_SetRegistryKey_49cf27
-#define lib_mfc_CWinApp_SetRegistryKey_49cf5f ((AM_STDCALL uint32_t (*)(uint32_t))0x49cf5f)
 #define fn_49cf5f lib_mfc_CWinApp_SetRegistryKey_49cf5f
-#define lib_mfc_CWinApp_GetAppRegistryKey ((AM_THISCALL void * (*)(int32_t))0x49cf92)
 #define fn_49cf92 lib_mfc_CWinApp_GetAppRegistryKey
-#define lib_mfc_CWinApp_GetSectionKey ((AM_STDCALL void * (*)(char *))0x49d026)
 #define fn_49d026 lib_mfc_CWinApp_GetSectionKey
-#define lib_mfc_CWinApp_GetProfileIntA ((AM_THISCALL uint32_t (*)(uint32_t, char *, char *, uint32_t))0x49d06c)
 #define fn_49d06c lib_mfc_CWinApp_GetProfileIntA
-#define lib_mfc_CWinApp_GetProfileStringA ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49d0d8)
 #define fn_49d0d8 lib_mfc_CWinApp_GetProfileStringA
-#define lib_mfc_CWinApp_GetProfileBinary ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49d1ea)
 #define fn_49d1ea lib_mfc_CWinApp_GetProfileBinary
-#define fn_49d315 ((uint32_t (*)(void))0x49d315)
-#define fn_49d327 ((uint32_t (*)(void))0x49d327)
-#define fn_49d34d ((uint32_t (*)(void))0x49d34d)
-#define fn_49d35f ((uint32_t (*)(void))0x49d35f)
-#define lib_mfc_AfxCriticalInit ((int32_t (*)(void))0x49d403)
 #define fn_49d403 lib_mfc_AfxCriticalInit
-#define lib_mfc_AfxLockGlobals ((AM_STDCALL uint32_t (*)(int32_t))0x49d49f)
 #define fn_49d49f lib_mfc_AfxLockGlobals
-#define lib_mfc_AfxUnlockGlobals ((AM_STDCALL uint32_t (*)(int32_t))0x49d50f)
 #define fn_49d50f lib_mfc_AfxUnlockGlobals
-#define fn_49d53a ((uint32_t (*)(void))0x49d53a)
-#define fn_49d544 ((uint32_t (*)(void))0x49d544)
-#define lib_mfc_AfxEnableWin40Compatibility ((uint32_t (*)(void))0x49d55a)
 #define fn_49d55a lib_mfc_AfxEnableWin40Compatibility
-#define lib_mfc_AfxEnableWin31Compatibility ((uint32_t (*)(void))0x49d58a)
 #define fn_49d58a lib_mfc_AfxEnableWin31Compatibility
-#define lib_mfc_AUX_DATA_ctor ((AM_THISCALL uint32_t (*)(int32_t))0x49d5ac)
 #define fn_49d5ac lib_mfc_AUX_DATA_ctor
-#define lib_mfc_AFX_CTL3D_STATE_dtor ((uint32_t (*)(void))0x49d647)
 #define fn_49d647 lib_mfc_AFX_CTL3D_STATE_dtor
-#define lib_mfc_AFX_CTL3D_THREAD_dtor ((uint32_t (*)(void))0x49d68e)
 #define fn_49d68e lib_mfc_AFX_CTL3D_THREAD_dtor
-#define fn_49d7fa ((uint32_t (*)(void))0x49d7fa)
-#define fn_49d7fb ((uint32_t (*)(void))0x49d7fb)
-#define fn_49d820 ((uint32_t (*)(void))0x49d820)
-#define fn_49d821 ((uint32_t (*)(void))0x49d821)
-#define lib_mfc_AfxWinInit ((AM_STDCALL uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))0x49d85a)
 #define fn_49d85a lib_mfc_AfxWinInit
-#define lib_mfc_CWinApp_SetCurrentHandles ((AM_THISCALL uint32_t (*)(int32_t))0x49d8bd)
 #define fn_49d8bd lib_mfc_CWinApp_SetCurrentHandles
-#define lib_mfc_AfxGetFileName ((AM_STDCALL int32_t (*)(char *, char *, int32_t))0x49d9da)
 #define fn_49d9da lib_mfc_AfxGetFileName
-#define lib_mfc_AFX_WIN_STATE_dtor ((uint32_t (*)(void))0x49daf8)
 #define fn_49daf8 lib_mfc_AFX_WIN_STATE_dtor
-#define lib_mfc_AfxPostQuitMessage ((AM_STDCALL uint32_t (*)(int32_t))0x49db2f)
 #define fn_49db2f lib_mfc_AfxPostQuitMessage
-#define lib_mfc_CWinThread_dtor ((AM_THISCALL uint32_t (*)(void *))0x49db52)
 #define fn_49db52 lib_mfc_CWinThread_dtor
-#define lib_mfc_AfxWinTerm ((uint32_t (*)(void))0x49dbab)
 #define fn_49dbab lib_mfc_AfxWinTerm
 #endif
 #endif

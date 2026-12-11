@@ -13,24 +13,26 @@
 #include "hybrid/041_misc_423560.h"
 
 /* 0x423560 */
-AM_THISCALL uint32_t Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560(int32_t arg_1)
+uint32_t ObjUntyped::Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x423560);
-    struct Game * const this = (struct Game *)arg_1;
-    int32_t field_0x02c = this->sfx_enabled;
+    struct Game * const self_ = (struct Game *)arg_1;
+    int32_t field_0x02c = self_->sfx_enabled;
     if (field_0x02c != 0) {
-        return GetDword10IfNonNull_43b000(field_0x02c);
+        return ((struct ObjUntyped *)(field_0x02c))->GetDword10IfNonNull_43b000();
     }
     return 0;
 }
 
 /* 0x423570 */
-AM_THISCALL uint32_t Ai_ResetAndLoadDefaults(uint32_t arg_1)
+uint32_t ObjUntyped::Ai_ResetAndLoadDefaults(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x423570);
     Tables4fe600_4fe708_Clear();
-    Ai_LoadDefault(0);
-    Ai_LoadDefault(arg_1);
+    ((struct ObjUntyped *)(0))->Ai_LoadDefault();
+    ((struct ObjUntyped *)(arg_1))->Ai_LoadDefault();
     return 0;
 }
 
@@ -41,7 +43,7 @@ uint32_t Ai_ClearStateAndLoadDefault(void)
 
 	memset((void *)&g_4fe730, 0, 0x1b05 * sizeof(uint32_t));
 
-	Ai_LoadDefault(0);
+	((struct ObjUntyped *)(0))->Ai_LoadDefault();
 
 	return 0;
 }

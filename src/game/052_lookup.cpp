@@ -13,7 +13,7 @@
 #include "hybrid/052_lookup.h"
 
 /* 0x427ab0 */
-AM_FASTCALL uint32_t ObjId_Pack(int32_t a0, int32_t a1, int32_t a2, int32_t a3)
+uint32_t AM_FASTCALL ObjId_Pack(int32_t a0, int32_t a1, int32_t a2, int32_t a3)
 {
     AM_TRACE(0x427ab0);
 
@@ -28,8 +28,7 @@ AM_FASTCALL uint32_t ObjId_Pack(int32_t a0, int32_t a1, int32_t a2, int32_t a3)
 }
 
 /* 0x427af0 */
-AM_FASTCALL uint32_t PackedId_Unpack4Fields_427af0(uint32_t id, uint32_t *out_26, uint32_t *out_22,
-                               uint32_t *out_16, uint32_t *out_0)
+uint32_t AM_FASTCALL PackedId_Unpack4Fields_427af0(uint32_t id, uint32_t *out_26, uint32_t *out_22, uint32_t *out_16, uint32_t *out_0)
 {
     AM_TRACE(0x427af0);
     *out_26 = (((int32_t)id >> 26) & 7) - 1;
@@ -40,28 +39,31 @@ AM_FASTCALL uint32_t PackedId_Unpack4Fields_427af0(uint32_t id, uint32_t *out_26
 }
 
 /* 0x427b30 */
-AM_THISCALL int32_t fn_427b30(int32_t arg_1)
+int32_t ObjUntyped::fn_427b30(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x427b30);
     return (arg_1 >> 0x16 & 0xfU) - 1;
 }
 
 /* 0x427b40 */
-AM_THISCALL uint32_t Obj_GetField0cOfPtr10_OrZero_427b40(int32_t arg_1)
+uint32_t ObjUntyped::Obj_GetField0cOfPtr10_OrZero_427b40(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x427b40);
-    return Obj_GetField0cOfPtr10_OrZero(*(int32_t **)(arg_1 + 0x2c));
+    return ((struct ObjUntyped *)(*(int32_t **)(arg_1 + 0x2c)))->Obj_GetField0cOfPtr10_OrZero();
 }
 
 /* 0x427b50 */
-AM_THISCALL uint32_t Obj_Kind2SlotsMaxOrTable50504eShort_427b50(void * arg_1)
+uint32_t ObjUntyped::Obj_Kind2SlotsMaxOrTable50504eShort_427b50(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x427b50);
     int32_t v0 = *(int32_t *)arg_1;
     int32_t v1 = v0 >> 0x16;
     int32_t v2 = v1 & 0xf;
     if (v2 == 2) {
-        return Obj_MaxOf427b50OverSlotsB4((struct ArmyItem *)arg_1);
+        return ((struct ArmyItem *)((struct ArmyItem *)arg_1))->Obj_MaxOf427b50OverSlotsB4();
     }
     struct Game *g = (struct Game *)arg_1;
     int32_t v3 = g->field_0x020;
@@ -69,29 +71,30 @@ AM_THISCALL uint32_t Obj_Kind2SlotsMaxOrTable50504eShort_427b50(void * arg_1)
         return 0;
     }
     int32_t v4 = *(int32_t *)v3;
-    return Table50504e_GetShortByIndex_445c60(v4);
+    return ((struct ObjUntyped *)(v4))->Table50504e_GetShortByIndex_445c60();
 }
 
 /* 0x427b80 */
-AM_THISCALL void *ObjId_Lookup(int32_t id)
+void * ObjUntyped::ObjId_Lookup(void)
 {
+    int32_t id = (int32_t)this;
     AM_TRACE(0x427b80);
     int army = (int)OBJID_ARMY_PLUS1(id) - 1;
     if (army != -1 && g_armies[army].active == 0)
         return 0;
     switch (OBJID_KIND(id)) {
-    case 2: return (void *)Army_GetRecordById(id);
-    case 3: return Army_GetItemById(id);
-    case 5: return (void *)ObjId_FindInArmyItemSlots(id);
-    case 6: return ObjId_GetArmyObj4490d0(id);
-    case 7: case 8: case 9: return (void *)ObjId_FindRecord(id);
-    case 10: return (void *)Table6a99c0_FindByLeadingDword(id);
+    case 2: return (void *)((struct ObjUntyped *)(id))->Army_GetRecordById();
+    case 3: return ((struct ObjUntyped *)(id))->Army_GetItemById();
+    case 5: return (void *)((struct ObjUntyped *)(id))->ObjId_FindInArmyItemSlots();
+    case 6: return ((struct ObjUntyped *)(id))->ObjId_GetArmyObj4490d0();
+    case 7: case 8: case 9: return (void *)((struct ObjUntyped *)(id))->ObjId_FindRecord();
+    case 10: return (void *)((struct ObjUntyped *)(id))->Table6a99c0_FindByLeadingDword();
     default: return NULL;
     }
 }
 
 /* 0x427c20 */
-AM_FASTCALL int32_t ObjId_LookupMemberAddr(uint32_t arg_1, int32_t arg_2)
+int32_t AM_FASTCALL ObjId_LookupMemberAddr(uint32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x427c20);
     int32_t esi;
@@ -100,7 +103,7 @@ AM_FASTCALL int32_t ObjId_LookupMemberAddr(uint32_t arg_1, int32_t arg_2)
     void *eax;
 
     esi = 0;
-    eax = ObjId_Lookup(arg_1);
+    eax = ((struct ObjUntyped *)(arg_1))->ObjId_Lookup();
     if (eax == 0) {
         goto	loc_427c39;
     }
@@ -116,16 +119,16 @@ loc_427c3b:
 }
 
 /* 0x427c40 */
-AM_FASTCALL int32_t fn_427c40(uint32_t arg_1, int32_t arg_2)
+int32_t AM_FASTCALL fn_427c40(uint32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x427c40);
 
-    struct Obj4490d0 *obj = (struct Obj4490d0 *)ObjId_Lookup((int32_t)arg_1);
+    struct Obj4490d0 *obj = (struct Obj4490d0 *)((struct ObjUntyped *)((int32_t)arg_1))->ObjId_Lookup();
     if (obj == NULL) {
         return 0;
     }
 
-    uint32_t result = Obj_GetField0cOfPtr10_OrZero((int32_t)(uintptr_t)obj->released_object);
+    uint32_t result = ((struct ObjUntyped *)((int32_t)(uintptr_t)obj->released_object))->Obj_GetField0cOfPtr10_OrZero();
     if (result == 0) {
         return 0;
     }
@@ -134,7 +137,7 @@ AM_FASTCALL int32_t fn_427c40(uint32_t arg_1, int32_t arg_2)
 }
 
 /* 0x427c70 */
-AM_FASTCALL int32_t ObjId_ApproxDistanceDifference(uint32_t arg_1, uint32_t arg_2, int32_t arg_3)
+int32_t AM_FASTCALL ObjId_ApproxDistanceDifference(uint32_t arg_1, uint32_t arg_2, int32_t arg_3)
 {
     AM_TRACE(0x427c70);
 
@@ -160,8 +163,9 @@ uint32_t fn_427ce0(void)
 }
 
 /* 0x427cf0 */
-AM_THISCALL int32_t fn_427cf0(uint32_t arg_1)
+int32_t ObjUntyped::fn_427cf0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x427cf0);
     int32_t index = (int32_t)arg_1;
     index >>= 0x1a;
@@ -173,8 +177,9 @@ AM_THISCALL int32_t fn_427cf0(uint32_t arg_1)
 }
 
 /* 0x427d10 */
-AM_THISCALL int32_t ArmyOfId_GetField0Plus1_427d10(uint32_t arg_1)
+int32_t ObjUntyped::ArmyOfId_GetField0Plus1_427d10(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x427d10);
     int32_t index = (int32_t)arg_1;
     index >>= 0x1a;
@@ -185,15 +190,17 @@ AM_THISCALL int32_t ArmyOfId_GetField0Plus1_427d10(uint32_t arg_1)
 }
 
 /* 0x427d20 */
-AM_THISCALL int32_t fn_427d20(struct ObjE4 *this)
+int32_t ObjE4::fn_427d20(void)
 {
+    struct ObjE4 * self_ = this;
     AM_TRACE(0x427d20);
-    return this->field_0x0ba;
+    return self_->field_0x0ba;
 }
 
 /* 0x427d30 */
-AM_THISCALL int32_t Obj416430_GetRequestedSpeed_427d30(int32_t arg_1)
+int32_t ObjUntyped::Obj416430_GetRequestedSpeed_427d30(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x427d30);
     return (int16_t)(*(struct GameWnd *)arg_1).field_0x0b8;
 }

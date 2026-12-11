@@ -13,14 +13,15 @@
 #include "hybrid/112_image_4.h"
 
 /* 0x45cfd0 */
-AM_THISCALL uint32_t fn_45cfd0(struct Obj45cc50 *arg_1)
+uint32_t Obj45cc50::fn_45cfd0(void)
 {
+    struct Obj45cc50 * arg_1 = this;
     AM_TRACE(0x45cfd0);
     return arg_1->background_colour_index;
 }
 
 /* 0x45cfe0 */
-AM_FASTCALL uint32_t Obj45cc50_SetField0xb8_AndReturn0_45cfe0(struct Obj45cc50 *self, uint32_t value)
+uint32_t AM_FASTCALL Obj45cc50_SetField0xb8_AndReturn0_45cfe0(struct Obj45cc50 *self, uint32_t value)
 {
     AM_TRACE(0x45cfe0);
     self->text_colour_index = value;
@@ -28,14 +29,15 @@ AM_FASTCALL uint32_t Obj45cc50_SetField0xb8_AndReturn0_45cfe0(struct Obj45cc50 *
 }
 
 /* 0x45cff0 */
-AM_THISCALL uint32_t fn_45cff0(struct Obj45cc50 *this)
+uint32_t Obj45cc50::fn_45cff0(void)
 {
+    struct Obj45cc50 * self_ = this;
     AM_TRACE(0x45cff0);
-    return this->text_colour_index;
+    return self_->text_colour_index;
 }
 
 /* 0x45d000 */
-AM_FASTCALL uint32_t Obj45cc50_LoadImageOrCopyRecByFlags_45d000(struct Obj45cc50 *arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Obj45cc50_LoadImageOrCopyRecByFlags_45d000(struct Obj45cc50 *arg_1, uint32_t arg_2)
 {
     struct Rec45d000 *source = (struct Rec45d000 *)(uintptr_t)arg_2;
 
@@ -51,7 +53,7 @@ AM_FASTCALL uint32_t Obj45cc50_LoadImageOrCopyRecByFlags_45d000(struct Obj45cc50
 }
 
 /* 0x45d030 */
-AM_FASTCALL uint32_t Obj_LoadImageIfNameSet_45d030(uint32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL Obj_LoadImageIfNameSet_45d030(uint32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x45d030);
     struct Obj45cc50 *ag = (struct Obj45cc50 *)(uintptr_t)arg_2;
@@ -64,14 +66,15 @@ AM_FASTCALL uint32_t Obj_LoadImageIfNameSet_45d030(uint32_t arg_1, int32_t arg_2
 }
 
 /* 0x45d050 */
-AM_THISCALL int32_t fn_45d050(int32_t arg_1)
+int32_t ObjUntyped::fn_45d050(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x45d050);
     return arg_1 + 0xc;
 }
 
 /* 0x45d060 */
-AM_FASTCALL uint32_t Obj45cc50_CopyFromRec45d060_45d060(struct Obj45cc50 *arg_1, const struct Rec45d060 *arg_2)
+uint32_t AM_FASTCALL Obj45cc50_CopyFromRec45d060_45d060(struct Obj45cc50 *arg_1, const struct Rec45d060 *arg_2)
 {
     AM_TRACE(0x45d060);
 
@@ -89,8 +92,9 @@ AM_FASTCALL uint32_t Obj45cc50_CopyFromRec45d060_45d060(struct Obj45cc50 *arg_1,
 }
 
 /* 0x45d0a0 */
-AM_THISCALL struct Box16 *Obj45cc50_GetBox_45d0a0(struct Obj45cc50 *arg_1)
+struct Box16 * Obj45cc50::Obj45cc50_GetBox_45d0a0(void)
 {
+    struct Obj45cc50 * arg_1 = this;
     uint32_t flags;
 
     AM_TRACE(0x45d0a0);
@@ -102,7 +106,7 @@ AM_THISCALL struct Box16 *Obj45cc50_GetBox_45d0a0(struct Obj45cc50 *arg_1)
 }
 
 /* 0x45d0c0 */
-AM_FASTCALL uint32_t fn_45d0c0(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL fn_45d0c0(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45d0c0);
     struct Obj45cc50 *obj = (struct Obj45cc50 *)(uintptr_t)(uint32_t)arg_1;
@@ -111,15 +115,16 @@ AM_FASTCALL uint32_t fn_45d0c0(int32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x45d0d0 */
-AM_THISCALL uint32_t fn_45d0d0(int32_t arg_1)
+uint32_t ObjUntyped::fn_45d0d0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x45d0d0);
     struct NetConnection *obj = (struct NetConnection *)arg_1;
     return obj->field_0x00c;
 }
 
 /* 0x45d0e0 */
-AM_FASTCALL uint32_t fn_45d0e0(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL fn_45d0e0(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45d0e0);
     struct Obj45cc50 *obj = (struct Obj45cc50 *)(intptr_t)arg_1;
@@ -128,8 +133,9 @@ AM_FASTCALL uint32_t fn_45d0e0(int32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x45d0f0 */
-AM_THISCALL uint32_t fn_45d0f0(struct Obj45cc50 *obj)
+uint32_t Obj45cc50::fn_45d0f0(void)
 {
+    struct Obj45cc50 * obj = this;
     AM_TRACE(0x45d0f0);
     return obj->field_0x010;
 }

@@ -13,8 +13,9 @@
 #include "hybrid/048_net_2.h"
 
 /* 0x427410 */
-AM_THISCALL int32_t NetConnection_GetSlotStatus_427410(struct NetConnection *self, int32_t idx)
+int32_t NetConnection::NetConnection_GetSlotStatus_427410(int32_t idx)
 {
+    struct NetConnection * self = this;
     AM_TRACE(0x427410);
 
     if (self->army_slot_used_by_army[idx] == 0) {
@@ -25,8 +26,9 @@ AM_THISCALL int32_t NetConnection_GetSlotStatus_427410(struct NetConnection *sel
 }
 
 /* 0x427440 */
-AM_THISCALL uint32_t fn_427440(struct NetConnection *self, int32_t idx)
+uint32_t NetConnection::fn_427440(int32_t idx)
 {
+    struct NetConnection * self = this;
     AM_TRACE(0x427440);
 
     if (self->player_id_by_army[idx] == -1) {
@@ -37,45 +39,50 @@ AM_THISCALL uint32_t fn_427440(struct NetConnection *self, int32_t idx)
 }
 
 /* 0x427470 */
-AM_THISCALL uint32_t StoreOneInDwordArrayAt4ByIndex_427470(struct NetConnection *arg_1, int32_t arg_2)
+uint32_t NetConnection::StoreOneInDwordArrayAt4ByIndex_427470(int32_t arg_2)
 {
+    struct NetConnection * arg_1 = this;
     AM_TRACE(0x427470);
     arg_1->army_slot_used_by_army[arg_2] = 1;
     return arg_2;
 }
 
 /* 0x427480 */
-AM_THISCALL uint32_t ClearDwordAtIndexFrom4_427480(struct NetConnection *this, int32_t index)
+uint32_t NetConnection::ClearDwordAtIndexFrom4_427480(int32_t index)
 {
+    struct NetConnection * self_ = this;
     AM_TRACE(0x427480);
-    this->field_0x004_by_index[index] = 0;
+    self_->field_0x004_by_index[index] = 0;
     return (uint32_t)index;
 }
 
 /* 0x427490 */
-AM_THISCALL uint32_t fn_427490(struct NetConnection *arg_1)
+uint32_t NetConnection::fn_427490(void)
 {
+    struct NetConnection * arg_1 = this;
     AM_TRACE(0x427490);
     return (uint32_t)arg_1->registry_key_handle;
 }
 
 /* 0x4274a0 */
-AM_THISCALL uint32_t SetField2ec_4274a0(int32_t arg_1, uint32_t arg_2)
+uint32_t ObjUntyped::SetField2ec_4274a0(uint32_t arg_2)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4274a0);
     ((struct Obj6a5050 *)arg_1)->variant0_source = arg_2;
     return 0;
 }
 
 /* 0x4274b0 */
-AM_THISCALL uint32_t fn_4274b0(int32_t arg_1)
+uint32_t ObjUntyped::fn_4274b0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4274b0);
     return ((struct Obj6a5050 *)arg_1)->variant0_source;
 }
 
 /* 0x4274c0 */
-AM_STDCALL uint32_t Table4b4188_RemoveEntryAndShiftDown(int32_t id)
+uint32_t AM_STDCALL Table4b4188_RemoveEntryAndShiftDown(int32_t id)
 {
     AM_TRACE(0x4274c0);
     int32_t slot = (int32_t)Obj4b4188_FindNonLocalPlayerSlot_Forward_4270d0((uint32_t)id);
@@ -84,7 +91,7 @@ AM_STDCALL uint32_t Table4b4188_RemoveEntryAndShiftDown(int32_t id)
     }
     g_obj_4b4188->slot_count--;
     if (id != -1) {
-        Net_RemovePlayer(id);
+        ((struct ObjUntyped *)(id))->Net_RemovePlayer();
     }
     int32_t removed = g_obj_4b4188->army_slots[slot];
     for (int32_t i = slot; i < g_obj_4b4188->slot_count; i++) {
@@ -106,8 +113,9 @@ AM_STDCALL uint32_t Table4b4188_RemoveEntryAndShiftDown(int32_t id)
 }
 
 /* 0x427630 */
-AM_THISCALL uint32_t RemovePlayer_427630(struct NetConnection * arg_1, int32_t arg_2)
+uint32_t NetConnection::RemovePlayer_427630(int32_t arg_2)
 {
+    struct NetConnection * arg_1 = this;
     AM_TRACE(0x427630);
     int32_t eax = arg_1->net_session_active;
     if (eax == 0) {
@@ -119,42 +127,42 @@ AM_THISCALL uint32_t RemovePlayer_427630(struct NetConnection * arg_1, int32_t a
     if (arg_2 == -1) {
         return 0;
     }
-    Net_RemovePlayer(arg_2);
+    ((struct ObjUntyped *)(arg_2))->Net_RemovePlayer();
     uint32_t esi = Obj4b4188_FindNonLocalPlayerSlot_Forward_4270d0((uint32_t)arg_2);
     if (esi == 0) {
         return 0;
     }
     struct NetConnection *p_obj = g_obj_4b4188;
     ((int32_t *)p_obj)[0x240 / 4 + esi] = -1;
-    ClearDwordAtIndexFrom4_427480(p_obj, (int32_t)esi);
+    ((struct NetConnection *)(p_obj))->ClearDwordAtIndexFrom4_427480((int32_t)esi);
     if (esi == 1) {
-        Game_ClearFlags(g_game, 0x400);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x400);
     }
     if (esi == 2) {
-        Game_ClearFlags(g_game, 0x800);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x800);
     }
     if (esi == 3) {
-        Game_ClearFlags(g_game, 0x1000);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x1000);
     }
     if (esi == 1) {
-        Game_ClearFlags(g_game, 0x10);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x10);
     }
     if (esi == 2) {
-        Game_ClearFlags(g_game, 0x20);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x20);
     }
     if (esi == 3) {
-        Game_ClearFlags(g_game, 0x40);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x40);
     }
     if (esi == 1) {
-        Game_ClearFlags(g_game, 0x8000);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x8000);
     }
     if (esi == 2) {
-        Game_ClearFlags(g_game, 0x10000);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x10000);
     }
     if (esi == 3) {
-        Game_ClearFlags(g_game, 0x20000);
+        ((struct Game *)(g_game))->Game_ClearFlags(0x20000);
     }
-    int32_t sub_state = GameState_GetSubState(g_game);
+    int32_t sub_state = ((struct Game *)(g_game))->GameState_GetSubState();
     if (sub_state == 2) {
         ((int32_t *)p_obj)[0x2ac / 4 + esi] = 1;
     }
@@ -162,8 +170,9 @@ AM_THISCALL uint32_t RemovePlayer_427630(struct NetConnection * arg_1, int32_t a
 }
 
 /* 0x427780 */
-AM_THISCALL uint32_t NetConnection_NoFlaggedSlot_427780(struct NetConnection * arg_1)
+uint32_t NetConnection::NetConnection_NoFlaggedSlot_427780(void)
 {
+    struct NetConnection * arg_1 = this;
     AM_TRACE(0x427780);
     int32_t count = g_obj_4b4188->slot_count;
 
@@ -183,8 +192,9 @@ AM_THISCALL uint32_t NetConnection_NoFlaggedSlot_427780(struct NetConnection * a
 }
 
 /* 0x4277d0 */
-AM_THISCALL uint32_t AllValidSlotsHaveFlag2bc_4277d0(struct NetConnection *arg_1)
+uint32_t NetConnection::AllValidSlotsHaveFlag2bc_4277d0(void)
 {
+    struct NetConnection * arg_1 = this;
     AM_TRACE(0x4277d0);
     int32_t count = g_obj_4b4188->slot_count;
     int32_t i;
@@ -204,8 +214,9 @@ AM_THISCALL uint32_t AllValidSlotsHaveFlag2bc_4277d0(struct NetConnection *arg_1
 }
 
 /* 0x427820 */
-AM_THISCALL uint32_t Obj_GetArmyDwordByOwnerBits_427820(int32_t arg)
+uint32_t ObjUntyped::Obj_GetArmyDwordByOwnerBits_427820(void)
 {
+    int32_t arg = (int32_t)this;
     AM_TRACE(0x427820);
     int32_t v = arg >> 0x1a;
     v &= 0x7;
@@ -213,6 +224,6 @@ AM_THISCALL uint32_t Obj_GetArmyDwordByOwnerBits_427820(int32_t arg)
     if (v == -1) {
         return 1;
     }
-    uint32_t idx = Obj4b4188_FindIndexInArray218(g_obj_4b4188, v);
+    uint32_t idx = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(v);
     return g_armies[idx].active;
 }

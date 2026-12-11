@@ -15,8 +15,9 @@
 #include "hybrid/116_text_4.h"
 
 /* 0x45fe20 */
-AM_THISCALL uint32_t Obj6a5050_HandleKeyChar(char key)
+uint32_t ObjUntyped::Obj6a5050_HandleKeyChar(void)
 {
+    char key = (char)this;
     AM_TRACE(0x45fe20);
     struct Obj6a5050 *obj = g_6a5050;
     if (obj == NULL)
@@ -52,26 +53,26 @@ AM_THISCALL uint32_t Obj6a5050_HandleKeyChar(char key)
             obj->needs_redraw = 1;
         } else {
             if (crt_strncmp(text, s_4bd368, g_6a5038) == 0) {
-                Obj6a5050_RestoreDefaultName((int32_t)(uintptr_t)obj);
+                ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_RestoreDefaultName();
                 if (g_6a5050 != NULL)
                     Obj6a5050_SetState(g_6a5050, 1);
                 g_6a5050 = NULL;
                 return 1;
             }
-            if (Table6a63e8_ContainsStringIgnoreCase((uint32_t)(uintptr_t)text) != 0) {
+            if (((struct ObjUntyped *)((uint32_t)(uintptr_t)text))->Table6a63e8_ContainsStringIgnoreCase() != 0) {
                 strcpy(text, s_4cff80);
                 obj->needs_redraw = 1;
             } else {
                 int32_t row = obj->field_0x038;
-                g_6a6488_Set_46a7d0((uint32_t)row);
+                ((struct ObjUntyped *)((uint32_t)row))->g_6a6488_Set_46a7d0();
                 strcpy(g_playerName, text);
                 strcpy(g_playerNames[row], g_playerName);
                 UpdatePlayerStats(row, 1, 1);
                 if (obj->handler_event3 != 0)
-                    ((AM_THISCALL void (*)(struct Obj6a5050 *))(uintptr_t)obj->handler_event3)(obj);
-                Obj6a5050_RestoreDefaultName((int32_t)(uintptr_t)obj);
+                    (((struct ObjUntyped *)(obj))->*am_pmf_at((const void *)((uintptr_t)obj->handler_event3), (void (ObjUntyped::**)(void))0))();
+                ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_RestoreDefaultName();
                 obj->field_0x334 = obj;
-                Player_StoreNameRowAndUpdateStats((int32_t)(uintptr_t)obj);
+                ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Player_StoreNameRowAndUpdateStats();
                 Obj6a5944_SetFlagsOnAllGroupsAndItems();
             }
         }
@@ -88,8 +89,9 @@ AM_THISCALL uint32_t Obj6a5050_HandleKeyChar(char key)
 }
 
 /* 0x460140 */
-AM_THISCALL uint32_t Obj6a5050_RestoreDefaultName(int32_t arg_1)
+uint32_t ObjUntyped::Obj6a5050_RestoreDefaultName(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x460140);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(uintptr_t)arg_1;
 
@@ -98,7 +100,7 @@ AM_THISCALL uint32_t Obj6a5050_RestoreDefaultName(int32_t arg_1)
     }
 
     obj->field_0x328 = 0;
-    CMainFrame_4089c0(g_main_wnd, 0);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(0);
     obj->field_0x334 = obj;
 
     if (crt_strncmp(obj->field_0x044, s_4bd368, g_6a5038) != 0) {
@@ -139,8 +141,9 @@ AM_THISCALL uint32_t Obj6a5050_RestoreDefaultName(int32_t arg_1)
 }
 
 /* 0x460200 */
-AM_THISCALL uint32_t Obj6a5050_BeginNameEntry(int32_t arg_1)
+uint32_t ObjUntyped::Obj6a5050_BeginNameEntry(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x460200);
     struct Obj6a5050 *self = (struct Obj6a5050 *)arg_1;
     uint32_t v_eax = self->field_0x328;
@@ -160,9 +163,9 @@ AM_THISCALL uint32_t Obj6a5050_BeginNameEntry(int32_t arg_1)
         uint32_t address;
     } callback;
     callback.method = &ObjUntyped::Obj6a5050_HandleKeyChar;
-    CMainFrame_4089c0(g_main_wnd, callback.address);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(callback.address);
 #else
-    CMainFrame_4089c0(g_main_wnd, (uint32_t)Obj6a5050_HandleKeyChar);
+    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0((uint32_t)am_fnaddr_of(&ObjUntyped::Obj6a5050_HandleKeyChar));
 #endif
     g_6a5050 = self;
     self->needs_redraw = 1;
@@ -170,8 +173,9 @@ AM_THISCALL uint32_t Obj6a5050_BeginNameEntry(int32_t arg_1)
 }
 
 /* 0x460260 */
-AM_THISCALL uint32_t g_6a5050_Set_460260(uint32_t arg_1)
+uint32_t ObjUntyped::g_6a5050_Set_460260(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x460260);
     g_6a5050 = (struct Obj6a5050 *)(arg_1);
     return 0;
@@ -185,8 +189,9 @@ uint32_t G6a5050_Get_460270(void)
 }
 
 /* 0x460280 */
-AM_THISCALL uint32_t Obj6a5050_HandleTextEditKey(uint32_t arg_1)
+uint32_t ObjUntyped::Obj6a5050_HandleTextEditKey(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x460280);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)G6a5050_Get_460270();
     uint8_t bl = (uint8_t)arg_1;
@@ -196,7 +201,7 @@ AM_THISCALL uint32_t Obj6a5050_HandleTextEditKey(uint32_t arg_1)
     }
 
     if (bl == 0x1b) {
-        Obj6a5050_EndTextEntry(obj);
+        ((struct ObjUntyped *)(obj))->Obj6a5050_EndTextEntry();
         Obj6a5944_SetFlagsOnAllGroupsAndItems();
         return 1;
     }
@@ -252,13 +257,14 @@ AM_THISCALL uint32_t Obj6a5050_HandleTextEditKey(uint32_t arg_1)
 }
 
 /* 0x4603a0 */
-AM_THISCALL uint32_t Obj6a5050_EndTextEntry(int32_t arg_1)
+uint32_t ObjUntyped::Obj6a5050_EndTextEntry(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4603a0);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)arg_1;
     if (obj->field_0x328 != 0) {
         obj->field_0x328 = 0;
-        CMainFrame_4089c0(g_main_wnd, 0);
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(0);
         if (obj->field_0x044 != 0) {
             char *ptr = (char *)&obj->field_0x044;
             char *end = ptr;
@@ -282,8 +288,9 @@ AM_THISCALL uint32_t Obj6a5050_EndTextEntry(int32_t arg_1)
 }
 
 /* 0x460400 */
-AM_THISCALL uint32_t Obj6a5050_BeginNameEntryAppendCursor(int32_t arg_1)
+uint32_t ObjUntyped::Obj6a5050_BeginNameEntryAppendCursor(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x460400);
     struct Obj6a5050 *self = (struct Obj6a5050 *)(uintptr_t)arg_1;
     uint32_t active = self->field_0x328;
@@ -313,14 +320,14 @@ AM_THISCALL uint32_t Obj6a5050_BeginNameEntryAppendCursor(int32_t arg_1)
         uint32_t address;
     } callback;
     callback.method = &ObjUntyped::Obj6a5050_HandleTextEditKey;
-    return CMainFrame_4089c0(g_main_wnd, callback.address);
+    return ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(callback.address);
 #else
-    return CMainFrame_4089c0(g_main_wnd, (uint32_t)(uintptr_t)Obj6a5050_HandleTextEditKey);
+    return ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0((uint32_t)(uintptr_t)am_fnaddr_of(&ObjUntyped::Obj6a5050_HandleTextEditKey));
 #endif
 }
 
 /* 0x4604d0 */
-AM_FASTCALL uint32_t TextEdit_AppendLineToMsgRingAndSendPacket(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL TextEdit_AppendLineToMsgRingAndSendPacket(int32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x4604d0);
     uint32_t eax, ebx, ecx, edx, esi, edi, ebp;
@@ -330,7 +337,7 @@ AM_FASTCALL uint32_t TextEdit_AppendLineToMsgRingAndSendPacket(int32_t arg_1, in
     edx = arg_2;
 
     eax = (uint32_t)g_obj_4b4188;
-    eax = Obj4b4188_GetArray218Entry_426f60((struct NetConnection *)eax, 0);
+    eax = ((struct NetConnection *)((struct NetConnection *)eax))->Obj4b4188_GetArray218Entry_426f60(0);
     eax++;
     ecx = 0xffffffff;
     local_buf[0x14] = (char)eax;
@@ -445,24 +452,25 @@ AM_FASTCALL uint32_t TextEdit_AppendLineToMsgRingAndSendPacket(int32_t arg_1, in
     }
 
     ecx = (uint32_t)(local_buf + 0x14);
-    StrQueue6a570c_AppendLine((char *)ecx);
+    ((struct ObjUntyped *)((char *)ecx))->StrQueue6a570c_AppendLine();
 
     if (edx == 0) {
         ((struct Obj6a5050 *)ebx)->field_0x044[0] = '_';
         ((struct Obj6a5050 *)ebx)->x = 0;
     } else {
-        Obj6a5050_EndTextEntry((struct Obj6a5050 *)ebx);
+        ((struct ObjUntyped *)((struct Obj6a5050 *)ebx))->Obj6a5050_EndTextEntry();
     }
 
     ecx = (uint32_t)(local_buf + 0x14);
-    Net_SendStringPacket((char *)ecx);
+    ((struct ObjUntyped *)((char *)ecx))->Net_SendStringPacket();
 
     return 0;
 }
 
 /* 0x4605b0 */
-AM_THISCALL uint32_t Input_AssignKeyCode_4605b0(uint32_t key_code)
+uint32_t ObjUntyped::Input_AssignKeyCode_4605b0(void)
 {
+    uint32_t key_code = (uint32_t)this;
     AM_TRACE(0x4605b0);
     uint8_t key = (uint8_t)key_code;
     struct ControlBindingRow *gameplay = (struct ControlBindingRow *)a_4d0380;
@@ -480,7 +488,7 @@ AM_THISCALL uint32_t Input_AssignKeyCode_4605b0(uint32_t key_code)
     }
     if (obj->field_0x328 == 3) {
         if (key == 1) {
-            AssignKey_4607e0(0xd);
+            ((struct ObjUntyped *)(0xd))->AssignKey_4607e0();
         }
         return 0;
     }
@@ -538,15 +546,16 @@ AM_THISCALL uint32_t Input_AssignKeyCode_4605b0(uint32_t key_code)
         key = gameplay[row].active;
     }
 
-    SetText_45e6f0(obj, (char *)(uintptr_t)Input_KeyName(key));
+    SetText_45e6f0(obj, (char *)(uintptr_t)((struct ObjUntyped *)(key))->Input_KeyName());
     obj->needs_redraw = 1;
-    Obj6a5050_Clear_4608f0((int32_t)(uintptr_t)obj);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_Clear_4608f0();
     return 0;
 }
 
 /* 0x4607e0 */
-AM_THISCALL uint32_t AssignKey_4607e0(uint32_t arg_1)
+uint32_t ObjUntyped::AssignKey_4607e0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4607e0);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)G6a5050_Get_460270();
     if (obj == 0) {
@@ -566,7 +575,7 @@ AM_THISCALL uint32_t AssignKey_4607e0(uint32_t arg_1)
         cl_val = ((char *)a_4d0a54)[eax * 8];
         obj->needs_redraw = 1;
         SetText_45e6f0(obj, (char *)(s_4cff90));
-        Obj6a5050_Clear_4608f0(obj);
+        ((struct ObjUntyped *)(obj))->Obj6a5050_Clear_4608f0();
         return 1;
     }
 
@@ -594,23 +603,24 @@ AM_THISCALL uint32_t AssignKey_4607e0(uint32_t arg_1)
 
     ((char *)a_4d0a54)[eax * 8] = cl_val;
 
-    Input_JoystickButtonName(eax);
+    ((struct ObjUntyped *)(eax))->Input_JoystickButtonName();
     SetText_45e6f0(obj, (char *)(s_4cff90));
     obj->needs_redraw = 1;
-    Obj6a5050_Clear_4608f0(obj);
+    ((struct ObjUntyped *)(obj))->Obj6a5050_Clear_4608f0();
 
     return 1;
 }
 
 /* 0x4608f0 */
-AM_THISCALL uint32_t Obj6a5050_Clear_4608f0(int32_t arg_1)
+uint32_t ObjUntyped::Obj6a5050_Clear_4608f0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4608f0);
     int32_t *esi = (int32_t *)arg_1;
     int32_t field_0x328 = esi[0x328 / 4];
     if (field_0x328 != 0) {
         esi[0x328 / 4] = 0;
-        CMainFrame_4089c0(g_main_wnd, 0);
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(0);
         int32_t edx = 1;
         Obj6a5944_SetChildFromRec_45da00((struct Obj6a5050 *)(arg_1), edx);
     }
@@ -622,34 +632,37 @@ AM_THISCALL uint32_t Obj6a5050_Clear_4608f0(int32_t arg_1)
 }
 
 /* 0x460940 */
-AM_THISCALL uint32_t Obj6a5050_EnterMode2IfIdle(int32_t arg_1)
+uint32_t ObjUntyped::Obj6a5050_EnterMode2IfIdle(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x460940);
     struct NetConnection *obj = (struct NetConnection *)arg_1;
     if (obj->field_0x328 == 0) {
         obj->field_0x328 = 2;
-        CMainFrame_4089c0(g_main_wnd, 0);
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(0);
         Obj6a5944_SetChildFromRec_45da00((struct Obj6a5050 *)(arg_1), 0);
     }
     return 0;
 }
 
 /* 0x460970 */
-AM_THISCALL uint32_t Obj6a5050_EnterMode3IfIdle(int32_t arg_1)
+uint32_t ObjUntyped::Obj6a5050_EnterMode3IfIdle(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x460970);
     struct NetConnection *self = (struct NetConnection *)arg_1;
     if (self->field_0x328 == 0) {
         self->field_0x328 = 3;
-        CMainFrame_4089c0(g_main_wnd, 0);
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(0);
         Obj6a5944_SetChildFromRec_45da00((struct Obj6a5050 *)(arg_1), 0);
     }
     return 0;
 }
 
 /* 0x4609a0 */
-AM_THISCALL uint32_t Input_KeyName(uint32_t arg_1)
+uint32_t ObjUntyped::Input_KeyName(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4609a0);
     uint8_t cl = (uint8_t)arg_1;
     const char *result = *(const char **)(a_4cf940 + cl * 4);
@@ -665,8 +678,9 @@ AM_THISCALL uint32_t Input_KeyName(uint32_t arg_1)
 }
 
 /* 0x4609e0 */
-AM_THISCALL uint32_t fn_4609e0(int16_t arg_1)
+uint32_t ObjUntyped::fn_4609e0(void)
 {
+    int16_t arg_1 = (int16_t)this;
     AM_TRACE(0x4609e0);
 
     int32_t index = (int32_t)arg_1;

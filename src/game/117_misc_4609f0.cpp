@@ -38,8 +38,9 @@ uint32_t Obj_FirstDwordBit0_460a20(void)
 }
 
 /* 0x460a30 */
-AM_THISCALL char * SBTN_GetString_460a30(uint32_t arg_1)
+char * ObjUntyped::SBTN_GetString_460a30(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x460a30);
     if (arg_1 > 0x10) {
         return (char *)(s_4cff9c);

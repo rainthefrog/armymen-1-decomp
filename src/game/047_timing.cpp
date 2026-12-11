@@ -20,20 +20,21 @@ uint32_t fn_427260_GetTickCount(void)
 }
 
 /* 0x427270 */
-AM_THISCALL uint32_t Timing_UpdateTickStats(struct NetConnection *this)
+uint32_t NetConnection::Timing_UpdateTickStats(void)
 {
+    struct NetConnection * self_ = this;
     AM_TRACE(0x427270);
 
     uint32_t sum = 0;
     int i = 0x1e;
-    uint32_t *ptr = (unsigned int *)(&this->field_0x094);
+    uint32_t *ptr = (unsigned int *)(&self_->field_0x094);
     do {
         sum += *ptr;
         ptr++;
         i--;
     } while (i != 0);
 
-    uint32_t stored_tick = this->tick_ring[this->field_0x014];
+    uint32_t stored_tick = self_->tick_ring[self_->field_0x014];
 
     uint32_t tick = imp_GetTickCount();
 
@@ -46,22 +47,23 @@ AM_THISCALL uint32_t Timing_UpdateTickStats(struct NetConnection *this)
     uint32_t result = (sum * 125u) << 3;
     result /= diff;
 
-    this->send_rate_sample_count++;
+    self_->send_rate_sample_count++;
 
-    if (result > this->max_send_bytes_per_sec) {
-        this->max_send_bytes_per_sec = result;
+    if (result > self_->max_send_bytes_per_sec) {
+        self_->max_send_bytes_per_sec = result;
     }
 
     if (result > 0xb40) {
-        this->send_rate_over_2880_count++;
+        self_->send_rate_over_2880_count++;
     }
 
     return result;
 }
 
 /* 0x4272f0 */
-AM_THISCALL uint32_t Timing_RatePerSecondFromTickRing(struct NetConnection *self)
+uint32_t NetConnection::Timing_RatePerSecondFromTickRing(void)
 {
+    struct NetConnection * self = this;
     AM_TRACE(0x4272f0);
 
     uint32_t sum = 0;
@@ -92,8 +94,9 @@ AM_THISCALL uint32_t Timing_RatePerSecondFromTickRing(struct NetConnection *self
 }
 
 /* 0x427370 */
-AM_THISCALL uint32_t Timing_EventsPerSecondFromOldestTick(struct CMainFrame *arg_1)
+uint32_t CMainFrame::Timing_EventsPerSecondFromOldestTick(void)
 {
+    struct CMainFrame * arg_1 = this;
     AM_TRACE(0x427370);
 
     uint32_t tick = imp_GetTickCount();
@@ -123,8 +126,9 @@ AM_THISCALL uint32_t Timing_EventsPerSecondFromOldestTick(struct CMainFrame *arg
 #endif
 
 /* 0x4273b0 */
-AM_THISCALL uint32_t FrameTimes_CalcFramesPerSecondFromRing_4273b0(int32_t arg_1)
+uint32_t ObjUntyped::FrameTimes_CalcFramesPerSecondFromRing_4273b0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4273b0);
     struct NetConnection *connection = (struct NetConnection *)arg_1;
     uint32_t sample = connection->tick_ring[connection->field_0x014];
@@ -133,8 +137,9 @@ AM_THISCALL uint32_t FrameTimes_CalcFramesPerSecondFromRing_4273b0(int32_t arg_1
 }
 
 /* 0x4273e0 */
-AM_THISCALL int32_t Obj4b4188_CountZeroSlots(void *arg_1)
+int32_t ObjUntyped::Obj4b4188_CountZeroSlots(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x4273e0);
 
     int32_t result = 4;

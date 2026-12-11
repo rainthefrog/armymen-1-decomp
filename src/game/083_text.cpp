@@ -15,7 +15,7 @@
 #include "hybrid/083_text.h"
 
 /* 0x441300 */
-AM_FASTCALL uint32_t Obj696eac_AddWrappedText(char *text, uint32_t value)
+uint32_t AM_FASTCALL Obj696eac_AddWrappedText(char *text, uint32_t value)
 {
     AM_TRACE(0x441300);
     struct Dashboard *obj = g_dashboard;
@@ -96,7 +96,7 @@ AM_FASTCALL uint32_t Obj696eac_AddWrappedText(char *text, uint32_t value)
 }
 
 /* 0x4415a0 */
-AM_FASTCALL uint32_t Gfx_DrawWrappedText(void *rect, char *text)
+uint32_t AM_FASTCALL Gfx_DrawWrappedText(void *rect, char *text)
 {
     AM_TRACE(0x4415a0);
     const RECT *area = (const RECT *)rect;
@@ -222,8 +222,9 @@ AM_FASTCALL uint32_t Gfx_DrawWrappedText(void *rect, char *text)
 }
 
 /* 0x4418a0 */
-AM_THISCALL uint32_t Gfx_FillRectAndDrawWrappedText_4418a0(char * arg_1)
+uint32_t ObjUntyped::Gfx_FillRectAndDrawWrappedText_4418a0(void)
 {
+    char * arg_1 = (char *)this;
     AM_TRACE(0x4418a0);
     if (arg_1 == 0) {
         return 0;
@@ -265,14 +266,14 @@ AM_THISCALL uint32_t Gfx_FillRectAndDrawWrappedText_4418a0(char * arg_1)
     uint32_t sum1 = val1 + val2;
     uint32_t sum2 = val3 + val4;
     g_6968d8 = ClearByteG6968e0ReturnAddr_443770(0xc0);
-    DDraw_ColorFillRect_406410(&sum1);
+    ((struct ObjUntyped *)(&sum1))->DDraw_ColorFillRect_406410();
     Gfx_DrawWrappedText(buf, (char *)(&sum1));
     lib_free(buf);
     return 0;
 }
 
 /* 0x441990 */
-AM_FASTCALL uint32_t Progress_DrawBar_441990(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL Progress_DrawBar_441990(int32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x441990);
     float f_param1 = (float)arg_1;
@@ -298,8 +299,9 @@ AM_FASTCALL uint32_t Progress_DrawBar_441990(int32_t arg_1, int32_t arg_2)
 }
 
 /* 0x441a30 */
-AM_THISCALL uint32_t fn_441a30(int32_t arg_1)
+uint32_t ObjUntyped::fn_441a30(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x441a30);
     struct Game *game = (struct Game *)arg_1;
     if (game->field_0x020 != 0) {
@@ -317,18 +319,19 @@ uint32_t Nop_441a40(void)
 }
 
 /* 0x441a50 */
-AM_FASTCALL uint32_t Obj696eac_AddWrappedText0_441a50(char *text)
+uint32_t AM_FASTCALL Obj696eac_AddWrappedText0_441a50(char *text)
 {
     AM_TRACE(0x441a50);
     return Obj696eac_AddWrappedText(text, 0);
 }
 
 /* 0x441a60 */
-AM_THISCALL uint32_t Dashboard_Entry0Callback_441a60(int32_t arg_1)
+uint32_t ObjUntyped::Dashboard_Entry0Callback_441a60(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x441a60);
     if (arg_1 == 1) {
-        Obj4b4188_StoreSlotAndSendPacket_425630((uint32_t)arg_1);
+        ((struct ObjUntyped *)((uint32_t)arg_1))->Obj4b4188_StoreSlotAndSendPacket_425630();
     } else {
         struct DashboardEntry *entry = g_dashboard->entries[0];
         if (entry != NULL) {
@@ -338,7 +341,7 @@ AM_THISCALL uint32_t Dashboard_Entry0Callback_441a60(int32_t arg_1)
     }
     g_4fe464 = 0;
     g_game->input_delay = imp_GetTickCount() + 0xfa;
-    Audio_StartOrStopSoundOfTable4fe4c0Entry(0);
+    ((struct ObjUntyped *)(0))->Audio_StartOrStopSoundOfTable4fe4c0Entry();
     return 0;
 }
 

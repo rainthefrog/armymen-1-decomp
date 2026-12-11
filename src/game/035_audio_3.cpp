@@ -24,13 +24,13 @@ uint32_t Rec4fe4c0_AddTextAndStartOrStopSound_420e70(void)
         Obj696eac_AddWrappedTextForKey((uint32_t)value, 100);
     }
     if (g_505d08 != 0) {
-        Audio_StartOrStopSoundOfTable4fe4c0Entry(0);
+        ((struct ObjUntyped *)(0))->Audio_StartOrStopSoundOfTable4fe4c0Entry();
     }
     return 0;
 }
 
 /* 0x420ef0 */
-AM_FASTCALL int32_t SelectTextKey_420ef0(int32_t arg1, int32_t use_config)
+int32_t AM_FASTCALL SelectTextKey_420ef0(int32_t arg1, int32_t use_config)
 {
     const struct AiDefaultRecord *record;
     const struct AiDefaultSubRecord *sub;
@@ -60,12 +60,12 @@ AM_FASTCALL int32_t SelectTextKey_420ef0(int32_t arg1, int32_t use_config)
 }
 
 /* 0x420fc0 */
-AM_FASTCALL uint32_t Obj696eac_AddWrappedTextForKey(uint32_t key, uint32_t volume)
+uint32_t AM_FASTCALL Obj696eac_AddWrappedTextForKey(uint32_t key, uint32_t volume)
 {
     AM_TRACE(0x420fc0);
     uint32_t key_id = key;
     uint32_t result = Audio_StartSoundByIdWithPercentVolume(key, volume);
-    uint32_t text = Table6a5bb8_LookupValueByKey(key_id);
+    uint32_t text = ((struct ObjUntyped *)(key_id))->Table6a5bb8_LookupValueByKey();
     if (text != 0) {
         Obj696eac_AddWrappedText((char *)text, 0);
     }
@@ -73,26 +73,27 @@ AM_FASTCALL uint32_t Obj696eac_AddWrappedTextForKey(uint32_t key, uint32_t volum
 }
 
 /* 0x420ff0 */
-AM_FASTCALL int32_t Audio_StartSoundByIdWithPercentVolume(int32_t id, int32_t b)
+int32_t AM_FASTCALL Audio_StartSoundByIdWithPercentVolume(int32_t id, int32_t b)
 {
     AM_TRACE(0x420ff0);
     if (g_6a5bac == 0 || id == -1)
         return -1;
-    int32_t level = (int32_t)(Audio_GetCategoryVolume(4) * (uint32_t)b) / 100;
+    int32_t level = (int32_t)(((struct ObjUntyped *)(4))->Audio_GetCategoryVolume() * (uint32_t)b) / 100;
     if (level == 0)
         return -1;
     int32_t h = Audio_CreateBufferDispatchByFlags(g_4e2114, id, 0, 0x4006);
     if (h != -1) {
         Audio_AddEntry(id, h, 0x4006);
-        Audio_StartEntryById(h);
+        ((struct ObjUntyped *)(h))->Audio_StartEntryById();
         Audio_SetVolumeFromPercent(h, level, 0);
     }
     return h;
 }
 
 /* 0x421080 */
-AM_THISCALL void Audio_StartMappedSoundForCode(int32_t n)
+void ObjUntyped::Audio_StartMappedSoundForCode(void)
 {
+    int32_t n = (int32_t)this;
     AM_TRACE(0x421080);
     int32_t id = -1;
     switch (n) {
@@ -109,7 +110,7 @@ AM_THISCALL void Audio_StartMappedSoundForCode(int32_t n)
         break;
     }
     if (id != -1) {
-        Table6a5bb8_LookupValueByKey(id);
+        ((struct ObjUntyped *)(id))->Table6a5bb8_LookupValueByKey();
         Audio_StartSoundByIdWithPercentVolume(id, 100);
     }
 }

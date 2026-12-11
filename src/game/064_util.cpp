@@ -10,7 +10,7 @@
 #include "hybrid/064_util.h"
 
 /* 0x432530 */
-AM_FASTCALL int32_t File_ScanToDword(struct CrtFile *file, uint32_t target)
+int32_t AM_FASTCALL File_ScanToDword(struct CrtFile *file, uint32_t target)
 {
     AM_TRACE(0x432530);
     int64_t pos = 0;
@@ -45,7 +45,7 @@ AM_FASTCALL int32_t File_ScanToDword(struct CrtFile *file, uint32_t target)
 }
 
 /* 0x432610 */
-AM_FASTCALL int32_t File_FindChunk(struct CrtFile *f, int32_t tag)
+int32_t AM_FASTCALL File_FindChunk(struct CrtFile *f, int32_t tag)
 {
     AM_TRACE(0x432610);
     int32_t found = 0;
@@ -82,7 +82,7 @@ AM_FASTCALL int32_t File_FindChunk(struct CrtFile *f, int32_t tag)
 }
 
 /* 0x4326e0 */
-AM_FASTCALL uint32_t File_ReadClampedBlock(uint32_t stream, uint32_t dst, uint32_t *max_len)
+uint32_t AM_FASTCALL File_ReadClampedBlock(uint32_t stream, uint32_t dst, uint32_t *max_len)
 {
     AM_TRACE(0x4326e0);
     uint32_t len = stream;

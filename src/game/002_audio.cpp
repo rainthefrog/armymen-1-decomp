@@ -18,7 +18,7 @@
 /* 0x401740 */
 AM_EXTERN_C_BEGIN
 
-uint32_t Audio::Audio_InitSettings(void)
+uint32_t Audio_InitSettings(void)
 {
     AM_TRACE(0x401740);
     if (g_audioOpen == 0) {
@@ -50,33 +50,33 @@ uint32_t Audio::Audio_InitSettings(void)
 
         g_game->sfx_enabled = 1;
         size = 7;
-        if (CheckRegValue(g_obj_4b4188, (uint32_t)s_4ab274, (uint32_t)value, (uint32_t)&size)) {
+        if (((struct NetConnection *)(g_obj_4b4188))->CheckRegValue((uint32_t)s_4ab274, (uint32_t)value, (uint32_t)&size)) {
             if (crt_strncmp(value, s_4ab248, 3) == 0)
                 g_game->sfx_enabled = 0;
             Audio_SetCategoryVolume(1, lib_atoi((uint32_t)(value + 3)));
         }
         g_game->music_enabled = 1;
         size = 7;
-        if (CheckRegValue(g_obj_4b4188, (uint32_t)s_4ab268, (uint32_t)value, (uint32_t)&size)) {
+        if (((struct NetConnection *)(g_obj_4b4188))->CheckRegValue((uint32_t)s_4ab268, (uint32_t)value, (uint32_t)&size)) {
             if (crt_strncmp(value, s_4ab248, 3) == 0)
                 g_game->music_enabled = 0;
             Audio_SetCategoryVolume(8, lib_atoi((uint32_t)(value + 3)));
         }
         g_game->voice_enabled = 1;
         size = 7;
-        if (CheckRegValue(g_obj_4b4188, (uint32_t)s_4ab25c, (uint32_t)value, (uint32_t)&size)) {
+        if (((struct NetConnection *)(g_obj_4b4188))->CheckRegValue((uint32_t)s_4ab25c, (uint32_t)value, (uint32_t)&size)) {
             if (crt_strncmp(value, s_4ab248, 3) == 0)
                 g_game->voice_enabled = 0;
             Audio_SetCategoryVolume(4, lib_atoi((uint32_t)(value + 3)));
         }
-        Audio_Open((uint32_t)g_main_wnd->hwnd);
+        ((struct ObjUntyped *)((uint32_t)g_main_wnd->hwnd))->Audio_Open();
         Audio_SaveSettings();
     }
     return 0;
 }
 
 /* 0x401930 */
-uint32_t Audio::Audio_SaveSettings(void)
+uint32_t Audio_SaveSettings(void)
 {
     AM_TRACE(0x401930);
     const char *s;
@@ -86,31 +86,31 @@ uint32_t Audio::Audio_SaveSettings(void)
     if (g_game->sfx_enabled != 0) {
         s = s_4ab240;
     }
-    val = Audio_GetCategoryVolume(1);
+    val = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
     lib_itoa(val, (uint32_t)(s + 3), 10);
-    RegSetValueExA_Succeeded_427860(g_obj_4b4188, (unsigned int)(s_4ab274), (unsigned int)(s), 7);
+    ((struct NetConnection *)(g_obj_4b4188))->RegSetValueExA_Succeeded_427860((unsigned int)(s_4ab274), (unsigned int)(s), 7);
 
     s = s_4ab248;
     if (g_game->music_enabled != 0) {
         s = s_4ab240;
     }
-    val = Audio_GetCategoryVolume(8);
+    val = ((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
     lib_itoa(val, (uint32_t)(s + 3), 10);
-    RegSetValueExA_Succeeded_427860(g_obj_4b4188, (unsigned int)(s_4ab268), (unsigned int)(s), 7);
+    ((struct NetConnection *)(g_obj_4b4188))->RegSetValueExA_Succeeded_427860((unsigned int)(s_4ab268), (unsigned int)(s), 7);
 
     s = s_4ab248;
     if (g_game->voice_enabled != 0) {
         s = s_4ab240;
     }
-    val = Audio_GetCategoryVolume(4);
+    val = ((struct ObjUntyped *)(4))->Audio_GetCategoryVolume();
     lib_itoa(val, (uint32_t)(s + 3), 10);
-    RegSetValueExA_Succeeded_427860(g_obj_4b4188, (unsigned int)(s_4ab25c), (unsigned int)(s), 7);
+    ((struct NetConnection *)(g_obj_4b4188))->RegSetValueExA_Succeeded_427860((unsigned int)(s_4ab25c), (unsigned int)(s), 7);
 
     return 0;
 }
 
 /* 0x401a00 */
-uint32_t Audio::Audio_CloseOrFreeTables(void)
+uint32_t Audio_CloseOrFreeTables(void)
 {
     AM_TRACE(0x401a00);
     if (g_audioOpen != 0) {
@@ -120,8 +120,9 @@ uint32_t Audio::Audio_CloseOrFreeTables(void)
 }
 
 /* 0x401a20 */
-AM_THISCALL uint32_t Audio::Audio_Open(uint32_t hwnd)
+uint32_t ObjUntyped::Audio_Open(void)
 {
+    uint32_t hwnd = (uint32_t)this;
     AM_TRACE(0x401a20);
 
     uint32_t failed = 1;
@@ -133,24 +134,24 @@ AM_THISCALL uint32_t Audio::Audio_Open(uint32_t hwnd)
 
         if (imp_timeBeginPeriod(25) == 0 &&
             Audio_Init(hwnd, 0x500) == 0 &&
-            Table4e3ad0_AllocAndInitEntries(0x100) == 0 &&
-            Table4e3b0c_AllocAndInitEntries(0x100) == 0 &&
-            Voice_Init(0x100) == 0) {
-            DriveManager_ChdirDotThenPath((int32_t)s_4ab2a4);
+            ((struct ObjUntyped *)(0x100))->Table4e3ad0_AllocAndInitEntries() == 0 &&
+            ((struct ObjUntyped *)(0x100))->Table4e3b0c_AllocAndInitEntries() == 0 &&
+            ((struct ObjUntyped *)(0x100))->Voice_Init() == 0) {
+            ((struct ObjUntyped *)((int32_t)s_4ab2a4))->DriveManager_ChdirDotThenPath();
             strcpy((char *)a_4e2148, s_4ab298);
             g_4e2130 = Audio_LoadByKindAndRegister((uint32_t)a_4e2148, 1);
             g_4e3ac8 = 1;
             if (g_4e2130 == 0xffffffff)
                 g_4e3ac8 = 0;
 
-            DriveManager_ChdirDotThenPath((int32_t)s_4ab2a4);
+            ((struct ObjUntyped *)((int32_t)s_4ab2a4))->DriveManager_ChdirDotThenPath();
             strcpy((char *)a_4e2148, s_4ab28c);
             g_4e211c = Audio_LoadByKindAndRegister((uint32_t)a_4e2148, 10);
             g_4e3b08 = 1;
             if (g_4e211c == 0xffffffff)
                 g_4e3b08 = 0;
 
-            DriveManager_ChdirDotThenPath((int32_t)s_4ab2a4);
+            ((struct ObjUntyped *)((int32_t)s_4ab2a4))->DriveManager_ChdirDotThenPath();
             strcpy((char *)a_4e2148, s_4ab280);
             g_4e2114 = Audio_LoadByKindAndRegister((uint32_t)a_4e2148, 6);
             g_6a5bac = 1;
@@ -176,7 +177,7 @@ AM_THISCALL uint32_t Audio::Audio_Open(uint32_t hwnd)
 }
 
 /* 0x401c00 */
-uint32_t Audio::Audio_Close(void)
+uint32_t Audio_Close(void)
 {
     AM_TRACE(0x401c00);
     Table6a5bb8_FreeBuffersAndInvalidate();
@@ -189,7 +190,7 @@ uint32_t Audio::Audio_Close(void)
 }
 
 /* 0x401c30 */
-uint32_t Audio::Audio_FreeAllTablesAndClearOpenFlag(void)
+uint32_t Audio_FreeAllTablesAndClearOpenFlag(void)
 {
     uint32_t *entry = (uint32_t *)a_4e21c8;
     uint32_t *end = (uint32_t *)a_4e2208;
@@ -198,7 +199,7 @@ uint32_t Audio::Audio_FreeAllTablesAndClearOpenFlag(void)
 
     while (entry < end) {
         if (*entry != UINT32_MAX) {
-            Table4e3afc_ReleaseEntryFileAndBuffer((int32_t)*entry);
+            ((struct ObjUntyped *)((int32_t)*entry))->Table4e3afc_ReleaseEntryFileAndBuffer();
             *entry = UINT32_MAX;
         }
         ++entry;
@@ -213,7 +214,7 @@ uint32_t Audio::Audio_FreeAllTablesAndClearOpenFlag(void)
 }
 
 /* 0x401c80 */
-AM_FASTCALL int32_t Audio::Audio_LoadByKindAndRegister(uint32_t arg_1, uint32_t arg_2)
+int32_t AM_FASTCALL Audio_LoadByKindAndRegister(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x401c80);
     int32_t esi = -1;
@@ -224,30 +225,31 @@ AM_FASTCALL int32_t Audio::Audio_LoadByKindAndRegister(uint32_t arg_1, uint32_t 
 
     uint8_t dl = (uint8_t)arg_2;
     if ((dl & 4) == 4) {
-        esi = (int32_t)File_OpenAndReadFirstBlock_468a90(arg_1);
+        esi = (int32_t)((struct ObjUntyped *)(arg_1))->File_OpenAndReadFirstBlock_468a90();
     } else if ((dl & 8) == 8) {
-        esi = (int32_t)File_OpenAndReadFirstBlock_410c90((const char*)(arg_1));
+        esi = (int32_t)((struct ObjUntyped *)((const char*)(arg_1)))->File_OpenAndReadFirstBlock_410c90();
     } else if ((dl & 1) == 1) {
-        esi = (int32_t)File_OpenAndReadBlock810(arg_1);
+        esi = (int32_t)((struct ObjUntyped *)(arg_1))->File_OpenAndReadBlock810();
     }
 
     if (esi != -1) {
-        Audio_RegisterHandleInFreeSlot(esi);
+        ((struct ObjUntyped *)(esi))->Audio_RegisterHandleInFreeSlot();
     }
 
     return esi;
 }
 
 /* 0x401cd0 */
-AM_THISCALL uint32_t Table4e21c8_ReleaseAllEntriesMatchingId(int32_t arg_1)
+uint32_t ObjUntyped::Table4e21c8_ReleaseAllEntriesMatchingId(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x401cd0);
     int32_t *esi = (int32_t *)a_4e21c8;
     int32_t edi = arg_1;
 
     do {
         if (*esi == edi) {
-            Table4e3afc_ReleaseEntryFileAndBuffer(edi);
+            ((struct ObjUntyped *)(edi))->Table4e3afc_ReleaseEntryFileAndBuffer();
             *esi = -1;
         }
         esi++;
@@ -257,7 +259,7 @@ AM_THISCALL uint32_t Table4e21c8_ReleaseAllEntriesMatchingId(int32_t arg_1)
 }
 
 /* 0x401d00 */
-AM_FASTCALL int32_t Audio::Audio_CreateBufferDispatchByFlags(uint32_t ecx, int32_t edx, uint32_t a, uint32_t flags)
+int32_t AM_FASTCALL Audio_CreateBufferDispatchByFlags(uint32_t ecx, int32_t edx, uint32_t a, uint32_t flags)
 {
     AM_TRACE(0x401d00);
     if (g_audioOpen == 0 || edx == -1)
@@ -270,8 +272,9 @@ AM_FASTCALL int32_t Audio::Audio_CreateBufferDispatchByFlags(uint32_t ecx, int32
 }
 
 /* 0x401d60 */
-AM_THISCALL int32_t Audio::Audio_FillBufferById_401d60(int32_t arg_1)
+int32_t ObjUntyped::Audio_FillBufferById_401d60(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x401d60);
     uint32_t result;
     struct AudioEntry *entry;
@@ -281,7 +284,7 @@ AM_THISCALL int32_t Audio::Audio_FillBufferById_401d60(int32_t arg_1)
     if (arg_1 == -1)
         return 0;
 
-    result = Table4d8108_FindEntryById(arg_1);
+    result = ((struct ObjUntyped *)(arg_1))->Table4d8108_FindEntryById();
     if (result == UINT32_MAX)
         return 1;
 
@@ -293,23 +296,23 @@ AM_THISCALL int32_t Audio::Audio_FillBufferById_401d60(int32_t arg_1)
         int32_t filled;
 
         if (entry->field_0x008_low & 4)
-            filled = Voice_FillBufferByEntryId(entry->field_0x000);
+            filled = ((struct ObjUntyped *)(entry->field_0x000))->Voice_FillBufferByEntryId();
         else
-            filled = Audio_LockBufferAndPadSilence(entry->field_0x000);
+            filled = ((struct ObjUntyped *)(entry->field_0x000))->Audio_LockBufferAndPadSilence();
         if (filled != 0)
             return 1;
 
         if (entry->field_0x008_low & 4)
-            arg_1 = Timer_GetEntryField48ById(entry->field_0x004);
+            arg_1 = ((struct ObjUntyped *)(entry->field_0x004))->Timer_GetEntryField48ById();
         else
-            arg_1 = Table4e3b08_GetEntryField44ById(entry->field_0x004);
+            arg_1 = ((struct ObjUntyped *)(entry->field_0x004))->Table4e3b08_GetEntryField44ById();
     } while (arg_1 != -1);
 
     return 0;
 }
 
 /* 0x401df0 */
-AM_FASTCALL uint32_t Audio::Audio_StartOrCreateEntryById(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Audio_StartOrCreateEntryById(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x401df0);
 
@@ -325,7 +328,7 @@ AM_FASTCALL uint32_t Audio::Audio_StartOrCreateEntryById(int32_t arg_1, uint32_t
         return 0;
     }
 
-    uint32_t var1 = Audio_FindEntryById(esi);
+    uint32_t var1 = ((struct ObjUntyped *)(esi))->Audio_FindEntryById();
 
     if (var1 != 0xffffffff) {
         struct ObjE4 *obj = (struct ObjE4 *)var1;
@@ -339,15 +342,15 @@ AM_FASTCALL uint32_t Audio::Audio_StartOrCreateEntryById(int32_t arg_1, uint32_t
 
         if ((bl & 4) == 4) {
             if (g_4ab258_Get_4026e0() != 0) {
-                return (uint32_t)Timer_StartEventTimeSetEvent(edi);
+                return (uint32_t)((struct ObjUntyped *)(edi))->Timer_StartEventTimeSetEvent();
             }
         } else if ((bl & 8) == 8) {
             if (Global4e3b10_Get_4027b0() != 0) {
-                return (uint32_t)Audio_StartStreamingBuffer(edi);
+                return (uint32_t)((struct ObjUntyped *)(edi))->Audio_StartStreamingBuffer();
             }
         } else if ((bl & 1) == 1) {
             if (g_4b280c_Get_402890() != 0) {
-                return (uint32_t)Table4e3ac8_RestartEntryPlayback(edi);
+                return (uint32_t)((struct ObjUntyped *)(edi))->Table4e3ac8_RestartEntryPlayback();
             }
         }
 
@@ -377,15 +380,15 @@ AM_FASTCALL uint32_t Audio::Audio_StartOrCreateEntryById(int32_t arg_1, uint32_t
 
         if ((bl & 4) == 4) {
             if (g_4ab258_Get_4026e0() != 0) {
-                return (uint32_t)Timer_StartEventTimeSetEvent(edi);
+                return (uint32_t)((struct ObjUntyped *)(edi))->Timer_StartEventTimeSetEvent();
             }
         } else if ((bl & 8) == 8) {
             if (Global4e3b10_Get_4027b0() != 0) {
-                return (uint32_t)Audio_StartStreamingBuffer(edi);
+                return (uint32_t)((struct ObjUntyped *)(edi))->Audio_StartStreamingBuffer();
             }
         } else if ((bl & 1) == 1) {
             if (g_4b280c_Get_402890() != 0) {
-                return (uint32_t)Table4e3ac8_RestartEntryPlayback(edi);
+                return (uint32_t)((struct ObjUntyped *)(edi))->Table4e3ac8_RestartEntryPlayback();
             }
         }
 
@@ -394,8 +397,9 @@ AM_FASTCALL uint32_t Audio::Audio_StartOrCreateEntryById(int32_t arg_1, uint32_t
 }
 
 /* 0x401f40 */
-AM_THISCALL uint32_t Audio::Audio_StartEntryById(int32_t arg_1)
+uint32_t ObjUntyped::Audio_StartEntryById(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x401f40);
 
     uint32_t eax;
@@ -413,7 +417,7 @@ AM_THISCALL uint32_t Audio::Audio_StartEntryById(int32_t arg_1)
     }
 
     struct ObjE4 * obj;
-    obj = (struct ObjE4 *)Table4d8108_FindEntryById(arg_1);
+    obj = (struct ObjE4 *)((struct ObjUntyped *)(arg_1))->Table4d8108_FindEntryById();
     if ((uint32_t)obj == (uint32_t)-1) {
         esi = 0;
         goto	L_401fd4;
@@ -426,7 +430,7 @@ AM_THISCALL uint32_t Audio::Audio_StartEntryById(int32_t arg_1)
         if (g_4ab258_Get_4026e0() == 0) {
             goto	L_401fd4;
         }
-        eax = Timer_StartEventTimeSetEvent((int32_t)obj->current_image);
+        eax = ((struct ObjUntyped *)((int32_t)obj->current_image))->Timer_StartEventTimeSetEvent();
         esi = eax;
         goto	L_401fd4;
     }
@@ -435,7 +439,7 @@ AM_THISCALL uint32_t Audio::Audio_StartEntryById(int32_t arg_1)
         if (Global4e3b10_Get_4027b0() == 0) {
             goto	L_401fd4;
         }
-        eax = Audio_StartStreamingBuffer((int32_t)obj->current_image);
+        eax = ((struct ObjUntyped *)((int32_t)obj->current_image))->Audio_StartStreamingBuffer();
         esi = eax;
         goto	L_401fd4;
     }
@@ -445,7 +449,7 @@ AM_THISCALL uint32_t Audio::Audio_StartEntryById(int32_t arg_1)
         if (g_4b280c_Get_402890() == 0) {
             goto	L_401fd4;
         }
-        eax = Table4e3ac8_RestartEntryPlayback((int32_t)obj->current_image);
+        eax = ((struct ObjUntyped *)((int32_t)obj->current_image))->Table4e3ac8_RestartEntryPlayback();
         esi = eax;
         goto	L_401fd4;
     }
@@ -455,8 +459,9 @@ L_401fd4:
 }
 
 /* 0x401fe0 */
-AM_THISCALL int32_t StopEntryById_401fe0(int32_t arg_1)
+int32_t ObjUntyped::StopEntryById_401fe0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     int32_t result = 1;
 
     AM_TRACE(0x401fe0);
@@ -465,15 +470,15 @@ AM_THISCALL int32_t StopEntryById_401fe0(int32_t arg_1)
         return 0;
 
     struct AudioEntry *record =
-        (struct AudioEntry *)(uintptr_t)Table4d8108_FindEntryById(arg_1);
+        (struct AudioEntry *)(uintptr_t)((struct ObjUntyped *)(arg_1))->Table4d8108_FindEntryById();
     if ((uintptr_t)record == UINT32_MAX)
         return 0;
 
     if ((record->field_0x008 & 1U) != 0) {
-        result = (int32_t)Audio_StopEntryByKey_40f7f0(record->field_0x004);
+        result = (int32_t)((struct ObjUntyped *)(record->field_0x004))->Audio_StopEntryByKey_40f7f0();
         if ((record->flags_high_byte_0x40 & 0x40U) != 0) {
-            Table4e3ac8_ReleaseEntry(record->field_0x004);
-            Table4d8108_ClearEntryById(record->field_0x004);
+            ((struct ObjUntyped *)(record->field_0x004))->Table4e3ac8_ReleaseEntry();
+            ((struct ObjUntyped *)(record->field_0x004))->Table4d8108_ClearEntryById();
         }
         return result != 0 ? result : 0;
     }
@@ -483,9 +488,9 @@ AM_THISCALL int32_t StopEntryById_401fe0(int32_t arg_1)
     while (id != -1) {
         uint32_t handled;
         if ((record->field_0x008 & 4U) != 0)
-            handled = Timer_KillEvent_469320(record->field_0x004);
+            handled = ((struct ObjUntyped *)(record->field_0x004))->Timer_KillEvent_469320();
         else
-            handled = Timer_KillEntryTimerById_411530(record->field_0x004);
+            handled = ((struct ObjUntyped *)(record->field_0x004))->Timer_KillEntryTimerById_411530();
 
         if (handled != 0) {
             result = 1;
@@ -493,18 +498,18 @@ AM_THISCALL int32_t StopEntryById_401fe0(int32_t arg_1)
         }
 
         if ((record->field_0x008 & 4U) != 0)
-            id = Timer_GetEntryField48ById(id);
+            id = ((struct ObjUntyped *)(id))->Timer_GetEntryField48ById();
         else
-            id = Table4e3b08_GetEntryField44ById(id);
+            id = ((struct ObjUntyped *)(id))->Table4e3b08_GetEntryField44ById();
 
         if ((record->field_0x008 & 0x4000U) != 0) {
             if ((record->field_0x008 & 4U) != 0)
-                Timer_KillEventByIdAndCall402b40(record->field_0x004);
+                ((struct ObjUntyped *)(record->field_0x004))->Timer_KillEventByIdAndCall402b40();
             else
-                Audio_FreeTimerAndClearEntryById(record->field_0x004);
+                ((struct ObjUntyped *)(record->field_0x004))->Audio_FreeTimerAndClearEntryById();
         }
 
-        uint32_t next = Audio_FindEntryById(id);
+        uint32_t next = ((struct ObjUntyped *)(id))->Audio_FindEntryById();
         if (next == UINT32_MAX)
             return 0;
         record = (struct AudioEntry *)(uintptr_t)next;
@@ -514,8 +519,9 @@ AM_THISCALL int32_t StopEntryById_401fe0(int32_t arg_1)
 }
 
 /* 0x4020e0 */
-AM_THISCALL uint32_t Audio::Audio_KillEntryTimerChainById(int32_t arg_1)
+uint32_t ObjUntyped::Audio_KillEntryTimerChainById(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4020e0);
 
     uint32_t result;
@@ -526,7 +532,7 @@ AM_THISCALL uint32_t Audio::Audio_KillEntryTimerChainById(int32_t arg_1)
             result = 0;
         } else {
             struct AudioEntry * esi;
-            esi = (struct AudioEntry *)Audio_FindEntryById(arg_1);
+            esi = (struct AudioEntry *)((struct ObjUntyped *)(arg_1))->Audio_FindEntryById();
             if ((uint32_t)esi == 0xffffffff) {
                 result = 0;
             } else {
@@ -546,9 +552,9 @@ AM_THISCALL uint32_t Audio::Audio_KillEntryTimerChainById(int32_t arg_1)
                             uint8_t cl;
                             cl = esi->field_0x008_low;
                             if ((cl & 4) == 4) {
-                                ebx = Timer_KillEvent_469320((int32_t)esi->field_0x004);
+                                ebx = ((struct ObjUntyped *)((int32_t)esi->field_0x004))->Timer_KillEvent_469320();
                             } else {
-                                ebx = Timer_KillEntryTimerById_411530((int32_t)esi->field_0x004);
+                                ebx = ((struct ObjUntyped *)((int32_t)esi->field_0x004))->Timer_KillEntryTimerById_411530();
                             }
                             if (ebx != 0) {
                                 break;
@@ -556,18 +562,18 @@ AM_THISCALL uint32_t Audio::Audio_KillEntryTimerChainById(int32_t arg_1)
 
                             cl = esi->field_0x008_low;
                             if ((cl & 4) == 4) {
-                                edi = Timer_GetEntryField48ById((int32_t)esi->field_0x000);
+                                edi = ((struct ObjUntyped *)((int32_t)esi->field_0x000))->Timer_GetEntryField48ById();
                             } else {
-                                edi = Table4e3b08_GetEntryField44ById((int32_t)esi->field_0x000);
+                                edi = ((struct ObjUntyped *)((int32_t)esi->field_0x000))->Table4e3b08_GetEntryField44ById();
                             }
 
                             uint16_t ax;
                             ax = esi->field_0x008;
                             if ((ax & 0x4000) == 0x4000) {
                                 if ((ax & 4) == 4) {
-                                    Timer_KillEventByIdAndCall402b40((uint32_t)esi->field_0x004);
+                                    ((struct ObjUntyped *)((uint32_t)esi->field_0x004))->Timer_KillEventByIdAndCall402b40();
                                 } else {
-                                    Audio_FreeTimerAndClearEntryById((uint32_t)esi->field_0x004);
+                                    ((struct ObjUntyped *)((uint32_t)esi->field_0x004))->Audio_FreeTimerAndClearEntryById();
                                 }
                             }
 
@@ -577,7 +583,7 @@ AM_THISCALL uint32_t Audio::Audio_KillEntryTimerChainById(int32_t arg_1)
                             }
 
                             struct AudioEntry * new_esi;
-                            new_esi = (struct AudioEntry *)Audio_FindEntryById((int32_t)esi->field_0x000);
+                            new_esi = (struct AudioEntry *)((struct ObjUntyped *)((int32_t)esi->field_0x000))->Audio_FindEntryById();
                             if ((uint32_t)new_esi == 0xffffffff) {
                                 result = 0;
                                 goto	done;
@@ -596,8 +602,9 @@ done:
 }
 
 /* 0x4021c0 */
-AM_THISCALL int32_t AudioEntry::Table4d8108_KillEntryById_4021c0(int32_t arg_1)
+int32_t ObjUntyped::Table4d8108_KillEntryById_4021c0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     struct AudioEntry *record;
     int32_t id;
     int32_t next_id;
@@ -610,12 +617,12 @@ AM_THISCALL int32_t AudioEntry::Table4d8108_KillEntryById_4021c0(int32_t arg_1)
     if (arg_1 == -1)
         return 0;
 
-    record = (struct AudioEntry *)(uintptr_t)Table4d8108_FindEntryById(arg_1);
+    record = (struct AudioEntry *)(uintptr_t)((struct ObjUntyped *)(arg_1))->Table4d8108_FindEntryById();
     if ((uintptr_t)record == UINT32_MAX)
         return 1;
 
     if ((record->field_0x008_low & 1U) != 0) {
-        if (Table4e3ad0_ClearFlagsByKey_40f820(record->field_0x000) != 0)
+        if (((struct ObjUntyped *)(record->field_0x000))->Table4e3ad0_ClearFlagsByKey_40f820() != 0)
             return 1;
         return 0;
     }
@@ -626,19 +633,19 @@ AM_THISCALL int32_t AudioEntry::Table4d8108_KillEntryById_4021c0(int32_t arg_1)
             return 1;
 
         if ((record->field_0x008_low & 4U) != 0)
-            handled = Timer_KillEntryTimerById_4693b0(record->field_0x004);
+            handled = ((struct ObjUntyped *)(record->field_0x004))->Timer_KillEntryTimerById_4693b0();
         else
-            handled = Timer_KillEvent_4115c0(record->field_0x004);
+            handled = ((struct ObjUntyped *)(record->field_0x004))->Timer_KillEvent_4115c0();
 
         if (handled != 0)
             return 1;
 
         if ((record->field_0x008_low & 4U) != 0)
-            next_id = Timer_GetEntryField48ById(id);
+            next_id = ((struct ObjUntyped *)(id))->Timer_GetEntryField48ById();
         else
-            next_id = Table4e3b08_GetEntryField44ById(id);
+            next_id = ((struct ObjUntyped *)(id))->Table4e3b08_GetEntryField44ById();
 
-        record = (struct AudioEntry *)(uintptr_t)Audio_FindEntryById((uint32_t)next_id);
+        record = (struct AudioEntry *)(uintptr_t)((struct ObjUntyped *)((uint32_t)next_id))->Audio_FindEntryById();
         if ((uintptr_t)record == UINT32_MAX)
             return 0;
         id = next_id;
@@ -646,15 +653,16 @@ AM_THISCALL int32_t AudioEntry::Table4d8108_KillEntryById_4021c0(int32_t arg_1)
 }
 
 /* 0x402270 */
-AM_THISCALL int32_t AudioEntry::Rec4d8108_ReleaseById(int32_t arg_1)
+int32_t ObjUntyped::Rec4d8108_ReleaseById(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x402270);
     if (g_audioOpen == 0)
         return 1;
     if (arg_1 == -1)
         return 0;
 
-    uint32_t rec_addr = Audio_FindEntryById((uint32_t)arg_1);
+    uint32_t rec_addr = ((struct ObjUntyped *)((uint32_t)arg_1))->Audio_FindEntryById();
     if (rec_addr == UINT32_MAX)
         return 0;
 
@@ -663,17 +671,17 @@ AM_THISCALL int32_t AudioEntry::Rec4d8108_ReleaseById(int32_t arg_1)
     int32_t result = 1;
 
     if ((flags & 1u) == 1u) {
-        result = Table4e3ac8_ReleaseEntry(rec->field_0x004);
+        result = ((struct ObjUntyped *)(rec->field_0x004))->Table4e3ac8_ReleaseEntry();
     } else if ((flags & 4u) == 4u) {
-        result = Timer_KillEventById(rec->field_0x004);
+        result = ((struct ObjUntyped *)(rec->field_0x004))->Timer_KillEventById();
     } else if ((flags & 8u) == 8u) {
-        result = Timer_FreeEntryById(rec->field_0x004);
+        result = ((struct ObjUntyped *)(rec->field_0x004))->Timer_FreeEntryById();
     }
 
     if (result != 0)
         return result;
 
-    Table4d8108_ClearEntryById(rec->field_0x004);
+    ((struct ObjUntyped *)(rec->field_0x004))->Table4d8108_ClearEntryById();
     return 0;
 }
 
@@ -685,16 +693,18 @@ uint32_t fn_4022e0(void)
 }
 
 /* 0x4022f0 */
-AM_THISCALL uint32_t fn_4022f0(uint32_t arg_1)
+uint32_t ObjUntyped::fn_4022f0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4022f0);
     g_4e0108 = arg_1;
     return 0;
 }
 
 /* 0x402300 */
-AM_THISCALL uint32_t AudioEntry::Table4d8108_FindEntryByIdThenCallByTypeBit_402300(int32_t arg_1)
+uint32_t ObjUntyped::Table4d8108_FindEntryByIdThenCallByTypeBit_402300(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x402300);
 
     uint32_t eax;
@@ -712,7 +722,7 @@ AM_THISCALL uint32_t AudioEntry::Table4d8108_FindEntryByIdThenCallByTypeBit_4023
         goto	label_402360;
     }
 
-    eax = Table4d8108_FindEntryById(esi);
+    eax = ((struct ObjUntyped *)(esi))->Table4d8108_FindEntryById();
     if (eax == 0xffffffff) {
         goto	label_402366;
     }
@@ -721,17 +731,17 @@ AM_THISCALL uint32_t AudioEntry::Table4d8108_FindEntryByIdThenCallByTypeBit_4023
     al = (uint16_t)((struct ObjE4 *)eax)->field_0x008;
 
     if ((al & 4) == 4) {
-        edi = Table6a5ba8_GetEntryVolume_4696b0(esi);
+        edi = ((struct ObjUntyped *)(esi))->Table6a5ba8_GetEntryVolume_4696b0();
         return edi;
     }
 
     if ((al & 8) == 8) {
-        edi = Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0(esi);
+        edi = ((struct ObjUntyped *)(esi))->Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0();
         return edi;
     }
 
     if ((al & 1) == 1) {
-        edi = Table4e3ad0_IdIfFoundAndCall410500Zero_40fbf0(esi);
+        edi = ((struct ObjUntyped *)(esi))->Table4e3ad0_IdIfFoundAndCall410500Zero_40fbf0();
         return edi;
     }
 
@@ -744,7 +754,7 @@ label_402360:
 }
 
 /* 0x402370 */
-AM_FASTCALL uint32_t Audio::Audio_SetEntryVolumeById(int32_t arg_1, uint32_t arg_2, int32_t arg_3)
+uint32_t AM_FASTCALL Audio_SetEntryVolumeById(int32_t arg_1, uint32_t arg_2, int32_t arg_3)
 {
     AM_TRACE(0x402370);
     uint32_t eax;
@@ -763,7 +773,7 @@ AM_FASTCALL uint32_t Audio::Audio_SetEntryVolumeById(int32_t arg_1, uint32_t arg
         goto	label_df;
     }
 
-    eax = Table4d8108_FindEntryById(esi);
+    eax = ((struct ObjUntyped *)(esi))->Table4d8108_FindEntryById();
     if (eax == 0xffffffff) {
         goto	label_df;
     }
@@ -804,15 +814,16 @@ uint32_t Get_g_4e2120_4023f0(void)
 }
 
 /* 0x402400 */
-AM_THISCALL uint32_t Set_g_4e2120_AndReturn0_402400(uint32_t arg_1)
+uint32_t ObjUntyped::Set_g_4e2120_AndReturn0_402400(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x402400);
     g_4e2120 = arg_1;
     return 0;
 }
 
 /* 0x402410 */
-AM_FASTCALL int32_t Audio::Audio_CreateBuffersFromIdListReversed(uint32_t arg_1, void *arg_2, uint32_t arg_3)
+int32_t AM_FASTCALL Audio_CreateBuffersFromIdListReversed(uint32_t arg_1, void *arg_2, uint32_t arg_3)
 {
     AM_TRACE(0x402410);
 
@@ -888,7 +899,7 @@ L_return:
 }
 
 /* 0x4024a0 */
-AM_FASTCALL uint32_t SetEntryField44Or48ByFlag4_4024a0(uint32_t arg_1, uint32_t arg_2, uint8_t arg_3)
+uint32_t AM_FASTCALL SetEntryField44Or48ByFlag4_4024a0(uint32_t arg_1, uint32_t arg_2, uint8_t arg_3)
 {
     AM_TRACE(0x4024a0);
     uint32_t esi = g_audioOpen;
@@ -903,7 +914,7 @@ AM_FASTCALL uint32_t SetEntryField44Or48ByFlag4_4024a0(uint32_t arg_1, uint32_t 
 }
 
 /* 0x4024d0 */
-AM_FASTCALL uint32_t Audio::Audio_SetCategoryVolume(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Audio_SetCategoryVolume(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x4024d0);
     uint16_t cx = (uint16_t)arg_1;
@@ -911,24 +922,25 @@ AM_FASTCALL uint32_t Audio::Audio_SetCategoryVolume(uint32_t arg_1, uint32_t arg
     val--;
     if (val == 0) {
         uint32_t ecx = arg_2;
-        return Table4e3ad0_SetVolumeOnAllEntries(ecx);
+        return ((struct ObjUntyped *)(ecx))->Table4e3ad0_SetVolumeOnAllEntries();
     }
     val -= 3;
     if (val == 0) {
         uint32_t ecx = arg_2;
-        return Voice_ApplyVolumeToAllEntries(ecx);
+        return ((struct ObjUntyped *)(ecx))->Voice_ApplyVolumeToAllEntries();
     }
     val -= 4;
     if (val != 0) {
         return 0;
     }
     uint32_t ecx = arg_2;
-    return Table4e3b0c_SetVolumeOnAllEntries(ecx);
+    return ((struct ObjUntyped *)(ecx))->Table4e3b0c_SetVolumeOnAllEntries();
 }
 
 /* 0x402510 */
-AM_THISCALL uint32_t Audio::Audio_GetCategoryVolume(uint32_t kind)
+uint32_t ObjUntyped::Audio_GetCategoryVolume(void)
 {
+    uint32_t kind = (uint32_t)this;
     AM_TRACE(0x402510);
     switch ((uint16_t)kind) {
     case 1: return g_4b2810_Get();
@@ -939,16 +951,16 @@ AM_THISCALL uint32_t Audio::Audio_GetCategoryVolume(uint32_t kind)
 }
 
 /* 0x402550 */
-AM_FASTCALL uint32_t CallIfTableOrTimerHasEntry_402550(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL CallIfTableOrTimerHasEntry_402550(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x402550);
     uint32_t result = 0;
     if (g_audioOpen != 0) {
-        if (Table4e3b0c_HasEntryWithField28(arg_1) != 0) {
+        if (((struct ObjUntyped *)(arg_1))->Table4e3b0c_HasEntryWithField28() != 0) {
             Table4e3b0c_TimeKillEventAndFlag80ByField28_4119c0(arg_1, 0, 0, 0, 0);
             result = 1;
         } else {
-            if (Timer_HasEntryWithMmEventId(arg_1) != 0) {
+            if (((struct ObjUntyped *)(arg_1))->Timer_HasEntryWithMmEventId() != 0) {
                 Rec6a5ba8_TimeSetEventCallback(arg_1, 0, 0, 0, 0);
                 result = 1;
             }
@@ -958,13 +970,13 @@ AM_FASTCALL uint32_t CallIfTableOrTimerHasEntry_402550(uint32_t arg_1, uint32_t 
 }
 
 /* 0x402620 */
-void AudioEntry::Table4d8108_MuteFlag4Entries(void)
+void Table4d8108_MuteFlag4Entries(void)
 {
     AM_TRACE(0x402620);
     if (g_audioOpen == 0)
         return;
     g_4ab258 = 0;
-    g_6a63b8_Set_46a5a0(0);
+    ((struct ObjUntyped *)(0))->g_6a63b8_Set_46a5a0();
     for (uint32_t i = 0; i < g_4e2140; i++) {
         struct AudioEntry *r = &g_4d8108_table[i];
         if (r->field_0x004 != -1 && ((uint8_t)r->field_0x008 & 4) == 4)
@@ -973,13 +985,13 @@ void AudioEntry::Table4d8108_MuteFlag4Entries(void)
 }
 
 /* 0x402680 */
-uint32_t Audio::Audio_ReapplyVolumeToFlaggedEntries(void)
+uint32_t Audio_ReapplyVolumeToFlaggedEntries(void)
 {
     AM_TRACE(0x402680);
     uint32_t g_4e2208_val = g_audioOpen;
     if (g_4e2208_val != 0) {
         g_4ab258 = 1;
-        g_6a63b8_Set_46a5a0(1);
+        ((struct ObjUntyped *)(1))->g_6a63b8_Set_46a5a0();
         uint32_t record_count = g_4e2140;
         if (record_count != 0) {
             int32_t i = 0;
@@ -987,7 +999,7 @@ uint32_t Audio::Audio_ReapplyVolumeToFlaggedEntries(void)
             do {
                 if (rec->field_0x004 != 0xffffffff) {
                     if ((rec->field_0x008 & 4) == 4) {
-                        Audio_SetVolumeFromPercent(rec->field_0x004, Audio_GetCategoryVolume(4), 0);
+                        Audio_SetVolumeFromPercent(rec->field_0x004, ((struct ObjUntyped *)(4))->Audio_GetCategoryVolume(), 0);
                     }
                 }
                 i++;
@@ -1006,13 +1018,13 @@ uint32_t g_4ab258_Get_4026e0(void)
 }
 
 /* 0x4026f0 */
-void AudioEntry::Table4d8108_MuteFlag8Entries(void)
+void Table4d8108_MuteFlag8Entries(void)
 {
     AM_TRACE(0x4026f0);
     if (g_audioOpen == 0)
         return;
     g_4ab254 = 0;
-    g_4e3b10_Set_412580(0);
+    ((struct ObjUntyped *)(0))->g_4e3b10_Set_412580();
     for (uint32_t i = 0; i < g_4e2140; i++) {
         struct AudioEntry *r = &g_4d8108_table[i];
         if (r->field_0x004 != -1 && ((uint8_t)r->field_0x008 & 8) == 8)
@@ -1021,17 +1033,17 @@ void AudioEntry::Table4d8108_MuteFlag8Entries(void)
 }
 
 /* 0x402750 */
-uint32_t AudioEntry::Table4d8108_RestoreFlag8EntriesVolume(void)
+uint32_t Table4d8108_RestoreFlag8EntriesVolume(void)
 {
     AM_TRACE(0x402750);
     if (g_audioOpen == 0)
         return 0;
     g_4ab254 = 1;
-    g_4e3b10_Set_412580(1);
+    ((struct ObjUntyped *)(1))->g_4e3b10_Set_412580();
     struct AudioEntry *rec = g_4d8108_table;
     for (uint32_t i = 0; i < g_4e2140; i++, rec++) {
         if (rec->field_0x004 != 0xffffffff && (rec->field_0x008 & 0x8) == 0x8)
-            Audio_SetVolumeFromPercent(rec->field_0x004, Audio_GetCategoryVolume(8), 0);
+            Audio_SetVolumeFromPercent(rec->field_0x004, ((struct ObjUntyped *)(8))->Audio_GetCategoryVolume(), 0);
     }
     return g_4e2140;
 }
@@ -1044,13 +1056,13 @@ uint32_t Global4e3b10_Get_4027b0(void)
 }
 
 /* 0x4027c0 */
-void AudioEntry::Table4d8108_MuteFlag1Entries(void)
+void Table4d8108_MuteFlag1Entries(void)
 {
     AM_TRACE(0x4027c0);
     if (g_audioOpen == 0)
         return;
     g_4ab250 = 0;
-    g_4b280c_Set_40fec0(0);
+    ((struct ObjUntyped *)(0))->g_4b280c_Set_40fec0();
     for (uint32_t i = 0; i < g_4e2140; i++) {
         const struct AudioEntry *r = &g_4d8108_table[i];
         if (r->field_0x004 != -1 && ((uint8_t)r->field_0x008 & 1) == 1)
@@ -1059,7 +1071,7 @@ void AudioEntry::Table4d8108_MuteFlag1Entries(void)
 }
 
 /* 0x402820 */
-uint32_t AudioEntry::Table4d8108_RestoreFlag1EntriesVolume(void)
+uint32_t Table4d8108_RestoreFlag1EntriesVolume(void)
 {
     AM_TRACE(0x402820);
 
@@ -1068,13 +1080,13 @@ uint32_t AudioEntry::Table4d8108_RestoreFlag1EntriesVolume(void)
         return enabled;
 
     g_4ab250 = 1;
-    g_4b280c_Set_40fec0(1);
+    ((struct ObjUntyped *)(1))->g_4b280c_Set_40fec0();
 
     uint32_t count = g_4e2140;
     struct AudioEntry *record = g_4d8108_table;
     for (int32_t index = 0; index < (int32_t)count; ++index, ++record) {
         if (record->field_0x004 != -1 && (record->field_0x008_low & 1) != 0) {
-            uint32_t volume = Audio_GetCategoryVolume(1);
+            uint32_t volume = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
             Audio_SetVolumeFromPercent(record->field_0x004, (int32_t)volume, 0);
         }
         count = g_4e2140;
@@ -1090,8 +1102,9 @@ uint32_t g_4b280c_Get_402890(void)
 }
 
 /* 0x4028a0 */
-AM_THISCALL uint32_t Audio::Audio_RegisterHandleInFreeSlot(int32_t arg_1)
+uint32_t ObjUntyped::Audio_RegisterHandleInFreeSlot(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4028a0);
 
     uint32_t end_ptr;
@@ -1132,8 +1145,9 @@ AM_THISCALL uint32_t Audio::Audio_RegisterHandleInFreeSlot(int32_t arg_1)
 }
 
 /* 0x4028e0 */
-AM_THISCALL uint32_t Table4e21c8_ReleaseFirstEntryMatchingId(int32_t id)
+uint32_t ObjUntyped::Table4e21c8_ReleaseFirstEntryMatchingId(void)
 {
+    int32_t id = (int32_t)this;
     AM_TRACE(0x4028e0);
     int32_t *table = (int32_t *)a_4e21c8;
     uint32_t i;
@@ -1148,13 +1162,13 @@ AM_THISCALL uint32_t Table4e21c8_ReleaseFirstEntryMatchingId(int32_t id)
     if (i >= 16)
         return (uint32_t)&table[16];
 
-    uint32_t result = Table4e3afc_ReleaseEntryFileAndBuffer(table[i]);
+    uint32_t result = ((struct ObjUntyped *)(table[i]))->Table4e3afc_ReleaseEntryFileAndBuffer();
     table[i] = -1;
     return result;
 }
 
 /* 0x402930 */
-AM_FASTCALL uint32_t AudioEntry::Audio_AddEntry(int32_t id, int32_t handle, uint32_t flags)
+uint32_t AM_FASTCALL Audio_AddEntry(int32_t id, int32_t handle, uint32_t flags)
 {
     AM_TRACE(0x402930);
     if (g_audioOpen == 0)
@@ -1170,11 +1184,11 @@ AM_FASTCALL uint32_t AudioEntry::Audio_AddEntry(int32_t id, int32_t handle, uint
     r->field_0x008 = (uint16_t)flags;
     int32_t res;
     if ((flags & 4) == 4)
-        res = Table6a5ba8_GetEntryVolume_4696b0(handle);
+        res = ((struct ObjUntyped *)(handle))->Table6a5ba8_GetEntryVolume_4696b0();
     else if ((flags & 8) == 8)
-        res = Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0(handle);
+        res = ((struct ObjUntyped *)(handle))->Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0();
     else
-        res = Table4e3ad0_IdIfFoundAndCall410500Zero_40fbf0(handle);
+        res = ((struct ObjUntyped *)(handle))->Table4e3ad0_IdIfFoundAndCall410500Zero_40fbf0();
     g_4d8108_table[g_4e2140].sound_handle = res;
     uint32_t kind;
     if ((flags & 1) == 1)
@@ -1190,7 +1204,7 @@ AM_FASTCALL uint32_t AudioEntry::Audio_AddEntry(int32_t id, int32_t handle, uint
     case 4: Timer_SetEventBufferVolume(handle, (uint32_t)res); break;
     case 8: Audio_SetBufferVolumeById(handle, (uint32_t)res); break;
     }
-    Audio_GetCategoryVolume(kind);
+    ((struct ObjUntyped *)(kind))->Audio_GetCategoryVolume();
     uint32_t n = g_4e2140 + 1;
     g_4e2140 = n;
     if (g_4e2128 < n)
@@ -1199,8 +1213,9 @@ AM_FASTCALL uint32_t AudioEntry::Audio_AddEntry(int32_t id, int32_t handle, uint
 }
 
 /* 0x402a50 */
-AM_THISCALL uint32_t AudioEntry::Table4d8108_FindEntryById(int32_t arg_1)
+uint32_t ObjUntyped::Table4d8108_FindEntryById(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x402a50);
     uint32_t ecx;
     ecx = g_audioOpen;
@@ -1238,11 +1253,11 @@ AM_THISCALL uint32_t AudioEntry::Table4d8108_FindEntryById(int32_t arg_1)
     }
 
 fail:
-    eax = Timer_FindEvent(esi);
+    eax = ((struct ObjUntyped *)(esi))->Timer_FindEvent();
     if (eax == 0xffffffff) {
-        eax = Table4e3b0c_FindEntryByKey0xc(esi);
+        eax = ((struct ObjUntyped *)(esi))->Table4e3b0c_FindEntryByKey0xc();
         if (eax == 0xffffffff) {
-            eax = Table4e3ac8_FindEntryByKey4(esi);
+            eax = ((struct ObjUntyped *)(esi))->Table4e3ac8_FindEntryByKey4();
         }
     }
 
@@ -1251,8 +1266,9 @@ end:
 }
 
 /* 0x402ac0 */
-AM_THISCALL uint32_t AudioEntry::Audio_FindEntryById(uint32_t arg_1)
+uint32_t ObjUntyped::Audio_FindEntryById(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x402ac0);
     uint32_t edx;
     edx = g_audioOpen;
@@ -1306,19 +1322,20 @@ check_thresholds:
             if (arg_1 < 0x3e8) {
                 goto	end;
             }
-            return (uint32_t)Table4e3ad0_FindEntryByKey0(arg_1);
+            return (uint32_t)((struct ObjUntyped *)(arg_1))->Table4e3ad0_FindEntryByKey0();
         }
-        return (uint32_t)Table4e3b0c_FindEntryByKey4(arg_1);
+        return (uint32_t)((struct ObjUntyped *)(arg_1))->Table4e3b0c_FindEntryByKey4();
     }
-    return (uint32_t)Timer_FindEntryById(arg_1);
+    return (uint32_t)((struct ObjUntyped *)(arg_1))->Timer_FindEntryById();
 
 end:
     return eax;
 }
 
 /* 0x402b40 */
-AM_THISCALL uint32_t AudioEntry::Table4d8108_ClearEntryById(int32_t arg_1)
+uint32_t ObjUntyped::Table4d8108_ClearEntryById(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x402b40);
     uint32_t idx = 0;
     struct AudioEntry *base = g_4d8108_table;
@@ -1346,7 +1363,7 @@ AM_THISCALL uint32_t AudioEntry::Table4d8108_ClearEntryById(int32_t arg_1)
 }
 
 /* 0x402bc0 */
-AM_FASTCALL uint32_t AudioEntry::Table4d8108_ReleaseEntryByKey(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Table4d8108_ReleaseEntryByKey(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x402bc0);
     uint32_t esi;
@@ -1387,14 +1404,14 @@ AM_FASTCALL uint32_t AudioEntry::Table4d8108_ReleaseEntryByKey(int32_t arg_1, ui
     *(uint16_t *)(a_4d8110 + (esi * 0x10)) = 0;
     *(uint32_t *)(a_4d8114 + (esi * 0x10)) = 0;
 
-    Table4e3ae4_ReleaseRef(arg_2);
+    ((struct ObjUntyped *)(arg_2))->Table4e3ae4_ReleaseRef();
 
 end:
     return 0;
 }
 
 /* 0x402c40 */
-AM_FASTCALL uint32_t Audio::Audio_OffsetVolumeById(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Audio_OffsetVolumeById(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x402c40);
 
@@ -1416,18 +1433,18 @@ AM_FASTCALL uint32_t Audio::Audio_OffsetVolumeById(int32_t arg_1, uint32_t arg_2
     }
 
     struct ObjE4 * obj;
-    obj = (struct ObjE4 *)Table4d8108_FindEntryById(edi);
+    obj = (struct ObjE4 *)((struct ObjUntyped *)(edi))->Table4d8108_FindEntryById();
     uint16_t ax;
     ax = (uint16_t)obj->field_0x008;
     uint8_t al;
     al = (uint8_t)ax;
 
     if ((al & 0x4) == 0x4) {
-        Table6a5ba8_GetEntryVolume_4696b0((int32_t)(obj->current_image));
+        ((struct ObjUntyped *)((int32_t)(obj->current_image)))->Table6a5ba8_GetEntryVolume_4696b0();
     } else if ((al & 0x8) == 0x8) {
-        Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0((int32_t)(obj->current_image));
+        ((struct ObjUntyped *)((int32_t)(obj->current_image)))->Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0();
     } else if ((al & 0x1) == 0x1) {
-        Table4e3ad0_IdIfFoundAndCall410500Zero_40fbf0((int32_t)(obj->current_image));
+        ((struct ObjUntyped *)((int32_t)(obj->current_image)))->Table4e3ad0_IdIfFoundAndCall410500Zero_40fbf0();
     } else {
         eax = (uint32_t)arg_1;
     }
@@ -1478,8 +1495,9 @@ end:
 }
 
 /* 0x402d30 */
-AM_THISCALL int32_t NameTables_FindIdByName(void *arg_1)
+int32_t ObjUntyped::NameTables_FindIdByName(void)
 {
+    void * arg_1 = (void *)this;
     const uint8_t *input = (const uint8_t *)arg_1;
     const uint8_t *table;
     int32_t result = -1;
@@ -1581,8 +1599,9 @@ AM_THISCALL int32_t NameTables_FindIdByName(void *arg_1)
 }
 
 /* 0x402e60 */
-AM_THISCALL void * NameTables_FindNameById(int32_t arg_1)
+void * ObjUntyped::NameTables_FindNameById(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x402e60);
     uint32_t id = (uint32_t)arg_1;
     struct Image *entry;
@@ -1617,8 +1636,9 @@ struct NameTableEntry {
 };
 
 /* 0x402ee0 */
-AM_THISCALL int32_t NameTables_FindNameByEntryKey(uint32_t key)
+int32_t ObjUntyped::NameTables_FindNameByEntryKey(void)
 {
+    uint32_t key = (uint32_t)this;
     AM_TRACE(0x402ee0);
     struct SoundRecord *entry;
     uint32_t index;
@@ -1665,7 +1685,7 @@ uint32_t fn_402f80(void)
 }
 
 /* 0x402f90 */
-AM_FASTCALL uint32_t Audio::Audio_SetVolumeByDistance(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Audio_SetVolumeByDistance(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x402f90);
 
@@ -1673,9 +1693,9 @@ AM_FASTCALL uint32_t Audio::Audio_SetVolumeByDistance(int32_t arg_1, uint32_t ar
         return 0;
     }
 
-    uint32_t esi = Audio_GetCategoryVolume(1);
+    uint32_t esi = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
 
-    int32_t eax_result = Obj_DistancePercentOf1500_403190(arg_2);
+    int32_t eax_result = ((struct ObjUntyped *)(arg_2))->Obj_DistancePercentOf1500_403190();
 
     int32_t ecx = eax_result;
     int64_t product = (int64_t)(int32_t)ecx * (int64_t)(int32_t)esi;
@@ -1688,19 +1708,19 @@ AM_FASTCALL uint32_t Audio::Audio_SetVolumeByDistance(int32_t arg_1, uint32_t ar
 }
 
 /* 0x402fe0 */
-AM_FASTCALL uint32_t Audio::Audio_SetVolumeScaledByObjDistance(int32_t id, uint32_t object)
+uint32_t AM_FASTCALL Audio_SetVolumeScaledByObjDistance(int32_t id, uint32_t object)
 {
     AM_TRACE(0x402fe0);
 
     if (id != -1) {
-        uint32_t category = Audio_GetCategoryVolume(1);
-        uint32_t distance = Obj_DistancePercentOf1500OrDefault100(object);
+        uint32_t category = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
+        uint32_t distance = ((struct ObjUntyped *)(object))->Obj_DistancePercentOf1500OrDefault100();
         int32_t product = (int32_t)((uint32_t)distance * (uint32_t)category);
         int64_t scaled_full = (int64_t)product * (int64_t)(int32_t)0x51eb851fU;
         int32_t scaled = (int32_t)(scaled_full >> 32) >> 5;
 
         scaled += (int32_t)((uint32_t)scaled >> 31);
-        Audio_StartEntryById(id);
+        ((struct ObjUntyped *)(id))->Audio_StartEntryById();
         return Audio_SetVolumeFromPercent(id, scaled, 0);
     }
 
@@ -1708,29 +1728,29 @@ AM_FASTCALL uint32_t Audio::Audio_SetVolumeScaledByObjDistance(int32_t id, uint3
 }
 
 /* 0x403030 */
-AM_FASTCALL int32_t Audio::Audio_PlayBufferScaledByCategory1(int32_t id, int32_t b)
+int32_t AM_FASTCALL Audio_PlayBufferScaledByCategory1(int32_t id, int32_t b)
 {
     AM_TRACE(0x403030);
     int32_t h = -1;
-    int32_t scale = (int32_t)Audio_GetCategoryVolume(1);
-    int32_t level = (int32_t)(Obj_DistancePercentOf1500OrDefault100(b) * (uint32_t)scale) / 100;
+    int32_t scale = (int32_t)((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
+    int32_t level = (int32_t)(((struct ObjUntyped *)(b))->Obj_DistancePercentOf1500OrDefault100() * (uint32_t)scale) / 100;
     if (level == 0)
         return -1;
-    if ((int32_t)Audio_FindEntryById(id) == -1) {
+    if ((int32_t)((struct ObjUntyped *)(id))->Audio_FindEntryById() == -1) {
         h = Audio_CreateBufferDispatchByFlags(g_4e2130, id, 0, 1);
         Audio_AddEntry(id, h, 1);
     } else {
         h = Audio_CreateBufferDispatchByFlags(g_4e2130, id, 0, 0x4001);
     }
     if (h != -1) {
-        Audio_StartEntryById(h);
+        ((struct ObjUntyped *)(h))->Audio_StartEntryById();
         Audio_SetVolumeFromPercent(h, level, 0);
     }
     return h;
 }
 
 /* 0x4030d0 */
-AM_FASTCALL int32_t Audio::Audio_StartSoundScaledByDistance(uint32_t arg_1, uint32_t arg_2)
+int32_t AM_FASTCALL Audio_StartSoundScaledByDistance(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x4030d0);
 
@@ -1742,8 +1762,8 @@ AM_FASTCALL int32_t Audio::Audio_StartSoundScaledByDistance(uint32_t arg_1, uint
     esi = -1;
     uint32_t ebx;
 
-    ebx = Audio_GetCategoryVolume(1);
-    edi = Obj_DistancePercentOf1500_403190(edi);
+    ebx = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
+    edi = ((struct ObjUntyped *)(edi))->Obj_DistancePercentOf1500_403190();
 
     uint32_t eax;
     eax = 0x51eb851f;
@@ -1768,7 +1788,7 @@ AM_FASTCALL int32_t Audio::Audio_StartSoundScaledByDistance(uint32_t arg_1, uint
     }
 
     ecx = esi;
-    Audio_StartEntryById(ecx);
+    ((struct ObjUntyped *)(ecx))->Audio_StartEntryById();
     Audio_SetVolumeFromPercent(ecx, edi, 0);
 
 L_done:
@@ -1776,7 +1796,7 @@ L_done:
 }
 
 /* 0x403140 */
-AM_FASTCALL uint32_t Audio::Audio_SetVolumeFromPercent(int32_t id, int32_t level, int32_t arg)
+uint32_t AM_FASTCALL Audio_SetVolumeFromPercent(int32_t id, int32_t level, int32_t arg)
 {
     AM_TRACE(0x403140);
     if (id == -1)
@@ -1795,8 +1815,9 @@ AM_FASTCALL uint32_t Audio::Audio_SetVolumeFromPercent(int32_t id, int32_t level
 }
 
 /* 0x403190 */
-AM_THISCALL int32_t Obj_DistancePercentOf1500_403190(uint32_t arg_1)
+int32_t ObjUntyped::Obj_DistancePercentOf1500_403190(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x403190);
     uint32_t v1 = Army0Obj_GetField4();
     int32_t v2 = Math_ApproxDistanceShortPoints((void *)(arg_1), &v1);
@@ -1812,18 +1833,20 @@ AM_THISCALL int32_t Obj_DistancePercentOf1500_403190(uint32_t arg_1)
 }
 
 /* 0x4031e0 */
-AM_THISCALL uint32_t Obj_DistancePercentOf1500OrDefault100(int32_t arg_1)
+uint32_t ObjUntyped::Obj_DistancePercentOf1500OrDefault100(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4031e0);
     if (arg_1 == 0) {
         return 0x64;
     }
-    return Obj_DistancePercentOf1500_403190(arg_1 + 4);
+    return ((struct ObjUntyped *)(arg_1 + 4))->Obj_DistancePercentOf1500_403190();
 }
 
 /* 0x403200 */
-AM_THISCALL uint32_t Audio::Audio_SetVolumeFromPercentIfValid(int32_t arg_1, uint32_t arg_2)
+uint32_t ObjUntyped::Audio_SetVolumeFromPercentIfValid(uint32_t arg_2)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x403200);
     if (arg_1 != -1) {
         Audio_SetVolumeFromPercent(arg_1, 0, arg_2);
@@ -1832,7 +1855,7 @@ AM_THISCALL uint32_t Audio::Audio_SetVolumeFromPercentIfValid(int32_t arg_1, uin
 }
 
 /* 0x403220 */
-AM_FASTCALL uint32_t Audio::Audio_SetVolumeFromPercentPassArg(int32_t arg_1, int32_t arg_2, uint32_t arg_3)
+uint32_t AM_FASTCALL Audio_SetVolumeFromPercentPassArg(int32_t arg_1, int32_t arg_2, uint32_t arg_3)
 {
     AM_TRACE(0x403220);
 
@@ -1862,14 +1885,14 @@ AM_FASTCALL uint32_t Audio::Audio_SetVolumeFromPercentPassArg(int32_t arg_1, int
 }
 
 /* 0x403270 */
-AM_FASTCALL uint32_t Audio::Audio_AdjustVolumeByPercentStep(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Audio_AdjustVolumeByPercentStep(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x403270);
     if (arg_1 == -1) {
         return 0;
     }
 
-    uint32_t eax = Table4d8108_FindEntryByIdThenCallByTypeBit_402300(arg_1);
+    uint32_t eax = ((struct ObjUntyped *)(arg_1))->Table4d8108_FindEntryByIdThenCallByTypeBit_402300();
     uint32_t ecx = arg_2 + arg_2 * 8;
     int32_t edx = (int32_t)(eax + ecx * 2);
     if (edx > 0) {
@@ -1882,8 +1905,9 @@ AM_FASTCALL uint32_t Audio::Audio_AdjustVolumeByPercentStep(int32_t arg_1, uint3
 }
 
 /* 0x4032b0 */
-AM_THISCALL uint32_t Event_PlaySoundId_4032b0(int32_t arg_1, uint32_t arg_2)
+uint32_t ObjUntyped::Event_PlaySoundId_4032b0(uint32_t arg_2)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4032b0);
     if (arg_1 == -1) {
         return 0;
@@ -1896,17 +1920,18 @@ AM_THISCALL uint32_t Event_PlaySoundId_4032b0(int32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x4032e0 */
-AM_THISCALL uint32_t AudioEntry::Rec4d8108_ReleaseByIdIfValid(int32_t arg_1)
+uint32_t ObjUntyped::Rec4d8108_ReleaseByIdIfValid(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4032e0);
     if (arg_1 == -1) {
         return 0;
     }
-    return Rec4d8108_ReleaseById(arg_1);
+    return ((struct ObjUntyped *)(arg_1))->Rec4d8108_ReleaseById();
 }
 
 /* 0x4032f0 */
-AM_FASTCALL int32_t Audio::Audio_StartSoundByIdAndFlags(int32_t id, uint32_t dx, int32_t loop)
+int32_t AM_FASTCALL Audio_StartSoundByIdAndFlags(int32_t id, uint32_t dx, int32_t loop)
 {
     AM_TRACE(0x4032f0);
     if (id == -1)
@@ -1928,19 +1953,19 @@ AM_FASTCALL int32_t Audio::Audio_StartSoundByIdAndFlags(int32_t id, uint32_t dx,
         if (h == -1)
             return -1;
         Audio_AddEntry(id, h, flags);
-        Timer_StartEventTimeSetEvent(h);
+        ((struct ObjUntyped *)(h))->Timer_StartEventTimeSetEvent();
     } else if ((flags & 8) == 8) {
         h = (int32_t)Audio_CreateStreamingBufferFromWave_Forward_412420(g_4e211c, (uint32_t)id, 0, flags);
         if (h == -1)
             return -1;
         Audio_AddEntry(id, h, flags);
-        Audio_StartStreamingBuffer(h);
+        ((struct ObjUntyped *)(h))->Audio_StartStreamingBuffer();
     } else if ((flags & 1) == 1) {
         h = Audio_CreateBufferDispatchByFlags(g_4e2130, id, 0, flags);
         if (h == -1)
             return -1;
         Audio_AddEntry(id, h, flags);
-        Table4e3ac8_RestartEntryPlayback(h);
+        ((struct ObjUntyped *)(h))->Table4e3ac8_RestartEntryPlayback();
     } else {
         return -1;
     }
@@ -1948,8 +1973,9 @@ AM_FASTCALL int32_t Audio::Audio_StartSoundByIdAndFlags(int32_t id, uint32_t dx,
 }
 
 /* 0x403440 */
-AM_THISCALL uint32_t Audio::Audio_StopEntryAndKillLinkedById_403440(int32_t arg_1)
+uint32_t ObjUntyped::Audio_StopEntryAndKillLinkedById_403440(void)
 {
+    int32_t arg_1 = (int32_t)this;
     struct AudioEntry *record;
     uint32_t resource = UINT32_MAX;
     uint32_t result = 0;
@@ -1958,7 +1984,7 @@ AM_THISCALL uint32_t Audio::Audio_StopEntryAndKillLinkedById_403440(int32_t arg_
 
     if (arg_1 != -1) {
         for (;;) {
-            result = Audio_FindEntryById((uint32_t)arg_1);
+            result = ((struct ObjUntyped *)((uint32_t)arg_1))->Audio_FindEntryById();
             record = (struct AudioEntry *)(uintptr_t)result;
             if (result == UINT32_MAX || record->field_0x004 == -1)
                 break;
@@ -1968,12 +1994,12 @@ AM_THISCALL uint32_t Audio::Audio_StopEntryAndKillLinkedById_403440(int32_t arg_
                 break;
             }
 
-            Audio_KillEntryTimerChainById(record->field_0x000);
+            ((struct ObjUntyped *)(record->field_0x000))->Audio_KillEntryTimerChainById();
             resource = (uint32_t)record->field_0x004;
             if ((record->field_0x008 & 4U) != 0)
-                Timer_KillEventByIdAndCall402b40(record->field_0x004);
+                ((struct ObjUntyped *)(record->field_0x004))->Timer_KillEventByIdAndCall402b40();
             else if ((record->field_0x008 & 8U) != 0)
-                Audio_FreeTimerAndClearEntryById(record->field_0x004);
+                ((struct ObjUntyped *)(record->field_0x004))->Audio_FreeTimerAndClearEntryById();
         }
     }
 
@@ -1981,7 +2007,7 @@ AM_THISCALL uint32_t Audio::Audio_StopEntryAndKillLinkedById_403440(int32_t arg_
 }
 
 /* 0x4034b0 */
-void Audio::Audio_ReleaseAllEntries(void)
+void Audio_ReleaseAllEntries(void)
 {
     uint32_t i;
 
@@ -1990,27 +2016,27 @@ void Audio::Audio_ReleaseAllEntries(void)
         return;
 
     if (g_audioEntryId != 0) {
-        uint32_t result = Table4d8108_FindEntryById(g_audioEntryId);
+        uint32_t result = ((struct ObjUntyped *)(g_audioEntryId))->Table4d8108_FindEntryById();
         if (result != UINT32_MAX) {
             struct AudioEntry *record = (struct AudioEntry *)(uintptr_t)result;
-            Table4e3ac8_ReleaseEntry(record->field_0x004);
-            Table4d8108_ClearEntryById(record->field_0x004);
+            ((struct ObjUntyped *)(record->field_0x004))->Table4e3ac8_ReleaseEntry();
+            ((struct ObjUntyped *)(record->field_0x004))->Table4d8108_ClearEntryById();
         }
     }
     if (g_audioStreamId != 0) {
-        uint32_t result = Table4d8108_FindEntryById(g_audioStreamId);
+        uint32_t result = ((struct ObjUntyped *)(g_audioStreamId))->Table4d8108_FindEntryById();
         if (result != UINT32_MAX) {
             struct AudioEntry *record = (struct AudioEntry *)(uintptr_t)result;
-            Timer_FreeEntryById(record->field_0x004);
-            Table4d8108_ClearEntryById(record->field_0x004);
+            ((struct ObjUntyped *)(record->field_0x004))->Timer_FreeEntryById();
+            ((struct ObjUntyped *)(record->field_0x004))->Table4d8108_ClearEntryById();
         }
     }
     if (g_voiceBufferId != 0) {
-        uint32_t result = Table4d8108_FindEntryById(g_voiceBufferId);
+        uint32_t result = ((struct ObjUntyped *)(g_voiceBufferId))->Table4d8108_FindEntryById();
         if (result != UINT32_MAX) {
             struct AudioEntry *record = (struct AudioEntry *)(uintptr_t)result;
-            Timer_KillEventById(record->field_0x004);
-            Table4d8108_ClearEntryById(record->field_0x004);
+            ((struct ObjUntyped *)(record->field_0x004))->Timer_KillEventById();
+            ((struct ObjUntyped *)(record->field_0x004))->Table4d8108_ClearEntryById();
         }
     }
 
@@ -2024,11 +2050,11 @@ void Audio::Audio_ReleaseAllEntries(void)
         if ((flags & 8) == 0 && (flags & 4) == 0)
             continue;
 
-        Audio_KillEntryTimerChainById(record->field_0x000);
+        ((struct ObjUntyped *)(record->field_0x000))->Audio_KillEntryTimerChainById();
         if ((flags & 4) != 0)
-            Timer_KillEventByIdAndCall402b40(record->field_0x004);
+            ((struct ObjUntyped *)(record->field_0x004))->Timer_KillEventByIdAndCall402b40();
         else if ((flags & 8) != 0)
-            Audio_FreeTimerAndClearEntryById(record->field_0x004);
+            ((struct ObjUntyped *)(record->field_0x004))->Audio_FreeTimerAndClearEntryById();
 
         record->field_0x000 = -1;
         record->field_0x004 = -1;
@@ -2038,7 +2064,7 @@ void Audio::Audio_ReleaseAllEntries(void)
 }
 
 /* 0x4035c0 */
-void Audio::Audio_ReleaseGlobalIdEntries(void)
+void Audio_ReleaseGlobalIdEntries(void)
 {
     AM_TRACE(0x4035c0);
     if (g_audioOpen == 0) {
@@ -2047,37 +2073,37 @@ void Audio::Audio_ReleaseGlobalIdEntries(void)
 
     uint32_t id = g_audioEntryId;
     if (id != 0) {
-        uint32_t raw = Table4d8108_FindEntryById((int32_t)id);
+        uint32_t raw = ((struct ObjUntyped *)((int32_t)id))->Table4d8108_FindEntryById();
         if (raw != 0xffffffffu) {
             struct AudioEntry *rec = (struct AudioEntry *)(uintptr_t)raw;
-            Table4e3ac8_ReleaseEntry(rec->field_0x004);
-            Table4d8108_ClearEntryById(rec->field_0x004);
+            ((struct ObjUntyped *)(rec->field_0x004))->Table4e3ac8_ReleaseEntry();
+            ((struct ObjUntyped *)(rec->field_0x004))->Table4d8108_ClearEntryById();
         }
     }
 
     id = g_audioStreamId;
     if (id != 0) {
-        uint32_t raw = Table4d8108_FindEntryById((int32_t)id);
+        uint32_t raw = ((struct ObjUntyped *)((int32_t)id))->Table4d8108_FindEntryById();
         if (raw != 0xffffffffu) {
             struct AudioEntry *rec = (struct AudioEntry *)(uintptr_t)raw;
-            Timer_FreeEntryById(rec->field_0x004);
-            Table4d8108_ClearEntryById(rec->field_0x004);
+            ((struct ObjUntyped *)(rec->field_0x004))->Timer_FreeEntryById();
+            ((struct ObjUntyped *)(rec->field_0x004))->Table4d8108_ClearEntryById();
         }
     }
 
     id = g_voiceBufferId;
     if (id != 0) {
-        uint32_t raw = Table4d8108_FindEntryById((int32_t)id);
+        uint32_t raw = ((struct ObjUntyped *)((int32_t)id))->Table4d8108_FindEntryById();
         if (raw != 0xffffffffu) {
             struct AudioEntry *rec = (struct AudioEntry *)(uintptr_t)raw;
-            Timer_KillEventById(rec->field_0x004);
-            Table4d8108_ClearEntryById(rec->field_0x004);
+            ((struct ObjUntyped *)(rec->field_0x004))->Timer_KillEventById();
+            ((struct ObjUntyped *)(rec->field_0x004))->Table4d8108_ClearEntryById();
         }
     }
 }
 
 /* 0x403640 */
-void Audio::Audio_ReleaseFlaggedEntryTargets(void)
+void Audio_ReleaseFlaggedEntryTargets(void)
 {
     AM_TRACE(0x403640);
     if (g_audioOpen == 0)
@@ -2085,13 +2111,13 @@ void Audio::Audio_ReleaseFlaggedEntryTargets(void)
     for (uint32_t i = 0; i < g_4e2140; i++) {
         const struct AudioEntry *r = &g_4d8108_table[i];
         if (((uint8_t)r->field_0x008 & 1) == 1)
-            Table4e3ac8_ReleaseFlaggedEntryByKey(r->field_0x004);
+            ((struct ObjUntyped *)(r->field_0x004))->Table4e3ac8_ReleaseFlaggedEntryByKey();
     }
     Table4e3ac8_ReleaseAllFlaggedEntries();
 }
 
 /* 0x403680 */
-void Audio::Audio_ServiceEntriesAndTimerEvents(void)
+void Audio_ServiceEntriesAndTimerEvents(void)
 {
     AM_TRACE(0x403680);
     if (g_audioOpen == 0)
@@ -2100,9 +2126,9 @@ void Audio::Audio_ServiceEntriesAndTimerEvents(void)
         const struct AudioEntry *r = &g_4d8108_table[i];
         uint16_t flags = r->field_0x008;
         if (((uint8_t)flags & 8) == 8) {
-            Audio_ServiceEntryByIdFlags(r->field_0x004);
+            ((struct ObjUntyped *)(r->field_0x004))->Audio_ServiceEntryByIdFlags();
         } else if (((uint8_t)flags & 4) == 4) {
-            Timer_ProcessEvent_46a480(r->field_0x004);
+            ((struct ObjUntyped *)(r->field_0x004))->Timer_ProcessEvent_46a480();
         }
     }
     Audio_ServiceStreamingEntries();
@@ -2110,16 +2136,18 @@ void Audio::Audio_ServiceEntriesAndTimerEvents(void)
 }
 
 /* 0x4036e0 */
-AM_THISCALL uint32_t AudioEntry::Table4d8108_SetCount(uint32_t arg_1)
+uint32_t ObjUntyped::Table4d8108_SetCount(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4036e0);
     g_4e2140 = arg_1;
     return arg_1;
 }
 
 /* 0x4036f0 */
-AM_THISCALL uint32_t SetG4e2118FromEcx_4036f0(uint32_t arg_1)
+uint32_t ObjUntyped::SetG4e2118FromEcx_4036f0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4036f0);
     g_4e2118 = arg_1;
     return 0;
@@ -2133,8 +2161,9 @@ uint32_t Global4e2118_Get_403700(void)
 }
 
 /* 0x403710 */
-AM_THISCALL uint32_t Audio::Audio_CompactEntryTable(uint32_t arg_1)
+uint32_t ObjUntyped::Audio_CompactEntryTable(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x403710);
     int32_t count = (int32_t)g_4e2140;
     int32_t last = count - 1;
@@ -2171,12 +2200,12 @@ AM_THISCALL uint32_t Audio::Audio_CompactEntryTable(uint32_t arg_1)
 }
 
 /* 0x4037c0 */
-uint32_t Audio::Audio_ServiceReleaseCompact_4037c0(void)
+uint32_t Audio_ServiceReleaseCompact_4037c0(void)
 {
     AM_TRACE(0x4037c0);
     Audio_ServiceEntriesAndTimerEvents();
     Audio_ReleaseFlaggedEntryTargets();
-    return Audio_CompactEntryTable(0);
+    return ((struct ObjUntyped *)(0))->Audio_CompactEntryTable();
 }
 
 AM_EXTERN_C_END

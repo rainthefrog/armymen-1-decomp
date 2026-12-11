@@ -14,9 +14,7 @@
 #include "hybrid/089_fileio.h"
 
 /* 0x444030 */
-AM_FASTCALL uint32_t File_ReadChecked(uint32_t arg_1, uint32_t arg_2,
-                                      uint32_t arg_3, uint32_t arg_4,
-                                      uint32_t arg_5, uint32_t arg_6)
+uint32_t AM_FASTCALL File_ReadChecked(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6)
 {
     AM_TRACE(0x444030);
     (void)arg_5;
@@ -28,7 +26,7 @@ AM_FASTCALL uint32_t File_ReadChecked(uint32_t arg_1, uint32_t arg_2,
 }
 
 /* 0x444060 */
-AM_FASTCALL uint16_t fn_444060(const uint8_t *base, uint32_t byte_offset)
+uint16_t AM_FASTCALL fn_444060(const uint8_t *base, uint32_t byte_offset)
 {
     uint16_t result;
 
@@ -38,15 +36,16 @@ AM_FASTCALL uint16_t fn_444060(const uint8_t *base, uint32_t byte_offset)
 }
 
 /* 0x444070 */
-AM_FASTCALL uint32_t fn_444070(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL fn_444070(int32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x444070);
     return *(uint32_t *)((char *)arg_2 + arg_1);
 }
 
 /* 0x444080 */
-AM_THISCALL uint32_t File_ReadWordOrZero(uint32_t arg_1)
+uint32_t ObjUntyped::File_ReadWordOrZero(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x444080);
     uint32_t local_var;
     int result;
@@ -59,8 +58,9 @@ AM_THISCALL uint32_t File_ReadWordOrZero(uint32_t arg_1)
 }
 
 /* 0x4440b0 */
-AM_THISCALL uint32_t File_ReadDwordOrZero(uint32_t this_arg)
+uint32_t ObjUntyped::File_ReadDwordOrZero(void)
 {
+    uint32_t this_arg = (uint32_t)this;
     AM_TRACE(0x4440b0);
     uint32_t local_value = this_arg;
     uint32_t read_count = lib_fread((unsigned int)(&local_value), 4, 1, this_arg);
@@ -69,8 +69,7 @@ AM_THISCALL uint32_t File_ReadDwordOrZero(uint32_t this_arg)
 }
 
 /* 0x4440e0 */
-AM_FASTCALL uint32_t Bitmap_LoadDibResource(void *arg_1,
-                                             struct BitmapInfo256 *arg_2)
+uint32_t AM_FASTCALL Bitmap_LoadDibResource(void *arg_1, struct BitmapInfo256 *arg_2)
 {
     struct BitmapInfo256 *resource;
     uint32_t palette_bytes;
@@ -111,7 +110,7 @@ AM_FASTCALL uint32_t Bitmap_LoadDibResource(void *arg_1,
 }
 
 /* 0x444190 */
-AM_FASTCALL int32_t Bitmap_ReadFromFile(uint32_t file, struct BitmapInfo256 *info)
+int32_t AM_FASTCALL Bitmap_ReadFromFile(uint32_t file, struct BitmapInfo256 *info)
 {
     AM_TRACE(0x444190);
     BITMAPFILEHEADER file_header;
@@ -150,7 +149,7 @@ AM_FASTCALL int32_t Bitmap_ReadFromFile(uint32_t file, struct BitmapInfo256 *inf
 }
 
 /* 0x444290 */
-AM_FASTCALL uint32_t Bitmap_ReadAndConvertDib(uint32_t file, uint32_t output)
+uint32_t AM_FASTCALL Bitmap_ReadAndConvertDib(uint32_t file, uint32_t output)
 {
     AM_TRACE(0x444290);
     struct BitmapInfo256 info;
@@ -164,7 +163,7 @@ AM_FASTCALL uint32_t Bitmap_ReadAndConvertDib(uint32_t file, uint32_t output)
 }
 
 /* 0x4442d0 */
-AM_FASTCALL uint32_t Bitmap_LoadFromFileName(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Bitmap_LoadFromFileName(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x4442d0);
     uint32_t file_handle;
@@ -181,7 +180,7 @@ AM_FASTCALL uint32_t Bitmap_LoadFromFileName(uint32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x444310 */
-AM_FASTCALL int32_t Bitmap_LoadByName(const char *name, struct DibImage *output)
+int32_t AM_FASTCALL Bitmap_LoadByName(const char *name, struct DibImage *output)
 {
     AM_TRACE(0x444310);
     struct BitmapInfo256 info;
@@ -201,9 +200,7 @@ AM_FASTCALL int32_t Bitmap_LoadByName(const char *name, struct DibImage *output)
 }
 
 /* 0x444370 */
-AM_FASTCALL uint32_t Bitmap_TestMaskBit_444370(int32_t arg_1, int32_t arg_2,
-                               int32_t arg_3, int32_t arg_4,
-                               int32_t arg_5)
+uint32_t AM_FASTCALL Bitmap_TestMaskBit_444370(int32_t arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4, int32_t arg_5)
 {
     AM_TRACE(0x444370);
     int32_t sign = arg_2 < 0 ? -1 : 0;
@@ -249,8 +246,9 @@ struct BitmapRuns4443b0 {
 };
 
 /* 0x4443b0 */
-AM_THISCALL uint32_t Bitmap_LoadRunLengthMask(uint32_t filename)
+uint32_t ObjUntyped::Bitmap_LoadRunLengthMask(void)
 {
+    uint32_t filename = (uint32_t)this;
     AM_TRACE(0x4443b0);
     struct BitmapFileHeader4443b0 file_header;
     struct BitmapInfoHeader4443b0 info;
@@ -350,16 +348,16 @@ close_file:
 }
 
 /* 0x444650 */
-AM_FASTCALL uint32_t LoadRunLengthMaskToThis30_444650(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL LoadRunLengthMaskToThis30_444650(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x444650);
-    uint32_t eax = Bitmap_LoadRunLengthMask(arg_2);
+    uint32_t eax = ((struct ObjUntyped *)(arg_2))->Bitmap_LoadRunLengthMask();
     ((struct NetConnection *)arg_1)->field_0x030 = eax;
     return eax;
 }
 
 /* 0x444660 */
-AM_FASTCALL uint32_t Image_ZeroAndLoadRunLengthMask_444660(struct Image *obj, const char *filename, const uint8_t *remap)
+uint32_t AM_FASTCALL Image_ZeroAndLoadRunLengthMask_444660(struct Image *obj, const char *filename, const uint8_t *remap)
 {
     volatile uint32_t *dwords;
     uint32_t i;
@@ -404,8 +402,7 @@ AM_FASTCALL uint32_t Image_ZeroAndLoadRunLengthMask_444660(struct Image *obj, co
 }
 
 /* 0x4446d0 */
-AM_FASTCALL uint32_t Buffer_CopyRowsBottomUp(void *arg_1, int32_t arg_2,
-                              int32_t arg_3, int32_t arg_4)
+uint32_t AM_FASTCALL Buffer_CopyRowsBottomUp(void *arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4)
 {
     uint32_t dst;
     uint32_t src;
@@ -445,9 +442,7 @@ AM_FASTCALL uint32_t Buffer_CopyRowsBottomUp(void *arg_1, int32_t arg_2,
 }
 
 /* 0x444730 */
-AM_FASTCALL int32_t Bitmap_LoadResourceOrFile(char *arg_1,
-                                              struct NetConnection *arg_2,
-                                              uint32_t *arg_3)
+int32_t AM_FASTCALL Bitmap_LoadResourceOrFile(char *arg_1, struct NetConnection *arg_2, uint32_t *arg_3)
 {
     void *resource;
     uint32_t bitmap;
@@ -480,7 +475,7 @@ AM_FASTCALL int32_t Bitmap_LoadResourceOrFile(char *arg_1,
 }
 
 /* 0x4447b0 */
-AM_FASTCALL uint32_t Sprite_LoadBitmap(struct Image *obj, uint32_t name)
+uint32_t AM_FASTCALL Sprite_LoadBitmap(struct Image *obj, uint32_t name)
 {
     uint32_t size;
     uint32_t dims[3];
@@ -504,7 +499,7 @@ AM_FASTCALL uint32_t Sprite_LoadBitmap(struct Image *obj, uint32_t name)
 }
 
 /* 0x444820 */
-AM_FASTCALL uint32_t File_ReadFirst16Bytes(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL File_ReadFirst16Bytes(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x444820);
     uint32_t result;
@@ -526,7 +521,7 @@ AM_FASTCALL uint32_t File_ReadFirst16Bytes(uint32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x444870 */
-AM_FASTCALL void Obj_StoreFirst16BytesOfFile(struct Image *obj, const char *filename)
+void AM_FASTCALL Obj_StoreFirst16BytesOfFile(struct Image *obj, const char *filename)
 {
     AM_TRACE(0x444870);
     uint8_t buf[0x10];
@@ -559,7 +554,7 @@ struct Image4448c0Narrow {
 };
 
 /* 0x4448c0 */
-AM_FASTCALL uint32_t File_ReadBlockTranslateRunBytes(uint32_t stream, uint32_t size, uint32_t mode)
+uint32_t AM_FASTCALL File_ReadBlockTranslateRunBytes(uint32_t stream, uint32_t size, uint32_t mode)
 {
     AM_TRACE(0x4448c0);
 
@@ -604,8 +599,9 @@ AM_FASTCALL uint32_t File_ReadBlockTranslateRunBytes(uint32_t stream, uint32_t s
 }
 
 /* 0x444a30 */
-AM_THISCALL uint32_t LoadObjects(uint32_t arg_1)
+uint32_t ObjUntyped::LoadObjects(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x444a30);
     int32_t stats[5];
     int32_t origin_dx = 0, origin_dy = 0;
@@ -613,7 +609,7 @@ AM_THISCALL uint32_t LoadObjects(uint32_t arg_1)
 
     g_objectAnimationGroupCount = 0;
     if (g_4bcd04 != 0)
-        LoadObjectsDat((uint32_t)g_obj_4e2f59);
+        ((struct ObjUntyped *)((uint32_t)g_obj_4e2f59))->LoadObjectsDat();
     if (g_4e30e8_count <= 0)
         return (uint32_t)g_4e30e8_count;
 
@@ -701,8 +697,7 @@ AM_THISCALL uint32_t LoadObjects(uint32_t arg_1)
 }
 
 /* 0x444db0 */
-AM_FASTCALL uint32_t LoadObjects_Objects(uint32_t index, struct ObjectAnimation *entry, uint32_t number,
-                                         int32_t type, uint32_t dir, int32_t *stats)
+uint32_t AM_FASTCALL LoadObjects_Objects(uint32_t index, struct ObjectAnimation *entry, uint32_t number, int32_t type, uint32_t dir, int32_t *stats)
 {
     AM_TRACE(0x444db0);
     int32_t count;
@@ -725,7 +720,7 @@ AM_FASTCALL uint32_t LoadObjects_Objects(uint32_t index, struct ObjectAnimation 
     stats[4] = 0;
 
     lib_sprintf(path, s_4bcd44, dir, ((const char *const *)a_4c40f0)[type]);
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)path);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)path))->DriveManager_ChdirDotThenPath();
     lib_sprintf(pattern, s_4bcd34, number);
     find = imp_FindFirstFileA(pattern, &data);
     if (find == INVALID_HANDLE_VALUE)
@@ -787,8 +782,9 @@ AM_FASTCALL uint32_t LoadObjects_Objects(uint32_t index, struct ObjectAnimation 
 }
 
 /* 0x4450c0 */
-AM_THISCALL uint32_t File_Exists(char * arg_1)
+uint32_t ObjUntyped::File_Exists(void)
 {
+    char * arg_1 = (char *)this;
     AM_TRACE(0x4450c0);
     struct {
         uint8_t unknown_0x000[0x140];
@@ -806,8 +802,9 @@ AM_THISCALL uint32_t File_Exists(char * arg_1)
 }
 
 /* 0x4450f0 */
-AM_THISCALL uint32_t LoadObjectsDat(uint32_t this_arg)
+uint32_t ObjUntyped::LoadObjectsDat(void)
 {
+    uint32_t this_arg = (uint32_t)this;
     AM_TRACE(0x4450f0);
 
     uint32_t magic;
@@ -822,7 +819,7 @@ AM_THISCALL uint32_t LoadObjectsDat(uint32_t this_arg)
         ObjectsDat_Release();
     }
 
-    DriveManager_ChdirDotThenPath((int32_t)this_arg);
+    ((struct ObjUntyped *)((int32_t)this_arg))->DriveManager_ChdirDotThenPath();
 
     file_handle = lib_fopen((uint32_t)(uintptr_t)s_4bcd60, (uint32_t)(uintptr_t)a_4abaf8);
     g_objectsDatHandle = file_handle;
@@ -878,7 +875,7 @@ uint32_t ObjectsDat_Release(void)
                 struct ObjectsDatSlot *entries = (struct ObjectsDatSlot *)(uintptr_t)g_objectsDatSlots;
                 struct Image *obj = entries[i].field_0x00c;
                 if (obj != NULL) {
-                    Image_Release(obj);
+                    ((struct Image *)(obj))->Image_Release();
                     entries = (struct ObjectsDatSlot *)(uintptr_t)g_objectsDatSlots;
                     lib_free(entries[i].field_0x00c);
                 }
@@ -897,7 +894,7 @@ uint32_t ObjectsDat_Release(void)
 }
 
 /* 0x4452a0 */
-AM_FASTCALL int32_t Objects_MakeKey(int32_t arg_1, int32_t arg_2, int32_t arg_3)
+int32_t AM_FASTCALL Objects_MakeKey(int32_t arg_1, int32_t arg_2, int32_t arg_3)
 {
     AM_TRACE(0x4452a0);
     int32_t eax = arg_1;
@@ -909,8 +906,9 @@ AM_FASTCALL int32_t Objects_MakeKey(int32_t arg_1, int32_t arg_2, int32_t arg_3)
 }
 
 /* 0x4452c0 */
-AM_THISCALL int32_t Objects_FindIndexByKey(int32_t key)
+int32_t ObjUntyped::Objects_FindIndexByKey(void)
 {
+    int32_t key = (int32_t)this;
     AM_TRACE(0x4452c0);
 
     uint32_t count = g_objectsCount;
@@ -939,7 +937,7 @@ AM_THISCALL int32_t Objects_FindIndexByKey(int32_t key)
 }
 
 /* 0x445300 */
-AM_FASTCALL IDirectDrawSurface *DDraw_LoadSurfaceFromFile(void *file, uint32_t size, int32_t width, int32_t height)
+struct IDirectDrawSurface * AM_FASTCALL DDraw_LoadSurfaceFromFile(void *file, uint32_t size, int32_t width, int32_t height)
 {
     uint8_t *buf;
     DDSURFACEDESC ddsd;
@@ -1016,8 +1014,9 @@ AM_FASTCALL IDirectDrawSurface *DDraw_LoadSurfaceFromFile(void *file, uint32_t s
 }
 
 /* 0x4454c0 */
-AM_THISCALL struct Image *Objects_LoadEntry(int32_t index)
+struct Image * ObjUntyped::Objects_LoadEntry(void)
 {
+    int32_t index = (int32_t)this;
     struct Image *obj;
     uint32_t value;
     uint32_t extent;
@@ -1119,7 +1118,7 @@ fail:
 }
 
 /* 0x445790 */
-AM_FASTCALL struct Image *Objects_AcquireByKey(int32_t arg_1, int32_t arg_2, int32_t arg_3)
+struct Image * AM_FASTCALL Objects_AcquireByKey(int32_t arg_1, int32_t arg_2, int32_t arg_3)
 {
     AM_TRACE(0x445790);
 
@@ -1128,7 +1127,7 @@ AM_FASTCALL struct Image *Objects_AcquireByKey(int32_t arg_1, int32_t arg_2, int
     }
 
     int32_t key = Objects_MakeKey(arg_1, arg_2, arg_3);
-    int32_t index = Objects_FindIndexByKey(key);
+    int32_t index = ((struct ObjUntyped *)(key))->Objects_FindIndexByKey();
     if (index < 0) {
         return NULL;
     }
@@ -1140,7 +1139,7 @@ AM_FASTCALL struct Image *Objects_AcquireByKey(int32_t arg_1, int32_t arg_2, int
         return entries[index].field_0x00c;
     }
 
-    if (Objects_LoadEntry(index) == NULL) {
+    if (((struct ObjUntyped *)(index))->Objects_LoadEntry() == NULL) {
         return NULL;
     }
 
@@ -1149,8 +1148,9 @@ AM_FASTCALL struct Image *Objects_AcquireByKey(int32_t arg_1, int32_t arg_2, int
 }
 
 /* 0x445800 */
-AM_THISCALL void ObjSlots_DecrementRef(struct Image *obj)
+void Image::ObjSlots_DecrementRef(void)
 {
+    struct Image * obj = this;
     int32_t index;
     uint32_t slot;
 
@@ -1167,7 +1167,7 @@ AM_THISCALL void ObjSlots_DecrementRef(struct Image *obj)
 #define ENTRY (((struct ObjectsDatSlot *)(uintptr_t)g_objectsDatSlots)[slot])
     ENTRY.field_0x008 = (int32_t)((uint32_t)ENTRY.field_0x008 - 1U);
     if (ENTRY.field_0x008 <= 0) {
-        Image_Release(ENTRY.field_0x00c);
+        ((struct Image *)(ENTRY.field_0x00c))->Image_Release();
         lib_free(ENTRY.field_0x00c);
         ENTRY.field_0x00c = NULL;
     }

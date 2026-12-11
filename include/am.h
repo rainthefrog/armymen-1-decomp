@@ -42,4 +42,16 @@ void am_trace(uint32_t orig_addr);
 #define AM_TRACE(addr) ((void)0)
 #endif
 
+#if defined(_MSC_VER)
+#define CINTERFACE
+#include <windows.h>
+#include <math.h>
+#include <malloc.h>
+#include <mmsystem.h>
+#include <ddraw.h>
+#include <dsound.h>
+#include <dinput.h>
+#include "vc5_decls.h"
+#endif
+
 #endif

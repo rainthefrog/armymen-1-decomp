@@ -22,8 +22,9 @@ int32_t Counter4be610_Next(void)
 }
 
 /* 0x44ea90 */
-AM_THISCALL uint32_t TimedEventList699268_InsertSorted(int32_t slot_idx)
+uint32_t ObjUntyped::TimedEventList699268_InsertSorted(void)
 {
+    int32_t slot_idx = (int32_t)this;
     AM_TRACE(0x44ea90);
     uint32_t cur = g_699a38;
     uint32_t *prev_link = &g_699a38;
@@ -46,7 +47,7 @@ AM_THISCALL uint32_t TimedEventList699268_InsertSorted(int32_t slot_idx)
 }
 
 /* 0x44eae0 */
-AM_FASTCALL int32_t TimedEventList699268_Schedule(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5)
+int32_t AM_FASTCALL TimedEventList699268_Schedule(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5)
 {
     AM_TRACE(0x44eae0);
     uint32_t slot = g_699a88;
@@ -84,7 +85,7 @@ AM_FASTCALL int32_t TimedEventList699268_Schedule(int32_t arg1, int32_t arg2, in
     g_699268_slots[slot].remaining_count = (int32_t)count;
     g_699268_slots[slot].dispatch_arg = handle;
     g_699a88 = g_699268_slots[slot].next_slot;
-    TimedEventList699268_InsertSorted(slot);
+    ((struct ObjUntyped *)(slot))->TimedEventList699268_InsertSorted();
     return handle;
 }
 
@@ -99,9 +100,9 @@ uint32_t g_699a3c_Get(void)
 void TimedEventList699268_Update(void)
 {
     AM_TRACE(0x44ebc0);
-    if (Game_GetFlags(g_game) != 0)
+    if (((struct Game *)(g_game))->Game_GetFlags() != 0)
         return;
-    if (GameState_GetSubState(g_game) != 1)
+    if (((struct Game *)(g_game))->GameState_GetSubState() != 1)
         return;
     g_699a8c += g_game->frame_delta_ms;
     if ((int32_t)g_699a8c <= 100)
@@ -122,7 +123,7 @@ void TimedEventList699268_Update(void)
             if (slot->remaining_count > 1)
                 slot->remaining_count--;
             slot->start_tick += slot->stride_ticks;
-            TimedEventList699268_InsertSorted((int32_t)idx);
+            ((struct ObjUntyped *)((int32_t)idx))->TimedEventList699268_InsertSorted();
         }
         idx = g_699a38;
     }
@@ -164,7 +165,7 @@ uint32_t Table699278_InitSequentialIds(void)
 }
 
 /* 0x44ed40 */
-AM_FASTCALL uint32_t Net_SendMsgType0x1b(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
+uint32_t AM_FASTCALL Net_SendMsgType0x1b(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
     AM_TRACE(0x44ed40);
 
@@ -184,7 +185,7 @@ AM_FASTCALL uint32_t Net_SendMsgType0x1b(uint32_t arg_1, uint32_t arg_2, uint32_
     ((uint8_t *)&msg)[29] = (uint8_t)arg_1;
     ((int32_t *)&msg)[3] = v_ret;
 
-    Net_AppendMsgToSendBuffer(&msg);
+    ((struct Msg425330 *)(&msg))->Net_AppendMsgToSendBuffer();
 
     return arg_4;
 }
@@ -218,7 +219,7 @@ uint32_t fn_44eda0(void)
 }
 
 /* 0x44ede0 */
-AM_FASTCALL void Event_Bucket_AddEntry_44ede0(int32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4)
+void AM_FASTCALL Event_Bucket_AddEntry_44ede0(int32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
     struct Node44ede0Bucket **heads = (struct Node44ede0Bucket **)a_699a40;
     struct Node44ede0Bucket *bucket;
@@ -247,8 +248,7 @@ AM_FASTCALL void Event_Bucket_AddEntry_44ede0(int32_t arg_1, int32_t arg_2, uint
 }
 
 /* 0x44ee70 */
-AM_FASTCALL void Event_InvokeRegisteredCallbacks(int32_t category, int32_t id, uint32_t arg3,
-                          uint32_t arg4, int32_t skip)
+void AM_FASTCALL Event_InvokeRegisteredCallbacks(int32_t category, int32_t id, uint32_t arg3, uint32_t arg4, int32_t skip)
 {
     AM_TRACE(0x44ee70);
     char description[256];
@@ -271,24 +271,25 @@ AM_FASTCALL void Event_InvokeRegisteredCallbacks(int32_t category, int32_t id, u
 }
 
 /* 0x44ef30 */
-AM_THISCALL uint32_t Event_InvokeCallbacksForRecord(struct NetConnection *this)
+uint32_t NetConnection::Event_InvokeCallbacksForRecord(void)
 {
+    struct NetConnection * self_ = this;
     AM_TRACE(0x44ef30);
     char description[256];
     uint32_t remapped;
 
     if (g_4fe148 != 0)
-        Event_FormatDescription((int32_t)(int8_t)this->field_0x008,
-                                this->field_0x00c, description);
+        Event_FormatDescription((int32_t)(int8_t)self_->field_0x008,
+                                self_->field_0x00c, description);
 
-    remapped = Obj4b4188_RemapIdPlayerBitsViaGetValue((uint32_t)this->field_0x010);
-    Event_InvokeRegisteredCallbacks((int32_t)(int8_t)this->field_0x008, this->field_0x00c,
-              remapped, (uint32_t)this->field_0x014, 1);
+    remapped = Obj4b4188_RemapIdPlayerBitsViaGetValue((uint32_t)self_->field_0x010);
+    Event_InvokeRegisteredCallbacks((int32_t)(int8_t)self_->field_0x008, self_->field_0x00c,
+              remapped, (uint32_t)self_->field_0x014, 1);
     return 0;
 }
 
 /* 0x44ef80 */
-AM_STDCALL uint32_t List699a90_RemoveNodeAndFree(uint32_t arg_1, struct EventListNode *node)
+uint32_t AM_STDCALL List699a90_RemoveNodeAndFree(uint32_t arg_1, struct EventListNode *node)
 {
     AM_TRACE(0x44ef80);
     struct EventListNode *prev;
@@ -316,8 +317,7 @@ AM_STDCALL uint32_t List699a90_RemoveNodeAndFree(uint32_t arg_1, struct EventLis
 }
 
 /* 0x44efe0 */
-AM_FASTCALL uint32_t Event_AddToList_44efe0(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3,
-                                           uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_FASTCALL Event_AddToList_44efe0(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
     AM_TRACE(0x44efe0);
     uint8_t desc[256];
@@ -348,7 +348,7 @@ AM_FASTCALL uint32_t Event_AddToList_44efe0(uint32_t arg_1, uint32_t arg_2, uint
 }
 
 /* 0x44f080 */
-AM_FASTCALL uint32_t Event_DispatchOrQueue(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, int32_t arg_4, uint32_t arg_5)
+uint32_t AM_FASTCALL Event_DispatchOrQueue(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, int32_t arg_4, uint32_t arg_5)
 {
     AM_TRACE(0x44f080);
     uint8_t al;
@@ -380,7 +380,7 @@ L_ret:
 }
 
 /* 0x44f0e0 */
-AM_STDCALL uint32_t TimedEventList699268_ScheduleWithCounter4be614(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL TimedEventList699268_ScheduleWithCounter4be614(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x44f0e0);
     uint32_t counter = g_4be614;
@@ -470,7 +470,7 @@ uint32_t Obj699ad0_ResetGlobalsInitFont(void)
     g_treeViewInsertAfter = 0xffff0001;
     {
         void *hDC = imp_GetDC((void *)(g_mainFrameWnd));
-        InitFont(hDC);
+        ((struct ObjUntyped *)(hDC))->InitFont();
         imp_ReleaseDC((void *)(g_mainFrameWnd), hDC);
     }
     return 0;

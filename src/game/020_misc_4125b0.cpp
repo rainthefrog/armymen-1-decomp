@@ -35,18 +35,19 @@ uint32_t fn_4125e0(void)
 }
 
 /* 0x4125f0 */
-AM_THISCALL void Obj_SetHalfExtentsFromSize(struct ObjE4 *this)
+void ObjE4::Obj_SetHalfExtentsFromSize(void)
 {
+    struct ObjE4 * self_ = this;
     AM_TRACE(0x4125f0);
 
-    if (this != NULL) {
-        int32_t val_20 = this->field_0x020;
-        int32_t val_24 = this->field_0x024;
+    if (self_ != NULL) {
+        int32_t val_20 = self_->field_0x020;
+        int32_t val_24 = self_->field_0x024;
 
         int32_t half_20 = (val_20 - (val_20 >> 31)) >> 1;
         int32_t half_24 = (val_24 - (val_24 >> 31)) >> 1;
 
-        uint32_t *p = (uint32_t *)&this->bottom;
+        uint32_t *p = (uint32_t *)&self_->bottom;
         uint32_t tmp = *p;
         tmp = (tmp & 0xFFFF0000) | ((uint16_t)half_20);
         tmp = (tmp & 0x0000FFFF) | (((uint16_t)half_24) << 16);

@@ -32,8 +32,8 @@ void Map_BuildCellPositionTable_40db10(void)
             for (i = 0; i < 8; i++) {
                 if (mask & (1 << i)) {
                     struct Rec4e36a0 *e = &g_4e36a0_entries[i];
-                    if (Map_IsCellAtLeast0fOrVehicleBlocked((int16_t)(e->y >> 4) * (int32_t)g_4e368c
-                                  + (int16_t)(e->x >> 4)) != 0) {
+                    if (((struct ObjUntyped *)((int16_t)(e->y >> 4) * (int32_t)g_4e368c
+                                  + (int16_t)(e->x >> 4)))->Map_IsCellAtLeast0fOrVehicleBlocked() != 0) {
                         e->x = (int16_t)((cell % g_4e368c) << 4);
                         e->y = (int16_t)((cell / g_4e368c) << 4);
                     }
@@ -47,8 +47,8 @@ void Map_BuildCellPositionTable_40db10(void)
             int32_t n = ((const uint8_t *)g_4e3550)[cell];
             if (n >= 8) {
                 struct Rec4e36a0 *e = &g_4e36a0_entries[n];
-                if (Map_IsCellAtLeast0fOrVehicleBlocked((int16_t)(e->y >> 4) * (int32_t)g_4e368c
-                              + (int16_t)(e->x >> 4)) != 0) {
+                if (((struct ObjUntyped *)((int16_t)(e->y >> 4) * (int32_t)g_4e368c
+                              + (int16_t)(e->x >> 4)))->Map_IsCellAtLeast0fOrVehicleBlocked() != 0) {
                     e->x = (int16_t)((cell % g_4e368c) << 4);
                     e->y = (int16_t)((cell / g_4e368c) << 4);
                 }
@@ -58,7 +58,7 @@ void Map_BuildCellPositionTable_40db10(void)
 }
 
 /* 0x40dc90 */
-AM_FASTCALL int32_t MapPadPosition_Read_40dc90(int32_t arg_1, void * arg_2)
+int32_t AM_FASTCALL MapPadPosition_Read_40dc90(int32_t arg_1, void *arg_2)
 {
     AM_TRACE(0x40dc90);
 

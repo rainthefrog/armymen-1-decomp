@@ -37,8 +37,9 @@ struct ByteTable {
 };
 
 /* 0x403880 */
-AM_THISCALL void *CreateSystemPalette(int32_t palette_bytes)
+void * ObjUntyped::CreateSystemPalette(void)
 {
+    int32_t palette_bytes = (int32_t)this;
     struct PaletteSourceEntry *src;
     LOGPALETTE *palette;
     struct ByteTable *table1;
@@ -92,7 +93,7 @@ AM_THISCALL void *CreateSystemPalette(int32_t palette_bytes)
 }
 
 /* 0x403970 */
-AM_FASTCALL uint32_t Bitmap_LoadData(char *arg_1, struct BitmapInfo256 *arg_2)
+uint32_t AM_FASTCALL Bitmap_LoadData(char *arg_1, struct BitmapInfo256 *arg_2)
 {
     AM_TRACE(0x403970);
     uint32_t hResInfo;
@@ -163,8 +164,9 @@ uint32_t DDraw_SetPrimaryPalette(void)
 }
 
 /* 0x403ae0 */
-AM_THISCALL uint32_t Palette_SetCurrent(struct GdiObjectPair *pair)
+uint32_t GdiObjectPair::Palette_SetCurrent(void)
 {
+    struct GdiObjectPair * pair = this;
     AM_TRACE(0x403ae0);
 
     g_gdiPalette = (uint32_t)pair->hpalette;
@@ -173,8 +175,9 @@ AM_THISCALL uint32_t Palette_SetCurrent(struct GdiObjectPair *pair)
 }
 
 /* 0x403b00 */
-AM_THISCALL void GdiObjectPair_Release(struct GdiObjectPair *pair)
+void GdiObjectPair::GdiObjectPair_Release(void)
 {
+    struct GdiObjectPair * pair = this;
     IDirectDrawPalette *ddpalette;
     HPALETTE hpalette;
 
@@ -210,7 +213,7 @@ static double clamp255(double v)
 }
 
 /* 0x403b30 */
-AM_FASTCALL uint32_t InitSystemPalette(char *name, struct GdiObjectPair *out)
+uint32_t AM_FASTCALL InitSystemPalette(char *name, struct GdiObjectPair *out)
 {
     struct BitmapInfo256 bmi;
     struct IDirectDrawPalette *ddpal = NULL;
@@ -220,7 +223,7 @@ AM_FASTCALL uint32_t InitSystemPalette(char *name, struct GdiObjectPair *out)
     int i, k;
 
     AM_TRACE(0x403b30);
-    if (CMainFrame_407eb0((int32_t)(uintptr_t)g_main_wnd) != 8)
+    if (((struct ObjUntyped *)((int32_t)(uintptr_t)g_main_wnd))->CMainFrame_407eb0() != 8)
         return 1;
     DDraw_ClearBuffers();
     g_4e2448_shades[0] = (uint8_t *)((uintptr_t)a_4e299b & ~(uintptr_t)3);
@@ -229,8 +232,8 @@ AM_FASTCALL uint32_t InitSystemPalette(char *name, struct GdiObjectPair *out)
     if (Bitmap_LoadData(name, &bmi) == 0)
         return 0;
     platform_palette_zero_unloaded(&bmi);
-    GdiObjectPair_Release(out);
-    hpal = (HPALETTE)CreateSystemPalette((int32_t)(uintptr_t)bmi.palette);
+    ((struct GdiObjectPair *)(out))->GdiObjectPair_Release();
+    hpal = (HPALETTE)((struct ObjUntyped *)((int32_t)(uintptr_t)bmi.palette))->CreateSystemPalette();
     if (hpal != NULL) {
         IDirectDraw_CreatePalette(g_4e2e40_ddraw, DDPCAPS_8BIT, (LPPALETTEENTRY)a_4ab2b4,
                                   (LPDIRECTDRAWPALETTE *)&ddpal, NULL);
@@ -267,13 +270,14 @@ AM_FASTCALL uint32_t InitSystemPalette(char *name, struct GdiObjectPair *out)
 }
 
 /* 0x403eb0 */
-AM_THISCALL uint32_t Palette_LoadFinal(uint32_t arg_1)
+uint32_t ObjUntyped::Palette_LoadFinal(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x403eb0);
 
     char name[64];
 
-    DriveManager_ChdirDotThenPath(0);
+    ((struct ObjUntyped *)(0))->DriveManager_ChdirDotThenPath();
     lib_sprintf(name, s_4abafc, (const char *)arg_1);
     return InitSystemPalette(name, (struct GdiObjectPair *)&g_main_wnd->sub_0x0f0);
 }
@@ -285,13 +289,13 @@ uint32_t Palette_LoadFinalUnlessMainFrameFlagSet(void)
     uint32_t eax = g_4d80fc;
     int32_t edx = g_main_wnd->vtable;
     if (edx == 0) {
-        return Palette_LoadFinal(0);
+        return ((struct ObjUntyped *)(0))->Palette_LoadFinal();
     }
     return 0;
 }
 
 /* 0x403f10 */
-AM_FASTCALL uint32_t Table696f00_ScatterReadFile256(uint32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL Table696f00_ScatterReadFile256(uint32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x403f10);
     uint32_t file_handle;

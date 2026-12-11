@@ -12,21 +12,21 @@
 #include "hybrid/025_misc_415a20.h"
 
 /* 0x415a20 */
-AM_FASTCALL uint32_t Obj416430_UpdateAngle_415a20(struct Vehicle *obj, uint32_t count)
+uint32_t AM_FASTCALL Obj416430_UpdateAngle_415a20(struct Vehicle *obj, uint32_t count)
 {
     AM_TRACE(0x415a20);
     int32_t scaled = (int32_t)(((uint32_t)g_game->frame_delta_ms * count) << 3);
     int32_t converted = (int32_t)((double)scaled * *(const double *)0x4a08d0);
 
     int32_t angle = (int32_t)obj->turret_facing_angle - converted;
-    uint32_t wrapped = (uint32_t)Math_Mod256_414160(angle);
+    uint32_t wrapped = (uint32_t)((struct ObjUntyped *)(angle))->Math_Mod256_414160();
     obj->turret_facing_angle = (int16_t)wrapped;
     ObjE4_SetFieldA0_4146c0(obj->sprite + 1, (int32_t)wrapped);
     return wrapped;
 }
 
 /* 0x415a80 */
-AM_FASTCALL uint32_t Obj_AdjustFieldBcByCodeAfter0x3cTicks_415a80(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Obj_AdjustFieldBcByCodeAfter0x3cTicks_415a80(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x415a80);
     struct Vehicle *obj = (struct Vehicle *)(uintptr_t)arg_1;
@@ -55,85 +55,85 @@ AM_FASTCALL uint32_t Obj_AdjustFieldBcByCodeAfter0x3cTicks_415a80(int32_t arg_1,
 }
 
 /* 0x415af0 */
-AM_FASTCALL void Obj_RampSpeedWordB8TowardTarget(struct Vehicle *this, int32_t request)
+void AM_FASTCALL Obj_RampSpeedWordB8TowardTarget(struct Vehicle *self_, int32_t request)
 {
     AM_TRACE(0x415af0);
     int32_t target;
     uint32_t step;
 
     if (request >= 0) {
-        target = (int32_t)((uint32_t)(int32_t)this->forward_speed_limit * (uint32_t)request) / 1000;
+        target = (int32_t)((uint32_t)(int32_t)self_->forward_speed_limit * (uint32_t)request) / 1000;
     } else {
-        target = (int32_t)((uint32_t)(int32_t)this->reverse_speed_limit * (uint32_t)request) / -1000;
+        target = (int32_t)((uint32_t)(int32_t)self_->reverse_speed_limit * (uint32_t)request) / -1000;
     }
     if (g_controlInputBits & 0x100) {
         target >>= 1;
     }
 
     if (target > 0) {
-        if (this->requested_speed < 0) {
-            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)this->deceleration_divisor;
-            this->requested_speed += (int16_t)step;
-            if (this->requested_speed > 0) {
-                this->requested_speed = 0;
+        if (self_->requested_speed < 0) {
+            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)self_->deceleration_divisor;
+            self_->requested_speed += (int16_t)step;
+            if (self_->requested_speed > 0) {
+                self_->requested_speed = 0;
             }
-        } else if (this->requested_speed < target) {
-            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)this->acceleration_divisor;
-            this->requested_speed += (int16_t)step;
-        } else if (this->requested_speed > target) {
-            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)this->deceleration_divisor;
-            this->requested_speed -= (int16_t)step;
-            if (this->requested_speed < target) {
-                this->requested_speed = (int16_t)target;
+        } else if (self_->requested_speed < target) {
+            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)self_->acceleration_divisor;
+            self_->requested_speed += (int16_t)step;
+        } else if (self_->requested_speed > target) {
+            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)self_->deceleration_divisor;
+            self_->requested_speed -= (int16_t)step;
+            if (self_->requested_speed < target) {
+                self_->requested_speed = (int16_t)target;
             }
             return;
         } else {
             return;
         }
-        if (this->requested_speed > target) {
-            this->requested_speed = (int16_t)target;
+        if (self_->requested_speed > target) {
+            self_->requested_speed = (int16_t)target;
         }
     } else if (target < 0) {
-        if (this->requested_speed > 0) {
-            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)this->deceleration_divisor;
-            this->requested_speed -= (int16_t)step;
-            if (this->requested_speed < 0) {
-                this->requested_speed = 0;
+        if (self_->requested_speed > 0) {
+            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)self_->deceleration_divisor;
+            self_->requested_speed -= (int16_t)step;
+            if (self_->requested_speed < 0) {
+                self_->requested_speed = 0;
             }
-        } else if (this->requested_speed > target) {
-            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)this->mode_divisor;
-            this->requested_speed -= (int16_t)step;
-        } else if (this->requested_speed < target) {
-            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)this->deceleration_divisor;
-            this->requested_speed += (int16_t)step;
-            if (this->requested_speed > target) {
-                this->requested_speed = (int16_t)target;
+        } else if (self_->requested_speed > target) {
+            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)self_->mode_divisor;
+            self_->requested_speed -= (int16_t)step;
+        } else if (self_->requested_speed < target) {
+            step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)self_->deceleration_divisor;
+            self_->requested_speed += (int16_t)step;
+            if (self_->requested_speed > target) {
+                self_->requested_speed = (int16_t)target;
             }
             return;
         } else {
             return;
         }
-        if (this->requested_speed < target) {
-            this->requested_speed = (int16_t)target;
+        if (self_->requested_speed < target) {
+            self_->requested_speed = (int16_t)target;
         }
     } else {
-        step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)this->deceleration_divisor;
-        if (this->requested_speed > 0) {
-            this->requested_speed -= (int16_t)step;
-            if (this->requested_speed < 0) {
-                this->requested_speed = 0;
+        step = ((uint32_t)g_game->frame_delta_ms << 4) / (uint32_t)self_->deceleration_divisor;
+        if (self_->requested_speed > 0) {
+            self_->requested_speed -= (int16_t)step;
+            if (self_->requested_speed < 0) {
+                self_->requested_speed = 0;
             }
-        } else if (this->requested_speed < 0) {
-            this->requested_speed += (int16_t)step;
-            if (this->requested_speed > 0) {
-                this->requested_speed = 0;
+        } else if (self_->requested_speed < 0) {
+            self_->requested_speed += (int16_t)step;
+            if (self_->requested_speed > 0) {
+                self_->requested_speed = 0;
             }
         }
     }
 }
 
 /* 0x415cb0 */
-AM_FASTCALL uint32_t Obj_UpdateSpeedWordB8ByMode(struct Vehicle *self, int32_t mode)
+uint32_t AM_FASTCALL Obj_UpdateSpeedWordB8ByMode(struct Vehicle *self, int32_t mode)
 {
     AM_TRACE(0x415cb0);
 

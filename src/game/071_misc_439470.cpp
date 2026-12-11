@@ -12,8 +12,9 @@
 #include "hybrid/071_misc_439470.h"
 
 /* 0x439470 */
-AM_THISCALL uint32_t Obj691960_ClearEntriesForArmy(int32_t arg_1)
+uint32_t ObjUntyped::Obj691960_ClearEntriesForArmy(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x439470);
     struct MapView *collection = g_obj_691960;
     if (collection == NULL)
@@ -37,8 +38,9 @@ AM_THISCALL uint32_t Obj691960_ClearEntriesForArmy(int32_t arg_1)
 }
 
 /* 0x4394e0 */
-AM_THISCALL uint32_t Obj691960_AddEntryIfAbsent(void * arg_1)
+uint32_t ObjUntyped::Obj691960_AddEntryIfAbsent(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x4394e0);
     struct ObjHead *object = (struct ObjHead *)arg_1;
     int32_t kind = ((int32_t)object->field_0x000 >> 22) & 0xf;

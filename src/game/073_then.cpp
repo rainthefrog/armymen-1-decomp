@@ -10,7 +10,7 @@
 #include "hybrid/073_then.h"
 
 /* 0x4396e0 */
-AM_FASTCALL uint32_t Obj_CallObjE4SetFieldA0ThenStoreField0C_4396e0(uint32_t value, struct ArmyItem *item)
+uint32_t AM_FASTCALL Obj_CallObjE4SetFieldA0ThenStoreField0C_4396e0(uint32_t value, struct ArmyItem *item)
 {
     AM_TRACE(0x4396e0);
     struct ObjE4 *obj = (struct ObjE4 *)(uintptr_t)item->obj_e4_ptr;
@@ -22,7 +22,7 @@ AM_FASTCALL uint32_t Obj_CallObjE4SetFieldA0ThenStoreField0C_4396e0(uint32_t val
 }
 
 /* 0x439700 */
-AM_FASTCALL uint32_t Obj_RateLimitedTargetCheck_439700(struct Trooper *obj, struct Obj4490d0 *target)
+uint32_t AM_FASTCALL Obj_RateLimitedTargetCheck_439700(struct Trooper *obj, struct Obj4490d0 *target)
 {
     struct Weapon *record;
     uint32_t now;
@@ -70,8 +70,9 @@ AM_FASTCALL uint32_t Obj_RateLimitedTargetCheck_439700(struct Trooper *obj, stru
 }
 
 /* 0x439800 */
-AM_THISCALL void Obj_CollectHitsAndVisitSurroundingCells_439800(struct ActionState *self)
+void ActionState::Obj_CollectHitsAndVisitSurroundingCells_439800(void)
 {
+    struct ActionState * self = this;
     struct ObjE4 *image;
     struct Obj4490d0 *target;
     struct Obj42ff20 *current;
@@ -86,7 +87,7 @@ AM_THISCALL void Obj_CollectHitsAndVisitSurroundingCells_439800(struct ActionSta
         target = NULL;
 
     point = image->packed_point;
-    current = (struct Obj42ff20 *)(intptr_t)Grid_CollectHitsAtPoint((int16_t *)&point);
+    current = (struct Obj42ff20 *)(intptr_t)((struct ObjUntyped *)((int16_t *)&point))->Grid_CollectHitsAtPoint();
     rejected = 0;
     while (current != NULL) {
         if (current != (struct Obj42ff20 *)(intptr_t)target) {
@@ -108,44 +109,45 @@ AM_THISCALL void Obj_CollectHitsAndVisitSurroundingCells_439800(struct ActionSta
 
     target_index = target != NULL ? (int32_t)target->current_weapon_index : 0;
     if (target != NULL) {
-        if ((int32_t)Army0Obj_GetWeaponSlotFirstDword(target_index) == 20)
-            Obj_VisitSurroundingCells((uint32_t)(intptr_t)target);
+        if ((int32_t)((struct ObjUntyped *)(target_index))->Army0Obj_GetWeaponSlotFirstDword() == 20)
+            ((struct Obj4490d0 *)((uint32_t)(intptr_t)target))->Obj_VisitSurroundingCells();
         if (rejected == 0)
             target->field_0x294 = 0;
     }
 }
 
 /* 0x4398d0 */
-AM_FASTCALL void Obj_ClearBit30OrCall439970After6000ms_4398d0(struct Obj4490d0 *self, const uint32_t *arg_2)
+void AM_FASTCALL Obj_ClearBit30OrCall439970After6000ms_4398d0(struct Obj4490d0 *self, const uint32_t *arg_2)
 {
     AM_TRACE(0x4398d0);
 
     if (arg_2 != NULL) {
         int32_t idx = (int32_t)((*arg_2 >> 26) & 7u) - 1;
-        int32_t obj = ArmySub124_GetField2c4ByArmyIndex(idx);
-        if (Army0Obj_GetWeaponSlotFirstDword(obj) == 0x14u) {
+        int32_t obj = ((struct ObjUntyped *)(idx))->ArmySub124_GetField2c4ByArmyIndex();
+        if (((struct ObjUntyped *)(obj))->Army0Obj_GetWeaponSlotFirstDword() == 0x14u) {
             if (((uint32_t)self->field_0x07c & 0x40000000u) != 0) {
                 self->field_0x07c &= (int32_t)0xbfffffffu;
                 self->field_0x070_b0 &= 0xefu;
                 ObjE4_ForceRelinkGridCells_42d4e0(&self->field_0x07c, 1);
             }
             if (idx == 0 && (g_controlInputBits & 1) != 0) {
-                Obj_SendMsgType7ThenCall4463b0_446390((uint32_t)self);
+                ((struct ObjUntyped *)((uint32_t)self))->Obj_SendMsgType7ThenCall4463b0_446390();
             }
             return;
         }
     }
 
-    uint32_t res = Army_IsOccupied_41ac10((int32_t)(int8_t)self->field_0x074_b0);
+    uint32_t res = ((struct ObjUntyped *)((int32_t)(int8_t)self->field_0x074_b0))->Army_IsOccupied_41ac10();
     uint32_t elapsed = g_game->time_ms_a - (uint32_t)self->position_set_time_ms;
     if (elapsed > 0x1770u && (res & 1u) != 0) {
-        Obj_Call446390ThenPlaySound8b_439970((uint32_t)self);
+        ((struct NetConnection *)((uint32_t)self))->Obj_Call446390ThenPlaySound8b_439970();
     }
 }
 
 /* 0x439970 */
-AM_THISCALL uint32_t Obj_Call446390ThenPlaySound8b_439970(struct NetConnection *self)
+uint32_t NetConnection::Obj_Call446390ThenPlaySound8b_439970(void)
 {
+    struct NetConnection * self = this;
     AM_TRACE(0x439970);
     uint32_t edi;
     uint32_t edx_arg;
@@ -156,8 +158,8 @@ AM_THISCALL uint32_t Obj_Call446390ThenPlaySound8b_439970(struct NetConnection *
     ebx = (int32_t)(int16_t)g_50515c;
     edi = (uint32_t)self->field_0x004;
     edx_arg = edi >> 16;
-    Obj_SendMsgType7ThenCall4463b0_446390((uint32_t)(uintptr_t)self);
-    obj = Army_GetObj4490d0((intptr_t)(int8_t)self->field_0x074);
+    ((struct ObjUntyped *)((uint32_t)(uintptr_t)self))->Obj_SendMsgType7ThenCall4463b0_446390();
+    obj = ((struct ObjUntyped *)((intptr_t)(int8_t)self->field_0x074))->Army_GetObj4490d0();
     if (obj != NULL)
         result = obj->field_0x000;
     else
@@ -167,8 +169,9 @@ AM_THISCALL uint32_t Obj_Call446390ThenPlaySound8b_439970(struct NetConnection *
 }
 
 /* 0x4399d0 */
-AM_THISCALL uint32_t Obj_VisitSurroundingCells(struct Obj4490d0 *obj)
+uint32_t Obj4490d0::Obj_VisitSurroundingCells(void)
 {
+    struct Obj4490d0 * obj = this;
     AM_TRACE(0x4399d0);
     union {
         struct Obj4490d0 *obj;
@@ -205,7 +208,7 @@ AM_THISCALL uint32_t Obj_VisitSurroundingCells(struct Obj4490d0 *obj)
 }
 
 /* 0x439bb0 */
-AM_FASTCALL uint32_t Obj_ClearHit_439bb0(void *owner, uint32_t cell_index, uint32_t unused)
+uint32_t AM_FASTCALL Obj_ClearHit_439bb0(void *owner, uint32_t cell_index, uint32_t unused)
 {
     AM_TRACE(0x439bb0);
     struct Obj4490d0 *self = (struct Obj4490d0 *)owner;
@@ -213,8 +216,8 @@ AM_FASTCALL uint32_t Obj_ClearHit_439bb0(void *owner, uint32_t cell_index, uint3
     uint32_t point;
 
     (void)unused;
-    point = Grid_CellIndexToCenterXY(cell_index);
-    entry = (struct Obj4490d0 *)(uintptr_t)Grid_CollectHitsAtPoint((int16_t *)&point);
+    point = ((struct ObjUntyped *)(cell_index))->Grid_CellIndexToCenterXY();
+    entry = (struct Obj4490d0 *)(uintptr_t)((struct ObjUntyped *)((int16_t *)&point))->Grid_CollectHitsAtPoint();
     while (entry != NULL) {
         if (entry->field_0x068_low == 9 && entry->field_0x06a == 11) {
             if (((uint32_t)entry->field_0x07c & 0x40000000u) != 0) {
@@ -224,10 +227,10 @@ AM_FASTCALL uint32_t Obj_ClearHit_439bb0(void *owner, uint32_t cell_index, uint3
             }
             if ((((uint32_t)self->field_0x000 >> 26) & 7u) == 1u &&
                 (g_controlInputBits & 1) != 0) {
-                Obj_PlaySoundIfField4Nonzero_40d500(entry);
+                ((struct Obj4490d0 *)(entry))->Obj_PlaySoundIfField4Nonzero_40d500();
                 List6975f8_FillNodeFromTable6975f4_44da60((uint32_t)(int32_t)entry->xy[0],
                           (uint32_t)(int32_t)entry->xy[1], 0);
-                Obj_SendMsgType7ThenCall4463b0_446390((uint32_t)(uintptr_t)entry);
+                ((struct ObjUntyped *)((uint32_t)(uintptr_t)entry))->Obj_SendMsgType7ThenCall4463b0_446390();
             }
         }
         entry = (struct Obj4490d0 *)(uintptr_t)entry->field_0x060;

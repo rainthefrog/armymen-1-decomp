@@ -16,17 +16,17 @@
 uint32_t Cheat_Succumb_46b840(void)
 {
     AM_TRACE(0x46b840);
-    return Script_FireArmyWinsEvent_424870(1);
+    return ((struct ObjUntyped *)(1))->Script_FireArmyWinsEvent_424870();
 }
 
 /* 0x46b850 */
 uint32_t Game_FireArmyWinsEventIfSubState1(void)
 {
     AM_TRACE(0x46b850);
-    if (GameState_GetSubState(g_game) != 1) {
+    if (((struct Game *)(g_game))->GameState_GetSubState() != 1) {
         return 0;
     }
-    return Script_FireArmyWinsEvent_424870(0);
+    return ((struct ObjUntyped *)(0))->Script_FireArmyWinsEvent_424870();
 }
 
 /* 0x46b870 */
@@ -141,15 +141,15 @@ uint32_t Cheat_Telekinetic_46b970(void)
     AM_TRACE(0x46b970);
     point.x = (uint16_t)g_4fe3e8_x;
     point.y = (uint16_t)g_4fe3ec_y;
-    Vec2s16_AddOffsetFrom4e2de8(&point);
+    ((struct Point16 *)(&point))->Vec2s16_AddOffsetFrom4e2de8();
 
     cell = ((int16_t)point.y >> 4) * g_4e368c +
            ((int16_t)point.x >> 4);
-    result = Map_IsCellAtLeast0fOrVehicleBlocked(cell);
+    result = ((struct ObjUntyped *)(cell))->Map_IsCellAtLeast0fOrVehicleBlocked();
     if (result != 0U)
         return result;
 
-    obj = Army_GetObj4490d0(0);
+    obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     packed_point = (uint16_t)point.x | ((uint32_t)(uint16_t)point.y << 16);
     return Cheat_Telekinetic_SetViewportCenter_448a90(obj, packed_point, (uint16_t)point.y);
 }
@@ -158,7 +158,7 @@ uint32_t Cheat_Telekinetic_46b970(void)
 uint32_t Obj4490d0_SetField0x280Shorts0xc0xeToFFFF_46b9e0(void)
 {
     AM_TRACE(0x46b9e0);
-    struct Obj4490d0 *obj = Army_GetObj4490d0(0);
+    struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     struct Obj4490d0 *ptr = (struct Obj4490d0 *)obj->weapon_slots[1];
     if (ptr != 0) {
         ptr->field_0x00c = 0xffff;
@@ -171,7 +171,7 @@ uint32_t Obj4490d0_SetField0x280Shorts0xc0xeToFFFF_46b9e0(void)
 uint32_t Cheat_Kahuna_46ba10(void)
 {
     AM_TRACE(0x46ba10);
-    struct Obj4490d0 *obj = Army_GetObj4490d0(0);
+    struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     uint8_t al = g_4e2e30;
     uint8_t dl = g_invulnerable;
     g_4e3ab8 = 5;

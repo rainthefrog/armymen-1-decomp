@@ -14,7 +14,7 @@
 #include "hybrid/021_image.h"
 
 /* 0x412610 */
-AM_FASTCALL uint32_t File_LoadText(uint32_t arg_1, char *arg_2)
+uint32_t AM_FASTCALL File_LoadText(uint32_t arg_1, char *arg_2)
 {
     AM_TRACE(0x412610);
 
@@ -82,8 +82,7 @@ AM_FASTCALL uint32_t File_LoadText(uint32_t arg_1, char *arg_2)
 }
 
 /* 0x4126e0 */
-AM_FASTCALL int32_t NamedBitmapTable4e3b38_FindOrLoad(const char *name, struct DibImage **out_bitmap,
-                              uint32_t flags, struct NamedBitmapRecord **out_rec)
+int32_t AM_FASTCALL NamedBitmapTable4e3b38_FindOrLoad(const char *name, struct DibImage **out_bitmap, uint32_t flags, struct NamedBitmapRecord **out_rec)
 {
     int i;
     struct NamedBitmapRecord *entry;
@@ -133,7 +132,7 @@ AM_FASTCALL int32_t NamedBitmapTable4e3b38_FindOrLoad(const char *name, struct D
 }
 
 /* 0x412840 */
-AM_FASTCALL int32_t Image_Load(struct Image *img, const char *name, uint32_t flags)
+int32_t AM_FASTCALL Image_Load(struct Image *img, const char *name, uint32_t flags)
 {
     AM_TRACE(0x412840);
 
@@ -218,7 +217,7 @@ AM_FASTCALL int32_t Image_Load(struct Image *img, const char *name, uint32_t fla
 }
 
 /* 0x412a00 */
-AM_FASTCALL int32_t Sprite_LoadAssets(struct Image *obj, const char *name, uint32_t flags)
+int32_t AM_FASTCALL Sprite_LoadAssets(struct Image *obj, const char *name, uint32_t flags)
 {
     char bmp_name[0x2000];
     char sha_name[0x2000];
@@ -365,8 +364,7 @@ AM_FASTCALL int32_t Sprite_LoadAssets(struct Image *obj, const char *name, uint3
 }
 
 /* 0x412e30 */
-AM_FASTCALL int32_t Image_InitFromBitmap_412e30(struct Image *self, uint32_t dib,
-                                                uint32_t src, struct DibImage *rec, uint32_t table)
+int32_t AM_FASTCALL Image_InitFromBitmap_412e30(struct Image *self, uint32_t dib, uint32_t src, struct DibImage *rec, uint32_t table)
 {
     AM_TRACE(0x412e30);
     int32_t result;
@@ -420,7 +418,7 @@ AM_FASTCALL int32_t Image_InitFromBitmap_412e30(struct Image *self, uint32_t dib
 }
 
 /* 0x412f70 */
-AM_FASTCALL uint32_t Obj_Blit_412f70(struct Image *obj, int32_t a2, int32_t a3)
+uint32_t AM_FASTCALL Obj_Blit_412f70(struct Image *obj, int32_t a2, int32_t a3)
 {
     AM_TRACE(0x412f70);
     uint32_t result = 0;
@@ -468,7 +466,7 @@ AM_FASTCALL uint32_t Obj_Blit_412f70(struct Image *obj, int32_t a2, int32_t a3)
 }
 
 /* 0x413050 */
-AM_FASTCALL void Obj413050_BltToPrimary(struct Image *obj, int32_t x, int32_t y)
+void AM_FASTCALL Obj413050_BltToPrimary(struct Image *obj, int32_t x, int32_t y)
 {
     AM_TRACE(0x413050);
     if (obj == NULL || obj->source_surface == NULL)
@@ -486,7 +484,7 @@ AM_FASTCALL void Obj413050_BltToPrimary(struct Image *obj, int32_t x, int32_t y)
 }
 
 /* 0x4130e0 */
-AM_FASTCALL void Obj413050_Draw(struct Image *obj, int32_t x, int32_t y)
+void AM_FASTCALL Obj413050_Draw(struct Image *obj, int32_t x, int32_t y)
 {
     int32_t dst_x;
     int32_t dst_y;
@@ -590,7 +588,7 @@ AM_FASTCALL void Obj413050_Draw(struct Image *obj, int32_t x, int32_t y)
 }
 
 /* 0x413610 */
-AM_FASTCALL uint32_t Image_BltToPrimaryClipped_413610(struct Image *obj, int32_t x, int32_t y)
+uint32_t AM_FASTCALL Image_BltToPrimaryClipped_413610(struct Image *obj, int32_t x, int32_t y)
 {
     int32_t dst_x;
     int32_t dst_y;
@@ -646,8 +644,9 @@ static void release_413700(struct Image *img)
 }
 
 /* 0x413700 */
-AM_THISCALL void Image_Release(struct Image *img)
+void Image::Image_Release(void)
 {
+    struct Image * img = this;
     struct NamedBitmapRecord *shared;
 
     AM_TRACE(0x413700);
@@ -663,7 +662,7 @@ AM_THISCALL void Image_Release(struct Image *img)
 }
 
 /* 0x4137d0 */
-AM_FASTCALL uint32_t Image_GetBounds(const struct Image *obj, struct Box16 *out)
+uint32_t AM_FASTCALL Image_GetBounds(const struct Image *obj, struct Box16 *out)
 {
     AM_TRACE(0x4137d0);
     out->x = (int16_t)obj->source_rect.left;

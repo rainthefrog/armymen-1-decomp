@@ -54,7 +54,7 @@ void Arr6a4e40_FreeAll_45cbd0(void)
         group = slot[i];
         if (group != NULL) {
             if ((group->field_0x000 & 1U) != 0U) {
-                Image_Release(&group->image);
+                ((struct Image *)(&group->image))->Image_Release();
             }
             lib_free(group);
             slot[i] = NULL;
@@ -78,24 +78,23 @@ uint32_t fn_45cc40(void)
 }
 
 /* 0x45cc50 */
-AM_FASTCALL struct Obj45cc50 *Obj45cc50_Create_45cc50(uint32_t arg_1, uint32_t arg_2,
-                                       uint16_t *arg_3)
+struct Obj45cc50 * AM_FASTCALL Obj45cc50_Create_45cc50(uint32_t arg_1, uint32_t arg_2, uint16_t *arg_3)
 {
     struct Obj45cc50 *result;
     uint32_t mode;
     int32_t path_index;
 
     AM_TRACE(0x45cc50);
-    Obj4b4188_GetArray218Entry_418bb0(0U);
+    ((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
     mode = Obj6a5944_GetStateIndex();
     if ((int32_t)mode < 5) {
-        path_index = (int16_t)Obj4b4188_GetArray218Entry_418bb0(0U);
-        DriveManager_ChdirDotThenPath((int32_t)((uint32_t *)a_4c8348)[path_index]);
+        path_index = (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
+        ((struct ObjUntyped *)((int32_t)((uint32_t *)a_4c8348)[path_index]))->DriveManager_ChdirDotThenPath();
     } else if ((int32_t)mode <= 6) {
-        DriveManager_ChdirDotThenPath((int32_t)g_4c8358);
+        ((struct ObjUntyped *)((int32_t)g_4c8358))->DriveManager_ChdirDotThenPath();
     } else if (mode != 0x10U) {
-        path_index = (int16_t)Obj4b4188_GetArray218Entry_418bb0(0U);
-        DriveManager_ChdirDotThenPath((int32_t)((uint32_t *)a_4c8348)[path_index]);
+        path_index = (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
+        ((struct ObjUntyped *)((int32_t)((uint32_t *)a_4c8348)[path_index]))->DriveManager_ChdirDotThenPath();
     }
 
     result = (struct Obj45cc50 *)(uintptr_t)lib_malloc(0x10cU);
@@ -111,30 +110,31 @@ AM_FASTCALL struct Obj45cc50 *Obj45cc50_Create_45cc50(uint32_t arg_1, uint32_t a
     result->field_0x0a6 = arg_3[3];
     result->needs_redraw = 1U;
     Obj45cc50_StoreShortPairAtA8_45ce10((struct Obj45cc50 *)((int32_t)(uintptr_t)result), (void *)(uintptr_t)arg_1);
-    Arr6a4e40_AppendEntry((uint32_t)(uintptr_t)result);
+    ((struct ObjUntyped *)((uint32_t)(uintptr_t)result))->Arr6a4e40_AppendEntry();
     return result;
 }
 
 /* 0x45cd10 */
-AM_THISCALL uint32_t Obj45cd10_ReleaseImageAndChildrenThenFree(struct Obj45cc50 *obj)
+uint32_t Obj45cc50::Obj45cd10_ReleaseImageAndChildrenThenFree(void)
 {
+    struct Obj45cc50 * obj = this;
     AM_TRACE(0x45cd10);
     uint32_t err = 0;
     int32_t i;
 
     if (obj != NULL && (obj->field_0x000 & 1u) == 1u && obj->name[0] != '\0') {
-        Image_Release(&obj->image);
+        ((struct Image *)(&obj->image))->Image_Release();
     }
 
     for (i = 0; i < obj->count; i++) {
-        err = Obj45e200_ReleaseImagesAndFree((struct Obj6a5050 *)obj->children[i]);
+        err = ((struct Obj6a5050 *)((struct Obj6a5050 *)obj->children[i]))->Obj45e200_ReleaseImagesAndFree();
         if (err != 0) {
             return err;
         }
         obj->children[i] = NULL;
     }
 
-    Arr6a4e40_RemoveEntry((int32_t)obj);
+    ((struct ObjUntyped *)((int32_t)obj))->Arr6a4e40_RemoveEntry();
     lib_free(obj);
     Clear_g_6a5470_g_6a5050_AndReturn0_45e360();
     return err;
@@ -147,7 +147,7 @@ uint32_t Arr6a4e40_ReleaseAll(void)
     while (g_6a4fe0 != 0) {
         int32_t ecx = g_6a4e40;
         if (ecx != 0) {
-            Obj45cd10_ReleaseImageAndChildrenThenFree(ecx);
+            ((struct Obj45cc50 *)(ecx))->Obj45cd10_ReleaseImageAndChildrenThenFree();
             ecx = g_6a4e40;
         }
     }
@@ -155,7 +155,7 @@ uint32_t Arr6a4e40_ReleaseAll(void)
 }
 
 /* 0x45cdb0 */
-AM_FASTCALL uint32_t Flags_OrMaskOrClear(void * arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Flags_OrMaskOrClear(void *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45cdb0);
     if (arg_2 != 0) {
@@ -167,7 +167,7 @@ AM_FASTCALL uint32_t Flags_OrMaskOrClear(void * arg_1, uint32_t arg_2)
 }
 
 /* 0x45cdd0 */
-AM_FASTCALL uint32_t ClearBits_45cdd0(void * arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL ClearBits_45cdd0(void *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45cdd0);
     if (arg_2 != 0) {
@@ -178,14 +178,15 @@ AM_FASTCALL uint32_t ClearBits_45cdd0(void * arg_1, uint32_t arg_2)
 }
 
 /* 0x45cde0 */
-AM_THISCALL uint32_t fn_45cde0(void * arg_1)
+uint32_t ObjUntyped::fn_45cde0(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x45cde0);
     return *(uint32_t *)arg_1;
 }
 
 /* 0x45cdf0 */
-AM_FASTCALL uint32_t Flags_TestAllMaskBitsSet(void * arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Flags_TestAllMaskBitsSet(void *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x45cdf0);
     uint32_t result = 0;
@@ -202,7 +203,7 @@ AM_FASTCALL uint32_t Flags_TestAllMaskBitsSet(void * arg_1, uint32_t arg_2)
 }
 
 /* 0x45ce10 */
-AM_FASTCALL uint32_t Obj45cc50_StoreShortPairAtA8_45ce10(struct Obj45cc50 *arg_1, void *arg_2)
+uint32_t AM_FASTCALL Obj45cc50_StoreShortPairAtA8_45ce10(struct Obj45cc50 *arg_1, void *arg_2)
 {
     AM_TRACE(0x45ce10);
     const int16_t *src = (const int16_t *)arg_2;

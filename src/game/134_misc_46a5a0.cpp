@@ -12,8 +12,9 @@
 #include "hybrid/134_misc_46a5a0.h"
 
 /* 0x46a5a0 */
-AM_THISCALL uint32_t g_6a63b8_Set_46a5a0(uint32_t arg_1)
+uint32_t ObjUntyped::g_6a63b8_Set_46a5a0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x46a5a0);
     g_6a63b8 = arg_1;
     return 0;

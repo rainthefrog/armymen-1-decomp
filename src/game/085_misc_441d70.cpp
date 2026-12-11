@@ -12,8 +12,9 @@
 #include "hybrid/085_misc_441d70.h"
 
 /* 0x441d70 */
-AM_THISCALL uint32_t SetOrClearBit_g_696ed4_441d70(int32_t arg_1)
+uint32_t ObjUntyped::SetOrClearBit_g_696ed4_441d70(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x441d70);
     if (arg_1 == 1) {
         g_696ed4 = g_696ed4 | 2;
@@ -24,8 +25,9 @@ AM_THISCALL uint32_t SetOrClearBit_g_696ed4_441d70(int32_t arg_1)
 }
 
 /* 0x441d90 */
-AM_THISCALL uint32_t SetOrClearBit_g_696ed4_441d90(int32_t arg_1)
+uint32_t ObjUntyped::SetOrClearBit_g_696ed4_441d90(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x441d90);
     if (arg_1 == 1) {
         g_696ed4 |= 4;
@@ -36,8 +38,9 @@ AM_THISCALL uint32_t SetOrClearBit_g_696ed4_441d90(int32_t arg_1)
 }
 
 /* 0x441db0 */
-AM_THISCALL uint32_t SetOrClearBit8OfG696ed4ByEcx1_441db0(int32_t arg_1)
+uint32_t ObjUntyped::SetOrClearBit8OfG696ed4ByEcx1_441db0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x441db0);
     if (arg_1 == 1) {
         g_696ed4 |= 0x8;

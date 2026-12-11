@@ -12,8 +12,9 @@
 #include "hybrid/024_command_list.h"
 
 /* 0x4157e0 */
-AM_THISCALL void CommandList_Check(struct ObjE4SeqTable *table)
+void ObjE4SeqTable::CommandList_Check(void)
 {
+    struct ObjE4SeqTable * table = this;
     AM_TRACE(0x4157e0);
     int32_t count = table->entry_count;
     struct ObjE4SeqEntry *entry = table->sequence_entries;
@@ -27,14 +28,15 @@ AM_THISCALL void CommandList_Check(struct ObjE4SeqTable *table)
 }
 
 /* 0x415830 */
-AM_THISCALL void CommandList_CheckSmashed(int32_t arg_1)
+void ObjUntyped::CommandList_CheckSmashed(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x415830);
-    CommandList_Check((void *)((struct Game *)(arg_1))->boot_camp_active);
+    ((struct ObjE4SeqTable *)((void *)((struct Game *)(arg_1))->boot_camp_active))->CommandList_Check();
 }
 
 /* 0x415840 */
-AM_FASTCALL uint32_t Obj416430_TurnTurretByMouseOrCommand_415840(struct Vehicle *obj, int32_t cmd, int32_t ref)
+uint32_t AM_FASTCALL Obj416430_TurnTurretByMouseOrCommand_415840(struct Vehicle *obj, int32_t cmd, int32_t ref)
 {
     AM_TRACE(0x415840);
 
@@ -94,7 +96,7 @@ AM_FASTCALL uint32_t Obj416430_TurnTurretByMouseOrCommand_415840(struct Vehicle 
             }
         }
 
-        angle = Math_Mod256_414160(angle);
+        angle = ((struct ObjUntyped *)(angle))->Math_Mod256_414160();
 
         g_4f73d4 += g_game->frame_delta_ms;
         if ((int32_t)g_4f73d4 > 120)

@@ -12,15 +12,17 @@
 #include "hybrid/103_window.h"
 
 /* 0x4519d0 */
-AM_THISCALL uint32_t wrap_EnableWindow_4519d0(int32_t arg_1)
+uint32_t ObjUntyped::wrap_EnableWindow_4519d0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4519d0);
     return imp_EnableWindow(*(HWND **)(arg_1 + 0x1c), 0);
 }
 
 /* 0x4519e0 */
-AM_THISCALL uint32_t wrap_EnableWindow_4519e0(int32_t arg_1)
+uint32_t ObjUntyped::wrap_EnableWindow_4519e0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4519e0);
     return imp_EnableWindow(*(HWND **)(arg_1 + 0x1c), 1);
 }

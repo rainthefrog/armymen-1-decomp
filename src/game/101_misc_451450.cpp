@@ -12,8 +12,9 @@
 #include "hybrid/101_misc_451450.h"
 
 /* 0x451450 */
-AM_THISCALL uint32_t InitFont(void * arg_1)
+uint32_t ObjUntyped::InitFont(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x451450);
     char loc_5c[32];
     struct {

@@ -13,7 +13,7 @@
 #include "hybrid/069_net_5.h"
 
 /* 0x438120 */
-AM_FASTCALL uint32_t Net_AppendMsgType0xa_438120(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_FASTCALL Net_AppendMsgType0xa_438120(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
     AM_TRACE(0x438120);
 
@@ -34,14 +34,15 @@ AM_FASTCALL uint32_t Net_AppendMsgType0xa_438120(uint32_t arg_1, uint32_t arg_2,
     ((uint8_t *)&msg)[28] = v_al;
     ((int32_t *)&msg)[3] = v_edx;
 
-    Net_AppendMsgToSendBuffer(&msg);
+    ((struct Msg425330 *)(&msg))->Net_AppendMsgToSendBuffer();
 
     return 0;
 }
 
 /* 0x438180 */
-AM_THISCALL uint32_t Obj_PlaySoundFromMsgFields_438180(struct ObjectMsg *msg)
+uint32_t ObjectMsg::Obj_PlaySoundFromMsgFields_438180(void)
 {
+    struct ObjectMsg * msg = this;
     AM_TRACE(0x438180);
     return (uint32_t)Obj_PlaySound_434be0(
         ((uint32_t)(uintptr_t)msg & 0xFFFF0000u) | msg->u.k4.field_0x00c,
@@ -58,8 +59,9 @@ AM_THISCALL uint32_t Obj_PlaySoundFromMsgFields_438180(struct ObjectMsg *msg)
 }
 
 /* 0x4381b0 */
-AM_THISCALL uint32_t Msg_PlaySoundFromFieldsIfValue6_4381b0(struct ObjectMsg *msg)
+uint32_t ObjectMsg::Msg_PlaySoundFromFieldsIfValue6_4381b0(void)
 {
+    struct ObjectMsg * msg = this;
     uint32_t loc_0;
     uint32_t loc_4;
     uint32_t loc_8;
@@ -69,7 +71,7 @@ AM_THISCALL uint32_t Msg_PlaySoundFromFieldsIfValue6_4381b0(struct ObjectMsg *ms
     AM_TRACE(0x4381b0);
     result = PackedId_Unpack4Fields_427af0(msg->target_object_id, &loc_0, &loc_4, &loc_c, &loc_8);
     if (loc_c == 6)
-        result = Obj_PlaySoundFromMsgFields_438180(msg);
+        result = ((struct ObjectMsg *)(msg))->Obj_PlaySoundFromMsgFields_438180();
     return result;
 }
 
@@ -88,7 +90,7 @@ uint32_t fn_438200(void)
 }
 
 /* 0x438210 */
-AM_FASTCALL uint32_t Obj_SetPositionAndCreateNode691968(uint32_t unused_param, int32_t target_obj, void *src_pos)
+uint32_t AM_FASTCALL Obj_SetPositionAndCreateNode691968(uint32_t unused_param, int32_t target_obj, void *src_pos)
 {
     AM_TRACE(0x438210);
     struct Obj4490d0 *obj = (struct Obj4490d0 *)(uintptr_t)target_obj;
@@ -109,20 +111,20 @@ AM_FASTCALL uint32_t Obj_SetPositionAndCreateNode691968(uint32_t unused_param, i
 }
 
 /* 0x438260 */
-AM_THISCALL uint32_t Obj_SetAngle8TowardLinkTargetIfInRange_438260(struct ArmyItem *self)
+uint32_t ArmyItem::Obj_SetAngle8TowardLinkTargetIfInRange_438260(void)
 {
+    struct ArmyItem * self = this;
     AM_TRACE(0x438260);
     uint32_t result = 0;
     struct Game *game = (struct Game *)(uintptr_t)self->link_object;
 
-    if ((game->flags & 0x08000000u) != 0 && Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560((int32_t)(uintptr_t)self) != 0) {
-        int32_t limit = (int32_t)Obj_Kind2SlotsMaxOrTable50504eShort_427b50((void *)self);
+    if ((game->flags & 0x08000000u) != 0 && ((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560() != 0) {
+        int32_t limit = (int32_t)((struct ObjUntyped *)((void *)self))->Obj_Kind2SlotsMaxOrTable50504eShort_427b50();
         uint32_t game_limit = Obj_CallFn43b020OnField0x10IfNonNull_4232f0(game);
         if (limit < (int32_t)game_limit) {
             limit = (int32_t)game_limit;
         }
-        int32_t object_limit = (int32_t)Obj_ApproxDistanceShortPoints_43b060(
-            (struct Trooper *)(uintptr_t)self->link_object);
+        int32_t object_limit = (int32_t)((struct Trooper *)((struct Trooper *)(uintptr_t)self->link_object))->Obj_ApproxDistanceShortPoints_43b060();
         if (object_limit < limit) {
             uint32_t local_from = (uint32_t)self->position;
             uint32_t local_to = Obj_GetField0x010OrG4e3aa4_43b0a0(
@@ -137,7 +139,7 @@ AM_THISCALL uint32_t Obj_SetAngle8TowardLinkTargetIfInRange_438260(struct ArmyIt
 }
 
 /* 0x4382e0 */
-AM_FASTCALL uint32_t ArmyItem_SetWordField0x8_4382e0(struct ObjE4 *arg_1, uint16_t arg_2)
+uint32_t AM_FASTCALL ArmyItem_SetWordField0x8_4382e0(struct ObjE4 *arg_1, uint16_t arg_2)
 {
     AM_TRACE(0x4382e0);
     *(uint16_t *)&arg_1->field_0x008 = arg_2;
@@ -173,10 +175,10 @@ static uint32_t direction_index(int32_t dy, int32_t distance)
 }
 
 /* 0x4382f0 */
-AM_FASTCALL uint32_t Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0(struct MapObject *self, struct MapObject *target)
+uint32_t AM_FASTCALL Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0(struct MapObject *self, struct MapObject *target)
 {
     AM_TRACE(0x4382f0);
-    uint32_t result = Army_IsOccupied_41ac10((int32_t)((self->object_id >> 26) & 7) - 1);
+    uint32_t result = ((struct ObjUntyped *)((int32_t)((self->object_id >> 26) & 7) - 1))->Army_IsOccupied_41ac10();
     if ((result && self->field_0x01c <= 0) || !target)
         return result;
     if (!self->weapon)
@@ -185,10 +187,10 @@ AM_FASTCALL uint32_t Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0(struct M
     int32_t dx = target->point_x - self->field_0x08c;
     int32_t dy = target->point_y - self->position_y;
     int32_t distance = Math_ApproxDistanceShortPoints(&self->field_0x08c, &target->point_x);
-    int32_t maximum = Table50504e_GetShortByIndex_445c60(self->weapon->kind);
-    int32_t minimum = Table50504c_GetShort_445c50(self->weapon->kind);
+    int32_t maximum = ((struct ObjUntyped *)(self->weapon->kind))->Table50504e_GetShortByIndex_445c60();
+    int32_t minimum = ((struct ObjUntyped *)(self->weapon->kind))->Table50504c_GetShort_445c50();
     if (distance < minimum || distance > maximum) {
-        result = Army_IsOccupied_41ac10((int32_t)((self->object_id >> 26) & 7) - 1);
+        result = ((struct ObjUntyped *)((int32_t)((self->object_id >> 26) & 7) - 1))->Army_IsOccupied_41ac10();
         if (result)
             return result;
     }
@@ -219,9 +221,9 @@ AM_FASTCALL uint32_t Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0(struct M
     Obj_FireWeaponDispatch_445c70((int32_t)((id >> 26) & 7) - 1, weapon, &point,
               0x60, (uint8_t)direction, shot_distance, 0, id);
 
-    Obj_Call449a90ForSlots0To3((uintptr_t)self);
-    result = Army_IsOccupied_41ac10((int32_t)((self->object_id >> 26) & 7) - 1);
-    return result ? Net_SendMsgType2(self) : result;
+    ((struct ObjUntyped *)((uintptr_t)self))->Obj_Call449a90ForSlots0To3();
+    result = ((struct ObjUntyped *)((int32_t)((self->object_id >> 26) & 7) - 1))->Army_IsOccupied_41ac10();
+    return result ? ((struct MapObject *)(self))->Net_SendMsgType2() : result;
 }
 
 /* 0x438490 */
@@ -232,8 +234,9 @@ uint32_t fn_438490(void)
 }
 
 /* 0x4384a0 */
-AM_THISCALL uint32_t ObjId_FindRecord(uint32_t arg_1)
+uint32_t ObjUntyped::ObjId_FindRecord(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4384a0);
     uint32_t idx = arg_1 & 0xffff;
     struct MapObject *base = g_4e30ec_recs;
@@ -258,8 +261,9 @@ AM_THISCALL uint32_t ObjId_FindRecord(uint32_t arg_1)
 }
 
 /* 0x438500 */
-AM_THISCALL uint32_t Net_SendMsgType2(struct MapObject *self)
+uint32_t MapObject::Net_SendMsgType2(void)
 {
+    struct MapObject * self = this;
     struct {
         struct Msg425330 hdr;
         uint32_t field_0x008;
@@ -273,16 +277,16 @@ AM_THISCALL uint32_t Net_SendMsgType2(struct MapObject *self)
     msg.hdr.object_id = self->object_id;
     result = Obj4b4188_RemapIdPlayerBitsViaArray218(self->target->object_id);
     msg.field_0x008 = result;
-    Net_AppendMsgToSendBuffer(&msg.hdr);
+    ((struct Msg425330 *)(&msg.hdr))->Net_AppendMsgToSendBuffer();
     return result;
 }
 
 /* 0x438550 */
-AM_FASTCALL uint32_t ObjId_RemapIdFindRecord_438550(struct ObjectMsg *msg, struct MapObject *self)
+uint32_t AM_FASTCALL ObjId_RemapIdFindRecord_438550(struct ObjectMsg *msg, struct MapObject *self)
 {
     AM_TRACE(0x438550);
     uint32_t id = Obj4b4188_RemapIdPlayerBitsViaGetValue(msg->u.unit.attacker_id);
-    uint32_t target = ObjId_FindRecord(id);
+    uint32_t target = ((struct ObjUntyped *)(id))->ObjId_FindRecord();
 
     if (self != NULL && target != 0) {
         return Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0(self, (struct MapObject *)target);
@@ -292,15 +296,16 @@ AM_FASTCALL uint32_t ObjId_RemapIdFindRecord_438550(struct ObjectMsg *msg, struc
 }
 
 /* 0x438580 */
-AM_THISCALL uint32_t NetMsg_FindRecordAndDispatch_438580(int32_t arg_1)
+uint32_t ObjUntyped::NetMsg_FindRecordAndDispatch_438580(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x438580);
     struct NetConnection * obj;
     obj = (struct NetConnection *)arg_1;
     uint32_t ecx;
     ecx = obj->field_0x004;
     uint32_t eax;
-    eax = ObjId_FindRecord(ecx);
+    eax = ((struct ObjUntyped *)(ecx))->ObjId_FindRecord();
     if (eax == 0) {
         goto	loc_4385ac;
     }
@@ -311,7 +316,7 @@ AM_THISCALL uint32_t NetMsg_FindRecordAndDispatch_438580(int32_t arg_1)
         edx = eax;
         ObjId_RemapIdFindRecord_438550((struct ObjectMsg *)((int32_t)obj), (struct MapObject *)(edx));
     } else {
-        FindRecordThenDispatchOnShort2_4376d0((int32_t)obj);
+        ((struct ObjectMsg *)((int32_t)obj))->FindRecordThenDispatchOnShort2_4376d0();
     }
 loc_4385ac:
     return 0;

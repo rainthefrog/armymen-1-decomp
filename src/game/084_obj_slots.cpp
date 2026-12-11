@@ -13,8 +13,9 @@
 #include "hybrid/084_obj_slots.h"
 
 /* 0x441ad0 */
-AM_THISCALL uint32_t CallSetG69195cIfKind2Owner1_441ad0(int32_t arg_1, int32_t arg_2)
+uint32_t ObjUntyped::CallSetG69195cIfKind2Owner1_441ad0(int32_t arg_2)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x441ad0);
     int *pi_v1;
     int32_t i_v2;
@@ -24,7 +25,7 @@ AM_THISCALL uint32_t CallSetG69195cIfKind2Owner1_441ad0(int32_t arg_1, int32_t a
         i_v2 = *pi_v1;
         if (((i_v2 >> 0x16) & 0xf) == 2) {
             if (((i_v2 >> 0x1a) & 7) == 1) {
-                ArmySelection_SetG69195c_441b10(i_v2);
+                ((struct ObjUntyped *)(i_v2))->ArmySelection_SetG69195c_441b10();
             }
         }
     }
@@ -32,8 +33,9 @@ AM_THISCALL uint32_t CallSetG69195cIfKind2Owner1_441ad0(int32_t arg_1, int32_t a
 }
 
 /* 0x441b10 */
-AM_THISCALL uint32_t ArmySelection_SetG69195c_441b10(int32_t arg_1)
+uint32_t ObjUntyped::ArmySelection_SetG69195c_441b10(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x441b10);
     if (arg_1 == 0) {
         ArmySelection_ResetG69195c_441b30();
@@ -55,19 +57,19 @@ uint32_t ArmySelection_SelectNextEligible(void)
 {
     AM_TRACE(0x441b40);
     uint32_t ecx = g_69195c;
-    uint32_t eax = ArmyRecords_FindNextEligibleWrapping(ecx);
+    uint32_t eax = ((struct ObjUntyped *)(ecx))->ArmyRecords_FindNextEligibleWrapping();
     if (eax == 0) {
         return 0;
     }
     ecx = eax;
-    return ArmySelection_SetG69195c_441b10(ecx);
+    return ((struct ObjUntyped *)(ecx))->ArmySelection_SetG69195c_441b10();
 }
 
 /* 0x441b60 */
 uint32_t Army_SelectWeaponSlot0_ClearGlobals6969e0(void)
 {
     AM_TRACE(0x441b60);
-    struct Obj4490d0 *obj = Army_GetObj4490d0(0);
+    struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     SetCurrentWeapon((struct Obj4490d0 *)((int32_t)obj), 0);
     return Globals6969e0_Clear();
 }
@@ -76,7 +78,7 @@ uint32_t Army_SelectWeaponSlot0_ClearGlobals6969e0(void)
 uint32_t Army_SetCurrentWeaponAndClearGlobals6969e0_441b80(void)
 {
     AM_TRACE(0x441b80);
-    struct Obj4490d0 *var_441b80 = Army_GetObj4490d0(0);
+    struct Obj4490d0 *var_441b80 = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (var_441b80->vehicle == 0) {
         SetCurrentWeapon(var_441b80, 1);
         Globals6969e0_Clear();
@@ -88,7 +90,7 @@ uint32_t Army_SetCurrentWeaponAndClearGlobals6969e0_441b80(void)
 uint32_t Army_SetCurrentWeapon2_441bb0(void)
 {
     AM_TRACE(0x441bb0);
-    struct Obj4490d0 *obj = Army_GetObj4490d0(0);
+    struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
 
     if (obj->vehicle != NULL)
         return (uint32_t)(uintptr_t)obj;
@@ -98,8 +100,9 @@ uint32_t Army_SetCurrentWeapon2_441bb0(void)
 }
 
 /* 0x441be0 */
-AM_THISCALL uint32_t ObjSlots_ExchangeG6968b8WithSlot_441be0(int32_t arg_1)
+uint32_t ObjUntyped::ObjSlots_ExchangeG6968b8WithSlot_441be0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x441be0);
     if (g_4b8a88 == 0x2) {
         uint32_t val = ((uint32_t *)a_696aa8)[arg_1];
@@ -107,7 +110,7 @@ AM_THISCALL uint32_t ObjSlots_ExchangeG6968b8WithSlot_441be0(int32_t arg_1)
         ((uint32_t *)a_696aa8)[arg_1] = temp;
         g_6968b8 = val;
         if (val == 0) {
-            Control_Scroll_Toggle_43f6c0(1);
+            ((struct ObjUntyped *)(1))->Control_Scroll_Toggle_43f6c0();
         }
     } else {
         g_6968b8 = ((uint32_t *)a_696aa8)[arg_1];
@@ -123,63 +126,63 @@ AM_THISCALL uint32_t ObjSlots_ExchangeG6968b8WithSlot_441be0(int32_t arg_1)
 uint32_t ObjSlots_SelectSlot0_441c40(void)
 {
     AM_TRACE(0x441c40);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(0);
+    return ((struct ObjUntyped *)(0))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441c50 */
 uint32_t ObjSlots_SelectSlot1_441c50(void)
 {
     AM_TRACE(0x441c50);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(1);
+    return ((struct ObjUntyped *)(1))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441c60 */
 uint32_t ObjSlots_ExchangeG6968b8WithSlot_441c60(void)
 {
     AM_TRACE(0x441c60);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(2);
+    return ((struct ObjUntyped *)(2))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441c70 */
 uint32_t ObjSlots_SelectSlot3_441c70(void)
 {
     AM_TRACE(0x441c70);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(3);
+    return ((struct ObjUntyped *)(3))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441c80 */
 uint32_t ObjSlots_SelectSlot4_441c80(void)
 {
     AM_TRACE(0x441c80);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(4);
+    return ((struct ObjUntyped *)(4))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441c90 */
 uint32_t ObjSlots_ExchangeG6968b8WithSlot_441c90(void)
 {
     AM_TRACE(0x441c90);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(5);
+    return ((struct ObjUntyped *)(5))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441ca0 */
 uint32_t ObjSlots_ExchangeG6968b8WithSlot_441ca0(void)
 {
     AM_TRACE(0x441ca0);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(6);
+    return ((struct ObjUntyped *)(6))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441cb0 */
 uint32_t ObjSlots_ExchangeSlot7_441cb0(void)
 {
     AM_TRACE(0x441cb0);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(7);
+    return ((struct ObjUntyped *)(7))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441cc0 */
 uint32_t ObjSlots_ExchangeG6968b8WithSlot_441cc0(void)
 {
     AM_TRACE(0x441cc0);
-    ObjSlots_ExchangeG6968b8WithSlot_441be0(8);
+    ((struct ObjUntyped *)(8))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
     return 0;
 }
 
@@ -187,14 +190,14 @@ uint32_t ObjSlots_ExchangeG6968b8WithSlot_441cc0(void)
 uint32_t ExchangeSlot9_441cd0(void)
 {
     AM_TRACE(0x441cd0);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(9);
+    return ((struct ObjUntyped *)(9))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441ce0 */
 uint32_t ObjSlots_ExchangeG6968b8WithSlot_441ce0(void)
 {
     AM_TRACE(0x441ce0);
-    ObjSlots_ExchangeG6968b8WithSlot_441be0(0xa);
+    ((struct ObjUntyped *)(0xa))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
     return 0;
 }
 
@@ -202,7 +205,7 @@ uint32_t ObjSlots_ExchangeG6968b8WithSlot_441ce0(void)
 uint32_t ObjSlots_SelectSlot0xb_441cf0(void)
 {
     AM_TRACE(0x441cf0);
-    ObjSlots_ExchangeG6968b8WithSlot_441be0(0xb);
+    ((struct ObjUntyped *)(0xb))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
     return 0;
 }
 
@@ -210,14 +213,14 @@ uint32_t ObjSlots_SelectSlot0xb_441cf0(void)
 uint32_t ObjSlots_SelectSlot0xc_441d00(void)
 {
     AM_TRACE(0x441d00);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(0xc);
+    return ((struct ObjUntyped *)(0xc))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441d10 */
 uint32_t ObjSlots_ExchangeSlot0xd_441d10(void)
 {
     AM_TRACE(0x441d10);
-    ObjSlots_ExchangeG6968b8WithSlot_441be0(0xd);
+    ((struct ObjUntyped *)(0xd))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
     return 0;
 }
 
@@ -225,28 +228,28 @@ uint32_t ObjSlots_ExchangeSlot0xd_441d10(void)
 uint32_t ExchangeSlot14_441d20(void)
 {
     AM_TRACE(0x441d20);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(0xe);
+    return ((struct ObjUntyped *)(0xe))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441d30 */
 uint32_t ObjSlots_SelectSlot0xf_441d30(void)
 {
     AM_TRACE(0x441d30);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(0xf);
+    return ((struct ObjUntyped *)(0xf))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441d40 */
 uint32_t ObjSlots_SelectSlot0x10_441d40(void)
 {
     AM_TRACE(0x441d40);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(0x10);
+    return ((struct ObjUntyped *)(0x10))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441d50 */
 uint32_t ObjSlots_ExchangeG6968b8WithSlot_441d50(void)
 {
     AM_TRACE(0x441d50);
-    return ObjSlots_ExchangeG6968b8WithSlot_441be0(0x11);
+    return ((struct ObjUntyped *)(0x11))->ObjSlots_ExchangeG6968b8WithSlot_441be0();
 }
 
 /* 0x441d60 */

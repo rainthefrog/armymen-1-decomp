@@ -38,8 +38,9 @@ uint32_t Records6a99c0_AppendZeroed(void)
 }
 
 /* 0x46c390 */
-AM_THISCALL struct Obj46c390 *Table6a99c0_FindByLeadingDword(int32_t id)
+struct Obj46c390 * ObjUntyped::Table6a99c0_FindByLeadingDword(void)
 {
+    int32_t id = (int32_t)this;
     AM_TRACE(0x46c390);
 
     int32_t count = (int32_t)g_6a99b8;
@@ -59,8 +60,9 @@ AM_THISCALL struct Obj46c390 *Table6a99c0_FindByLeadingDword(int32_t id)
 }
 
 /* 0x46c3d0 */
-AM_THISCALL uint32_t Records6a99c0_AppendAndInitFromObj_46c3d0(void *arg_1)
+uint32_t ObjUntyped::Records6a99c0_AppendAndInitFromObj_46c3d0(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x46c3d0);
     struct Vehicle *obj = (struct Vehicle *)arg_1;
     struct MapObjectWithMask *entry = (struct MapObjectWithMask *)(uintptr_t)Records6a99c0_AppendZeroed();
@@ -100,7 +102,7 @@ AM_THISCALL uint32_t Records6a99c0_AppendAndInitFromObj_46c3d0(void *arg_1)
     ObjHead_449bd0(rec, (uint32_t)army, (uint8_t)rec->army_list_class,
                    (uint32_t)(int32_t)rec->field_0x068, index);
     ObjHead_449bf0((struct ObjHead *)rec, point);
-    ObjHead_449c80((struct ObjHead *)rec);
+    ((struct ObjHead *)((struct ObjHead *)rec))->ObjHead_449c80();
 
     {
         const uint32_t *src = (const uint32_t *)&obj->footprint_mask;
@@ -120,8 +122,9 @@ AM_THISCALL uint32_t Records6a99c0_AppendAndInitFromObj_46c3d0(void *arg_1)
 }
 
 /* 0x46c500 */
-AM_THISCALL uint32_t Obj_ClearFlag0Field7c_46c500(struct Obj4490d0 *arg_1)
+uint32_t Obj4490d0::Obj_ClearFlag0Field7c_46c500(void)
 {
+    struct Obj4490d0 * arg_1 = this;
     AM_TRACE(0x46c500);
 
     if (arg_1 != NULL) {
@@ -132,7 +135,7 @@ AM_THISCALL uint32_t Obj_ClearFlag0Field7c_46c500(struct Obj4490d0 *arg_1)
 
         ObjE4_ForceRelinkGridCells_42d4e0(&arg_1->field_0x07c, 1);
 
-        Grid507f78_DecrementByMask16((const struct Mask16 *)&arg_1->mask);
+        ((struct ObjUntyped *)((const struct Mask16 *)&arg_1->mask))->Grid507f78_DecrementByMask16();
     }
     return 0;
 }
@@ -163,7 +166,7 @@ uint32_t Array6a99c0_FreeUnflaggedEntries(void)
             i += 1U;
             offset += 0x3fffffffU;
         } else {
-            Obj_ReleaseEntryArrayAndFree_42d420(obj);
+            ((struct ObjE4 *)(obj))->Obj_ReleaseEntryArrayAndFree_42d420();
             lib_free(record);
             if ((int32_t)i < (int32_t)(count - 1U)) {
                 lib_memmove(&records[i], &records[i + 1U],
@@ -188,7 +191,7 @@ uint32_t Array6a99c0_FreeAllElements(void)
     table = (uint32_t *)(uintptr_t)g_recordPtrArray;
     while ((int32_t)i >= 0) {
         uint32_t entry = table[i];
-        ObjE4_ClearBit0ChainThenReleaseEntryArray(entry + 0x7c);
+        ((struct ObjUntyped *)(entry + 0x7c))->ObjE4_ClearBit0ChainThenReleaseEntryArray();
         lib_free((void *)(uintptr_t)entry);
         i -= 1;
     }
@@ -204,13 +207,14 @@ uint32_t Array6a99c0_FreeAllElements(void)
 }
 
 /* 0x46c660 */
-AM_THISCALL uint32_t Net_DispatchMessageType6ToObject(struct ObjectMsg *arg_1)
+uint32_t ObjectMsg::Net_DispatchMessageType6ToObject(void)
 {
+    struct ObjectMsg * arg_1 = this;
     AM_TRACE(0x46c660);
     struct Obj46c390 *obj;
     uint32_t result;
 
-    result = (uint32_t)Table6a99c0_FindByLeadingDword(arg_1->target_object_id);
+    result = (uint32_t)((struct ObjUntyped *)(arg_1->target_object_id))->Table6a99c0_FindByLeadingDword();
     if (result != 0 && arg_1->msg_type == 6) {
         obj = (struct Obj46c390 *)result;
         return ObjKind_Dispatch3Args_431f60(
@@ -236,8 +240,7 @@ AM_FIELD_AT(struct MsgType6, field_0x00e, 0xe);
 AM_STATIC_ASSERT(sizeof(struct MsgType6) == 0x14, "type 6 message size");
 
 /* 0x46c690 */
-AM_FASTCALL uint32_t Net_QueueMessageType6(void *arg_1, uint32_t arg_2,
-                                         uint32_t arg_3, void *arg_4)
+uint32_t AM_FASTCALL Net_QueueMessageType6(void *arg_1, uint32_t arg_2, uint32_t arg_3, void *arg_4)
 {
     AM_TRACE(0x46c690);
     const struct Obj431e70 *obj = (const struct Obj431e70 *)(arg_1);
@@ -249,6 +252,6 @@ AM_FASTCALL uint32_t Net_QueueMessageType6(void *arg_1, uint32_t arg_2,
     msg.hdr.msg_len = sizeof(msg);
     msg.hdr.subtype = 6;
     msg.field_0x008 = *value;
-    Net_AppendMsgToSendBuffer(&msg.hdr);
+    ((struct Msg425330 *)(&msg.hdr))->Net_AppendMsgToSendBuffer();
     return 0;
 }

@@ -20,19 +20,19 @@ uint32_t fn_4232e0(void)
 }
 
 /* 0x4232f0 */
-AM_FASTCALL uint32_t Obj_CallFn43b020OnField0x10IfNonNull_4232f0(struct Game *this)
+uint32_t AM_FASTCALL Obj_CallFn43b020OnField0x10IfNonNull_4232f0(struct Game *self_)
 {
     AM_TRACE(0x4232f0);
     uint32_t result = 0;
-    void (*frame_handler)(void) = this->frame_handler;
+    void (*frame_handler)(void) = self_->frame_handler;
     if (frame_handler != 0) {
-        result = Obj43b480_JumpTableOnField0x4_43b020((int32_t)(uintptr_t)frame_handler);
+        result = ((struct ObjUntyped *)((int32_t)(uintptr_t)frame_handler))->Obj43b480_JumpTableOnField0x4_43b020();
     }
     return result;
 }
 
 /* 0x423300 */
-AM_FASTCALL void ArmyItem_SetDefenderTarget_423300(struct ArmyItem *attacker, struct ArmyItem *defender)
+void AM_FASTCALL ArmyItem_SetDefenderTarget_423300(struct ArmyItem *attacker, struct ArmyItem *defender)
 {
     AM_TRACE(0x423300);
 
@@ -58,9 +58,9 @@ AM_FASTCALL void ArmyItem_SetDefenderTarget_423300(struct ArmyItem *attacker, st
     if (cur_target != attacker_obj && cur_target != NULL) {
         int32_t prio_new = (int32_t)ReturnConst_5_449a80();
         int32_t prio_cur = (int32_t)ReturnConst_5_449a80();
-        uint32_t pos_cur = Obj_GetDwordAtField0xcPtrPlus4_43afa0((int32_t)(uintptr_t)cur_target);
-        uint32_t pos_new = Obj_GetDwordAtField0xcPtrPlus4_43afa0((int32_t)(uintptr_t)attacker_obj);
-        uint32_t pos_self = Obj_GetDwordAtField0xcPtrPlus4_43afa0((int32_t)(uintptr_t)defender_obj);
+        uint32_t pos_cur = ((struct Trooper *)((int32_t)(uintptr_t)cur_target))->Obj_GetDwordAtField0xcPtrPlus4_43afa0();
+        uint32_t pos_new = ((struct Trooper *)((int32_t)(uintptr_t)attacker_obj))->Obj_GetDwordAtField0xcPtrPlus4_43afa0();
+        uint32_t pos_self = ((struct Trooper *)((int32_t)(uintptr_t)defender_obj))->Obj_GetDwordAtField0xcPtrPlus4_43afa0();
 
         if (prio_new < prio_cur) {
             chosen = cur_target;
@@ -77,24 +77,26 @@ AM_FASTCALL void ArmyItem_SetDefenderTarget_423300(struct ArmyItem *attacker, st
 }
 
 /* 0x4233e0 */
-AM_THISCALL uint32_t fn_4233e0(struct Rec4273e0 *this)
+uint32_t Rec4273e0::fn_4233e0(void)
 {
+    struct Rec4273e0 * self_ = this;
     struct Obj4490d0 *node;
 
     AM_TRACE(0x4233e0);
-    node = (struct Obj4490d0 *)(uintptr_t)this->field_0x00c;
-    return ListTable691a00_MoveNode(this->field_0x004, (int32_t)this->field_0x00c,
+    node = (struct Obj4490d0 *)(uintptr_t)self_->field_0x00c;
+    return ListTable691a00_MoveNode(self_->field_0x004, (int32_t)self_->field_0x00c,
                      (struct Obj4490d0 *)(uintptr_t)node->field_0x010,
                      node->field_0x004);
 }
 
 /* 0x423400 */
-AM_THISCALL uint32_t Obj_SetField0x30FromPtr10Field0c_423400(int32_t arg_1)
+uint32_t ObjUntyped::Obj_SetField0x30FromPtr10Field0c_423400(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x423400);
     struct ArmyItem *item = (struct ArmyItem *)(uintptr_t)arg_1;
     int32_t mode = item->position;
-    struct Trooper *candidate = (struct Trooper *)(uintptr_t)Obj_GetField0cOfPtr10_OrZero(arg_1);
+    struct Trooper *candidate = (struct Trooper *)(uintptr_t)((struct ObjUntyped *)(arg_1))->Obj_GetField0cOfPtr10_OrZero();
 
     if (candidate == NULL)
         return 0;
@@ -120,7 +122,7 @@ AM_THISCALL uint32_t Obj_SetField0x30FromPtr10Field0c_423400(int32_t arg_1)
     }
 
     if (kind == 1) {
-        uint32_t loc_0 = Obj_GetDwordAtField0xcPtrPlus4_43afa0(arg_1);
+        uint32_t loc_0 = ((struct Trooper *)(arg_1))->Obj_GetDwordAtField0xcPtrPlus4_43afa0();
         candidate = ArmyItem_FindNearestSlotToPoint((struct ArmyItem *)candidate, &loc_0);
     }
     ((struct Trooper *)(uintptr_t)item->field_0x00c)->target = candidate;
@@ -128,15 +130,16 @@ AM_THISCALL uint32_t Obj_SetField0x30FromPtr10Field0c_423400(int32_t arg_1)
 }
 
 /* 0x4234c0 */
-AM_THISCALL uint32_t Table691968_RevalidateNodesHavingAllFlagBits_4234c0(int32_t arg_1)
+uint32_t ObjUntyped::Table691968_RevalidateNodesHavingAllFlagBits_4234c0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4234c0);
     if (g_691978 != 0) {
         int32_t esi = *(int32_t *)((char *)a_691968 + arg_1 * 4);
         while (esi != 0) {
             uint32_t result = Obj_HasAllFlagBits((struct CObArray *)(esi), 0x8000000);
             if (result != 0) {
-                Obj_RevalidateField14AndSetField10_43a9b0(esi);
+                ((struct TargetNode *)(esi))->Obj_RevalidateField14AndSetField10_43a9b0();
             }
             esi = *(int32_t *)esi;
         }
@@ -145,7 +148,7 @@ AM_THISCALL uint32_t Table691968_RevalidateNodesHavingAllFlagBits_4234c0(int32_t
 }
 
 /* 0x423500 */
-AM_FASTCALL uint32_t Node691968_CreateForOwner(uint32_t arg_1, uint32_t arg_2, struct Node691968Owner *owner, uint32_t arg_4)
+uint32_t AM_FASTCALL Node691968_CreateForOwner(uint32_t arg_1, uint32_t arg_2, struct Node691968Owner *owner, uint32_t arg_4)
 {
     AM_TRACE(0x423500);
 
@@ -160,10 +163,11 @@ AM_FASTCALL uint32_t Node691968_CreateForOwner(uint32_t arg_1, uint32_t arg_2, s
 }
 
 /* 0x423540 */
-AM_THISCALL uint32_t Obj_Unlink_423540(void * arg_1)
+uint32_t ObjUntyped::Obj_Unlink_423540(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x423540);
-    List691968_UnlinkObjAndFree(arg_1);
+    ((struct TargetNode *)(arg_1))->List691968_UnlinkObjAndFree();
     return 0;
 }
 

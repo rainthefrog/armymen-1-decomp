@@ -24,6 +24,7 @@ struct Weapon {
     int16_t last_entry_slot;
     uint8_t kind_flag;
     uint8_t unknown_0x027;
+    AM_METHODS(Weapon)
 };
 AM_FIELD_AT(struct Weapon, field_0x004, 0x4);
 AM_FIELD_AT(struct Weapon, rec_indices, 0x1c);
@@ -103,6 +104,7 @@ struct PathFollower {
     uint8_t unknown_0x1b8[4];
     int32_t skip_waypoints_delay;
     uint8_t unknown_0x1c0[4];
+    AM_METHODS(PathFollower)
 };
 AM_FIELD_AT(struct PathFollower, route_failed, 0x1a8);
 AM_FIELD_AT(struct PathFollower, skip_waypoints_delay, 0x1bc);
@@ -229,6 +231,7 @@ struct Trooper {
     int32_t aim_heading;
     int32_t path_retry_until_ms;
     int32_t path_retry_object_id;
+    AM_METHODS(Trooper)
 };
 AM_FIELD_AT(struct Trooper, field_0x004_packed, 0x4);
 AM_FIELD_AT(struct Trooper, direction, 0x8);
@@ -587,6 +590,7 @@ struct Obj4490d0 {
     int32_t next_check_time_ms;
     int32_t field_0x300;
     int32_t field_0x304;
+    AM_METHODS(Obj4490d0)
 };
 AM_FIELD_AT(struct Obj4490d0, field_0x000, 0x0);
 AM_FIELD_AT(struct Obj4490d0, field_0x004, 0x4);
@@ -963,6 +967,7 @@ struct Army {
     int32_t field_0x19dc;
     uint32_t field_0x19e0;
     uint32_t field_0x19e4;
+    AM_METHODS(Army)
 };
 AM_STATIC_ASSERT(sizeof(struct Army) == 0x19e8, "record stride of 0x41a160");
 AM_FIELD_AT(struct Army, items_begin, 0x4);
@@ -1079,13 +1084,15 @@ struct ArmyItem {
     uint32_t slot_number;
     uint8_t pending_count;
     uint8_t field_0x089;
-    union __attribute__((packed, aligned(1))) {
+#pragma pack(push, 1)
+    union {
         struct {
             int16_t deploy_position_x;
             int16_t deploy_position_y;
         };
         uint32_t field_0x08a_dword;
     };
+#pragma pack(pop)
     uint16_t field_0x08e;
     union {
         uint32_t field_0x090;
@@ -1245,6 +1252,7 @@ struct ArmyItem {
     uint8_t field_0x2bb;
     int32_t deadline_tick_ms;
     int32_t field_0x2c0;
+    AM_METHODS(ArmyItem)
 };
 AM_STATIC_ASSERT(sizeof(struct ArmyItem) == 0x2c4, "vector item stride (loops: + 0x2c4)");
 AM_FIELD_AT(struct ArmyItem, allocated, 0x6c);
@@ -1258,7 +1266,7 @@ AM_FIELD_AT(struct ArmyItem, last_used_index, 0xdc);
 
 #if AM_HYBRID
 #define g_armies (&AM_AT(struct Army, 0x4f7820))
-AM_FASTCALL struct Army *Army_Get(int32_t index);
+struct Army * AM_FASTCALL Army_Get(int32_t index);
 #define OBJID_ARMY_PLUS1(id)  (((id) >> 26) & 7)
 #define OBJID_KIND(id)        (((id) >> 22) & 0xf)
 #endif

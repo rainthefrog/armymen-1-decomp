@@ -13,11 +13,12 @@
 #include "hybrid/072_misc_4395b0.h"
 
 /* 0x4395b0 */
-AM_THISCALL int32_t Obj4395b0_Create(int32_t this)
+int32_t ObjUntyped::Obj4395b0_Create(void)
 {
+    int32_t self_ = (int32_t)this;
     AM_TRACE(0x4395b0);
 
-    int32_t ebx = this;
+    int32_t ebx = self_;
 
     struct ActionState *esi = (struct ActionState *)lib_malloc(0x24);
 
@@ -56,7 +57,7 @@ AM_THISCALL int32_t Obj4395b0_Create(int32_t this)
     ObjE4_Init_414340((struct ObjE4 *)(int32_t)esi->sprite, 0, 0,
               (int16_t *)ecx3, dx, ecx2, 1);
 
-    int32_t var3 = ObjId_ResolveByTypeNibble(ebx);
+    int32_t var3 = ((struct ObjUntyped *)(ebx))->ObjId_ResolveByTypeNibble();
 
     ObjE4_SetField0C_414810((void *)(int32_t)esi->sprite, var3);
 
@@ -64,7 +65,7 @@ AM_THISCALL int32_t Obj4395b0_Create(int32_t this)
     ecx5 >>= 0x1a;
     ecx5 &= 0x7;
     ecx5--;
-    int32_t eax4 = Table4f75e8_GetEntry_418ba0(ecx5);
+    int32_t eax4 = ((struct ObjUntyped *)(ecx5))->Table4f75e8_GetEntry_418ba0();
 
     int32_t edx = (int)(esi->sprite);
     ((struct ObjE4 *)(int32_t)edx)->field_0x008 = eax4;
@@ -73,7 +74,7 @@ AM_THISCALL int32_t Obj4395b0_Create(int32_t this)
 }
 
 /* 0x439660 */
-AM_FASTCALL uint32_t Obj4395b0_SetIndex_439660(struct ActionState *obj, int32_t row)
+uint32_t AM_FASTCALL Obj4395b0_SetIndex_439660(struct ActionState *obj, int32_t row)
 {
     AM_TRACE(0x439660);
     obj->row = row;
@@ -81,13 +82,14 @@ AM_FASTCALL uint32_t Obj4395b0_SetIndex_439660(struct ActionState *obj, int32_t 
 }
 
 /* 0x439680 */
-AM_THISCALL void Obj4395b0_Free(struct ActionState *obj)
+void ActionState::Obj4395b0_Free(void)
 {
+    struct ActionState * obj = this;
     AM_TRACE(0x439680);
     if (obj == NULL)
         return;
     if (obj->sprite != NULL) {
-        ObjE4_ClearBit0ChainThenReleaseEntryArray((uint32_t)obj->sprite);
+        ((struct ObjUntyped *)((uint32_t)obj->sprite))->ObjE4_ClearBit0ChainThenReleaseEntryArray();
         lib_free(obj->sprite);
         obj->sprite = NULL;
     }
@@ -95,8 +97,9 @@ AM_THISCALL void Obj4395b0_Free(struct ActionState *obj)
 }
 
 /* 0x4396c0 */
-AM_THISCALL uint32_t Obj4395b0_SetPointAndDir_4396c0(struct ActionState *obj, uint32_t xy)
+uint32_t ActionState::Obj4395b0_SetPointAndDir_4396c0(uint32_t xy)
 {
+    struct ActionState * obj = this;
     AM_TRACE(0x4396c0);
     return ObjE4_SetPointAndDir_414400((struct ObjE4 *)((int32_t)obj->sprite), xy, (uint16_t)(xy >> 16), 0xffffffffu);
 }

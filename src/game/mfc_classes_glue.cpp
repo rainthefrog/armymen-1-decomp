@@ -12,7 +12,7 @@
 
 void MfcGlue_MainFrameConstructed(void)
 {
-    Obj507e18_SetField0(g_obj_4b41e4, 0);
+    ((struct Display *)(g_obj_4b41e4))->Obj507e18_SetField0(0);
 }
 
 void MfcGlue_MainFrameDestructing(void)
@@ -39,32 +39,32 @@ void MfcGlue_AppDestructing(void)
 
 int MfcGlue_AppInitInstance(void *app)
 {
-    return (int)App_InitInstance((struct App *)app);
+    return (int)((struct App *)((struct App *)app))->App_InitInstance();
 }
 
 int MfcGlue_AppRun(void *app)
 {
-    return (int)App_MessageLoop((struct App *)app);
+    return (int)((struct App *)((struct App *)app))->App_MessageLoop();
 }
 
 long MfcGlue_WindowProc(void *frame, unsigned message, unsigned wParam, long lParam)
 {
-    return (long)CMainFrame_WindowProc((struct CMainFrame *)frame, message, wParam, (int32_t)lParam);
+    return (long)((struct CMainFrame *)((struct CMainFrame *)frame))->CMainFrame_WindowProc(message, wParam, (int32_t)lParam);
 }
 
 int MfcGlue_OnCreate(void *frame, void *createstruct)
 {
-    return (int)Game_Init((uint32_t)(uintptr_t)frame, (uint32_t)(uintptr_t)createstruct);
+    return (int)((struct ObjUntyped *)((uint32_t)(uintptr_t)frame))->Game_Init((uint32_t)(uintptr_t)createstruct);
 }
 
 void MfcGlue_OnDestroy(void *frame)
 {
-    Game_Shutdown((uint32_t)(uintptr_t)frame);
+    ((struct ObjUntyped *)((uint32_t)(uintptr_t)frame))->Game_Shutdown();
 }
 
 void MfcGlue_OnClose(void *frame)
 {
-    CMainFrame_OnClose((uint32_t)(uintptr_t)frame);
+    ((struct ObjUntyped *)((uint32_t)(uintptr_t)frame))->CMainFrame_OnClose();
 }
 
 void MfcGlue_OnPaletteChanged(void *focus_wnd)
@@ -74,47 +74,47 @@ void MfcGlue_OnPaletteChanged(void *focus_wnd)
 
 void MfcGlue_OnTimer(void *frame, unsigned id)
 {
-    GameWnd_OnTimer((int32_t)(uintptr_t)frame, (int32_t)id);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)frame))->GameWnd_OnTimer((int32_t)id);
 }
 
 void MfcGlue_OnKeyDown(void *frame, unsigned ch, unsigned rep, unsigned flags)
 {
-    KeyBinding_ProcessKey((struct CMainFrame *)frame, ch, rep, flags);
+    ((struct CMainFrame *)((struct CMainFrame *)frame))->KeyBinding_ProcessKey(ch, rep, flags);
 }
 
 void MfcGlue_OnKeyUp(void *frame, unsigned ch, unsigned rep, unsigned flags)
 {
-    CMainFrame_OnKeyUp((struct CMainFrame *)frame, ch, rep, flags);
+    ((struct CMainFrame *)((struct CMainFrame *)frame))->CMainFrame_OnKeyUp(ch, rep, flags);
 }
 
 void MfcGlue_OnChar(void *frame, unsigned ch, unsigned rep, unsigned flags)
 {
-    CMainFrame_OnChar((struct CMainFrame *)frame, ch, rep, flags);
+    ((struct CMainFrame *)((struct CMainFrame *)frame))->CMainFrame_OnChar(ch, rep, flags);
 }
 
 void MfcGlue_OnLButtonDown(void *frame, unsigned flags, int x, int y)
 {
-    CMainFrame_OnLButtonDown((struct CMainFrame *)frame, flags, x, y);
+    ((struct CMainFrame *)((struct CMainFrame *)frame))->CMainFrame_OnLButtonDown(flags, x, y);
 }
 
 void MfcGlue_OnLButtonUp(void *frame, unsigned flags, int x, int y)
 {
-    CMainFrame_OnLButtonUp((int32_t)(uintptr_t)frame, flags, x, y);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)frame))->CMainFrame_OnLButtonUp(flags, x, y);
 }
 
 void MfcGlue_OnRButtonDown(void *frame, unsigned flags, int x, int y)
 {
-    CMainFrame_OnRButtonDown((int32_t)(uintptr_t)frame, flags, x, y);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)frame))->CMainFrame_OnRButtonDown(flags, x, y);
 }
 
 void MfcGlue_OnRButtonUp(void *frame, unsigned flags, int x, int y)
 {
-    CMainFrame_OnRButtonUp((int32_t)(uintptr_t)frame, flags, x, y);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)frame))->CMainFrame_OnRButtonUp(flags, x, y);
 }
 
 void MfcGlue_OnMouseMove(void *frame, unsigned flags, int x, int y)
 {
-    GameWnd_OnMouseMove((int32_t)(uintptr_t)frame, flags, x, y);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)frame))->GameWnd_OnMouseMove(flags, x, y);
 }
 
 /* 0x409430 */

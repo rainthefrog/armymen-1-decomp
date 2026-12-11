@@ -13,7 +13,7 @@
 #include "hybrid/062_misc_432450.h"
 
 /* 0x432450 */
-AM_FASTCALL int32_t GetRandomInRange_432450(int32_t arg_1, int32_t arg_2)
+int32_t AM_FASTCALL GetRandomInRange_432450(int32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x432450);
     {
@@ -34,7 +34,7 @@ AM_FASTCALL int32_t GetRandomInRange_432450(int32_t arg_1, int32_t arg_2)
 }
 
 /* 0x432470 */
-AM_STDCALL double Rand_DoubleInRange(double arg_1, double arg_2)
+double AM_STDCALL Rand_DoubleInRange(double arg_1, double arg_2)
 {
     AM_TRACE(0x432470);
 
@@ -48,7 +48,7 @@ AM_STDCALL double Rand_DoubleInRange(double arg_1, double arg_2)
 }
 
 /* 0x4324a0 */
-AM_FASTCALL int32_t Math_ApproxDistanceShortPoints(void * arg_1, void * arg_2)
+int32_t AM_FASTCALL Math_ApproxDistanceShortPoints(void *arg_1, void *arg_2)
 {
     AM_TRACE(0x4324a0);
     int32_t var_eax;

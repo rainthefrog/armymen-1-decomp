@@ -13,15 +13,17 @@
 #include "hybrid/092_name.h"
 
 /* 0x446710 */
-AM_THISCALL uint32_t Vehicle_GetTypeName(int32_t arg_1)
+uint32_t ObjUntyped::Vehicle_GetTypeName(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x446710);
     return ((uint32_t *)a_4bd06c)[arg_1 * 2];
 }
 
 /* 0x446720 */
-AM_THISCALL void * UnitType_Name(int32_t arg_1)
+void * ObjUntyped::UnitType_Name(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x446720);
     if (arg_1 < 8) {
         return ((void **)a_4bd620)[arg_1];
@@ -30,8 +32,9 @@ AM_THISCALL void * UnitType_Name(int32_t arg_1)
 }
 
 /* 0x446740 */
-AM_THISCALL uint32_t TrooperType_Name(int32_t arg_1)
+uint32_t ObjUntyped::TrooperType_Name(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x446740);
     if (arg_1 < 8) {
         return *(uint32_t *)((char *)a_4bd648 + arg_1 * 4);
@@ -40,8 +43,9 @@ AM_THISCALL uint32_t TrooperType_Name(int32_t arg_1)
 }
 
 /* 0x446760 */
-AM_THISCALL char * GetWeaponString_446760(uint32_t arg_1)
+char * ObjUntyped::GetWeaponString_446760(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x446760);
     uint32_t idx = arg_1 - 1;
     if (idx > 0x14) {
@@ -84,8 +88,9 @@ AM_THISCALL char * GetWeaponString_446760(uint32_t arg_1)
 }
 
 /* 0x446830 */
-AM_THISCALL uint32_t Item_GetName(struct ArmyItem *item)
+uint32_t ArmyItem::Item_GetName(void)
 {
+    struct ArmyItem * item = this;
     AM_TRACE(0x446830);
     if (item == NULL) {
         return (uint32_t)s_4bdd9c;
@@ -97,11 +102,11 @@ AM_THISCALL uint32_t Item_GetName(struct ArmyItem *item)
     case 0:
         return (uint32_t)s_4bddb8;
     case 1:
-        return Item_FormatName(item);
+        return ((struct ObjUntyped *)(item))->Item_FormatName();
     case 2:
-        return Vehicle_GetTypeName((int32_t)((((int32_t)packed >> 0x10) & 0x3f) - 1));
+        return ((struct ObjUntyped *)((int32_t)((((int32_t)packed >> 0x10) & 0x3f) - 1)))->Vehicle_GetTypeName();
     case 4:
-        return TrooperType_Name((int32_t)((((int32_t)packed >> 0x10) & 0x3f) - 1));
+        return ((struct ObjUntyped *)((int32_t)((((int32_t)packed >> 0x10) & 0x3f) - 1)))->TrooperType_Name();
     case 5:
         return (uint32_t)s_4bdca0;
     case 6:

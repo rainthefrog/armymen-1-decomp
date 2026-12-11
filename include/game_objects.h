@@ -20,6 +20,7 @@ struct Rec4273e0 {
     uint32_t field_0x008;
     uint32_t field_0x00c;
     uint32_t field_0x010;
+    AM_METHODS(Rec4273e0)
 };
 AM_FIELD_AT(struct Rec4273e0, field_0x004, 0x4);
 AM_FIELD_AT(struct Rec4273e0, field_0x008, 0x8);
@@ -58,7 +59,7 @@ AM_FIELD_AT(struct Rec507f80, cost, 0x06);
 AM_FIELD_AT(struct Rec507f80, bucket_next, 0x0a);
 AM_FIELD_AT(struct Rec507f80, bucket_prev, 0x0c);
 
-typedef AM_FASTCALL void (*EventCallback44ede0)(int32_t category, int32_t id,
+typedef void (AM_FASTCALL *EventCallback44ede0)(int32_t category, int32_t id,
                                                uint32_t event_arg, uint32_t handler_arg);
 struct EventHandlerNode {
     EventCallback44ede0 callback;
@@ -112,6 +113,7 @@ struct NetQueue {
     struct NetQueueNode *head;
     struct NetQueueNode *tail;
     int32_t count;
+    AM_METHODS(NetQueue)
 };
 AM_FIELD_AT(struct NetQueue, count, 0xc);
 AM_STATIC_ASSERT(sizeof(struct NetQueue) == 0x10, "NetQueue");
@@ -176,6 +178,7 @@ struct NetPlayerRecord {
     int32_t samples[0x20];
     uint32_t resent_seq_marks[0x78];
     uint32_t requested_seq_marks[0x78];
+    AM_METHODS(NetPlayerRecord)
 };
 AM_FIELD_AT(struct NetPlayerRecord, out_of_order_queue, 0x78);
 AM_FIELD_AT(struct NetPlayerRecord, next_send_seq, 0x94);
@@ -249,6 +252,7 @@ struct CArchive {
     uint8_t *end;
     uint8_t *buffer;
     uint8_t field_0x030[0x14];
+    AM_METHODS(CArchive)
 };
 
 AM_FIELD_AT(struct CArchive, file_path, 0x10);
@@ -262,7 +266,7 @@ AM_FIELD_AT(struct CArchive, buffer, 0x2c);
 struct CObject;
 struct CObjectVtable {
     const void *(*slot_0x00)(void);
-    AM_THISCALL void (*slot_0x04)(struct CObject *self, uint32_t flags);
+    void (CObject::*slot_0x04)(uint32_t flags);
 };
 struct CObject {
     const struct CObjectVtable *vtable;
@@ -275,6 +279,7 @@ struct CObArray {
     int32_t size;
     int32_t capacity;
     int32_t grow_by;
+    AM_METHODS(CObArray)
 };
 
 AM_STATIC_ASSERT(sizeof(struct CObArray) == 0x14, "CObArray runtime-class size");
@@ -286,7 +291,7 @@ AM_FIELD_AT(struct CObArray, grow_by, 0x10);
 struct CObArrayVtable {
     const void *field_0x00;
     const void *field_0x04;
-    AM_THISCALL void (*slot_0x08)(struct CObArray *self, struct CArchive *ar);
+    void (CObArray::*slot_0x08)(struct CArchive *ar);
 };
 
 struct CSpriteCatalogVtable;
@@ -295,10 +300,10 @@ struct CSpriteCatalog;
 
 struct CSpriteCatalogVtable {
     const void *(*slot_0x00)(void);
-    AM_THISCALL void (*slot_0x04)(struct CSpriteCatalog *self, uint32_t flags);
-    AM_THISCALL void (*slot_0x08)(struct CSpriteCatalog *self, void *arg);
-    AM_THISCALL void (*slot_0x0c)(struct CSpriteCatalog *self);
-    AM_THISCALL void (*slot_0x10)(struct CSpriteCatalog *self, uint32_t arg);
+    void (CSpriteCatalog::*slot_0x04)(uint32_t flags);
+    void (CSpriteCatalog::*slot_0x08)(void *arg);
+    void (CSpriteCatalog::*slot_0x0c)(void);
+    void (CSpriteCatalog::*slot_0x10)(uint32_t arg);
 };
 
 struct CatalogSlotRec {
@@ -354,6 +359,7 @@ struct CSpriteCatalog {
     int32_t objects_size;
     struct CObArray objects;
     uint32_t field_0x030;
+    AM_METHODS(CSpriteCatalog)
 };
 #endif
 
@@ -379,6 +385,7 @@ struct CSpriteSequenceMember {
     int32_t size;
     int32_t capacity;
     int32_t grow_by;
+    AM_METHODS(CSpriteSequenceMember)
 };
 
 AM_STATIC_ASSERT(sizeof(struct CSpriteSequenceMember) == 0x14, "CSpriteSequenceMember span (CSpriteSequence +0x24..+0x38)");
@@ -389,10 +396,9 @@ AM_FIELD_AT(struct CSpriteSequenceMember, grow_by, 0x10);
 
 struct CSpriteSequenceVtable;
 struct CSpriteSequenceMemberVtable {
-    void (AM_THISCALL *slot_0)(void *);
-    void (AM_THISCALL *slot_1)(void *);
-    void (AM_THISCALL *slot_2)(const struct CSpriteSequenceMemberVtable **,
-                              struct CArchive *);
+    void (ObjUntyped::*slot_0)(void);
+    void (ObjUntyped::*slot_1)(void);
+    void (ObjUntyped::*slot_2)(struct CArchive *);
 };
 
 #ifndef __cplusplus
@@ -418,6 +424,7 @@ struct CSpriteSequence {
     struct CPtrArray points;
     struct CPtrArray field_0x060;
     uint32_t field_0x074;
+    AM_METHODS(CSpriteSequence)
 };
 #else
 #include "sprite_catalog_class.h"
@@ -483,6 +490,7 @@ struct Image {
     uint8_t unknown_0x03d[3];
     struct NamedBitmapRecord *shared_record;
     int32_t slot_index;
+    AM_METHODS(Image)
 };
 AM_FIELD_AT(struct Image, source_rect, 0x18);
 AM_FIELD_AT(struct Image, field_0x02c, 0x2c);
@@ -545,6 +553,7 @@ struct Obj45cc50 {
     };
     int32_t count;
     void *children[9];
+    AM_METHODS(Obj45cc50)
 };
 AM_FIELD_AT(struct Obj45cc50, field_0x000, 0x0);
 AM_FIELD_AT(struct Obj45cc50, box_x_offset, 0x4);
@@ -663,6 +672,7 @@ struct Obj6a5944 {
     uint16_t height;
     int32_t count;
     struct Obj45cc50 *children[73];
+    AM_METHODS(Obj6a5944)
 };
 AM_FIELD_AT(struct Obj6a5944, field_0x000, 0x0);
 AM_FIELD_AT(struct Obj6a5944, state_index, 0x4);
@@ -687,6 +697,7 @@ struct CWndControl {
     uint8_t unknown_0x020[0x40];
     uint32_t selected_index;
     uint32_t previous_selected_index;
+    AM_METHODS(CWndControl)
 };
 AM_FIELD_AT(struct CWndControl, hwnd, 0x1c);
 AM_FIELD_AT(struct CWndControl, selected_index, 0x60);
@@ -704,6 +715,7 @@ struct DashboardEntry {
     int32_t kind;
     int32_t enabled_index;
     void *widget_data;
+    AM_METHODS(DashboardEntry)
 };
 AM_FIELD_AT(struct DashboardEntry, kind, 0x0);
 AM_FIELD_AT(struct DashboardEntry, enabled_index, 0x4);
@@ -930,7 +942,7 @@ struct Obj696eacKind4Data {
     uint8_t unknown_0x00b[0xd];
     const char **row_texts;
     uint8_t unknown_0x01c[0xc];
-    AM_THISCALL void (*field_0x028)(struct Obj696eacKind4Data *);
+    void (Obj696eacKind4Data::*field_0x028)(void);
 };
 AM_FIELD_AT(struct Obj696eacKind4Data, kind_byte, 0x0);
 AM_FIELD_AT(struct Obj696eacKind4Data, first_index_offset, 0x2);
@@ -992,6 +1004,7 @@ struct Dashboard {
     int32_t text_entry_edited;
     int32_t text_entry_active;
     uint8_t entry_enabled[4];
+    AM_METHODS(Dashboard)
 };
 AM_FIELD_AT(struct Dashboard, entries, 0x0);
 AM_FIELD_AT(struct Dashboard, region_count, 0x138);
@@ -1011,9 +1024,9 @@ AM_FIELD_AT(struct Dashboard, text_entry_active, 0x180);
 AM_FIELD_AT(struct Dashboard, entry_enabled, 0x184);
 AM_STATIC_ASSERT(sizeof(struct Dashboard) == 0x188, "Dashboard");
 
-typedef AM_FASTCALL void (*CMainFrameCharFn)(uint32_t ch, int32_t input_delay);
-typedef AM_FASTCALL int32_t (*CMainFrameKeyFn)(uint32_t key, int32_t zero);
-typedef AM_FASTCALL void (*CMainFrameMouseFn)(uint32_t flags, POINT point);
+typedef void (AM_FASTCALL *CMainFrameCharFn)(uint32_t ch, int32_t input_delay);
+typedef int32_t (AM_FASTCALL *CMainFrameKeyFn)(uint32_t key, int32_t zero);
+typedef void (AM_FASTCALL *CMainFrameMouseFn)(uint32_t flags, POINT point);
 struct KeyDispatchEntry;
 
 struct CMainFrame {
@@ -1084,6 +1097,7 @@ struct CMainFrame {
     int32_t records_marked;
     uint32_t key_modifier_bits;
     int32_t timer_id;
+    AM_METHODS(CMainFrame)
 };
 AM_FIELD_AT(struct CMainFrame, hwnd, 0x1c);
 AM_FIELD_AT(struct CMainFrame, field_0x0bc, 0xbc);
@@ -1102,46 +1116,46 @@ AM_STATIC_ASSERT(sizeof(struct CMainFrame) == 0x118, "CMainFrame runtime-class s
 struct App;
 struct AppVtable {
     const void *(*slot_0x00)(void);
-    AM_THISCALL struct App *(*slot_0x04)(struct App *self, uint32_t flags);
-    AM_THISCALL void (*slot_0x08)(struct App *self, uint32_t arg);
-    AM_THISCALL void (*slot_0x0c)(struct App *self);
-    AM_THISCALL void (*slot_0x10)(struct App *self, uint32_t arg);
-    AM_THISCALL uint32_t (*slot_0x14)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x18)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x1c)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x20)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x24)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x28)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x2c)(struct App *self);
+    struct App * (App::*slot_0x04)(uint32_t flags);
+    void (App::*slot_0x08)(uint32_t arg);
+    void (App::*slot_0x0c)(void);
+    void (App::*slot_0x10)(uint32_t arg);
+    uint32_t (App::*slot_0x14)(void);
+    uint32_t (App::*slot_0x18)(void);
+    uint32_t (App::*slot_0x1c)(void);
+    uint32_t (App::*slot_0x20)(void);
+    uint32_t (App::*slot_0x24)(void);
+    uint32_t (App::*slot_0x28)(void);
+    uint32_t (App::*slot_0x2c)(void);
     const void *(*slot_0x30)(void);
-    AM_THISCALL uint32_t (*slot_0x34)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x38)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x3c)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x40)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x44)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x48)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x4c)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x50)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x54)(struct App *self);
-    AM_THISCALL uint32_t (*init_instance)(struct App *self);
-    AM_THISCALL uint32_t (*message_loop)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x60)(struct App *self);
-    AM_THISCALL uint32_t (*pump_message)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x68)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x6c)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x70)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x74)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x78)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x7c)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x80)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x84)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x88)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x8c)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x90)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x94)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x98)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0x9c)(struct App *self);
-    AM_THISCALL uint32_t (*slot_0xa0)(struct App *self);
+    uint32_t (App::*slot_0x34)(void);
+    uint32_t (App::*slot_0x38)(void);
+    uint32_t (App::*slot_0x3c)(void);
+    uint32_t (App::*slot_0x40)(void);
+    uint32_t (App::*slot_0x44)(void);
+    uint32_t (App::*slot_0x48)(void);
+    uint32_t (App::*slot_0x4c)(void);
+    uint32_t (App::*slot_0x50)(void);
+    uint32_t (App::*slot_0x54)(void);
+    uint32_t (App::*init_instance)(void);
+    uint32_t (App::*message_loop)(void);
+    uint32_t (App::*slot_0x60)(void);
+    uint32_t (App::*pump_message)(void);
+    uint32_t (App::*slot_0x68)(void);
+    uint32_t (App::*slot_0x6c)(void);
+    uint32_t (App::*slot_0x70)(void);
+    uint32_t (App::*slot_0x74)(void);
+    uint32_t (App::*slot_0x78)(void);
+    uint32_t (App::*slot_0x7c)(void);
+    uint32_t (App::*slot_0x80)(void);
+    uint32_t (App::*slot_0x84)(void);
+    uint32_t (App::*slot_0x88)(void);
+    uint32_t (App::*slot_0x8c)(void);
+    uint32_t (App::*slot_0x90)(void);
+    uint32_t (App::*slot_0x94)(void);
+    uint32_t (App::*slot_0x98)(void);
+    uint32_t (App::*slot_0x9c)(void);
+    uint32_t (App::*slot_0xa0)(void);
 };
 AM_STATIC_ASSERT(sizeof(struct AppVtable) == 0xa4, "App vtable 0x4a00a8, 41 slots");
 struct App {
@@ -1159,6 +1173,7 @@ struct App {
     uint32_t product_version_ls;
     uint32_t file_version_ms;
     uint32_t file_version_ls;
+    AM_METHODS(App)
 };
 AM_FIELD_AT(struct App, main_wnd, 0x1c);
 AM_FIELD_AT(struct App, module_handle, 0x68);
@@ -1496,6 +1511,7 @@ struct NetConnection {
     int32_t receive_rate_sample_count;
     int32_t send_rate_over_2880_count;
     int32_t receive_rate_over_2880_count;
+    AM_METHODS(NetConnection)
 };
 AM_FIELD_AT(struct NetConnection, field_0x000, 0x0);
 AM_FIELD_AT(struct NetConnection, field_0x004, 0x4);
@@ -1728,6 +1744,7 @@ struct DriveNode {
     struct CString volume_path;
     int32_t root_directory_length;
     struct CString root_dir;
+    AM_METHODS(DriveNode)
 };
 AM_STATIC_ASSERT(sizeof(struct DriveNode) == 0x18, "DriveNode");
 AM_FIELD_AT(struct DriveNode, next, 0x00);
@@ -1746,6 +1763,7 @@ struct DriveManager {
     struct DriveNode *drive_list_tail;
     int32_t skip_cwd_search;
     struct CString volume_label;
+    AM_METHODS(DriveManager)
 };
 AM_STATIC_ASSERT(sizeof(struct DriveManager) == 0x20, "DriveManager");
 AM_FIELD_AT(struct DriveManager, current_drive, 0x00);
@@ -1835,6 +1853,7 @@ struct Obj6a5050 {
     int32_t max_text_length;
     int32_t text_width;
     struct Obj6a5050 *field_0x334;
+    AM_METHODS(Obj6a5050)
 };
 AM_FIELD_AT(struct Obj6a5050, field_0x004, 0x4);
 AM_FIELD_AT(struct Obj6a5050, handler_event0, 0x28);
@@ -1943,6 +1962,7 @@ struct ActionState {
     int32_t entry_index;
     struct ObjE4 *sprite;
     int32_t last_direction;
+    AM_METHODS(ActionState)
 };
 AM_FIELD_AT(struct ActionState, entry_index, 0x18);
 AM_FIELD_AT(struct ActionState, sprite, 0x1c);
@@ -1979,6 +1999,7 @@ struct AiDefaultLeafRecord {
             char mission_string[0xc8 - 0x65];
         };
     };
+    AM_METHODS(AiDefaultLeafRecord)
 };
 AM_FIELD_AT(struct AiDefaultLeafRecord, key, 0x8);
 AM_FIELD_AT(struct AiDefaultLeafRecord, sound_table, 0x1c);
@@ -2078,6 +2099,7 @@ struct ObjE4SeqTable {
     int16_t entry_count;
     uint8_t unknown_0x002[2];
     struct ObjE4SeqEntry *sequence_entries;
+    AM_METHODS(ObjE4SeqTable)
 };
 AM_FIELD_AT(struct ObjE4SeqTable, sequence_entries, 0x4);
 
@@ -2185,6 +2207,7 @@ struct AsfObjectRecord {
         uint32_t field_0x018_dword;
         uint8_t field_0x018;
     };
+    AM_METHODS(AsfObjectRecord)
 };
 AM_STATIC_ASSERT(sizeof(struct AsfObjectRecord) == 0x1c, "0x46b750 input");
 
@@ -2270,7 +2293,7 @@ struct ObjE4 {
     int16_t pivot_to_bottom;
     int16_t callback_sequence_id;
     int16_t callback_frame;
-    AM_THISCALL void (*field_0x0d0)(struct ObjE4 *);
+    void (ObjE4::*field_0x0d0)(void);
     struct ObjE4 *next;
     union {
         int32_t field_0x0d8;
@@ -2280,6 +2303,7 @@ struct ObjE4 {
     uint8_t unknown_0x0dd;
     uint8_t unknown_0x0de[0x2];
     int32_t sound_id;
+    AM_METHODS(ObjE4)
 };
 AM_FIELD_AT(struct ObjE4, flags_linked_0x2, 0x0);
 AM_FIELD_AT(struct ObjE4, current_image, 0x4);
@@ -2332,7 +2356,7 @@ AM_STATIC_ASSERT(sizeof(struct ObjE4) == 0xe4, "ObjE4");
 struct KeyDispatchEntry {
     uint32_t key_min;
     uint32_t key_max;
-    AM_FASTCALL void (*field_0x008)(uint32_t value, uint32_t arg);
+    void (AM_FASTCALL *field_0x008)(uint32_t value, uint32_t arg);
     uint32_t modifier_bits;
 };
 AM_STATIC_ASSERT(sizeof(struct KeyDispatchEntry) == 0x10, "KeyDispatchEntry");
@@ -2467,6 +2491,7 @@ struct Vehicle {
     uint32_t next_override_time;
     uint32_t action;
     uint32_t stored_pos;
+    AM_METHODS(Vehicle)
 };
 AM_FIELD_AT(struct Vehicle, target_node, 0x2c);
 AM_FIELD_AT(struct Vehicle, sprite, 0x9c);
@@ -2523,6 +2548,7 @@ struct TargetNode {
     uint16_t field_0x020;
     uint16_t targeting_count;
     struct TargetNode *targeting_nodes[1];
+    AM_METHODS(TargetNode)
 };
 AM_FIELD_AT(struct TargetNode, field_0x004, 0x04);
 AM_FIELD_AT(struct TargetNode, flags_bitmask, 0x08);
@@ -2565,6 +2591,7 @@ struct Msg425330 {
     uint16_t msg_len;
     int16_t subtype;
     uint32_t object_id;
+    AM_METHODS(Msg425330)
 };
 
 struct Msg425330Len14 {
@@ -2705,6 +2732,7 @@ struct ObjectMsg {
         struct Msg4346e0_k6_16 k6_16;
         struct ConsumeKindCounterMsg k6_1a;
     } u;
+    AM_METHODS(ObjectMsg)
 };
 AM_FIELD_AT(struct ObjectMsg, target_object_id, 0x4);
 AM_FIELD_AT(struct ObjectMsg, u, 0x8);
@@ -2850,6 +2878,7 @@ struct MapObject {
     };
     uint32_t object_layer;
     uint32_t drop_time_ms;
+    AM_METHODS(MapObject)
 };
 AM_FIELD_AT(struct MapObject, weapon, 0x20);
 AM_FIELD_AT(struct MapObject, field_0x068, 0x68);
@@ -2909,6 +2938,7 @@ struct ObjHead {
     int16_t field_0x014;
     uint8_t unknown_0x016[2];
     int32_t stored_cell;
+    AM_METHODS(ObjHead)
 };
 AM_FIELD_AT(struct ObjHead, x_coord, 0x04);
 AM_FIELD_AT(struct ObjHead, y, 0x06);
@@ -2996,6 +3026,7 @@ struct NodePool {
     int32_t capacity;
     int32_t compaction_headroom;
     struct PoolNode *pool_array;
+    AM_METHODS(NodePool)
 };
 AM_FIELD_AT(struct NodePool, last_slot_index, 0x00);
 AM_FIELD_AT(struct NodePool, tail_active_slot_index, 0x04);
@@ -3015,6 +3046,7 @@ struct SightedObject {
     uint8_t flags_damaged_0x40;
     uint8_t unknown_0x071[0x53];
     int32_t field_0x0c4;
+    AM_METHODS(SightedObject)
 };
 AM_FIELD_AT(struct SightedObject, divisor, 0x1e);
 AM_FIELD_AT(struct SightedObject, sighting_time_ms, 0x30);
@@ -3071,6 +3103,7 @@ struct MapView {
     struct ArmyObjectEntry *entry_list;
     int16_t center_x;
     int16_t center_y;
+    AM_METHODS(MapView)
 };
 AM_FIELD_AT(struct MapView, image, 0x04);
 AM_STATIC_ASSERT(sizeof(struct MapView) == 0x60, "0x4385d0: malloc(0x60)");
@@ -3134,7 +3167,7 @@ AM_FIELD_AT(struct Smack, frame_index, 0x374);
 
 struct SmackMovie;
 struct SmackVideoVtable {
-    AM_THISCALL uint32_t (*slot_0x00)(struct SmackMovie *self);
+    uint32_t (SmackMovie::*slot_0x00)(void);
 };
 struct SmackMovie {
     const struct SmackVideoVtable *vtable;
@@ -3155,6 +3188,7 @@ struct SmackMovie {
     int32_t field_0x0b8;
     int32_t requested_width;
     int32_t requested_height;
+    AM_METHODS(SmackMovie)
 };
 
 struct Obj46bf50Resource;
@@ -3162,11 +3196,11 @@ struct Obj46bf50Resource;
 struct Obj46bf50ResourceVtable {
     void (*slot_0x00)(void);
     void (*slot_0x04)(void);
-    AM_STDCALL void (*slot_0x08)(struct Obj46bf50Resource *self);
+    void (AM_STDCALL *slot_0x08)(struct Obj46bf50Resource *self);
     void (*slot_0x0c)(void);
     void (*slot_0x10)(void);
     void (*slot_0x14)(void);
-    AM_STDCALL void (*slot_0x18)(struct Obj46bf50Resource *self,
+    void (AM_STDCALL *slot_0x18)(struct Obj46bf50Resource *self,
                                   uint32_t arg_0, uint32_t arg_4,
                                   uint32_t arg_8, void *arg_c);
     void (*slot_0x1c)(void);
@@ -3211,7 +3245,7 @@ struct Obj46bf50SourceVtable {
     void (*slot_0x44)(void);
     void (*slot_0x48)(void);
     void (*slot_0x4c)(void);
-    AM_STDCALL uint32_t (*slot_0x50)(struct Obj46bf50Source *self,
+    uint32_t (AM_STDCALL *slot_0x50)(struct Obj46bf50Source *self,
                                       struct Obj46bf50Resource **out);
 };
 
@@ -3230,6 +3264,7 @@ AM_STATIC_ASSERT(sizeof(struct Rec504b5c) == 0x28, "Rec504b5c");
 
 struct Display {
     int32_t fullscreen;
+    AM_METHODS(Display)
 };
 
 struct IndexLinkNode {
@@ -3282,6 +3317,7 @@ struct SoundVoice {
     uint32_t bytes_played;
     uint32_t real_bytes_remaining;
     int32_t lookup_key;
+    AM_METHODS(SoundVoice)
 };
 AM_FIELD_AT(struct SoundVoice, field_0x000, 0x00);
 AM_FIELD_AT(struct SoundVoice, field_0x008, 0x08);
@@ -3334,6 +3370,7 @@ struct SlotPoolEntry {
         uint32_t field_0x008_word;
         int16_t field_0x008;
     };
+    AM_METHODS(SlotPoolEntry)
 };
 AM_FIELD_AT(struct SlotPoolEntry, slot_index, 0x4);
 AM_FIELD_AT(struct SlotPoolEntry, field_0x006, 0x6);
@@ -3378,6 +3415,7 @@ AM_STATIC_ASSERT(sizeof(struct ObjSlot) == 0x34, "0x44c710 slot stride");
 struct Point16 {
     int16_t x;
     int16_t y;
+    AM_METHODS(Point16)
 };
 AM_STATIC_ASSERT(sizeof(struct Point16) == 4, "0x44e5b0 table stride");
 
@@ -3524,6 +3562,7 @@ struct StateAnimator {
     int32_t damage_trigger_count;
     int32_t *damage_triggers;
     struct StateAnimator *next;
+    AM_METHODS(StateAnimator)
 };
 AM_FIELD_AT(struct StateAnimator, enabled, 0x04);
 AM_FIELD_AT(struct StateAnimator, action_array, 0x08);
@@ -3569,6 +3608,7 @@ struct IDirectDrawPalette;
 struct GdiObjectPair {
     HPALETTE hpalette;
     struct IDirectDrawPalette *ddpalette;
+    AM_METHODS(GdiObjectPair)
 };
 AM_FIELD_AT(struct GdiObjectPair, hpalette, 0x0);
 AM_FIELD_AT(struct GdiObjectPair, ddpalette, 0x4);
@@ -3577,7 +3617,7 @@ AM_STATIC_ASSERT(sizeof(struct GdiObjectPair) == 8, "0x408448/0x408453: CMainFra
 struct TokenHandlerEntry {
     uint32_t field_0x000;
     uint32_t argument;
-    AM_FASTCALL void (*field_0x008)(uint32_t arg);
+    void (AM_FASTCALL *field_0x008)(uint32_t arg);
 };
 AM_FIELD_AT(struct TokenHandlerEntry, argument, 0x4);
 AM_FIELD_AT(struct TokenHandlerEntry, field_0x008, 0x8);
@@ -3602,6 +3642,7 @@ struct CompoundEvent {
     uint8_t unknown_0x158[0xc0];
     int32_t fired_flags[64];
     struct CompoundEvent *next;
+    AM_METHODS(CompoundEvent)
 };
 AM_FIELD_AT(struct CompoundEvent, count, 0x000);
 AM_FIELD_AT(struct CompoundEvent, entries, 0x004);
@@ -3831,6 +3872,7 @@ struct Rec429400Table {
     int16_t count;
     uint16_t field_0x002;
     struct Rec429400Entry *entries;
+    AM_METHODS(Rec429400Table)
 };
 AM_FIELD_AT(struct Rec429400Table, count, 0x0);
 AM_FIELD_AT(struct Rec429400Table, entries, 0x4);
@@ -4042,12 +4084,14 @@ AM_FIELD_AT(struct Obj43b010, child, 0x010);
 struct DlgMap4a0fe0Obj {
     uint8_t unknown_0x000[0x1c];
     int32_t hwnd;
+    AM_METHODS(DlgMap4a0fe0Obj)
 };
 AM_FIELD_AT(struct DlgMap4a0fe0Obj, hwnd, 0x1c);
 
 struct Obj463580This {
     uint8_t unknown_0x000[0x38];
     int32_t state_index;
+    AM_METHODS(Obj463580This)
 };
 AM_FIELD_AT(struct Obj463580This, state_index, 0x38);
 

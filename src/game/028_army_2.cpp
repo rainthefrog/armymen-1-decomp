@@ -14,20 +14,21 @@
 #include "hybrid/028_army_2.h"
 
 /* 0x418420 */
-AM_THISCALL uint32_t ObjE4_ClearAndAppendRecord_418420(struct ObjE4 *obj)
+uint32_t ObjE4::ObjE4_ClearAndAppendRecord_418420(void)
 {
+    struct ObjE4 * obj = this;
     AM_TRACE(0x418420);
     struct Vehicle *param = (struct Vehicle *)obj->field_0x00c;
-    Obj_RunAndClearIfField148Eq2(param);
-    ObjE4_ClearCC_D0_414860(obj);
-    Records6a99c0_AppendAndInitFromObj_46c3d0(param);
+    ((struct Vehicle *)(param))->Obj_RunAndClearIfField148Eq2();
+    ((struct ObjE4 *)(obj))->ObjE4_ClearCC_D0_414860();
+    ((struct ObjUntyped *)(param))->Records6a99c0_AppendAndInitFromObj_46c3d0();
     Obj_IncrementGridMaskAndSetField148(param, 1);
     param->field_0x068 = 3;
     return 1;
 }
 
 /* 0x418460 */
-AM_FASTCALL int32_t Obj416430_Damage_418460(void * arg_1, int32_t arg_2, int32_t arg_3, uint32_t arg_4, int32_t arg_5)
+int32_t AM_FASTCALL Obj416430_Damage_418460(void *arg_1, int32_t arg_2, int32_t arg_3, uint32_t arg_4, int32_t arg_5)
 {
     AM_TRACE(0x418460);
     struct Vehicle *obj = (struct Vehicle *)arg_1;
@@ -41,14 +42,14 @@ AM_FASTCALL int32_t Obj416430_Damage_418460(void * arg_1, int32_t arg_2, int32_t
     old_hp = (int16_t)obj->field_0x01c;
     if (arg_3 == 6) {
         Audio_PlayBufferScaledByCategory1(0x3fd, (int32_t)(uintptr_t)obj);
-        Rand_Call44cba0RandomTimes(arg_4, Table4f75e8_GetEntry_418ba0(army), 0);
+        Rand_Call44cba0RandomTimes(arg_4, ((struct ObjUntyped *)(army))->Table4f75e8_GetEntry_418ba0(), 0);
     }
-    if (Army_IsOccupied_41ac10(army) == 0) {
+    if (((struct ObjUntyped *)(army))->Army_IsOccupied_41ac10() == 0) {
         NetMsg_SendSubtype1((const uint32_t *)obj, (uint32_t)amount, (uint32_t)arg_3,
                             (const struct Pair434450 *)(uintptr_t)arg_4);
         return (int16_t)obj->field_0x01c;
     }
-    other = (struct ArmyItem *)ObjId_Lookup(arg_5);
+    other = (struct ArmyItem *)((struct ObjUntyped *)(arg_5))->ObjId_Lookup();
     if (other != NULL) {
         if (((other->unit_type >> 22) & 0xf) - 1 == 4)
             other = other->field_0x094_item;
@@ -57,7 +58,7 @@ AM_FASTCALL int32_t Obj416430_Damage_418460(void * arg_1, int32_t arg_2, int32_t
     if (old_hp == 0)
         return 0;
     if ((int16_t)obj->field_0x01c <= amount) {
-        Obj416430_EnterState2AndClearArmyLinks_4185f0(obj);
+        ((struct Vehicle *)(obj))->Obj416430_EnterState2AndClearArmyLinks_4185f0();
         if ((((uint32_t)arg_5 >> 22) & 0xf) - 1 == 5)
             g_armies[(int32_t)(((uint32_t)arg_5 >> 26) & 7) - 1].kills_by_kind5_attacker++;
     } else {
@@ -78,8 +79,9 @@ AM_FASTCALL int32_t Obj416430_Damage_418460(void * arg_1, int32_t arg_2, int32_t
 }
 
 /* 0x4185f0 */
-AM_THISCALL uint32_t Obj416430_EnterState2AndClearArmyLinks_4185f0(struct Vehicle *self)
+uint32_t Vehicle::Obj416430_EnterState2AndClearArmyLinks_4185f0(void)
 {
+    struct Vehicle * self = this;
     AM_TRACE(0x4185f0);
     int32_t army_plus_one = OBJID_ARMY_PLUS1(self->packed_type_flags);
     struct ObjE4 *sprites = self->sprite;
@@ -89,7 +91,7 @@ AM_THISCALL uint32_t Obj416430_EnterState2AndClearArmyLinks_4185f0(struct Vehicl
 
     if (self->target_node != NULL) {
         Nop_41d340();
-        Obj_Unlink_423540(self->target_node);
+        ((struct ObjUntyped *)(self->target_node))->Obj_Unlink_423540();
         self->target_node = NULL;
         Nop_41d340();
     }
@@ -98,26 +100,26 @@ AM_THISCALL uint32_t Obj416430_EnterState2AndClearArmyLinks_4185f0(struct Vehicl
     sprites[0].speed = 0;
     Obj_SetField9eUnlessMinus1_4148f0(&sprites[0], 0x55);
     Obj_SetField9eUnlessMinus1_4148f0(&sprites[1], 0);
-    ObjE4_SetFrameCallback(sprites, (AM_THISCALL void (*)(struct ObjE4 *))ObjE4_ClearAndAppendRecord_418420, 0, 0x54);
+    ObjE4_SetFrameCallback(sprites, (AM_THISCALL void (*)(struct ObjE4 *))(void *)am_fnaddr_of(&ObjE4::ObjE4_ClearAndAppendRecord_418420), 0, 0x54);
     Rect_AppendRandomFields_44d1c0((int32_t)((self->packed_type_flags >> 16) & 0x3f) - 1,
               (uintptr_t)&sprites->packed_point, sprites->field_0x008);
-    Obj_RunAndClearIfField148Eq2(self);
+    ((struct Vehicle *)(self))->Obj_RunAndClearIfField148Eq2();
     self->stored_pos = self->packed_point;
     Obj_SetPosNotifyCell_44b080((uintptr_t)self, (uintptr_t)a_4e3aa4);
 
-    if (Army_IsOccupied_41ac10((int32_t)OBJID_ARMY_PLUS1(self->packed_type_flags) - 1)) {
-        NetMsg_SendSubtype13h(self);
+    if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(self->packed_type_flags) - 1))->Army_IsOccupied_41ac10()) {
+        ((struct Vehicle *)(self))->NetMsg_SendSubtype13h();
         Obj_ControlLoopedAudioHandle((intptr_t)self, 6);
     }
 
-    struct Obj4490d0 *region = Army_GetObj4490d0((int32_t)OBJID_ARMY_PLUS1(self->packed_type_flags) - 1);
-    if (Army_IsOccupied_41ac10(OBJID_ARMY_PLUS1(region->field_0x000) - 1)
+    struct Obj4490d0 *region = ((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(self->packed_type_flags) - 1))->Army_GetObj4490d0();
+    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(region->field_0x000) - 1))->Army_IsOccupied_41ac10()
         && region->vehicle == self) {
-        Obj4490d0_UnlinkAndPlaceAtNearbyCell(region);
+        ((struct Obj4490d0 *)(region))->Obj4490d0_UnlinkAndPlaceAtNearbyCell();
     }
 
     struct Army *army = Army_Get((int32_t)OBJID_ARMY_PLUS1(self->packed_type_flags) - 1);
-    if (Army_IsOccupied_41ac10((int32_t)OBJID_ARMY_PLUS1(self->packed_type_flags) - 1)) {
+    if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(self->packed_type_flags) - 1))->Army_IsOccupied_41ac10()) {
         for (struct ArmyItem *item = army->items_begin;
              (uintptr_t)item < (uintptr_t)army->items_end; ++item) {
             if (item->field_0x0ac_link != self || item->field_0x070 == 1)
@@ -132,11 +134,11 @@ AM_THISCALL uint32_t Obj416430_EnterState2AndClearArmyLinks_4185f0(struct Vehicl
         }
     }
 
-    return Obj_Dispatch44f080_Type3((struct SightedObject *)self);
+    return ((struct SightedObject *)((struct SightedObject *)self))->Obj_Dispatch44f080_Type3();
 }
 
 /* 0x4187b0 */
-AM_FASTCALL uint32_t Obj_ControlLoopedAudioHandle(int32_t object, int32_t command)
+uint32_t AM_FASTCALL Obj_ControlLoopedAudioHandle(int32_t object, int32_t command)
 {
     AM_TRACE(0x4187b0);
     struct Vehicle *obj = (struct Vehicle *)(uintptr_t)object;
@@ -158,7 +160,7 @@ AM_FASTCALL uint32_t Obj_ControlLoopedAudioHandle(int32_t object, int32_t comman
         const int32_t *sound_ids = (const int *)(a_4b2b50);
         int32_t index = (int32_t)((type_flags >> 16) & 0x3f) - 1;
         int32_t sound_id = sound_ids[index];
-        uint32_t result = Audio_FindEntryById(sound_id);
+        uint32_t result = ((struct ObjUntyped *)(sound_id))->Audio_FindEntryById();
         int missing = result == UINT32_MAX;
         handle = Audio_CreateBufferDispatchByFlags(g_4e2130, sound_id, 0, 0x801);
         result = (uint32_t)handle;
@@ -169,7 +171,7 @@ AM_FASTCALL uint32_t Obj_ControlLoopedAudioHandle(int32_t object, int32_t comman
         if (handle == -1)
             return result;
 
-        Audio_StartEntryById(handle);
+        ((struct ObjUntyped *)(handle))->Audio_StartEntryById();
         return Audio_SetVolumeFromPercent(handle, level, 0);
     }
     case 5:
@@ -178,8 +180,8 @@ AM_FASTCALL uint32_t Obj_ControlLoopedAudioHandle(int32_t object, int32_t comman
         return 1;
     case 6:
         if (obj->looped_audio_handle != -1) {
-            Table4e3ac8_ReleaseEntry(obj->looped_audio_handle);
-            uint32_t result = Table4d8108_ClearEntryById(obj->looped_audio_handle);
+            ((struct ObjUntyped *)(obj->looped_audio_handle))->Table4e3ac8_ReleaseEntry();
+            uint32_t result = ((struct ObjUntyped *)(obj->looped_audio_handle))->Table4d8108_ClearEntryById();
             obj->looped_audio_handle = -1;
             return result;
         }
@@ -190,8 +192,9 @@ AM_FASTCALL uint32_t Obj_ControlLoopedAudioHandle(int32_t object, int32_t comman
 }
 
 /* 0x4188c0 */
-AM_THISCALL struct ArmyItem *Army_GetItemById(uint32_t id)
+struct ArmyItem * ObjUntyped::Army_GetItemById(void)
 {
+    uint32_t id = (uint32_t)this;
     AM_TRACE(0x4188c0);
     int army = (int)OBJID_ARMY_PLUS1(id) - 1;
     if (g_armies[army].active != 0) {
@@ -207,7 +210,7 @@ void Sarge_EnterOrExitVehicle_418910(void)
 {
     AM_TRACE(0x418910);
 
-    struct Obj4490d0 *sarge = Army_GetObj4490d0(0);
+    struct Obj4490d0 *sarge = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (g_4b8a88 != 0) {
         return;
     }
@@ -216,7 +219,7 @@ void Sarge_EnterOrExitVehicle_418910(void)
     if (vehicle != NULL) {
         if (vehicle->requested_speed == 0) {
             Obj_ControlLoopedAudioHandle((int32_t)vehicle, 6);
-            Obj4490d0_UnlinkAndPlaceAtNearbyCell(sarge);
+            ((struct Obj4490d0 *)(sarge))->Obj4490d0_UnlinkAndPlaceAtNearbyCell();
         }
         return;
     }
@@ -231,7 +234,7 @@ void Sarge_EnterOrExitVehicle_418910(void)
             continue;
         }
 
-        uint32_t pos = (uint32_t)ObjHead_449d10((struct ObjHead *)cand);
+        uint32_t pos = (uint32_t)((struct ObjHead *)((struct ObjHead *)cand))->ObjHead_449d10();
         int16_t x = (int16_t)pos;
         int16_t y = (int16_t)(pos >> 16);
         int32_t cell = ((int32_t)y >> 4) * (int32_t)(uint32_t)g_4e368c + ((int32_t)x >> 4);
@@ -249,7 +252,7 @@ void Sarge_EnterOrExitVehicle_418910(void)
 }
 
 /* 0x418a20 */
-AM_FASTCALL int32_t Army_CollectItemsMatchingIdField(uint32_t arg_1, int32_t arg_2, void * arg_3)
+int32_t AM_FASTCALL Army_CollectItemsMatchingIdField(uint32_t arg_1, int32_t arg_2, void *arg_3)
 {
     AM_TRACE(0x418a20);
     struct Army *army = Army_Get(arg_1);
@@ -275,10 +278,10 @@ AM_FASTCALL int32_t Army_CollectItemsMatchingIdField(uint32_t arg_1, int32_t arg
 }
 
 /* 0x418a80 */
-AM_FASTCALL uint32_t Obj_IsDxAtMostKindValuePlusCellNibble_418a80(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Obj_IsDxAtMostKindValuePlusCellNibble_418a80(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x418a80);
-    int32_t value = Obj_GetKindValuePlusCellNibble_449f20((struct ObjHead *)(uintptr_t)arg_1);
+    int32_t value = ((struct ObjHead *)((struct ObjHead *)(uintptr_t)arg_1))->Obj_GetKindValuePlusCellNibble_449f20();
     return ((int32_t)(int16_t)arg_2 <= value) ? 1u : 0u;
 }
 
@@ -286,7 +289,7 @@ AM_FASTCALL uint32_t Obj_IsDxAtMostKindValuePlusCellNibble_418a80(uint32_t arg_1
 uint32_t ReleaseLoopedAudio_418aa0(void)
 {
     AM_TRACE(0x418aa0);
-    struct Obj4490d0 *obj = Army_GetObj4490d0(0);
+    struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->vehicle != NULL) {
         return Obj_ControlLoopedAudioHandle((int32_t)(uintptr_t)obj->vehicle, 6);
     }
@@ -297,7 +300,7 @@ uint32_t ReleaseLoopedAudio_418aa0(void)
 uint32_t Obj4490d0_ControlLoopedAudioIfField2D0_418ac0(void)
 {
     AM_TRACE(0x418ac0);
-    struct Obj4490d0 *obj = Army_GetObj4490d0(0);
+    struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->vehicle != NULL) {
         return Obj_ControlLoopedAudioHandle((int32_t)(uintptr_t)obj->vehicle, 4);
     }

@@ -13,8 +13,9 @@
 #include "hybrid/039_sub_2.h"
 
 /* 0x423040 */
-AM_THISCALL int32_t Table4fe4c0_FindRecordByWordId(uint32_t arg_1)
+int32_t ObjUntyped::Table4fe4c0_FindRecordByWordId(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x423040);
 
     int32_t count = g_campaignCount;
@@ -40,7 +41,7 @@ AM_THISCALL int32_t Table4fe4c0_FindRecordByWordId(uint32_t arg_1)
 }
 
 /* 0x423090 */
-AM_FASTCALL int32_t fn_423090(int32_t arg_1, uint32_t arg_2)
+int32_t AM_FASTCALL fn_423090(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x423090);
     struct AiDefaultRecord *record = (struct AiDefaultRecord *)arg_1;
@@ -129,7 +130,7 @@ uint32_t Rec4fe4c0_GetEntryWord6ByGameStateKeys(void)
     struct AiDefaultSubRecord *sub;
     struct AiDefaultLeafRecord *leaf;
 
-    idx1 = Table4fe4c0_FindIndexById(g_game->record_id);
+    idx1 = ((struct ObjUntyped *)(g_game->record_id))->Table4fe4c0_FindIndexById();
     eax = (uint32_t)idx1;
     if (idx1 == -1)
         goto	done;

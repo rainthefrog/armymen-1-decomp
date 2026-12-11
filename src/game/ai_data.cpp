@@ -5,8 +5,9 @@
 #include "lifted_auto.h"
 
 /* 0x423190 */
-AM_THISCALL int32_t Table4fe4c0_FindIndexById(uint32_t key)
+int32_t ObjUntyped::Table4fe4c0_FindIndexById(void)
 {
+    uint32_t key = (uint32_t)this;
     AM_TRACE(0x423190);
     for (int32_t i = 0; i < (int32_t)g_campaignCount; i++)
         if (g_4fe4c0_table[i]->record_id == key)
@@ -15,7 +16,7 @@ AM_THISCALL int32_t Table4fe4c0_FindIndexById(uint32_t key)
 }
 
 /* 0x4231d0 */
-AM_FASTCALL int32_t Rec4fe4c0_FindSubIndexByWord(const struct AiDefaultRecord *rec, uint32_t key)
+int32_t AM_FASTCALL Rec4fe4c0_FindSubIndexByWord(const struct AiDefaultRecord *rec, uint32_t key)
 {
     AM_TRACE(0x4231d0);
     if (rec == NULL)
@@ -27,7 +28,7 @@ AM_FASTCALL int32_t Rec4fe4c0_FindSubIndexByWord(const struct AiDefaultRecord *r
 }
 
 /* 0x423210 */
-AM_FASTCALL int32_t Rec4fe4c0Sub_FindIndexByKey(const struct AiDefaultSubRecord *sub, uint32_t key)
+int32_t AM_FASTCALL Rec4fe4c0Sub_FindIndexByKey(const struct AiDefaultSubRecord *sub, uint32_t key)
 {
     AM_TRACE(0x423210);
     for (int32_t i = 0; i < 4; i++)
@@ -37,7 +38,7 @@ AM_FASTCALL int32_t Rec4fe4c0Sub_FindIndexByKey(const struct AiDefaultSubRecord 
 }
 
 /* 0x4230e0 */
-AM_FASTCALL struct AiDefaultLeafRecord *fn_4230e0(struct AiDefaultSubRecord *sub, uint32_t key)
+struct AiDefaultLeafRecord * AM_FASTCALL fn_4230e0(struct AiDefaultSubRecord *sub, uint32_t key)
 {
     AM_TRACE(0x4230e0);
     for (int32_t i = 0; i < sub->leaf_index_upper_bound; i++)
@@ -47,12 +48,13 @@ AM_FASTCALL struct AiDefaultLeafRecord *fn_4230e0(struct AiDefaultSubRecord *sub
 }
 
 /* 0x4249e0 */
-AM_THISCALL void Audio_StartOrStopSoundOfTable4fe4c0Entry(int32_t flag)
+void ObjUntyped::Audio_StartOrStopSoundOfTable4fe4c0Entry(void)
 {
+    int32_t flag = (int32_t)this;
     AM_TRACE(0x4249e0);
     int32_t v;
     if (g_game->net_role == 0) {
-        int32_t i = Table4fe4c0_FindIndexById((uint32_t)g_game->record_id);
+        int32_t i = ((struct ObjUntyped *)((uint32_t)g_game->record_id))->Table4fe4c0_FindIndexById();
         if (i == -1)
             return;
         struct AiDefaultRecord *rec = g_4fe4c0_table[i];
@@ -66,7 +68,7 @@ AM_THISCALL void Audio_StartOrStopSoundOfTable4fe4c0Entry(int32_t flag)
         v = g_4fe4c0_table[i]->sound_id;
     }
     if (flag != 0)
-        Audio_StopEntryAndKillLinkedById_403440(v);
+        ((struct ObjUntyped *)(v))->Audio_StopEntryAndKillLinkedById_403440();
     else
         Audio_StartSoundByIdAndFlags(v, 0x808, 0);
 }

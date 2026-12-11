@@ -10,7 +10,7 @@
 #include "hybrid/079_misc_43b480.h"
 
 /* 0x43b480 */
-AM_FASTCALL uint32_t Obj43b480_InitObj43b480_43b480(uint32_t *item, struct Trooper *self, uint32_t kind)
+uint32_t AM_FASTCALL Obj43b480_InitObj43b480_43b480(uint32_t *item, struct Trooper *self, uint32_t kind)
 {
     AM_TRACE(0x43b480);
 
@@ -37,7 +37,7 @@ AM_FASTCALL uint32_t Obj43b480_InitObj43b480_43b480(uint32_t *item, struct Troop
 }
 
 /* 0x43b4f0 */
-AM_FASTCALL uint32_t ObjHead_Init_43b4f0(uint32_t arg_1, void * arg_2, int32_t arg_3)
+uint32_t AM_FASTCALL ObjHead_Init_43b4f0(uint32_t arg_1, void *arg_2, int32_t arg_3)
 {
     AM_TRACE(0x43b4f0);
 
@@ -64,8 +64,7 @@ AM_FASTCALL uint32_t ObjHead_Init_43b4f0(uint32_t arg_1, void * arg_2, int32_t a
 }
 
 /* 0x43b550 */
-AM_FASTCALL uint32_t Obj43b480_InitSpriteAtPointWithDir_43b550(struct Trooper *arg_1, uint32_t arg_2,
-                               uint32_t arg_3)
+uint32_t AM_FASTCALL Obj43b480_InitSpriteAtPointWithDir_43b550(struct Trooper *arg_1, uint32_t arg_2, uint32_t arg_3)
 {
     struct ActionState *obj;
     uint32_t updated_param_3;
@@ -79,7 +78,7 @@ AM_FASTCALL uint32_t Obj43b480_InitSpriteAtPointWithDir_43b550(struct Trooper *a
     if (obj != NULL) {
         ObjE4_SetFlag1Chain_414770(obj->sprite, 0);
     } else {
-        obj = (struct ActionState *)Obj4395b0_Create(arg_1->object_id);
+        obj = (struct ActionState *)((struct ObjUntyped *)(arg_1->object_id))->Obj4395b0_Create();
         arg_1->field_0x26c = obj;
         arg_1->field_0x068 = 1;
         arg_1->path.unit_id = arg_1->object_id;
@@ -94,12 +93,12 @@ AM_FASTCALL uint32_t Obj43b480_InitSpriteAtPointWithDir_43b550(struct Trooper *a
     Obj_SetWrapped256Field74((int32_t)arg_1, (int32_t)direction);
     arg_1->direction = direction;
     arg_1->alert_time_ms = 0;
-    Obj4395b0_SetPointAndDir_4396c0(obj, updated_param_3);
+    ((struct ActionState *)(obj))->Obj4395b0_SetPointAndDir_4396c0(updated_param_3);
     return Obj_CallObjE4SetFieldA0ThenStoreField0C_4396e0((uint32_t)(int32_t)direction, (struct ArmyItem *)((int32_t)(uintptr_t)obj));
 }
 
 /* 0x43b5f0 */
-AM_FASTCALL uint32_t Obj_AppendToArray0B8CountDC_43b5f0(struct Trooper *unit, struct ArmyItem *item)
+uint32_t AM_FASTCALL Obj_AppendToArray0B8CountDC_43b5f0(struct Trooper *unit, struct ArmyItem *item)
 {
     AM_TRACE(0x43b5f0);
     int32_t idx = item->last_used_index + 1;

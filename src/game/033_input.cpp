@@ -28,14 +28,14 @@ void Cursor_WarpToSavedPos(void)
     if (g_diMouse != NULL && g_4fe48c != 0) {
         IDirectInputDevice_Unacquire(g_diMouse);
         g_4fe48c = 0;
-        HWND hWnd = (HWND)CMainFrame_GetWindowHandle((int32_t)g_main_wnd);
+        HWND hWnd = (HWND)((struct ObjUntyped *)((int32_t)g_main_wnd))->CMainFrame_GetWindowHandle();
         imp_ClientToScreen(hWnd, g_4fe3e8_pt);
         imp_SetCursorPos(g_4fe3e8_x, g_4fe3ec_y);
     }
 }
 
 /* 0x41f380 */
-AM_FASTCALL uint32_t ProcessMouseInput_41f380(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL ProcessMouseInput_41f380(int32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x41f380);
 
@@ -54,8 +54,8 @@ AM_FASTCALL uint32_t ProcessMouseInput_41f380(int32_t arg_1, int32_t arg_2)
     g_4fe3ec_y = y;
 
     if (g_obj_4b41e4->fullscreen == 0 && y < 5) {
-        SetSubState_420610(0);
-        Cursor_SetVisible(1);
+        ((struct ObjUntyped *)(0))->SetSubState_420610();
+        ((struct ObjUntyped *)(1))->Cursor_SetVisible();
         return 0;
     }
 
@@ -107,8 +107,9 @@ uint32_t Input_UpdateMousePos(void)
 }
 
 /* 0x41f4e0 */
-AM_THISCALL uint32_t Input_ReadMouse(int32_t post_messages)
+uint32_t ObjUntyped::Input_ReadMouse(void)
 {
+    int32_t post_messages = (int32_t)this;
     AM_TRACE(0x41f4e0);
     DWORD count = 1;
     HWND hwnd = g_main_wnd->hwnd;
@@ -174,17 +175,17 @@ AM_THISCALL uint32_t Input_ReadMouse(int32_t post_messages)
 }
 
 /* 0x41f6f0 */
-AM_FASTCALL uint32_t DInputDevice_SetPropertyDword(void *arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_FASTCALL DInputDevice_SetPropertyDword(void *arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
     AM_TRACE(0x41f6f0);
 
     void **vtbl = *(void ***)arg_1;
     uint32_t prop[5] = { 0x14, 0x10, arg_3, arg_4, arg_5 };
-    return ((AM_STDCALL uint32_t (*)(void *, uint32_t, uint32_t *))vtbl[6])(arg_1, arg_2, prop);
+    return ((uint32_t (AM_STDCALL *)(void *, uint32_t, uint32_t *))vtbl[6])(arg_1, arg_2, prop);
 }
 
 /* 0x41f730 */
-AM_STDCALL uint32_t Joystick_EnumObjectsCallback(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Joystick_EnumObjectsCallback(int32_t arg_1, uint32_t arg_2)
 {
     const struct Obj696eacTextBuffer *buffer =
         (const struct Obj696eacTextBuffer *)(uintptr_t)arg_1;
@@ -214,7 +215,7 @@ AM_STDCALL uint32_t Joystick_EnumObjectsCallback(int32_t arg_1, uint32_t arg_2)
 #endif
 
 /* 0x41f760 */
-AM_STDCALL uint32_t Joystick_EnumDevicesCallback(int32_t arg_1, void * arg_2)
+uint32_t AM_STDCALL Joystick_EnumDevicesCallback(int32_t arg_1, void *arg_2)
 {
     AM_TRACE(0x41f760);
 
@@ -294,7 +295,7 @@ uint32_t Joystick_AcquireDevice(void)
 uint32_t Input_ReadJoystickState_4fe178(void)
 {
     AM_TRACE(0x41f990);
-    return Input_ReadJoystickState(a_4fe178);
+    return ((struct ObjUntyped *)(a_4fe178))->Input_ReadJoystickState();
 }
 
 /* 0x41f9a0 */
@@ -318,8 +319,9 @@ uint32_t HasJoystick_41f9c0(void)
 }
 
 /* 0x41f9d0 */
-AM_THISCALL uint32_t Point_SubtractGlobalPair4fe178(void * arg_1)
+uint32_t ObjUntyped::Point_SubtractGlobalPair4fe178(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x41f9d0);
     uint32_t *p = (uint32_t *)arg_1;
     uint32_t a = g_4fe178;
@@ -330,8 +332,9 @@ AM_THISCALL uint32_t Point_SubtractGlobalPair4fe178(void * arg_1)
 }
 
 /* 0x41f9f0 */
-AM_THISCALL uint32_t Input_JoystickButtonName(int32_t arg_1)
+uint32_t ObjUntyped::Input_JoystickButtonName(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x41f9f0);
     int32_t v1 = arg_1 - 1;
     if (v1 < 0) {
@@ -358,10 +361,11 @@ struct JoystickEvent {
 AM_STATIC_ASSERT(sizeof(struct JoystickEvent) == 0x10, "DirectInput event record size");
 
 /* 0x41fa20 */
-AM_THISCALL uint32_t Input_ReadJoystickState(void *arg_1)
+uint32_t ObjUntyped::Input_ReadJoystickState(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x41fa20);
-    struct JoystickState *state = arg_1;
+    struct JoystickState * state = (struct JoystickState *)arg_1;
     IDirectInputDevice2A *device;
     DIJOYSTATE snapshot;
     struct JoystickEvent events[16];
@@ -436,7 +440,7 @@ uint32_t Input_PollKeyboardAnyKey(void)
     for (uint32_t key = 1; key < 0xff; ++key) {
         if ((g_key_state[key] & 0x80) && !(g_key_state_prev[key] & 0x80) &&
             g_game->input_delay == 0)
-            Input_AssignKeyCode_4605b0(key);
+            ((struct ObjUntyped *)(key))->Input_AssignKeyCode_4605b0();
     }
 
     previous = g_key_state_prev;
@@ -566,8 +570,8 @@ void Input_DispatchJoystickBindings(void)
     if (Joystick_IsDevicePresentAndEnabled() == 0)
         return;
 
-    Input_ReadJoystickState(joy);
-    Point_SubtractGlobalPair4fe178(joy);
+    ((struct ObjUntyped *)(joy))->Input_ReadJoystickState();
+    ((struct ObjUntyped *)(joy))->Point_SubtractGlobalPair4fe178();
 
     memset(edge, 0, sizeof(edge));
     memset(cur, 0, sizeof(cur));
@@ -654,8 +658,8 @@ uint32_t Input_PollJoystickAxesAndFireBoundKeys(void)
         return result;
     }
 
-    Input_ReadJoystickState(a_4fe198);
-    Point_SubtractGlobalPair4fe178(a_4fe198);
+    ((struct ObjUntyped *)(a_4fe198))->Input_ReadJoystickState();
+    ((struct ObjUntyped *)(a_4fe198))->Point_SubtractGlobalPair4fe178();
 
     union InputPollFlags loc_c = {{0, 0, 0, 0, {0, 0}}};
     union InputPollFlags loc_1c = {{0, 0, 0, 0, {0, 0}}};
@@ -691,7 +695,7 @@ uint32_t Input_PollJoystickAxesAndFireBoundKeys(void)
         do {
             uint8_t key = g_joy_bindings[index].key;
             if (loc_1c.bytes[key] != 0 && loc_c.bytes[key] != 0) {
-                AssignKey_4607e0((ecx_base & ~0xffu) | key);
+                ((struct ObjUntyped *)((ecx_base & ~0xffu) | key))->AssignKey_4607e0();
             }
             ++index;
         } while (g_joy_bindings[index].handler != 0);
@@ -703,8 +707,9 @@ uint32_t Input_PollJoystickAxesAndFireBoundKeys(void)
 }
 
 /* 0x420200 */
-AM_THISCALL uint32_t Input_InitDirectInput(uint32_t hwnd)
+uint32_t ObjUntyped::Input_InitDirectInput(void)
 {
+    uint32_t hwnd = (uint32_t)this;
     AM_TRACE(0x420200);
     struct AfxModuleState *module_state;
     HRESULT hr;
@@ -797,7 +802,7 @@ uint32_t Cursor_Init(void)
     AM_TRACE(0x420400);
 
     if (g_cursorImage == 0) {
-        DriveManager_ChdirDotThenPath(0);
+        ((struct ObjUntyped *)(0))->DriveManager_ChdirDotThenPath();
         Image_Load((struct Image *)(&g_cursorImage), s_4ab1d4, 0x40);
     }
 
@@ -814,7 +819,7 @@ void Globals4fe3f8_ReleaseImageAndReleaseObj4fe49c(void)
     AM_TRACE(0x420440);
 
     if (g_cursorImage != 0) {
-        Image_Release((struct Image *)&g_cursorImage);
+        ((struct Image *)((struct Image *)&g_cursorImage))->Image_Release();
     }
 
     if (g_4fe49c_save != NULL) {
@@ -865,8 +870,9 @@ void Gfx_Save16x16BlockToSurface4fe49c(void)
 }
 
 /* 0x4205c0 */
-AM_THISCALL uint32_t Gfx_BltSavedRectIfOverlapping(uint32_t arg_1)
+uint32_t ObjUntyped::Gfx_BltSavedRectIfOverlapping(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     uint32_t hit;
 
     AM_TRACE(0x4205c0);
@@ -892,8 +898,9 @@ uint32_t Init4fe448_RunOnce(void)
 }
 
 /* 0x420610 */
-AM_THISCALL uint32_t SetSubState_420610(int32_t substate)
+uint32_t ObjUntyped::SetSubState_420610(void)
 {
+    int32_t substate = (int32_t)this;
     AM_TRACE(0x420610);
     if (substate == 0) {
         uint32_t previous = g_4fe448;
@@ -906,7 +913,7 @@ AM_THISCALL uint32_t SetSubState_420610(int32_t substate)
     if (substate == 1) {
         uint32_t result = g_4fe448;
         if (result == 0) {
-            result = Cursor_SetVisible(0);
+            result = ((struct ObjUntyped *)(0))->Cursor_SetVisible();
             g_4fe498_saved = 0;
         }
         g_4fe448 = 1;
@@ -916,8 +923,9 @@ AM_THISCALL uint32_t SetSubState_420610(int32_t substate)
 }
 
 /* 0x420660 */
-AM_THISCALL uint32_t Cursor_SetVisible(int32_t arg_1)
+uint32_t ObjUntyped::Cursor_SetVisible(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x420660);
     uint32_t result;
     int32_t eax;

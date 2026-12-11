@@ -21,7 +21,7 @@ uint32_t Palette_FormatBmpName(void)
 }
 
 /* 0x4385d0 */
-struct MapView *Obj4385d0_AllocBuildEntryList(void)
+struct MapView * Obj4385d0_AllocBuildEntryList(void)
 {
     AM_TRACE(0x4385d0);
 
@@ -39,7 +39,7 @@ struct MapView *Obj4385d0_AllocBuildEntryList(void)
             int32_t entry_count = Army_GetEntryCountByIndex_41b840((uint32_t)i, j);
             obj->entry_count = (int32_t)((uint32_t)obj->entry_count + (uint32_t)entry_count);
         }
-        if (Army_GetObj4490d0(i) != NULL) {
+        if (((struct ObjUntyped *)(i))->Army_GetObj4490d0() != NULL) {
             obj->entry_count = (int32_t)((uint32_t)obj->entry_count + 1u);
         }
         struct Army *army = Army_Get(i);
@@ -88,8 +88,8 @@ struct MapView *Obj4385d0_AllocBuildEntryList(void)
             e->field_0x010 = 0;
         }
 
-        if (Army_GetObj4490d0(i) != NULL) {
-            struct Obj4490d0 *region = Army_GetObj4490d0(i);
+        if (((struct ObjUntyped *)(i))->Army_GetObj4490d0() != NULL) {
+            struct Obj4490d0 *region = ((struct ObjUntyped *)(i))->Army_GetObj4490d0();
             struct ArmyObjectEntry *e = &obj->entry_list[count++];
             e->object = region;
             e->dispatch_kind = 1;
@@ -133,7 +133,7 @@ struct MapView *Obj4385d0_AllocBuildEntryList(void)
     for (int32_t i = 0; i < 5; i++) {
         uint32_t idx = 0;
         if (i > 0) {
-            idx = Obj4b4188_GetArray218Entry(g_obj_4b4188, i - 1) + 1u;
+            idx = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_GetArray218Entry(i - 1) + 1u;
         }
         const struct Rec4b4908 *c = &g_4b4908_colors[idx];
         uint8_t green = c->green;
@@ -147,8 +147,9 @@ struct MapView *Obj4385d0_AllocBuildEntryList(void)
 }
 
 /* 0x438960 */
-AM_THISCALL uint32_t Image_LoadCentered(struct MapView *obj)
+uint32_t MapView::Image_LoadCentered(void)
 {
+    struct MapView * obj = this;
     AM_TRACE(0x438960);
 
     if (obj == NULL) {
@@ -159,7 +160,7 @@ AM_THISCALL uint32_t Image_LoadCentered(struct MapView *obj)
         return 0;
     }
 
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4b49bc);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b49bc))->DriveManager_ChdirDotThenPath();
 
     uint32_t bmp_name = Palette_FormatBmpName();
     if (bmp_name == 0) {
@@ -180,7 +181,7 @@ AM_THISCALL uint32_t Image_LoadCentered(struct MapView *obj)
     obj->center_y = (int16_t)((int32_t)(g_4b48fc + g_4b48f4) / 2 - size_y / 2);
 
     if ((int32_t)obj->center_x < (int32_t)g_4b48f0) {
-        Image_Release(&obj->image);
+        ((struct Image *)(&obj->image))->Image_Release();
         return (uint32_t)-1;
     }
 
@@ -189,33 +190,35 @@ AM_THISCALL uint32_t Image_LoadCentered(struct MapView *obj)
         return 0;
     }
 
-    Image_Release(&obj->image);
+    ((struct Image *)(&obj->image))->Image_Release();
     return (uint32_t)-1;
 }
 
 /* 0x438a90 */
-AM_THISCALL uint32_t Obj691960_ReleaseImage_438a90(struct MapView *obj)
+uint32_t MapView::Obj691960_ReleaseImage_438a90(void)
 {
+    struct MapView * obj = this;
     AM_TRACE(0x438a90);
     if (obj == NULL) {
         return UINT32_MAX;
     }
     if (obj->image_loaded != 0) {
-        Image_Release(&obj->image);
+        ((struct Image *)(&obj->image))->Image_Release();
         obj->image_loaded = 0;
     }
     return 0;
 }
 
 /* 0x438ac0 */
-AM_THISCALL uint32_t Obj691960_ReleaseImageAndFree(void * arg_1)
+uint32_t ObjUntyped::Obj691960_ReleaseImageAndFree(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x438ac0);
     if (arg_1 == 0) {
         return 0xffffffff;
     }
     if (*(uint32_t *)arg_1 != 0) {
-        Obj691960_ReleaseImage_438a90(arg_1);
+        ((struct MapView *)(arg_1))->Obj691960_ReleaseImage_438a90();
     }
     if (((uint32_t *)arg_1)[0x16] != 0) {
         lib_free((void *)((uint32_t *)arg_1)[0x16]);
@@ -226,8 +229,9 @@ AM_THISCALL uint32_t Obj691960_ReleaseImageAndFree(void * arg_1)
 }
 
 /* 0x438b00 */
-AM_THISCALL uint32_t BackSurface_FillRect_438b00(uint32_t arg_1)
+uint32_t ObjUntyped::BackSurface_FillRect_438b00(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x438b00);
     DDBLTFX effects;
 
@@ -239,8 +243,9 @@ AM_THISCALL uint32_t BackSurface_FillRect_438b00(uint32_t arg_1)
 }
 
 /* 0x438b40 */
-AM_THISCALL uint32_t Obj_PlotTimedRecordsOnLockedBackSurface(struct MapView *collection)
+uint32_t MapView::Obj_PlotTimedRecordsOnLockedBackSurface(void)
 {
+    struct MapView * collection = this;
     AM_TRACE(0x438b40);
     typedef AM_THISCALL long double (*CoordinateTransform)(struct MapView *, float);
     uint32_t now = imp_GetTickCount();
@@ -276,10 +281,8 @@ AM_THISCALL uint32_t Obj_PlotTimedRecordsOnLockedBackSurface(struct MapView *col
         Gfx_PlotRecordPixelPattern((struct MapView *)((int32_t)(uintptr_t)collection), i, flag);
     }
 
-    int16_t left = (int16_t)(int64_t)((CoordinateTransform)(uintptr_t)Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0)(
-        collection, (float)(int16_t)g_4e2fb4);
-    int16_t top = (int16_t)(int64_t)((CoordinateTransform)(uintptr_t)Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0)(
-        collection, (float)(int16_t)g_4e2fb6);
+    int16_t left = (int16_t)(int64_t)(((struct ObjUntyped *)(collection))->*am_pmf_at((const void *)((uintptr_t)am_fnaddr_of(&MapView::Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0)), (long double (ObjUntyped::**)(float))0))((float)(int16_t)g_4e2fb4);
+    int16_t top = (int16_t)(int64_t)(((struct ObjUntyped *)(collection))->*am_pmf_at((const void *)((uintptr_t)am_fnaddr_of(&MapView::Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0)), (long double (ObjUntyped::**)(float))0))((float)(int16_t)g_4e2fb6);
     int16_t right = (int16_t)(int64_t)((long double)(int16_t)g_viewportWidth *
         collection->scale + left);
     int16_t bottom = (int16_t)(int64_t)((long double)(int16_t)g_4e2fba *
@@ -291,7 +294,7 @@ AM_THISCALL uint32_t Obj_PlotTimedRecordsOnLockedBackSurface(struct MapView *col
 }
 
 /* 0x438d30 */
-AM_FASTCALL void Gfx_PlotRecordPixelPattern(struct MapView *collection, int32_t index, int32_t flag)
+void AM_FASTCALL Gfx_PlotRecordPixelPattern(struct MapView *collection, int32_t index, int32_t flag)
 {
     AM_TRACE(0x438d30);
     struct ArmyObjectEntry *entry = &collection->entry_list[index];
@@ -343,7 +346,7 @@ AM_FASTCALL void Gfx_PlotRecordPixelPattern(struct MapView *collection, int32_t 
         }
     }
 
-    if (g_505d00 == 0 || GameState_GetSubState(g_game) != 1 || !g_696ea8 || !g_691958)
+    if (g_505d00 == 0 || ((struct Game *)(g_game))->GameState_GetSubState() != 1 || !g_696ea8 || !g_691958)
         return;
 
     struct ObjHead *head = (struct ObjHead *)(collection->entry_list[index].object);
@@ -372,48 +375,53 @@ AM_FASTCALL void Gfx_PlotRecordPixelPattern(struct MapView *collection, int32_t 
 }
 
 /* 0x438fa0 */
-AM_THISCALL uint32_t Obj_CallBltToPrimaryWithField5e_438fa0(struct MapView *this)
+uint32_t MapView::Obj_CallBltToPrimaryWithField5e_438fa0(void)
 {
+    struct MapView * self_ = this;
     AM_TRACE(0x438fa0);
 
-    Obj413050_BltToPrimary(&this->image, this->center_x, this->center_y);
+    Obj413050_BltToPrimary(&self_->image, self_->center_x, self_->center_y);
 
     return 0;
 }
 
 /* 0x438fc0 */
-AM_THISCALL long double Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0(struct MapView *this, float value)
+long double MapView::Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0(float value)
 {
+    struct MapView * self_ = this;
     AM_TRACE(0x438fc0);
     long double result = ((long double)value - (long double)(int32_t)g_4e2ff4) *
-                         (long double)this->scale +
-                         (long double)this->center_x;
-    volatile int32_t short_result = (int32_t)this->center_x;
+                         (long double)self_->scale +
+                         (long double)self_->center_x;
+    volatile int32_t short_result = (int32_t)self_->center_x;
     return result + (long double)short_result * 0.0L;
 }
 
 /* 0x438ff0 */
-AM_THISCALL long double Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0(struct MapView *this, float value)
+long double MapView::Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0(float value)
 {
+    struct MapView * self_ = this;
     AM_TRACE(0x438ff0);
-    return ((long double)value - (long double)(int32_t)g_4e2ff8) * (long double)this->y_scale
-        + (long double)this->center_y;
+    return ((long double)value - (long double)(int32_t)g_4e2ff8) * (long double)self_->y_scale
+        + (long double)self_->center_y;
 }
 
 /* 0x439020 */
-AM_THISCALL long double FloatMinusS5cDivF4cPlusG4e2ff4_439020(struct MapView *arg_1, float arg_2)
+long double MapView::FloatMinusS5cDivF4cPlusG4e2ff4_439020(float arg_2)
 {
+    struct MapView * arg_1 = this;
   AM_TRACE(0x439020);
   return ((long double)arg_2 - (long double)(int32_t)arg_1->center_x) /
          (long double)arg_1->scale + (long double)(int32_t)g_4e2ff4;
 }
 
 /* 0x439050 */
-AM_THISCALL long double FloatMinusS5eDivF50PlusG4e2ff8_439050(struct MapView *this, float value)
+long double MapView::FloatMinusS5eDivF50PlusG4e2ff8_439050(float value)
 {
+    struct MapView * self_ = this;
     AM_TRACE(0x439050);
-    return ((long double)value - (long double)(int32_t)this->center_y) /
-           (long double)this->y_scale + (long double)(int32_t)g_4e2ff8;
+    return ((long double)value - (long double)(int32_t)self_->center_y) /
+           (long double)self_->y_scale + (long double)(int32_t)g_4e2ff8;
 }
 
 typedef AM_THISCALL long double (*CoordinateTransform)(struct MapView *, float);
@@ -421,12 +429,13 @@ typedef AM_THISCALL long double (*CoordinateTransform)(struct MapView *, float);
 static uint16_t project_coordinate(struct MapView *collection, int16_t coordinate,
                                    CoordinateTransform transform)
 {
-    return (uint16_t)(int64_t)transform(collection, (float)coordinate);
+    return (uint16_t)(int64_t)(((struct ObjUntyped *)(collection))->*am_pmf_at((const void *)(transform), (long double (ObjUntyped::**)(float))0))((float)coordinate);
 }
 
 /* 0x439080 */
-AM_THISCALL uint32_t Obj691960_UpdateEntryFlags_439080(struct MapView *collection)
+uint32_t MapView::Obj691960_UpdateEntryFlags_439080(void)
 {
+    struct MapView * collection = this;
     AM_TRACE(0x439080);
     if (!collection || collection->image_loaded == 0)
         return UINT32_MAX;
@@ -451,11 +460,11 @@ AM_THISCALL uint32_t Obj691960_UpdateEntryFlags_439080(struct MapView *collectio
         position = &source->head;
         struct ArmyItem * item;
         item = (struct ArmyItem *)source;
-        if (!Forward_Rect_ContainsPoint16_WithG_4e2ff4_40e690((uint32_t)(uintptr_t)&source->head.field_0x004)) {
+        if (!((struct ObjUntyped *)((uint32_t)(uintptr_t)&source->head.field_0x004))->Forward_Rect_ContainsPoint16_WithG_4e2ff4_40e690()) {
             if ((source->flags_force_active_0x10 & 0x10) ||
                 (collection->entry_list[i].dispatch_kind == 4 &&
                  (((struct MapObject *)source)->field_0x070 & 8))) {
-                position = (struct ObjHead *)(uintptr_t)Obj_FindOwningArmyObj4490d0_44b020(source);
+                position = (struct ObjHead *)(uintptr_t)((struct ObjUntyped *)(source))->Obj_FindOwningArmyObj4490d0_44b020();
                 entry->active_byte = position != NULL;
             } else {
                 entry->active_byte = 0;
@@ -504,7 +513,7 @@ AM_THISCALL uint32_t Obj691960_UpdateEntryFlags_439080(struct MapView *collectio
                 if (flags & 4)
                     goto	inactive;
                 if (flags & 0x20) {
-                    position = (struct ObjHead *)(uintptr_t)Obj_FindOwningArmyObj4490d0_44b020(source);
+                    position = (struct ObjHead *)(uintptr_t)((struct ObjUntyped *)(source))->Obj_FindOwningArmyObj4490d0_44b020();
                     entry->active_byte = position &&
                         ((source->flags_force_active_0x10 & 0x10) || (record->field_0x070 & 8));
                 } else {
@@ -518,9 +527,9 @@ AM_THISCALL uint32_t Obj691960_UpdateEntryFlags_439080(struct MapView *collectio
 
         if (entry->active_byte) {
             entry->converted_x = project_coordinate(collection, position->field_0x004_xy[0],
-                                                     (CoordinateTransform)(uintptr_t)Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0);
+                                                     (CoordinateTransform)(uintptr_t)am_fnaddr_of(&MapView::Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0));
             entry->converted_y = project_coordinate(collection, position->field_0x004_xy[1],
-                                                     (CoordinateTransform)(uintptr_t)Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0);
+                                                     (CoordinateTransform)(uintptr_t)am_fnaddr_of(&MapView::Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0));
         }
     }
 
@@ -529,7 +538,7 @@ AM_THISCALL uint32_t Obj691960_UpdateEntryFlags_439080(struct MapView *collectio
 }
 
 /* 0x4393f0 */
-AM_FASTCALL uint32_t Point_ConvertToShortsInMapBounds_4393f0(struct MapView *param1, void *param2, void *param3)
+uint32_t AM_FASTCALL Point_ConvertToShortsInMapBounds_4393f0(struct MapView *param1, void *param2, void *param3)
 {
     AM_TRACE(0x4393f0);
 
@@ -545,10 +554,10 @@ AM_FASTCALL uint32_t Point_ConvertToShortsInMapBounds_4393f0(struct MapView *par
     int16_t *edi = (int16_t *)param3;
 
     float val0 = (float)(int32_t)ebx[0];
-    edi[0] = (int16_t)(int32_t)FloatMinusS5cDivF4cPlusG4e2ff4_439020(param1, val0);
+    edi[0] = (int16_t)(int32_t)((struct MapView *)(param1))->FloatMinusS5cDivF4cPlusG4e2ff4_439020(val0);
 
     float val1 = (float)(int32_t)ebx[1];
-    edi[1] = (int16_t)(int32_t)FloatMinusS5eDivF50PlusG4e2ff8_439050(param1, val1);
+    edi[1] = (int16_t)(int32_t)((struct MapView *)(param1))->FloatMinusS5eDivF50PlusG4e2ff8_439050(val1);
 
     int16_t di = edi[0];
     int16_t ax = edi[1];

@@ -13,15 +13,17 @@
 #include "hybrid/053_misc_427d40.h"
 
 /* 0x427d40 */
-AM_THISCALL int32_t Obj416430_GetField0xbe_427d40(struct Vehicle *this)
+int32_t Vehicle::Obj416430_GetField0xbe_427d40(void)
 {
+    struct Vehicle * self_ = this;
     AM_TRACE(0x427d40);
-    return (int16_t)this->forward_speed_limit;
+    return (int16_t)self_->forward_speed_limit;
 }
 
 /* 0x427d50 */
-AM_THISCALL uint32_t CalcAngleDeltaFlags_427d50(struct Vehicle *self, uint32_t arg_2)
+uint32_t Vehicle::CalcAngleDeltaFlags_427d50(uint32_t arg_2)
 {
+    struct Vehicle * self = this;
     AM_TRACE(0x427d50);
     union {
         uint32_t packed;
@@ -58,8 +60,9 @@ AM_THISCALL uint32_t CalcAngleDeltaFlags_427d50(struct Vehicle *self, uint32_t a
 }
 
 /* 0x427dd0 */
-AM_THISCALL uint32_t Obj_TargetAimTurn_427dd0(struct Vehicle *self, uint32_t target)
+uint32_t Vehicle::Obj_TargetAimTurn_427dd0(uint32_t target)
 {
+    struct Vehicle * self = this;
     AM_TRACE(0x427dd0);
     union {
         uint32_t packed;
@@ -102,13 +105,14 @@ AM_THISCALL uint32_t Obj_TargetAimTurn_427dd0(struct Vehicle *self, uint32_t tar
 }
 
 /* 0x427f30 */
-AM_THISCALL uint32_t Army_GetRecordField74ById(uint32_t arg_1)
+uint32_t ObjUntyped::Army_GetRecordField74ById(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x427f30);
     uint32_t esi;
     esi = 0;
     uint32_t eax;
-    eax = (uint32_t)Army_GetRecordById(arg_1);
+    eax = (uint32_t)((struct ObjUntyped *)(arg_1))->Army_GetRecordById();
     if (eax == 0) {
         goto	loc_427f3f;
     }
@@ -119,36 +123,38 @@ loc_427f3f:
 }
 
 /* 0x427f50 */
-AM_FASTCALL uint32_t Obj_AdjustFieldBc_427f50(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Obj_AdjustFieldBc_427f50(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x427f50);
     return Obj_AdjustFieldBcByCodeAfter0x3cTicks_415a80(arg_1, arg_2);
 }
 
 /* 0x427f60 */
-AM_FASTCALL uint32_t Forward_Obj_UpdateSpeedWordB8ByMode_427f60(struct Vehicle *self, int32_t mode)
+uint32_t AM_FASTCALL Forward_Obj_UpdateSpeedWordB8ByMode_427f60(struct Vehicle *self, int32_t mode)
 {
     AM_TRACE(0x427f60);
     return Obj_UpdateSpeedWordB8ByMode(self, mode);
 }
 
 /* 0x427f70 */
-AM_FASTCALL uint32_t Call415840WithShortAt8_427f70(struct Vehicle *self, uint32_t action)
+uint32_t AM_FASTCALL Call415840WithShortAt8_427f70(struct Vehicle *self, uint32_t action)
 {
     AM_TRACE(0x427f70);
     return Obj416430_TurnTurretByMouseOrCommand_415840(self, action, (int32_t)self->angle);
 }
 
 /* 0x427f80 */
-AM_THISCALL uint32_t a_5042c4_Get_427f80(int32_t index)
+uint32_t ObjUntyped::a_5042c4_Get_427f80(void)
 {
+    int32_t index = (int32_t)this;
     AM_TRACE(0x427f80);
     return ((uint32_t *)a_5042c4)[index];
 }
 
 /* 0x427f90 */
-AM_THISCALL uint32_t Item_FormatName(void * arg_1)
+uint32_t ObjUntyped::Item_FormatName(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x427f90);
     uint32_t var_0x84;
     uint32_t var_ecx;

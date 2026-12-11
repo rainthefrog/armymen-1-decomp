@@ -12,16 +12,18 @@
 #include "hybrid/049_reg_set_value_ex_a.h"
 
 /* 0x427860 */
-AM_THISCALL uint32_t RegSetValueExA_Succeeded_427860(struct NetConnection *obj, uint32_t a, uint32_t b, uint32_t c)
+uint32_t NetConnection::RegSetValueExA_Succeeded_427860(uint32_t a, uint32_t b, uint32_t c)
 {
+    struct NetConnection * obj = this;
     AM_TRACE(0x427860);
     return wrap_RegSetValueExA_4324d0((void *)(uintptr_t)obj->registry_key_handle, (char *)(uintptr_t)a,
                                       (void *)(uintptr_t)b, c) == 0;
 }
 
 /* 0x427890 */
-AM_THISCALL uint32_t RegSetValueExA_Succeeded(struct NetConnection * arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
+uint32_t NetConnection::RegSetValueExA_Succeeded(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
+    struct NetConnection * arg_1 = this;
     AM_TRACE(0x427890);
     uint32_t eax;
     uint32_t edx;
@@ -35,8 +37,9 @@ AM_THISCALL uint32_t RegSetValueExA_Succeeded(struct NetConnection * arg_1, uint
 }
 
 /* 0x4278c0 */
-AM_THISCALL uint32_t CheckRegValue(struct NetConnection *obj, uint32_t a, uint32_t b, uint32_t c)
+uint32_t NetConnection::CheckRegValue(uint32_t a, uint32_t b, uint32_t c)
 {
+    struct NetConnection * obj = this;
     AM_TRACE(0x4278c0);
     return wrap_RegQueryValueExA((void *)(uintptr_t)obj->registry_key_handle, (char *)(uintptr_t)a,
                                  (void *)(uintptr_t)b, (void *)(uintptr_t)c) == 0;

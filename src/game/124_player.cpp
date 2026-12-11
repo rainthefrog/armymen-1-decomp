@@ -10,11 +10,12 @@
 #include "hybrid/124_player.h"
 
 /* 0x463a20 */
-AM_THISCALL uint32_t Obj6a5944_CreateWithPlayerStats_463a20(struct Obj6a5944 **out_screen)
+uint32_t ObjUntyped::Obj6a5944_CreateWithPlayerStats_463a20(void)
 {
+    struct Obj6a5944 ** out_screen = (struct Obj6a5944 **)this;
     AM_TRACE(0x463a20);
 
-    DriveManager_ChdirDotThenPath((int32_t)s_4abbd0);
+    ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
 
     struct Obj6a5944 *screen = Obj6a5944_Create((uint32_t)a_4d18dc, g_4d18d8);
     Obj6a5944_CreateChildrenFromDescriptor(screen, (const struct Rec462e70 *)&g_4d18d8);
@@ -31,13 +32,13 @@ AM_THISCALL uint32_t Obj6a5944_CreateWithPlayerStats_463a20(struct Obj6a5944 **o
     screen->needs_redraw = 1;
     *out_screen = screen;
 
-    SetSubState_420610(1);
+    ((struct ObjUntyped *)(1))->SetSubState_420610();
 
     return 0;
 }
 
 /* 0x463aa0 */
-AM_FASTCALL uint32_t Obj6a5050_CancelNameEntry(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Obj6a5050_CancelNameEntry(int32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x463aa0);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(uintptr_t)arg_1;
@@ -45,7 +46,7 @@ AM_FASTCALL uint32_t Obj6a5050_CancelNameEntry(int32_t arg_1, uint32_t arg_2)
 
     if (entry != NULL) {
         if ((entry->flags & 0x80000000u) != 0) {
-            Stats_DeleteAsfFiles((uint32_t)(uintptr_t)&entry->field_0x044);
+            ((struct ObjUntyped *)((uint32_t)(uintptr_t)&entry->field_0x044))->Stats_DeleteAsfFiles();
 
             uint32_t count = 0;
             while (s_4bd368[count] != '\0')
@@ -82,8 +83,9 @@ AM_FASTCALL uint32_t Obj6a5050_CancelNameEntry(int32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x463b90 */
-AM_THISCALL uint32_t Player_StoreNameRowAndUpdateStats(int32_t arg_1)
+uint32_t ObjUntyped::Player_StoreNameRowAndUpdateStats(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x463b90);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(uintptr_t)arg_1;
 
@@ -107,6 +109,6 @@ AM_THISCALL uint32_t Player_StoreNameRowAndUpdateStats(int32_t arg_1)
 
     UpdatePlayerStats(obj->field_0x038, 1, 1);
     Obj6a5050_SetState(obj, 0);
-    Obj6a5944_CallStateHandler(2);
+    ((struct ObjUntyped *)(2))->Obj6a5944_CallStateHandler();
     return 1;
 }

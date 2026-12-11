@@ -13,8 +13,9 @@
 #include "hybrid/137_object.h"
 
 /* 0x46b5c0 */
-AM_THISCALL uint32_t Save_WriteFlaggedObjectRecords(uint32_t arg_1)
+uint32_t ObjUntyped::Save_WriteFlaggedObjectRecords(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x46b5c0);
     int32_t count = g_4e30e8;
     if (count <= 0) {
@@ -42,10 +43,11 @@ AM_THISCALL uint32_t Save_WriteFlaggedObjectRecords(uint32_t arg_1)
 }
 
 /* 0x46b6c0 */
-AM_THISCALL uint32_t Object_LoadAsf(int32_t this)
+uint32_t ObjUntyped::Object_LoadAsf(void)
 {
+    int32_t self_ = (int32_t)this;
     AM_TRACE(0x46b6c0);
-    struct CrtFile *file = (struct CrtFile *)(uintptr_t)(uint32_t)this;
+    struct CrtFile *file = (struct CrtFile *)(uintptr_t)(uint32_t)self_;
     struct AsfObjectRecord record;
     uint32_t record_size;
     uint32_t result = (uint32_t)File_FindChunk((struct CrtFile *)((int32_t)(uintptr_t)file), 0x534a424f);
@@ -63,7 +65,7 @@ AM_THISCALL uint32_t Object_LoadAsf(int32_t this)
                 result = File_ReadChecked((uint32_t)(uintptr_t)&record, 1U, record_size,
                                           (uint32_t)(uintptr_t)file,
                                           (uint32_t)(uintptr_t)s_4d3b94, 0xadU);
-                ObjAsf_ApplyRecordToObject(&record);
+                ((struct AsfObjectRecord *)(&record))->ObjAsf_ApplyRecordToObject();
                 result = (uint32_t)File_FindChunk((struct CrtFile *)((int32_t)(uintptr_t)file), 0x534a424f);
                 if (result == 0U)
                     failed = 1U;
@@ -76,17 +78,18 @@ AM_THISCALL uint32_t Object_LoadAsf(int32_t this)
 }
 
 /* 0x46b750 */
-AM_THISCALL uint32_t ObjAsf_ApplyRecordToObject(struct AsfObjectRecord *self)
+uint32_t AsfObjectRecord::ObjAsf_ApplyRecordToObject(void)
 {
+    struct AsfObjectRecord * self = this;
     struct Obj4490d0 *army;
     struct Trooper *obj;
     struct AiKeyEntry *rec;
     uint32_t image_owner;
 
     AM_TRACE(0x46b750);
-    army = Army_GetObj4490d0(0);
+    army = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     image_owner = (uint32_t)(uintptr_t)army;
-    obj = (struct Trooper *)ObjId_Lookup((int32_t)self->id);
+    obj = (struct Trooper *)((struct ObjUntyped *)((int32_t)self->id))->ObjId_Lookup();
     if (obj == NULL) {
         return image_owner;
     }
@@ -103,7 +106,7 @@ AM_THISCALL uint32_t ObjAsf_ApplyRecordToObject(struct AsfObjectRecord *self)
     obj->field_0x08c = (int32_t)self->field_0x010;
     obj->field_0x074_b0 = self->field_0x018;
     ObjHead_449bf0((struct ObjHead *)obj, (short *)(&obj->field_0x004_packed));
-    ObjHead_449c80((struct ObjHead *)obj);
+    ((struct ObjHead *)((struct ObjHead *)obj))->ObjHead_449c80();
     if ((self->flags_0x20_0x4 & 0x20U) == 0U) {
         ObjE4_SetFlag1Chain_414770((struct ObjE4 *)&obj->field_0x07c, 0);
         ObjE4_ForceRelinkGridCells_42d4e0((void *)&obj->field_0x07c, 1);

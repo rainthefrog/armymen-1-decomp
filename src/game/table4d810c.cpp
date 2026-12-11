@@ -16,15 +16,15 @@ void Table4d8108_StopAndReleaseEntriesByCategory(void)
             continue;
         uint8_t flags = (uint8_t)r->field_0x008;
         if ((flags & 4) == 4) {
-            Timer_KillEvent_469320(r->field_0x004);
-            Timer_KillEventByIdAndCall402b40(r->field_0x004);
+            ((struct ObjUntyped *)(r->field_0x004))->Timer_KillEvent_469320();
+            ((struct ObjUntyped *)(r->field_0x004))->Timer_KillEventByIdAndCall402b40();
         } else if ((flags & 8) == 8) {
-            Timer_KillEntryTimerById_411530(r->field_0x004);
-            Audio_FreeTimerAndClearEntryById(r->field_0x004);
+            ((struct ObjUntyped *)(r->field_0x004))->Timer_KillEntryTimerById_411530();
+            ((struct ObjUntyped *)(r->field_0x004))->Audio_FreeTimerAndClearEntryById();
         } else if ((flags & 1) == 1) {
-            Audio_StopEntryByKey_40f7f0(r->field_0x004);
-            Table4e3ac8_ReleaseEntry(r->field_0x004);
-            Table4d8108_ClearEntryById(r->field_0x004);
+            ((struct ObjUntyped *)(r->field_0x004))->Audio_StopEntryByKey_40f7f0();
+            ((struct ObjUntyped *)(r->field_0x004))->Table4e3ac8_ReleaseEntry();
+            ((struct ObjUntyped *)(r->field_0x004))->Table4d8108_ClearEntryById();
         }
     }
 }

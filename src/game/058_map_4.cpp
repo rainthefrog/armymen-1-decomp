@@ -13,7 +13,7 @@
 #include "hybrid/058_map_4.h"
 
 /* 0x42ff50 */
-AM_STDCALL uint32_t Map_ApproxDistanceBetweenPoints(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Map_ApproxDistanceBetweenPoints(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x42ff50);
 
@@ -36,7 +36,7 @@ AM_STDCALL uint32_t Map_ApproxDistanceBetweenPoints(uint32_t arg_1, uint32_t arg
 }
 
 /* 0x42ffa0 */
-AM_STDCALL uint32_t Point_SnapToCellCenter(uint32_t arg_1)
+uint32_t AM_STDCALL Point_SnapToCellCenter(uint32_t arg_1)
 {
     AM_TRACE(0x42ffa0);
     uint16_t low = (uint16_t)((arg_1 & 0xfff0u) + 8u);
@@ -45,8 +45,9 @@ AM_STDCALL uint32_t Point_SnapToCellCenter(uint32_t arg_1)
 }
 
 /* 0x42ffd0 */
-AM_THISCALL uint32_t Grid_CellIndexToCenterXY(uint32_t tile_idx)
+uint32_t ObjUntyped::Grid_CellIndexToCenterXY(void)
 {
+    uint32_t tile_idx = (uint32_t)this;
     AM_TRACE(0x42ffd0);
     uint32_t width = (uint32_t)g_4e368c;
     uint16_t x = (uint16_t)(((tile_idx % width) << 4) + 8);
@@ -55,11 +56,12 @@ AM_THISCALL uint32_t Grid_CellIndexToCenterXY(uint32_t tile_idx)
 }
 
 /* 0x430010 */
-AM_THISCALL uint32_t Map_CellIndexIfTable608434Bit8Set_430010(uint32_t arg_1)
+uint32_t ObjUntyped::Map_CellIndexIfTable608434Bit8Set_430010(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x430010);
     uint32_t esi = arg_1;
-    uint32_t eax = Map_IsCellAtLeast0fOrVehicleBlocked(esi);
+    uint32_t eax = ((struct ObjUntyped *)(esi))->Map_IsCellAtLeast0fOrVehicleBlocked();
     if (eax != 0) {
         return 0;
     }
@@ -72,16 +74,17 @@ AM_THISCALL uint32_t Map_CellIndexIfTable608434Bit8Set_430010(uint32_t arg_1)
 }
 
 /* 0x430040 */
-AM_THISCALL uint32_t Obj_AllocField0xe0Rec1e4AndInit_430040(void *this)
+uint32_t ObjUntyped::Obj_AllocField0xe0Rec1e4AndInit_430040(void)
 {
+    void * self_ = (void *)this;
     AM_TRACE(0x430040);
 
     uint32_t *malloc_result = (uint32_t *)lib_malloc(0x1e4);
-    uint32_t *this_u32 = (uint32_t *)this;
+    uint32_t *this_u32 = (uint32_t *)self_;
 
     this_u32[0x38] = (uint32_t)malloc_result;
 
-    ((uint32_t *)malloc_result)[0x70] = (uint32_t)this;
+    ((uint32_t *)malloc_result)[0x70] = (uint32_t)self_;
 
     ((uint32_t *)malloc_result)[0x71] = 0;
 
@@ -108,8 +111,9 @@ AM_THISCALL uint32_t Obj_AllocField0xe0Rec1e4AndInit_430040(void *this)
 }
 
 /* 0x4300c0 */
-AM_THISCALL uint32_t Obj416430_AimTrace_4300c0(struct Vehicle *self)
+uint32_t Vehicle::Obj416430_AimTrace_4300c0(void)
 {
+    struct Vehicle * self = this;
     AM_TRACE(0x4300c0);
 
     if (g_cheatParalysis != 0) {
@@ -131,22 +135,23 @@ AM_THISCALL uint32_t Obj416430_AimTrace_4300c0(struct Vehicle *self)
         }
     }
 
-    Obj_TargetAimTrace_4309c0(self);
-    return Obj416430_FollowPath_430140((int32_t)(intptr_t)self);
+    ((struct Vehicle *)(self))->Obj_TargetAimTrace_4309c0();
+    return ((struct ObjUntyped *)((int32_t)(intptr_t)self))->Obj416430_FollowPath_430140();
 }
 
 #define CELL(p) ((int32_t)(int16_t)((int16_t)((p) >> 16) >> 4) * g_4e368c + (int16_t)((int16_t)(p) >> 4))
 #define CELL_WORDS(lo, hi) ((int32_t)(int16_t)((hi) >> 4) * g_4e368c + (int16_t)((lo) >> 4))
 
 /* 0x430140 */
-AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
+uint32_t ObjUntyped::Obj416430_FollowPath_430140(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x430140);
     struct Vehicle *self = (struct Vehicle *)arg_1;
     struct VehiclePathState *router = self->vehicle_router;
     uint32_t pos = self->packed_point;
-    int32_t health = (int32_t)Obj416430_GetRequestedSpeed_427d30(arg_1);
-    int32_t maxhp = (int32_t)Obj416430_GetField0xbe_427d40(self);
+    int32_t health = (int32_t)((struct ObjUntyped *)(arg_1))->Obj416430_GetRequestedSpeed_427d30();
+    int32_t maxhp = (int32_t)((struct Vehicle *)(self))->Obj416430_GetField0xbe_427d40();
     int32_t manual = (int8_t)(uint8_t)router->base.arrived;
     uint32_t orig_target = 0, target, ret;
     struct ObjHead *obj = NULL;
@@ -158,18 +163,18 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
 
     if (self->retry_deadline != 0 && self->retry_deadline < g_game->last_tick_ms) {
         self->retry_deadline = 0;
-        return Obj_SetField0x100Minus2DispatchEvent_430970(self);
+        return ((struct Vehicle *)(self))->Obj_SetField0x100Minus2DispatchEvent_430970();
     }
     orig_target = self->target_point;
     target = orig_target;
-    if (Obj_IsDistanceWithinSlotMax_430700(arg_1) != 0) {
-        obj = (struct ObjHead *)((struct TargetNode *)(uintptr_t)Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560(arg_1))->field_0x00c;
+    if (((struct ObjUntyped *)(arg_1))->Obj_IsDistanceWithinSlotMax_430700() != 0) {
+        obj = (struct ObjHead *)((struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(arg_1))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560())->field_0x00c;
         if (self->aim_mode_with_target_point == 3) {
             target = Point_SnapToCellCenter(obj->field_0x004);
             if ((((int32_t)obj->field_0x000 >> 22) & 0xf) - 1 == 2) {
                 int16_t p1[2];
                 uint32_t p2;
-                p2 = (uint32_t)ObjHead_449d10(obj);
+                p2 = (uint32_t)((struct ObjHead *)(obj))->ObjHead_449d10();
                 Obj_GetPointFromTableEntryPlusPos(self, p1);
                 Math_ApproxDistanceShortPoints(p1, &p2);
                 {
@@ -201,10 +206,10 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
     }
 
     cell = CELL(target);
-    if (Map_CellIndexIfTable608434Bit8Set_430010(cell) == 0) {
+    if (((struct ObjUntyped *)(cell))->Map_CellIndexIfTable608434Bit8Set_430010() == 0) {
         uint32_t r;
         g_610190 = (uint32_t)self;
-        r = Grid_CellIndexToCenterXY(Map_FindFirstCellInExpandingSquareRings((uint32_t)self, cell, 10, Map_CellIndexIfTable608434Bit8Set_430010));
+        r = ((struct ObjUntyped *)(Map_FindFirstCellInExpandingSquareRings((uint32_t)self, cell, 10, &ObjUntyped::Map_CellIndexIfTable608434Bit8Set_430010)))->Grid_CellIndexToCenterXY();
         if (Point16_AreEqual(target, orig_target) != 0) {
             self->target_point = r;
         }
@@ -217,11 +222,11 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
         }
     }
 
-    steer = Obj_RunAndClearIfField148Eq2(self);
+    steer = ((struct Vehicle *)(self))->Obj_RunAndClearIfField148Eq2();
     path = Obj4377c0_ResetOrGetWaypoint_4377c0((struct PathFollower *)router, router->base.flags, target, pos, (uint32_t)(int32_t)self->angle);
     Obj_IncrementGridMaskAndSetField148(self, steer);
     if (Math_ApproxDistanceShortPoints(&target, &pos) < 0x30) {
-        SetThis4To1ThisCFromG4e3aa4This10To0_437b50((int32_t)router);
+        ((struct ObjUntyped *)((int32_t)router))->SetThis4To1ThisCFromG4e3aa4This10To0_437b50();
     }
 
     if ((uint8_t)router->base.arrived == 0 && (uint16_t)path != 0) {
@@ -233,11 +238,11 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
         }
         if (router->base.route_failed == -1) {
             if (router->base.field_0x00c_low == 0) {
-                return Obj_Call427f60WithCode51IfB8GreaterThanB4Else4(arg_1);
+                return ((struct ObjUntyped *)(arg_1))->Obj_Call427f60WithCode51IfB8GreaterThanB4Else4();
             }
             router->base.route_failed = 0;
         }
-        flags = CalcAngleDeltaFlags_427d50(arg_1, router->base.reset_point);
+        flags = ((struct Vehicle *)(arg_1))->CalcAngleDeltaFlags_427d50(router->base.reset_point);
         dist = (int32_t)Map_ApproxDistanceBetweenPoints(pos, router->base.target);
         Map_ApproxDistanceBetweenPoints(pos, router->base.reset_point);
         if (Point16_AreEqual(router->last_waypoint, router->base.reset_point) == 0) {
@@ -250,7 +255,7 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
             return router->movement_flags;
         }
         if (router->stuck_tick_count > 2 || router->unstick_maneuver_state != 0) {
-            ret = Obj416430_RunRecoveryStages_430780(self);
+            ret = ((struct Vehicle *)(self))->Obj416430_RunRecoveryStages_430780();
             if (ret != 0) {
                 return ret;
             }
@@ -272,7 +277,7 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
         }
         if (router->movement_flags & 8) {
             if (self->health_threshold_mode == 0 && health > maxhp / 2 + 20) {
-                return Obj_Call427f60WithCode51IfB8GreaterThanB4Else4(arg_1);
+                return ((struct ObjUntyped *)(arg_1))->Obj_Call427f60WithCode51IfB8GreaterThanB4Else4();
             }
             if (moved == 0 || health <= 0) {
                 if (self->health_threshold_mode == 0) {
@@ -289,7 +294,7 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
             return (uint32_t)(maxhp / 2 + (moved != 0 && health > 0 ? 20 : -10));
         }
         if (dist < 4 && health > 70) {
-            return Obj_Call427f60WithCode51IfB8GreaterThanB4Else4(arg_1);
+            return ((struct ObjUntyped *)(arg_1))->Obj_Call427f60WithCode51IfB8GreaterThanB4Else4();
         }
         if (self->health_threshold_mode != 0) {
             return self->health_threshold_mode;
@@ -297,7 +302,7 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
         if (health <= maxhp / 2 + 20) {
             return (uint32_t)(maxhp / 2 + 20);
         }
-        return Obj_Call427f60WithCode51IfB8GreaterThanB4Else4(arg_1);
+        return ((struct ObjUntyped *)(arg_1))->Obj_Call427f60WithCode51IfB8GreaterThanB4Else4();
     }
 
     if (health != 0) {
@@ -308,7 +313,7 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
     }
     if (manual == 0) {
         if ((uint8_t)router->base.arrived != 0) {
-            return Obj_SetField0x100Minus2DispatchEvent_430970(self);
+            return ((struct Vehicle *)(self))->Obj_SetField0x100Minus2DispatchEvent_430970();
         }
         if (self->retry_deadline == 0) {
             self->retry_deadline = g_game->last_tick_ms + 0xbb8;
@@ -319,7 +324,7 @@ AM_THISCALL uint32_t Obj416430_FollowPath_430140(int32_t arg_1)
 }
 
 /* 0x4306b0 */
-AM_FASTCALL uint32_t Forward_Forward_Obj_UpdateSpeedWordB8ByMode_WithEdx0x51_4306b0(void *self)
+uint32_t AM_FASTCALL Forward_Forward_Obj_UpdateSpeedWordB8ByMode_WithEdx0x51_4306b0(void *self)
 {
     AM_TRACE(0x4306b0);
 
@@ -327,7 +332,7 @@ AM_FASTCALL uint32_t Forward_Forward_Obj_UpdateSpeedWordB8ByMode_WithEdx0x51_430
 }
 
 /* 0x4306c0 */
-AM_FASTCALL uint32_t Obj_Call427f60WithCode3_4306c0(void *self)
+uint32_t AM_FASTCALL Obj_Call427f60WithCode3_4306c0(void *self)
 {
     AM_TRACE(0x4306c0);
 
@@ -335,8 +340,9 @@ AM_FASTCALL uint32_t Obj_Call427f60WithCode3_4306c0(void *self)
 }
 
 /* 0x4306d0 */
-AM_THISCALL uint32_t Obj_Call427f60WithCode51IfB8GreaterThanB4Else4(int32_t arg_1)
+uint32_t ObjUntyped::Obj_Call427f60WithCode51IfB8GreaterThanB4Else4(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4306d0);
     struct Vehicle *obj = (struct Vehicle *)arg_1;
     uint32_t mode;
@@ -351,11 +357,12 @@ AM_THISCALL uint32_t Obj_Call427f60WithCode51IfB8GreaterThanB4Else4(int32_t arg_
 }
 
 /* 0x430700 */
-AM_THISCALL uint32_t Obj_IsDistanceWithinSlotMax_430700(int32_t arg_1)
+uint32_t ObjUntyped::Obj_IsDistanceWithinSlotMax_430700(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x430700);
     struct Vehicle *self = (struct Vehicle *)arg_1;
-    struct TargetNode *node = (struct TargetNode *)(uintptr_t)Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560(arg_1);
+    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(arg_1))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560();
     struct ObjHead *target = NULL;
 
     if (node != NULL)
@@ -366,16 +373,17 @@ AM_THISCALL uint32_t Obj_IsDistanceWithinSlotMax_430700(int32_t arg_1)
         return 0;
 
     int32_t distance = Math_ApproxDistanceShortPoints(self->coordinates, target->field_0x004_xy);
-    int32_t target_max = (int32_t)Obj_Kind2SlotsMaxOrTable50504eShort_427b50(target);
-    int32_t self_max = (int32_t)Obj_Kind2SlotsMaxOrTable50504eShort_427b50(self);
+    int32_t target_max = (int32_t)((struct ObjUntyped *)(target))->Obj_Kind2SlotsMaxOrTable50504eShort_427b50();
+    int32_t self_max = (int32_t)((struct ObjUntyped *)(self))->Obj_Kind2SlotsMaxOrTable50504eShort_427b50();
     if (distance > target_max)
         return distance <= self_max;
     return 1;
 }
 
 /* 0x430780 */
-AM_THISCALL uint32_t Obj416430_RunRecoveryStages_430780(struct Vehicle *self)
+uint32_t Vehicle::Obj416430_RunRecoveryStages_430780(void)
 {
+    struct Vehicle * self = this;
     struct VehiclePathState *router;
 
     AM_TRACE(0x430780);
@@ -403,7 +411,7 @@ AM_THISCALL uint32_t Obj416430_RunRecoveryStages_430780(struct Vehicle *self)
     }
 
     if (router->unstick_maneuver_state == 2) {
-        Obj_Call427f60WithCode51IfB8GreaterThanB4Else4((int32_t)(uintptr_t)self);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Obj_Call427f60WithCode51IfB8GreaterThanB4Else4();
         if (self->requested_speed < 0) {
             router->unstick_maneuver_state = 3;
         }
@@ -415,7 +423,7 @@ AM_THISCALL uint32_t Obj416430_RunRecoveryStages_430780(struct Vehicle *self)
         uint32_t start_pos = router->start_point;
         int32_t dist = (int32_t)Map_ApproxDistanceBetweenPoints(start_pos, cur_pos);
         if (self->requested_speed < 0 && dist < 2) {
-            Obj_Call427f60WithCode51IfB8GreaterThanB4Else4((int32_t)(uintptr_t)self);
+            ((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Obj_Call427f60WithCode51IfB8GreaterThanB4Else4();
             return 1;
         }
         router->unstick_maneuver_state = 4;
@@ -439,7 +447,7 @@ AM_THISCALL uint32_t Obj416430_RunRecoveryStages_430780(struct Vehicle *self)
 }
 
 /* 0x4308c0 */
-AM_FASTCALL uint32_t Map_FindCell_4308c0(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL Map_FindCell_4308c0(int32_t arg_1, int32_t arg_2)
 {
     AM_TRACE(0x4308c0);
     struct Vehicle *self = (struct Vehicle *)arg_1;
@@ -459,16 +467,17 @@ AM_FASTCALL uint32_t Map_FindCell_4308c0(int32_t arg_1, int32_t arg_2)
     g_6101a4 = 0;
 
     Map_FindFirstCellInExpandingSquareRings((uint32_t)(uintptr_t)self, g_610194, 8,
-                                           Map_KeepBestCellByDistanceScore_430910);
+                                           &ObjUntyped::Map_KeepBestCellByDistanceScore_430910);
 
-    return Grid_CellIndexToCenterXY(g_bestCellIndex);
+    return ((struct ObjUntyped *)(g_bestCellIndex))->Grid_CellIndexToCenterXY();
 }
 
 /* 0x430910 */
-AM_THISCALL uint32_t Map_KeepBestCellByDistanceScore_430910(uint32_t arg_1)
+uint32_t ObjUntyped::Map_KeepBestCellByDistanceScore_430910(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x430910);
-    uint32_t v1 = Map_CellIndexIfTable608434Bit8Set_430010(arg_1);
+    uint32_t v1 = ((struct ObjUntyped *)(arg_1))->Map_CellIndexIfTable608434Bit8Set_430010();
     if (v1 != 0) {
         int32_t v2 = Map_ApproxDistanceCells(arg_1, g_61019c);
         if (v2 > (int32_t)g_6101a0) {
@@ -485,8 +494,9 @@ AM_THISCALL uint32_t Map_KeepBestCellByDistanceScore_430910(uint32_t arg_1)
 }
 
 /* 0x430970 */
-AM_THISCALL uint32_t Obj_SetField0x100Minus2DispatchEvent_430970(struct Vehicle *self)
+uint32_t Vehicle::Obj_SetField0x100Minus2DispatchEvent_430970(void)
 {
+    struct Vehicle * self = this;
     AM_TRACE(0x430970);
     int32_t state = self->pending_event_id;
     uint32_t cell = self->cell;
@@ -504,14 +514,15 @@ AM_THISCALL uint32_t Obj_SetField0x100Minus2DispatchEvent_430970(struct Vehicle 
 }
 
 /* 0x4309c0 */
-AM_THISCALL uint32_t Obj_TargetAimTrace_4309c0(struct Vehicle *self)
+uint32_t Vehicle::Obj_TargetAimTrace_4309c0(void)
 {
+    struct Vehicle * self = this;
     AM_TRACE(0x4309c0);
     if ((self->field_0x0e4 != 0 ? self->aim_mode_with_target_point : self->aim_mode_without_target_point) == 0)
         return 0;
 
     int32_t vehicle = (int32_t)(intptr_t)self;
-    struct TargetNode *node = (struct TargetNode *)(uintptr_t)Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560(vehicle);
+    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(vehicle))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560();
     if (node == NULL)
         return 0;
 
@@ -528,7 +539,7 @@ AM_THISCALL uint32_t Obj_TargetAimTrace_4309c0(struct Vehicle *self)
     } target_pos;
     int16_t weapon_pos[2];
 
-    target_pos.packed = (uint32_t)ObjHead_449d10(target);
+    target_pos.packed = (uint32_t)((struct ObjHead *)(target))->ObjHead_449d10();
     Obj_GetPointFromTableEntryPlusPos((struct Vehicle *)(vehicle), weapon_pos);
     Math_ApproxDistanceShortPoints(weapon_pos, target_pos.xy);
     int32_t target_distance = Math_ApproxDistanceShortPoints(target_pos.xy, self->coordinates);
@@ -545,8 +556,8 @@ AM_THISCALL uint32_t Obj_TargetAimTrace_4309c0(struct Vehicle *self)
     }
 
     AM_THISCALL uint32_t (*aim_action)(int32_t, uint32_t) =
-        (AM_THISCALL uint32_t (*)(int32_t, uint32_t))(uintptr_t)Obj_TargetAimTurn_427dd0;
-    uint32_t action = aim_action(vehicle, target_pos.packed);
+        (AM_THISCALL uint32_t (*)(int32_t, uint32_t))(uintptr_t)am_fnaddr_of(&Vehicle::Obj_TargetAimTurn_427dd0);
+    uint32_t action = (((struct ObjUntyped *)(vehicle))->*am_pmf_at((const void *)(aim_action), (uint32_t (ObjUntyped::**)(uint32_t))0))(target_pos.packed);
     if ((action == 7 && self->action == 8) ||
         (action == 8 && self->action == 7))
         action = 0;
@@ -557,7 +568,7 @@ AM_THISCALL uint32_t Obj_TargetAimTrace_4309c0(struct Vehicle *self)
         return Call415840WithShortAt8_427f70((struct Vehicle *)(vehicle), action);
 
     struct Weapon *weapon = self->weapon;
-    if (weapon->count == 0 || Weapon_IntervalElapsed_446120((int32_t)(intptr_t)weapon) == 0)
+    if (weapon->count == 0 || ((struct Weapon *)((int32_t)(intptr_t)weapon))->Weapon_IntervalElapsed_446120() == 0)
         return 0;
 
     self->action = 0;
@@ -568,20 +579,21 @@ AM_THISCALL uint32_t Obj_TargetAimTrace_4309c0(struct Vehicle *self)
 
     if (g_4fe148 != 0 && g_4fe150 != 0) {
         char buffer[0x34];
-        const char *name = (const char *)(uintptr_t)FormatUnitString(self);
+        const char *name = (const char *)(uintptr_t)((struct ArmyItem *)(self))->FormatUnitString();
         lib_sprintf(buffer, s_4b2840, name);
     }
-    return Obj_FireWeapon_416c60(self);
+    return ((struct Vehicle *)(self))->Obj_FireWeapon_416c60();
 }
 
 /* 0x430b80 */
-AM_THISCALL uint32_t Obj4490d0_UpdateTargetAngle_430b80(struct Obj4490d0 *self)
+uint32_t Obj4490d0::Obj4490d0_UpdateTargetAngle_430b80(void)
 {
+    struct Obj4490d0 * self = this;
     AM_TRACE(0x430b80);
     if (g_cheatParalysis == 0 || (((int32_t)self->field_0x000 >> 0x1a) & 7) == 1) {
-        Obj4490d0_ChooseMoveActionTowardDest_430bb0(self);
-        Weapon_SetTargetAngle_431220(self);
-        return Obj4490d0_ArmyUnit_431400(self);
+        ((struct Obj4490d0 *)(self))->Obj4490d0_ChooseMoveActionTowardDest_430bb0();
+        ((struct Obj4490d0 *)(self))->Weapon_SetTargetAngle_431220();
+        return ((struct Obj4490d0 *)(self))->Obj4490d0_ArmyUnit_431400();
     }
     return 0;
 }
@@ -596,8 +608,9 @@ union PackedXY430bb0 {
 };
 
 /* 0x430bb0 */
-AM_THISCALL void Obj4490d0_ChooseMoveActionTowardDest_430bb0(struct Obj4490d0 *self)
+void Obj4490d0::Obj4490d0_ChooseMoveActionTowardDest_430bb0(void)
 {
+    struct Obj4490d0 * self = this;
     AM_TRACE(0x430bb0);
 
     struct TargetNode *node = (struct TargetNode *)self->released_object;
@@ -628,16 +641,16 @@ AM_THISCALL void Obj4490d0_ChooseMoveActionTowardDest_430bb0(struct Obj4490d0 *s
         uint32_t now = (uint32_t)g_game->last_tick_ms;
         if ((uint32_t)self->next_check_time_ms < now && (int32_t)g_505d0c > 200) {
             self->next_check_time_ms = (int32_t)(now + 5000U);
-            ObjHead_FindNearRec_4310b0((int32_t)(uintptr_t)self);
+            ((struct ObjUntyped *)((int32_t)(uintptr_t)self))->ObjHead_FindNearRec_4310b0();
             if (self->rec4e30ec_index != 0) {
                 rec = &g_4e30ec_recs[self->rec4e30ec_index];
             }
         }
     }
 
-    if (Obj_IsDistanceWithinSlotMaxB_431030((int32_t)(uintptr_t)self) != 0U) {
+    if (((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Obj_IsDistanceWithinSlotMaxB_431030() != 0U) {
         const volatile struct TargetNode *target_node =
-            (const volatile struct TargetNode *)(uintptr_t)Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560((int32_t)(uintptr_t)self);
+            (const volatile struct TargetNode *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560();
         struct ObjHead *target_obj = (struct ObjHead *)target_node->field_0x00c;
         if (self->field_0x08c == 3) {
             uint32_t snapped = Point_SnapToCellCenter(target_obj->field_0x004);
@@ -654,13 +667,13 @@ AM_THISCALL void Obj4490d0_ChooseMoveActionTowardDest_430bb0(struct Obj4490d0 *s
             }
             int32_t dist = Math_ApproxDistanceShortPoints(self->xy, target_pos.xy);
             struct Weapon *weapon = (struct Weapon *)self->current_weapon;
-            if (dist + 15 < Table50504c_GetShort_445c50(weapon->kind)) {
+            if (dist + 15 < ((struct ObjUntyped *)(weapon->kind))->Table50504c_GetShort_445c50()) {
                 self->action = 19;
                 return;
             }
         }
     } else if (rec != NULL) {
-        target_pos.packed = (uint32_t)ObjHead_449d10((struct ObjHead *)rec);
+        target_pos.packed = (uint32_t)((struct ObjHead *)((struct ObjHead *)rec))->ObjHead_449d10();
         using_rec = 1;
     }
 
@@ -672,7 +685,7 @@ AM_THISCALL void Obj4490d0_ChooseMoveActionTowardDest_430bb0(struct Obj4490d0 *s
     union PackedXY430bb0 waypoint;
     waypoint.packed = Obj4377c0_ResetOrGetWaypoint_4377c0(&self->field_0x09c_path, 0x40U, target_pos.packed,
         self->field_0x004, (uint32_t)(int32_t)self->field_0x008_low);
-    int32_t action = (int32_t)Obj4490d0_ChooseActionByDistanceToPoint_431170((int32_t)(uintptr_t)self, waypoint.packed);
+    int32_t action = (int32_t)((struct Obj4490d0 *)((int32_t)(uintptr_t)self))->Obj4490d0_ChooseActionByDistanceToPoint_431170(waypoint.packed);
 
     if (self->field_0x0a0_b0 != 0 || waypoint.x == 0) {
         int32_t prev_2d4 = self->field_0x2d4;
@@ -710,13 +723,13 @@ AM_THISCALL void Obj4490d0_ChooseMoveActionTowardDest_430bb0(struct Obj4490d0 *s
     step_pos.packed = Obj43b480_ComputeAndStorePos_439fa0(action, 12, (uint32_t)dir, 1, sprite);
     int32_t width = (int32_t)(uint32_t)g_4e368c;
     int32_t step_cell = (int32_t)(step_pos.y >> 4) * width + (int32_t)(step_pos.x >> 4);
-    if (Map_IsCellAtLeast0fOrVehicleBlocked(step_cell) == 0U) {
+    if (((struct ObjUntyped *)(step_cell))->Map_IsCellAtLeast0fOrVehicleBlocked() == 0U) {
         step_pos.packed = Obj43b480_ComputeAndStorePos_439fa0(action, 12, (uint32_t)dir, 0, sprite);
     }
 
     width = (int32_t)(uint32_t)g_4e368c;
     step_cell = (int32_t)(step_pos.y >> 4) * width + (int32_t)(step_pos.x >> 4);
-    if (Map_IsCellAtLeast0fOrVehicleBlocked(step_cell) == 0U) {
+    if (((struct ObjUntyped *)(step_cell))->Map_IsCellAtLeast0fOrVehicleBlocked() == 0U) {
         return;
     }
 
@@ -755,15 +768,16 @@ AM_THISCALL void Obj4490d0_ChooseMoveActionTowardDest_430bb0(struct Obj4490d0 *s
         0, self->field_0x268);
     width = (int32_t)(uint32_t)g_4e368c;
     int32_t final_cell = (int32_t)(final_pos.y >> 4) * width + (int32_t)(final_pos.x >> 4);
-    if (Map_IsCellAtLeast0fOrVehicleBlocked(final_cell) != 0U) {
+    if (((struct ObjUntyped *)(final_cell))->Map_IsCellAtLeast0fOrVehicleBlocked() != 0U) {
         self->action = 19;
         self->field_0x074 = (int32_t)self->field_0x008_low;
     }
 }
 
 /* 0x431030 */
-AM_THISCALL uint32_t Obj_IsDistanceWithinSlotMaxB_431030(int32_t arg_1)
+uint32_t ObjUntyped::Obj_IsDistanceWithinSlotMaxB_431030(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x431030);
     uint32_t eax;
     uint32_t edi;
@@ -773,7 +787,7 @@ AM_THISCALL uint32_t Obj_IsDistanceWithinSlotMaxB_431030(int32_t arg_1)
     uint8_t cl;
 
     ecx = arg_1;
-    eax = Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560(ecx);
+    eax = ((struct ObjUntyped *)(ecx))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560();
     edi = 0;
     if (eax == 0) {
         goto	ret_zero;
@@ -796,10 +810,10 @@ AM_THISCALL uint32_t Obj_IsDistanceWithinSlotMaxB_431030(int32_t arg_1)
     eax = Math_ApproxDistanceShortPoints((void *)ecx, (void *)edx);
     ecx = edi;
     ebx = eax;
-    eax = Obj_Kind2SlotsMaxOrTable50504eShort_427b50((void *)ecx);
+    eax = ((struct ObjUntyped *)((void *)ecx))->Obj_Kind2SlotsMaxOrTable50504eShort_427b50();
     ecx = arg_1;
     edi = eax;
-    eax = Obj_Kind2SlotsMaxOrTable50504eShort_427b50((void *)ecx);
+    eax = ((struct ObjUntyped *)((void *)ecx))->Obj_Kind2SlotsMaxOrTable50504eShort_427b50();
     if (ebx > edi) {
         goto	ret_one;
     }
@@ -825,8 +839,9 @@ ret_end:
 }
 
 /* 0x4310b0 */
-AM_THISCALL uint32_t ObjHead_FindNearRec_4310b0(int32_t arg_1)
+uint32_t ObjUntyped::ObjHead_FindNearRec_4310b0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x4310b0);
     struct ObjHead *obj = (struct ObjHead *)arg_1;
     int32_t count = g_4e30e8;
@@ -843,7 +858,7 @@ AM_THISCALL uint32_t ObjHead_FindNearRec_4310b0(int32_t arg_1)
             *(int32_t *)rec->weapon >= 2 &&
             *(int32_t *)rec->weapon <= 5 &&
             Map_ApproxDistanceCells(rec->cell, obj->stored_pos) < 0x1f &&
-            ObjHead_449d10((struct ObjHead *)rec) == 0 &&
+            ((struct ObjHead *)((struct ObjHead *)rec))->ObjHead_449d10() == 0 &&
             Obj4377c0_ResetOrGetWaypoint_4377c0((struct PathFollower *)((void *)&obj->field_0x004), obj->field_0x004, obj->field_0x008, obj->field_0x00c, (uint32_t)rec) == 0) {
             obj->field_0x008 = i;
             return 1;
@@ -853,8 +868,9 @@ AM_THISCALL uint32_t ObjHead_FindNearRec_4310b0(int32_t arg_1)
 }
 
 /* 0x431170 */
-AM_THISCALL uint32_t Obj4490d0_ChooseActionByDistanceToPoint_431170(struct Obj4490d0 *self, uint32_t target_xy)
+uint32_t Obj4490d0::Obj4490d0_ChooseActionByDistanceToPoint_431170(uint32_t target_xy)
 {
+    struct Obj4490d0 * self = this;
     AM_TRACE(0x431170);
 
     int16_t tx = (int16_t)(target_xy & 0xffffu);
@@ -895,8 +911,9 @@ AM_THISCALL uint32_t Obj4490d0_ChooseActionByDistanceToPoint_431170(struct Obj44
 }
 
 /* 0x431220 */
-AM_THISCALL void Weapon_SetTargetAngle_431220(struct Obj4490d0 *self)
+void Obj4490d0::Weapon_SetTargetAngle_431220(void)
 {
+    struct Obj4490d0 * self = this;
     struct TargetNode *node;
     struct ObjHead *target;
     struct Weapon *weapon;
@@ -912,7 +929,7 @@ AM_THISCALL void Weapon_SetTargetAngle_431220(struct Obj4490d0 *self)
         return;
     }
 
-    node = (struct TargetNode *)(uintptr_t)Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560((int32_t)(uintptr_t)self);
+    node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560();
     if (node == NULL) {
         return;
     }
@@ -934,7 +951,7 @@ AM_THISCALL void Weapon_SetTargetAngle_431220(struct Obj4490d0 *self)
     if (weapon->count == 0) {
         return;
     }
-    if (Weapon_IntervalElapsed_446120((int32_t)(uintptr_t)weapon) == 0U) {
+    if (((struct Weapon *)((int32_t)(uintptr_t)weapon))->Weapon_IntervalElapsed_446120() == 0U) {
         return;
     }
     if (Obj_CheckDistanceBandThenTraceLine(self->current_weapon, (struct ObjHead *)self, (uint32_t)target->field_0x00c) <= 0) {
@@ -945,7 +962,7 @@ AM_THISCALL void Weapon_SetTargetAngle_431220(struct Obj4490d0 *self)
 
     if (g_4fe148 != 0U && g_4fe150 != 0U) {
         char buf[52];
-        lib_sprintf(buf, s_4b2840, (const char *)(uintptr_t)FormatUnitString(self));
+        lib_sprintf(buf, s_4b2840, (const char *)(uintptr_t)((struct ArmyItem *)(self))->FormatUnitString());
     }
 
     if (Map_ApproxDistanceCells((uint32_t)self->field_0x00c, (uint32_t)target->field_0x00c) < 5) {

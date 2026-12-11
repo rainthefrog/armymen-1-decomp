@@ -5,9 +5,10 @@
 #include "orig.h"
 
 /* 0x423b10 */
-AM_THISCALL void Game_Destruct(struct Game *game)
+void Game::Game_Destruct(void)
 {
+    struct Game * game = this;
     AM_TRACE(0x423b10);
-    CString_Destruct(&game->string_5c);
-    CString_Destruct(&game->map_name);
+    ((struct ObjUntyped *)(&game->string_5c))->CString_Destruct();
+    ((struct ObjUntyped *)(&game->map_name))->CString_Destruct();
 }

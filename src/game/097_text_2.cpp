@@ -14,7 +14,7 @@
 #include "hybrid/097_text_2.h"
 
 /* 0x44b740 */
-AM_FASTCALL int32_t fn_44b740(int32_t table_index, char glyph)
+int32_t AM_FASTCALL fn_44b740(int32_t table_index, char glyph)
 {
     AM_TRACE(0x44b740);
     uint32_t entry = AM_AT(uint32_t, (uintptr_t)g_6975e0 +
@@ -25,9 +25,7 @@ AM_FASTCALL int32_t fn_44b740(int32_t table_index, char glyph)
 }
 
 /* 0x44b760 */
-AM_FASTCALL int32_t Text_DrawWrappedString(struct IDirectDrawSurface *surface, int32_t x, int32_t y,
-                              const char *text, uint32_t font_index, const struct tagSIZE *bounds,
-                              uint32_t colour)
+int32_t AM_FASTCALL Text_DrawWrappedString(struct IDirectDrawSurface *surface, int32_t x, int32_t y, const char *text, uint32_t font_index, const struct tagSIZE *bounds, uint32_t colour)
 {
     AM_TRACE(0x44b760);
     DDSURFACEDESC desc;
@@ -79,8 +77,7 @@ AM_FASTCALL int32_t Text_DrawWrappedString(struct IDirectDrawSurface *surface, i
 }
 
 /* 0x44b920 */
-AM_FASTCALL uint32_t Rle_DrawText_44b920(int32_t x, int32_t y, const char *text, uint32_t font_index,
-                               const struct tagSIZE *bounds, uint32_t colour)
+uint32_t AM_FASTCALL Rle_DrawText_44b920(int32_t x, int32_t y, const char *text, uint32_t font_index, const struct tagSIZE *bounds, uint32_t colour)
 {
     AM_TRACE(0x44b920);
     const struct GlyphOffsetTable *font =
@@ -121,7 +118,7 @@ struct Result44ba60 {
 };
 
 /* 0x44ba60 */
-AM_FASTCALL uint32_t Font_MeasureString(char *text, int32_t font_index, void *result)
+uint32_t AM_FASTCALL Font_MeasureString(char *text, int32_t font_index, void *result)
 {
     AM_TRACE(0x44ba60);
     uint32_t font_base = AM_AT(uint32_t, (uintptr_t)g_6975e0 +
@@ -148,8 +145,9 @@ AM_FASTCALL uint32_t Font_MeasureString(char *text, int32_t font_index, void *re
 }
 
 /* 0x44bac0 */
-AM_THISCALL void * fn_44bac0(void * arg_1, uint8_t arg_2, int32_t arg_3)
+void * ObjUntyped::fn_44bac0(uint8_t arg_2, int32_t arg_3)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x44bac0);
 
     uint8_t *out = (uint8_t *)arg_1;
@@ -257,8 +255,9 @@ typedef struct {
 } SurfaceFillRow44bc00;
 
 /* 0x44bc00 */
-AM_THISCALL int32_t Glyph_RleEncodeFromSurface(void *output, uint32_t width, int32_t height)
+int32_t ObjUntyped::Glyph_RleEncodeFromSurface(uint32_t width, int32_t height)
 {
+    void * output = (void *)this;
     AM_TRACE(0x44bc00);
 
     volatile SpriteRunHeader44bc00 *header = (volatile SpriteRunHeader44bc00 *)(output);
@@ -310,8 +309,9 @@ AM_THISCALL int32_t Glyph_RleEncodeFromSurface(void *output, uint32_t width, int
 }
 
 /* 0x44bd60 */
-AM_THISCALL uint32_t Text_BuildGlyphTable(uint32_t font_id)
+uint32_t ObjUntyped::Text_BuildGlyphTable(void)
 {
+    uint32_t font_id = (uint32_t)this;
     AM_TRACE(0x44bd60);
 
     Surface_ColorFillBlt(g_backSurface, g_4e9f40);
@@ -327,7 +327,7 @@ AM_THISCALL uint32_t Text_BuildGlyphTable(uint32_t font_id)
         offsets[ch - 0x20] = (uint16_t)(out - buf);
         lib_sprintf(str, s_4be050, (int)(int8_t)ch);
         Gfx_DrawText(g_backSurface, 0, 0, str, (int32_t)font_id, &size);
-        out += Glyph_RleEncodeFromSurface(out, (uint32_t)size.cx, (int32_t)size.cy);
+        out += ((struct ObjUntyped *)(out))->Glyph_RleEncodeFromSurface((uint32_t)size.cx, (int32_t)size.cy);
     }
 
     uint32_t total_size = (uint32_t)(out - buf);
@@ -381,10 +381,10 @@ uint32_t Text_InitGlyphTables(void)
 {
     AM_TRACE(0x44bed0);
     PtrArray6975e0_FreeAllAndReset();
-    Set_g_4b2878_ToTwoMinusEcxNonzero_413a20(1);
+    ((struct ObjUntyped *)(1))->Set_g_4b2878_ToTwoMinusEcxNonzero_413a20();
     g_6975e0 = lib_malloc(0xc);
-    Text_BuildGlyphTable(3);
-    Text_BuildGlyphTable(2);
-    Text_BuildGlyphTable(7);
+    ((struct ObjUntyped *)(3))->Text_BuildGlyphTable();
+    ((struct ObjUntyped *)(2))->Text_BuildGlyphTable();
+    ((struct ObjUntyped *)(7))->Text_BuildGlyphTable();
     return 0;
 }

@@ -12,8 +12,9 @@
 #include "hybrid/131_string_2.h"
 
 /* 0x468560 */
-AM_THISCALL uint32_t Lobby_ParseRuleFile(char *path)
+uint32_t ObjUntyped::Lobby_ParseRuleFile(void)
 {
+    char * path = (char *)this;
     AM_TRACE(0x468560);
     uint32_t result;
     result = 1;
@@ -26,7 +27,7 @@ AM_THISCALL uint32_t Lobby_ParseRuleFile(char *path)
 
     g_game->rule_file_checksum = 0;
     g_6a5948 = 0;
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4b03f0);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
     if (*path == '\0')
         return 2;
 
@@ -37,44 +38,44 @@ AM_THISCALL uint32_t Lobby_ParseRuleFile(char *path)
 
     if (lib_fgets((char *)&g_6a5948, 0x100, file) == NULL)
         goto	done;
-    String_StripTrailingNewline((char *)&g_6a5948);
+    ((struct ObjUntyped *)((char *)&g_6a5948))->String_StripTrailingNewline();
 
     if (lib_fgets(name, sizeof(name), file) == NULL)
         goto	done;
-    String_StripTrailingNewline(name);
+    ((struct ObjUntyped *)(name))->String_StripTrailingNewline();
     if (g_game->net_role == 1)
-        CString_AssignSz(&g_game->map_name, name);
+        ((struct ObjUntyped *)(&g_game->map_name))->CString_AssignSz(name);
 
     if (lib_fgets(directory, sizeof(directory), file) == NULL)
         goto	done;
-    String_StripTrailingNewline(directory);
+    ((struct ObjUntyped *)(directory))->String_StripTrailingNewline();
     result = 0;
 
-    DriveManager_ChdirDotThenPath(0);
+    ((struct ObjUntyped *)(0))->DriveManager_ChdirDotThenPath();
     checksum = &g_game->rule_file_checksum;
-    value = File_ComputeDwordXorChecksum((uint32_t)(uintptr_t)g_4bd2a0_name);
+    value = ((struct ObjUntyped *)((uint32_t)(uintptr_t)g_4bd2a0_name))->File_ComputeDwordXorChecksum();
     *checksum ^= value;
 
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)directory);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)directory))->DriveManager_ChdirDotThenPath();
     checksum = &g_game->rule_file_checksum;
-    value = File_ComputeDwordXorChecksum((uint32_t)(uintptr_t)g_4bd2a0_name);
+    value = ((struct ObjUntyped *)((uint32_t)(uintptr_t)g_4bd2a0_name))->File_ComputeDwordXorChecksum();
     *checksum ^= value;
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4b03f0);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
 
     if (lib_fgets((char *)&g_6a5920, 0x20, file) == NULL)
         goto	done;
-    String_StripTrailingNewline((char *)&g_6a5920);
+    ((struct ObjUntyped *)((char *)&g_6a5920))->String_StripTrailingNewline();
 
     if (lib_fgets(a_4e3648, 0x40, file) == NULL)
         goto	done;
-    String_StripTrailingNewline(a_4e3648);
+    ((struct ObjUntyped *)(a_4e3648))->String_StripTrailingNewline();
 
     line[0] = '\0';
     for (int32_t slot = 0; lib_fgets(line, sizeof(line), file) != NULL; ++slot) {
-        String_StripTrailingNewline(line);
+        ((struct ObjUntyped *)(line))->String_StripTrailingNewline();
         StrSlots_Set_40e730(line, slot);
         checksum = &g_game->rule_file_checksum;
-        value = File_ChecksumOfNamePlus_1txt(line);
+        value = ((struct ObjUntyped *)(line))->File_ChecksumOfNamePlus_1txt();
         *checksum ^= value;
         line[0] = '\0';
     }
@@ -108,7 +109,7 @@ uint32_t fn_468780(void)
 }
 
 /* 0x468790 */
-AM_FASTCALL uint32_t String_CopyTruncateAtFirstDot(char *dest, char *src)
+uint32_t AM_FASTCALL String_CopyTruncateAtFirstDot(char *dest, char *src)
 {
     AM_TRACE(0x468790);
     size_t length = 0;
@@ -122,8 +123,9 @@ AM_FASTCALL uint32_t String_CopyTruncateAtFirstDot(char *dest, char *src)
 }
 
 /* 0x4687d0 */
-AM_THISCALL uint32_t String_StripTrailingNewline(char * arg_1)
+uint32_t ObjUntyped::String_StripTrailingNewline(void)
 {
+    char * arg_1 = (char *)this;
     AM_TRACE(0x4687d0);
     char *edi = arg_1;
     uint32_t ecx = 0xffffffff;

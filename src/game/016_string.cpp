@@ -14,7 +14,7 @@
 #include "hybrid/016_string.h"
 
 /* 0x40e730 */
-AM_FASTCALL void StrSlots_Set_40e730(const char *text, int32_t slot)
+void AM_FASTCALL StrSlots_Set_40e730(const char *text, int32_t slot)
 {
     AM_TRACE(0x40e730);
     if (g_4e2ef8_strs[slot] == NULL)
@@ -58,8 +58,9 @@ uint32_t StrSlots_FreeAll_40e7b0(void)
 }
 
 /* 0x40e7f0 */
-AM_THISCALL uint32_t File_ComputeDwordXorChecksum(uint32_t arg_1)
+uint32_t ObjUntyped::File_ComputeDwordXorChecksum(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x40e7f0);
     uint32_t loc_4;
     uint32_t result;
@@ -82,8 +83,9 @@ AM_THISCALL uint32_t File_ComputeDwordXorChecksum(uint32_t arg_1)
 }
 
 /* 0x40e850 */
-AM_THISCALL uint32_t File_ChecksumOfNamePlus_1txt(char * arg_1)
+uint32_t ObjUntyped::File_ChecksumOfNamePlus_1txt(void)
 {
+    char * arg_1 = (char *)this;
     AM_TRACE(0x40e850);
     char local_buf[0x100];
     char *src;
@@ -132,12 +134,13 @@ AM_THISCALL uint32_t File_ChecksumOfNamePlus_1txt(char * arg_1)
         *dst++ = *src++;
     }
 
-    return File_ComputeDwordXorChecksum((uint32_t)local_buf);
+    return ((struct ObjUntyped *)((uint32_t)local_buf))->File_ComputeDwordXorChecksum();
 }
 
 /* 0x40e8c0 */
-AM_THISCALL uint32_t DirectDraw_ErrorString(int32_t arg_1)
+uint32_t ObjUntyped::DirectDraw_ErrorString(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x40e8c0);
     if (arg_1 < -0x7fffbffa) {
         if (arg_1 == -0x7fffbffb) {
@@ -415,8 +418,9 @@ AM_THISCALL uint32_t DirectDraw_ErrorString(int32_t arg_1)
 }
 
 /* 0x40ee30 */
-AM_THISCALL char * DirectSound_ErrorString(int32_t arg_1)
+char * ObjUntyped::DirectSound_ErrorString(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x40ee30);
     if (arg_1 > -0x7ffbfeef) {
         if (arg_1 == -0x7ff8ffa9) {
@@ -475,8 +479,9 @@ uint32_t DirectSound_ErrorString_ControlNotAvailableCase_40eec0(void)
 }
 
 /* 0x40efb0 */
-AM_THISCALL char *Errno_ErrorString(uint32_t arg_1)
+char * ObjUntyped::Errno_ErrorString(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x40efb0);
     uint32_t idx = arg_1 - 2;
     if (idx > 0x22) {
@@ -504,8 +509,9 @@ AM_THISCALL char *Errno_ErrorString(uint32_t arg_1)
 }
 
 /* 0x40f0a0 */
-AM_THISCALL char * DirectInput_ErrorString(int32_t arg_1)
+char * ObjUntyped::DirectInput_ErrorString(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x40f0a0);
     if (arg_1 < -0x7ffbfeef) {
         if (arg_1 == -0x7ffbfef0) {

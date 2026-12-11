@@ -12,7 +12,7 @@
 #include "hybrid/061_guid.h"
 
 /* 0x432200 */
-AM_FASTCALL uint32_t Guid_ToBracedWideString(int32_t arg_1, void * arg_2)
+uint32_t AM_FASTCALL Guid_ToBracedWideString(int32_t arg_1, void *arg_2)
 {
     AM_TRACE(0x432200);
     uint16_t *dst = (uint16_t *)arg_2;
@@ -45,7 +45,7 @@ AM_FASTCALL uint32_t Guid_ToBracedWideString(int32_t arg_1, void * arg_2)
 }
 
 /* 0x432270 */
-AM_FASTCALL uint32_t Guid_IsEqual(void * arg_1, void * arg_2)
+uint32_t AM_FASTCALL Guid_IsEqual(void *arg_1, void *arg_2)
 {
     AM_TRACE(0x432270);
     int * ecx = (int *)(arg_1);
@@ -66,8 +66,9 @@ AM_FASTCALL uint32_t Guid_IsEqual(void * arg_1, void * arg_2)
 }
 
 /* 0x4322a0 */
-AM_THISCALL int32_t Str_HexDigitValue(char * arg_1)
+int32_t ObjUntyped::Str_HexDigitValue(void)
 {
+    char * arg_1 = (char *)this;
     AM_TRACE(0x4322a0);
     char al;
     int eax;
@@ -93,7 +94,7 @@ AM_THISCALL int32_t Str_HexDigitValue(char * arg_1)
 }
 
 /* 0x4322e0 */
-AM_FASTCALL void Guid_ParseHexBytes(uint8_t *dst, char **pstr, int32_t count, int32_t reverse)
+void AM_FASTCALL Guid_ParseHexBytes(uint8_t *dst, char **pstr, int32_t count, int32_t reverse)
 {
     AM_TRACE(0x4322e0);
 
@@ -102,8 +103,8 @@ AM_FASTCALL void Guid_ParseHexBytes(uint8_t *dst, char **pstr, int32_t count, in
             (*pstr)++;
         }
 
-        uint8_t lo = (uint8_t)Str_HexDigitValue(*pstr + 1);
-        uint8_t hi = (uint8_t)Str_HexDigitValue(*pstr);
+        uint8_t lo = (uint8_t)((struct ObjUntyped *)(*pstr + 1))->Str_HexDigitValue();
+        uint8_t hi = (uint8_t)((struct ObjUntyped *)(*pstr))->Str_HexDigitValue();
         uint8_t byte = (uint8_t)(lo + (uint8_t)(hi << 4));
 
         if (reverse == 1) {
@@ -117,7 +118,7 @@ AM_FASTCALL void Guid_ParseHexBytes(uint8_t *dst, char **pstr, int32_t count, in
 }
 
 /* 0x432360 */
-AM_FASTCALL uint32_t Guid_ParseBracedString(uint32_t arg_1, void * arg_2)
+uint32_t AM_FASTCALL Guid_ParseBracedString(uint32_t arg_1, void *arg_2)
 {
     AM_TRACE(0x432360);
     char loc_40;
@@ -146,14 +147,14 @@ AM_FASTCALL uint32_t Guid_ParseBracedString(uint32_t arg_1, void * arg_2)
 }
 
 /* 0x432410 */
-AM_FASTCALL uint32_t wrap_WideCharToMultiByte(char * arg_1, void * arg_2, int32_t arg_3)
+uint32_t AM_FASTCALL wrap_WideCharToMultiByte(char *arg_1, void *arg_2, int32_t arg_3)
 {
     AM_TRACE(0x432410);
     return imp_WideCharToMultiByte(0, 0, (const unsigned short *)(arg_2), -1, arg_1, arg_3, a_4b46e8, &arg_3);
 }
 
 /* 0x432430 */
-AM_FASTCALL uint32_t wrap_MultiByteToWideChar(void * arg_1, char * arg_2, int32_t arg_3)
+uint32_t AM_FASTCALL wrap_MultiByteToWideChar(void *arg_1, char *arg_2, int32_t arg_3)
 {
     AM_TRACE(0x432430);
     return imp_MultiByteToWideChar(0, 0, arg_2, -1, (unsigned short *)(arg_1), arg_3);

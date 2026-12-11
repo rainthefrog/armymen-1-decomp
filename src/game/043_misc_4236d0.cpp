@@ -64,12 +64,12 @@ uint32_t Net_ClassifySlotSampleAverages_423720(void)
         item_val = *(int32_t *)((char *)obj + offset);
         if (item_val != -1) {
             int32_t res1;
-            res1 = Net_FindEntryInTable674268ByFirstDword(item_val);
+            res1 = ((struct ObjUntyped *)(item_val))->Net_FindEntryInTable674268ByFirstDword();
             if (res1 == 0) {
                 goto	cleanup;
             }
             int32_t res2;
-            res2 = Samples32_Average(res1);
+            res2 = ((struct NetPlayerRecord *)(res1))->Samples32_Average();
             int32_t category;
             category = 0;
             if (res2 > 0x2ee) {
@@ -98,7 +98,7 @@ cleanup:
 }
 
 /* 0x4237f0 */
-AM_FASTCALL uint32_t DDraw_FillBackSurfaceRects_4237f0(int32_t a1, int32_t a2, uint32_t a3, uint32_t *a4)
+uint32_t AM_FASTCALL DDraw_FillBackSurfaceRects_4237f0(int32_t a1, int32_t a2, uint32_t a3, uint32_t *a4)
 {
     AM_TRACE(0x4237f0);
     uint32_t result;

@@ -12,8 +12,9 @@
 #include "hybrid/019_misc_412580.h"
 
 /* 0x412580 */
-AM_THISCALL uint32_t g_4e3b10_Set_412580(uint32_t arg_1)
+uint32_t ObjUntyped::g_4e3b10_Set_412580(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x412580);
     g_4e3b10 = arg_1;
     return 0;

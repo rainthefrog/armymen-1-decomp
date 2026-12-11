@@ -24,7 +24,7 @@ uint32_t App_Initialize_401000(void)
 uint32_t App_CallConstructor_401010(void)
 {
     AM_TRACE(0x401010);
-    return App_Constructor(a_4d8028);
+    return ((struct App *)(a_4d8028))->App_Constructor();
 }
 
 /* 0x401020 */
@@ -39,12 +39,13 @@ uint32_t RegisterAtExit_401020(void)
 uint32_t App_DestructorCall_401030(void)
 {
     AM_TRACE(0x401030);
-    return App_Destructor(a_4d8028);
+    return ((struct App *)(a_4d8028))->App_Destructor();
 }
 
 /* 0x401120 */
-AM_THISCALL uint32_t App_InitInstance(struct App *self)
+uint32_t App::App_InitInstance(void)
 {
+    struct App * self = this;
     char module_path[0x104];
     DWORD ver_handle;
     DWORD ver_size;
@@ -62,7 +63,7 @@ AM_THISCALL uint32_t App_InitInstance(struct App *self)
     g_appMutex = (uint32_t)(uintptr_t)imp_OpenMutexA(0x1f0001, FALSE, s_4ab1e0);
     if (g_appMutex != 0)
         return 0;
-    if (File_Exists((char *)s_4ab1d4) == 0)
+    if (((struct ObjUntyped *)((char *)s_4ab1d4))->File_Exists() == 0)
         return 0;
     g_appMutex = (uint32_t)(uintptr_t)imp_CreateMutexA(NULL, FALSE, s_4ab1e0);
 
@@ -87,10 +88,10 @@ AM_THISCALL uint32_t App_InitInstance(struct App *self)
             if (strcmp(token, (const char *)a_4ab1c8) == 0) {
                 g_4bcd04 = 0;
             } else if (crt_strncmp(token, s_4ab1c0, 5) == 0) {
-                CString_AssignSz(&g_game->map_name, token + 5);
+                ((struct ObjUntyped *)(&g_game->map_name))->CString_AssignSz(token + 5);
             } else if (crt_strncmp(token, s_4ab1b8, 6) == 0) {
-                CString_AssignSz(&g_game->string_5c, token + 6);
-                CString_AppendSz(&g_game->string_5c, s_4ab1b0);
+                ((struct ObjUntyped *)(&g_game->string_5c))->CString_AssignSz(token + 6);
+                ((struct ObjUntyped *)(&g_game->string_5c))->CString_AppendSz(s_4ab1b0);
             } else if (crt_strncmp(token, (const char *)a_4ab1ac, 2) == 0) {
                 g_4ab180 = 0;
                 g_4d8100 = 1;
@@ -112,21 +113,21 @@ AM_THISCALL uint32_t App_InitInstance(struct App *self)
 
     frame = (struct CMainFrame *)(uintptr_t)lib_operator_new(0x118);
     if (frame != NULL)
-        frame = (struct CMainFrame *)(uintptr_t)CMainFrame_CMainFrame(frame);
+        frame = (struct CMainFrame *)(uintptr_t)((struct CMainFrame *)(frame))->CMainFrame_CMainFrame();
     self->main_wnd = frame;
     g_main_wnd = frame;
 
-    lib_CString_CString_LPCSTR(&title, (char *)self->window_title);
-    ok = CMainFrame_4079b0(g_main_wnd, &title);
-    CString_Destruct(&title);
+    ((struct ObjUntyped *)(&title))->lib_CString_CString_LPCSTR((char *)self->window_title);
+    ok = ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4079b0(&title);
+    ((struct ObjUntyped *)(&title))->CString_Destruct();
     if (ok == 0)
         return 0;
 
-    CMainFrame_407cb0((int32_t)(uintptr_t)g_main_wnd);
-    lib_CWnd_ShowWindow((int32_t)(uintptr_t)g_main_wnd, self->show_cmd);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_main_wnd))->CMainFrame_407cb0();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_main_wnd))->lib_CWnd_ShowWindow(self->show_cmd);
     imp_UpdateWindow(g_main_wnd->hwnd);
     if (g_4ab180 != 0)
-        CMainFrame_EnterFullScreen(g_main_wnd);
+        ((struct CMainFrame *)(g_main_wnd))->CMainFrame_EnterFullScreen();
 
     mem.dwLength = sizeof(mem);
     imp_GlobalMemoryStatus(&mem);
@@ -137,8 +138,9 @@ AM_THISCALL uint32_t App_InitInstance(struct App *self)
 }
 
 /* 0x4014e0 */
-AM_THISCALL uint32_t App_MessageLoop(struct App *app)
+uint32_t App::App_MessageLoop(void)
 {
+    struct App * app = this;
     AM_TRACE(0x4014e0);
     MSG msg;
     for (;;) {
@@ -146,7 +148,7 @@ AM_THISCALL uint32_t App_MessageLoop(struct App *app)
 #ifdef _MSC_VER
             if ((app->*app->vtable->pump_message)() == 0)
 #else
-            if (app->vtable->pump_message(app) == 0)
+            if ((((struct App *)(app))->*(app->vtable->pump_message))() == 0)
 #endif
                 break;
         } else {
@@ -154,7 +156,7 @@ AM_THISCALL uint32_t App_MessageLoop(struct App *app)
         }
     }
     imp_PostQuitMessage((int)msg.wParam);
-    return lib_CWinApp_Run((int32_t)(uintptr_t)app);
+    return ((struct ObjUntyped *)((int32_t)(uintptr_t)app))->lib_CWinApp_Run();
 }
 
 #ifdef _MSC_VER
@@ -172,11 +174,11 @@ uint32_t Map_OpenFileDialog(void)
     } dlg;
 
     DDraw_FlipToGDISurface();
-    DriveManager_ChdirDotThenPath(0);
+    ((struct ObjUntyped *)(0))->DriveManager_ChdirDotThenPath();
 
     dlg.file_buf[0] = '\0';
     dlg.ofn.lStructSize = sizeof(dlg.ofn);
-    dlg.ofn.hwndOwner = (HWND)CMainFrame_GetWindowHandle((int32_t)(uintptr_t)g_main_wnd);
+    dlg.ofn.hwndOwner = (HWND)((struct ObjUntyped *)((int32_t)(uintptr_t)g_main_wnd))->CMainFrame_GetWindowHandle();
     dlg.ofn.hInstance = NULL;
     dlg.ofn.lpstrFilter = s_4ab1f4;
     dlg.ofn.lpstrCustomFilter = NULL;
@@ -197,12 +199,12 @@ uint32_t Map_OpenFileDialog(void)
     dlg.ofn.lpTemplateName = NULL;
 
     if (imp_GetOpenFileNameA((OPENFILENAMEA *)&dlg.ofn)) {
-        CString_AssignSz(&g_game->map_name, dlg.ofn.lpstrFile);
+        ((struct ObjUntyped *)(&g_game->map_name))->CString_AssignSz(dlg.ofn.lpstrFile);
     } else {
         imp_CommDlgExtendedError();
     }
 
-    return MainFrame_ClearGameFlagsAndRestoreSurfaces(g_main_wnd);
+    return ((struct CMainFrame *)(g_main_wnd))->MainFrame_ClearGameFlagsAndRestoreSurfaces();
 }
 
 /* 0x401610 */
@@ -219,7 +221,7 @@ uint32_t CpuInfo_Detect(void)
 
     proc = imp_GetProcAddress(module, s_4ab208);
     g_4d80f8 = (uint32_t)(uintptr_t)proc;
-    int32_t cpu_speed = ((int32_t (AM_THISCALL *)(void))(uintptr_t)g_4d80f8)();
+    int32_t cpu_speed = ((AM_THISCALL int32_t (*)(void))(uintptr_t)g_4d80f8)();
 
     if ((uint16_t)cpu_info < 5 || (cpu_speed < 0x82 && cpu_speed != 0))
         g_game->slow_cpu_mode = 1;
@@ -228,8 +230,9 @@ uint32_t CpuInfo_Detect(void)
 }
 
 /* 0x4016f0 */
-AM_THISCALL uint32_t Vtable4a1698_Destructor_4016f0(void * arg_1)
+uint32_t ObjUntyped::Vtable4a1698_Destructor_4016f0(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x4016f0);
-    return fn_48cf14(arg_1);
+    return ((struct ObjUntyped *)(arg_1))->fn_48cf14();
 }

@@ -10,7 +10,7 @@
 #include "hybrid/059_misc_431320.h"
 
 /* 0x431320 */
-AM_FASTCALL void Obj_TurnAngleBySideTest_431320(struct Obj4490d0 *self, struct Obj4490d0 *other, int32_t flag)
+void AM_FASTCALL Obj_TurnAngleBySideTest_431320(struct Obj4490d0 *self, struct Obj4490d0 *other, int32_t flag)
 {
     AM_TRACE(0x431320);
 
@@ -55,8 +55,9 @@ AM_FASTCALL void Obj_TurnAngleBySideTest_431320(struct Obj4490d0 *self, struct O
 }
 
 /* 0x431400 */
-AM_THISCALL uint32_t Obj4490d0_ArmyUnit_431400(struct Obj4490d0 *self)
+uint32_t Obj4490d0::Obj4490d0_ArmyUnit_431400(void)
 {
+    struct Obj4490d0 * self = this;
     AM_TRACE(0x431400);
 
     int32_t state = self->action;
@@ -147,15 +148,16 @@ AM_THISCALL uint32_t Obj4490d0_ArmyUnit_431400(struct Obj4490d0 *self)
             break;
         }
 
-        i = Army_FindNextWithFirstDwordSet(i);
+        i = ((struct ObjUntyped *)(i))->Army_FindNextWithFirstDwordSet();
     } while (i < 4);
 
     return (uint32_t)i;
 }
 
 /* 0x431420 */
-AM_THISCALL uint32_t Obj4490d0_ForEachNearVehicle_431420(struct Obj4490d0 *self)
+uint32_t Obj4490d0::Obj4490d0_ForEachNearVehicle_431420(void)
 {
+    struct Obj4490d0 * self = this;
     AM_TRACE(0x431420);
 
     int32_t army_index = 0;
@@ -225,7 +227,7 @@ AM_THISCALL uint32_t Obj4490d0_ForEachNearVehicle_431420(struct Obj4490d0 *self)
             army_index = 20;
             break;
         }
-        army_index = Army_FindNextWithFirstDwordSet(army_index);
+        army_index = ((struct ObjUntyped *)(army_index))->Army_FindNextWithFirstDwordSet();
     } while (army_index < 4);
 
     return (uint32_t)army_index;

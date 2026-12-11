@@ -16,7 +16,7 @@
 uint32_t Obj6a5458_ReleaseAndClear_45fd80(void)
 {
     AM_TRACE(0x45fd80);
-    uint32_t result = Obj45e2a0_ReleaseImagesAndFree((void *)g_6a5458);
+    uint32_t result = ((struct Obj6a5050 *)((void *)g_6a5458))->Obj45e2a0_ReleaseImagesAndFree();
     g_6a5458 = 0;
     return result;
 }
@@ -25,7 +25,7 @@ uint32_t Obj6a5458_ReleaseAndClear_45fd80(void)
 uint32_t Obj45e2a0_ReleaseGlobal_6a545c(void)
 {
     AM_TRACE(0x45fda0);
-    uint32_t result = Obj45e2a0_ReleaseImagesAndFree((void *)g_6a545c);
+    uint32_t result = ((struct Obj6a5050 *)((void *)g_6a545c))->Obj45e2a0_ReleaseImagesAndFree();
     g_6a545c = 0;
     return result;
 }
@@ -34,7 +34,7 @@ uint32_t Obj45e2a0_ReleaseGlobal_6a545c(void)
 uint32_t Obj45e2a0_ReleaseGlobal_6a5460(void)
 {
     AM_TRACE(0x45fdc0);
-    uint32_t result = Obj45e2a0_ReleaseImagesAndFree((void *)g_6a5460);
+    uint32_t result = ((struct Obj6a5050 *)((void *)g_6a5460))->Obj45e2a0_ReleaseImagesAndFree();
     g_6a5460 = 0;
     return result;
 }
@@ -43,7 +43,7 @@ uint32_t Obj45e2a0_ReleaseGlobal_6a5460(void)
 uint32_t Obj45e2a0_ReleaseGlobal_6a5464(void)
 {
     AM_TRACE(0x45fde0);
-    uint32_t result = Obj45e2a0_ReleaseImagesAndFree((void *)g_6a5464);
+    uint32_t result = ((struct Obj6a5050 *)((void *)g_6a5464))->Obj45e2a0_ReleaseImagesAndFree();
     g_6a5464 = 0;
     return result;
 }
@@ -52,7 +52,7 @@ uint32_t Obj45e2a0_ReleaseGlobal_6a5464(void)
 uint32_t Obj45e2a0_ReleaseGlobal_6a5468(void)
 {
     AM_TRACE(0x45fe00);
-    uint32_t result = Obj45e2a0_ReleaseImagesAndFree((void *)g_6a5468);
+    uint32_t result = ((struct Obj6a5050 *)((void *)g_6a5468))->Obj45e2a0_ReleaseImagesAndFree();
     g_6a5468 = 0;
     return result;
 }

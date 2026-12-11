@@ -16,17 +16,19 @@
 #include "hybrid/007_gfx.h"
 
 /* 0x404c80 */
-AM_THISCALL uint32_t Vec2s16_AddOffsetFrom4e2de8(struct Point16 *this)
+uint32_t Point16::Vec2s16_AddOffsetFrom4e2de8(void)
 {
+    struct Point16 * self_ = this;
     AM_TRACE(0x404c80);
-    this->x += g_viewportOrigin;
-    this->y += g_4e2dea;
+    self_->x += g_viewportOrigin;
+    self_->y += g_4e2dea;
     return g_viewportOrigin;
 }
 
 /* 0x404ca0 */
-AM_THISCALL uint32_t Point_SubtractGlobalOrigin4e2de8(void *arg_1)
+uint32_t ObjUntyped::Point_SubtractGlobalOrigin4e2de8(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x404ca0);
     struct Point16 *point = (struct Point16 *)(arg_1);
     uint16_t origin_x = g_viewportOrigin;
@@ -37,7 +39,7 @@ AM_THISCALL uint32_t Point_SubtractGlobalOrigin4e2de8(void *arg_1)
 }
 
 /* 0x404cc0 */
-AM_FASTCALL void Pts_SubtractGlobalOffset4e2de8_FromTwo(void *from, void *to)
+void AM_FASTCALL Pts_SubtractGlobalOffset4e2de8_FromTwo(void *from, void *to)
 {
     AM_TRACE(0x404cc0);
     struct Point16 *first = (struct Point16 *)(from);
@@ -50,7 +52,7 @@ AM_FASTCALL void Pts_SubtractGlobalOffset4e2de8_FromTwo(void *from, void *to)
 }
 
 /* 0x404cf0 */
-AM_FASTCALL uint32_t Rect_ClipLineSegmentToRect4e2de8(struct tagPOINTS *first, struct tagPOINTS *second)
+uint32_t AM_FASTCALL Rect_ClipLineSegmentToRect4e2de8(struct tagPOINTS *first, struct tagPOINTS *second)
 {
     AM_TRACE(0x404cf0);
     struct tagRECT bounds;
@@ -64,7 +66,7 @@ AM_FASTCALL uint32_t Rect_ClipLineSegmentToRect4e2de8(struct tagPOINTS *first, s
 }
 
 /* 0x404d40 */
-AM_FASTCALL uint32_t Point16_ClampOffsetFromPointToSize4e2dec(void *arg_1, void *arg_2)
+uint32_t AM_FASTCALL Point16_ClampOffsetFromPointToSize4e2dec(void *arg_1, void *arg_2)
 {
     AM_TRACE(0x404d40);
 
@@ -98,7 +100,7 @@ AM_FASTCALL uint32_t Point16_ClampOffsetFromPointToSize4e2dec(void *arg_1, void 
 }
 
 /* 0x404d90 */
-AM_FASTCALL uint8_t Rect_ContainsPoint16(void * arg_1, void * arg_2)
+uint8_t AM_FASTCALL Rect_ContainsPoint16(void *arg_1, void *arg_2)
 {
     AM_TRACE(0x404d90);
     int *ecx = (int *)arg_1;
@@ -127,7 +129,7 @@ AM_FASTCALL uint8_t Rect_ContainsPoint16(void * arg_1, void * arg_2)
 }
 
 /* 0x404dd0 */
-AM_FASTCALL uint32_t Rect16_ContainsPoint16(void * arg_1, void * arg_2)
+uint32_t AM_FASTCALL Rect16_ContainsPoint16(void *arg_1, void *arg_2)
 {
     AM_TRACE(0x404dd0);
     int16_t *ecx = (int16_t *)arg_1;
@@ -159,7 +161,7 @@ AM_FASTCALL uint32_t Rect16_ContainsPoint16(void * arg_1, void * arg_2)
 }
 
 /* 0x404e30 */
-AM_FASTCALL int32_t Int32_ClampToRange(int32_t arg_1, int32_t arg_2, int32_t arg_3)
+int32_t AM_FASTCALL Int32_ClampToRange(int32_t arg_1, int32_t arg_2, int32_t arg_3)
 {
     AM_TRACE(0x404e30);
 
@@ -179,7 +181,7 @@ AM_FASTCALL int32_t Int32_ClampToRange(int32_t arg_1, int32_t arg_2, int32_t arg
 }
 
 /* 0x404e50 */
-AM_FASTCALL int16_t Int16_ClampToRange(int16_t value, int16_t lo, int16_t hi)
+int16_t AM_FASTCALL Int16_ClampToRange(int16_t value, int16_t lo, int16_t hi)
 {
     AM_TRACE(0x404e50);
 
@@ -202,8 +204,7 @@ struct Rec404e70Rect {
 };
 
 /* 0x404e70 */
-AM_FASTCALL uint32_t Point16_ClampToRectExclusive(struct Obj696eacPos16 *point,
-                               struct Rec404e70Rect *rect)
+uint32_t AM_FASTCALL Point16_ClampToRectExclusive(struct Obj696eacPos16 *point, struct Rec404e70Rect *rect)
 {
     AM_TRACE(0x404e70);
 
@@ -225,7 +226,7 @@ AM_FASTCALL uint32_t Point16_ClampToRectExclusive(struct Obj696eacPos16 *point,
 }
 
 /* 0x404eb0 */
-AM_FASTCALL uint32_t Point16_SetXToMinus1IfOutsideRect(void * arg_1, void * arg_2)
+uint32_t AM_FASTCALL Point16_SetXToMinus1IfOutsideRect(void *arg_1, void *arg_2)
 {
     AM_TRACE(0x404eb0);
     int16_t *p1 = (int16_t *)arg_1;
@@ -255,7 +256,7 @@ AM_FASTCALL uint32_t Point16_SetXToMinus1IfOutsideRect(void * arg_1, void * arg_
 }
 
 /* 0x404ee0 */
-AM_FASTCALL int32_t Rect_OffsetClip_404ee0(const RECT *r, int32_t *px, int32_t *py, RECT *out)
+int32_t AM_FASTCALL Rect_OffsetClip_404ee0(const struct tagRECT *r, int32_t *px, int32_t *py, struct tagRECT *out)
 {
     AM_TRACE(0x404ee0);
     int32_t x = *px;
@@ -304,7 +305,7 @@ AM_FASTCALL int32_t Rect_OffsetClip_404ee0(const RECT *r, int32_t *px, int32_t *
 }
 
 /* 0x404fe0 */
-AM_FASTCALL uint32_t Rect_IntersectInPlace(void * arg_1, void * arg_2)
+uint32_t AM_FASTCALL Rect_IntersectInPlace(void *arg_1, void *arg_2)
 {
     AM_TRACE(0x404fe0);
     int32_t *p1 = (int32_t *)arg_1;
@@ -361,7 +362,7 @@ AM_FASTCALL uint32_t Rect_IntersectInPlace(void * arg_1, void * arg_2)
 }
 
 /* 0x405050 */
-AM_FASTCALL uint32_t Rect_Intersect(const RECT *a, const RECT *b, RECT *out)
+uint32_t AM_FASTCALL Rect_Intersect(const struct tagRECT *a, const struct tagRECT *b, struct tagRECT *out)
 {
     AM_TRACE(0x405050);
     RECT local;
@@ -391,7 +392,7 @@ AM_FASTCALL uint32_t Rect_Intersect(const RECT *a, const RECT *b, RECT *out)
 }
 
 /* 0x4050f0 */
-AM_FASTCALL uint32_t Rect16_IntersectToOutput(void * arg_1, void * arg_2, void * arg_3)
+uint32_t AM_FASTCALL Rect16_IntersectToOutput(void *arg_1, void *arg_2, void *arg_3)
 {
     AM_TRACE(0x4050f0);
     int16_t * ecx;
@@ -503,7 +504,7 @@ static int32_t clip_intersection(int32_t rise, int32_t run,
 }
 
 /* 0x4051e0 */
-AM_FASTCALL uint32_t Rect_ClipLineSegment(POINTS *first, POINTS *second, const RECT *bounds)
+uint32_t AM_FASTCALL Rect_ClipLineSegment(struct tagPOINTS *first, struct tagPOINTS *second, const struct tagRECT *bounds)
 {
     AM_TRACE(0x4051e0);
 
@@ -615,7 +616,7 @@ AM_FASTCALL uint32_t Rect_ClipLineSegment(POINTS *first, POINTS *second, const R
 }
 
 /* 0x405610 */
-AM_FASTCALL uint32_t Pal_NearestIndex_405610(IDirectDrawSurface *surface, uint32_t color)
+uint32_t AM_FASTCALL Pal_NearestIndex_405610(IDirectDrawSurface *surface, uint32_t color)
 {
     HDC hdc;
     uint32_t idx;
@@ -636,8 +637,7 @@ AM_FASTCALL uint32_t Pal_NearestIndex_405610(IDirectDrawSurface *surface, uint32
 }
 
 /* 0x405680 */
-AM_FASTCALL uint32_t Palette_GetNearestIndexOrCornerPixel(
-    const struct PixelSurface *image, uint32_t color)
+uint32_t AM_FASTCALL Palette_GetNearestIndexOrCornerPixel(const struct PixelSurface *image, uint32_t color)
 {
     AM_TRACE(0x405680);
 
@@ -659,7 +659,7 @@ AM_FASTCALL uint32_t Palette_GetNearestIndexOrCornerPixel(
 }
 
 /* 0x4056f0 */
-AM_FASTCALL uint32_t Surface_SetSrcColorKey_4056f0(struct IDirectDrawSurface *surface, uint32_t colorkey)
+uint32_t AM_FASTCALL Surface_SetSrcColorKey_4056f0(struct IDirectDrawSurface *surface, uint32_t colorkey)
 {
   DDCOLORKEY key;
   AM_TRACE(0x4056f0);
@@ -702,7 +702,7 @@ uint32_t DDraw_UnlockBackSurfaceIfLocked(void)
 }
 
 /* 0x4057b0 */
-AM_FASTCALL void Gfx_PutPixelCurrentColor(int32_t x, int32_t y)
+void AM_FASTCALL Gfx_PutPixelCurrentColor(int32_t x, int32_t y)
 {
     AM_TRACE(0x4057b0);
     if (g_backSurfaceLockState == 2) {
@@ -718,7 +718,7 @@ AM_FASTCALL void Gfx_PutPixelCurrentColor(int32_t x, int32_t y)
 }
 
 /* 0x405830 */
-AM_FASTCALL uint32_t Gfx_FillBackSurfaceVSpanCurrentColor(int32_t x, int32_t y1, int32_t y2)
+uint32_t AM_FASTCALL Gfx_FillBackSurfaceVSpanCurrentColor(int32_t x, int32_t y1, int32_t y2)
 {
     AM_TRACE(0x405830);
     if (y1 > y2) {
@@ -756,7 +756,7 @@ AM_FASTCALL uint32_t Gfx_FillBackSurfaceVSpanCurrentColor(int32_t x, int32_t y1,
 }
 
 /* 0x4058d0 */
-AM_FASTCALL uint32_t Gfx_FillBackSurfaceHSpanCurrentColor(int32_t y, int32_t x1, int32_t x2)
+uint32_t AM_FASTCALL Gfx_FillBackSurfaceHSpanCurrentColor(int32_t y, int32_t x1, int32_t x2)
 {
     AM_TRACE(0x4058d0);
 
@@ -792,7 +792,7 @@ AM_FASTCALL uint32_t Gfx_FillBackSurfaceHSpanCurrentColor(int32_t y, int32_t x1,
 }
 
 /* 0x405980 */
-AM_FASTCALL uint32_t Gfx_DrawBackSurfaceRectOutline_405980(int32_t x1, int32_t y1, int32_t x2, int32_t y2)
+uint32_t AM_FASTCALL Gfx_DrawBackSurfaceRectOutline_405980(int32_t x1, int32_t y1, int32_t x2, int32_t y2)
 {
     AM_TRACE(0x405980);
 
@@ -849,7 +849,7 @@ AM_FASTCALL uint32_t Gfx_DrawBackSurfaceRectOutline_405980(int32_t x1, int32_t y
 }
 
 /* 0x405af0 */
-AM_FASTCALL uint32_t Gfx_DrawLineGdi(struct Point16 *from, struct Point16 *to, COLORREF color, int32_t clip)
+uint32_t AM_FASTCALL Gfx_DrawLineGdi(struct Point16 *from, struct Point16 *to, unsigned long color, int32_t clip)
 {
     AM_TRACE(0x405af0);
     struct Point16 p_from, p_to;
@@ -895,8 +895,7 @@ struct Fn405c10Point {
 };
 
 /* 0x405c10 */
-AM_FASTCALL uint32_t Gdi_DrawLineWithPen(void *arg_1, void *arg_2, void *arg_3,
-                              uint32_t arg_4, int32_t arg_5)
+uint32_t AM_FASTCALL Gdi_DrawLineWithPen(void *arg_1, void *arg_2, void *arg_3, uint32_t arg_4, int32_t arg_5)
 {
     struct Fn405c10Point start = *(const struct Fn405c10Point *)arg_2;
     struct Fn405c10Point end = *(const struct Fn405c10Point *)arg_3;
@@ -932,7 +931,7 @@ AM_FASTCALL uint32_t Gdi_DrawLineWithPen(void *arg_1, void *arg_2, void *arg_3,
 }
 
 /* 0x405cf0 */
-AM_FASTCALL uint32_t Gfx_PutPixel(const POINTS *arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Gfx_PutPixel(const struct tagPOINTS *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x405cf0);
     DDSURFACEDESC desc;
@@ -950,13 +949,13 @@ AM_FASTCALL uint32_t Gfx_PutPixel(const POINTS *arg_1, uint32_t arg_2)
 }
 
 /* 0x405d70 */
-AM_FASTCALL uint32_t Gfx_PutPixelClipped(const POINTS *arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Gfx_PutPixelClipped(const struct tagPOINTS *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x405d70);
     uint8_t index = (uint8_t)imp_GetNearestPaletteIndex(g_4e2db0_hpalette, arg_2);
     POINTS point = *arg_1;
 
-    Point_SubtractGlobalOrigin4e2de8(&point);
+    ((struct ObjUntyped *)(&point))->Point_SubtractGlobalOrigin4e2de8();
     if (Rect_ContainsPoint16(g_4e2e00_rect, &point) == 0)
         return 0;
 
@@ -979,7 +978,7 @@ AM_FASTCALL uint32_t Gfx_PutPixelClipped(const POINTS *arg_1, uint32_t arg_2)
 }
 
 /* 0x405e40 */
-AM_FASTCALL uint32_t Gdi_DrawLineOnPrimarySurfaceDC(const POINTS *a, const POINTS *b, COLORREF color, int32_t convert)
+uint32_t AM_FASTCALL Gdi_DrawLineOnPrimarySurfaceDC(const struct tagPOINTS *a, const struct tagPOINTS *b, unsigned long color, int32_t convert)
 {
     AM_TRACE(0x405e40);
     POINTS from = *a;
@@ -1017,14 +1016,14 @@ AM_FASTCALL uint32_t Gdi_DrawLineOnPrimarySurfaceDC(const POINTS *a, const POINT
 }
 
 /* 0x405f80 */
-AM_FASTCALL uint32_t Gfx_PutPixelClippedSurface4e2e48(const POINTS *arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Gfx_PutPixelClippedSurface4e2e48(const struct tagPOINTS *arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x405f80);
 
     uint8_t index = (uint8_t)imp_GetNearestPaletteIndex(g_4e2db0_hpalette, arg_2);
     POINTS point = *arg_1;
 
-    Point_SubtractGlobalOrigin4e2de8(&point);
+    ((struct ObjUntyped *)(&point))->Point_SubtractGlobalOrigin4e2de8();
     if (Rect_ContainsPoint16(g_4e2e00_rect, &point) == 0)
         return 0;
 
@@ -1048,7 +1047,7 @@ struct Fn406030Point {
 };
 
 /* 0x406030 */
-AM_FASTCALL uint32_t Display_SetPixelViaSurfaceDC(uint32_t *arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Display_SetPixelViaSurfaceDC(uint32_t *arg_1, uint32_t arg_2)
 {
     struct Fn406030Point point;
     HDC hdc;
@@ -1058,7 +1057,7 @@ AM_FASTCALL uint32_t Display_SetPixelViaSurfaceDC(uint32_t *arg_1, uint32_t arg_
 
     AM_TRACE(0x406030);
     point = *(const struct Fn406030Point *)arg_1;
-    Point_SubtractGlobalOrigin4e2de8(&point);
+    ((struct ObjUntyped *)(&point))->Point_SubtractGlobalOrigin4e2de8();
     point.x += (uint16_t)g_4e2dd8_rect->left;
     point.y += (uint16_t)g_4e2dd8_rect->top;
 
@@ -1076,7 +1075,7 @@ AM_FASTCALL uint32_t Display_SetPixelViaSurfaceDC(uint32_t *arg_1, uint32_t arg_
 }
 
 /* 0x4060d0 */
-AM_FASTCALL uint32_t Surface_FillColor_4060d0(IDirectDrawSurface *surface, LPRECT rect, uint32_t color)
+uint32_t AM_FASTCALL Surface_FillColor_4060d0(struct IDirectDrawSurface *surface, struct tagRECT *rect, uint32_t color)
 {
     DDBLTFX fx;
 
@@ -1103,8 +1102,7 @@ uint32_t fn_406120(void)
 }
 
 /* 0x406130 */
-AM_FASTCALL int32_t Bitmap_CopyDib8(uint8_t *dst, int32_t dst_pitch, const uint8_t *src, int32_t width,
-                              int32_t height, const uint8_t *table)
+int32_t AM_FASTCALL Bitmap_CopyDib8(uint8_t *dst, int32_t dst_pitch, const uint8_t *src, int32_t width, int32_t height, const uint8_t *table)
 {
     AM_TRACE(0x406130);
     int32_t stride = (width + 3) & ~3;
@@ -1133,15 +1131,15 @@ AM_FASTCALL int32_t Bitmap_CopyDib8(uint8_t *dst, int32_t dst_pitch, const uint8
 }
 
 /* 0x4061f0 */
-AM_FASTCALL uint32_t DirectDraw_ShowError(const char *text, int32_t code)
+uint32_t AM_FASTCALL DirectDraw_ShowError(const char *text, int32_t code)
 {
     AM_TRACE(0x4061f0);
-    ShowError(s_4abb10, text, (const char *)DirectDraw_ErrorString(code));
+    ShowError(s_4abb10, text, (const char *)((struct ObjUntyped *)(code))->DirectDraw_ErrorString());
     return 0;
 }
 
 /* 0x406210 */
-AM_FASTCALL uint32_t Surface_ColorFillBlt(IDirectDrawSurface *surface, uint32_t color)
+uint32_t AM_FASTCALL Surface_ColorFillBlt(struct IDirectDrawSurface *surface, uint32_t color)
 {
     DDBLTFX fx;
     HRESULT hr;
@@ -1215,7 +1213,7 @@ uint8_t DDraw_BltBackToPrimary(void)
 }
 
 /* 0x406350 */
-AM_FASTCALL uint32_t DDraw_FillBackSurfaceRect(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL DDraw_FillBackSurfaceRect(uint32_t arg_1, uint32_t arg_2)
 {
     DDBLTFX fx;
     uint32_t nearest;
@@ -1229,7 +1227,7 @@ AM_FASTCALL uint32_t DDraw_FillBackSurfaceRect(uint32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x406390 */
-AM_FASTCALL void DDraw_BltColorFill(const RECT *rect, uint32_t edx)
+void AM_FASTCALL DDraw_BltColorFill(const struct tagRECT *rect, uint32_t edx)
 {
     AM_TRACE(0x406390);
     DDBLTFX fx;
@@ -1244,8 +1242,9 @@ AM_FASTCALL void DDraw_BltColorFill(const RECT *rect, uint32_t edx)
 }
 
 /* 0x406410 */
-AM_THISCALL uint32_t DDraw_ColorFillRect_406410(const RECT *rect)
+uint32_t ObjUntyped::DDraw_ColorFillRect_406410(void)
 {
+    const struct tagRECT * rect = (const struct tagRECT *)this;
     DDBLTFX fx;
     RECT dst;
 
@@ -1262,8 +1261,7 @@ AM_THISCALL uint32_t DDraw_ColorFillRect_406410(const RECT *rect)
 }
 
 /* 0x406490 */
-AM_FASTCALL uint32_t DDraw_CreateOffscreenSurface(uint32_t width, uint32_t height,
-                                                  uint8_t flags, uint32_t colorkey)
+uint32_t AM_FASTCALL DDraw_CreateOffscreenSurface(uint32_t width, uint32_t height, uint8_t flags, uint32_t colorkey)
 {
     AM_TRACE(0x406490);
 
@@ -1292,8 +1290,7 @@ AM_FASTCALL uint32_t DDraw_CreateOffscreenSurface(uint32_t width, uint32_t heigh
 }
 
 /* 0x406540 */
-AM_FASTCALL int32_t DDraw_CreateColorKeyedSurface(uint32_t width, uint32_t height,
-                                                 uint32_t flags, uint32_t color)
+int32_t AM_FASTCALL DDraw_CreateColorKeyedSurface(uint32_t width, uint32_t height, uint32_t flags, uint32_t color)
 {
     AM_TRACE(0x406540);
 
@@ -1323,7 +1320,7 @@ AM_FASTCALL int32_t DDraw_CreateColorKeyedSurface(uint32_t width, uint32_t heigh
 }
 
 /* 0x406620 */
-HDC Surface4e2e4c_GetDCReturnSelfOrNull_406620(void)
+struct HDC__ * Surface4e2e4c_GetDCReturnSelfOrNull_406620(void)
 {
     AM_TRACE(0x406620);
     HDC hdc;
@@ -1333,8 +1330,9 @@ HDC Surface4e2e4c_GetDCReturnSelfOrNull_406620(void)
 }
 
 /* 0x406640 */
-AM_THISCALL HRESULT DDraw_ReleaseBackSurfaceDC_406640(HDC hdc)
+long ObjUntyped::DDraw_ReleaseBackSurfaceDC_406640(void)
 {
+    struct HDC__ * hdc = (struct HDC__ *)this;
     AM_TRACE(0x406640);
     return IDirectDrawSurface_ReleaseDC(g_backSurface, hdc);
 }
@@ -1353,7 +1351,7 @@ int32_t DDraw_LockBackSurface(void)
 }
 
 /* 0x4066a0 */
-HRESULT DDraw_UnlockBackBuffer(void)
+long DDraw_UnlockBackBuffer(void)
 {
     IDirectDrawSurface *surface;
 
@@ -1364,8 +1362,7 @@ HRESULT DDraw_UnlockBackBuffer(void)
 }
 
 /* 0x4066c0 */
-AM_FASTCALL uint32_t DDraw_RemapBackBufferRect_4066c0(uint32_t x, uint32_t y, const uint8_t *shape,
-                                struct ObjE4 *obj, uint32_t param5)
+uint32_t AM_FASTCALL DDraw_RemapBackBufferRect_4066c0(uint32_t x, uint32_t y, const uint8_t *shape, struct ObjE4 *obj, uint32_t param5)
 {
     AM_TRACE(0x4066c0);
     uint32_t result;
@@ -1391,8 +1388,7 @@ end:
 }
 
 /* 0x406720 */
-AM_FASTCALL int32_t Bitmap_ConvertDib(struct BitmapInfo256 *dib, int32_t src, struct DibImage *rec,
-                                      void *table)
+int32_t AM_FASTCALL Bitmap_ConvertDib(struct BitmapInfo256 *dib, int32_t src, struct DibImage *rec, void *table)
 {
   uint8_t pal[256];
   uint32_t flags;
@@ -1567,8 +1563,7 @@ AM_FASTCALL int32_t Bitmap_ConvertDib(struct BitmapInfo256 *dib, int32_t src, st
 }
 
 /* 0x406c50 */
-AM_FASTCALL uint32_t RunRows_Blit(void *arg_1, int32_t arg_2, void *arg_3,
-                               int32_t arg_4)
+uint32_t AM_FASTCALL RunRows_Blit(void *arg_1, int32_t arg_2, void *arg_3, int32_t arg_4)
 {
     AM_TRACE(0x406c50);
     uint8_t *src = (uint8_t *)arg_3;
@@ -1598,7 +1593,7 @@ AM_FASTCALL uint32_t RunRows_Blit(void *arg_1, int32_t arg_2, void *arg_3,
 }
 
 /* 0x406cb0 */
-AM_FASTCALL uint32_t Image_BlitTransparentRunRowsClipped_406cb0(char * arg_1, int32_t arg_2, char * arg_3, void * arg_4)
+uint32_t AM_FASTCALL Image_BlitTransparentRunRowsClipped_406cb0(char *arg_1, int32_t arg_2, char *arg_3, void *arg_4)
 {
     AM_TRACE(0x406cb0);
     int32_t *ecx_ptr = (int32_t *)arg_2;
@@ -1666,8 +1661,7 @@ AM_FASTCALL uint32_t Image_BlitTransparentRunRowsClipped_406cb0(char * arg_1, in
 }
 
 /* 0x406dc0 */
-AM_FASTCALL uint32_t RunRows_BlitWithLookup(uint8_t *dest, int32_t stride, const uint8_t *src,
-                               int32_t rows, const uint8_t *table)
+uint32_t AM_FASTCALL RunRows_BlitWithLookup(uint8_t *dest, int32_t stride, const uint8_t *src, int32_t rows, const uint8_t *table)
 {
     uint8_t *row;
     uint8_t *out;
@@ -1709,7 +1703,7 @@ AM_FASTCALL uint32_t RunRows_BlitWithLookup(uint8_t *dest, int32_t stride, const
 }
 
 /* 0x406e40 */
-AM_FASTCALL uint32_t WriteTable_406e40(uint8_t *dest, int32_t pitch, const uint8_t *src, RECT *clip, const uint8_t *table)
+uint32_t AM_FASTCALL WriteTable_406e40(uint8_t *dest, int32_t pitch, const uint8_t *src, struct tagRECT *clip, const uint8_t *table)
 {
     AM_TRACE(0x406e40);
     int32_t lower = clip->left;
@@ -1766,8 +1760,7 @@ AM_FASTCALL uint32_t WriteTable_406e40(uint8_t *dest, int32_t pitch, const uint8
 }
 
 /* 0x406f50 */
-AM_FASTCALL uint32_t Pixels_CopyRectThroughLookup(void *arg_1, int32_t arg_2,
-    int32_t arg_3, int32_t arg_4, void *arg_5, int32_t arg_6, int32_t arg_7)
+uint32_t AM_FASTCALL Pixels_CopyRectThroughLookup(void *arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4, void *arg_5, int32_t arg_6, int32_t arg_7)
 {
     AM_TRACE(0x406f50);
 
@@ -1812,7 +1805,7 @@ AM_FASTCALL uint32_t Pixels_CopyRectThroughLookup(void *arg_1, int32_t arg_2,
 }
 
 /* 0x407010 */
-AM_FASTCALL int32_t Gfx_SaveBitmapToFile(uint32_t filename, struct IDirectDrawSurface *surface)
+int32_t AM_FASTCALL Gfx_SaveBitmapToFile(uint32_t filename, struct IDirectDrawSurface *surface)
 {
     AM_TRACE(0x407010);
     const IDirectDrawSurfaceVtbl *vtable = surface->lpVtbl;
@@ -1912,8 +1905,9 @@ AM_FASTCALL int32_t Gfx_SaveBitmapToFile(uint32_t filename, struct IDirectDrawSu
 }
 
 /* 0x407220 */
-AM_THISCALL uint32_t Gfx_InitBitmapInfoFromSurfaceDesc_407220(void *arg_1)
+uint32_t ObjUntyped::Gfx_InitBitmapInfoFromSurfaceDesc_407220(void)
 {
+    void * arg_1 = (void *)this;
     struct IDirectDrawSurface *surface = (struct IDirectDrawSurface *)arg_1;
     const IDirectDrawSurfaceVtbl *vtable = surface->lpVtbl;
     DDSURFACEDESC desc;
@@ -1957,8 +1951,7 @@ AM_THISCALL uint32_t Gfx_InitBitmapInfoFromSurfaceDesc_407220(void *arg_1)
 }
 
 /* 0x407320 */
-AM_FASTCALL uint32_t Gfx_CreateDibSectionFromSurface(struct IDirectDrawSurface *surface,
-                               HBITMAP *out_bitmap, void **out_bits)
+uint32_t AM_FASTCALL Gfx_CreateDibSectionFromSurface(struct IDirectDrawSurface *surface, struct HBITMAP__ **out_bitmap, void **out_bits)
 {
     HDC mem_dc;
     const BITMAPINFO *bmi;
@@ -1999,7 +1992,7 @@ AM_FASTCALL uint32_t Gfx_CreateDibSectionFromSurface(struct IDirectDrawSurface *
 }
 
 /* 0x4073d0 */
-AM_FASTCALL uint32_t Bitmap_WriteFileAndDelete(uint32_t arg_1, void * arg_2, void * arg_3)
+uint32_t AM_FASTCALL Bitmap_WriteFileAndDelete(uint32_t arg_1, void *arg_2, void *arg_3)
 {
     AM_TRACE(0x4073d0);
     int32_t file_handle;

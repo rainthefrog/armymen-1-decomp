@@ -11,21 +11,21 @@
 #include "hybrid/063_reg.h"
 
 /* 0x4324d0 */
-AM_FASTCALL uint32_t wrap_RegSetValueExA_4324d0(void *hkey, char *name, void *data, uint32_t size)
+uint32_t AM_FASTCALL wrap_RegSetValueExA_4324d0(void *hkey, char *name, void *data, uint32_t size)
 {
     AM_TRACE(0x4324d0);
     return (uint32_t)imp_RegSetValueExA((HKEY)hkey, name, 0, REG_SZ, (const BYTE *)data, size);
 }
 
 /* 0x4324f0 */
-AM_FASTCALL uint32_t wrap_RegSetValueExA_4324f0(void *hKey, char *lpValueName, void *lpData, uint32_t cbData)
+uint32_t AM_FASTCALL wrap_RegSetValueExA_4324f0(void *hKey, char *lpValueName, void *lpData, uint32_t cbData)
 {
     AM_TRACE(0x4324f0);
     return (uint32_t)imp_RegSetValueExA((HKEY)hKey, (LPCSTR)lpValueName, 0, REG_SZ, (const BYTE *)lpData, (DWORD)cbData);
 }
 
 /* 0x432510 */
-AM_FASTCALL uint32_t wrap_RegQueryValueExA(void *hkey, char *name, void *data, void *size)
+uint32_t AM_FASTCALL wrap_RegQueryValueExA(void *hkey, char *name, void *data, void *size)
 {
     AM_TRACE(0x432510);
     return (uint32_t)imp_RegQueryValueExA((HKEY)hkey, name, NULL, (LPDWORD)(void *)&size, (LPBYTE)data,

@@ -78,8 +78,9 @@ int32_t List4fe4c0_GetCurrentEntryPtr(void)
 }
 
 /* 0x418d90 */
-AM_THISCALL uint32_t Game_SetStateThreeAndSaveAsf_418d90(void * arg_1)
+uint32_t ObjUntyped::Game_SetStateThreeAndSaveAsf_418d90(void)
 {
+    void * arg_1 = (void *)this;
     AM_TRACE(0x418d90);
     uint32_t *ecx = (uint32_t *)arg_1;
     if (g_game->running_from_cdrom == 0) {
@@ -93,8 +94,9 @@ AM_THISCALL uint32_t Game_SetStateThreeAndSaveAsf_418d90(void * arg_1)
 }
 
 /* 0x418dd0 */
-AM_THISCALL uint32_t SetField0To5SaveAsfUnlessGameField94_418dd0(struct AiDefaultLeafRecord *leaf)
+uint32_t AiDefaultLeafRecord::SetField0To5SaveAsfUnlessGameField94_418dd0(void)
 {
+    struct AiDefaultLeafRecord * leaf = this;
     AM_TRACE(0x418dd0);
 
     struct Game *game = g_game;
@@ -113,7 +115,7 @@ uint32_t List4fe4c0_AdvanceToNextEntry(void)
 {
     AM_TRACE(0x418e10);
     struct AiDefaultSubRecord *sub = (struct AiDefaultSubRecord *)(uintptr_t)List4fe4c0_GetCurrentSubRecord();
-    Game_SetStateThreeAndSaveAsf_418d90((void *)(uintptr_t)List4fe4c0_GetCurrentEntryPtr());
+    ((struct ObjUntyped *)((void *)(uintptr_t)List4fe4c0_GetCurrentEntryPtr()))->Game_SetStateThreeAndSaveAsf_418d90();
 
     uint32_t advanced = 0;
     uint32_t next = g_leafEntryIndex + 1u;
@@ -149,7 +151,7 @@ uint32_t List4fe4c0_AdvanceToNextEntryAndSaveAsf(void)
     struct AiDefaultLeafRecord *cur_leaf = (struct AiDefaultLeafRecord *)List4fe4c0_GetCurrentEntryPtr();
 
     cur_sub->entry_status_code = 3;
-    Game_SetStateThreeAndSaveAsf_418d90(cur_leaf);
+    ((struct ObjUntyped *)(cur_leaf))->Game_SetStateThreeAndSaveAsf_418d90();
 
     int32_t next_idx = (int32_t)(g_subRecordIndex + 1u);
     if (next_idx < rec->field_0x0d0) {
@@ -191,7 +193,7 @@ uint32_t List4fe4c0_AdvanceToNextRecord(void)
 
     current->field_0x000 = 3;
     current_sub->entry_status_code = 3;
-    Game_SetStateThreeAndSaveAsf_418d90(current_leaf);
+    ((struct ObjUntyped *)(current_leaf))->Game_SetStateThreeAndSaveAsf_418d90();
 
     uint32_t next_index = g_currentEntryIndex + 1u;
     if ((int32_t)next_index < (int32_t)g_campaignCount) {
@@ -230,7 +232,7 @@ uint32_t List4fe4c0_AdvanceToNextRecord(void)
 }
 
 /* 0x4190b0 */
-AM_FASTCALL void Globals4fdfb8_SetValuesKeepingPrevious(int32_t a, int32_t b, int32_t c)
+void AM_FASTCALL Globals4fdfb8_SetValuesKeepingPrevious(int32_t a, int32_t b, int32_t c)
 {
     AM_TRACE(0x4190b0);
     if (a != -1) {
@@ -251,7 +253,7 @@ AM_FASTCALL void Globals4fdfb8_SetValuesKeepingPrevious(int32_t a, int32_t b, in
 }
 
 /* 0x419100 */
-AM_FASTCALL uint32_t fn_419100(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3)
+uint32_t AM_FASTCALL fn_419100(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3)
 {
     AM_TRACE(0x419100);
     g_4fdfb8 = arg_1;
@@ -340,7 +342,7 @@ uint32_t UpdateStatesAndSaveAsf_419230(void)
         sub->entry_status_code = 3;
     leaf = &sub->leaf_entries[g_4fdfcc];
     if (g_4fdfcc != g_4fdfc0)
-        Game_SetStateThreeAndSaveAsf_418d90(leaf);
+        ((struct ObjUntyped *)(leaf))->Game_SetStateThreeAndSaveAsf_418d90();
 
     rec = g_4fe4c0_table[g_4fdfb8];
     if (rec->field_0x000 == 0)
@@ -364,10 +366,11 @@ uint32_t UpdateStatesAndSaveAsf_419230(void)
 }
 
 /* 0x419370 */
-AM_THISCALL uint32_t List4fe4c0_SelectRecordById(uint32_t arg_1)
+uint32_t ObjUntyped::List4fe4c0_SelectRecordById(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x419370);
-    uint32_t result = Table4fe4c0_FindIndexById(arg_1);
+    uint32_t result = ((struct ObjUntyped *)(arg_1))->Table4fe4c0_FindIndexById();
     g_4fdfb8 = result;
     g_game->record_id = arg_1;
     g_currentEntryIndex = result;
@@ -375,8 +378,9 @@ AM_THISCALL uint32_t List4fe4c0_SelectRecordById(uint32_t arg_1)
 }
 
 /* 0x4193a0 */
-AM_THISCALL uint32_t List4fe4c0_SelectSubRecordById(uint32_t arg_1)
+uint32_t ObjUntyped::List4fe4c0_SelectSubRecordById(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4193a0);
     uint32_t v0 = g_4fdfb8;
     struct AiDefaultRecord *v1 = g_4fe4c0_table[v0];
@@ -388,8 +392,9 @@ AM_THISCALL uint32_t List4fe4c0_SelectSubRecordById(uint32_t arg_1)
 }
 
 /* 0x4193e0 */
-AM_THISCALL uint32_t Rec4fe4c0Sub_SetIndexByKey_4193e0(uint32_t arg_1)
+uint32_t ObjUntyped::Rec4fe4c0Sub_SetIndexByKey_4193e0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4193e0);
     uint32_t v = g_subRecordIndex;
     uint32_t idx = (v << 6) - v;

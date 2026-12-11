@@ -54,17 +54,19 @@ uint32_t Pal_BuildNearestColourRemapTables(void)
 }
 
 /* 0x418ba0 */
-AM_THISCALL uint32_t Table4f75e8_GetEntry_418ba0(int32_t arg_1)
+uint32_t ObjUntyped::Table4f75e8_GetEntry_418ba0(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x418ba0);
     return (unsigned int)(((uint32_t **)a_4f75e8)[arg_1]);
 }
 
 /* 0x418bb0 */
-AM_THISCALL uint32_t Obj4b4188_GetArray218Entry_418bb0(uint32_t arg_1)
+uint32_t ObjUntyped::Obj4b4188_GetArray218Entry_418bb0(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x418bb0);
-    return Obj4b4188_GetArray218Entry(g_obj_4b4188, arg_1);
+    return ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_GetArray218Entry(arg_1);
 }
 
 /* 0x418bc0 */
@@ -79,12 +81,12 @@ uint32_t Obj4b4188_FillTable4f75e8FromArray218Slots_418bc0(void)
     uint32_t val = 0;
 
     for (slot = 0; slot < 4; slot++) {
-        int32_t idx = (int32_t)Obj4b4188_GetArray218Entry(g_obj_4b4188, slot);
+        int32_t idx = (int32_t)((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_GetArray218Entry(slot);
         if (idx == -1) {
             idx = next_idx;
             next_idx++;
-            uint32_t key = Obj_GetField240ByIndex_427060(g_obj_4b4188, slot);
-            Obj4b4188_SetSlots_426fe0(g_obj_4b4188, key, idx);
+            uint32_t key = ((struct NetConnection *)(g_obj_4b4188))->Obj_GetField240ByIndex_427060(slot);
+            ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_SetSlots_426fe0(key, idx);
         } else if (idx == next_idx) {
             next_idx++;
         }

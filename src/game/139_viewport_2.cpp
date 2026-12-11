@@ -39,7 +39,7 @@ uint32_t Viewport_SetCenterClampedFromG6a6590If6a659c_46bb00(void)
 }
 
 /* 0x46bb30 */
-AM_FASTCALL uint32_t Viewport_SetCenterClampedIfG6a659c_46bb30(uint16_t arg_1, uint16_t arg_2)
+uint32_t AM_FASTCALL Viewport_SetCenterClampedIfG6a659c_46bb30(uint16_t arg_1, uint16_t arg_2)
 {
     AM_TRACE(0x46bb30);
     if (g_6a659c != 0) {
@@ -49,8 +49,9 @@ AM_FASTCALL uint32_t Viewport_SetCenterClampedIfG6a659c_46bb30(uint16_t arg_1, u
 }
 
 /* 0x46bb40 */
-AM_THISCALL uint32_t Viewport_StoreArgAndSetCenterFromObj_46bb40(uint32_t arg_1)
+uint32_t ObjUntyped::Viewport_StoreArgAndSetCenterFromObj_46bb40(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x46bb40);
 
     if (g_6a659c != 0) {
@@ -61,7 +62,7 @@ AM_THISCALL uint32_t Viewport_StoreArgAndSetCenterFromObj_46bb40(uint32_t arg_1)
 }
 
 /* 0x46bb60 */
-AM_FASTCALL uint32_t MousePoint_AddDeltaClampedIf_g_6a659c_46bb60(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3)
+uint32_t AM_FASTCALL MousePoint_AddDeltaClampedIf_g_6a659c_46bb60(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3)
 {
     uint32_t incoming_eax = 0;
 
@@ -69,8 +70,8 @@ AM_FASTCALL uint32_t MousePoint_AddDeltaClampedIf_g_6a659c_46bb60(uint32_t arg_1
 
     if (g_6a659c != 0)
     {
-        AM_FASTCALL uint32_t (*forward)(uint32_t, uint32_t) =
-            (AM_FASTCALL uint32_t (*)(uint32_t, uint32_t))MousePoint_AddDeltaClamped_40e2b0;
+        uint32_t (AM_FASTCALL *forward)(uint32_t, uint32_t) =
+            (uint32_t (AM_FASTCALL *)(uint32_t, uint32_t))MousePoint_AddDeltaClamped_40e2b0;
         return forward(arg_1, arg_2);
     }
 
@@ -78,7 +79,7 @@ AM_FASTCALL uint32_t MousePoint_AddDeltaClampedIf_g_6a659c_46bb60(uint32_t arg_1
 }
 
 /* 0x46bb80 */
-AM_STDCALL uint32_t fn_46bb80(uint32_t arg_1)
+uint32_t AM_STDCALL fn_46bb80(uint32_t arg_1)
 {
     AM_TRACE(0x46bb80);
     return 0x4;

@@ -13,8 +13,9 @@
 #include "hybrid/104_misc_4519f0.h"
 
 /* 0x4519f0 */
-AM_THISCALL int32_t Str_AtoiNonNegative(uint32_t arg_1)
+int32_t ObjUntyped::Str_AtoiNonNegative(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4519f0);
     int32_t v0 = lib_atoi(arg_1);
     if (v0 < 0) {
@@ -24,8 +25,9 @@ AM_THISCALL int32_t Str_AtoiNonNegative(uint32_t arg_1)
 }
 
 /* 0x451a00 */
-AM_THISCALL int32_t Str_ParseDecimalTimes10_451a00(char *arg_1)
+int32_t ObjUntyped::Str_ParseDecimalTimes10_451a00(void)
 {
+    char * arg_1 = (char *)this;
     AM_TRACE(0x451a00);
 
     char *ebx = arg_1;
@@ -35,7 +37,7 @@ AM_THISCALL int32_t Str_ParseDecimalTimes10_451a00(char *arg_1)
     }
 
     if (ebx[0] == '-') {
-        int32_t res = Str_ParseDecimalTimes10_451a00(ebx + 1);
+        int32_t res = ((struct ObjUntyped *)(ebx + 1))->Str_ParseDecimalTimes10_451a00();
         return -res;
     }
 

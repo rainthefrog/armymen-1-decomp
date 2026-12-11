@@ -13,7 +13,7 @@
 #include "hybrid/132_misc_4687f0.h"
 
 /* 0x4687f0 */
-AM_FASTCALL uint32_t Obj6a5944_CallOn45dfb0ForEachChild(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Obj6a5944_CallOn45dfb0ForEachChild(uint32_t arg_1, uint32_t arg_2)
 {
     AM_TRACE(0x4687f0);
     struct Obj6a5944 *ctx = g_lobby;
@@ -22,7 +22,7 @@ AM_FASTCALL uint32_t Obj6a5944_CallOn45dfb0ForEachChild(uint32_t arg_1, uint32_t
         for (int32_t i = 0; i < count; ++i) {
             struct Obj45cc50 *child = ctx->children[i];
             if (child != NULL) {
-                Obj45cc50_CallOnChildren_45dfb0(child);
+                ((struct ObjUntyped *)(child))->Obj45cc50_CallOnChildren_45dfb0();
                 ctx = g_lobby;
             }
         }

@@ -23,35 +23,36 @@ uint32_t Game_ResetFields34And98_441e50(void)
 }
 
 /* 0x441e70 */
-AM_THISCALL uint32_t Event_ShowBriefingAndInstallHandlers_441e70(uint32_t arg_1)
+uint32_t ObjUntyped::Event_ShowBriefingAndInstallHandlers_441e70(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x441e70);
-    Game_SetFlags(g_game, 8);
+    ((struct Game *)(g_game))->Game_SetFlags(8);
     Net_SendPacket1_4254c0(1, 8);
     ReleaseLoopedAudio_418aa0();
-    Brief_ReleaseImageAndLoad(arg_1);
+    ((struct ObjUntyped *)(arg_1))->Brief_ReleaseImageAndLoad();
     g_505d00 = 1;
     g_game->input_delay = 0x32;
     g_game->on_input_delay_done = (am_fn_void)Game_ResetFields34And98_441e50;
     g_696ed8 = 1;
-    GameWnd_fn_4088e0((int32_t)g_main_wnd, a_4c5f98);
-    return CMainFrame_4089d0((struct GameWnd *)g_main_wnd, (uint32_t)HandlerTable4c5f98_KeyCallback_45c140);
+    ((struct CMainFrame *)((int32_t)g_main_wnd))->CMainFrame_fn_4088e0(a_4c5f98);
+    return ((struct ObjUntyped *)((struct GameWnd *)g_main_wnd))->CMainFrame_4089d0((uint32_t)HandlerTable4c5f98_KeyCallback_45c140);
 }
 
 /* 0x441ef0 */
 void Game_SetFlagsAndSendPacket_441ef0(void)
 {
     AM_TRACE(0x441ef0);
-    Game_SetFlags(g_game, 8U);
+    ((struct Game *)(g_game))->Game_SetFlags(8U);
     Net_SendPacket1_4254c0(1U, 8U);
-    Brief_ReleaseImageAndLoad(0U);
+    ((struct ObjUntyped *)(0U))->Brief_ReleaseImageAndLoad();
     g_505d00 = 1U;
     g_505d04 = 1U;
     g_game->input_delay = 25;
     g_game->on_input_delay_done = (void (*)(void))Game_ResetFields34And98_441e50;
     g_696ed8 = 1U;
-    GameWnd_fn_4088e0(g_4d80fc, a_4c5f98);
-    CMainFrame_4089d0(g_main_wnd, (uint32_t)(uintptr_t)HandlerTable4c5f98_KeyCallback_45c140);
+    ((struct CMainFrame *)(g_4d80fc))->CMainFrame_fn_4088e0(a_4c5f98);
+    ((struct ObjUntyped *)(g_main_wnd))->CMainFrame_4089d0((uint32_t)(uintptr_t)HandlerTable4c5f98_KeyCallback_45c140);
 }
 
 /* 0x441f70 */
@@ -60,7 +61,7 @@ uint32_t Map_ReleaseAndLoadImageThenInstallHandlerTable_441f70(void)
     AM_TRACE(0x441f70);
 
     if (g_mapImage != 0) {
-        Image_Release((struct Obj413050 *)a_505c70);
+        ((struct Image *)((struct Obj413050 *)a_505c70))->Image_Release();
     }
     Map_LoadImage();
     g_505d00 = 1;
@@ -68,12 +69,12 @@ uint32_t Map_ReleaseAndLoadImageThenInstallHandlerTable_441f70(void)
     g_game->input_delay = 0x19;
     g_game->on_input_delay_done = (am_fn_void)Game_ResetFields34And98_441e50;
     g_696ed8 = 2;
-    GameWnd_fn_4088e0((int32_t)g_main_wnd, a_4c5f98);
-    return CMainFrame_4089d0((struct GameWnd *)g_main_wnd, (uint32_t)HandlerTable4c5f98_KeyCallbackToggle_45c160);
+    ((struct CMainFrame *)((int32_t)g_main_wnd))->CMainFrame_fn_4088e0(a_4c5f98);
+    return ((struct ObjUntyped *)((struct GameWnd *)g_main_wnd))->CMainFrame_4089d0((uint32_t)HandlerTable4c5f98_KeyCallbackToggle_45c160);
 }
 
 /* 0x441fe0 */
-AM_FASTCALL void Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_441fe0(int32_t arg_1, int32_t arg_2)
+void AM_FASTCALL Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_441fe0(int32_t arg_1, int32_t arg_2)
 {
     int32_t x;
     int32_t y;
@@ -82,21 +83,21 @@ AM_FASTCALL void Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_44
     AM_TRACE(0x441fe0);
     x = arg_1;
     y = arg_2;
-    if ((Game_GetFlags(g_game) & 8U) != 0U) {
-        Game_ClearFlags(g_game, 8U);
+    if ((((struct Game *)(g_game))->Game_GetFlags() & 8U) != 0U) {
+        ((struct Game *)(g_game))->Game_ClearFlags(8U);
         Net_SendPacket1_4254c0(0U, 8U);
     }
-    if (GameState_GetSubState(g_game) == 2) {
+    if (((struct Game *)(g_game))->GameState_GetSubState() == 2) {
         input_tbl = g_data_4d00b8;
     } else {
         input_tbl = g_data_4d0090;
     }
-    GameWnd_fn_4088e0(g_4d80fc, input_tbl);
-    CMainFrame_4089d0(g_main_wnd, 0U);
+    ((struct CMainFrame *)(g_4d80fc))->CMainFrame_fn_4088e0(input_tbl);
+    ((struct ObjUntyped *)(g_main_wnd))->CMainFrame_4089d0(0U);
     g_game->input_delay = (int)(imp_GetTickCount() + 100U);
     g_4fe464 = 0U;
     if (g_mapImage != 0U) {
-        Image_Release(a_505c70);
+        ((struct Image *)(a_505c70))->Image_Release();
     }
     if (x < 0xaa) {
         x = 0;
@@ -118,8 +119,9 @@ AM_FASTCALL void Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_44
 }
 
 /* 0x442110 */
-AM_THISCALL uint32_t Obj696eac_CreateFromRecords(const struct Obj696eacInitRecord *records)
+uint32_t ObjUntyped::Obj696eac_CreateFromRecords(void)
 {
+    const struct Obj696eacInitRecord * records = (const struct Obj696eacInitRecord *)this;
     AM_TRACE(0x442110);
     g_dashboard = (struct Dashboard *)(uintptr_t)lib_malloc(sizeof(struct Dashboard));
     memset(g_dashboard, 0, sizeof(*g_dashboard));
@@ -209,27 +211,27 @@ AM_THISCALL uint32_t Obj696eac_CreateFromRecords(const struct Obj696eacInitRecor
             data->field_0x000 = record->payload;
             switch (index) {
             case 0:
-                data->callback = (uintptr_t)Dashboard_Entry0Callback_441a60;
+                data->callback = (uintptr_t)am_fnaddr_of(&ObjUntyped::Dashboard_Entry0Callback_441a60);
                 break;
             case 7:
-                data->callback = (uintptr_t)Army_SetDword1OfArmy0IfArgIs1_441dd0;
+                data->callback = (uintptr_t)am_fnaddr_of(&ObjUntyped::Army_SetDword1OfArmy0IfArgIs1_441dd0);
                 break;
             case 8:
-                data->callback = (uintptr_t)Army_SetDword2OfArmy0IfArgIs1_441df0;
+                data->callback = (uintptr_t)am_fnaddr_of(&ObjUntyped::Army_SetDword2OfArmy0IfArgIs1_441df0);
                 break;
             case 9:
-                data->callback = (uintptr_t)Army_SetDword3OfArmy0IfArgIs1_441e20;
+                data->callback = (uintptr_t)am_fnaddr_of(&ObjUntyped::Army_SetDword3OfArmy0IfArgIs1_441e20);
                 break;
             case 10:
-                data->callback = (uintptr_t)SetOrClearBit_g_696ed4_441d70;
+                data->callback = (uintptr_t)am_fnaddr_of(&ObjUntyped::SetOrClearBit_g_696ed4_441d70);
                 data->hit_flag = 1;
                 break;
             case 11:
-                data->callback = (uintptr_t)SetOrClearBit_g_696ed4_441d90;
+                data->callback = (uintptr_t)am_fnaddr_of(&ObjUntyped::SetOrClearBit_g_696ed4_441d90);
                 data->hit_flag = 1;
                 break;
             case 12:
-                data->callback = (uintptr_t)SetOrClearBit8OfG696ed4ByEcx1_441db0;
+                data->callback = (uintptr_t)am_fnaddr_of(&ObjUntyped::SetOrClearBit8OfG696ed4ByEcx1_441db0);
                 data->hit_flag = 1;
                 break;
             default:
@@ -290,7 +292,7 @@ AM_THISCALL uint32_t Obj696eac_CreateFromRecords(const struct Obj696eacInitRecor
             data->field_0x00c = record->field_0x030 & 0xffffu;
             if (index == 13) {
                 data->pointer_count = data->field_0x003;
-                data->callback = (uintptr_t)CallSetG69195cIfKind2Owner1_441ad0;
+                data->callback = (uintptr_t)am_fnaddr_of(&ObjUntyped::CallSetG69195cIfKind2Owner1_441ad0);
                 char **lines = (char **)(uintptr_t)Mem_AllocZeroedRowPointerTable(data->pointer_count, 64);
                 data->table_base = lines;
                 data->text_table = lines;
@@ -392,7 +394,7 @@ AM_THISCALL uint32_t Obj696eac_CreateFromRecords(const struct Obj696eacInitRecor
 }
 
 /* 0x442b20 */
-AM_FASTCALL void *Dashboard_FindObjectByKey_442b20(struct ImageLoadEntry *images, int32_t key, struct Dashboard *obj)
+void * AM_FASTCALL Dashboard_FindObjectByKey_442b20(struct ImageLoadEntry *images, int32_t key, struct Dashboard *obj)
 {
     AM_TRACE(0x442b20);
 
@@ -411,8 +413,7 @@ AM_FASTCALL void *Dashboard_FindObjectByKey_442b20(struct ImageLoadEntry *images
 }
 
 /* 0x442b80 */
-AM_FASTCALL int32_t LoadObjects_Dashboard(struct DashboardDescriptor *descs,
-                                          struct ImageLoadEntry *images)
+int32_t AM_FASTCALL LoadObjects_Dashboard(struct DashboardDescriptor *descs, struct ImageLoadEntry *images)
 {
     AM_TRACE(0x442b80);
     if (g_dashboard == NULL || g_dashboard->images_loaded != 0)
@@ -424,15 +425,15 @@ AM_FASTCALL int32_t LoadObjects_Dashboard(struct DashboardDescriptor *descs,
     if (g_4bcd04 != 0) {
         base_id = 0x12c;
         if (g_game->net_role != 0)
-            base_id = (int16_t)Obj4b4188_GetArray218Entry_418bb0(0U) + 0x12c;
+            base_id = (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0() + 0x12c;
     } else {
-        DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4bcc3c);
-        if (g_game->net_role != 0 && (int16_t)Obj4b4188_GetArray218Entry_418bb0(0U) != 0) {
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4bcc3c))->DriveManager_ChdirDotThenPath();
+        if (g_game->net_role != 0 && (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0() != 0) {
             const void *dirs[4] = { a_696ee0, a_4bcc0c, s_4bcc04, s_4bcbfc };
             char path[0x28];
-            int32_t idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(0U);
+            int32_t idx = (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
             lib_sprintf(path, s_4bcbf4, s_4bcc3c, dirs[idx]);
-            DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)path);
+            ((struct ObjUntyped *)((int32_t)(uintptr_t)path))->DriveManager_ChdirDotThenPath();
         }
     }
 
@@ -455,14 +456,14 @@ AM_FASTCALL int32_t LoadObjects_Dashboard(struct DashboardDescriptor *descs,
     if (g_4bcd04 != 0) {
         for (int32_t i = 0; i < count; ++i) {
             char buf1[4];
-            fn_4718a0(buf1, images[i].image_filename + 5, 3U);
+            lib_crt_strncpy(buf1, images[i].image_filename + 5, 3U);
             buf1[3] = '\0';
             uint32_t id1 = lib_atoi((uint32_t)(uintptr_t)buf1);
 
             uint32_t id2 = 0U;
             if (strlen(images[i].image_filename) > 13U) {
                 char buf2[4];
-                fn_4718a0(buf2, images[i].image_filename + 9, 2U);
+                lib_crt_strncpy(buf2, images[i].image_filename + 9, 2U);
                 if (buf2[1] == '.')
                     buf2[1] = '\0';
                 else
@@ -602,10 +603,10 @@ uint32_t Dashboard_FreeImages(void)
                 void *item = g_dashboard->sprites[i];
                 if (item != NULL) {
                     if (g_4bcd04 == 0) {
-                        Image_Release((struct Image *)item);
+                        ((struct Image *)((struct Image *)item))->Image_Release();
                         lib_free(g_dashboard->sprites[i]);
                     } else {
-                        ObjSlots_DecrementRef((struct Image *)item);
+                        ((struct Image *)((struct Image *)item))->ObjSlots_DecrementRef();
                     }
                 }
                 i++;
@@ -717,42 +718,42 @@ void Obj696eac_CreateForSelectedRecordTable(void)
             int32_t idx;
             switch (rec->entry_index) {
             case 3:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(1);
+                idx = (int16_t)((struct ObjUntyped *)(1))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc390[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(1);
+                idx = (int16_t)((struct ObjUntyped *)(1))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc390[idx][1];
                 break;
             case 4:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(2);
+                idx = (int16_t)((struct ObjUntyped *)(2))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc390[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(2);
+                idx = (int16_t)((struct ObjUntyped *)(2))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc390[idx][1];
                 break;
             case 5:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(3);
+                idx = (int16_t)((struct ObjUntyped *)(3))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc390[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(3);
+                idx = (int16_t)((struct ObjUntyped *)(3))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc390[idx][1];
                 break;
             case 7:
             case 10:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(1);
+                idx = (int16_t)((struct ObjUntyped *)(1))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc370[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(1);
+                idx = (int16_t)((struct ObjUntyped *)(1))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc370[idx][1];
                 break;
             case 8:
             case 11:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(2);
+                idx = (int16_t)((struct ObjUntyped *)(2))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc370[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(2);
+                idx = (int16_t)((struct ObjUntyped *)(2))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc370[idx][1];
                 break;
             case 9:
             case 12:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(3);
+                idx = (int16_t)((struct ObjUntyped *)(3))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc370[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(3);
+                idx = (int16_t)((struct ObjUntyped *)(3))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc370[idx][1];
                 break;
             default:
@@ -766,15 +767,15 @@ void Obj696eac_CreateForSelectedRecordTable(void)
             int32_t idx;
             switch (rec->entry_index) {
             case 3:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(1);
+                idx = (int16_t)((struct ObjUntyped *)(1))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc390[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(1);
+                idx = (int16_t)((struct ObjUntyped *)(1))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc390[idx][1];
                 break;
             case 4:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(2);
+                idx = (int16_t)((struct ObjUntyped *)(2))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc390[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(2);
+                idx = (int16_t)((struct ObjUntyped *)(2))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc390[idx][1];
                 break;
             case 5:
@@ -784,16 +785,16 @@ void Obj696eac_CreateForSelectedRecordTable(void)
                 break;
             case 7:
             case 10:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(1);
+                idx = (int16_t)((struct ObjUntyped *)(1))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc370[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(1);
+                idx = (int16_t)((struct ObjUntyped *)(1))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc370[idx][1];
                 break;
             case 8:
             case 11:
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(2);
+                idx = (int16_t)((struct ObjUntyped *)(2))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[0] = table_4bc370[idx][0];
-                idx = (int16_t)Obj4b4188_GetArray218Entry_418bb0(2);
+                idx = (int16_t)((struct ObjUntyped *)(2))->Obj4b4188_GetArray218Entry_418bb0();
                 rec->unknown_0x00c[1] = table_4bc370[idx][1];
                 break;
             default:
@@ -804,14 +805,14 @@ void Obj696eac_CreateForSelectedRecordTable(void)
 
     switch (count) {
     case 1:
-        Obj696eac_CreateFromRecords((const struct Obj696eacInitRecord *)a_4b8ea8);
+        ((struct ObjUntyped *)((const struct Obj696eacInitRecord *)a_4b8ea8))->Obj696eac_CreateFromRecords();
         break;
     case 2:
-        Obj696eac_CreateFromRecords((const struct Obj696eacInitRecord *)a_4b9b50);
+        ((struct ObjUntyped *)((const struct Obj696eacInitRecord *)a_4b9b50))->Obj696eac_CreateFromRecords();
         break;
     case 3:
     case 4:
-        Obj696eac_CreateFromRecords((const struct Obj696eacInitRecord *)&g_4bae08);
+        ((struct ObjUntyped *)((const struct Obj696eacInitRecord *)&g_4bae08))->Obj696eac_CreateFromRecords();
         break;
     default:
         lib_exit((uint32_t)-1);
@@ -840,11 +841,11 @@ void Obj696eac_CreateForSelectedRecordTable(void)
 uint32_t ArmyItems_CollectInto696aa8_443760(void)
 {
     AM_TRACE(0x443760);
-    return ArmyItems_Collect_43e840(a_696aa8);
+    return ((struct ObjUntyped *)(a_696aa8))->ArmyItems_Collect_43e840();
 }
 
 /* 0x443770 */
-AM_STDCALL uint32_t ClearByteG6968e0ReturnAddr_443770(uint32_t arg_1)
+uint32_t AM_STDCALL ClearByteG6968e0ReturnAddr_443770(uint32_t arg_1)
 {
     AM_TRACE(0x443770);
     g_6968e0 = 0;
@@ -878,18 +879,19 @@ uint32_t Globals696eb4_ResetIfFlag4b8a88Set(void)
 }
 
 /* 0x4437d0 */
-AM_THISCALL uint32_t Brief_ReleaseImageAndLoad(uint32_t arg_1)
+uint32_t ObjUntyped::Brief_ReleaseImageAndLoad(void)
 {
+    uint32_t arg_1 = (uint32_t)this;
     AM_TRACE(0x4437d0);
     uint32_t v0 = g_mapImage;
     if (v0 != 0) {
-        Image_Release(a_505c70);
+        ((struct Image *)(a_505c70))->Image_Release();
     }
     if (g_game->net_role == 0) {
-        Brief_LoadCurrentEntryImage(arg_1);
+        ((struct ObjUntyped *)(arg_1))->Brief_LoadCurrentEntryImage();
         return 0;
     }
-    Brief_LoadImage(arg_1);
+    ((struct ObjUntyped *)(arg_1))->Brief_LoadImage();
     return 0;
 }
 
@@ -899,10 +901,10 @@ uint32_t Map_LoadImage(void)
     AM_TRACE(0x443810);
     char filename[32];
 
-    DriveManager_ChdirDotThenPath((int32_t)(uintptr_t)s_4b03f0);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
 
     if (g_mapImage != 0) {
-        Image_Release((struct Image *)&g_mapImage);
+        ((struct Image *)((struct Image *)&g_mapImage))->Image_Release();
     }
 
     lib_sprintf(filename, s_4bcc54, a_4e2f38, g_leafEntryIndex + 1);
@@ -911,8 +913,9 @@ uint32_t Map_LoadImage(void)
 }
 
 /* 0x443870 */
-AM_THISCALL uint32_t Brief_LoadCurrentEntryImage(int32_t arg_1)
+uint32_t ObjUntyped::Brief_LoadCurrentEntryImage(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x443870);
     int32_t esi;
     uint32_t eax;
@@ -920,7 +923,7 @@ AM_THISCALL uint32_t Brief_LoadCurrentEntryImage(int32_t arg_1)
     uint32_t ecx;
 
     esi = arg_1;
-    DriveManager_ChdirDotThenPath(s_4bcc60);
+    ((struct ObjUntyped *)(s_4bcc60))->DriveManager_ChdirDotThenPath();
     if (esi != 0) {
         goto	L_4438e6;
     }
@@ -959,14 +962,15 @@ L_4438f4:
 }
 
 /* 0x443900 */
-AM_THISCALL uint32_t Brief_LoadImage(int32_t arg_1)
+uint32_t ObjUntyped::Brief_LoadImage(void)
 {
+    int32_t arg_1 = (int32_t)this;
     AM_TRACE(0x443900);
     char local_buf[32];
     int32_t esi;
 
     esi = arg_1;
-    DriveManager_ChdirDotThenPath(s_4bcc60);
+    ((struct ObjUntyped *)(s_4bcc60))->DriveManager_ChdirDotThenPath();
 
     if (esi != 0) {
         goto	skip_sprintf;

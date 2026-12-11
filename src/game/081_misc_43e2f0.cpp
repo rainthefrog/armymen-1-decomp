@@ -78,7 +78,7 @@ void Table691a10_BuildLineStepDeltaLists(void)
 }
 
 /* 0x43e440 */
-AM_FASTCALL int32_t Map_BuildLineStepDeltas(uint32_t arg_1, uint32_t arg_2, int16_t *arg_3)
+int32_t AM_FASTCALL Map_BuildLineStepDeltas(uint32_t arg_1, uint32_t arg_2, int16_t *arg_3)
 {
     AM_TRACE(0x43e440);
 
