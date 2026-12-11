@@ -5,20 +5,17 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "event_control.h"
-
-#include "hybrid/105_script.h"
 
 /* 0x451aa0 */
 int32_t ObjUntyped::Table699bf8_AppendEntry(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x451aa0);
     int32_t eax = g_namedItemCount;
     if (eax == 0x100) {
         eax = -1;
@@ -39,7 +36,6 @@ int32_t ObjUntyped::Table699bf8_AppendEntry(void)
 int32_t MapObject::Script_ProcessItemScript(void)
 {
     struct MapObject * record = this;
-    AM_TRACE(0x451ae0);
     struct ScriptToken tokens[16];
     struct ScriptToken *names = (struct ScriptToken *)a_69bbc0;
     int32_t count;
@@ -86,7 +82,6 @@ int32_t MapObject::Script_ProcessItemScript(void)
 /* 0x451ca0 */
 uint32_t Script_RegisterGameObjects(void)
 {
-    AM_TRACE(0x451ca0);
     uint32_t *words;
     int32_t i;
     int32_t group;
@@ -156,7 +151,6 @@ uint32_t Script_RegisterGameObjects(void)
 int32_t ObjUntyped::Event_ParseName(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x451dd0);
     char *name = (char *)arg_1;
     int len = 0;
     char *p = name;
@@ -226,7 +220,6 @@ int32_t ObjUntyped::Event_ParseName(void)
 uint32_t ObjUntyped::Table699bf4_GetByIndex(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4520b0);
     if (arg_1 > 0 && arg_1 <= (int32_t)g_namedItemCount) {
         return ((uint32_t *)a_699bf4)[arg_1];
     }
@@ -236,7 +229,6 @@ uint32_t ObjUntyped::Table699bf4_GetByIndex(void)
 /* 0x4520d0 */
 uint32_t AM_STDCALL Game_SetField7cFromObj4b4188_4520d0(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4520d0);
     if (g_game->boot_camp_active != 0) {
         g_505d10 = 2;
         uint32_t ret = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(1);
@@ -253,7 +245,6 @@ uint32_t AM_STDCALL Game_SetField7cFromObj4b4188_4520d0(uint32_t arg_1, uint32_t
 /* 0x452130 */
 uint32_t AM_STDCALL Game_SetArray218Index_452130(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x452130);
     if (g_game->boot_camp_active != 0) {
         g_505d10 = 2;
         uint32_t tmp = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(0);
@@ -270,7 +261,6 @@ uint32_t AM_STDCALL Game_SetArray218Index_452130(uint32_t arg_1, uint32_t arg_2)
 /* 0x4521a0 */
 uint32_t AM_STDCALL Game_SetField7cToArray218Index2_4521a0(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4521a0);
     if (g_game->boot_camp_active == 0) {
         uint16_t ax = ((struct ObjUntyped *)(arg_1))->Obj4b4188_GetArray218Entry_418bb0();
         uint32_t edx = (ax != 2) + 1;
@@ -288,7 +278,6 @@ uint32_t AM_STDCALL Game_SetField7cToArray218Index2_4521a0(uint32_t arg_1, uint3
 /* 0x4521f0 */
 uint32_t AM_STDCALL Game_SetField7cToArray218Index3_4521f0(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4521f0);
     if (g_game->boot_camp_active == 0) {
         uint16_t ax = ((struct ObjUntyped *)(arg_1))->Obj4b4188_GetArray218Entry_418bb0();
         uint32_t edx = (ax != 3) + 1;
@@ -311,7 +300,6 @@ uint32_t ObjUntyped::Table69a540_ContainsString(void)
     int32_t count = (int32_t)g_69dbc0;
     int32_t i;
 
-    AM_TRACE(0x452240);
     for (i = 0; i < count; i++) {
         const char *a = entries[i];
         const char *b = arg_1;
@@ -347,7 +335,6 @@ int event_names_equal(const char *left, const char *right)
 uint32_t ObjUntyped::ValidateEventName(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4522b0);
 
     const char *name = (const char *)(arg_1);
     const char *const *reserved;
@@ -405,7 +392,6 @@ uint32_t ObjUntyped::ValidateEventName(void)
 /* 0x452460 */
 int32_t AM_FASTCALL Event_SelectParam_452460(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x452460);
     if (arg_1 == 0) {
         return 0;
     }
@@ -423,7 +409,6 @@ int32_t AM_FASTCALL Event_SelectParam_452460(int32_t arg_1, int32_t arg_2)
 /* 0x452480 */
 uint32_t AM_FASTCALL Event_DispatchEntryByIndex_452480(struct CompoundEvent *ev, int32_t index, uint32_t arg)
 {
-    AM_TRACE(0x452480);
     struct ThingToDo *t = &ev->entries[index];
     int32_t a, b;
     struct ObjFlags427b80 *o;
@@ -650,7 +635,6 @@ uint32_t AM_FASTCALL Event_DispatchEntryByIndex_452480(struct CompoundEvent *ev,
 /* 0x452d40 */
 void AM_FASTCALL Event_RunEntriesByMode(struct CompoundEvent *ev, uint32_t arg)
 {
-    AM_TRACE(0x452d40);
     if (ev->entries == NULL) {
         return;
     }
@@ -682,7 +666,6 @@ void AM_FASTCALL Event_RunEntriesByMode(struct CompoundEvent *ev, uint32_t arg)
 uint32_t ObjUntyped::Script_IsBlankOrCR(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x452db0);
     uint8_t cl = (uint8_t)arg_1;
     if (cl == 0x20 || cl == 0x9 || cl == 0xd) {
         return 1;
@@ -694,7 +677,6 @@ uint32_t ObjUntyped::Script_IsBlankOrCR(void)
 uint32_t ObjUntyped::Script_IsDelimiterChar(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x452dd0);
     uint8_t cl = (uint8_t)arg_1;
     if (cl == 0x29 || cl == 0x28 || cl == 0x2c || cl == 0x3c ||
         cl == 0x3d || cl == 0x3e || cl == 0x7b || cl == 0x7d ||
@@ -707,7 +689,6 @@ uint32_t ObjUntyped::Script_IsDelimiterChar(void)
 uint32_t ObjUntyped::Script_LookupKeyword(void)
 {
     const char * str = (const char *)this;
-    AM_TRACE(0x452e10);
 
     const char *const *entry = (const char *const *)a_4c3f30;
     const char *const *end = (const char *const *)a_4c40a4;
@@ -731,7 +712,6 @@ uint32_t ObjUntyped::Script_LookupKeyword(void)
 /* 0x452e70 */
 int32_t AM_FASTCALL Script_Tokenize(char *text, void *tokens, int32_t max)
 {
-    AM_TRACE(0x452e70);
     struct ScriptToken *token = (struct ScriptToken *)tokens;
     char **messages = (char **)a_699ff8;
     int32_t count = 0;
@@ -815,7 +795,6 @@ int32_t AM_FASTCALL Script_Tokenize(char *text, void *tokens, int32_t max)
 /* 0x453110 */
 int32_t AM_FASTCALL EdxMinus15FloorZeroPlus1_453110(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x453110);
     int32_t v = arg_2 - 0xf;
     if (v < 0) {
         v = 0;
@@ -825,13 +804,8 @@ int32_t AM_FASTCALL EdxMinus15FloorZeroPlus1_453110(uint32_t arg_1, int32_t arg_
 
 #define WITH_CHAR(ecx, ch) (((ecx) & 0xffffff00u) | (uint8_t)(ch))
 
-#if defined(__GNUC__) && !defined(__clang__)
-/* 0x453120 */
-__attribute__((optimize("Os")))
-#endif
 int32_t AM_FASTCALL ParseTokens(const char *src, char *tokens, int32_t max_tokens)
 {
-    AM_TRACE(0x453120);
 
     enum { TOKEN_SIZE = 32 };
     int32_t count = 0;
@@ -919,13 +893,10 @@ int32_t AM_FASTCALL ParseTokens(const char *src, char *tokens, int32_t max_token
     return count;
 }
 
-#undef WITH_CHAR
-
 /* 0x4532e0 */
 uint32_t ObjUntyped::Script_ClassifyToken(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x4532e0);
     uint32_t length;
     uint32_t index;
     uint32_t dot_count;
@@ -984,7 +955,6 @@ uint32_t ObjUntyped::Script_ClassifyToken(void)
 uint32_t ObjUntyped::Script_ParseWeaponType(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4533c0);
     const char *str = (const char *)arg_1;
     const char *target;
     int result;
@@ -1522,7 +1492,6 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
 uint32_t ObjUntyped::Script_ParseArmyType(void)
 {
     const char * name = (const char *)this;
-    AM_TRACE(0x453820);
 
     if (strcmp(name, s_4c4a40) == 0)
         return 0;
@@ -1540,21 +1509,18 @@ uint32_t ObjUntyped::Script_ParseArmyType(void)
 /* 0x453980 */
 int32_t AM_FASTCALL Pack_HighWordPlus0x80PlusLow_453980(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x453980);
     return (arg_1 << 16) + arg_2 + 0x80;
 }
 
 /* 0x453990 */
 int32_t AM_FASTCALL Dword_PackEcxHighEdxLow_453990(int32_t high, int32_t low)
 {
-    AM_TRACE(0x453990);
     return (high << 16) + low;
 }
 
 /* 0x4539a0 */
 int32_t AM_FASTCALL Obj4b4188_TableEntryPlusIndexTimes256(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4539a0);
     int32_t *ptr = &g_obj_4b4188->field_0x218;
     int32_t val = ptr[arg_2];
     return val + (arg_1 << 8);
@@ -1563,7 +1529,6 @@ int32_t AM_FASTCALL Obj4b4188_TableEntryPlusIndexTimes256(int32_t arg_1, int32_t
 /* 0x4539c0 */
 uint32_t AM_FASTCALL Event_FormatDescription(uint32_t event_type, int32_t event_number, void *output)
 {
-    AM_TRACE(0x4539c0);
 
     switch (event_type) {
     case 0:
@@ -1643,7 +1608,6 @@ int32_t AM_FASTCALL Event_ParseSpecialName(char *arg_1, int32_t *arg_2, int32_t 
     char *tail;
     int32_t val;
 
-    AM_TRACE(0x453c80);
     if (str_eq_453c80(arg_1, s_4c4e90)) {
         *arg_2 = 8;
         *arg_3 = -2;
@@ -1909,7 +1873,6 @@ parse_item_gt0:
 /* 0x454540 */
 int32_t AM_FASTCALL Script_ProcessEventList(int32_t arg_1, int32_t arg_2, struct CompoundEvent *arg_3)
 {
-    AM_TRACE(0x454540);
 
     int32_t loc_14 = 0;
     int32_t loc_1c = 0;
@@ -1955,7 +1918,6 @@ int32_t AM_FASTCALL Script_ProcessEventList(int32_t arg_1, int32_t arg_2, struct
 /* 0x454640 */
 uint32_t AM_FASTCALL Script_ExpectToken(char *tokens, int32_t token_count, int32_t *index_ptr, const char *expected)
 {
-    AM_TRACE(0x454640);
 
     int32_t idx = *index_ptr;
     if (idx == token_count) {
@@ -1976,7 +1938,6 @@ uint32_t AM_FASTCALL Script_ExpectToken(char *tokens, int32_t token_count, int32
 /* 0x4546d0 */
 uint32_t AM_FASTCALL Script_GetItemByName(void *arg_1, int32_t arg_2, void *arg_3)
 {
-    AM_TRACE(0x4546d0);
     uint32_t edi = (uint32_t)arg_1;
     uint32_t edx = (uint32_t)arg_2;
     uint32_t eax;
@@ -2117,7 +2078,6 @@ int32_t AM_FASTCALL Script_GetMapPadPosition(struct ScriptToken *tokens, int32_t
     int32_t pad;
     int32_t consumed;
 
-    AM_TRACE(0x4548f0);
     index = 0;
     if (((struct ObjUntyped *)(tokens[0].text))->Script_ClassifyToken() == 2) {
         if ((int32_t)Script_ExpectToken((char *)((int32_t)tokens), count, &index, a_4c500c) < 0)
@@ -2196,7 +2156,6 @@ int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int3
     int32_t parsed, behavior;
     const char *command, *error, *error_token;
 
-    AM_TRACE(0x454a70);
     cursor = 0;
     memset(out, 0, sizeof(*out));
     out->field_0x00 = -2;
@@ -2869,8 +2828,6 @@ int32_t AM_FASTCALL Script_ParseCompoundEvent(char *tokens, int32_t token_count)
     int32_t consumed;
     int32_t num_things;
 
-    AM_TRACE(0x457570);
-
     if (token_count < 4) {
         ShowError(s_4c5924);
         return -1;
@@ -3155,7 +3112,6 @@ cleanup_free:
 /* 0x458070 */
 void EventRecords69dbc8_RegisterParticipants(void)
 {
-    AM_TRACE(0x458070);
 
     struct CompoundEvent *rec = (struct CompoundEvent *)(uintptr_t)g_69dbc8;
     int32_t i;
@@ -3177,7 +3133,6 @@ void EventRecords69dbc8_RegisterParticipants(void)
 /* 0x458100 */
 void AM_FASTCALL Event_Process(int32_t type, int32_t id, uint32_t arg, struct CompoundEvent *rec)
 {
-    AM_TRACE(0x458100);
 
     char description[256];
     int32_t found = -1;
@@ -3333,7 +3288,6 @@ void AM_FASTCALL Event_Process(int32_t type, int32_t id, uint32_t arg, struct Co
 uint32_t CompoundEvent::Event_FormatParticipantDescriptions(void)
 {
     struct CompoundEvent * ev = this;
-    AM_TRACE(0x4583d0);
     uint64_t loc_60;
     int32_t i;
 
@@ -3346,14 +3300,12 @@ uint32_t CompoundEvent::Event_FormatParticipantDescriptions(void)
 /* 0x458410 */
 uint32_t Nop_458410(void)
 {
-    AM_TRACE(0x458410);
     return 0;
 }
 
 /* 0x458420 */
 void List69dbc8_FreeAll(void)
 {
-    AM_TRACE(0x458420);
     struct CompoundEvent *rec = (struct CompoundEvent *)(uintptr_t)g_69dbc8;
     while (rec != NULL) {
         struct CompoundEvent *next = rec->next;
@@ -3369,7 +3321,6 @@ void List69dbc8_FreeAll(void)
 void StateAnimator::Obj4589d0_ApplyFrameToObject(void)
 {
     struct StateAnimator * self = this;
-    AM_TRACE(0x458460);
 
     struct MapObject *obj = self->field_0x000;
     if (self->dirty_flag == 0 && self->interpolation_flag == 0) {
@@ -3478,7 +3429,6 @@ void StateAnimator::Obj4589d0_ApplyFrameToObject(void)
 /* 0x458700 */
 int32_t AM_FASTCALL Rec458700_FindLastIndexOfValue(struct StateAnimator *self, int32_t index, int32_t target)
 {
-    AM_TRACE(0x458700);
     struct AnimState *row = &self->field_0x038[index];
     int32_t result = 0;
     int32_t *values = row->target_state_index;
@@ -3497,7 +3447,6 @@ int32_t AM_FASTCALL Rec458700_FindLastIndexOfValue(struct StateAnimator *self, i
 uint32_t StateAnimator::EventAction_SelectNext_458740(void)
 {
     struct StateAnimator * self_ = this;
-    AM_TRACE(0x458740);
 
     struct AnimState *ent = &self_->field_0x038[self_->row_index];
     struct EventAction *act = &ent->actions[self_->step_index];
@@ -3571,7 +3520,6 @@ uint32_t StateAnimator::EventAction_SelectNext_458740(void)
 /* 0x458880 */
 uint32_t AM_FASTCALL EventAction_SetFrame_SelectNext_458880(struct StateAnimator *self, int32_t table_index, int32_t action_index)
 {
-    AM_TRACE(0x458880);
     int32_t previous_frame = self->frame_index;
     struct AnimState *table = self->field_0x038;
     struct EventAction *action = &table[table_index].actions[action_index];
@@ -3600,7 +3548,6 @@ uint32_t StateAnimator::EventAction_ResetAndSelectNext_4588f0(void)
     struct AnimState *ent;
     uint32_t action_index;
 
-    AM_TRACE(0x4588f0);
     self_->row_index = 0;
     action_index = (uint32_t)Rec458700_FindLastIndexOfValue(self_, 0, -1);
     self_->step_index = (int32_t)action_index;
@@ -3616,7 +3563,6 @@ uint32_t StateAnimator::EventAction_ResetAndSelectNext_4588f0(void)
 void StateAnimator::Obj4589d0_AdvanceFramesEvery67msAndApply_458940(void)
 {
     struct StateAnimator * self = this;
-    AM_TRACE(0x458940);
 
     if (self->enabled == 0) {
         return;
@@ -3647,12 +3593,7 @@ uint32_t AM_FASTCALL EventAction_RunMatchingRowEntries_4589d0(struct StateAnimat
 {
     uint32_t incoming_eax;
 
-#ifdef _MSC_VER
     __asm mov incoming_eax, eax
-#else
-    __asm__ volatile("" : "=a"(incoming_eax));
-#endif
-    AM_TRACE(0x4589d0);
 
     if (self->enabled == 0)
         return incoming_eax & 0xffffff00u;
@@ -3687,7 +3628,6 @@ uint32_t AM_FASTCALL EventAction_RunMatchingRowEntries_4589d0(struct StateAnimat
 /* 0x458a80 */
 void AM_FASTCALL Obj4589d0_RunActionOnDamageCrossing_458a80(struct StateAnimator *self, int32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x458a80);
 
     if (self->enabled == 0)
         return;
@@ -3707,7 +3647,6 @@ void AM_FASTCALL Obj4589d0_RunActionOnDamageCrossing_458a80(struct StateAnimator
 /* 0x458ad0 */
 uint32_t AM_FASTCALL EventAction_RunMatchingRowEntries_Thunk_458ad0(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-  AM_TRACE(0x458ad0);
   return EventAction_RunMatchingRowEntries_4589d0((struct StateAnimator *)(uintptr_t)arg_4,
       (int32_t)arg_1, (int32_t)arg_2);
 }
@@ -3717,7 +3656,6 @@ uint32_t AM_STDCALL EventSwitchNode_Callback_458af0(uint32_t arg_1, struct Event
 {
     (void)arg_1;
 
-    AM_TRACE(0x458af0);
     arg_2->transition_index = 1;
     return (uint32_t)(uintptr_t)arg_2;
 }
@@ -3725,7 +3663,6 @@ uint32_t AM_STDCALL EventSwitchNode_Callback_458af0(uint32_t arg_1, struct Event
 /* 0x458b00 */
 uint32_t List69a53c_ForEachNode(void)
 {
-    AM_TRACE(0x458b00);
     struct ArmyItem *item = (struct ArmyItem *)(g_generatedEventListHead);
     while (item != NULL) {
         ((struct StateAnimator *)(item))->Obj4589d0_AdvanceFramesEvery67msAndApply_458940();
@@ -3738,7 +3675,6 @@ uint32_t List69a53c_ForEachNode(void)
 uint32_t StateAnimator::Obj_SetField10FromField0Field8c_458b20(void)
 {
     struct StateAnimator * self = this;
-    AM_TRACE(0x458b20);
     if (self != NULL) {
         self->field_0x010 = self->field_0x000->placed_position;
     }
@@ -3749,7 +3685,6 @@ uint32_t StateAnimator::Obj_SetField10FromField0Field8c_458b20(void)
 void MapObject::Obj_ClearByte4_458b30(void)
 {
     struct MapObject * rec = this;
-    AM_TRACE(0x458b30);
     if (rec != 0) {
         *(uint8_t *)&rec->point_x = 0;
     }
@@ -3769,7 +3704,6 @@ static int names_equal(const char *left, const char *right)
 /* 0x458b40 */
 int32_t AM_FASTCALL EventName_FindOrAdd(struct EventNameEntry *table, struct EventNameCount *count, const char *name)
 {
-    AM_TRACE(0x458b40);
 
     if (names_equal(name, a_4b46e8))
         return -1;
@@ -3803,7 +3737,6 @@ static int str_eq_458c10(const char *left, const char *right)
 /* 0x458c10 */
 uint32_t AM_FASTCALL Event_ParseGoStopDone(char *arg_1, int32_t *arg_2, int32_t *arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x458c10);
 
     if (arg_1 == 0 || *arg_1 == '\0')
         return (uint32_t)-1;
@@ -3860,8 +3793,6 @@ int32_t AM_FASTCALL GenerateEventFromToken(char *tokens, int32_t token_count, st
     int32_t has_frames_section;
     has_frames_section = 0;
     struct StateAnimator *sobj;
-
-    AM_TRACE(0x458d30);
 
     num_state_names.count = 0;
 
@@ -4397,7 +4328,6 @@ int32_t AM_FASTCALL SOBJ_GenerateFromTokensInternal(char *tokens, int32_t count)
   struct ScriptToken *toks = (struct ScriptToken *)tokens;
   int32_t idx = 0;
   int32_t r;
-  AM_TRACE(0x459ff0);
 
   if ((int32_t)Script_ExpectToken(tokens, count, &idx, s_4c44a4) < 0 || idx == count)
     return -1;
@@ -4493,7 +4423,6 @@ int32_t AM_FASTCALL SOBJ_GenerateFromTokensInternal(char *tokens, int32_t count)
 /* 0x45a2d0 */
 uint32_t List69a53c_AddEventBucketEntries(void)
 {
-    AM_TRACE(0x45a2d0);
 
     struct StateAnimator *obj = (struct StateAnimator *)g_generatedEventListHead;
 
@@ -4538,7 +4467,6 @@ uint32_t List69a53c_AddEventBucketEntries(void)
 uint32_t ObjUntyped::fn_45a3f0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x45a3f0);
     (void)arg_1;
 
     uint8_t gate = g_4fe148;
@@ -4559,7 +4487,6 @@ uint32_t ObjUntyped::fn_45a3f0(void)
 /* 0x45a430 */
 void List69a53c_FreeAll(void)
 {
-    AM_TRACE(0x45a430);
 
     struct StateAnimator *obj = (struct StateAnimator *)g_generatedEventListHead;
     if (obj != NULL) {
@@ -4617,7 +4544,6 @@ uint32_t ObjUntyped::Script_ParseSOBJList(void)
   struct ScriptToken *toks;
   int32_t tokens_read;
   int32_t edi = 0;
-  AM_TRACE(0x45a550);
 
   toks = (struct ScriptToken *)(uintptr_t)lib_malloc(0x100000);
   tokens_read = ParseTokens((const char *)(uintptr_t)src, (char *)toks, 0x8000);
@@ -4670,7 +4596,6 @@ uint32_t ObjUntyped::Script_ParseSOBJList(void)
 /* 0x45a640 */
 int32_t AM_FASTCALL Script_ParsePadsAndEvents(char *text)
 {
-    AM_TRACE(0x45a640);
     char tokens[0x1000][32];
     int32_t count;
     count = Script_Tokenize(text, tokens, 0x1000);
@@ -4713,14 +4638,12 @@ parse_error:
 /* 0x45a770 */
 uint32_t AM_STDCALL Nop_Ret8_45a770(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45a770);
     return 0x8;
 }
 
 /* 0x45a780 */
 uint32_t AM_STDCALL Nop_Ret8_45a780(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45a780);
     return 0x8;
 }
 
@@ -4728,7 +4651,6 @@ uint32_t AM_STDCALL Nop_Ret8_45a780(uint32_t arg_1, uint32_t arg_2)
 uint32_t ObjUntyped::Game_InitScriptEvents_45a790(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x45a790);
     int32_t section;
     int32_t result;
 
@@ -4800,7 +4722,6 @@ uint32_t ObjUntyped::Game_InitScriptEvents_45a790(void)
 /* 0x45a950 */
 uint32_t State69dbcc_FreeAllListsAndBuffers(void)
 {
-    AM_TRACE(0x45a950);
 
     if (g_scriptEventsInitialized == 0) {
         return 0;
@@ -4831,7 +4752,6 @@ uint32_t State69dbcc_FreeAllListsAndBuffers(void)
 uint32_t ObjUntyped::Obj4b4188_GetSlotStatusById(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x45a9c0);
     uint32_t result = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(arg_1);
     if (result != 0) {
         result = ((struct NetConnection *)(g_obj_4b4188))->NetConnection_GetSlotStatus_427410(result);
@@ -4844,7 +4764,6 @@ uint32_t ObjUntyped::Obj4b4188_GetSlotStatusById(void)
 /* 0x45a9f0 */
 uint32_t Obj4b4188_DispatchNotPlayingAndLeftEarlyEvents(void)
 {
-    AM_TRACE(0x45a9f0);
     {
         uint32_t esi = ((struct ObjUntyped *)(0))->Obj4b4188_GetSlotStatusById();
         if (!esi) {
@@ -4903,7 +4822,6 @@ uint32_t Obj4b4188_DispatchNotPlayingAndLeftEarlyEvents(void)
 /* 0x45ab40 */
 uint32_t Event_DispatchStartupEvent(void)
 {
-    AM_TRACE(0x45ab40);
     if (g_game->net_role != 0) {
         Obj4b4188_DispatchNotPlayingAndLeftEarlyEvents();
     }
@@ -4927,7 +4845,6 @@ static uint16_t entry_45ab80(const struct Obj4490d0 *obj)
 /* 0x45ab80 */
 uint32_t AM_FASTCALL ScriptPad_Test_45ab80(uint32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x45ab80);
     const struct Obj4490d0 *obj = (const struct Obj4490d0 *)arg_2;
     uint32_t k;
 
@@ -4981,7 +4898,6 @@ uint32_t AM_FASTCALL ScriptPad_Test_45ab80(uint32_t arg_1, void *arg_2)
 /* 0x45adc0 */
 uint32_t AM_FASTCALL Compare_EvalRelationByCode(int32_t arg_1, int32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x45adc0);
     switch (arg_2) {
     case 0: return (uint32_t)(arg_1 == arg_3);
     case 1: return (uint32_t)(arg_3 < arg_1);
@@ -4993,7 +4909,6 @@ uint32_t AM_FASTCALL Compare_EvalRelationByCode(int32_t arg_1, int32_t arg_2, in
 /* 0x45ae00 */
 uint32_t AM_FASTCALL Event_DispatchType2_IfRecordField18Matches(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, int32_t arg_4)
 {
-    AM_TRACE(0x45ae00);
     if (((struct NetConnection *)arg_4)->field_0x018 == arg_2) {
         Event_DispatchOrQueue(arg_3, 0, 0, arg_1, 0);
     }
@@ -5003,7 +4918,6 @@ uint32_t AM_FASTCALL Event_DispatchType2_IfRecordField18Matches(uint32_t arg_1, 
 /* 0x45ae30 */
 uint32_t AM_FASTCALL Event_DispatchType1_IfRecordField14Matches(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, int32_t arg_4)
 {
-    AM_TRACE(0x45ae30);
     if (((struct NetConnection *)arg_4)->field_0x014 == arg_2) {
         Event_DispatchOrQueue(arg_3, 0, 0, 0, 0);
     }
@@ -5013,7 +4927,6 @@ uint32_t AM_FASTCALL Event_DispatchType1_IfRecordField14Matches(uint32_t arg_1, 
 /* 0x45ae60 */
 uint32_t AM_FASTCALL ScriptPad_45ae60(struct ScriptPad *pad, void *source)
 {
-    AM_TRACE(0x45ae60);
 
     const volatile uint32_t *source_id = (volatile const unsigned int *)(source);
     uint32_t id = source_id != NULL ? *source_id : 0;
@@ -5074,7 +4987,6 @@ uint32_t AM_FASTCALL ScriptPad_45ae60(struct ScriptPad *pad, void *source)
 /* 0x45afb0 */
 void AM_FASTCALL ScriptPadList_DispatchEnterEvents_45afb0(void *source, struct ScriptPadList *pad_list)
 {
-    AM_TRACE(0x45afb0);
 
     if (pad_list->count <= 0) {
         return;
@@ -5103,7 +5015,6 @@ void AM_FASTCALL ScriptPadList_DispatchEnterEvents_45afb0(void *source, struct S
 /* 0x45b040 */
 uint32_t AM_FASTCALL ScriptPadList_Decrement_45b040(uint32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x45b040);
     struct ScriptPadList *list;
     int32_t i;
     struct ScriptPad *rec;
@@ -5132,7 +5043,6 @@ uint32_t AM_FASTCALL ScriptPadList_Decrement_45b040(uint32_t arg_1, void *arg_2)
 uint32_t ObjUntyped::Obj_UpdateScriptPadsOnCellChange_45b0b0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x45b0b0);
     struct Obj4490d0 *obj = (struct Obj4490d0 *)(uintptr_t)arg_1;
     struct ScriptPadMapEntry *entries = (struct ScriptPadMapEntry *)(a_6a23d0);
     int32_t cell_a = obj->field_0x00c;
@@ -5188,7 +5098,6 @@ uint32_t ObjUntyped::Obj_UpdateScriptPadsOnCellChange_45b0b0(void)
 uint32_t ObjUntyped::Array6a45d0_GetByIndex(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x45b1f0);
     if (arg_1 >= 0 && arg_1 < (int32_t)g_scriptPadCount) {
         return ((uint32_t *)a_6a45d0)[arg_1];
     }
@@ -5214,7 +5123,6 @@ static __inline int pad_token_equals(const char *token, const char *keyword)
 /* 0x45b210 */
 int32_t AM_FASTCALL Script_ParsePad(void *tokens, int32_t count)
 {
-    AM_TRACE(0x45b210);
     char (*token)[0x20] = (char (*)[0x20])tokens;
     char **pad_names = (char ** )(a_6a45d0);
     struct ScriptPadMapEntry *map_entries = (struct ScriptPadMapEntry *)(a_6a23d0);
@@ -5368,14 +5276,12 @@ int32_t AM_FASTCALL Script_ParsePad(void *tokens, int32_t count)
 /* 0x45ba70 */
 uint32_t Nop_45ba70(void)
 {
-    AM_TRACE(0x45ba70);
     return 0;
 }
 
 /* 0x45ba80 */
 uint32_t Array6a45d0_ResetAllTables(void)
 {
-    AM_TRACE(0x45ba80);
 
     memset(g_script_pads, 0, 0x4800);
 
@@ -5391,7 +5297,6 @@ uint32_t Array6a45d0_ResetAllTables(void)
 /* 0x45bab0 */
 uint32_t Buf6a45d0_FreeAllAndClear(void)
 {
-    AM_TRACE(0x45bab0);
 
     int32_t count = (int32_t)g_scriptPadCount;
     uint32_t *slots = (uint32_t *)a_6a45d0;
@@ -5413,7 +5318,6 @@ uint32_t Buf6a45d0_FreeAllAndClear(void)
 int32_t ObjUntyped::Table6a45d0_FindIndexByString(void)
 {
     const char * arg_1 = (const char *)this;
-    AM_TRACE(0x45bb00);
 
     const char *const *pad_names = (const char *const *)a_6a45d0;
     int32_t i;
@@ -5431,7 +5335,6 @@ int32_t ObjUntyped::Table6a45d0_FindIndexByString(void)
 int32_t ObjUntyped::Pad_GetValueById(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x45bb80);
 
     int32_t index = 0;
     int32_t count = (int32_t)g_scriptPadCount;

@@ -1,8 +1,6 @@
 #pragma once
 #include <stdint.h>
-#ifdef __cplusplus
 extern "C" {
-#endif
 uint32_t DlgGlue_44f250(void *self, int32_t a2, int32_t a3, uint32_t a4);
 uint32_t DlgGlue_44f300(void *self);
 uint32_t DlgGlue_44f580(void *self);
@@ -51,6 +49,4 @@ uint32_t DlgGlue_450be0(void *self);
 uint32_t DlgGlue_450b00(void *self);
 uint32_t DlgGlue_450980(void *self);
 uint32_t Dlg450640_RunModal(void);
-#ifdef __cplusplus
 }
-#endif

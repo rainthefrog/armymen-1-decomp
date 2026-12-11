@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/039_sub_2.h"
 
 /* 0x423040 */
 int32_t ObjUntyped::Table4fe4c0_FindRecordByWordId(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x423040);
 
     int32_t count = g_campaignCount;
     struct AiDefaultRecord **arr = g_4fe4c0_table;
@@ -43,7 +40,6 @@ int32_t ObjUntyped::Table4fe4c0_FindRecordByWordId(void)
 /* 0x423090 */
 int32_t AM_FASTCALL fn_423090(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x423090);
     struct AiDefaultRecord *record = (struct AiDefaultRecord *)arg_1;
     int32_t count = record->field_0x0d0;
     int32_t index = 0;
@@ -60,7 +56,6 @@ int32_t AM_FASTCALL fn_423090(int32_t arg_1, uint32_t arg_2)
 /* 0x423130 */
 int32_t Terrain_FindIndex(void)
 {
-    AM_TRACE(0x423130);
 
     int32_t ebp;
     ebp = 0;
@@ -117,7 +112,6 @@ int32_t Terrain_FindIndex(void)
 /* 0x423250 */
 uint32_t Rec4fe4c0_GetEntryWord6ByGameStateKeys(void)
 {
-    AM_TRACE(0x423250);
 
     uint16_t result;
     result = 0;
@@ -167,6 +161,5 @@ done:
 /* 0x4232d0 */
 uint32_t g_4fe708_Get(void)
 {
-    AM_TRACE(0x4232d0);
     return g_4fe708;
 }

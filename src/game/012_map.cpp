@@ -6,18 +6,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/012_map.h"
 
 /* 0x409d90 */
 int32_t AM_FASTCALL File_ReadAllWithChecksum(uint32_t filename, void *size_out, void *sum_out)
 {
-    AM_TRACE(0x409d90);
     uint32_t *out_size = (uint32_t *)size_out;
     int32_t *out_sum = (int32_t *)sum_out;
 
@@ -64,7 +61,6 @@ int32_t AM_FASTCALL File_ReadAllWithChecksum(uint32_t filename, void *size_out, 
 int32_t ObjUntyped::JoinTextFiles(void)
 {
     int32_t n = (int32_t)this;
-    AM_TRACE(0x409e80);
     uint32_t size = 0;
     int32_t result = 0;
     int32_t number = n + 1;
@@ -72,13 +68,13 @@ int32_t ObjUntyped::JoinTextFiles(void)
     char path[0x34];
     char *text = (char *)lib_malloc(8);
     text[0] = 0;
-    ((struct ObjUntyped *)((int32_t)0x4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)am_addr_0x4b03f0))->DriveManager_ChdirDotThenPath();
     for (int32_t i = 0; i < g_4e35b8_count; i++) {
         const char *name = g_4e35bc_names[i];
-        if (strcmp(name, (const char *)0x4b03e8) == 0)
-            lib_sprintf(path, (const char *)0x4b03e0, name);
+        if (strcmp(name, (const char *)am_addr_0x4b03e8) == 0)
+            lib_sprintf(path, (const char *)am_addr_0x4b03e0, name);
         else
-            lib_sprintf(path, (const char *)0x4b03d4, name, number);
+            lib_sprintf(path, (const char *)am_addr_0x4b03d4, name, number);
         char *data = (char *)File_ReadAllWithChecksum((uint32_t)path, &size, &result);
         char *old = text;
         text = (char *)lib_malloc(len + size + 9);
@@ -106,8 +102,6 @@ uint32_t ObjUntyped::ObjHeader_Load(void)
     char *header;
     char *map = NULL;
     char *text;
-
-    AM_TRACE(0x409ff0);
 
     ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
     lib_sprintf(path, s_4b03f8);
@@ -148,7 +142,6 @@ int32_t AM_FASTCALL Rec4214d0_GetField6_40a120(uint32_t arg_1, uint32_t arg_2)
 {
     struct AiKeyEntry *rec;
 
-    AM_TRACE(0x40a120);
     rec = Tables4ff2c4_4feaf8_FindRecordByKey(arg_1, arg_2, 0);
     if (rec == NULL) {
         return 1;
@@ -159,7 +152,6 @@ int32_t AM_FASTCALL Rec4214d0_GetField6_40a120(uint32_t arg_1, uint32_t arg_2)
 /* 0x40a140 */
 uint32_t Rec4e30ec_Reallocate_40a140(void)
 {
-    AM_TRACE(0x40a140);
 
     int16_t volatile *const group_counts = (int16_t volatile *)g_4e318c_counts;
     struct MapObject *volatile *const groups = (struct MapObject *volatile *)g_4e31c0_groups;
@@ -299,7 +291,6 @@ uint32_t Rec4e30ec_Reallocate_40a140(void)
 /* 0x40a660 */
 uint32_t Map_LoadTileFileAndInitOnce(void)
 {
-    AM_TRACE(0x40a660);
     if (g_4e3ab4 != 0) {
         return 1;
     }
@@ -316,7 +307,6 @@ uint32_t Map_LoadTileFileAndInitOnce(void)
 /* 0x40a6b0 */
 void Rec4e30ec_GrowArray_40a6b0(void)
 {
-    AM_TRACE(0x40a6b0);
 
     int32_t add_c = 0;
     int32_t add_b = 0;
@@ -378,7 +368,6 @@ void Rec4e30ec_GrowArray_40a6b0(void)
 uint32_t ObjUntyped::Map_ReadFormHeader(void)
 {
     const char * filename = (const char *)this;
-    AM_TRACE(0x40a890);
     uint32_t tag;
     uint32_t checksum = 0;
     uint32_t chunk_size;
@@ -429,7 +418,6 @@ struct MapObjectProperty {
 uint32_t ObjUntyped::Map_Load(void)
 {
     char * filename = (char *)this;
-    AM_TRACE(0x40a9a0);
     if (g_4e3ab0)
         return 1;
 
@@ -808,7 +796,6 @@ map_load_finish:
 /* 0x40b850 */
 uint32_t Map_MarkBorderAndValueFCells(void)
 {
-    AM_TRACE(0x40b850);
     uint32_t count = g_6083c8;
     if (count == 0) {
         return 0;
@@ -835,13 +822,10 @@ uint32_t Map_MarkBorderAndValueFCells(void)
     return 0;
 }
 
-#ifdef _MSC_VER
 #pragma optimize("g", off)
-#endif
 /* 0x40b8c0 */
 uint32_t Objs4e30ec_BuildPerArmyPointerArrays(void)
 {
-    AM_TRACE(0x40b8c0);
     uint32_t slots[4] = {0};
 
     for (int32_t i = 0; i < g_4e30e8_count; ++i) {
@@ -886,15 +870,12 @@ uint32_t Objs4e30ec_BuildPerArmyPointerArrays(void)
 
     return (uint32_t)count;
 }
-#ifdef _MSC_VER
 #pragma optimize("", on)
-#endif
 
 /* 0x40ba00 */
 uint32_t ObjUntyped::Army_FreePtrList120AndClear(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x40ba00);
     struct Army *army = Army_Get(arg_1);
     uint32_t count = army->count;
     uint32_t i = 0;
@@ -931,7 +912,6 @@ uint32_t ObjUntyped::Army_FreePtrList120AndClear(void)
 uint32_t ObjUntyped::Map_LoadTileFile(void)
 {
     uint32_t name = (uint32_t)this;
-    AM_TRACE(0x40ba90);
     uint32_t magic;
     int32_t size;
     int32_t form_size;
@@ -1015,13 +995,12 @@ done:
 /* 0x40bd50 */
 void Map_RestoreLostTileSurface(void)
 {
-    AM_TRACE(0x40bd50);
     if (g_tileSurface == NULL)
         return;
     if (IDirectDrawSurface_IsLost(g_tileSurface) != DDERR_SURFACELOST)
         return;
     IDirectDrawSurface_Release(g_tileSurface);
-    ((struct ObjUntyped *)((int32_t)0x4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)am_addr_0x4b03f0))->DriveManager_ChdirDotThenPath();
     g_tileSurface = NULL;
     ((struct ObjUntyped *)((uint32_t)g_obj_4e2f7a))->Map_LoadTileFile();
 }
@@ -1030,7 +1009,6 @@ void Map_RestoreLostTileSurface(void)
 int32_t ObjHead::ObjHead_40bd90(void)
 {
     struct ObjHead * obj = this;
-    AM_TRACE(0x40bd90);
     if (obj == NULL)
         return 3;
 
@@ -1064,7 +1042,6 @@ int32_t ObjHead::ObjHead_40bd90(void)
 uint32_t ObjUntyped::Table4e3564_IsByteLessThan(int32_t arg_2)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x40be00);
     uint8_t val = *(uint8_t *)(arg_1 + g_cellMaxObjValueBytes);
     int32_t cmp = arg_2;
     int32_t result = (int32_t)val < cmp;
@@ -1074,7 +1051,6 @@ uint32_t ObjUntyped::Table4e3564_IsByteLessThan(int32_t arg_2)
 /* 0x40be20 */
 uint32_t AM_FASTCALL Table4af4c0_WalkWithinRange_40be20(void *arg_1, void *arg_2, void *arg_3)
 {
-    AM_TRACE(0x40be20);
     int16_t *a1 = (int16_t *)arg_1;
     int16_t *a2 = (int16_t *)arg_2;
     int *a3 = (int *)arg_3;
@@ -1165,7 +1141,6 @@ uint32_t AM_FASTCALL Table4af4c0_WalkWithinRange_40be20(void *arg_1, void *arg_2
 /* 0x40c090 */
 uint32_t AM_FASTCALL fn_40c090(uint32_t arg_1, uint32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x40c090);
 
     if (arg_3 == 0) {
         return 0;
@@ -1185,7 +1160,6 @@ uint32_t AM_FASTCALL fn_40c090(uint32_t arg_1, uint32_t arg_2, int32_t arg_3)
 uint32_t ObjUntyped::Rec4e30ec_InitFromTable_40c0f0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x40c0f0);
 
     struct MapObject *record = (struct MapObject *)(uintptr_t)(uint32_t)arg_1;
     struct AiKeyEntry *entry = Tables4ff2c4_4feaf8_FindRecordByKey(record->field_0x068,
@@ -1237,7 +1211,6 @@ uint32_t ObjUntyped::Rec4e30ec_InitFromTable_40c0f0(void)
 /* 0x40c1d0 */
 uint32_t AM_FASTCALL Rec4e30ec_ResolveArmyAndInit_40c1d0(struct MapObject *rec, uint32_t arg_2)
 {
-    AM_TRACE(0x40c1d0);
 
     uint32_t army = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218((int32_t)rec->field_0x074);
     rec->field_0x074 = (int8_t)army;
@@ -1294,8 +1267,6 @@ void ImageTables4e3124_ReleaseAndFreeAll(void)
 {
     IDirectDrawSurface *surface;
 
-    AM_TRACE(0x40c310);
-
     if (g_4e3ab4 == 0) {
         return;
     }
@@ -1329,7 +1300,6 @@ void ImageTables4e3124_ReleaseAndFreeAll(void)
 /* 0x40c3d0 */
 uint32_t PlayState_FreeAllBuffersAndTables(void)
 {
-    AM_TRACE(0x40c3d0);
     uint32_t result;
 
     if (g_4e3ab0 == 0) {
@@ -1427,7 +1397,6 @@ uint32_t PlayState_FreeAllBuffersAndTables(void)
 /* 0x40c5c0 */
 uint32_t Set_g_4e30e4_40c5c0(void)
 {
-    AM_TRACE(0x40c5c0);
     g_4e30e4 = 1;
     return Map_Init_40c630();
 }
@@ -1435,7 +1404,6 @@ uint32_t Set_g_4e30e4_40c5c0(void)
 /* 0x40c5d0 */
 uint32_t Copy_40c5d0(void)
 {
-    AM_TRACE(0x40c5d0);
     g_4e2e00 = g_4e3690;
     g_4e2e04 = g_4e3694;
     g_4e2e08 = g_4e3698;
@@ -1446,7 +1414,6 @@ uint32_t Copy_40c5d0(void)
 /* 0x40c600 */
 uint32_t Globals4e2e18_CopyTo4e2e00_40c600(void)
 {
-    AM_TRACE(0x40c600);
     g_4e2e00 = g_4e2e18;
     g_4e2e04 = g_4e2e1c;
     g_4e2e08 = g_4e2e20;
@@ -1457,7 +1424,6 @@ uint32_t Globals4e2e18_CopyTo4e2e00_40c600(void)
 /* 0x40c630 */
 uint32_t Map_Init_40c630(void)
 {
-    AM_TRACE(0x40c630);
 
     uint32_t eax = g_4e2e18;
     uint32_t ecx = g_4e2e1c;
@@ -1499,7 +1465,6 @@ uint32_t Map_Init_40c630(void)
 /* 0x40c6b0 */
 struct MapObject * AM_FASTCALL Table4e31c0_FindEntryAtPoint(int16_t x, int16_t y, int32_t group)
 {
-    AM_TRACE(0x40c6b0);
 
     struct MapObject *records = g_4e31c0_groups[group];
     int32_t i;
@@ -1562,7 +1527,6 @@ struct MapObject * AM_FASTCALL Table4e31c0_FindEntryAtPoint(int16_t x, int16_t y
 /* 0x40c870 */
 struct MapObject * AM_FASTCALL Table4e31c0_FindEntryHitByPoint(const int16_t *point, int32_t index)
 {
-    AM_TRACE(0x40c870);
 
     struct MapObject *group = g_4e31c0_groups[index];
     uint32_t point_bits;
@@ -1620,7 +1584,6 @@ struct MapObject * AM_FASTCALL Table4e31c0_FindEntryHitByPoint(const int16_t *po
 /* 0x40c9e0 */
 int32_t AM_FASTCALL Table4e31c0_FindEntryWhoseAdjustedRectContainsPoint(uint32_t point, int32_t group_index)
 {
-    AM_TRACE(0x40c9e0);
     int16_t count = g_4e318c_counts[group_index];
     if (count <= 0)
         return 0;
@@ -1652,7 +1615,6 @@ int32_t AM_FASTCALL Table4e31c0_FindEntryWhoseAdjustedRectContainsPoint(uint32_t
 /* 0x40cb00 */
 uint32_t AM_FASTCALL Map_FillCellIndexesOfRect(const struct Rec42e950Area *rect, int32_t *dst, int32_t limit)
 {
-    AM_TRACE(0x40cb00);
 
     int32_t row_end = (rect->bottom >> 4) + 1;
     int32_t col_start = rect->left >> 4;
@@ -1680,7 +1642,6 @@ uint32_t AM_FASTCALL Map_FillCellIndexesOfRect(const struct Rec42e950Area *rect,
 /* 0x40cb80 */
 uint32_t AM_FASTCALL Obj_InitCellMask_40cb80(struct ObjE4 *obj, struct CellMask810 *mask)
 {
-    AM_TRACE(0x40cb80);
 
     memset(mask, 0, sizeof *mask);
 
@@ -1707,7 +1668,6 @@ uint32_t AM_FASTCALL Obj_InitCellMask_40cb80(struct ObjE4 *obj, struct CellMask8
 /* 0x40cc10 */
 int32_t AM_FASTCALL Obj_BuildCellMaskFromSurface_40cc10(struct ObjE4 *obj, struct CellMask810 *mask)
 {
-    AM_TRACE(0x40cc10);
     DDSURFACEDESC desc;
     int32_t result = 0;
     uint32_t k = 0;
@@ -1786,7 +1746,6 @@ int32_t AM_FASTCALL Obj_BuildCellMaskFromSurface_40cc10(struct ObjE4 *obj, struc
 /* 0x40ce70 */
 uint32_t AM_FASTCALL Rec4e30ec_UpdateCells_40ce70(struct MapObject *rec, void *prev, uint32_t value)
 {
-    AM_TRACE(0x40ce70);
 
     const struct CellMask810 *old = (const struct CellMask810 *)prev;
     struct CellMask810 mask;
@@ -1862,7 +1821,6 @@ uint32_t AM_FASTCALL Rec4e30ec_UpdateCells_40ce70(struct MapObject *rec, void *p
 /* 0x40d0d0 */
 int32_t AM_FASTCALL ObjE4_FillRectCellMask_40d0d0(struct ObjE4 *obj, struct CellMask810 *mask)
 {
-    AM_TRACE(0x40d0d0);
     memset(mask, 0, sizeof *mask);
     struct ObjE4Image *img = obj->current_image;
     if (img->right == img->left || img->bottom == img->top)
@@ -1885,7 +1843,6 @@ int32_t AM_FASTCALL ObjE4_FillRectCellMask_40d0d0(struct ObjE4 *obj, struct Cell
 /* 0x40d1a0 */
 uint32_t AM_FASTCALL ObjE4_BuildCellMask_40d1a0(int32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x40d1a0);
     const struct ObjE4 *obj = (const struct ObjE4 *)(uintptr_t)arg_1;
     struct CellMask810 *out = (struct CellMask810 *)arg_2;
     const struct ObjE4Image *img;
@@ -1956,7 +1913,6 @@ uint32_t AM_FASTCALL ObjE4_BuildCellMask_40d1a0(int32_t arg_1, void *arg_2)
 /* 0x40d3a0 */
 uint32_t AM_FASTCALL ObjE4_BuildCellMaskAndApplyToGrids_40d3a0(int32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x40d3a0);
 
     struct MapObject *rec = (struct MapObject *)(uintptr_t)arg_1;
     struct CellMask810 *mask = (struct CellMask810 *)arg_2;
@@ -2000,7 +1956,6 @@ uint32_t AM_FASTCALL ObjE4_BuildCellMaskAndApplyToGrids_40d3a0(int32_t arg_1, vo
 /* 0x40d4a0 */
 uint32_t AM_FASTCALL Map_GetCellByteAheadOfPointByHeading(void *point, int16_t heading)
 {
-    AM_TRACE(0x40d4a0);
 
     struct Obj696eacPos16 *pos = (struct Obj696eacPos16 *)point;
     int32_t y_step = (int32_t)(int64_t)(g_4e9f78_dir_dy[heading] * *(const double *)&g_4a0828);
@@ -2018,7 +1973,6 @@ uint32_t AM_FASTCALL Map_GetCellByteAheadOfPointByHeading(void *point, int16_t h
 uint32_t Obj4490d0::Obj_PlaySoundIfField4Nonzero_40d500(void)
 {
     struct Obj4490d0 * arg_1 = this;
-    AM_TRACE(0x40d500);
     if (arg_1->field_0x004_low != 0) {
         return Obj_PlaySoundWithZeroArg_434b90(arg_1->field_0x004_low, arg_1->point_y,
                          0x7f, 0, 0x45, 0, 0, 0, 0, 0xffffffff);
@@ -2029,7 +1983,6 @@ uint32_t Obj4490d0::Obj_PlaySoundIfField4Nonzero_40d500(void)
 /* 0x40d530 */
 uint32_t Counter4e3ab8_IncrementMod29(void)
 {
-    AM_TRACE(0x40d530);
     uint32_t val = g_4e3ab8;
     val++;
     g_4e3ab8 = val % 0x1d;
@@ -2039,7 +1992,6 @@ uint32_t Counter4e3ab8_IncrementMod29(void)
 /* 0x40d550 */
 uint32_t AM_STDCALL PlaySoundFromTable4b0238_40d550(uint32_t a1, int32_t a2)
 {
-    AM_TRACE(0x40d550);
     if (g_4e3abc == 0) {
         return 0;
     }
@@ -2063,7 +2015,6 @@ uint32_t AM_STDCALL PlaySoundFromTable4b0238_40d550(uint32_t a1, int32_t a2)
 /* 0x40d5d0 */
 uint32_t AM_FASTCALL IntArray_ContainsValue(int32_t arg_1, void *arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x40d5d0);
     int esi = 0;
     int eax = 0;
     int *edx = (int *)arg_2;
@@ -2086,7 +2037,6 @@ uint32_t AM_FASTCALL IntArray_ContainsValue(int32_t arg_1, void *arg_2, int32_t 
 /* 0x40d600 */
 uint32_t AM_FASTCALL fn_40d600(struct ObjE4 *obj, uint32_t arg_2)
 {
-    AM_TRACE(0x40d600);
 
     struct ObjE4Image *img = obj->current_image;
 
@@ -2128,7 +2078,6 @@ uint32_t AM_FASTCALL fn_40d600(struct ObjE4 *obj, uint32_t arg_2)
 /* 0x40d6b0 */
 uint32_t AM_FASTCALL ObjE4_ContainsPoint_40d6b0(struct ObjE4 *obj, const int16_t *point)
 {
-    AM_TRACE(0x40d6b0);
 
     struct ObjE4Image *img = obj->current_image;
     int32_t dx = (int32_t)obj->x - (int32_t)img->hotspot_x;
@@ -2166,7 +2115,6 @@ uint32_t ObjE4::ObjE4_AnyImageMaskBitSetInTileSpan_40d710(void)
     uint32_t base_off;
     uint32_t row_off;
 
-    AM_TRACE(0x40d710);
     img = obj->current_image;
     mask = (const uint8_t *)img->mask;
     x0 = (int32_t)obj->x - (int32_t)img->hotspot_x;
@@ -2231,7 +2179,6 @@ uint32_t ObjE4::ObjE4_AnyImageMaskBitSetInTileSpan_40d710(void)
 /* 0x40d860 */
 int32_t AM_FASTCALL ObjE4_GetBestCellValue_40d860(struct ObjE4 *obj, struct CellByteMap *grid)
 {
-    AM_TRACE(0x40d860);
     struct CellMask810 mask;
     struct tagRECT bounds;
     struct tagRECT cells;
@@ -2282,7 +2229,6 @@ int32_t AM_FASTCALL ObjE4_GetBestCellValue_40d860(struct ObjE4 *obj, struct Cell
 /* 0x40d9d0 */
 uint32_t AM_FASTCALL fn_40d9d0(uint32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x40d9d0);
     uint32_t v0 = lib_malloc(0);
     struct S40d9d0 {
         uint16_t field_0x000;
@@ -2301,7 +2247,6 @@ void ObjectAnimation_UpdateFrames_40d9f0(void)
     struct ObjectAnimation *const *groups = (struct ObjectAnimation *const *)a_4e3124;
     int32_t i;
 
-    AM_TRACE(0x40d9f0);
     if (g_4bcd04 != 0) {
         return;
     }
@@ -2332,7 +2277,6 @@ void ObjectAnimation_UpdateFrames_40d9f0(void)
 int32_t ObjUntyped::JoinTextFiles_FreePrevious_40dab0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x40dab0);
     int32_t esi = g_4e363c;
     ((struct ObjUntyped *)(arg_1))->JoinTextFiles();
     if (esi != g_4e363c) {
@@ -2345,7 +2289,6 @@ int32_t ObjUntyped::JoinTextFiles_FreePrevious_40dab0(void)
 int32_t ObjUntyped::ObjHeader_LoadAndFreeReplaced(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x40dae0);
     int32_t esi = g_objHeaderPtr;
     ((struct ObjUntyped *)(arg_1))->ObjHeader_Load();
     if (esi != g_objHeaderPtr) {

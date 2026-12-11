@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/077_map_5.h"
 
 /* 0x43b190 */
 int32_t AM_FASTCALL Map_CellIndexFromPixelCoords(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x43b190);
     int32_t eax = arg_2;
     int32_t edx = 0;
     uint16_t dx = g_4e368c;
@@ -30,7 +27,6 @@ int32_t AM_FASTCALL Map_CellIndexFromPixelCoords(int32_t arg_1, int32_t arg_2)
 uint32_t ObjUntyped::Map_ColorFillSquareAtCell(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x43b1b0);
     uint32_t loc_14;
     uint32_t loc_10;
     uint32_t loc_c;
@@ -80,7 +76,6 @@ uint32_t ObjUntyped::Map_ColorFillSquareAtCell(void)
 /* 0x43b220 */
 uint32_t AM_FASTCALL DDraw_FillWhiteMarkerAtPoint(int16_t arg_1, int16_t arg_2)
 {
-    AM_TRACE(0x43b220);
     {
         int16_t cx = arg_1;
         int16_t dx = arg_2;
@@ -102,7 +97,6 @@ uint32_t AM_FASTCALL DDraw_FillWhiteMarkerAtPoint(int16_t arg_1, int16_t arg_2)
 /* 0x43b270 */
 uint32_t AM_STDCALL DrawBoxAtPoint_43b270(uint32_t arg_1)
 {
-    AM_TRACE(0x43b270);
     struct tagRECT rect;
     ((struct ObjUntyped *)(&rect))->Point_SubtractGlobalOrigin4e2de8();
     int16_t x = (int16_t)(arg_1 & 0xFFFF);

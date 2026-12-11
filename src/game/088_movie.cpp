@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/088_movie.h"
 
 /* 0x443950 */
 uint32_t Set_g_696ee4_Zero_443950(void)
 {
-    AM_TRACE(0x443950);
     g_696ee4 = 0;
     return 0;
 }
@@ -24,7 +21,6 @@ uint32_t Set_g_696ee4_Zero_443950(void)
 /* 0x443960 */
 uint32_t thunk_Obj696ef4_DeleteAndClear_443960(void)
 {
-    AM_TRACE(0x443960);
     return Obj696ef4_DeleteAndClear();
 }
 
@@ -32,7 +28,6 @@ uint32_t thunk_Obj696ef4_DeleteAndClear_443960(void)
 uint32_t ObjUntyped::Globals696ee4_SetFromArgAndTable4fe71c(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x443970);
     g_movieRecordIndex = g_currentEntryIndex;
     g_movieSubRecordIndex = g_subRecordIndex;
     g_696ef0 = g_leafEntryIndex;
@@ -43,14 +38,12 @@ uint32_t ObjUntyped::Globals696ee4_SetFromArgAndTable4fe71c(void)
 /* 0x4439a0 */
 uint32_t Get_g_696ee4_4439a0(void)
 {
-    AM_TRACE(0x4439a0);
     return g_696ee4;
 }
 
 /* 0x4439b0 */
 uint32_t AM_FASTCALL Smack_OpenIfFileExists(uint32_t unused, uint32_t path_arg, uint32_t flag)
 {
-    AM_TRACE(0x4439b0);
     volatile struct {
         struct SmackMovie *allocation;
         uint32_t previous;
@@ -91,7 +84,6 @@ uint32_t AM_FASTCALL Smack_OpenIfFileExists(uint32_t unused, uint32_t path_arg, 
 /* 0x443a90 */
 uint32_t Movie_SelectNextStateAfterPlayback(void)
 {
-    AM_TRACE(0x443a90);
     if (g_game->net_role != 0) {
         ((struct ObjUntyped *)(-1))->Obj6a5944_CallStateHandler();
         g_game->mission_selected = 1;
@@ -118,7 +110,6 @@ uint32_t Movie_SelectNextStateAfterPlayback(void)
 /* 0x443b40 */
 uint32_t Obj696ef4_DeleteAndClear(void)
 {
-    AM_TRACE(0x443b40);
     if (g_timerEventId != 0) {
         ClearG6a69a0_46c290();
         if (g_timerEventId != 0) {
@@ -133,7 +124,6 @@ uint32_t Obj696ef4_DeleteAndClear(void)
 /* 0x443b80 */
 uint32_t AM_FASTCALL Movie_BuildSmackFileName(char *arg_1, char *arg_2)
 {
-    AM_TRACE(0x443b80);
     strcpy(arg_1, arg_2);
     if (g_game->slow_cpu_mode != 0) {
         strcat(arg_1, (const char *)a_4bccdc);
@@ -145,7 +135,6 @@ uint32_t AM_FASTCALL Movie_BuildSmackFileName(char *arg_1, char *arg_2)
 /* 0x443c10 */
 uint32_t Movie_OpenSmackLogo20(void)
 {
-    AM_TRACE(0x443c10);
     char buf[0x20];
     Movie_BuildSmackFileName(buf, (char *)(s_4bcce0));
     {
@@ -159,7 +148,6 @@ uint32_t Movie_OpenSmackLogo20(void)
 /* 0x443c40 */
 uint32_t Game_SetState2_AfterDeletingMovieObject(void)
 {
-    AM_TRACE(0x443c40);
     Obj696ef4_DeleteAndClear();
     ((struct ObjUntyped *)(1))->Globals696ee4_SetFromArgAndTable4fe71c();
     ((struct Game *)(g_game))->Game_SetState(2);
@@ -169,7 +157,6 @@ uint32_t Game_SetState2_AfterDeletingMovieObject(void)
 /* 0x443c60 */
 uint32_t Movie_OpenSmackIntro(void)
 {
-    AM_TRACE(0x443c60);
     char path[0x20];
 
     Movie_BuildSmackFileName(path, (char *)s_4bcce8);
@@ -181,7 +168,6 @@ uint32_t Movie_OpenSmackIntro(void)
 /* 0x443c90 */
 uint32_t Game_SetState3_StartDelay500(void)
 {
-    AM_TRACE(0x443c90);
     Obj696ef4_DeleteAndClear();
     ((struct ObjUntyped *)(0xffffffff))->Globals696ee4_SetFromArgAndTable4fe71c();
     ((struct Game *)(g_game))->Game_SetState(3);
@@ -192,7 +178,6 @@ uint32_t Game_SetState3_StartDelay500(void)
 /* 0x443cd0 */
 uint32_t Movie_EnterPlaybackState(void)
 {
-    AM_TRACE(0x443cd0);
     char local[0x20];
 
     ((struct Game *)(g_game))->Game_SetFlags(0x200);
@@ -211,7 +196,6 @@ uint32_t Movie_EnterPlaybackState(void)
 /* 0x443d50 */
 uint32_t Movie_ExitPlaybackState_443d50(void)
 {
-    AM_TRACE(0x443d50);
     Obj696ef4_DeleteAndClear();
     ((struct ObjUntyped *)(0xffffffff))->Globals696ee4_SetFromArgAndTable4fe71c();
     ((struct ObjUntyped *)(1))->SetSubState_420610();
@@ -225,7 +209,6 @@ uint32_t Movie_ExitPlaybackState_443d50(void)
 /* 0x443da0 */
 uint32_t Movie_OpenRandomOfThreeRecordSmacks(void)
 {
-    AM_TRACE(0x443da0);
     struct Game *game = g_game;
     ((struct Game *)(game))->Game_SetFlags(0x200);
     DDraw_ClearBuffers();
@@ -244,7 +227,6 @@ uint32_t Movie_OpenRandomOfThreeRecordSmacks(void)
 /* 0x443e40 */
 uint32_t Movie_EndRestoreHandlersAndSelectState(void)
 {
-    AM_TRACE(0x443e40);
     Obj696ef4_DeleteAndClear();
     ((struct ObjUntyped *)((uint32_t)-1))->Globals696ee4_SetFromArgAndTable4fe71c();
     ((struct ObjUntyped *)(1))->SetSubState_420610();
@@ -268,7 +250,6 @@ uint32_t Movie_EndRestoreHandlersAndSelectState(void)
 /* 0x443ed0 */
 uint32_t Credits_OpenSmackMovie(void)
 {
-    AM_TRACE(0x443ed0);
     uint32_t buf[0x20];
     ((struct Game *)(g_game))->Game_SetFlags(0x200);
     DDraw_ClearBuffers();
@@ -282,7 +263,6 @@ uint32_t Credits_OpenSmackMovie(void)
 /* 0x443f30 */
 uint32_t Movie_EndRestoreHandlersFromAboutState_443f30(void)
 {
-    AM_TRACE(0x443f30);
     uint32_t state_index;
 
     Obj696ef4_DeleteAndClear();
@@ -299,7 +279,6 @@ uint32_t Movie_EndRestoreHandlersFromAboutState_443f30(void)
 /* 0x443f90 */
 uint32_t AM_FASTCALL Obj696ef4_DeleteOnReturnOrEscapeKey(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x443f90);
     if (arg_2 != 0 && (arg_1 == 0xd || arg_1 == 0x1b)) {
         Obj6a69a0_ClearFieldAndPostMessage();
         uint32_t esi = g_timerEventId;
@@ -320,7 +299,6 @@ uint32_t ObjUntyped::List4fe4c0_IsCurrentSubRecordNameDifferent(void)
     const unsigned char *left;
     const unsigned char *right;
 
-    AM_TRACE(0x443fd0);
     sub = (struct AiDefaultSubRecord *)(uintptr_t)(uint32_t)List4fe4c0_GetCurrentSubRecord();
     if (arg_1 == 0)
         return 1;

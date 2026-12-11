@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/070_image_2.h"
 
 /* 0x4385b0 */
 uint32_t Palette_FormatBmpName(void)
 {
-    AM_TRACE(0x4385b0);
     lib_sprintf(a_691938, s_4b286c, a_4e2f38);
     return (uint32_t)a_691938;
 }
@@ -23,7 +20,6 @@ uint32_t Palette_FormatBmpName(void)
 /* 0x4385d0 */
 struct MapView * Obj4385d0_AllocBuildEntryList(void)
 {
-    AM_TRACE(0x4385d0);
 
     g_691928 = 0;
 
@@ -150,7 +146,6 @@ struct MapView * Obj4385d0_AllocBuildEntryList(void)
 uint32_t MapView::Image_LoadCentered(void)
 {
     struct MapView * obj = this;
-    AM_TRACE(0x438960);
 
     if (obj == NULL) {
         return (uint32_t)-1;
@@ -198,7 +193,6 @@ uint32_t MapView::Image_LoadCentered(void)
 uint32_t MapView::Obj691960_ReleaseImage_438a90(void)
 {
     struct MapView * obj = this;
-    AM_TRACE(0x438a90);
     if (obj == NULL) {
         return UINT32_MAX;
     }
@@ -213,7 +207,6 @@ uint32_t MapView::Obj691960_ReleaseImage_438a90(void)
 uint32_t ObjUntyped::Obj691960_ReleaseImageAndFree(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x438ac0);
     if (arg_1 == 0) {
         return 0xffffffff;
     }
@@ -232,7 +225,6 @@ uint32_t ObjUntyped::Obj691960_ReleaseImageAndFree(void)
 uint32_t ObjUntyped::BackSurface_FillRect_438b00(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x438b00);
     DDBLTFX effects;
 
     effects.dwSize = sizeof(effects);
@@ -246,7 +238,6 @@ uint32_t ObjUntyped::BackSurface_FillRect_438b00(void)
 uint32_t MapView::Obj_PlotTimedRecordsOnLockedBackSurface(void)
 {
     struct MapView * collection = this;
-    AM_TRACE(0x438b40);
     typedef AM_THISCALL long double (*CoordinateTransform)(struct MapView *, float);
     uint32_t now = imp_GetTickCount();
 
@@ -296,7 +287,6 @@ uint32_t MapView::Obj_PlotTimedRecordsOnLockedBackSurface(void)
 /* 0x438d30 */
 void AM_FASTCALL Gfx_PlotRecordPixelPattern(struct MapView *collection, int32_t index, int32_t flag)
 {
-    AM_TRACE(0x438d30);
     struct ArmyObjectEntry *entry = &collection->entry_list[index];
     int32_t x = (int16_t)entry->converted_x;
     int32_t y = (int16_t)entry->converted_y;
@@ -378,7 +368,6 @@ void AM_FASTCALL Gfx_PlotRecordPixelPattern(struct MapView *collection, int32_t 
 uint32_t MapView::Obj_CallBltToPrimaryWithField5e_438fa0(void)
 {
     struct MapView * self_ = this;
-    AM_TRACE(0x438fa0);
 
     Obj413050_BltToPrimary(&self_->image, self_->center_x, self_->center_y);
 
@@ -389,7 +378,6 @@ uint32_t MapView::Obj_CallBltToPrimaryWithField5e_438fa0(void)
 long double MapView::Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0(float value)
 {
     struct MapView * self_ = this;
-    AM_TRACE(0x438fc0);
     long double result = ((long double)value - (long double)(int32_t)g_4e2ff4) *
                          (long double)self_->scale +
                          (long double)self_->center_x;
@@ -401,7 +389,6 @@ long double MapView::Obj_ShortField5cPlusScaledOffsetFromGlobal4e2ff4_438fc0(flo
 long double MapView::Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0(float value)
 {
     struct MapView * self_ = this;
-    AM_TRACE(0x438ff0);
     return ((long double)value - (long double)(int32_t)g_4e2ff8) * (long double)self_->y_scale
         + (long double)self_->center_y;
 }
@@ -410,7 +397,6 @@ long double MapView::Obj_ShortField5ePlusScaledOffsetFromGlobal4e2ff8_438ff0(flo
 long double MapView::FloatMinusS5cDivF4cPlusG4e2ff4_439020(float arg_2)
 {
     struct MapView * arg_1 = this;
-  AM_TRACE(0x439020);
   return ((long double)arg_2 - (long double)(int32_t)arg_1->center_x) /
          (long double)arg_1->scale + (long double)(int32_t)g_4e2ff4;
 }
@@ -419,7 +405,6 @@ long double MapView::FloatMinusS5cDivF4cPlusG4e2ff4_439020(float arg_2)
 long double MapView::FloatMinusS5eDivF50PlusG4e2ff8_439050(float value)
 {
     struct MapView * self_ = this;
-    AM_TRACE(0x439050);
     return ((long double)value - (long double)(int32_t)self_->center_y) /
            (long double)self_->y_scale + (long double)(int32_t)g_4e2ff8;
 }
@@ -436,7 +421,6 @@ static uint16_t project_coordinate(struct MapView *collection, int16_t coordinat
 uint32_t MapView::Obj691960_UpdateEntryFlags_439080(void)
 {
     struct MapView * collection = this;
-    AM_TRACE(0x439080);
     if (!collection || collection->image_loaded == 0)
         return UINT32_MAX;
 
@@ -540,7 +524,6 @@ uint32_t MapView::Obj691960_UpdateEntryFlags_439080(void)
 /* 0x4393f0 */
 uint32_t AM_FASTCALL Point_ConvertToShortsInMapBounds_4393f0(struct MapView *param1, void *param2, void *param3)
 {
-    AM_TRACE(0x4393f0);
 
     if (param1 == NULL) {
         return (uint32_t)-1;

@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/098_image_3.h"
 
 /* 0x44bf10 */
 uint32_t AM_FASTCALL LoadObject_Bmp(void *arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6)
 {
-    AM_TRACE(0x44bf10);
     uint32_t result;
     char local_buf[20];
 
@@ -45,7 +42,6 @@ uint32_t AM_FASTCALL Sha_LoadObject(void *arg_1, uint32_t arg_2, uint32_t arg_3,
     struct Image *obj;
     char name[0x14];
 
-    AM_TRACE(0x44bf90);
     if (g_4bcd04 != 0) {
         obj = (struct Image *)(uintptr_t)Objects_AcquireByKey(arg_2, arg_3, arg_4);
         *slot = obj;
@@ -65,7 +61,6 @@ uint32_t AM_FASTCALL Sha_LoadObject(void *arg_1, uint32_t arg_2, uint32_t arg_3,
 uint32_t ObjUntyped::ImagePtr_ReleaseAndClear_44c020(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x44c020);
     void *esi = arg_1;
     uint32_t *ecx = (uint32_t *)esi;
 
@@ -85,7 +80,6 @@ uint32_t ObjUntyped::ImagePtr_ReleaseAndClear_44c020(void)
 /* 0x44c060 */
 uint32_t Table697608_AllocAndInitEntries(void)
 {
-    AM_TRACE(0x44c060);
     uint32_t ebx = 0;
     uint32_t ebp = 0xffffffff;
     uint32_t esi = (uint32_t)a_697608;
@@ -126,7 +120,6 @@ uint32_t Table697608_AllocAndInitEntries(void)
 /* 0x44c0d0 */
 void List6975f8_FreeAll(void)
 {
-    AM_TRACE(0x44c0d0);
 
     struct IndexLinkNode *rec = g_697600_recs;
     int32_t edi = -1;
@@ -151,7 +144,6 @@ struct IndexLinkNode * List6975f8_AppendNode(void)
 {
     int32_t n;
 
-    AM_TRACE(0x44c120);
     if (g_6975f8 > 0x1c2)
         List6975f8_FreeNodesOutsideRect4e2fd4();
     n = ++g_6975f8;
@@ -175,7 +167,6 @@ int32_t ObjUntyped::List6975f8_RemoveNode(void)
     int32_t node_index;
     int32_t replacement_index;
 
-    AM_TRACE(0x44c180);
     saved_object = node->obj_e4_ptr;
     object = (struct ObjE4 *)saved_object;
     if ((object->flags_linked_0x2 & 1u) != 0) {
@@ -231,7 +222,6 @@ int32_t ObjUntyped::List6975f8_RemoveNode(void)
 /* 0x44c290 */
 int32_t List6975f8_FreeNodesOutsideRect4e2fd4(void)
 {
-    AM_TRACE(0x44c290);
 
     if (g_6975f8 <= 0x1c2) {
         return g_6975f8;
@@ -286,7 +276,6 @@ int32_t List6975f8_FreeNodesOutsideRect4e2fd4(void)
 /* 0x44c320 */
 void InitObjectSlots(void)
 {
-    AM_TRACE(0x44c320);
 
     struct SlotPoolEntry *rec = (struct SlotPoolEntry *)a_698d90;
     uint32_t slot = 0;
@@ -317,7 +306,6 @@ void InitObjectSlots(void)
 /* 0x44c390 */
 uint32_t List698d88_FreeAll(void)
 {
-    AM_TRACE(0x44c390);
 
     struct SlotPoolEntry *entries = (struct SlotPoolEntry *)(uintptr_t)a_698d90;
     size_t count = ((uintptr_t)a_699240 - (uintptr_t)a_698d90) / sizeof(struct SlotPoolEntry);
@@ -346,7 +334,6 @@ uint32_t Pool698d88_AllocEntry(void)
     uint32_t index;
     uint32_t previous;
 
-    AM_TRACE(0x44c3e0);
     if ((int32_t)g_698d88 > 0x5a)
         Pool698d88_FreeEntriesOutsideRect4e2fd4();
 
@@ -366,7 +353,6 @@ uint32_t Pool698d88_AllocEntry(void)
 int32_t SlotPoolEntry::Pool698d88_RemoveEntry(void)
 {
     struct SlotPoolEntry * entry = this;
-    AM_TRACE(0x44c440);
     volatile struct SlotPoolEntry *slot = entry;
     volatile struct SlotPoolEntry *table = (volatile struct SlotPoolEntry *)(a_698d90);
     struct ObjE4 *object = slot->field_0x000;
@@ -419,7 +405,6 @@ int32_t SlotPoolEntry::Pool698d88_RemoveEntry(void)
 /* 0x44c550 */
 int32_t Pool698d88_FreeEntriesOutsideRect4e2fd4(void)
 {
-    AM_TRACE(0x44c550);
     struct SlotPoolEntry *table = (struct SlotPoolEntry *)a_698d90;
     struct SlotPoolEntry *entry;
     RECT out;
@@ -463,7 +448,6 @@ int32_t Pool698d88_FreeEntriesOutsideRect4e2fd4(void)
 /* 0x44c5e0 */
 uint32_t AM_FASTCALL ObjSlotList_InitAllocEntries(void *arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6)
 {
-    AM_TRACE(0x44c5e0);
 
     void *ebx = arg_1;
     int32_t esi = arg_2;
@@ -516,7 +500,6 @@ void NodePool::LinkedRecArray_FreeAll(void)
     struct NodePool * pool = this;
     int32_t i;
 
-    AM_TRACE(0x44c690);
     if (pool->pool_array == NULL) {
         return;
     }
@@ -544,8 +527,6 @@ struct PoolNode * NodePool::LinkedRecArray_AppendRecord(void)
 {
     struct NodePool * pool = this;
     int32_t idx;
-
-    AM_TRACE(0x44c710);
 
     if (pool->last_slot_index > (int32_t)((uint32_t)pool->capacity - (uint32_t)pool->compaction_headroom)) {
         ((struct NodePool *)(pool))->LinkedRecArray_FreeRecordsOutsideRect4e2fd4();
@@ -576,8 +557,6 @@ int32_t AM_FASTCALL LinkedRecArray_RemoveRecord(struct NodePool *pool, struct Po
     volatile struct NodePool *vpool = pool;
     volatile struct PoolNode *ventry = entry;
 
-    AM_TRACE(0x44c780);
-
     image = ventry->sprite;
     if ((image->flags_linked_0x2 & 1) != 0) {
         image->flags_linked_0x2 &= ~1u;
@@ -606,13 +585,8 @@ int32_t AM_FASTCALL LinkedRecArray_RemoveRecord(struct NodePool *pool, struct Po
             old_next = entry_slot;
 
         {
-#ifdef _MSC_VER
             struct PoolNode saved = *(struct PoolNode *)slot;
             *(struct PoolNode *)ventry = saved;
-#else
-            struct PoolNode saved = *slot;
-            *ventry = saved;
-#endif
             slot->sprite = (struct ObjE4 *volatile )(image);
             ventry->slot_index = entry_slot;
         }
@@ -633,8 +607,6 @@ void NodePool::LinkedRecArray_FreeRecordsOutsideRect4e2fd4(void)
     struct NodePool * pool = this;
     int32_t count;
     int32_t idx;
-
-    AM_TRACE(0x44c890);
 
     count = pool->compaction_headroom;
     if (pool->last_slot_index <= (int32_t)((uint32_t)pool->capacity - (uint32_t)count)) {
@@ -673,8 +645,6 @@ uint32_t LoadObjects_BmpRowTable(void)
     int32_t row_idx;
     volatile struct BmpRowTableEntry *row;
 
-    AM_TRACE(0x44c920);
-
     ret = (uint32_t)g_4bcd04;
     if (ret == 0U) {
         ret = ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4be5b0))->DriveManager_ChdirDotThenPath();
@@ -712,7 +682,6 @@ uint32_t ImagePtrTable4be068_ReleaseAllAndFree(void)
     struct ImageSequence *table;
     int32_t i;
 
-    AM_TRACE(0x44c9b0);
     table = (struct ImageSequence *)a_4be064;
     do {
         if (table->field_0x004 != NULL) {
@@ -731,7 +700,6 @@ uint32_t ImagePtrTable4be068_ReleaseAllAndFree(void)
 /* 0x44ca00 */
 int32_t AM_FASTCALL RecType0_Update(uint32_t index, struct PoolNode *effect, struct NodePool *owner)
 {
-    AM_TRACE(0x44ca00);
     (void)index;
 
     struct ObjE4 *sprite = effect->sprite;
@@ -817,7 +785,6 @@ uint32_t AM_FASTCALL Rect_AppendRandomizedRecord_44cba0(void *arg_1, uint32_t ar
     int32_t random_value;
     uint32_t result;
 
-    AM_TRACE(0x44cba0);
     if (Rect_ContainsPoint16((void *)&g_4e3024, arg_1) == 0)
         return 0;
 
@@ -874,7 +841,6 @@ int32_t ObjUntyped::Rect_AppendRandomizedRecords_44ccb0(void)
     int32_t random_value;
     int32_t count;
 
-    AM_TRACE(0x44ccb0);
     for (i = 0; i < 6; i++)
         result = (int32_t)Rect_AppendRandomizedRecord_44cba0(&sprite->x,
                                     sprite->field_0x008, i, 9, -1);
@@ -900,7 +866,6 @@ int32_t ObjUntyped::Rect_AppendRandomizedRecords_44ccb0(void)
 /* 0x44cd10 */
 uint32_t ImageLists4be1a8_LoadAllBmps(void)
 {
-    AM_TRACE(0x44cd10);
 
     if (g_4bcd04 == 0) {
         ((struct ObjUntyped *)(s_4be5b0))->DriveManager_ChdirDotThenPath();
@@ -929,7 +894,6 @@ uint32_t ImageLists4be1a8_LoadAllBmps(void)
 /* 0x44cda0 */
 uint32_t ImageLists4be1a8_ReleaseAndFreeAll(void)
 {
-    AM_TRACE(0x44cda0);
     struct ImageSequence *table = (struct ImageSequence *)(a_4be1a4);
     uint32_t result;
 
@@ -950,7 +914,6 @@ uint32_t ImageLists4be1a8_ReleaseAndFreeAll(void)
 /* 0x44cdf0 */
 int32_t AM_FASTCALL RecType1_Update(uint32_t index, struct PoolNode *effect, struct NodePool *owner)
 {
-    AM_TRACE(0x44cdf0);
     (void)index;
 
     struct ObjE4 *sprite = effect->sprite;
@@ -1040,7 +1003,6 @@ uint32_t AM_FASTCALL Rect_AppendRecordType1WithRandomFieldsIfContainsPoint_44cfa
     uint32_t index_offset;
     uint32_t result;
 
-    AM_TRACE(0x44cfa0);
     if (Rect_ContainsPoint16((void *)a_4e3024, arg_1) == 0)
         return 0;
 
@@ -1086,8 +1048,6 @@ uint32_t AM_FASTCALL Pool698d88_AllocEntryInitAndAppendRandomRecords_44d090(int3
     int32_t group;
     int32_t variant;
     int32_t i;
-
-    AM_TRACE(0x44d090);
 
     if (arg_1 == 1) {
         group = 1;
@@ -1148,7 +1108,6 @@ uint32_t AM_FASTCALL Pool698d88_AllocEntryInitAndAppendRandomRecords_44d090(int3
 /* 0x44d1c0 */
 uint32_t AM_FASTCALL Rect_AppendRandomFields_44d1c0(int32_t arg_1, uint32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x44d1c0);
 
     if (arg_1 - 1 != 0)
         goto	done;
@@ -1163,7 +1122,6 @@ done:
 /* 0x44d1f0 */
 int32_t AM_FASTCALL Rand_Call44cba0RandomTimes(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x44d1f0);
     static const int32_t counts[10] = {1, 1, 1, 1, 1, 1, 2, 2, 2, 3};
     int32_t random_value = (int32_t)lib_rand();
     int32_t count = counts[random_value % 10];
@@ -1199,7 +1157,6 @@ void AM_FASTCALL Rect_AppendRandomizedOctant_44d280(void *arg_1, int32_t arg_2, 
     int32_t octant;
     int32_t i;
 
-    AM_TRACE(0x44d280);
     octant = (arg_2 + 16) >> 5;
     if (octant >= 0 && octant < 8) {
         for (i = 0; i < 7; i++) {
@@ -1225,7 +1182,6 @@ void AM_FASTCALL Rect_AppendRandomizedOctant_44d280(void *arg_1, int32_t arg_2, 
 uint32_t ObjUntyped::List6975f8_AppendNodeFromFields4_8_10Set80000001_44d4c0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44d4c0);
     struct ArmyItem *src = (struct ArmyItem *)(intptr_t)arg_1;
     struct ObjE4 *obj = (struct ObjE4 *)(List6975f8_AppendNode()->obj_e4_ptr);
     obj->flags_linked_0x2 = 0x80000001;
@@ -1240,7 +1196,6 @@ uint32_t ObjUntyped::List6975f8_AppendNodeFromFields4_8_10Set80000001_44d4c0(voi
 uint32_t ObjUntyped::Pool698d88_AllocAndFillEntry_44d500(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44d500);
     struct ObjE4 *src = (struct ObjE4 *)(intptr_t)arg_1;
     uint32_t alloc_ret = Pool698d88_AllocEntry();
     struct ObjE4 *obj = *(struct ObjE4 **)alloc_ret;
@@ -1260,7 +1215,6 @@ uint32_t Objects_LoadBmpFrameTables(void)
     uint32_t bytes;
     int32_t i;
 
-    AM_TRACE(0x44d540);
     if (g_4bcd04 == 0)
         ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b28e0))->DriveManager_ChdirDotThenPath();
 
@@ -1288,7 +1242,6 @@ uint32_t Objects_LoadBmpFrameTables(void)
 /* 0x44d5d0 */
 uint32_t ImageLists4be348_ReleaseAndFreeAll_44d5d0(void)
 {
-    AM_TRACE(0x44d5d0);
     int *ptr = (int *)a_4be348;
     int *end = (int *)a_4be3a8;
 
@@ -1320,7 +1273,6 @@ void AM_FASTCALL RecArray698d70_AddType2Rec(uint32_t x, uint32_t y, int32_t dire
     struct ObjE4Image *image;
     int32_t count, step, index;
 
-    AM_TRACE(0x44d620);
     slot = (struct ObjSlot *)(uintptr_t)((struct NodePool *)(a_698d70))->LinkedRecArray_AppendRecord();
     slot->table_index = (uint8_t)slot_kind;
     slot->field_0x028 = arg5;
@@ -1354,7 +1306,6 @@ void AM_FASTCALL RecArray698d70_AddType2Rec(uint32_t x, uint32_t y, int32_t dire
 int32_t ObjUntyped::ObjId_GetPtrByKind3Or5Or6_44d6d0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44d6d0);
     void *eax = ((struct ObjUntyped *)(arg_1))->ObjId_Lookup();
     if (eax == NULL) {
         return 0;
@@ -1403,7 +1354,6 @@ int32_t AM_FASTCALL RecType2_Update(uint32_t arg_1, struct PoolNode *arg_2, void
     uint32_t elapsed;
     uint32_t duration;
 
-    AM_TRACE(0x44d720);
     (void)arg_1;
     sprite = arg_2->sprite;
     owner = (struct ObjE4 *)(uintptr_t)((struct ObjUntyped *)(arg_2->owner_id))->ObjId_GetPtrByKind3Or5Or6_44d6d0();
@@ -1439,7 +1389,6 @@ int32_t AM_FASTCALL RecType2_Update(uint32_t arg_1, struct PoolNode *arg_2, void
 /* 0x44d7c0 */
 uint32_t LoadObjects_Flam(void)
 {
-    AM_TRACE(0x44d7c0);
     int32_t i;
     int32_t j;
     uint32_t rows;
@@ -1473,7 +1422,6 @@ uint32_t LoadObjects_Flam(void)
 /* 0x44d880 */
 uint32_t ImageGrid4be3a8_ReleaseAllAndFree(void)
 {
-    AM_TRACE(0x44d880);
     if (g_flamImageGrid != 0) {
         uint32_t i = 0;
         if ((int32_t)g_4be3a0 > 0) {
@@ -1498,7 +1446,6 @@ uint32_t ImageGrid4be3a8_ReleaseAllAndFree(void)
 /* 0x44d8f0 */
 uint32_t AM_FASTCALL RecArray698d70_AddType3Rec(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4)
 {
-    AM_TRACE(0x44d8f0);
     struct PoolNode *rec = ((struct NodePool *)((struct NodePool *)a_698d70))->LinkedRecArray_AppendRecord();
     uint32_t *durations = (uint32_t *)a_4be3b0;
     struct ObjE4Image **images = (struct ObjE4Image **)(uintptr_t)g_flamImageGrid;
@@ -1529,7 +1476,6 @@ uint32_t AM_FASTCALL RecArray698d70_AddType3Rec(uint32_t arg_1, uint32_t arg_2, 
 /* 0x44d980 */
 int32_t AM_FASTCALL RecType3_Update(uint32_t arg_1, struct Obj4490d0 *arg_2, void *arg_3)
 {
-    AM_TRACE(0x44d980);
     (void)arg_1;
 
     if ((uint32_t)arg_2->field_0x00c != 0) {
@@ -1546,8 +1492,6 @@ void Scar_Init(void)
 {
     struct Image **scar_images;
     int32_t i;
-
-    AM_TRACE(0x44d9c0);
 
     if (g_4bcd04 == 0) {
         ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b28e0))->DriveManager_ChdirDotThenPath();
@@ -1568,7 +1512,6 @@ void Scar_Init(void)
 /* 0x44da20 */
 uint32_t Array6975f4_ReleaseImagePtrsAndFree(void)
 {
-    AM_TRACE(0x44da20);
     if (g_scarImages != 0) {
         int i = 0;
         do {
@@ -1584,7 +1527,6 @@ uint32_t Array6975f4_ReleaseImagePtrsAndFree(void)
 /* 0x44da60 */
 uint32_t AM_FASTCALL List6975f8_FillNodeFromTable6975f4_44da60(uint32_t x, uint32_t y, int32_t idx)
 {
-    AM_TRACE(0x44da60);
     struct IndexLinkNode *rec = List6975f8_AppendNode();
     struct ObjE4 *obj = (struct ObjE4 *)rec->obj_e4_ptr;
     obj->flags_linked_0x2 = 0x80000001u;
@@ -1605,8 +1547,6 @@ void LoadStrpFragFlagObjects(void)
     struct Image **flag_images;
     int32_t i;
     int32_t j;
-
-    AM_TRACE(0x44dab0);
 
     g_6975ec_images = (struct Image **)(uintptr_t)lib_malloc(2U * sizeof(struct Image *));
     if (g_4bcd04 == 0) {
@@ -1647,7 +1587,6 @@ void LoadStrpFragFlagObjects(void)
 /* 0x44dbe0 */
 uint32_t ImageTables6975ec_ReleaseAndFreeAll(void)
 {
-    AM_TRACE(0x44dbe0);
     if (g_6975ec != 0) {
         uint32_t esi = 0;
         do {
@@ -1694,8 +1633,6 @@ void Smoke_Init(void)
     struct ObjE4Image **smoke_images;
     int32_t i;
 
-    AM_TRACE(0x44dcc0);
-
     if (g_4bcd04 == 0) {
         ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b28e0))->DriveManager_ChdirDotThenPath();
     }
@@ -1716,7 +1653,6 @@ void Smoke_Init(void)
 /* 0x44dd30 */
 uint32_t ImagePtrArray6975e8_ReleaseAllAndFree(void)
 {
-    AM_TRACE(0x44dd30);
     if (g_smokeImages != 0) {
         int i = 0;
         do {
@@ -1738,8 +1674,6 @@ void LoadObjects_Misc_fire(void)
     uint32_t remainder;
     uint32_t row;
     uint32_t column;
-
-    AM_TRACE(0x44dd70);
 
     if (g_4bcd04 == 0) {
         char local_buf[20];
@@ -1779,7 +1713,6 @@ void LoadObjects_Misc_fire(void)
 /* 0x44de50 */
 uint32_t ImageGrid4be518_ReleaseAllAndFree_44de50(void)
 {
-    AM_TRACE(0x44de50);
     uint32_t base_ptr = g_fireImageGrid;
     if (base_ptr == 0) {
         return 0;
@@ -1818,8 +1751,6 @@ void AM_FASTCALL RecArray698d70_AddType4Rec(void *arg_1, uint32_t arg_2)
     struct ObjE4 *sprite;
     const struct Point44dec0 *point = (const struct Point44dec0 *)arg_1;
 
-    AM_TRACE(0x44dec0);
-
     if (Rect_ContainsPoint16(a_4e3024, arg_1) == 0) {
         return;
     }
@@ -1848,7 +1779,6 @@ void AM_FASTCALL RecArray698d70_AddType4Rec(void *arg_1, uint32_t arg_2)
 /* 0x44df50 */
 int32_t AM_FASTCALL RecType4_Update(uint32_t index, struct PoolNode *effect, struct NodePool *owner)
 {
-    AM_TRACE(0x44df50);
     (void)index;
 
     struct ObjE4 *sprite = effect->sprite;
@@ -1895,8 +1825,6 @@ uint32_t AM_FASTCALL RecArray699248_AddType5Rec(void *arg_1, uint32_t arg_2)
     struct ObjE4 *sprite;
     const struct Point44e020 *point = (const struct Point44e020 *)arg_1;
 
-    AM_TRACE(0x44e020);
-
     if (Rect_ContainsPoint16((void *)&g_4e3024, arg_1) == 0)
         return 0;
 
@@ -1934,8 +1862,6 @@ int32_t AM_FASTCALL RecType5_Update(uint32_t arg_1, struct PoolNode *rec, void *
     struct ObjE4 *sprite;
     (void)arg_1;
 
-    AM_TRACE(0x44e0a0);
-
     sprite = rec->sprite;
     if (rec->elapsed_ms > rec->expiry_threshold) {
         return LinkedRecArray_RemoveRecord((struct NodePool *)(pool), rec);
@@ -1970,7 +1896,6 @@ uint32_t AM_FASTCALL Rect_AppendRecord6IfContainsPoint_44e130(void *point, int32
     struct PoolNode *record;
     struct ObjE4 *sprite;
 
-    AM_TRACE(0x44e130);
     if (Rect_ContainsPoint16(&g_4e3024, point) == 0) {
         return 0;
     }
@@ -2004,7 +1929,6 @@ int32_t AM_FASTCALL RecType6_Update(uint32_t arg_1, struct PoolNode *arg_2, void
     uint32_t frame_index;
     struct ObjE4 *sprite;
 
-    AM_TRACE(0x44e1c0);
     (void)arg_1;
     sprite = arg_2->sprite;
 
@@ -2053,7 +1977,6 @@ uint32_t AM_FASTCALL Point_AppendRecordIfInRect_44e2c0(void *arg_1, uint32_t arg
     struct PoolNode *record;
     struct ObjE4 *sprite;
 
-    AM_TRACE(0x44e2c0);
     if (Rect_ContainsPoint16((void *)&g_4e3024, arg_1) == 0)
         return 0;
 
@@ -2083,7 +2006,6 @@ uint32_t AM_FASTCALL Point_AppendRecordIfInRect_44e2c0(void *arg_1, uint32_t arg
 /* 0x44e370 */
 int32_t AM_FASTCALL PoolNode_UpdateTimed_44e370(uint32_t index, struct PoolNode *effect, struct NodePool *owner)
 {
-    AM_TRACE(0x44e370);
     (void)index;
 
     struct ObjE4 *sprite = effect->sprite;
@@ -2128,7 +2050,6 @@ int32_t AM_FASTCALL PoolNode_UpdateTimed_44e370(uint32_t index, struct PoolNode 
 /* 0x44e4a0 */
 uint32_t LoadObjects_Misc_para(void)
 {
-    AM_TRACE(0x44e4a0);
     char local_buf[20];
 
     if (g_69925c == 0) {
@@ -2155,7 +2076,6 @@ uint32_t LoadObjects_Misc_para(void)
 /* 0x44e550 */
 uint32_t ImagePtrArray4be4fc_ReleaseAllAndFree(void)
 {
-    AM_TRACE(0x44e550);
     if (g_4be4fc != 0) {
         uint32_t esi = 0;
         if ((int32_t)g_4be4f8 > 0) {
@@ -2174,7 +2094,6 @@ uint32_t ImagePtrArray4be4fc_ReleaseAllAndFree(void)
 /* 0x44e5b0 */
 uint32_t Army_DrawSlotIconsAndNumbers(void)
 {
-    AM_TRACE(0x44e5b0);
 
     int32_t i;
 
@@ -2248,7 +2167,6 @@ uint32_t Army_DrawSlotIconsAndNumbers(void)
 /* 0x44e890 */
 uint32_t LoadObjects_CallLoaderSequence(void)
 {
-    AM_TRACE(0x44e890);
     LoadObjects_BmpRowTable();
     ImageLists4be1a8_LoadAllBmps();
     Objects_LoadBmpFrameTables();
@@ -2263,7 +2181,6 @@ uint32_t LoadObjects_CallLoaderSequence(void)
 /* 0x44e8c0 */
 uint32_t ImageStores_ReleaseAndFreeAll(void)
 {
-    AM_TRACE(0x44e8c0);
     if (g_69925c != 0) {
         ImagePtrArray4be4fc_ReleaseAllAndFree();
     }
@@ -2283,7 +2200,6 @@ void NodePool::RecArray_UpdateAllByType(void)
     struct NodePool * arg_1 = this;
     int32_t idx;
 
-    AM_TRACE(0x44e900);
     idx = (int32_t)arg_1->pool_array[0].next_index;
     while (idx > 0) {
         struct PoolNode *entry = &arg_1->pool_array[idx];
@@ -2323,7 +2239,6 @@ void NodePool::RecArray_UpdateAllByType(void)
 /* 0x44e9b0 */
 uint32_t Objects_InitSlotTablesAndTwoLists(void)
 {
-    AM_TRACE(0x44e9b0);
     Table697608_AllocAndInitEntries();
     InitObjectSlots();
     ObjSlotList_InitAllocEntries(a_699248, 0xc8, 0x28, 0x20, 0x20, 0x1);
@@ -2334,7 +2249,6 @@ uint32_t Objects_InitSlotTablesAndTwoLists(void)
 /* 0x44e9f0 */
 void RecArrays_FreeAllLists(void)
 {
-    AM_TRACE(0x44e9f0);
     Array6a99c0_FreeAllElements();
     ((struct NodePool *)(a_698d70))->LinkedRecArray_FreeAll();
     ((struct NodePool *)(a_699248))->LinkedRecArray_FreeAll();
@@ -2345,7 +2259,6 @@ void RecArrays_FreeAllLists(void)
 /* 0x44ea20 */
 uint32_t RecArrays_UpdateBothAndFreeArray6a99c0Unflagged(void)
 {
-    AM_TRACE(0x44ea20);
     ((struct NodePool *)((int32_t)a_699248))->RecArray_UpdateAllByType();
     ((struct NodePool *)((int32_t)a_698d70))->RecArray_UpdateAllByType();
     return Array6a99c0_FreeUnflaggedEntries();
@@ -2354,7 +2267,6 @@ uint32_t RecArrays_UpdateBothAndFreeArray6a99c0Unflagged(void)
 /* 0x44ea40 */
 int32_t RecArray699258_CountType7Records(void)
 {
-    AM_TRACE(0x44ea40);
     int32_t *base = (int32_t *)g_699258;
     int32_t count = 0;
     int32_t ecx = base[0x30 / 4];

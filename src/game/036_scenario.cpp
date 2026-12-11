@@ -5,13 +5,11 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/036_scenario.h"
 
 struct ScenarioInput4210f0 {
     int8_t count;
@@ -22,7 +20,6 @@ struct ScenarioInput4210f0 {
 /* 0x4210f0 */
 int32_t AM_FASTCALL Scenario_Parse(char *input_arg, uint32_t cursor_arg)
 {
-    AM_TRACE(0x4210f0);
     struct ScenarioInput4210f0 *input = (struct ScenarioInput4210f0 *)input_arg;
     int32_t count = input->count;
     struct ScenarioGroup *records;
@@ -77,7 +74,6 @@ int32_t AM_FASTCALL Scenario_Parse(char *input_arg, uint32_t cursor_arg)
 /* 0x421200 */
 int32_t AM_FASTCALL Scenario_ParseByteListsAndRecords_421200(struct ScenarioGroupArmy *out, const uint8_t *data)
 {
-    AM_TRACE(0x421200);
     uint32_t used = 8;
     uint8_t *out_bytes = (uint8_t *)out;
     int32_t n1, n2, n3, count, i;
@@ -167,7 +163,6 @@ int32_t AM_FASTCALL Scenario_ParseByteListsAndRecords_421200(struct ScenarioGrou
 /* 0x4213c0 */
 uint32_t Obj4fdfac_FreeAll(void)
 {
-    AM_TRACE(0x4213c0);
 
     struct ScenarioGroup *records = g_4fdfac;
     uint16_t count = g_paraItemCount;
@@ -193,7 +188,6 @@ uint32_t Obj4fdfac_FreeAll(void)
 uint32_t ObjUntyped::Slot6dw_FreeBufferAndClear(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x421420);
     struct NetConnection * obj;
     obj = (struct NetConnection *)arg_1;
     uint32_t field_0x014;

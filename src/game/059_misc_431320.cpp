@@ -1,18 +1,15 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
-
-#include "hybrid/059_misc_431320.h"
 
 /* 0x431320 */
 void AM_FASTCALL Obj_TurnAngleBySideTest_431320(struct Obj4490d0 *self, struct Obj4490d0 *other, int32_t flag)
 {
-    AM_TRACE(0x431320);
 
     if (flag != 0) {
         self->action = 0x13;
@@ -58,7 +55,6 @@ void AM_FASTCALL Obj_TurnAngleBySideTest_431320(struct Obj4490d0 *self, struct O
 uint32_t Obj4490d0::Obj4490d0_ArmyUnit_431400(void)
 {
     struct Obj4490d0 * self = this;
-    AM_TRACE(0x431400);
 
     int32_t state = self->action;
     if (state >= 15 && (state <= 17 || state == 20)) {
@@ -158,7 +154,6 @@ uint32_t Obj4490d0::Obj4490d0_ArmyUnit_431400(void)
 uint32_t Obj4490d0::Obj4490d0_ForEachNearVehicle_431420(void)
 {
     struct Obj4490d0 * self = this;
-    AM_TRACE(0x431420);
 
     int32_t army_index = 0;
     int32_t self_height = g_4e355c_cells[self->field_0x00c] >> 4;

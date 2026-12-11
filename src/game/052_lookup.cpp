@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/052_lookup.h"
 
 /* 0x427ab0 */
 uint32_t AM_FASTCALL ObjId_Pack(int32_t a0, int32_t a1, int32_t a2, int32_t a3)
 {
-    AM_TRACE(0x427ab0);
 
     uint32_t result;
 
@@ -30,7 +27,6 @@ uint32_t AM_FASTCALL ObjId_Pack(int32_t a0, int32_t a1, int32_t a2, int32_t a3)
 /* 0x427af0 */
 uint32_t AM_FASTCALL PackedId_Unpack4Fields_427af0(uint32_t id, uint32_t *out_26, uint32_t *out_22, uint32_t *out_16, uint32_t *out_0)
 {
-    AM_TRACE(0x427af0);
     *out_26 = (((int32_t)id >> 26) & 7) - 1;
     *out_22 = (((int32_t)id >> 22) & 0xf) - 1;
     *out_16 = (((int32_t)id >> 16) & 0x3f) - 1;
@@ -42,7 +38,6 @@ uint32_t AM_FASTCALL PackedId_Unpack4Fields_427af0(uint32_t id, uint32_t *out_26
 int32_t ObjUntyped::fn_427b30(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x427b30);
     return (arg_1 >> 0x16 & 0xfU) - 1;
 }
 
@@ -50,7 +45,6 @@ int32_t ObjUntyped::fn_427b30(void)
 uint32_t ObjUntyped::Obj_GetField0cOfPtr10_OrZero_427b40(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x427b40);
     return ((struct ObjUntyped *)(*(int32_t **)(arg_1 + 0x2c)))->Obj_GetField0cOfPtr10_OrZero();
 }
 
@@ -58,7 +52,6 @@ uint32_t ObjUntyped::Obj_GetField0cOfPtr10_OrZero_427b40(void)
 uint32_t ObjUntyped::Obj_Kind2SlotsMaxOrTable50504eShort_427b50(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x427b50);
     int32_t v0 = *(int32_t *)arg_1;
     int32_t v1 = v0 >> 0x16;
     int32_t v2 = v1 & 0xf;
@@ -78,7 +71,6 @@ uint32_t ObjUntyped::Obj_Kind2SlotsMaxOrTable50504eShort_427b50(void)
 void * ObjUntyped::ObjId_Lookup(void)
 {
     int32_t id = (int32_t)this;
-    AM_TRACE(0x427b80);
     int army = (int)OBJID_ARMY_PLUS1(id) - 1;
     if (army != -1 && g_armies[army].active == 0)
         return 0;
@@ -96,7 +88,6 @@ void * ObjUntyped::ObjId_Lookup(void)
 /* 0x427c20 */
 int32_t AM_FASTCALL ObjId_LookupMemberAddr(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x427c20);
     int32_t esi;
     int32_t edi;
     edi = arg_2;
@@ -121,7 +112,6 @@ loc_427c3b:
 /* 0x427c40 */
 int32_t AM_FASTCALL fn_427c40(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x427c40);
 
     struct Obj4490d0 *obj = (struct Obj4490d0 *)((struct ObjUntyped *)((int32_t)arg_1))->ObjId_Lookup();
     if (obj == NULL) {
@@ -139,7 +129,6 @@ int32_t AM_FASTCALL fn_427c40(uint32_t arg_1, int32_t arg_2)
 /* 0x427c70 */
 int32_t AM_FASTCALL ObjId_ApproxDistanceDifference(uint32_t arg_1, uint32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x427c70);
 
     int32_t first_a = ObjId_LookupMemberAddr(arg_1, 0);
     int32_t first_b = ObjId_LookupMemberAddr(arg_2, 0);
@@ -158,7 +147,6 @@ int32_t AM_FASTCALL ObjId_ApproxDistanceDifference(uint32_t arg_1, uint32_t arg_
 /* 0x427ce0 */
 uint32_t fn_427ce0(void)
 {
-    AM_TRACE(0x427ce0);
     return 0;
 }
 
@@ -166,7 +154,6 @@ uint32_t fn_427ce0(void)
 int32_t ObjUntyped::fn_427cf0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x427cf0);
     int32_t index = (int32_t)arg_1;
     index >>= 0x1a;
     index &= 0x7;
@@ -180,7 +167,6 @@ int32_t ObjUntyped::fn_427cf0(void)
 int32_t ObjUntyped::ArmyOfId_GetField0Plus1_427d10(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x427d10);
     int32_t index = (int32_t)arg_1;
     index >>= 0x1a;
     index &= 0x7;
@@ -193,7 +179,6 @@ int32_t ObjUntyped::ArmyOfId_GetField0Plus1_427d10(void)
 int32_t ObjE4::fn_427d20(void)
 {
     struct ObjE4 * self_ = this;
-    AM_TRACE(0x427d20);
     return self_->field_0x0ba;
 }
 
@@ -201,6 +186,5 @@ int32_t ObjE4::fn_427d20(void)
 int32_t ObjUntyped::Obj416430_GetRequestedSpeed_427d30(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x427d30);
     return (int16_t)(*(struct GameWnd *)arg_1).field_0x0b8;
 }

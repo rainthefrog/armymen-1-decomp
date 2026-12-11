@@ -1,14 +1,13 @@
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 
 /* 0x423190 */
 int32_t ObjUntyped::Table4fe4c0_FindIndexById(void)
 {
     uint32_t key = (uint32_t)this;
-    AM_TRACE(0x423190);
     for (int32_t i = 0; i < (int32_t)g_campaignCount; i++)
         if (g_4fe4c0_table[i]->record_id == key)
             return i;
@@ -18,7 +17,6 @@ int32_t ObjUntyped::Table4fe4c0_FindIndexById(void)
 /* 0x4231d0 */
 int32_t AM_FASTCALL Rec4fe4c0_FindSubIndexByWord(const struct AiDefaultRecord *rec, uint32_t key)
 {
-    AM_TRACE(0x4231d0);
     if (rec == NULL)
         return -1;
     for (int32_t i = 0; i < 4; i++)
@@ -30,7 +28,6 @@ int32_t AM_FASTCALL Rec4fe4c0_FindSubIndexByWord(const struct AiDefaultRecord *r
 /* 0x423210 */
 int32_t AM_FASTCALL Rec4fe4c0Sub_FindIndexByKey(const struct AiDefaultSubRecord *sub, uint32_t key)
 {
-    AM_TRACE(0x423210);
     for (int32_t i = 0; i < 4; i++)
         if (sub->leaf_entries[i].key == key)
             return i;
@@ -40,7 +37,6 @@ int32_t AM_FASTCALL Rec4fe4c0Sub_FindIndexByKey(const struct AiDefaultSubRecord 
 /* 0x4230e0 */
 struct AiDefaultLeafRecord * AM_FASTCALL fn_4230e0(struct AiDefaultSubRecord *sub, uint32_t key)
 {
-    AM_TRACE(0x4230e0);
     for (int32_t i = 0; i < sub->leaf_index_upper_bound; i++)
         if (sub->leaf_entries[i].key == key)
             return &sub->leaf_entries[i];
@@ -51,7 +47,6 @@ struct AiDefaultLeafRecord * AM_FASTCALL fn_4230e0(struct AiDefaultSubRecord *su
 void ObjUntyped::Audio_StartOrStopSoundOfTable4fe4c0Entry(void)
 {
     int32_t flag = (int32_t)this;
-    AM_TRACE(0x4249e0);
     int32_t v;
     if (g_game->net_role == 0) {
         int32_t i = ((struct ObjUntyped *)((uint32_t)g_game->record_id))->Table4fe4c0_FindIndexById();

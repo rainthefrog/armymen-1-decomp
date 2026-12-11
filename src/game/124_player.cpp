@@ -1,19 +1,16 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
-
-#include "hybrid/124_player.h"
 
 /* 0x463a20 */
 uint32_t ObjUntyped::Obj6a5944_CreateWithPlayerStats_463a20(void)
 {
     struct Obj6a5944 ** out_screen = (struct Obj6a5944 **)this;
-    AM_TRACE(0x463a20);
 
     ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
 
@@ -40,7 +37,6 @@ uint32_t ObjUntyped::Obj6a5944_CreateWithPlayerStats_463a20(void)
 /* 0x463aa0 */
 uint32_t AM_FASTCALL Obj6a5050_CancelNameEntry(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x463aa0);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(uintptr_t)arg_1;
     struct Obj6a5050 *entry = obj->field_0x334;
 
@@ -86,7 +82,6 @@ uint32_t AM_FASTCALL Obj6a5050_CancelNameEntry(int32_t arg_1, uint32_t arg_2)
 uint32_t ObjUntyped::Player_StoreNameRowAndUpdateStats(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x463b90);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(uintptr_t)arg_1;
 
     if (obj->field_0x334 == NULL) {

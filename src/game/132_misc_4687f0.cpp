@@ -2,20 +2,17 @@
 #include <math.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "imports.h"
 #include "input.h"
 
-#include "hybrid/132_misc_4687f0.h"
-
 /* 0x4687f0 */
 uint32_t AM_FASTCALL Obj6a5944_CallOn45dfb0ForEachChild(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4687f0);
     struct Obj6a5944 *ctx = g_lobby;
     if (ctx != NULL) {
         int32_t count = ctx->count;
@@ -33,7 +30,6 @@ uint32_t AM_FASTCALL Obj6a5944_CallOn45dfb0ForEachChild(uint32_t arg_1, uint32_t
 /* 0x468830 */
 uint32_t Obj6a5944_StoreFirstNonzeroChildFlag(void)
 {
-    AM_TRACE(0x468830);
     struct Obj6a5944 *ctx = g_lobby;
     uint32_t result = 0;
 

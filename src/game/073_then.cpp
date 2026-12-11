@@ -1,18 +1,15 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
-
-#include "hybrid/073_then.h"
 
 /* 0x4396e0 */
 uint32_t AM_FASTCALL Obj_CallObjE4SetFieldA0ThenStoreField0C_4396e0(uint32_t value, struct ArmyItem *item)
 {
-    AM_TRACE(0x4396e0);
     struct ObjE4 *obj = (struct ObjE4 *)(uintptr_t)item->obj_e4_ptr;
     ObjE4_SetFieldA0_4146c0(obj, (int32_t)value);
     item->field_0x00c = value;
@@ -29,7 +26,6 @@ uint32_t AM_FASTCALL Obj_RateLimitedTargetCheck_439700(struct Trooper *obj, stru
     int32_t army_index;
     int32_t type;
 
-    AM_TRACE(0x439700);
     if (target->field_0x294 == (int32_t)(intptr_t)obj)
         return UINT32_MAX;
     if (obj->field_0x068_low != 25)
@@ -80,7 +76,6 @@ void ActionState::Obj_CollectHitsAndVisitSurroundingCells_439800(void)
     int32_t rejected;
     int32_t target_index;
 
-    AM_TRACE(0x439800);
     image = self->sprite;
     target = image->field_0x00c_army;
     if ((((int32_t)target->field_0x000 >> 0x16) & 0xf) != 6)
@@ -119,7 +114,6 @@ void ActionState::Obj_CollectHitsAndVisitSurroundingCells_439800(void)
 /* 0x4398d0 */
 void AM_FASTCALL Obj_ClearBit30OrCall439970After6000ms_4398d0(struct Obj4490d0 *self, const uint32_t *arg_2)
 {
-    AM_TRACE(0x4398d0);
 
     if (arg_2 != NULL) {
         int32_t idx = (int32_t)((*arg_2 >> 26) & 7u) - 1;
@@ -148,7 +142,6 @@ void AM_FASTCALL Obj_ClearBit30OrCall439970After6000ms_4398d0(struct Obj4490d0 *
 uint32_t NetConnection::Obj_Call446390ThenPlaySound8b_439970(void)
 {
     struct NetConnection * self = this;
-    AM_TRACE(0x439970);
     uint32_t edi;
     uint32_t edx_arg;
     int32_t ebx;
@@ -172,7 +165,6 @@ uint32_t NetConnection::Obj_Call446390ThenPlaySound8b_439970(void)
 uint32_t Obj4490d0::Obj_VisitSurroundingCells(void)
 {
     struct Obj4490d0 * obj = this;
-    AM_TRACE(0x4399d0);
     union {
         struct Obj4490d0 *obj;
         int16_t xy[2];
@@ -210,7 +202,6 @@ uint32_t Obj4490d0::Obj_VisitSurroundingCells(void)
 /* 0x439bb0 */
 uint32_t AM_FASTCALL Obj_ClearHit_439bb0(void *owner, uint32_t cell_index, uint32_t unused)
 {
-    AM_TRACE(0x439bb0);
     struct Obj4490d0 *self = (struct Obj4490d0 *)owner;
     struct Obj4490d0 *entry;
     uint32_t point;

@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/000_app.h"
 
 /* 0x401000 */
 uint32_t App_Initialize_401000(void)
 {
-    AM_TRACE(0x401000);
     App_CallConstructor_401010();
     return RegisterAtExit_401020();
 }
@@ -23,14 +20,12 @@ uint32_t App_Initialize_401000(void)
 /* 0x401010 */
 uint32_t App_CallConstructor_401010(void)
 {
-    AM_TRACE(0x401010);
     return ((struct App *)(a_4d8028))->App_Constructor();
 }
 
 /* 0x401020 */
 uint32_t RegisterAtExit_401020(void)
 {
-    AM_TRACE(0x401020);
     crt_atexit((void (__cdecl *)(void))(App_DestructorCall_401030));
     return 0;
 }
@@ -38,7 +33,6 @@ uint32_t RegisterAtExit_401020(void)
 /* 0x401030 */
 uint32_t App_DestructorCall_401030(void)
 {
-    AM_TRACE(0x401030);
     return ((struct App *)(a_4d8028))->App_Destructor();
 }
 
@@ -58,7 +52,6 @@ uint32_t App::App_InitInstance(void)
     uint32_t ok;
     MEMORYSTATUS mem;
 
-    AM_TRACE(0x401120);
     lib_CWinApp_Enable3dControlsStatic();
     g_appMutex = (uint32_t)(uintptr_t)imp_OpenMutexA(0x1f0001, FALSE, s_4ab1e0);
     if (g_appMutex != 0)
@@ -141,15 +134,10 @@ uint32_t App::App_InitInstance(void)
 uint32_t App::App_MessageLoop(void)
 {
     struct App * app = this;
-    AM_TRACE(0x4014e0);
     MSG msg;
     for (;;) {
         if (imp_PeekMessageA(&msg, NULL, 0, 0, PM_NOREMOVE)) {
-#ifdef _MSC_VER
             if ((app->*app->vtable->pump_message)() == 0)
-#else
-            if ((((struct App *)(app))->*(app->vtable->pump_message))() == 0)
-#endif
                 break;
         } else {
             Game_FrameTick();
@@ -159,14 +147,11 @@ uint32_t App::App_MessageLoop(void)
     return ((struct ObjUntyped *)((int32_t)(uintptr_t)app))->lib_CWinApp_Run();
 }
 
-#ifdef _MSC_VER
 typedef OPENFILENAMEA OPENFILENAME_NT4A;
-#endif
 
 /* 0x401530 */
 uint32_t Map_OpenFileDialog(void)
 {
-    AM_TRACE(0x401530);
 
     struct {
         OPENFILENAME_NT4A ofn;
@@ -210,7 +195,6 @@ uint32_t Map_OpenFileDialog(void)
 /* 0x401610 */
 uint32_t CpuInfo_Detect(void)
 {
-    AM_TRACE(0x401610);
     HMODULE module = imp_LoadLibraryA(s_4ab230);
     if (module == NULL)
         return (uint32_t)ShowError(s_4ab224, s_4ab230);
@@ -233,6 +217,5 @@ uint32_t CpuInfo_Detect(void)
 uint32_t ObjUntyped::Vtable4a1698_Destructor_4016f0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4016f0);
     return ((struct ObjUntyped *)(arg_1))->fn_48cf14();
 }

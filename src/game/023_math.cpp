@@ -5,49 +5,23 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "army.h"
 
-#include "hybrid/023_math.h"
-
-#if defined(_MSC_VER)
 #include <math.h>
 
 #define x87_asin asin
 #define x87_sin sin
 #define x87_cos cos
 #define __builtin_fabsl fabs
-#else
-#define X87_OP __attribute__((noinline, optimize("unsafe-math-optimizations", "no-math-errno")))
-
-/* 0x413e70 */
-static X87_OP long double x87_asin(long double x)
-{
-    if (!(x >= -1.0L && x <= 1.0L))
-        return 0.0L;
-    return __builtin_asinl(x);
-}
-
-static X87_OP long double x87_sin(long double x)
-{
-    return __builtin_sinl(x);
-}
-
-static X87_OP long double x87_cos(long double x)
-{
-    return __builtin_cosl(x);
-}
-
-#endif
 
 /* 0x413e70 */
 void Math_InitSinCosTables64(void)
 {
-    AM_TRACE(0x413e70);
     const int32_t points[9][2] = {
         {0, -512},    {-119, -498}, {-223, -461}, {-313, -406}, {-389, -334},
         {-445, -253}, {-483, -172}, {-504, -89},  {-512, 0},
@@ -122,7 +96,6 @@ void Math_InitSinCosTables64(void)
 int32_t ObjUntyped::Math_Mod256_414160(void)
 {
     int32_t v = (int32_t)this;
-    AM_TRACE(0x414160);
     if (v >= 0x100)
         v -= (int32_t)(((uint32_t)v >> 8) << 8);
     if (v < 0)
@@ -133,7 +106,6 @@ int32_t ObjUntyped::Math_Mod256_414160(void)
 /* 0x414190 */
 int32_t AM_FASTCALL Math_AddThenMaskMagnitude0xff(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x414190);
     int32_t sum = arg_1 + arg_2;
     int32_t sign = sum >> 31;
     int32_t result = (sum ^ sign) - sign;
@@ -145,7 +117,6 @@ int32_t AM_FASTCALL Math_AddThenMaskMagnitude0xff(int32_t arg_1, int32_t arg_2)
 /* 0x4141b0 */
 int32_t AM_FASTCALL Math_SubtractMod256(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4141b0);
     int32_t eax = arg_1 - arg_2 + 0x100;
     int32_t edx = eax >> 31;
     eax = (eax ^ edx) - edx;
@@ -157,7 +128,6 @@ int32_t AM_FASTCALL Math_SubtractMod256(int32_t arg_1, int32_t arg_2)
 /* 0x4141d0 */
 uint32_t SpriteCatalog_LoadInvisibleAxcOnce(void)
 {
-    AM_TRACE(0x4141d0);
     if (g_4eb2a0 == 0) {
         ((struct ObjUntyped *)((int32_t)s_4b28e0))->DriveManager_ChdirDotThenPath();
         g_4eb2a0 = LoadAxsFile((char *)(s_4b28d0), 0);
@@ -171,7 +141,6 @@ uint32_t SpriteCatalog_LoadInvisibleAxcOnce(void)
 /* 0x414210 */
 uint32_t Global4eb2a0_ReleaseAndClear(void)
 {
-    AM_TRACE(0x414210);
     if (g_4eb2a0 != 0) {
         ((struct CSpriteCatalog *)((void *)g_4eb2a0))->SpriteCatalog_Release();
     }
@@ -190,7 +159,6 @@ uint32_t Global4eb2a0_ReleaseAndClear(void)
 /* 0x414230 */
 uint32_t AM_FASTCALL Math_AngleBetweenShortPoints(const int16_t *from, const int16_t *to)
 {
-    AM_TRACE(0x414230);
     int32_t dx = to[0] - from[0];
     int32_t dy = to[1] - from[1];
     if (dx == 0 && dy == 0)
@@ -217,8 +185,6 @@ void ObjE4::ObjE4_4142d0(void)
     const struct ObjE4Image *img;
     uint16_t pivot_x, pivot_y;
 
-    AM_TRACE(0x4142d0);
-
     table = (const struct ObjE4SeqTable *)obj->seq_table;
     seq = table->sequence_entries->anim_seq;
     if (seq == NULL)
@@ -238,7 +204,6 @@ void ObjE4::ObjE4_4142d0(void)
 /* 0x414340 */
 void AM_FASTCALL ObjE4_Init_414340(struct ObjE4 *obj, int32_t x, int32_t y, int16_t *header, int32_t start, int32_t row, int32_t mode)
 {
-    AM_TRACE(0x414340);
     obj->target_dir_index = (int16_t)row;
     obj->dir_index = (int16_t)row;
     obj->seq_table = header;
@@ -255,7 +220,6 @@ void AM_FASTCALL ObjE4_Init_414340(struct ObjE4 *obj, int32_t x, int32_t y, int1
 /* 0x4143b0 */
 uint32_t AM_FASTCALL ObjE4_SetField80_4143b0(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4143b0);
     struct NetConnection *obj = (struct NetConnection *)arg_1;
     obj->field_0x080 = arg_2;
     return 0;
@@ -264,7 +228,6 @@ uint32_t AM_FASTCALL ObjE4_SetField80_4143b0(int32_t arg_1, uint32_t arg_2)
 /* 0x4143c0 */
 uint32_t AM_FASTCALL Obj_SetField98PlusThousand_4143c0(struct Obj4490d0 *obj, uint32_t tag)
 {
-    AM_TRACE(0x4143c0);
     uint16_t old = obj->field_0x098_low;
     obj->field_0x09e = old;
     obj->field_0x098_low = (uint16_t)(tag + 0x3e8);
@@ -274,7 +237,6 @@ uint32_t AM_FASTCALL Obj_SetField98PlusThousand_4143c0(struct Obj4490d0 *obj, ui
 /* 0x4143e0 */
 uint32_t AM_FASTCALL ObjE4_SetField18KeepPrevInField1A_4143e0(struct ObjE4 *arg_1, uint32_t arg_2, uint16_t arg_3)
 {
-    AM_TRACE(0x4143e0);
     uint16_t previous = (uint16_t)arg_1->height;
     arg_1->height = (int16_t)arg_2;
     arg_1->previous_height = (int16_t)previous;
@@ -285,7 +247,6 @@ uint32_t AM_FASTCALL ObjE4_SetField18KeepPrevInField1A_4143e0(struct ObjE4 *arg_
 /* 0x414400 */
 uint32_t AM_FASTCALL ObjE4_SetPointAndDir_414400(struct ObjE4 *obj, uint32_t x, uint16_t y, uint32_t facing)
 {
-    AM_TRACE(0x414400);
 
     int16_t cur;
     if (facing == 0xffffffffu) {
@@ -312,8 +273,6 @@ void AM_FASTCALL ObjE4_SelectEntryById_414440(struct ObjE4 *obj, uint16_t id)
     struct ObjE4Seq *seq;
     int16_t count, i;
     uint32_t slot;
-
-    AM_TRACE(0x414440);
 
     if (id == 0) {
         ObjE4_ClearBit0Chain_4147c0(obj, 1);
@@ -375,7 +334,6 @@ void AM_FASTCALL ObjE4_SelectEntryById_414440(struct ObjE4 *obj, uint16_t id)
 /* 0x414650 */
 uint32_t AM_FASTCALL fn_414650(struct ObjE4 *obj, int16_t arg_2, int16_t arg_3)
 {
-    AM_TRACE(0x414650);
     obj->x = (int16_t)((uint16_t)obj->x + (uint16_t)arg_2);
     obj->y = (int16_t)((uint16_t)obj->y + (uint16_t)arg_3);
     return (uint32_t)(uint16_t)arg_3;
@@ -386,7 +344,6 @@ uint32_t AM_FASTCALL Obj_SetReturnSeqQuotient_414660(struct ObjE4 *obj, int32_t 
 {
     int32_t len, slot;
 
-    AM_TRACE(0x414660);
     if (frame == -1) {
         obj->target_dir_index = obj->dir_index;
         return (uint16_t)obj->dir_index;
@@ -402,7 +359,6 @@ uint32_t AM_FASTCALL Obj_SetReturnSeqQuotient_414660(struct ObjE4 *obj, int32_t 
 /* 0x4146c0 */
 void AM_FASTCALL ObjE4_SetFieldA0_4146c0(void *p, int32_t v)
 {
-    AM_TRACE(0x4146c0);
     struct ObjE4 *obj = (struct ObjE4 *)(p);
     if (v == -1) {
         obj->target_dir_index = obj->dir_index;
@@ -415,7 +371,6 @@ void AM_FASTCALL ObjE4_SetFieldA0_4146c0(void *p, int32_t v)
 /* 0x4146f0 */
 void AM_FASTCALL ObjE4_ClearAndCreateObject_4146f0(int32_t ecx, int32_t edx, struct ObjE4 *obj, uint32_t arg)
 {
-    AM_TRACE(0x4146f0);
     memset(obj, 0, sizeof *obj);
     obj->callback_frame = -3;
     obj->sound_id = -1;
@@ -427,7 +382,6 @@ void AM_FASTCALL ObjE4_ClearAndCreateObject_4146f0(int32_t ecx, int32_t edx, str
 /* 0x414740 */
 uint32_t AM_FASTCALL ObjE4_LinkChildAndSetFlag2(struct ObjE4 *ecx, struct ObjE4 *edx)
 {
-    AM_TRACE(0x414740);
     edx->flags_linked_0x2 |= 2;
     ecx->next = edx;
     edx->field_0x0d8 = (int32_t)(uintptr_t)ecx;
@@ -443,7 +397,6 @@ uint32_t AM_FASTCALL ObjE4_LinkChildAndSetFlag2(struct ObjE4 *ecx, struct ObjE4 
 /* 0x414770 */
 void AM_FASTCALL ObjE4_SetFlag1Chain_414770(struct ObjE4 *obj, int32_t all)
 {
-    AM_TRACE(0x414770);
     for (;;) {
         if (obj->flags_linked_0x2 & OBJE4_FLAG_LAST) {
             obj->flags_linked_0x2 |= OBJE4_FLAG_1;
@@ -463,7 +416,6 @@ void AM_FASTCALL ObjE4_SetFlag1Chain_414770(struct ObjE4 *obj, int32_t all)
 /* 0x4147c0 */
 void AM_FASTCALL ObjE4_ClearBit0Chain_4147c0(struct ObjE4 *obj, int32_t all)
 {
-    AM_TRACE(0x4147c0);
     for (;;) {
         obj->flags_linked_0x2 &= ~OBJE4_FLAG_1;
         ObjE4_ForceRelinkGridCells_42d4e0(obj, 0);
@@ -477,7 +429,6 @@ void AM_FASTCALL ObjE4_ClearBit0Chain_4147c0(struct ObjE4 *obj, int32_t all)
 /* 0x414810 */
 void AM_FASTCALL ObjE4_SetField0C_414810(void *p, int32_t value)
 {
-    AM_TRACE(0x414810);
     struct ObjE4 *obj = (struct ObjE4 *)(p);
     obj->field_0x00c = value;
 }
@@ -485,7 +436,6 @@ void AM_FASTCALL ObjE4_SetField0C_414810(void *p, int32_t value)
 /* 0x414820 */
 uint32_t AM_FASTCALL fn_414820(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x414820);
     int *esi = (int *)arg_1;
     int edx = arg_2;
     int eax = 0;
@@ -498,7 +448,6 @@ uint32_t AM_FASTCALL fn_414820(int32_t arg_1, int32_t arg_2)
 /* 0x414830 */
 void AM_FASTCALL ObjE4_SetFrameCallback(struct ObjE4 *obj, AM_THISCALL void (*callback)(struct ObjE4 *), uint32_t a, uint32_t b)
 {
-    AM_TRACE(0x414830);
     *(void **)&obj->field_0x0d0 = (void *)callback;
     obj->callback_frame = (int16_t)a;
     obj->callback_sequence_id = (int16_t)b;
@@ -508,7 +457,6 @@ void AM_FASTCALL ObjE4_SetFrameCallback(struct ObjE4 *obj, AM_THISCALL void (*ca
 uint32_t ObjE4::ObjE4_ClearCC_D0_414860(void)
 {
     struct ObjE4 * obj = this;
-    AM_TRACE(0x414860);
     obj->field_0x0d0 = NULL;
     obj->callback_frame = 0;
     obj->callback_sequence_id = 0;
@@ -518,7 +466,6 @@ uint32_t ObjE4::ObjE4_ClearCC_D0_414860(void)
 /* 0x414880 */
 void AM_FASTCALL ObjE4_SetDirTarget_414880(struct ObjE4 *obj, int32_t a, int32_t b)
 {
-    AM_TRACE(0x414880);
     if (a != -1)
         obj->restart_sequence_id = (int16_t)a;
     if ((int16_t)b == -1) {
@@ -535,7 +482,6 @@ void AM_FASTCALL ObjE4_SetDirTarget_414880(struct ObjE4 *obj, int32_t a, int32_t
 /* 0x4148f0 */
 void AM_FASTCALL Obj_SetField9eUnlessMinus1_4148f0(struct ObjE4 *obj, int32_t v)
 {
-    AM_TRACE(0x4148f0);
     if (v != -1)
         obj->restart_sequence_id = (int16_t)v;
 }
@@ -543,7 +489,6 @@ void AM_FASTCALL Obj_SetField9eUnlessMinus1_4148f0(struct ObjE4 *obj, int32_t v)
 /* 0x414900 */
 void AM_FASTCALL ObjE4_SetField9E_414900(struct ObjE4 *obj, int32_t a, int32_t b)
 {
-    AM_TRACE(0x414900);
     if (a == -2)
         return;
     obj->restart_sequence_id = (a == -1) ? obj->sequence_id : (int16_t)a;
@@ -561,7 +506,6 @@ void AM_FASTCALL ObjE4_SetField9E_414900(struct ObjE4 *obj, int32_t a, int32_t b
 /* 0x414970 */
 uint32_t AM_FASTCALL fn_414970(int32_t arg_1, uint8_t arg_2, uint16_t arg_3)
 {
-    AM_TRACE(0x414970);
     struct Obj4490d0 *obj = (struct Obj4490d0 *)arg_1;
     obj->field_0x0dc_b0 = arg_2;
     obj->field_0x0a2 = arg_3;
@@ -571,7 +515,6 @@ uint32_t AM_FASTCALL fn_414970(int32_t arg_1, uint8_t arg_2, uint16_t arg_3)
 /* 0x414990 */
 void AM_FASTCALL ObjE4_SetFieldDC_414990(struct ObjE4 *obj, int32_t mode, int32_t value)
 {
-    AM_TRACE(0x414990);
     obj->mode = (uint8_t)mode;
     switch ((int16_t)mode) {
     case -128: obj->speed = (int16_t)value; break;
@@ -586,19 +529,15 @@ void AM_FASTCALL ObjE4_SetFieldDC_414990(struct ObjE4 *obj, int32_t mode, int32_
 /* 0x414ac0 */
 uint32_t fn_414ac0(void)
 {
-    AM_TRACE(0x414ac0);
     return 0;
 }
 
-#if defined(_MSC_VER)
 #include <math.h>
 #define __builtin_fabsf(value) fabs((double)(value))
-#endif
 
 /* 0x414ad0 */
 uint32_t AM_FASTCALL Obj_AdvancePositionByVelocity(struct ObjE4 *obj, int32_t use_stamp, int32_t turn)
 {
-    AM_TRACE(0x414ad0);
     uint32_t elapsed = g_game->frame_delta_ms;
     uint32_t result;
 
@@ -690,7 +629,6 @@ uint32_t AM_FASTCALL Obj_AdvancePositionByVelocity(struct ObjE4 *obj, int32_t us
 uint32_t ObjE4::ObjChain_PositionFromParentFrameOffset(void)
 {
     struct ObjE4 * obj = this;
-    AM_TRACE(0x414d20);
     do {
         uint32_t flags = obj->flags_linked_0x2;
         if ((flags & 1U) != 0) {
@@ -736,7 +674,6 @@ uint32_t AM_FASTCALL ObjE4_AdvanceFrame_414d90(struct ObjE4 *obj, int32_t sequen
     int16_t slot;
     uint32_t result = 0;
 
-    AM_TRACE(0x414d90);
     (void)unused;
     lookup_id = sequence_id;
     if (sequence_id == -1)
@@ -795,15 +732,12 @@ uint32_t AM_FASTCALL ObjE4_AdvanceFrame_414d90(struct ObjE4 *obj, int32_t sequen
     return result;
 }
 
-#ifdef _MSC_VER
 #include <float.h>
 #define __builtin_isfinite(value) _finite((double)(value))
-#endif
 
 /* 0x414f50 */
 uint32_t AM_FASTCALL Obj_ComputeProjectedPosition(struct ObjE4 *obj, uint32_t dir, int32_t speed)
 {
-    AM_TRACE(0x414f50);
     int16_t angle = (int16_t)(uint16_t)dir;
     if ((uint16_t)dir == 0xffffu)
         angle = obj->dir_index;
@@ -825,14 +759,9 @@ uint32_t AM_FASTCALL Obj_ComputeProjectedPosition(struct ObjE4 *obj, uint32_t di
     return (uint32_t)(uint16_t)x | ((uint32_t)(uint16_t)y << 16);
 }
 
-#ifdef _MSC_VER
-#undef __builtin_isfinite
-#endif
-
 /* 0x414ff0 */
 uint64_t AM_FASTCALL ObjE4_AccumulateDirDelta_414ff0(struct ObjE4 *obj, int32_t sequence_id, int32_t row, int32_t mode)
 {
-    AM_TRACE(0x414ff0);
 
     struct ObjE4 copy;
     uint32_t delta;
@@ -883,7 +812,6 @@ uint64_t AM_FASTCALL ObjE4_AccumulateDirDelta_414ff0(struct ObjE4 *obj, int32_t 
 uint32_t ObjE4::ObjChain_PlaceChildrenAtOwnFrameOffset(void)
 {
     struct ObjE4 * obj = this;
-    AM_TRACE(0x4151a0);
     int32_t idx = obj->frame_index;
     struct ObjE4Frame *frame = &obj->frame_array[idx];
     struct ObjE4 *child = obj->next;
@@ -905,7 +833,6 @@ uint32_t ObjE4::ObjChain_PlaceChildrenAtOwnFrameOffset(void)
 void ObjE4::ObjChain_AdvanceAnimFrames_415200(void)
 {
     struct ObjE4 * obj = this;
-    AM_TRACE(0x415200);
     do {
         uint32_t now = g_game->time_ms_a;
         uint32_t flags = obj->flags_linked_0x2;
@@ -978,7 +905,6 @@ uint32_t ObjE4::Obj413050_DrawLinkedChain(void)
     struct ObjE4 * node = this;
     struct ObjE4 *current = node;
 
-    AM_TRACE(0x415400);
     while (current != NULL) {
         if ((current->flags_linked_0x2 & 1u) != 0u) {
             struct Image *obj = (struct Image *)current->current_image;
@@ -1005,7 +931,6 @@ uint32_t ObjE4::Obj413050_DrawLinkedChain(void)
 /* 0x4154b0 */
 void AM_FASTCALL ObjE4_SetField8_4154b0(struct ObjE4 *obj, uint32_t value)
 {
-    AM_TRACE(0x4154b0);
     obj->field_0x008 = value;
 }
 
@@ -1013,7 +938,6 @@ void AM_FASTCALL ObjE4_SetField8_4154b0(struct ObjE4 *obj, uint32_t value)
 uint32_t ObjE4::Obj413050_DrawLinkedList_4154c0(void)
 {
     struct ObjE4 * obj = this;
-    AM_TRACE(0x4154c0);
     uint32_t result = obj->flags_linked_0x2;
     int32_t follow = (result & 0x80000000U) == 0;
 
@@ -1051,7 +975,6 @@ uint32_t ObjE4::Obj413050_DrawLinkedList_4154c0(void)
 uint32_t ObjUntyped::ObjE4_ClearBit0ChainThenReleaseEntryArray(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4155b0);
     struct ObjE4 *obj = (struct ObjE4 *)arg_1;
     ObjE4_ClearBit0Chain_4147c0(obj, 1);
     return ((struct ObjE4 *)(arg_1))->Obj_ReleaseEntryArrayAndFree_42d420();
@@ -1066,7 +989,6 @@ uint32_t ObjE4::ObjE4_ClampXYToRegionWithMargin32(void)
     int16_t bottom_bound;
     int32_t changed;
 
-    AM_TRACE(0x4155d0);
     right_bound = (int32_t)g_4e2fc0 - 0x20;
     bottom_bound = (int16_t)((uint16_t)g_4e2fc2 - 0x20U);
     img = obj->current_image;
@@ -1141,7 +1063,6 @@ done:
 /* 0x4156c0 */
 uint32_t AM_FASTCALL fn_4156c0(void *arg_1, void *arg_2)
 {
-    AM_TRACE(0x4156c0);
 
     struct Point16 *src = (struct Point16 *)arg_1;
     struct Point16 *dst = (struct Point16 *)arg_2;
@@ -1165,7 +1086,6 @@ int32_t AM_FASTCALL fn_4156f0(struct ObjE4 *obj, int32_t sequence_id, int16_t ro
     int32_t quotient;
     int32_t frame_index;
 
-    AM_TRACE(0x4156f0);
     if ((obj->flags_linked_0x2 & 1) == 0 || sequence_id == 0)
         return 0;
 

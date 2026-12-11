@@ -45,12 +45,10 @@ AM_FIELD_AT(struct JoystickState, btn_changed, 0x10);
 AM_FIELD_AT(struct JoystickState, btn_down, 0x18);
 AM_STATIC_ASSERT(sizeof(struct JoystickState) == 0x20, "JoystickState is 0x20 bytes");
 
-#if AM_HYBRID
-#define g_key_state       AM_AT(uint8_t *, 0x4b306c)
-#define g_key_state_prev  AM_AT(uint8_t *, 0x4b3070)
-#define g_controlInputBits          AM_AT(int, 0x6a547c)
-#define g_joystick_state  (&AM_AT(struct JoystickState, 0x4fe3c8))
-#define g_joy_bindings    ((struct KeyBinding *)0x4d08c0)
-#endif
+#define g_key_state       (*(uint8_t * *)am_addr_0x4b306c)
+#define g_key_state_prev  (*(uint8_t * *)am_addr_0x4b3070)
+#define g_controlInputBits          (*(int *)am_addr_0x6a547c)
+#define g_joystick_state  (&(*(struct JoystickState *)am_addr_0x4fe3c8))
+#define g_joy_bindings    ((struct KeyBinding *)am_addr_0x4d08c0)
 
 #endif

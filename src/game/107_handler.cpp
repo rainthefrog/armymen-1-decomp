@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/107_handler.h"
 
 /* 0x45bc00 */
 uint32_t Input_LoadControlConfig_45bc00(void)
 {
-    AM_TRACE(0x45bc00);
     uint32_t size = 12;
     char value[12];
     int32_t config;
@@ -58,7 +55,6 @@ uint32_t Input_LoadControlConfig_45bc00(void)
 /* 0x45bda0 */
 uint32_t Screen_ShutdownClearHandlersAndRelease(void)
 {
-    AM_TRACE(0x45bda0);
     ((struct ObjUntyped *)(0))->Obj6a5944_TailCallTableHandlerIfSet();
     ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(0);
     ((struct ObjUntyped *)(g_main_wnd))->CMainFrame_4089d0(0);
@@ -77,14 +73,12 @@ uint32_t Screen_ShutdownClearHandlersAndRelease(void)
 /* 0x45be00 */
 int TitleScreenState_Handler0c(void)
 {
-	AM_TRACE(0x45be00);
 	return 1;
 }
 
 /* 0x45be10 */
 uint32_t TitleScreenState_Frame(void)
 {
-    AM_TRACE(0x45be10);
     Obj6a5944_CallCallbackThenFn4206a0();
     return 0;
 }
@@ -92,7 +86,6 @@ uint32_t TitleScreenState_Frame(void)
 /* 0x45be20 */
 uint32_t Input_PollDevicesThenCallObj6a5944Callback(void)
 {
-    AM_TRACE(0x45be20);
     ((struct ObjUntyped *)(1))->Input_ReadMouse();
     Set_g_4fe46c_ToAddr_4d0c98_4203f0();
     Input_PollKeyboardAnyKey();
@@ -104,7 +97,6 @@ uint32_t Input_PollDevicesThenCallObj6a5944Callback(void)
 /* 0x45be40 */
 uint32_t AM_FASTCALL HandlerTable4c5ee8_KeyCallback_45be40(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x45be40);
     uint32_t eax;
     int32_t esi = arg_2;
     int32_t ebx = arg_1;
@@ -177,7 +169,6 @@ uint32_t AM_FASTCALL HandlerTable4c5ee8_KeyCallback_45be40(int32_t arg_1, int32_
 /* 0x45bff0 */
 uint32_t Cheat_ClearBuffer(void)
 {
-    AM_TRACE(0x45bff0);
     g_cheatBuffer = 0;
     g_6a4ddc = 0;
     g_6a4de0 = 0;
@@ -195,7 +186,6 @@ struct CheatEntry4c5f10 {
 /* 0x45c020 */
 uint32_t AM_FASTCALL Cheat_ProcessKey(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x45c020);
     if (arg_2 != 0 && fn_472b20((int)arg_1) != 0) {
         if (g_cheatEnabled == 0U || g_game->net_role == 0 || g_game->draw_unoccupied_slot_icons != 0) {
             char *cheat_buf = (char *)a_6a4dd8;
@@ -238,7 +228,6 @@ uint32_t AM_FASTCALL Cheat_ProcessKey(uint32_t arg_1, int32_t arg_2)
 /* 0x45c120 */
 uint32_t AM_STDCALL HandlerTable4c5f98_LButtonDown_45c120(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45c120);
     Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_441fe0(arg_1, arg_2);
     return 0;
 }
@@ -246,14 +235,12 @@ uint32_t AM_STDCALL HandlerTable4c5f98_LButtonDown_45c120(uint32_t arg_1, uint32
 /* 0x45c130 */
 uint32_t AM_STDCALL HandlerTable4c5f98_LButtonUp_Empty_45c130(uint32_t arg_1, uint32_t arg_2)
 {
-	AM_TRACE(0x45c130);
 	return 0;
 }
 
 /* 0x45c140 */
 uint32_t AM_FASTCALL HandlerTable4c5f98_KeyCallback_45c140(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x45c140);
     if (arg_2 != 0) {
         Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_441fe0(0, 0);
     }
@@ -263,7 +250,6 @@ uint32_t AM_FASTCALL HandlerTable4c5f98_KeyCallback_45c140(uint32_t arg_1, int32
 /* 0x45c160 */
 uint32_t AM_FASTCALL HandlerTable4c5f98_KeyCallbackToggle_45c160(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x45c160);
     uint32_t eax = 0;
     if (arg_2 != 0) {
         if (arg_1 == 0x47) {
@@ -289,28 +275,24 @@ uint32_t CMainFrame_ClearHandlerTable_45c190(void)
 /* 0x45c1a0 */
 uint32_t fn_45c1a0(void)
 {
-    AM_TRACE(0x45c1a0);
     return 0;
 }
 
 /* 0x45c1b0 */
 uint32_t fn_45c1b0(void)
 {
-    AM_TRACE(0x45c1b0);
     return 1;
 }
 
 /* 0x45c1c0 */
 uint32_t fn_45c1c0(void)
 {
-    AM_TRACE(0x45c1c0);
     return 0;
 }
 
 /* 0x45c1d0 */
 uint32_t fn_45c1d0(void)
 {
-    AM_TRACE(0x45c1d0);
     return 0;
 }
 
@@ -326,7 +308,6 @@ static const uint8_t k_vk_ignore_45c238[0x5c] = {
 /* 0x45c1e0 */
 uint32_t AM_FASTCALL Screen_OnVk_45c1e0(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x45c1e0);
 
     if (arg_2 == 0) {
         return 0;
@@ -347,7 +328,6 @@ uint32_t AM_FASTCALL Screen_OnVk_45c1e0(uint32_t arg_1, int32_t arg_2)
 /* 0x45c2a0 */
 uint32_t DDraw_FlipToGDISurfaceAndColorFillPrimary_45c2a0(void)
 {
-    AM_TRACE(0x45c2a0);
 
     ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(a_4c5ee8);
     ((struct ObjUntyped *)(g_main_wnd))->CMainFrame_4089d0(0);
@@ -360,7 +340,6 @@ uint32_t DDraw_FlipToGDISurfaceAndColorFillPrimary_45c2a0(void)
 /* 0x45c2e0 */
 uint32_t TestState_Leave(void)
 {
-    AM_TRACE(0x45c2e0);
     uint32_t result;
     result = ((struct ObjUntyped *)(1))->Obj6a5944_TailCallTableHandlerIfSet();
     ((struct ObjUntyped *)(g_main_wnd))->CMainFrame_4088c0();
@@ -370,7 +349,6 @@ uint32_t TestState_Leave(void)
 /* 0x45c300 */
 uint32_t TestState_Handler0c(void)
 {
-    AM_TRACE(0x45c300);
     return 1;
 }
 
@@ -379,14 +357,12 @@ typedef uint32_t (*am_u32_void_fn)(void);
 /* 0x45c310 */
 uint32_t GameStateTable4b3f78_Entry38_45c310(void)
 {
-    AM_TRACE(0x45c310);
     return ((am_u32_void_fn)Obj6a5944_CallCallbackThenFn4206a0)();
 }
 
 /* 0x45c320 */
 uint32_t TestState_Handler14(void)
 {
-    AM_TRACE(0x45c320);
     Obj6a5944_CallCallback_463870();
     return 0;
 }
@@ -395,7 +371,6 @@ uint32_t TestState_Handler14(void)
 uint32_t ObjUntyped::GameState_EnterState5(uint32_t arg_2, uint32_t arg_3)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x45c330);
     ((struct ObjUntyped *)(0xffffffff))->Obj6a5944_CallStateHandler();
     if (g_game->net_role == 0) {
         ((struct Game *)(g_game))->GameState_SetSubState(1);
@@ -413,14 +388,12 @@ uint32_t ObjUntyped::GameState_EnterState5(uint32_t arg_2, uint32_t arg_3)
 /* 0x45c380 */
 uint32_t fn_45c380(void)
 {
-    AM_TRACE(0x45c380);
     return 0;
 }
 
 /* 0x45c390 */
 uint32_t AM_FASTCALL ScreenStats_KeyCallback_45c390(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x45c390);
     uint32_t eax;
     eax = (uint32_t)g_lobby;
     uint32_t esi;
@@ -474,7 +447,6 @@ end:
 /* 0x45c3f0 */
 uint32_t AM_FASTCALL Image6a4df0_LoadAndBlt_45c3f0(char *name, int32_t rebuild_palette)
 {
-    AM_TRACE(0x45c3f0);
 
     if (*name != 0) {
         if (g_6a4de8 != 0) {
@@ -497,7 +469,6 @@ uint32_t AM_FASTCALL Image6a4df0_LoadAndBlt_45c3f0(char *name, int32_t rebuild_p
 uint32_t ObjUntyped::Image6a4df0_GetBoundsOrNull(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x45c450);
     uint32_t result = Image_GetBounds((const struct Image *)a_6a4df0,
                                 (struct Box16 *)(uintptr_t)arg_1);
     uint32_t mask = (uint32_t)(result == 0);
@@ -507,7 +478,6 @@ uint32_t ObjUntyped::Image6a4df0_GetBoundsOrNull(void)
 /* 0x45c470 */
 void Image6a4df0_ReleaseAndClearLoaded(void)
 {
-    AM_TRACE(0x45c470);
     ((struct Image *)((struct Image *)a_6a4df0))->Image_Release();
     g_6a4de8 = 0x0;
 }
@@ -515,7 +485,6 @@ void Image6a4df0_ReleaseAndClearLoaded(void)
 /* 0x45c490 */
 uint32_t AM_STDCALL Arr6a5058_SetStateOfObjAtPoint(uint16_t a1, uint16_t a2)
 {
-    AM_TRACE(0x45c490);
     uint16_t coords[2];
     coords[0] = a1;
     coords[1] = a2;
@@ -535,7 +504,6 @@ uint32_t AM_STDCALL Arr6a5058_SetStateOfObjAtPoint(uint16_t a1, uint16_t a2)
 /* 0x45c4e0 */
 uint32_t AM_STDCALL HandlerTable4c5ee8_LButtonUp_Empty_45c4e0(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45c4e0);
     return 0x8;
 }
 
@@ -543,7 +511,6 @@ uint32_t AM_STDCALL HandlerTable4c5ee8_LButtonUp_Empty_45c4e0(uint32_t arg_1, ui
 uint32_t ObjUntyped::HandlerTable4c5ee8_MouseMove_45c4f0(uint32_t arg_2, uint32_t arg_3)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x45c4f0);
     POINTS point;
     struct Obj6a5050 *obj;
     uint32_t result;
@@ -570,7 +537,6 @@ uint32_t ObjUntyped::HandlerTable4c5ee8_MouseMove_45c4f0(uint32_t arg_2, uint32_
 uint32_t ObjUntyped::IsResourceId(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x45c550);
     uint32_t result = 0;
     uint16_t high_word = (uint16_t)(arg_1 >> 16);
     uint16_t low_word = (uint16_t)arg_1;

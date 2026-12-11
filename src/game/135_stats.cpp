@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "mfc.h"
 
-#include "hybrid/135_stats.h"
-
 /* 0x46a5e0 */
 uint32_t InitPlayerStats(void)
 {
-    AM_TRACE(0x46a5e0);
 
     g_6a6458 = 0x54415453;
 
@@ -126,14 +123,12 @@ uint32_t InitPlayerStats(void)
 /* 0x46a6e0 */
 uint32_t Nop_46a6e0(void)
 {
-    AM_TRACE(0x46a6e0);
     return 0;
 }
 
 /* 0x46a6f0 */
 uint32_t Table4fe4c0_SelectIndicesFromObj4b3f70(void)
 {
-    AM_TRACE(0x46a6f0);
 
     struct Game *g = g_game;
     int32_t idx = ((struct ObjUntyped *)((uint32_t)g->record_id))->Table4fe4c0_FindIndexById();
@@ -163,7 +158,6 @@ uint32_t Table4fe4c0_SelectIndicesFromObj4b3f70(void)
 /* 0x46a7c0 */
 uint32_t g_6a6488_Get(void)
 {
-    AM_TRACE(0x46a7c0);
     return g_selectedPlayerIndex;
 }
 
@@ -171,7 +165,6 @@ uint32_t g_6a6488_Get(void)
 uint32_t ObjUntyped::g_6a6488_Set_46a7d0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x46a7d0);
     g_selectedPlayerIndex = arg_1;
     return 0;
 }
@@ -179,7 +172,6 @@ uint32_t ObjUntyped::g_6a6488_Set_46a7d0(void)
 /* 0x46a7e0 */
 uint32_t AM_FASTCALL UpdatePlayerStats(int32_t row, uint32_t flags, int32_t save)
 {
-    AM_TRACE(0x46a7e0);
     uint32_t result = flags & 1;
 
     if (save != 0) {
@@ -229,7 +221,6 @@ uint32_t AM_FASTCALL SavePlayerStats(int32_t player, uint32_t value)
     uint32_t header_magic;
     uint32_t file;
 
-    AM_TRACE(0x46a970);
     game = g_game;
     header_value = (uint16_t)value;
     header_magic = 0x54415453U;
@@ -258,7 +249,6 @@ uint32_t AM_FASTCALL SavePlayerStats(int32_t player, uint32_t value)
 /* 0x46aa50 */
 uint32_t AM_FASTCALL SaveAsf(int32_t row, uint32_t dx, uint32_t a, uint32_t b)
 {
-    AM_TRACE(0x46aa50);
     char name[32];
     lib_sprintf(name, s_4d3b70, g_playerNames[row]);
     return Stats_Save((uint32_t)name, (uint16_t)dx, (int16_t)a, (int32_t)b);
@@ -267,7 +257,6 @@ uint32_t AM_FASTCALL SaveAsf(int32_t row, uint32_t dx, uint32_t a, uint32_t b)
 /* 0x46aaa0 */
 uint32_t Stats_Load(void)
 {
-    AM_TRACE(0x46aaa0);
     struct StatsFileEntry entries[256];
     char name[32];
     uint32_t left;
@@ -330,7 +319,6 @@ uint32_t Stats_Load(void)
 /* 0x46acd0 */
 uint32_t AM_FASTCALL Stats_Save(uint32_t filename, uint32_t key, int16_t leaf_key, int32_t bump)
 {
-    AM_TRACE(0x46acd0);
     struct WordKeyByteEntry entries[256];
     uint32_t tag;
     uint32_t length;
@@ -430,7 +418,6 @@ uint32_t AM_FASTCALL Stats_Save(uint32_t filename, uint32_t key, int16_t leaf_ke
 /* 0x46afe0 */
 uint32_t Block6a6490_CopyFrom6a64c0(void)
 {
-    AM_TRACE(0x46afe0);
     uint32_t *esi = (uint32_t *)a_6a64c0;
     uint32_t *edi = (uint32_t *)a_6a6490;
     int ecx = 10;
@@ -451,7 +438,6 @@ uint32_t AM_FASTCALL Stats_LookupFlagsAndSelectRecord(struct AiDefaultRecord *se
     int32_t loc_0 = 0;
     uint32_t result;
 
-    AM_TRACE(0x46b000);
     result = Table_FindByteByWordKey(((uint32_t)count & 0xffff0000u) |
                        (uint32_t)self->record_id,
                        table, count, &loc_0);
@@ -472,7 +458,6 @@ struct Obj46b040 {
 /* 0x46b040 */
 void AM_FASTCALL Stats_LookupFlagsAndSelectSubRecord(struct Obj46b040 *self, void *table, int32_t count)
 {
-  AM_TRACE(0x46b040);
   uint32_t val = 0;
 
   if (Table_FindByteByWordKey(((uint32_t)count & 0xFFFF0000U) | (uint32_t)self->field_0x04,
@@ -494,7 +479,6 @@ struct Obj46b080 {
 /* 0x46b080 */
 uint32_t AM_FASTCALL StatsEntry_LoadDwordFromByteTable(struct Obj46b080 *obj, void *table, int32_t count)
 {
-    AM_TRACE(0x46b080);
     int32_t val = 0;
     uint32_t key = ((uint32_t)count & 0xffff0000u) | (uint32_t)obj->field_0x08;
     uint32_t res = Table_FindByteByWordKey(key, (const struct Entry46b0e0 *)(table), count, &val);
@@ -510,7 +494,6 @@ uint32_t AM_FASTCALL StatsEntry_LoadByteFromByteTable(struct AiDefaultLeafRecord
     uint8_t local_m3;
     uint32_t result;
 
-    AM_TRACE(0x46b0b0);
     local_m3 = 0;
     result = Table_FindByteAtOffset3ByWordKey((count & 0xffff0000U) |
                        (uint32_t)leaf->key,
@@ -530,7 +513,6 @@ AM_STATIC_ASSERT(sizeof(struct Entry46b0e0) == 4, "Entry46b0e0 size");
 /* 0x46b0e0 */
 uint32_t AM_FASTCALL Table_FindByteByWordKey(uint16_t key, const struct Entry46b0e0 *table, int32_t count, int32_t *out_val)
 {
-    AM_TRACE(0x46b0e0);
     int32_t i = 0;
     uint32_t found = 0;
     const struct Entry46b0e0 *cur = table;
@@ -555,7 +537,6 @@ uint32_t AM_FASTCALL Table_FindByteByWordKey(uint16_t key, const struct Entry46b
 /* 0x46b120 */
 uint32_t AM_FASTCALL Table_FindByteAtOffset3ByWordKey(uint16_t key, void *table, int32_t count, uint8_t *out)
 {
-    AM_TRACE(0x46b120);
     struct WordKeyByteEntry *entry = (struct WordKeyByteEntry *)(table);
     int32_t i;
     uint32_t found = 0;
@@ -576,7 +557,6 @@ uint32_t AM_FASTCALL Table_FindByteAtOffset3ByWordKey(uint16_t key, void *table,
 /* 0x46b160 */
 uint32_t AM_FASTCALL File_LoadStatChunk(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x46b160);
     struct CrtFile *file;
     uint32_t result = 1;
     uint32_t max_len;
@@ -599,7 +579,6 @@ uint32_t AM_FASTCALL File_LoadStatChunk(uint32_t arg_1, uint32_t arg_2)
 /* 0x46b1d0 */
 void * AM_FASTCALL Asf_GetSlotRecord(int32_t arg_1, uint16_t arg_2)
 {
-    AM_TRACE(0x46b1d0);
 
     char *row = g_playerNames[arg_1];
     const char *new_player = s_4bd368;
@@ -652,7 +631,6 @@ void * AM_FASTCALL Asf_GetSlotRecord(int32_t arg_1, uint16_t arg_2)
 /* 0x46b280 */
 uint32_t AM_FASTCALL File_IsMissing(const char *name)
 {
-    AM_TRACE(0x46b280);
     uint32_t missing = 1;
     ((struct ObjUntyped *)((int32_t)s_4b2d88))->DriveManager_ChdirDotThenPath();
     uint32_t stream = lib_fopen((uint32_t)name, (uint32_t)a_4abaf8);
@@ -667,7 +645,6 @@ uint32_t AM_FASTCALL File_IsMissing(const char *name)
 uint32_t ObjUntyped::Block6a6490_GetDword1BySelector(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b2c0);
     if (arg_1 != -1) {
         return ((struct Data6a6430 *)a_6a6430)->field_0x004;
     }

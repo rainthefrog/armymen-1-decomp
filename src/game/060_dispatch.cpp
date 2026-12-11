@@ -4,14 +4,12 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "obj431e70.h"
-
-#include "hybrid/060_dispatch.h"
 
 /* 0x4315f0 */
 uint32_t AM_FASTCALL Rec4e30ec_SetField76_4315f0(struct MapObject *rec, struct AiKeyEntry *def, int32_t state)
@@ -24,7 +22,6 @@ uint32_t AM_FASTCALL Rec4e30ec_SetField76_4315f0(struct MapObject *rec, struct A
     uint32_t r;
     uint8_t flags;
 
-    AM_TRACE(0x4315f0);
     if ((uint32_t)(uint8_t)rec->animation_state == (uint32_t)state) {
         return (uint8_t)rec->animation_state;
     }
@@ -79,7 +76,6 @@ reset:
 /* 0x431740 */
 uint32_t fn_431740(void)
 {
-    AM_TRACE(0x431740);
     return 0;
 }
 
@@ -92,7 +88,6 @@ uint32_t AM_FASTCALL Obj4490d0_DecrementField1c_431750(int32_t arg_1, int32_t ar
     uint32_t value;
     int32_t effect;
 
-    AM_TRACE(0x431750);
     if (self->field_0x01c == 0)
         return 0;
 
@@ -138,14 +133,12 @@ uint32_t AM_FASTCALL Obj4490d0_DecrementField1c_431750(int32_t arg_1, int32_t ar
 /* 0x431850 */
 uint32_t AM_STDCALL Nop_Ret16_431850(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x431850);
     return 0x10;
 }
 
 /* 0x431860 */
 uint32_t AM_FASTCALL Obj_DecrementField1CClampedAndDispatch_431860(struct SightedObject *self, int32_t arg_2)
 {
-    AM_TRACE(0x431860);
     int32_t val_1c = (int16_t)self->hit_points;
     if (val_1c == 0) {
         return 0;
@@ -181,7 +174,6 @@ uint32_t AM_FASTCALL Rec4e30ec_SubtractField1cAndMsg_4318d0(struct MapObject *re
     uint32_t table_value;
     struct AiKeyEntry *cur;
     struct AiKeyEntry *prev;
-    AM_TRACE(0x4318d0);
     (void)arg3;
     (void)arg4;
 
@@ -243,7 +235,6 @@ uint32_t AM_FASTCALL Rec4e30ec_SubtractField1cAndMsg_4318d0(struct MapObject *re
 /* 0x431aa0 */
 uint32_t AM_FASTCALL Rec4e30ec_SubField1cSetField76_431aa0(struct Obj4490d0 *obj, int32_t delta, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x431aa0);
     (void)arg_3;
     (void)arg_4;
     (void)arg_5;
@@ -289,7 +280,6 @@ uint32_t AM_FASTCALL Rec4e30ec_SubField1cSetField76_431aa0(struct Obj4490d0 *obj
 uint32_t ObjUntyped::Grid_ProcessHits_431b30(void)
 {
     uint32_t self_ = (uint32_t)this;
-    AM_TRACE(0x431b30);
 
     int16_t loc_0[2];
 
@@ -373,7 +363,6 @@ uint32_t AM_FASTCALL Obj4490d0_FindCellInRings_431c00(struct Obj4490d0 *arg_1, u
 {
     uint32_t eax;
 
-    AM_TRACE(0x431c00);
     eax = g_6101ac;
     g_6101b4 = arg_2;
     if (eax == 0) {
@@ -391,13 +380,8 @@ uint32_t AM_FASTCALL Obj4490d0_FindCellInRings_431c00(struct Obj4490d0 *arg_1, u
     if ((int32_t)eax > 0) {
         if ((int32_t)g_6101b0 <= 0)
             g_6101b0 = 3;
-#ifdef _MSC_VER
         eax = (uint32_t)Map_FindFirstCellInExpandingSquareRings(0, (uint32_t)arg_1->field_0x00c,
                                   10, &ObjUntyped::Grid_ProcessHits_431b30);
-#else
-        eax = (uint32_t)Map_FindFirstCellInExpandingSquareRings(0, (uint32_t)arg_1->field_0x00c,
-                                  10, &ObjUntyped::Grid_ProcessHits_431b30);
-#endif
     }
     return eax;
 }
@@ -419,7 +403,6 @@ uint32_t AM_FASTCALL Obj_ApplyDamage_431c80(int32_t arg_1, void *arg_2, int32_t 
     } pt;
     uint32_t ret;
 
-    AM_TRACE(0x431c80);
     rec = (struct MapObject *)(intptr_t)arg_1;
     amount = (int32_t)(intptr_t)arg_2;
     idle = rec->field_0x01c == 0;
@@ -507,7 +490,6 @@ uint32_t AM_FASTCALL Obj_ApplyDamage_431c80(int32_t arg_1, void *arg_2, int32_t 
 /* 0x431e70 */
 uint32_t AM_FASTCALL Obj_SubtractFromField1cClamped_431e70(struct Obj431e70 *obj, int32_t amount, int32_t a, uint32_t *b, uint32_t c)
 {
-    AM_TRACE(0x431e70);
     int32_t cur = obj->remaining;
     int32_t d;
     int16_t left;
@@ -543,7 +525,6 @@ uint32_t AM_FASTCALL Obj_SubtractFromField1cClamped_431e70(struct Obj431e70 *obj
 /* 0x431f60 */
 uint32_t AM_FASTCALL ObjKind_Dispatch3Args_431f60(struct ObjHead *obj, int32_t value, int32_t a, uint32_t *b, uint32_t c)
 {
-    AM_TRACE(0x431f60);
     uint32_t k = OBJID_KIND(obj->field_0x000) - 3;
     switch (k + 3) {
     case 3:
@@ -567,7 +548,6 @@ uint32_t AM_FASTCALL ObjKind_Dispatch3Args_431f60(struct ObjHead *obj, int32_t v
 /* 0x432010 */
 uint32_t AM_FASTCALL LinkedRing_CheckFlags70_432010(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x432010);
 
     struct NetConnection *obj = (struct NetConnection *)arg_1;
     uint32_t next_ptr = (uint32_t)obj->field_0x0bc;
@@ -601,7 +581,6 @@ uint32_t AM_FASTCALL LinkedRing_CheckFlags70_432010(int32_t arg_1, uint32_t arg_
 /* 0x432050 */
 int32_t AM_FASTCALL Obj_DoubleValueIfInAngleRange_432050(int32_t value, int32_t bound, struct ObjE4 *obj)
 {
-    AM_TRACE(0x432050);
 
     int32_t direction = (int32_t)((obj->flags_linked_0x2 >> 0x16) & 0xfU) - 1;
     if (direction < 6)
@@ -628,7 +607,6 @@ int32_t AM_FASTCALL Obj_DoubleValueIfInAngleRange_432050(int32_t value, int32_t 
 /* 0x4320b0 */
 uint32_t AM_FASTCALL Obj_Dispatch44f080_Type4_IfArgsMatch(void *arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4)
 {
-    AM_TRACE(0x4320b0);
     uint32_t field_0x58 = *(uint32_t *)((uint8_t *)arg_1 + 0x58);
     if (field_0x58 != 0 && arg_3 != arg_2 && arg_2 == arg_4) {
         uint32_t field_0x0 = *(uint32_t *)arg_1;
@@ -641,7 +619,6 @@ uint32_t AM_FASTCALL Obj_Dispatch44f080_Type4_IfArgsMatch(void *arg_1, int32_t a
 uint32_t SightedObject::Obj_Dispatch44f080_Type3(void)
 {
     struct SightedObject * self = this;
-    AM_TRACE(0x4320e0);
     return Event_DispatchOrQueue(3, self->event_id, self->head.field_0x000, 0, 0);
 }
 
@@ -655,7 +632,6 @@ void MapObject::Rec4e30ec_ApplyDamageToSelectorGroup_432100(void)
     struct MapObject *entry;
     uint32_t point;
 
-    AM_TRACE(0x432100);
     selector = rec->traversal_peer_select;
     if ((selector & 0x80) == 0)
         return;
@@ -684,7 +660,6 @@ void MapObject::Rec4e30ec_ApplyDamageToSelectorGroup_432100(void)
 /* 0x432180 */
 uint32_t AM_FASTCALL Rec4e30ec_PlayBufferByTable4b45b0Entry_432180(int32_t rec, int32_t a2, int32_t event)
 {
-    AM_TRACE(0x432180);
     struct MapObject *r = (struct MapObject *)rec;
     const struct KindSoundPair *table = (const struct KindSoundPair *)a_4b45b0;
     uint8_t selector = r->traversal_peer_select;

@@ -3,18 +3,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/061_guid.h"
 
 /* 0x432200 */
 uint32_t AM_FASTCALL Guid_ToBracedWideString(int32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x432200);
     uint16_t *dst = (uint16_t *)arg_2;
     const uint8_t *src = (const uint8_t *)a_4a0c70;
     const uint16_t *lookup = (const uint16_t *)a_4a0c88;
@@ -47,7 +44,6 @@ uint32_t AM_FASTCALL Guid_ToBracedWideString(int32_t arg_1, void *arg_2)
 /* 0x432270 */
 uint32_t AM_FASTCALL Guid_IsEqual(void *arg_1, void *arg_2)
 {
-    AM_TRACE(0x432270);
     int * ecx = (int *)(arg_1);
     int * edx = (int *)(arg_2);
     if (*ecx != *edx) {
@@ -69,7 +65,6 @@ uint32_t AM_FASTCALL Guid_IsEqual(void *arg_1, void *arg_2)
 int32_t ObjUntyped::Str_HexDigitValue(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x4322a0);
     char al;
     int eax;
 
@@ -96,7 +91,6 @@ int32_t ObjUntyped::Str_HexDigitValue(void)
 /* 0x4322e0 */
 void AM_FASTCALL Guid_ParseHexBytes(uint8_t *dst, char **pstr, int32_t count, int32_t reverse)
 {
-    AM_TRACE(0x4322e0);
 
     for (int32_t i = 0; i < count; i++) {
         if (**pstr == '-') {
@@ -120,7 +114,6 @@ void AM_FASTCALL Guid_ParseHexBytes(uint8_t *dst, char **pstr, int32_t count, in
 /* 0x432360 */
 uint32_t AM_FASTCALL Guid_ParseBracedString(uint32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x432360);
     char loc_40;
     char loc_3f;
     void *edi = arg_2;
@@ -149,13 +142,11 @@ uint32_t AM_FASTCALL Guid_ParseBracedString(uint32_t arg_1, void *arg_2)
 /* 0x432410 */
 uint32_t AM_FASTCALL wrap_WideCharToMultiByte(char *arg_1, void *arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x432410);
     return imp_WideCharToMultiByte(0, 0, (const unsigned short *)(arg_2), -1, arg_1, arg_3, a_4b46e8, &arg_3);
 }
 
 /* 0x432430 */
 uint32_t AM_FASTCALL wrap_MultiByteToWideChar(void *arg_1, char *arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x432430);
     return imp_MultiByteToWideChar(0, 0, arg_2, -1, (unsigned short *)(arg_1), arg_3);
 }

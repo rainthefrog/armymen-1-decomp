@@ -1,4 +1,3 @@
-#ifdef __cplusplus
     static AM_THISCALL int32_t Table4d8108_KillEntryById_4021c0(int32_t arg_1) __asm__("_Table4d8108_KillEntryById_4021c0");
     static AM_THISCALL int32_t Rec4d8108_ReleaseById(int32_t arg_1) __asm__("_Rec4d8108_ReleaseById");
     static AM_THISCALL uint32_t Table4d8108_FindEntryByIdThenCallByTypeBit_402300(int32_t arg_1) __asm__("_Table4d8108_FindEntryByIdThenCallByTypeBit_402300");
@@ -14,4 +13,3 @@
     static uint32_t AM_FASTCALL Table4d8108_ReleaseEntryByKey(int32_t arg_1, uint32_t arg_2) __asm__("@Table4d8108_ReleaseEntryByKey@8");
     static AM_THISCALL uint32_t Rec4d8108_ReleaseByIdIfValid(int32_t arg_1) __asm__("_Rec4d8108_ReleaseByIdIfValid");
     static AM_THISCALL uint32_t Table4d8108_SetCount(uint32_t arg_1) __asm__("_Table4d8108_SetCount");
-#endif

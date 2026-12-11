@@ -1,19 +1,16 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
-
-#include "hybrid/126_misc_464bd0.h"
 
 /* 0x464bd0 */
 uint32_t ObjUntyped::Obj_SetG2cAndRestoreFlag1EntriesVolume_464bd0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x464bd0);
     struct Obj45cc50 *group;
     struct Obj6a5050 *object;
     struct Obj6a5050 *self = (struct Obj6a5050 *)arg_1;
@@ -34,7 +31,6 @@ uint32_t ObjUntyped::Obj_SetG2cAndRestoreFlag1EntriesVolume_464bd0(void)
 uint32_t Obj6a5050::Obj_ClearG2cAndMuteFlag1Entries_464c20(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x464c20);
     g_game->sfx_enabled = 0;
     Table4d8108_MuteFlag1Entries();
 

@@ -4,13 +4,11 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/121_child_2.h"
 
 typedef void (AM_FASTCALL *Callback462680)(struct Obj6a5944 **);
 
@@ -28,7 +26,6 @@ AM_STATIC_ASSERT(sizeof(struct Rec4d355c) == 0x14, "Rec4d355c stride");
 uint32_t ObjUntyped::Obj6a5944_CallStateHandler(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x462680);
     struct Obj6a5944 *volatile *slot = &g_lobby;
     struct Obj6a5944 *ctx = *slot;
     Callback462680 callback;
@@ -65,7 +62,6 @@ uint32_t ObjUntyped::Obj6a5944_CallStateHandler(void)
 /* 0x4626e0 */
 uint32_t Obj6a5944_GetStateIndex(void)
 {
-    AM_TRACE(0x4626e0);
     uint32_t *ecx = (uint32_t *)g_lobby;
     uint32_t eax = 0;
     if (ecx != NULL) {
@@ -77,7 +73,6 @@ uint32_t Obj6a5944_GetStateIndex(void)
 /* 0x4626f0 */
 struct Obj6a5944 * AM_FASTCALL Obj6a5944_Create(uint32_t pos, uint32_t id)
 {
-    AM_TRACE(0x4626f0);
     struct Obj6a5944 *ptr;
     uint16_t val = (uint16_t)id;
 
@@ -96,7 +91,6 @@ struct Obj6a5944 * AM_FASTCALL Obj6a5944_Create(uint32_t pos, uint32_t id)
 int32_t ObjUntyped::Obj462740_ReleaseEntriesAndFree(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x462740);
     int32_t *ebx = (int *)(arg_1);
     if (ebx == 0) {
         return 0;
@@ -124,7 +118,6 @@ int32_t ObjUntyped::Obj462740_ReleaseEntriesAndFree(void)
 /* 0x462780 */
 uint32_t AM_FASTCALL Flags16_OrMaskOrClear_462780(void *arg_1, uint16_t arg_2)
 {
-    AM_TRACE(0x462780);
     if (arg_1 != NULL) {
         if (arg_2 != 0) {
             *(uint16_t *)arg_1 |= arg_2;
@@ -140,7 +133,6 @@ uint32_t AM_FASTCALL Flags16_OrMaskOrClear_462780(void *arg_1, uint16_t arg_2)
 uint16_t Obj6a5944::fn_4627a0(void)
 {
     struct Obj6a5944 * obj = this;
-    AM_TRACE(0x4627a0);
     if (obj == NULL)
         return 0;
     return obj->field_0x000;
@@ -149,7 +141,6 @@ uint16_t Obj6a5944::fn_4627a0(void)
 /* 0x4627b0 */
 uint32_t AM_FASTCALL Flags16_MatchesMask_4627b0(void *arg_1, uint16_t arg_2)
 {
-    AM_TRACE(0x4627b0);
     uint32_t eax = 0;
     uint16_t dx = arg_2;
     void *ecx = arg_1;
@@ -174,7 +165,6 @@ uint32_t AM_FASTCALL Flags16_MatchesMask_4627b0(void *arg_1, uint16_t arg_2)
 /* 0x4627f0 */
 uint32_t AM_FASTCALL fn_4627f0(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4627f0);
     if (arg_1 != 0) {
         struct NetConnection *obj = (struct NetConnection *)arg_1;
         obj->field_0x00c = arg_2;
@@ -187,7 +177,6 @@ uint32_t AM_FASTCALL fn_4627f0(int32_t arg_1, uint32_t arg_2)
 uint32_t Rec4273e0::fn_462800(void)
 {
     struct Rec4273e0 * self = this;
-    AM_TRACE(0x462800);
     if (self == 0) {
         return 0;
     }
@@ -197,7 +186,6 @@ uint32_t Rec4273e0::fn_462800(void)
 /* 0x462810 */
 uint32_t AM_FASTCALL Obj_SetImageNameIfNotNull_462810(struct Obj6a5944 *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x462810);
     if (arg_1 == NULL) {
         return 1;
     }
@@ -208,7 +196,6 @@ uint32_t AM_FASTCALL Obj_SetImageNameIfNotNull_462810(struct Obj6a5944 *arg_1, u
 uint32_t ObjUntyped::fn_462830(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x462830);
     if (arg_1 == 0) {
         return 0;
     }
@@ -218,7 +205,6 @@ uint32_t ObjUntyped::fn_462830(void)
 /* 0x462840 */
 uint32_t AM_FASTCALL Obj6a5944_CopyFields64To6aFromDesc_462840(struct Obj6a5944 *ctx, const struct Rec462e70 *desc)
 {
-    AM_TRACE(0x462840);
     if (ctx == NULL)
         return 1;
     ctx->left = (int16_t)desc->box[0];
@@ -232,7 +218,6 @@ uint32_t AM_FASTCALL Obj6a5944_CopyFields64To6aFromDesc_462840(struct Obj6a5944 
 int32_t ObjUntyped::fn_462870(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x462870);
     if (arg_1 == 0) {
         return 0;
     }
@@ -242,7 +227,6 @@ int32_t ObjUntyped::fn_462870(void)
 /* 0x462880 */
 uint32_t AM_FASTCALL Obj6a5944_SetPos_462880(struct Obj6a5944 *ctx, const struct tagPOINTS *pos)
 {
-    AM_TRACE(0x462880);
     if (ctx == NULL)
         return 1;
     if (pos == NULL)
@@ -256,7 +240,6 @@ uint32_t AM_FASTCALL Obj6a5944_SetPos_462880(struct Obj6a5944 *ctx, const struct
 int32_t ObjUntyped::fn_4628b0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4628b0);
     if (arg_1 == 0) {
         return 0;
     }
@@ -266,7 +249,6 @@ int32_t ObjUntyped::fn_4628b0(void)
 /* 0x4628c0 */
 uint32_t AM_FASTCALL Obj_SetImageNameAndLoad_4628c0(struct Obj6a5944 *ctx, char *name)
 {
-    AM_TRACE(0x4628c0);
     uint32_t found;
 
     if (ctx == NULL)
@@ -327,7 +309,6 @@ uint32_t AM_FASTCALL Obj_SetImageNameAndLoad_4628c0(struct Obj6a5944 *ctx, char 
 /* 0x462990 */
 uint32_t Obj6a5944_BltAndRedrawChildren(void)
 {
-    AM_TRACE(0x462990);
 
     struct Obj6a5944 * ctx;
     ctx = g_lobby;
@@ -411,7 +392,6 @@ L_post_state:
 uint32_t Obj6a5944::Obj6a5944_Redraw_4629a0(void)
 {
     struct Obj6a5944 * self = this;
-    AM_TRACE(0x4629a0);
 
     if (!self) {
         return 0;
@@ -458,7 +438,6 @@ uint32_t Obj6a5944::Obj_CallOn45d100ForEachChild_462a70(void)
     uint32_t result = 0;
     int32_t i = 0;
 
-    AM_TRACE(0x462a70);
     if (obj == 0)
         return 0;
 
@@ -481,7 +460,6 @@ uint32_t Obj6a5944::Obj_CallOn45d100ForEachChild_462a70(void)
 /* 0x462ac0 */
 int32_t Obj6a5944_ForEachChildUntilNonzero(void)
 {
-    AM_TRACE(0x462ac0);
     int32_t *ecx = (int32_t *)g_lobby;
     if (ecx != 0) {
         int32_t ebx = ecx[0x6c / 4];
@@ -507,7 +485,6 @@ int32_t Obj6a5944_ForEachChildUntilNonzero(void)
 int32_t Obj6a5050::Obj6a5050_ValidateEnteredName(void)
 {
     struct Obj6a5050 * next = this;
-    AM_TRACE(0x462af0);
     int32_t result = 0;
     uint32_t mode = Obj6a5944_GetStateIndex();
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(uintptr_t)G6a5050_Get_460270();
@@ -616,7 +593,6 @@ int32_t Obj6a5050::Obj6a5050_ValidateEnteredName(void)
 int16_t * Obj6a5944::Obj6a5944_BltImageOrFillRect_462d90(void)
 {
     struct Obj6a5944 * self = this;
-    AM_TRACE(0x462d90);
 
     if (self == NULL) {
         return NULL;
@@ -657,7 +633,6 @@ int16_t * Obj6a5944::Obj6a5944_BltImageOrFillRect_462d90(void)
 uint32_t Obj6a5944::fn_462e60(void)
 {
     struct Obj6a5944 * context = this;
-    AM_TRACE(0x462e60);
     if (context == NULL)
         return 0;
     return context->needs_redraw;
@@ -666,7 +641,6 @@ uint32_t Obj6a5944::fn_462e60(void)
 /* 0x462e70 */
 void AM_FASTCALL Obj6a5944_CreateChildrenFromDescriptor(struct Obj6a5944 *context, const struct Rec462e70 *desc)
 {
-    AM_TRACE(0x462e70);
     uint16_t flags = context->field_0x000;
     if (flags & 1)
         Obj_SetImageNameIfNotNull_462810(context, (uintptr_t)desc);
@@ -692,7 +666,6 @@ void AM_FASTCALL Obj6a5944_CreateChildrenFromDescriptor(struct Obj6a5944 *contex
 /* 0x462f30 */
 uint32_t AM_FASTCALL Obj6a5944_AddChild_462f30(struct Obj6a5944 *arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x462f30);
     if (!arg_1) {
         return 1;
     }

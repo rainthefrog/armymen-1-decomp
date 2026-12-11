@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/068_waypoint.h"
 
 /* 0x4377c0 */
 uint32_t AM_FASTCALL Obj4377c0_ResetOrGetWaypoint_4377c0(struct PathFollower *path, uint32_t flags, uint32_t target, uint32_t position, uint32_t unused)
 {
-    AM_TRACE(0x4377c0);
     (void)unused;
 
     if (Point16_AreEqual(path->target, target) &&
@@ -75,7 +72,6 @@ uint32_t PathFollower::Obj4377c0_GetWaypoint_4378f0(uint32_t position)
     int32_t i;
     int32_t n;
 
-    AM_TRACE(0x4378f0);
     if ((uint16_t)position == 0) {
         return g_4e3aa4;
     }
@@ -148,7 +144,6 @@ finish:
 uint32_t ObjUntyped::Queue_RemoveFirstDwordShiftDown(uint32_t arg_2)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x437b20);
     struct NetConnection *self_ = (struct NetConnection *)arg_1;
     uint32_t tmp = self_->field_0x014;
     self_->field_0x00c = tmp;
@@ -161,7 +156,6 @@ uint32_t ObjUntyped::Queue_RemoveFirstDwordShiftDown(uint32_t arg_2)
 uint32_t ObjUntyped::SetThis4To1ThisCFromG4e3aa4This10To0_437b50(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x437b50);
     struct PathFollower *obj = (struct PathFollower *)arg_1;
     obj->arrived = 1;
     obj->reset_point = g_4e3aa4;
@@ -172,7 +166,6 @@ uint32_t ObjUntyped::SetThis4To1ThisCFromG4e3aa4This10To0_437b50(void)
 /* 0x437b70 */
 uint32_t AM_FASTCALL Obj_DrawClippedPathLines(int32_t arg_1, void *arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x437b70);
     struct PathFollower *path = (struct PathFollower *)arg_2;
     uint32_t loc_0 = arg_3;
     uint32_t loc_14;
@@ -211,7 +204,6 @@ uint32_t AM_FASTCALL Obj_DrawClippedPathLines(int32_t arg_1, void *arg_2, uint32
 uint32_t ObjUntyped::SetPoint16IfDifferent_437c80(uint32_t arg_2)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x437c80);
     uint32_t result;
     result = Point16_AreEqual(*(uint32_t *)arg_1, arg_2);
     if (result != 0) {
@@ -229,7 +221,6 @@ end:
 uint32_t PathFollower::Obj_IsCellCrossProductNonNeg_437cb0(uint32_t position)
 {
     struct PathFollower * path = this;
-    AM_TRACE(0x437cb0);
 
     int16_t waypoint[2] = {
         path->field_0x00c_low,
@@ -263,7 +254,6 @@ uint32_t PathFollower::Obj_IsCellCrossProductNonNeg_437cb0(uint32_t position)
 /* 0x437dd0 */
 uint32_t AM_STDCALL Point16_AreEqual(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x437dd0);
     if (((uint16_t)arg_1 == (uint16_t)arg_2) && ((arg_1 >> 16) == (arg_2 >> 16))) {
         return 1;
     }
@@ -285,7 +275,6 @@ static int fn_437e00_visible(int32_t a, int32_t b, int32_t either)
 void PathFollower::Obj4377c0_SkipVisibleWaypoints_437e00(void)
 {
     struct PathFollower * path = this;
-    AM_TRACE(0x437e00);
 
     int32_t cell;
     int32_t either;
@@ -340,7 +329,6 @@ uint32_t AM_FASTCALL Grid_TraceCellLine(uint32_t arg_1, uint32_t arg_2, int32_t 
     int16_t point[2];
     struct Obj42ff20 *obj;
 
-    AM_TRACE(0x437fd0);
     if (arg_1 == arg_2)
         return 1;
     width = g_4e368c;

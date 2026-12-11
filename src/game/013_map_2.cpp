@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/013_map_2.h"
 
 /* 0x40db10 */
 void Map_BuildCellPositionTable_40db10(void)
 {
-    AM_TRACE(0x40db10);
     int32_t i;
     uint32_t cell;
 
@@ -60,7 +57,6 @@ void Map_BuildCellPositionTable_40db10(void)
 /* 0x40dc90 */
 int32_t AM_FASTCALL MapPadPosition_Read_40dc90(int32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x40dc90);
 
     int16_t val1 = ((int16_t *)((uint8_t *)a_4e36a0 + arg_1 * 4))[0];
     ((int16_t *)arg_2)[0] = val1;

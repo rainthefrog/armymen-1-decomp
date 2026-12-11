@@ -1,19 +1,16 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
-
-#include "hybrid/127_audio_menu.h"
 
 /* 0x464c80 */
 uint32_t ObjUntyped::Audio_EnableCategory8Setting_464c80(void)
 {
     void * self = (void *)this;
-    AM_TRACE(0x464c80);
 
     struct Obj6a5050 *caller = (struct Obj6a5050 *)self;
     struct Obj45cc50 *group;
@@ -46,7 +43,6 @@ struct Fn464cd0This {
 uint32_t ObjUntyped::Audio_DisableCategory8Setting(void)
 {
     void * self_ = (void *)this;
-    AM_TRACE(0x464cd0);
 
     struct Fn464cd0This *self = (struct Fn464cd0This *)self_;
     struct Obj45cc50 *group;
@@ -71,7 +67,6 @@ uint32_t ObjUntyped::Audio_DisableCategory8Setting(void)
 uint32_t Obj6a5050::Obj6a5050_SetPanelChildState_464d30(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x464d30);
 
     g_game->voice_enabled = 1;
     Audio_ReapplyVolumeToFlaggedEntries();
@@ -99,7 +94,6 @@ struct Fn464d80This {
 uint32_t ObjUntyped::AudioMenu_DisableCategory4(void)
 {
     void * self_ = (void *)this;
-    AM_TRACE(0x464d80);
 
     struct Fn464d80This *self = (struct Fn464d80This *)self_;
     struct Obj45cc50 *group;
@@ -124,7 +118,6 @@ uint32_t ObjUntyped::AudioMenu_DisableCategory4(void)
 uint32_t Obj6a5050::AudioMenu_DecreaseCategory1Setting(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x464de0);
 
     struct Obj45cc50 *panel = g_lobby->children[2];
     struct Obj6a5050 *audio = (struct Obj6a5050 *)panel->children[1];
@@ -153,7 +146,6 @@ uint32_t Obj6a5050::AudioMenu_DecreaseCategory1Setting(void)
 uint32_t Obj6a5050::AudioMenu_IncreaseCategory1Setting(void)
 {
     struct Obj6a5050 * self_ = this;
-    AM_TRACE(0x464e60);
 
     struct Obj6a5944 *ctx = g_lobby;
     struct Obj45cc50 *ebx = ctx->children[2];
@@ -183,7 +175,6 @@ uint32_t Obj6a5050::AudioMenu_IncreaseCategory1Setting(void)
 uint32_t Obj6a5050::AudioMenu_DecreaseCategory8Setting(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x464ef0);
     struct Obj45cc50 *panel = g_lobby->children[5];
     struct Obj6a5050 *audio = (struct Obj6a5050 *)panel->children[1];
     int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
@@ -208,7 +199,6 @@ uint32_t Obj6a5050::AudioMenu_DecreaseCategory8Setting(void)
 uint32_t Obj6a5050::AudioMenu_IncreaseCategory8Setting(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x464f70);
     struct Obj45cc50 *panel = g_lobby->children[5];
     struct Obj6a5050 *audio = (struct Obj6a5050 *)panel->children[1];
     int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
@@ -234,7 +224,6 @@ uint32_t Obj6a5050::AudioMenu_IncreaseCategory8Setting(void)
 uint32_t Obj6a5050::AudioMenu_DecreaseCategory4Setting(void)
 {
     struct Obj6a5050 * self_ = this;
-    AM_TRACE(0x465000);
     struct Obj45cc50 *panel = g_lobby->children[8];
     struct Obj6a5050 *audio = (struct Obj6a5050 *)panel->children[1];
     int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(4))->Audio_GetCategoryVolume();
@@ -259,7 +248,6 @@ uint32_t Obj6a5050::AudioMenu_DecreaseCategory4Setting(void)
 uint32_t Obj6a5050::AudioMenu_IncreaseCategory4Setting(void)
 {
     struct Obj6a5050 * self_ = this;
-    AM_TRACE(0x465080);
 
     struct Obj45cc50 *group = g_lobby->children[8];
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(group->children[1]);
@@ -289,7 +277,6 @@ uint32_t Obj6a5050::AudioMenu_IncreaseCategory4Setting(void)
 uint32_t Obj6a5050::Table4e3ac8_ToggleEntryPlayback_465110(void)
 {
     struct Obj6a5050 * self_ = this;
-    AM_TRACE(0x465110);
 
     if (g_audioEntryId != 0xffffffffU) {
         if (g_audioEntryPlaying == 0) {
@@ -318,7 +305,6 @@ uint32_t Obj6a5050::Table4e3ac8_ToggleEntryPlayback_465110(void)
 uint32_t ObjUntyped::Audio_ToggleStreamPlayback_4651a0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4651a0);
     struct Obj6a5050 *self = (struct Obj6a5050 *)(intptr_t)arg_1;
 
     if (g_audioStreamId != 0xffffffffU) {
@@ -349,7 +335,6 @@ uint32_t ObjUntyped::Audio_ToggleStreamPlayback_4651a0(void)
 uint32_t ObjUntyped::EventTimer_ToggleRunning(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x465240);
     struct Obj6a5050 *self = (struct Obj6a5050 *)(intptr_t)arg_1;
 
     if (g_voiceBufferId != 0xffffffffU) {

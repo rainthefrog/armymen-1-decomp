@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/067_net_4.h"
 
 /* 0x436ee0 */
 uint32_t AM_FASTCALL Obj_SetField0x84_436ee0(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x436ee0);
     ((struct Game *)arg_1)->has_capture_game_entry = arg_2;
     return 0;
 }
@@ -31,7 +28,6 @@ void AM_FASTCALL EncodeDeltaBytes_436ef0(struct Msg425330 *msg, struct Trooper *
     int32_t dy;
     int32_t limit;
 
-    AM_TRACE(0x436ef0);
     start = (uint8_t *)msg + msg->msg_len;
     out = start;
     flags = (uint8_t)unit->object_id & 7;
@@ -96,7 +92,6 @@ void AM_FASTCALL EncodeDeltaBytes_436ef0(struct Msg425330 *msg, struct Trooper *
 /* 0x4370c0 */
 uint32_t AM_FASTCALL ArmyItem_4370c0(struct ArmyItem *arg_1, uint32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x4370c0);
     struct Msg425330 msg;
     msg.msg_len = 0x18;
     msg.msg_len = 0xd;
@@ -117,7 +112,6 @@ uint32_t AM_FASTCALL ArmyItem_4370c0(struct ArmyItem *arg_1, uint32_t arg_2, uin
 void ArmyItem::Net_SendMsgType0xc(void)
 {
     struct ArmyItem * item = this;
-    AM_TRACE(0x437110);
     struct ObjectMsg msg;
 
     msg.length = 0x10;
@@ -133,7 +127,6 @@ void ArmyItem::Net_SendMsgType0xc(void)
 /* 0x437150 */
 uint32_t AM_FASTCALL Net_SendMsgType1(struct Trooper *arg_1, uint32_t arg_2, uint32_t arg_3, const int16_t *arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x437150);
     struct Msg425330Len14 msg;
 
     msg.hdr.object_id = arg_1->object_id;
@@ -152,7 +145,6 @@ uint32_t AM_FASTCALL Net_SendMsgType1(struct Trooper *arg_1, uint32_t arg_2, uin
 uint32_t ObjUntyped::Net_SendMsgType0xf(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4371b0);
     struct Msg425330 msg;
     uint32_t eax = *(uint32_t *)arg_1;
     msg.msg_len = 0x8;
@@ -165,7 +157,6 @@ uint32_t ObjUntyped::Net_SendMsgType0xf(void)
 uint32_t ObjUntyped::Net_SendMsgType0x10(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4371e0);
     struct Msg425330 msg;
     uint32_t eax = *(uint32_t *)arg_1;
     msg.msg_len = 0x8;
@@ -178,7 +169,6 @@ uint32_t ObjUntyped::Net_SendMsgType0x10(void)
 uint32_t ObjectMsg::Msg_HandleTypes1_0xF_0x10_437210(void)
 {
     struct ObjectMsg * arg_1 = this;
-    AM_TRACE(0x437210);
     uint16_t msg_type = arg_1->msg_type;
     uint32_t eax;
 
@@ -217,7 +207,6 @@ uint32_t ObjectMsg::Msg_HandleTypes1_0xF_0x10_437210(void)
 uint32_t ObjectMsg::Deploy_4372f0(uint32_t a2)
 {
     struct ObjectMsg * self_ = this;
-    AM_TRACE(0x4372f0);
     uint32_t eax;
 
     eax = 0;
@@ -242,7 +231,6 @@ uint32_t ObjectMsg::Deploy_4372f0(uint32_t a2)
 uint32_t ObjectMsg::ArmyItem_DeployUnit_437320(void)
 {
     struct ObjectMsg * arg_1 = this;
-    AM_TRACE(0x437320);
     struct ArmyItem *ebx;
     struct ArmyItem *edi;
     uint32_t eax;
@@ -287,7 +275,6 @@ uint32_t ObjectMsg::Obj437390_DeployRecordById(void)
     struct ObjectMsg * self_ = this;
     struct ArmyItem *item;
 
-    AM_TRACE(0x437390);
     item = ((struct ObjUntyped *)(self_->target_object_id))->Army_GetRecordById();
     if (item != NULL) {
         DeployUnit_41ae60(item, self_->u.k2_cc.angle,
@@ -306,7 +293,6 @@ void ArmyItem::ArmyItem_4373c0(void)
     } msg;
     int32_t i;
 
-    AM_TRACE(0x4373c0);
     if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(item->unit_type) - 1))->Army_IsOccupied_41ac10() == 0) {
         return;
     }
@@ -333,8 +319,6 @@ uint32_t ObjectMsg::Army_ForEachEntryInSizedBlock_437440(void)
     uint8_t *end;
     uint32_t result;
 
-    AM_TRACE(0x437440);
-
     item = ((struct ObjUntyped *)(msg->target_object_id))->Army_GetRecordById();
     result = (uint32_t)(uintptr_t)item;
     if (item == 0)
@@ -357,8 +341,6 @@ uint32_t AM_FASTCALL Army_ParseFlaggedEntry_437480(void *data, struct ArmyItem *
     uint8_t flags = p[0];
     struct Trooper *found = NULL;
     int32_t i;
-
-    AM_TRACE(0x437480);
 
     if (item->last_used_index >= 0) {
         for (i = 0; i <= item->last_used_index; ++i) {
@@ -430,7 +412,6 @@ uint32_t AM_FASTCALL Army_ParseFlaggedEntry_437480(void *data, struct ArmyItem *
 /* 0x4375a0 */
 uint32_t AM_FASTCALL Net_SendMsgType6(void *arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, int32_t arg_5)
 {
-    AM_TRACE(0x4375a0);
     struct Msg425330 msg;
     uint32_t eax = *(uint32_t *)arg_1;
     uint8_t cl = (uint8_t)arg_5;
@@ -459,7 +440,6 @@ uint32_t AM_FASTCALL Net_SendMsgType6(void *arg_1, uint32_t arg_2, uint32_t arg_
 uint32_t ObjUntyped::Net_SendMsgType7(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x437610);
     struct Msg425330 msg;
     msg.msg_len = 0x14;
     msg.object_id = *(uint32_t *)arg_1;
@@ -472,7 +452,6 @@ uint32_t ObjUntyped::Net_SendMsgType7(void)
 uint32_t ObjUntyped::Net_AppendMsgType0x14Array218Entry_437640(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x437640);
     struct NetConnection *obj = (struct NetConnection *)arg_1;
     uint32_t arg0 = obj->field_0x000;
     uint32_t arg1 = obj->field_0x004;
@@ -494,7 +473,6 @@ uint32_t ObjUntyped::Net_AppendMsgType0x14Array218Entry_437640(void)
 /* 0x437680 */
 uint32_t AM_FASTCALL Rec4e30ec_ApplyDamageFromMsg_437680(struct MapObject *arg_1, struct ObjectMsg *arg_2)
 {
-    AM_TRACE(0x437680);
     struct ObjectMsgAttackDamage *msg = &arg_2->u.obj_c6;
     uint32_t attacker;
 
@@ -513,7 +491,6 @@ uint32_t AM_FASTCALL Rec4e30ec_ApplyDamageFromMsg_437680(struct MapObject *arg_1
 uint32_t ObjectMsg::FindRecordThenDispatchOnShort2_4376d0(void)
 {
     struct ObjectMsg * arg_1 = this;
-    AM_TRACE(0x4376d0);
     uint32_t eax;
     uint16_t ax;
 
@@ -540,7 +517,6 @@ uint32_t ObjectMsg::FindRecordThenDispatchOnShort2_4376d0(void)
 uint32_t MapObject::Rec4e30ec_IfF68Is9AndF6aIs11ClearPosElse41ef00_437720(void)
 {
     struct MapObject * record = this;
-    AM_TRACE(0x437720);
     if (record->field_0x068 == 9 && record->field_0x06a == 11)
         return ((struct ObjUntyped *)((int32_t)(uintptr_t)record))->Rec4e30ec_ClearPosSetFlags64UpdateCell_4463b0();
     return ((struct ObjUntyped *)((int32_t)record->object_id))->Event_ClearPosAndGridMaskOfObjId_41ef00();
@@ -549,7 +525,6 @@ uint32_t MapObject::Rec4e30ec_IfF68Is9AndF6aIs11ClearPosElse41ef00_437720(void)
 /* 0x437740 */
 uint32_t AM_FASTCALL Rec4e30ec_SetPositionFromMsg_437740(struct MapObject *obj, struct ObjectMsg *msg)
 {
-    AM_TRACE(0x437740);
 
     if (obj->field_0x068 != 9 || obj->field_0x06a != 11) {
         if (obj != NULL && obj->cell != 0) {
@@ -570,7 +545,6 @@ uint32_t AM_FASTCALL Rec4e30ec_SetPositionFromMsg_437740(struct MapObject *obj, 
 uint32_t ObjUntyped::fn_4377b0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4377b0);
     ((struct PathFollower *)arg_1)->reset_point = g_4e3aa4;
     return 0;
 }

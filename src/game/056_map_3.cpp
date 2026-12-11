@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/056_map_3.h"
 
 /* 0x429550 */
 uint32_t thunk_DebugBreak(void)
 {
-    AM_TRACE(0x429550);
     imp_DebugBreak();
     return 0;
 }
@@ -24,7 +21,6 @@ uint32_t thunk_DebugBreak(void)
 /* 0x429560 */
 uint32_t Reset_429560(void)
 {
-    AM_TRACE(0x429560);
     g_507f64 = 0;
     g_507f30 = 0;
     g_507f28 = 0;
@@ -45,14 +41,12 @@ uint32_t Reset_429560(void)
 /* 0x4295c0 */
 uint32_t ReturnConst_0_4295c0(void)
 {
-    AM_TRACE(0x4295c0);
     return 0;
 }
 
 /* 0x4295d0 */
 uint32_t GameState_IfSubState1Every0x4a_4295d0(void)
 {
-    AM_TRACE(0x4295d0);
 
     int32_t sub_state = ((struct Game *)(g_game))->GameState_GetSubState();
     if (sub_state != 1) {
@@ -79,7 +73,6 @@ uint32_t GameState_IfSubState1Every0x4a_4295d0(void)
 /* 0x429640 */
 uint32_t AM_FASTCALL Army_ResetField0x0ec_429640(uint32_t army_index, int32_t force_update)
 {
-    AM_TRACE(0x429640);
     struct Army *army = Army_Get((int32_t)army_index);
 
     for (int32_t i = 0; i < (int8_t)army->deploy_count; ++i) {
@@ -110,7 +103,6 @@ uint32_t AM_FASTCALL Army_ResetField0x0ec_429640(uint32_t army_index, int32_t fo
 uint32_t ObjUntyped::Obj_AllocField0xe0IfNeededAndCall4300c0_4296f0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4296f0);
     struct Vehicle *self = (struct Vehicle *)(uintptr_t)arg_1;
 
     if (self->field_0x01c == 0) {
@@ -130,7 +122,6 @@ uint32_t ObjUntyped::Obj_AllocField0xe0IfNeededAndCall4300c0_4296f0(void)
 uint32_t ObjUntyped::Forward_Obj4490d0_UpdateTargetAngle_IfWordField0x1cNonzero_429740(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x429740);
     struct Obj4490d0 *self = (struct Obj4490d0 *)(uintptr_t)(uint32_t)arg_1;
     if (self->field_0x01c == 0)
         return (uint32_t)arg_1;
@@ -141,7 +132,6 @@ uint32_t ObjUntyped::Forward_Obj4490d0_UpdateTargetAngle_IfWordField0x1cNonzero_
 uint32_t ObjUntyped::Map_ZeroIfAny3x3BlockPasses_429750(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x429750);
     uint32_t esi = arg_1;
     uint32_t eax;
 
@@ -160,7 +150,6 @@ uint32_t ObjUntyped::Map_ZeroIfAny3x3BlockPasses_429750(void)
 uint32_t ObjUntyped::Map_AnyCellIn3x3BlockPasses(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x429790);
     uint32_t esi = arg_1;
     uint32_t eax;
 
@@ -206,13 +195,10 @@ uint32_t ObjUntyped::Map_AnyCellIn3x3BlockPasses(void)
 
 #define REC_PTR(g) (*(struct MapObject **)&(g))
 
-#ifdef _MSC_VER
 #pragma optimize("g", off)
-#endif
 /* 0x429880 */
 void PlayState_RunNessieTempleScriptedEventsPerFrame_429880(void)
 {
-    AM_TRACE(0x429880);
     struct Obj4490d0 *obj;
     struct HDC__ *hdc;
     uint32_t frame, next_tick;
@@ -497,15 +483,12 @@ void PlayState_RunNessieTempleScriptedEventsPerFrame_429880(void)
     }
     ((struct ObjUntyped *)(hdc))->DDraw_ReleaseBackSurfaceDC_406640();
 }
-#ifdef _MSC_VER
 #pragma optimize("", on)
-#endif
 
 /* 0x42a1c0 */
 uint32_t ObjUntyped::Rec4e30ec_FindPosition_42a1c0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x42a1c0);
     struct MapObject *rec = (struct MapObject *)(uintptr_t)arg_1;
 
     if (rec == NULL || (rec->field_0x070 & 0x20) != 0)
@@ -528,7 +511,6 @@ uint32_t ObjUntyped::Rec4e30ec_FindPosition_42a1c0(void)
 /* 0x42a220 */
 uint32_t fn_42a220(void)
 {
-    AM_TRACE(0x42a220);
     return 0;
 }
 
@@ -536,7 +518,6 @@ uint32_t fn_42a220(void)
 uint32_t ObjUntyped::Map_IsCellAtLeast0fOrVehicleBlocked(void)
 {
     int32_t self_ = (int32_t)this;
-    AM_TRACE(0x42a230);
     if ((int8_t)(*(uint8_t *)(self_ + g_4e3554)) < 0xf) {
         return (uint8_t)(*(uint8_t *)(self_ + g_507f78)) != 0;
     }
@@ -547,7 +528,6 @@ uint32_t ObjUntyped::Map_IsCellAtLeast0fOrVehicleBlocked(void)
 uint32_t ObjUntyped::Grid_CellBlockedTest_42a260(void)
 {
     uint32_t cell = (uint32_t)this;
-    AM_TRACE(0x42a260);
 
     uint32_t width = (uint32_t)g_4e368c;
     uint32_t col = cell % width;
@@ -584,7 +564,6 @@ uint32_t ObjUntyped::Grid_CellBlockedTest_42a260(void)
 /* 0x42a300 */
 int32_t AM_FASTCALL Map_CellCrossProduct(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x42a300);
     uint32_t divisor = g_4e368c;
     uint32_t param_1_quotient = arg_1 / divisor;
     uint32_t param_1_remainder = arg_1 % divisor;
@@ -601,7 +580,6 @@ int32_t AM_FASTCALL Map_CellCrossProduct(uint32_t arg_1, uint32_t arg_2, uint32_
 /* 0x42a360 */
 uint32_t AM_FASTCALL Map_TraceCellLine_42a360(uint32_t from, uint32_t to, uint32_t *path)
 {
-    AM_TRACE(0x42a360);
     int32_t x0 = from % g_4e368c;
     int32_t y0 = from / g_4e368c;
     int32_t dx = (int32_t)(to % g_4e368c) - x0;
@@ -682,7 +660,6 @@ uint32_t AM_FASTCALL Map_TraceCellLine_42a360(uint32_t from, uint32_t to, uint32
 /* 0x42a650 */
 uint32_t AM_FASTCALL Grid_TraceLineCells(uint32_t start, uint32_t target, uint32_t *output)
 {
-    AM_TRACE(0x42a650);
     const volatile uint16_t *const map_width = &g_4e368c;
     const uint32_t width = *map_width;
     uint32_t column = start % width;
@@ -726,7 +703,6 @@ uint32_t AM_FASTCALL Grid_TraceLineCells(uint32_t start, uint32_t target, uint32
 uint32_t ObjUntyped::Grid_IsIndexInEdgeMargin(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42a7d0);
     uint32_t eax;
     eax = arg_1;
     uint32_t esi;
@@ -772,7 +748,6 @@ uint32_t ObjUntyped::Map_SetBitsFromStepCounts_42a820(void)
     uint32_t eax;
     int32_t edi = arg_1;
 
-    AM_TRACE(0x42a820);
     eax = g_4b437c;
     if (eax != 0) {
         return eax;
@@ -804,7 +779,6 @@ uint32_t ObjUntyped::Map_SetBitsFromStepCounts_42a820(void)
 uint32_t ObjUntyped::Map_SetBitsFromEightDirectionStepCounts(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x42a880);
     uint32_t eax = g_cellDirectionBits;
     uint32_t esi = (uint32_t)arg_1;
     uint8_t dl = 2;
@@ -840,7 +814,6 @@ uint32_t ObjUntyped::Map_SetBitsFromEightDirectionStepCounts(void)
 uint32_t ObjUntyped::Map_Table4e3554AtLeast15AndTable608434HighNibbleClear_42a970(void)
 {
     int32_t cell = (int32_t)this;
-    AM_TRACE(0x42a970);
     if (g_4e3554_cells[cell] < 15)
         return 0;
     return (g_608434_cells[cell] & 0xf0) == 0;
@@ -850,7 +823,6 @@ uint32_t ObjUntyped::Map_Table4e3554AtLeast15AndTable608434HighNibbleClear_42a97
 int32_t ObjUntyped::Map_CountStepsLeftUntilCellTest(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42a990);
     int32_t esi = (int32_t)arg_1 - 1;
     int32_t edi = 1;
     int32_t eax;
@@ -868,7 +840,6 @@ int32_t ObjUntyped::Map_CountStepsLeftUntilCellTest(void)
 int32_t ObjUntyped::Map_CountStepsRightUntilCellTest(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42a9c0);
     int32_t esi;
     esi = (int32_t)arg_1;
     int32_t edi;
@@ -898,7 +869,6 @@ loc_42a9e2:
 int32_t ObjUntyped::Map_CountStepsDownUntilCellTest(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42a9f0);
     int32_t result = 1;
     int32_t ecx = arg_1;
     uint16_t offset = g_4e368c;
@@ -915,7 +885,6 @@ int32_t ObjUntyped::Map_CountStepsDownUntilCellTest(void)
 int32_t ObjUntyped::Map_CountStepsUpUntilCellTest(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42aa30);
     int32_t esi;
     int32_t edi = 1;
     uint16_t cx;
@@ -944,7 +913,6 @@ int32_t ObjUntyped::Map_CountStepsUpUntilCellTest(void)
 int32_t ObjUntyped::Map_CountStepsUpLeftUntilCellTest(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42aa70);
     int32_t esi = (int32_t)arg_1;
     int32_t ecx = -1;
     int32_t eax;
@@ -971,7 +939,6 @@ int32_t ObjUntyped::Map_CountStepsUpLeftUntilCellTest(void)
 int32_t ObjUntyped::Map_CountStepsUpRightUntilCellTest(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42aac0);
     int32_t esi;
     esi = (int32_t)arg_1;
     int32_t edi;
@@ -1010,7 +977,6 @@ loc_42ab00:
 int32_t ObjUntyped::Map_CountStepsDownLeftUntilCellTest(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42ab10);
     int32_t eax;
     eax = 0;
     int32_t esi;
@@ -1046,7 +1012,6 @@ loc_42ab47:
 int32_t ObjUntyped::Map_CountStepsDownRightUntilCellTest(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42ab50);
     int32_t eax;
     eax = 0;
     int32_t esi;
@@ -1081,7 +1046,6 @@ loc_42ab87:
 /* 0x42ab90 */
 uint32_t Map_AllocCellBuffers(void)
 {
-    AM_TRACE(0x42ab90);
     uint32_t t0;
     t0 = g_4e2f9c * g_4e2fa0;
     g_6083c8 = t0;
@@ -1103,7 +1067,6 @@ loc_42abc0:
 /* 0x42abd0 */
 uint32_t Map_AllocFourZeroedCellBuffers(void)
 {
-    AM_TRACE(0x42abd0);
     g_507f78 = (unsigned char *)(lib_malloc(g_6083c8));
     if (g_507f78 == 0) {
         thunk_DebugBreak();
@@ -1142,7 +1105,6 @@ uint32_t Map_AllocFourZeroedCellBuffers(void)
 /* 0x42aca0 */
 uint32_t Map_InitCellGridState(void)
 {
-    AM_TRACE(0x42aca0);
     g_60c2e4 = 1;
     Map_InitNeighbourOffsetTables();
     Map_FillBorderMarginCellsWith7f();
@@ -1154,7 +1116,6 @@ uint32_t Map_InitCellGridState(void)
 /* 0x42acd0 */
 uint32_t Map_InitNeighbourOffsetTables(void)
 {
-    AM_TRACE(0x42acd0);
     uint32_t v0 = g_4e368c;
     g_6083f0 = v0;
     g_6083e0 = -v0;
@@ -1195,7 +1156,6 @@ uint32_t Map_InitNeighbourOffsetTables(void)
 /* 0x42ae10 */
 uint32_t Map_FillBorderMarginCellsWith7f(void)
 {
-    AM_TRACE(0x42ae10);
     uint32_t count = g_6083c8;
     if (count == 0) {
         return 0;
@@ -1219,8 +1179,6 @@ uint32_t Map_MarkBorderBitsAndAdd0x0fToTable4e3554Neighbours_42ae70(void)
 {
     uint32_t count;
     uint32_t cell;
-
-    AM_TRACE(0x42ae70);
 
     count = g_6083c8;
     g_608438 = 0xf0;
@@ -1299,7 +1257,6 @@ uint32_t Map_MarkBorderBitsAndAdd0x0fToTable4e3554Neighbours_42ae70(void)
 /* 0x42b040 */
 uint32_t Map_ClearFlagsAndFreeBuffers(void)
 {
-    AM_TRACE(0x42b040);
     g_cellBuffersAllocated = 0;
     g_4b437c = 1;
     return fn_42b060();
@@ -1310,7 +1267,6 @@ typedef uint32_t (AM_FASTCALL *CellTestFn42b0d0)(uint32_t cell);
 /* 0x42b0d0 */
 void AM_FASTCALL Path_BuildPoints_42b0d0(uint32_t id, uint32_t flags, uint32_t from, uint32_t to, struct PathResult *result, uint32_t arg4)
 {
-    AM_TRACE(0x42b0d0);
 
     uint32_t buffer[0x30d48 / sizeof(uint32_t)];
     uint32_t goal_pos;
@@ -1373,7 +1329,6 @@ done:
 /* 0x42b2a0 */
 int32_t AM_FASTCALL Map_TraceCellPath_42b2a0(uint32_t start, uint32_t end, uint32_t *output, uint32_t flags)
 {
-    AM_TRACE(0x42b2a0);
     struct LineBuf {
         int32_t count;
         uint32_t cells[0xc351];
@@ -1447,7 +1402,6 @@ uint32_t AM_FASTCALL Map_BestCellPath_42b3c0(uint32_t *path, int32_t *cells, int
     uint32_t k;
     uint32_t path_count;
 
-    AM_TRACE(0x42b3c0);
     Map_FindCellList_42b750(path[idx - 1], path[idx], cells);
     count = cells[0];
     cells[0] = 30000;
@@ -1526,7 +1480,6 @@ uint32_t AM_FASTCALL Map_BestCellPath_42b3c0(uint32_t *path, int32_t *cells, int
 /* 0x42b600 */
 void AM_FASTCALL Path_FillCellCenterPoints_42b600(void *arg_1, void *arg_2, int32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6)
 {
-    AM_TRACE(0x42b600);
 
     uint32_t *src = (uint32_t *)arg_1;
     uint32_t *dst = (uint32_t *)arg_2;
@@ -1554,8 +1507,6 @@ void __fastcall RemoveEqualStepRun_42b670(uint32_t flags, void *path_buf)
 {
     int32_t *path = (int32_t *)path_buf;
     int32_t count;
-
-    AM_TRACE(0x42b670);
 
     if ((flags & 0x40u) == 0u || (flags & 0x04u) != 0u) {
         return;
@@ -1591,7 +1542,6 @@ void __fastcall RemoveEqualStepRun_42b670(uint32_t flags, void *path_buf)
 uint32_t ObjUntyped::Grid_ReturnSelfIfUnblocked_42b710(void)
 {
     uint32_t self_ = (uint32_t)this;
-    AM_TRACE(0x42b710);
     uint32_t var1;
 
     var1 = (((struct ObjUntyped *)(self_))->*am_pmf_at((const void *)(g_cellTestFn), (uint32_t (ObjUntyped::**)(void))0))();
@@ -1601,7 +1551,6 @@ uint32_t ObjUntyped::Grid_ReturnSelfIfUnblocked_42b710(void)
 /* 0x42b730 */
 uint32_t Map60c2e4_SetIfBuffersAllocated(void)
 {
-    AM_TRACE(0x42b730);
     if (g_60c2e4 != 1) {
         if (g_cellBuffersAllocated != 0) {
             g_60c2e4 = 1;
@@ -1620,8 +1569,6 @@ void AM_FASTCALL Map_FindCellList_42b750(uint32_t start_cell, uint32_t blocked_c
     uint32_t diff = blocked_cell - start_cell;
     uint32_t steps_left = 0xc332u;
     int32_t dir = 0;
-
-    AM_TRACE(0x42b750);
 
     *ptr = 0;
 
@@ -1694,7 +1641,6 @@ uint32_t ObjUntyped::Map_IsCellInBorderOrRejectedByCallback(void)
     uint32_t row;
     uint32_t edge;
 
-    AM_TRACE(0x42b890);
     map_width = g_4e368c;
     column = arg_1 % map_width;
     edge = 0;
@@ -1713,7 +1659,6 @@ uint32_t ObjUntyped::Map_IsCellInBorderOrRejectedByCallback(void)
 uint32_t ObjUntyped::Set_g_60c2e0_Clear_g_60c2e4_ThenForward_Map60c2e4_SetIfBuffersAllocated_WithEcx0_42b8f0(void)
 {
     uint32_t val = (uint32_t)this;
-    AM_TRACE(0x42b8f0);
 
     g_60c2e0 = val;
     g_60c2e4 = 0;
@@ -1723,7 +1668,6 @@ uint32_t ObjUntyped::Set_g_60c2e0_Clear_g_60c2e4_ThenForward_Map60c2e4_SetIfBuff
 /* 0x42b910 */
 int32_t AM_FASTCALL Map_ApproxDistanceCells(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x42b910);
     uint16_t divisor = g_4e368c;
     uint32_t ecx = arg_1;
     uint32_t edx = arg_2;
@@ -1760,7 +1704,6 @@ int32_t AM_FASTCALL Map_ApproxDistanceCells(uint32_t arg_1, uint32_t arg_2)
 /* 0x42b970 */
 void AM_FASTCALL Map_FindCellChain_42b970(uint32_t from, uint32_t to, uint32_t unused, uint32_t *out)
 {
-    AM_TRACE(0x42b970);
     struct Rec507f80 *const recs = (struct Rec507f80 *)a_507f80;
     uint32_t *const open = (uint32_t *)a_608458;
     uint32_t width = g_4e368c;
@@ -1828,7 +1771,6 @@ void AM_FASTCALL Map_FindCellChain_42b970(uint32_t from, uint32_t to, uint32_t u
 /* 0x42bb10 */
 void Map_UpdateCellNeighbors_42bb10(void)
 {
-    AM_TRACE(0x42bb10);
     enum { LEFT, RIGHT, UP, DOWN };
     static const uint8_t steps[][7] = {
         {RIGHT, DOWN, DOWN, LEFT, LEFT, UP, UP},
@@ -1853,7 +1795,7 @@ void Map_UpdateCellNeighbors_42bb10(void)
     ((volatile struct Rec507f80 *)a_507f80)[link].bucket_prev = 0;
     record->bucket_next = 0;
 
-    uint32_t cell = AM_AT(volatile uint32_t, 0x608428);
+    uint32_t cell = (*(volatile uint32_t *)am_addr_0x608428);
     record = (volatile struct Rec507f80 *)(uintptr_t)*current_record;
     *neighbor = cell;
     uint32_t delta = cell - record->parent_cell;
@@ -1918,7 +1860,6 @@ void ObjUntyped::Map_WriteEntry507f80ForCell_42c170(void)
     uint8_t flags;
     uint32_t *head;
 
-    AM_TRACE(0x42c170);
     if ((((struct ObjUntyped *)(g_6083d4))->*am_pmf_at((const void *)(g_cellTestFn), (uint32_t (ObjUntyped::**)(void))0))() != 0)
         return;
     record_cell = g_6083d4;
@@ -1979,7 +1920,6 @@ void ObjUntyped::Map_WriteEntry507f80ForCell_42c170(void)
 /* 0x42c330 */
 uint32_t AM_FASTCALL Grid608434_SetBit_42c330(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x42c330);
     if (arg_2 == -1) {
         *(uint8_t *)(arg_1 + g_cellDirectionBits) |= 0xf0;
     } else {
@@ -1992,7 +1932,6 @@ uint32_t AM_FASTCALL Grid608434_SetBit_42c330(int32_t arg_1, int32_t arg_2)
 /* 0x42c370 */
 uint32_t AM_FASTCALL Set6083d0AndMask608438ByFlags_42c370(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x42c370);
     g_cellTestFn = (uint32_t)(uintptr_t)am_fnaddr_of(&ObjUntyped::Grid_IsIndexInMargin_42c3f0);
     if ((arg_1 & 0x1e00u) == 0)
         g_cellTestFn = (uint32_t)(uintptr_t)am_fnaddr_of(&ObjUntyped::Grid_CellBlockedTest_42a260);
@@ -2012,7 +1951,6 @@ uint32_t AM_FASTCALL Set6083d0AndMask608438ByFlags_42c370(uint32_t arg_1, int32_
 uint32_t ObjUntyped::Grid_IsIndexInMargin_42c3f0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42c3f0);
     uint32_t esi;
     esi = arg_1;
     uint32_t eax;
@@ -2088,7 +2026,6 @@ L_exit_true:
 /* 0x42c4a0 */
 int32_t AM_FASTCALL Map_TraceCellLine(uint32_t start, uint32_t end, struct PathLine *line)
 {
-    AM_TRACE(0x42c4a0);
     typedef uint32_t (AM_FASTCALL *CellTest)(uint32_t);
     CellTest const volatile *test = (CellTest const volatile *)(void *)&g_cellTestFn;
     const volatile uint16_t *map_width = &g_4e368c;
@@ -2148,7 +2085,6 @@ int32_t AM_FASTCALL Map_TraceCellLine(uint32_t start, uint32_t end, struct PathL
 /* 0x42c790 */
 uint32_t AM_FASTCALL Grid608424_OrBitIntoIndexAnd8Neighbours(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x42c790);
     if (arg_2 != -1) {
         uint32_t mask = 0x10 << (arg_2 & 0x1f);
         uint8_t *base = (uint8_t *)g_cellNeighbourFlags;
@@ -2172,7 +2108,6 @@ uint32_t AM_FASTCALL Grid608424_OrBitIntoIndexAnd8Neighbours(int32_t arg_1, int3
 uint32_t ObjUntyped::Map608424_UpdateCellAndNeighbours(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42c880);
     uint32_t esi = arg_1;
     ((struct ObjUntyped *)(esi))->Map608424_SetCellToOrOfNineNeighbourhoodValues();
     ((struct ObjUntyped *)(esi - 1))->Map608424_SetCellToOrOfNineNeighbourhoodValues();
@@ -2190,7 +2125,6 @@ uint32_t ObjUntyped::Map608424_UpdateCellAndNeighbours(void)
 uint32_t ObjUntyped::Map608424_SetCellToOrOfNineNeighbourhoodValues(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x42c910);
     uint32_t v1 = ((struct ObjUntyped *)(arg_1))->Grid_MaskOfSlotsWithMatchingObjectsAtCell();
     uint32_t v2 = ((struct ObjUntyped *)(arg_1 - 1))->Grid_MaskOfSlotsWithMatchingObjectsAtCell();
     uint32_t v3 = ((struct ObjUntyped *)(arg_1 + 1))->Grid_MaskOfSlotsWithMatchingObjectsAtCell();
@@ -2231,14 +2165,12 @@ uint32_t ObjUntyped::Grid_MaskOfSlotsWithMatchingObjectsAtCell(void)
 /* 0x42ca40 */
 uint32_t AM_STDCALL Nop_Ret4_42ca40(uint32_t arg_1)
 {
-    AM_TRACE(0x42ca40);
     return arg_1;
 }
 
 /* 0x42ca50 */
 uint32_t AM_FASTCALL Map_AreCellsAdjacent(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x42ca50);
     uint16_t divisor = g_4e368c;
     uint32_t ecx = arg_1;
     uint32_t edx = arg_2;

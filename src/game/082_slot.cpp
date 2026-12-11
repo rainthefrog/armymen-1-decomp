@@ -4,14 +4,12 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "army.h"
-
-#include "hybrid/082_slot.h"
 
 /* 0x43e5f0 */
 uint32_t AM_FASTCALL Point16_AddScaledUnitVector64(int32_t arg_1, int32_t arg_2, uint32_t arg_3)
@@ -21,8 +19,6 @@ uint32_t AM_FASTCALL Point16_AddScaledUnitVector64(int32_t arg_1, int32_t arg_2,
     volatile uint16_t dy;
     uint16_t x;
     uint16_t y;
-
-    AM_TRACE(0x43e5f0);
 
     dist = (double)arg_2;
     dx = (uint16_t)(int64_t)(g_4ea778_dir_dx[arg_1] * dist);
@@ -36,7 +32,6 @@ uint32_t AM_FASTCALL Point16_AddScaledUnitVector64(int32_t arg_1, int32_t arg_2,
 /* 0x43e630 */
 uint32_t Globals6969e0_Init(void)
 {
-    AM_TRACE(0x43e630);
     g_6969f0 = 2;
     g_6969e0 = 0;
     g_6969f4 = 0;
@@ -46,7 +41,6 @@ uint32_t Globals6969e0_Init(void)
 /* 0x43e650 */
 uint32_t Global6969e0_Zero_43e650(void)
 {
-    AM_TRACE(0x43e650);
     g_6969e0 = 0;
     return 0;
 }
@@ -55,7 +49,6 @@ uint32_t Global6969e0_Zero_43e650(void)
 uint32_t ObjUntyped::Globals6969e0_SetIfArgBelow2_43e660(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x43e660);
 
     if (arg_1 < 2) {
         g_6969f0 = (uint32_t)arg_1;
@@ -81,7 +74,6 @@ uint32_t ObjUntyped::Globals6969e0_SetIfArgBelow2_43e660(void)
 /* 0x43e6c0 */
 uint32_t Globals6969e0_Clear(void)
 {
-    AM_TRACE(0x43e6c0);
     g_6969e0 = 0;
     g_6969f4 = 0;
     g_triangleWavePercent = 0;
@@ -96,7 +88,6 @@ uint32_t Anim_TriangleWavePercent(void)
     uint32_t phase;
     int32_t val;
 
-    AM_TRACE(0x43e6e0);
     start = g_6969e0;
     if (start == 0)
         return g_triangleWavePercent;
@@ -114,7 +105,6 @@ uint32_t Anim_TriangleWavePercent(void)
 /* 0x43e760 */
 uint32_t Anim_StopTriangleWave_43e760(void)
 {
-    AM_TRACE(0x43e760);
     Anim_TriangleWavePercent();
     g_6969e4 = 0x7d0;
     g_6969e0 = 0x0;
@@ -124,7 +114,6 @@ uint32_t Anim_StopTriangleWave_43e760(void)
 /* 0x43e780 */
 uint32_t Anim_TriangleWavePercentGuarded_43e780(void)
 {
-    AM_TRACE(0x43e780);
     if (g_6969e0 != 0) {
         return Anim_TriangleWavePercent();
     }
@@ -135,7 +124,6 @@ uint32_t Anim_TriangleWavePercentGuarded_43e780(void)
 uint32_t ObjUntyped::Obj_GetSlotIndexByKindAndType_43e790(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x43e790);
     if (arg_1 == NULL) {
         return 0;
     }
@@ -177,7 +165,6 @@ uint32_t ObjUntyped::Obj_GetSlotIndexByKindAndType_43e790(void)
 int32_t ObjUntyped::ArmyItems_Collect_43e840(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x43e840);
     int32_t loc_408;
     int32_t loc_400[256];
 
@@ -258,8 +245,6 @@ uint32_t AM_FASTCALL DeployUnit_MapCheck_43e900(struct ObjHead *arg_1, void *arg
     uint32_t object_id;
     uint32_t kind;
 
-    AM_TRACE(0x43e900);
-
     struct SoundPlayRecord *point = (struct SoundPlayRecord *)arg_2;
 
     x = (int32_t)point->field_0x000[0] >> 4;
@@ -311,7 +296,6 @@ uint32_t AM_FASTCALL DeployUnit_MapCheck_43e900(struct ObjHead *arg_1, void *arg
 /* 0x43ea30 */
 uint32_t AM_FASTCALL DeployUnitAndSend_43ea30(void *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x43ea30);
     void *esi = arg_1;
     uint32_t edi = arg_2;
     uint32_t eax = DeployUnit_MapCheck_43e900((struct ObjHead *)(esi), (void *)edi);
@@ -338,7 +322,6 @@ uint32_t AM_FASTCALL DeployUnitAndSend_43ea30(void *arg_1, uint32_t arg_2)
 /* 0x43ea90 */
 uint32_t Set_g_696eb4_43ea90(void)
 {
-    AM_TRACE(0x43ea90);
     g_696eb4 = 0x1;
     return 0;
 }
@@ -346,7 +329,6 @@ uint32_t Set_g_696eb4_43ea90(void)
 /* 0x43eaa0 */
 void LoadObjects_Cursors(void)
 {
-    AM_TRACE(0x43eaa0);
     int i, j;
 
     if (g_696ed0 != 0)
@@ -422,7 +404,6 @@ uint32_t ObjSlots_FreeAll_43ec40(void)
 {
     uint32_t *slot;
 
-    AM_TRACE(0x43ec40);
     if (g_696ed0 != 0) {
         slot = g_696a08_slots;
         do {
@@ -448,7 +429,6 @@ uint32_t ObjSlots_FreeAll_43ec40(void)
 /* 0x43eca0 */
 uint32_t fn_43eca0(void)
 {
-    AM_TRACE(0x43eca0);
     g_4b8aa0 = 1;
     return 0;
 }
@@ -456,7 +436,6 @@ uint32_t fn_43eca0(void)
 /* 0x43ecb0 */
 uint32_t fn_43ecb0(void)
 {
-    AM_TRACE(0x43ecb0);
     g_4b8aa0 = 0;
     return 0;
 }
@@ -464,7 +443,6 @@ uint32_t fn_43ecb0(void)
 /* 0x43ecc0 */
 uint32_t AM_FASTCALL Image_ClipCenteredAtPointAndRemap(const uint16_t *image, uint32_t remap, int32_t x, int32_t y)
 {
-    AM_TRACE(0x43ecc0);
     uint32_t result = 0;
     RECT viewport = { 0, 0, 0x27f, 0x1df };
     RECT bounds;
@@ -502,7 +480,6 @@ uint32_t AM_FASTCALL Image_ClipCenteredAtPointAndRemap(const uint16_t *image, ui
 /* 0x43ed90 */
 uint32_t Cursor_SelectSlotAndDrawImage_43ed90(void)
 {
-    AM_TRACE(0x43ed90);
 
     if (g_696ed0 == 0) {
         goto	end;
@@ -607,7 +584,6 @@ end:
 int32_t ObjUntyped::Obj_Table50504cToTable50504eTriangleWaveMix_43eef0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x43eef0);
     struct NetConnection *self = (struct NetConnection *)arg_1;
     int32_t result = 0x5f;
     int32_t kind;
@@ -651,7 +627,6 @@ int32_t ObjUntyped::Obj_Table50504cToTable50504eTriangleWaveMix_43eef0(void)
 /* 0x43eff0 */
 uint32_t Point6968d4_StoreClippedProjectedPoint(void)
 {
-    AM_TRACE(0x43eff0);
     struct Obj4490d0 *obj;
     struct Vehicle *inner;
     int16_t pos[2];
@@ -720,7 +695,6 @@ uint32_t Point6968d4_StoreClippedProjectedPoint(void)
 /* 0x43f210 */
 uint32_t AM_FASTCALL MousePoint_AddDeltaClamped(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x43f210);
     uint32_t v1 = g_mouseX;
     int16_t cx = (int16_t)(arg_1 & 0xffff);
     int16_t dx = (int16_t)(arg_2 & 0xffff);
@@ -754,7 +728,6 @@ void AM_FASTCALL MousePoint_ClampDelta_43f270(int16_t arg_1, int16_t arg_2)
     int32_t cur_x;
     int32_t cur_y;
 
-    AM_TRACE(0x43f270);
     cur_x = g_4fe3e8_x;
     if (rem_x > 0 && cur_x < 0x134) {
         int16_t diff = (int16_t)(0x134 - cur_x);
@@ -815,7 +788,6 @@ void AM_FASTCALL MousePoint_ClampDelta_43f270(int16_t arg_1, int16_t arg_2)
 uint32_t ObjUntyped::Viewport_SetCenterFromObj_UpdateRect2E0_43f3e0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x43f3e0);
     struct NetConnection *obj = (struct NetConnection *)arg_1;
     uint32_t ecx = obj->field_0x268;
     struct Obj4490d0 *subobj = (struct Obj4490d0 *)ecx;
@@ -827,7 +799,6 @@ uint32_t ObjUntyped::Viewport_SetCenterFromObj_UpdateRect2E0_43f3e0(void)
 /* 0x43f410 */
 int32_t AM_FASTCALL Math_CircularAbsDiff256(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x43f410);
     int32_t diff = arg_2 - arg_1;
     int32_t sign = diff >> 31;
     int32_t abs_diff = (diff ^ sign) - sign;
@@ -841,7 +812,6 @@ int32_t AM_FASTCALL Math_CircularAbsDiff256(int32_t arg_1, int32_t arg_2)
 /* 0x43f430 */
 void PlayState_Scroll_43f430(void)
 {
-    AM_TRACE(0x43f430);
     int32_t scroll_x = 0;
     int32_t scroll_y = 0;
 
@@ -920,7 +890,6 @@ void PlayState_Scroll_43f430(void)
 /* 0x43f610 */
 uint32_t AM_FASTCALL ObjSlots_SelectSlot_43f610(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x43f610);
     g_696ec8 = arg_1;
     g_selectedSlotImage = ((uint32_t *)a_696a08)[arg_1];
     return g_selectedSlotImage;
@@ -929,7 +898,6 @@ uint32_t AM_FASTCALL ObjSlots_SelectSlot_43f610(int32_t arg_1, uint32_t arg_2)
 /* 0x43f630 */
 uint32_t Globals696eb4_ResetIfSubState1(void)
 {
-    AM_TRACE(0x43f630);
     int sub_state = ((struct Game *)(g_game))->GameState_GetSubState();
     if (sub_state == 1) {
         g_4b8a88 = 0;
@@ -944,7 +912,6 @@ uint32_t Globals696eb4_ResetIfSubState1(void)
 /* 0x43f670 */
 uint32_t ObjSlots_MoveG6968b8ToFirstFreeSlotAndSelectSlot0_43f670(void)
 {
-    AM_TRACE(0x43f670);
     if (g_4b8a88 != 2) {
         return 0;
     }
@@ -973,7 +940,6 @@ uint32_t ObjSlots_MoveG6968b8ToFirstFreeSlotAndSelectSlot0_43f670(void)
 uint32_t ObjUntyped::Control_Scroll_Toggle_43f6c0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x43f6c0);
     uint8_t al = g_4b8a88;
     int32_t esi = arg_1;
 
@@ -1005,7 +971,6 @@ uint32_t ObjUntyped::Control_Scroll_Toggle_43f6c0(void)
 /* 0x43f740 */
 uint32_t ObjSlots_SelectSlotByG6968b8KindAndTypeAndSetState2_43f740(void)
 {
-    AM_TRACE(0x43f740);
     uint64_t wide = (((struct ObjUntyped *)((void *)g_6968b8))->*am_pmf_at(am_fnaddr_of(&ObjUntyped::Obj_GetSlotIndexByKindAndType_43e790).v, (uint64_t (ObjUntyped::**)(void))0))();
     uint32_t slot = (uint32_t)wide;
     uint32_t arg_2 = (uint32_t)(wide >> 32);
@@ -1018,7 +983,6 @@ uint32_t ObjSlots_SelectSlotByG6968b8KindAndTypeAndSetState2_43f740(void)
 /* 0x43f770 */
 int32_t Obj4b4188_CountMatchingSlots1to3(void)
 {
-    AM_TRACE(0x43f770);
     int32_t esi = 1;
     int32_t edi = 1;
 
@@ -1040,7 +1004,6 @@ int32_t Obj4b4188_CountMatchingSlots1to3(void)
 /* 0x43f7b0 */
 uint32_t Obj696eac_SubmitTextEntry(void)
 {
-    AM_TRACE(0x43f7b0);
     struct Dashboard *obj = g_dashboard;
     if (obj->entry_text_length != 0) {
         obj->entry_text_length--;
@@ -1070,7 +1033,6 @@ uint32_t Obj696eac_SubmitTextEntry(void)
 /* 0x43f8a0 */
 uint32_t Obj696eac_ClearField180CallCMainFrame4089c0With0_43f8a0(void)
 {
-    AM_TRACE(0x43f8a0);
     if (g_dashboard->text_entry_active != 0) {
         g_dashboard->text_entry_active = 0;
         ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(0);
@@ -1084,7 +1046,6 @@ uint32_t Obj696eac_ClearField180CallCMainFrame4089c0With0_43f8a0(void)
 /* 0x43f8f0 */
 uint32_t AM_STDCALL Obj696eac_BeginTextEntry(uint32_t arg_1)
 {
-    AM_TRACE(0x43f8f0);
     (void)arg_1;
 
     if (g_dashboard->text_entry_active == 0) {
@@ -1103,7 +1064,6 @@ uint32_t AM_STDCALL Obj696eac_BeginTextEntry(uint32_t arg_1)
 uint32_t ObjUntyped::Obj696eac_ProcessTextEntryChar_43f970(void)
 {
     char ch = (char)this;
-    AM_TRACE(0x43f970);
 
     if (ch == 8) {
         g_dashboard->text_entry_edited = 1;
@@ -1147,7 +1107,6 @@ uint32_t ObjUntyped::Obj696eac_ProcessTextEntryChar_43f970(void)
 /* 0x43fae0 */
 uint32_t Obj696eac_TextEntryExceedsLengthOrWidth_43fae0(void)
 {
-    AM_TRACE(0x43fae0);
     struct Dashboard *v0 = g_dashboard;
     if (v0->entry_text_length < 0x1a) {
         char *v1 = (char *)(&v0->entry_text);
@@ -1166,7 +1125,6 @@ uint32_t AM_FASTCALL Widget_HandleHitPartByKind_43fb20(struct HitRegion *region,
 {
     struct DashboardEntry *entry;
 
-    AM_TRACE(0x43fb20);
     if (region == NULL)
         return 0;
     entry = region->widget;
@@ -1274,7 +1232,6 @@ typedef void (AM_FASTCALL *TextDrawnCallback)(struct Obj696eacTextData *);
 void DashboardEntry::FlaggedEntry_BlitText_43fd40(void)
 {
     struct DashboardEntry * entry = this;
-    AM_TRACE(0x43fd40);
     if (entry->widget_data == NULL)
         return;
     switch (entry->kind) {
@@ -1360,7 +1317,6 @@ void DashboardEntry::FlaggedEntry_BlitText_43fd40(void)
 uint32_t DashboardEntry::Obj696eacEntry_BltAndDraw_43ffa0(void)
 {
     struct DashboardEntry * entry = this;
-    AM_TRACE(0x43ffa0);
     if (entry == NULL || entry->widget_data == NULL ||
         (uint32_t)entry->kind > 5)
         return 0;
@@ -1427,11 +1383,7 @@ uint32_t DashboardEntry::Obj696eacEntry_BltAndDraw_43ffa0(void)
             }
         }
         if (data->field_0x028 != NULL)
-#ifdef _MSC_VER
             (data->*(data->field_0x028))();
-#else
-            (((struct Obj696eacKind4Data *)(data))->*(data->field_0x028))();
-#endif
         break;
     }
     case 5: {
@@ -1453,7 +1405,6 @@ uint32_t DashboardEntry::Obj696eacEntry_BltAndDraw_43ffa0(void)
 uint32_t Dashboard::Obj696eac_BlitImageAndEachFlaggedEntry_440210(void)
 {
     struct Dashboard * self_ = this;
-    AM_TRACE(0x440210);
 
     if (self_ == NULL) {
         return 0;
@@ -1486,7 +1437,6 @@ uint32_t Dashboard::Obj696eac_BlitImageAndEachFlaggedEntry_440210(void)
 uint32_t Dashboard::Obj696eac_BltAndDrawEnabledEntries(void)
 {
     struct Dashboard * self_ = this;
-    AM_TRACE(0x440260);
     if (self_ != NULL) {
         Obj413050_BltToPrimary((struct Image *)self_->image,
                   (int32_t)self_->image_x, (int32_t)self_->image_y);
@@ -1504,7 +1454,6 @@ uint32_t Dashboard::Obj696eac_BltAndDrawEnabledEntries(void)
 /* 0x4402b0 */
 uint32_t Obj696eac_RefreshWidgets(void)
 {
-    AM_TRACE(0x4402b0);
 
     if (g_dashboard == NULL || g_armies[0].active == 0)
         return (uint32_t)(uintptr_t)g_dashboard;
@@ -1698,7 +1647,6 @@ uint32_t Obj696eac_RefreshWidgets(void)
 /* 0x440700 */
 void AM_FASTCALL Obj696eac_ActivateRegionAtPoint(struct Dashboard *obj, const struct tagPOINT *point, uint32_t arg3)
 {
-    AM_TRACE(0x440700);
     int32_t count = obj->region_count;
     if (count <= 0)
         return;
@@ -1729,7 +1677,6 @@ void AM_FASTCALL Obj696eac_ActivateRegionAtPoint(struct Dashboard *obj, const st
 /* 0x4407b0 */
 uint32_t AM_STDCALL Viewport_AddOffsetToPoint_4407b0(int16_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4407b0);
     if (g_6a6588 == 0) {
         return 0;
     }
@@ -1748,7 +1695,6 @@ uint32_t AM_STDCALL Viewport_AddOffsetToPoint_4407b0(int16_t arg_1, int32_t arg_
 /* 0x440800 */
 uint32_t AM_STDCALL HandlerTable4d0090_LButtonDown_440800(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x440800);
     struct Game * game;
     game = g_game;
     if (((struct Game *)(game))->Game_GetFlags() != 0) {
@@ -1810,7 +1756,6 @@ done:
 /* 0x440940 */
 uint32_t Obj696eac_ActivateAtPoint_440940(void)
 {
-    AM_TRACE(0x440940);
     POINT point = { g_4fe3e8_x, g_4fe3ec_y };
     int32_t input[2] = { g_4fe3e8_x, g_4fe3ec_y };
     struct {
@@ -1857,7 +1802,6 @@ uint32_t AM_STDCALL HandlerTable4d0090_LButtonUp_Empty_440a20(uint32_t arg_1, ui
 /* 0x440a30 */
 uint32_t AttackNow_DispatchToSelectedRecord(void)
 {
-    AM_TRACE(0x440a30);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj != NULL) {
         if (obj->field_0x268 != NULL && obj->field_0x01c != 0 && g_69195c != 0) {
@@ -1874,7 +1818,6 @@ uint32_t DefendNow_DispatchToSelectedRecord(void)
     struct ArmyItem *item;
     uint32_t global;
 
-    AM_TRACE(0x440a70);
     obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->field_0x268 == NULL || obj->field_0x01c == 0)
         return (uint32_t)(uintptr_t)obj;
@@ -1891,7 +1834,6 @@ uint32_t DefendNow_DispatchToSelectedRecord(void)
 uint32_t ObjUntyped::Input_DispatchShiftFlag_440ab0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x440ab0);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj != NULL && obj->field_0x268 != NULL && obj->field_0x01c != 0 && g_69195c != 0) {
         uint16_t lo = (uint16_t)g_mouseX;
@@ -1909,7 +1851,6 @@ uint32_t ObjUntyped::Input_DispatchShiftFlag_440ab0(void)
 uint32_t ObjUntyped::Input_DispatchShiftFlag_440b20(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x440b20);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj != NULL && obj->field_0x268 != NULL && obj->field_0x01c != 0 && g_69195c != 0) {
         uint16_t ax = (uint16_t)g_mouseX;
@@ -1926,7 +1867,6 @@ uint32_t ObjUntyped::Input_DispatchShiftFlag_440b20(void)
 /* 0x440b90 */
 uint32_t Follow_OnKey(void)
 {
-    AM_TRACE(0x440b90);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj != NULL && obj->field_0x268 != 0 && obj->field_0x01c != 0 && g_69195c != 0) {
         int16_t key_state = (int16_t)imp_GetKeyState(0x10);
@@ -1939,7 +1879,6 @@ uint32_t Follow_OnKey(void)
 uint32_t ObjUntyped::Attack_RandText_440be0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x440be0);
     struct Obj4490d0 *obj;
     int32_t ptr;
     uint32_t rand_val;
@@ -2001,7 +1940,6 @@ loc_440c6c:
 uint32_t ObjUntyped::DefendNow_AddTextAndSelectSlot_440c70(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x440c70);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
 
     if (obj->field_0x268 == NULL || obj->field_0x01c == 0)
@@ -2027,7 +1965,6 @@ uint32_t ObjUntyped::DefendNow_AddTextAndSelectSlot_440c70(void)
 /* 0x440d00 */
 uint32_t Sarge_FollowIfActive_440d00(void)
 {
-    AM_TRACE(0x440d00);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->field_0x268 != 0 && obj->field_0x01c != 0) {
         int8_t val = (int8_t)g_4b8a88;
@@ -2041,7 +1978,6 @@ uint32_t Sarge_FollowIfActive_440d00(void)
 /* 0x440d30 */
 uint32_t Army_AddTextSelectSlot_440d30(void)
 {
-    AM_TRACE(0x440d30);
     int esi;
     struct Obj4490d0 *eax_ptr;
 
@@ -2079,7 +2015,6 @@ uint32_t Army_AddTextSelectSlot_440d30(void)
 /* 0x440dc0 */
 uint32_t AirStrike_AirSupportCheck_440dc0(void)
 {
-    AM_TRACE(0x440dc0);
 
     int32_t field_0x42d = Army_GetField_42d();
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
@@ -2112,7 +2047,6 @@ uint32_t AirStrike_AirSupportCheck_440dc0(void)
 uint32_t ObjUntyped::AirRecon_QueueEventAtCursor_440e50(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x440e50);
     int32_t esi;
     struct Obj4490d0 *eax_2;
     uint16_t v[2];
@@ -2155,7 +2089,6 @@ uint32_t ArmySelection_SelectNextAndCenterViewport(void)
 {
     uint32_t ret;
 
-    AM_TRACE(0x440f10);
     ret = ArmySelection_SelectNextEligible();
     if (g_4b8a88 != 1U) {
         return ret;
@@ -2175,7 +2108,6 @@ uint32_t ArmySelection_SelectNextAndCenterViewport(void)
 /* 0x440f40 */
 uint32_t Control_Scroll_Perform(void)
 {
-    AM_TRACE(0x440f40);
     struct Obj4490d0 *eax;
     int32_t ecx;
     uint8_t tmp;
@@ -2207,7 +2139,6 @@ uint32_t Control_Scroll_Perform(void)
 /* 0x440f80 */
 uint32_t Control_ChatHandler(void)
 {
-    AM_TRACE(0x440f80);
     Army_SetFields6cAnd70IfField2d0Zero_447400();
     Obj696eac_BeginTextEntry(0);
     if (((struct Game *)(g_game))->GameState_GetSubState() == 1) {
@@ -2223,7 +2154,6 @@ uint32_t Control_ChatHandler(void)
 /* 0x440fc0 */
 uint32_t Obj696eac_ToggleScrollAfterClear_440fc0(void)
 {
-    AM_TRACE(0x440fc0);
     uint32_t r = Obj696eac_ClearField180CallCMainFrame4089c0With0_43f8a0();
     if (r == 0) {
         return 0;
@@ -2244,7 +2174,6 @@ uint32_t Obj696eac_ToggleScrollAfterClear_440fc0(void)
 uint32_t ObjUntyped::Control_FireDispatch_441000(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x441000);
     struct Obj4490d0 *army = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     uint32_t result = (uint32_t)(uintptr_t)army;
     if (army->field_0x268 == NULL || army->field_0x01c == 0)
@@ -2308,7 +2237,6 @@ uint32_t ObjUntyped::Control_FireDispatch_441000(void)
 uint32_t ObjUntyped::Dashboard_ActivateRegion_4411c0(uint32_t arg_2, int32_t arg_3)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4411c0);
 
     Obj696eac_ToggleScrollAfterClear_440fc0();
 
@@ -2362,14 +2290,12 @@ set_flag:
 /* 0x441290 */
 uint32_t AM_STDCALL HandlerTable4d0090_RButtonUp_Empty_441290(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x441290);
     return 0x8;
 }
 
 /* 0x4412a0 */
 uint32_t AM_FASTCALL Mem_AllocZeroedRowPointerTable(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4412a0);
     uint32_t size = (arg_2 + 5) * arg_1;
     uint32_t ptr = lib_malloc(size);
     if (ptr == 0) {

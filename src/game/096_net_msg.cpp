@@ -2,20 +2,17 @@
 #include <math.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "imports.h"
 #include "input.h"
 
-#include "hybrid/096_net_msg.h"
-
 /* 0x44b0e0 */
 void AM_FASTCALL Net_AppendMsgType0x14IfFieldsChanged_44b0e0(struct Obj4490d0 *obj, int32_t force)
 {
-    AM_TRACE(0x44b0e0);
     struct ObjectMsg msg;
 
     if (force == 0 &&
@@ -55,7 +52,6 @@ uint32_t AM_FASTCALL Net_AppendMsgType0x14_44b190(struct Obj46c390 *arg_1, uint3
     } msg;
     uint32_t result;
 
-    AM_TRACE(0x44b190);
     msg.hdr.msg_len = 0x14;
     msg.hdr.subtype = 1;
     msg.hdr.object_id = arg_1->object_id;
@@ -72,7 +68,6 @@ uint32_t AM_FASTCALL Net_AppendMsgType0x14_44b190(struct Obj46c390 *arg_1, uint3
 /* 0x44b1f0 */
 void AM_FASTCALL Obj4490d0_SendMsg18_44b1f0(struct Obj4490d0 *obj, struct Vehicle *other, uint32_t action)
 {
-    AM_TRACE(0x44b1f0);
     struct ObjectMsg msg;
     uint32_t linked_id = (other != NULL) ? (other->packed_type_flags & 0xe3ffffffu) : action;
 
@@ -90,7 +85,6 @@ void AM_FASTCALL Obj4490d0_SendMsg18_44b1f0(struct Obj4490d0 *obj, struct Vehicl
 /* 0x44b250 */
 uint32_t AM_FASTCALL Net_SendMsgType0x19(uint32_t arg_1, void *arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x44b250);
     struct Msg425330 msg;
     uint32_t v1;
 
@@ -117,8 +111,6 @@ void AM_FASTCALL Net_SendMsg14(struct Obj4490d0 *obj, uint32_t arg)
     struct Msg425330Len14 msg;
     int32_t result;
 
-    AM_TRACE(0x44b2b0);
-
     result = (int32_t)(int16_t)((struct ObjUntyped *)(arg))->Obj4b4188_GetArray218Entry_418bb0();
     msg.hdr.msg_len = 0x14;
     msg.hdr.subtype = 0x14;
@@ -133,7 +125,6 @@ void AM_FASTCALL Net_SendMsg14(struct Obj4490d0 *obj, uint32_t arg)
 uint32_t ObjUntyped::Net_SendMsg15(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x44b300);
     struct Msg425330 msg;
     msg.msg_len = 0xc;
     msg.object_id = *(uint32_t *)arg_1;
@@ -145,7 +136,6 @@ uint32_t ObjUntyped::Net_SendMsg15(void)
 /* 0x44b330 */
 uint32_t AM_FASTCALL Net_AppendMsg_Type1a(void *arg_1, uint32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x44b330);
     struct Msg425330 msg;
     uint32_t eax = *(uint32_t *)arg_1;
     uint8_t dl = (uint8_t)arg_2;
@@ -165,7 +155,6 @@ uint32_t AM_FASTCALL Net_AppendMsg_Type1a(void *arg_1, uint32_t arg_2, uint32_t 
 uint32_t ObjectMsg::NetMsg_HandleConsumeKindCounter(void)
 {
     struct ObjectMsg * msg = this;
-    AM_TRACE(0x44b370);
     uint32_t army = ((msg->target_object_id >> 26) & 7u) - 1u;
     int32_t arg1 = (int32_t)msg->u.k6_1a.counter_kind;
     uint32_t arg3 = msg->u.k6_1a.field_0x00a;
@@ -176,7 +165,6 @@ uint32_t ObjectMsg::NetMsg_HandleConsumeKindCounter(void)
 uint32_t ObjectMsg::NetMsg_DispatchByType(void)
 {
     struct ObjectMsg * msg = this;
-    AM_TRACE(0x44b390);
     uint32_t code = (uint16_t)msg->msg_type;
     switch (code) {
     case 1:
@@ -202,7 +190,6 @@ uint32_t ObjectMsg::NetMsg_DispatchByType(void)
 uint32_t ObjectMsg::NetMsg_UpdateArmyObj_44b410(void)
 {
     struct ObjectMsg * msg = this;
-    AM_TRACE(0x44b410);
     struct Msg4346e0_k6_16 *payload = &msg->u.k6_16;
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(msg->target_object_id))->ObjId_GetArmyObj4490d0();
     uint32_t result;
@@ -249,7 +236,6 @@ uint32_t ObjectMsg::NetMsg_UpdateArmyObj_44b410(void)
 uint32_t ObjectMsg::NetMsg_RecvType1_44b4e0(void)
 {
     struct ObjectMsg * msg = this;
-    AM_TRACE(0x44b4e0);
     int32_t army_index = (int32_t)OBJID_ARMY_PLUS1(msg->target_object_id) - 1;
     if (((struct ObjUntyped *)(army_index))->Army_IsOccupied_41ac10() == 0)
         return 0;
@@ -269,7 +255,6 @@ uint32_t ObjectMsg::NetMsg_RecvType1_44b4e0(void)
 uint32_t ObjUntyped::Army_DispatchItemByKind(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44b550);
     struct ObjectMsg *msg = (struct ObjectMsg *)(intptr_t)arg_1;
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(msg->target_object_id))->ObjId_GetArmyObj4490d0();
 
@@ -311,7 +296,6 @@ uint32_t ObjUntyped::Army_DispatchItemByKind(void)
 uint32_t ObjectMsg::NetMsg_ApplyObjectRecord(void)
 {
     struct ObjectMsg * msg = this;
-    AM_TRACE(0x44b5f0);
     uint32_t mode = msg->u.k6_c17.field_0x010;
     if (g_obj_4b4188->is_host == 0 && (mode == 0 || mode == 1))
         return mode;
@@ -349,7 +333,6 @@ uint32_t ObjectMsg::NetMsg_ApplyObjectRecord(void)
 uint32_t ObjectMsg::NetMsg_RecvType14h_44b6d0(void)
 {
     struct ObjectMsg * msg = this;
-    AM_TRACE(0x44b6d0);
     struct Obj4490d0 *target = ((struct ObjUntyped *)(msg->target_object_id))->ObjId_GetArmyObj4490d0();
     if (target == NULL)
         return 0;
@@ -366,7 +349,6 @@ uint32_t ObjectMsg::NetMsg_RecvType14h_44b6d0(void)
 uint32_t ObjUntyped::NetMsg_ForwardToArmyObj(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44b720);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(arg_1))->ObjId_GetArmyObj4490d0();
     if (obj != NULL) {
         return ((struct Obj4490d0 *)(obj))->Obj4490d0_ReleaseAndNotify_448590();

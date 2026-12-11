@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/057_grid.h"
 
 /* 0x42cab0 */
 uint32_t AM_FASTCALL ObjE4_CheckPositionLimits_42cab0(struct ObjE4 *obj, int32_t x, int32_t y)
 {
-    AM_TRACE(0x42cab0);
     struct ObjE4Image *img;
 
     if (obj == NULL) {
@@ -71,7 +68,6 @@ uint32_t AM_FASTCALL ObjE4_CheckPositionLimits_42cab0(struct ObjE4 *obj, int32_t
 uint32_t ObjUntyped::Flag_PowerOfTwoToIndex(void)
 {
     int32_t flag = (int32_t)this;
-    AM_TRACE(0x42cb80);
     if (flag > 8) {
         if (flag > 0x20) {
             if (flag > 0x80) {
@@ -117,7 +113,6 @@ uint32_t ObjUntyped::Flag_PowerOfTwoToIndex(void)
 /* 0x42cc00 */
 int32_t AM_FASTCALL ObjList_CompareDrawOrder(struct ObjE4 *a1, struct ObjE4 *a2)
 {
-    AM_TRACE(0x42cc00);
 
     if (a1 == NULL || a2 == NULL) {
         return 0;
@@ -154,7 +149,6 @@ int32_t AM_FASTCALL ObjList_CompareDrawOrder(struct ObjE4 *a1, struct ObjE4 *a2)
 /* 0x42cc70 */
 uint32_t AM_FASTCALL ObjList_InsertSortedByDrawOrder(int32_t node, void *list_head_ptr)
 {
-    AM_TRACE(0x42cc70);
 
     struct ObjE4 **head_ptr = (struct ObjE4 **)list_head_ptr;
     struct ObjE4 *head = *head_ptr;
@@ -203,7 +197,6 @@ uint32_t AM_FASTCALL ObjList_InsertSortedByDrawOrder(int32_t node, void *list_he
 uint32_t ObjUntyped::Obj_InsertIntoCellsByDrawOrder_42ccf0(void)
 {
     int32_t node = (int32_t)this;
-    AM_TRACE(0x42ccf0);
 
     struct ObjE4 *obj = (struct ObjE4 *)(intptr_t)node;
     struct CellGrid *grid;
@@ -266,7 +259,6 @@ void AM_FASTCALL ObjList_ReorderNodeByDrawOrder_42ce30(struct ObjE4SortNode *nod
     struct ObjE4SortNode *cur;
     struct ObjE4SortNode *p;
 
-    AM_TRACE(0x42ce30);
     if (node->next != NULL &&
         ObjList_CompareDrawOrder(node->object, node->next->object) > 0) {
         cur = node->next;
@@ -324,7 +316,6 @@ void AM_FASTCALL ObjList_ReorderNodeByDrawOrder_42ce30(struct ObjE4SortNode *nod
 /* 0x42cf60 */
 uint32_t AM_FASTCALL DList_UnlinkNode(int32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x42cf60);
     int esi = 0;
     int *ecx = (int *)arg_1;
     int **edx = (int **)arg_2;
@@ -353,7 +344,6 @@ uint32_t AM_FASTCALL DList_UnlinkNode(int32_t arg_1, void *arg_2)
 /* 0x42cfa0 */
 uint32_t AM_FASTCALL ObjE4_RelinkGridCellsIfMoved_42cfa0(void *p, int32_t force)
 {
-    AM_TRACE(0x42cfa0);
     struct ObjE4 *obj = (struct ObjE4 *)(p);
     uint32_t type = (uint32_t)obj->grid_type;
     struct CellGrid *grid = type <= 3 ? &g_4e3568_grids[type] : NULL;
@@ -474,7 +464,6 @@ uint32_t AM_FASTCALL ObjE4_RelinkGridCellsIfMoved_42cfa0(void *p, int32_t force)
 /* 0x42d2e0 */
 int32_t AM_FASTCALL CreateObject(int32_t arg_1, int32_t arg_2, struct ObjE4 *obj, uint32_t grid_type)
 {
-    AM_TRACE(0x42d2e0);
 
     struct CellGrid *grid = (grid_type <= 3U) ? (g_4e3568_grids + grid_type) : NULL;
 
@@ -541,7 +530,6 @@ uint32_t ObjE4::Obj_ReleaseEntryArrayAndFree_42d420(void)
     struct CellGrid *grid;
     int16_t n = obj->grid_link_count;
 
-    AM_TRACE(0x42d420);
     if (n == 0)
         return 0;
     grid = (uint32_t)obj->grid_type <= 3 ? &g_4e3568_grids[obj->grid_type] : NULL;
@@ -562,7 +550,6 @@ uint32_t ObjE4::Obj_ReleaseEntryArrayAndFree_42d420(void)
 /* 0x42d4e0 */
 uint32_t AM_FASTCALL ObjE4_ForceRelinkGridCells_42d4e0(void *p, uint32_t edx_in)
 {
-    AM_TRACE(0x42d4e0);
     struct ObjE4 *obj = (struct ObjE4 *)(p);
     uint32_t flags = obj->flags_linked_0x2;
     uint32_t arg = edx_in;
@@ -581,7 +568,6 @@ uint32_t AM_FASTCALL ObjE4_ForceRelinkGridCells_42d4e0(void *p, uint32_t edx_in)
 /* 0x42d530 */
 void AM_FASTCALL ObjE4_42d530(struct ObjE4 *obj, int32_t grid_type, struct ObjE4Image *img)
 {
-    AM_TRACE(0x42d530);
 
     if (img == NULL) {
         return;
@@ -648,7 +634,6 @@ void AM_FASTCALL ObjE4_42d530(struct ObjE4 *obj, int32_t grid_type, struct ObjE4
 /* 0x42d610 */
 void Viewport_Update_42d610(void)
 {
-    AM_TRACE(0x42d610);
 
     Viewport_Move_40df00();
 
@@ -686,7 +671,6 @@ void Viewport_Update_42d610(void)
 uint32_t ObjUntyped::Viewport_BltFastTiles_42d710(void)
 {
     const struct tagRECT * bounds = (const struct tagRECT *)this;
-    AM_TRACE(0x42d710);
     const int32_t left_px = bounds->left;
     const int32_t top_px = bounds->top;
     const int32_t right_px = bounds->right;
@@ -805,7 +789,6 @@ static void draw_tile_row(const int16_t **base, const int16_t **overlay,
 void ObjUntyped::Tiles_DrawVisible(void)
 {
     const struct tagRECT * bounds = (const struct tagRECT *)this;
-    AM_TRACE(0x42dba0);
     const int32_t first_col = bounds->left >> 4;
     const int32_t last_col = bounds->right >> 4;
     const int32_t first_row = bounds->top >> 4;
@@ -845,7 +828,6 @@ void ObjUntyped::Tiles_DrawVisible(void)
 uint32_t ObjUntyped::Rects60da6c_RedrawIntersecting(void)
 {
     struct tagRECT * rect = (struct tagRECT *)this;
-    AM_TRACE(0x42e380);
 
     uint16_t index = g_60da7e;
     struct Rec42e380 *entries = (struct Rec42e380 *)a_60da6c;
@@ -866,7 +848,6 @@ uint32_t ObjUntyped::Rects60da6c_RedrawIntersecting(void)
 /* 0x42e3d0 */
 uint32_t Nop_42e3d0(void)
 {
-    AM_TRACE(0x42e3d0);
     return 0;
 }
 
@@ -874,7 +855,6 @@ uint32_t Nop_42e3d0(void)
 uint32_t ObjUntyped::Viewport_RedrawRect_42e3e0(void)
 {
     struct tagRECT * rect = (struct tagRECT *)this;
-    AM_TRACE(0x42e3e0);
 
     if (rect->top == rect->bottom || rect->left == rect->right) {
         return DDraw_ColorFillBack();
@@ -901,7 +881,6 @@ uint32_t ObjUntyped::Viewport_RedrawRect_42e3e0(void)
 /* 0x42e460 */
 uint32_t DDraw_WithLockedBackSurface_42e460(void)
 {
-    AM_TRACE(0x42e460);
     if (DDraw_LockBackSurface() != 0) {
         struct { uint32_t a; uint32_t b; uint32_t c; uint32_t d; } args = { g_viewportRect, g_viewportOriginY, g_4e2fdc - 1, g_4e2fe0 - 1 };
         ((struct ObjUntyped *)(&args))->DrawObjectsInRectSorted_42ea80();
@@ -913,7 +892,6 @@ uint32_t DDraw_WithLockedBackSurface_42e460(void)
 /* 0x42e4b0 */
 void Viewport_ScrollRedraw_42e4b0(void)
 {
-    AM_TRACE(0x42e4b0);
     RECT *const view = &g_4e2fd4_viewport;
     RECT *const cached = &g_4e2fe4_viewport;
     if (view->top == view->bottom || view->left == view->right) {
@@ -970,7 +948,6 @@ void Viewport_ScrollRedraw_42e4b0(void)
 /* 0x42e670 */
 void AM_FASTCALL ObjList60c2f8_InsertSorted(struct ObjE4 *obj, const struct tagRECT *rect)
 {
-    AM_TRACE(0x42e670);
     struct ObjE4SortNode *p;
     struct ObjE4SortNode *first;
     struct ObjE4SortNode *node;
@@ -1107,7 +1084,6 @@ uint32_t AM_FASTCALL Grid_DrawObjectsInRectSorted(struct Rec42e950Area *area, st
     struct GridCellLink *link;
     struct ObjE4 *obj;
 
-    AM_TRACE(0x42e950);
     g_61017c = 0;
     g_objSortStartIndex = 0xffffffff;
 
@@ -1152,7 +1128,6 @@ uint32_t AM_FASTCALL Grid_DrawObjectsInRectSorted(struct Rec42e950Area *area, st
 void ObjUntyped::DrawObjectsInRectSorted_42ea80(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x42ea80);
     const RECT *rect = (const struct tagRECT *)(arg_1);
     const struct CellGrid *grid = &g_4e3568_grids[3];
     unsigned shift = (unsigned)grid->shift & 31;
@@ -1200,7 +1175,6 @@ void ObjUntyped::DrawObjectsInRectSorted_42ea80(void)
 /* 0x42ebc0 */
 void Gfx_LockSurface4e2e5c(void)
 {
-    AM_TRACE(0x42ebc0);
     DDSURFACEDESC desc;
     int guarded = g_4e2dc4 != 0;
     if (guarded && g_surfaceLocked != 0)
@@ -1217,7 +1191,6 @@ void Gfx_LockSurface4e2e5c(void)
 /* 0x42ec60 */
 uint32_t Gfx_UnlockSurface4e2e5c(void)
 {
-    AM_TRACE(0x42ec60);
     uint32_t result = g_4e2dc4;
     if (result == 0) {
         IDirectDrawSurface *surface = g_4e2e5c;
@@ -1230,7 +1203,6 @@ uint32_t Gfx_UnlockSurface4e2e5c(void)
 /* 0x42ec80 */
 uint32_t UnlockSurface_42ec80(void)
 {
-    AM_TRACE(0x42ec80);
 
     if (g_4e2dc4 == 0 || g_surfaceLocked == 0)
         return 0;
@@ -1243,7 +1215,6 @@ uint32_t UnlockSurface_42ec80(void)
 /* 0x42ecc0 */
 uint32_t AM_FASTCALL Gfx_DrawSpriteByKind(struct Image *image, int32_t x, int32_t y, struct tagRECT *clip)
 {
-    AM_TRACE(0x42ecc0);
     uint8_t mode = image->renderer_selector;
     uint8_t *pixels;
 
@@ -1309,7 +1280,6 @@ uint32_t AM_FASTCALL Gfx_DrawSpriteByKind(struct Image *image, int32_t x, int32_
 /* 0x42eef0 */
 void AM_FASTCALL Obj_DrawSpriteByKindClippedToRect(struct Obj42f120 *obj, const struct tagRECT *clip_rect)
 {
-    AM_TRACE(0x42eef0);
     RECT inter;
     RECT src_rect;
     struct Image *image;
@@ -1346,7 +1316,6 @@ void AM_FASTCALL Obj_DrawSpriteByKindClippedToRect(struct Obj42f120 *obj, const 
 /* 0x42ef80 */
 void AM_FASTCALL Image_Draw(struct Image *image, int32_t x, int32_t y, struct tagRECT *clip)
 {
-    AM_TRACE(0x42ef80);
     uint8_t mode = image->renderer_selector;
 
     if (mode == 3) {
@@ -1390,7 +1359,6 @@ void AM_FASTCALL Image_Draw(struct Image *image, int32_t x, int32_t y, struct ta
 /* 0x42f120 */
 void AM_FASTCALL Obj_DrawImageClippedToRect(struct Obj42f120 *obj, const struct tagRECT *clip_rect)
 {
-    AM_TRACE(0x42f120);
     RECT inter;
     RECT src_rect;
     struct Image *image;
@@ -1434,7 +1402,6 @@ void AM_FASTCALL Obj_DrawImageClippedToRect(struct Obj42f120 *obj, const struct 
 /* 0x42f1d0 */
 uint32_t AM_FASTCALL Grid_ResizeAndClearCells(void *arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4)
 {
-    AM_TRACE(0x42f1d0);
 
     int32_t *grid = (int32_t *)arg_1;
 
@@ -1476,7 +1443,6 @@ uint32_t AM_FASTCALL Grid_ResizeAndClearCells(void *arg_1, int32_t arg_2, int32_
 uint32_t ObjUntyped::Array2d_ZeroEntriesFreeAndReset(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x42f250);
     uint32_t *esi = (uint32_t *)arg_1;
     if (esi[4] != 0) {
         uint32_t ecx = esi[0];
@@ -1501,7 +1467,6 @@ uint32_t ObjUntyped::Array2d_ZeroEntriesFreeAndReset(void)
 /* 0x42f2a0 */
 uint32_t List60da68_Reset(void)
 {
-    AM_TRACE(0x42f2a0);
     g_60da7e = 0;
     g_60da7c = 0;
     g_60da68 = 0;
@@ -1511,7 +1476,6 @@ uint32_t List60da68_Reset(void)
 /* 0x42f2c0 */
 uint32_t AM_FASTCALL List60da68_AppendRecord(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
-    AM_TRACE(0x42f2c0);
 
     uint32_t old = g_60da68;
     uint32_t si = (g_60da68 & 0xffff) + 1;
@@ -1548,7 +1512,6 @@ static void unlink_42f350(const struct DamageRectNode *n)
 uint32_t ObjUntyped::List60da68_IntersectRect_42f350(void)
 {
     const struct tagRECT * rect = (const struct tagRECT *)this;
-    AM_TRACE(0x42f350);
 
     RECT r;
     uint32_t result;
@@ -1674,7 +1637,6 @@ uint32_t ObjUntyped::List60da68_IntersectRect_42f350(void)
 /* 0x42f7d0 */
 uint32_t AM_FASTCALL BitImage_AnySetBitInClippedRect_42f7d0(const struct ObjE4 *obj, const struct tagRECT *rect)
 {
-    AM_TRACE(0x42f7d0);
     uint8_t masks[64];
     masks[0] = 0x80;
     masks[1] = 0x0;
@@ -1807,7 +1769,6 @@ uint32_t AM_FASTCALL BitImage_AnySetBitInClippedRect_42f7d0(const struct ObjE4 *
 /* 0x42fa60 */
 uint32_t AM_FASTCALL Mask_TestBitAtPoint(struct ObjE4 *obj, struct tagPOINTS *pt)
 {
-    AM_TRACE(0x42fa60);
 
     struct ObjE4Image *img = obj->current_image;
     if (img == NULL) {
@@ -1838,7 +1799,6 @@ uint32_t AM_FASTCALL Mask_TestBitAtPoint(struct ObjE4 *obj, struct tagPOINTS *pt
 /* 0x42faf0 */
 uint32_t AM_FASTCALL Grid_ObjectHitTestPoint(struct ObjE4 *obj, struct tagPOINTS *pt)
 {
-    AM_TRACE(0x42faf0);
     struct ObjE4Image *img = obj->current_image;
     if (img == NULL) {
         return 0;
@@ -1889,7 +1849,6 @@ uint32_t AM_FASTCALL Grid_ObjectHitTestPoint(struct ObjE4 *obj, struct tagPOINTS
 /* 0x42fc20 */
 struct Obj42ff20 * AM_FASTCALL Grid_ChainHitsInCellAtPoint(struct tagPOINTS *pt, struct CellGrid *grid, struct Obj42ff20 *head)
 {
-    AM_TRACE(0x42fc20);
 
     uint32_t shift = (uint32_t)grid->shift & 0x1fu;
     uint32_t row_shift = (uint32_t)grid->row_shift & 0x1fu;
@@ -1927,7 +1886,6 @@ int32_t ObjUntyped::Grid_CollectHitsAtPoint(void)
     int16_t * point = (int16_t *)this;
     int32_t head;
 
-    AM_TRACE(0x42fca0);
     g_610188 = 0;
     head = (int)(Grid_ChainHitsInCellAtPoint((struct tagPOINTS *)(point), (struct CellGrid *)(a_4e3568), 0));
     head = (int)(Grid_ChainHitsInCellAtPoint((struct tagPOINTS *)(point), (struct CellGrid *)(a_4e3590), (struct Obj42ff20 *)(head)));
@@ -1938,7 +1896,6 @@ int32_t ObjUntyped::Grid_CollectHitsAtPoint(void)
 uint32_t ObjUntyped::Grid_ChainHitsAtPoint_42fce0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42fce0);
     uint32_t eax;
     uint32_t esi = arg_1;
 
@@ -1956,7 +1913,6 @@ uint32_t ObjUntyped::Grid_ChainHitsAtPoint_42fce0(void)
 /* 0x42fd20 */
 uint32_t AM_FASTCALL Rect_Intersects_42fd20(uint32_t a, uint32_t b)
 {
-    AM_TRACE(0x42fd20);
     RECT out;
     uint32_t hit;
 
@@ -1975,7 +1931,6 @@ struct Obj42ff20 * AM_FASTCALL Grid_FindOverlapsInRect_42fd40(const struct tagRE
     struct GridCellLink **cell_ptr;
     int32_t y;
 
-    AM_TRACE(0x42fd40);
     shift = grid->shift;
     if (Rect_Intersect((const RECT *)a_4e2fc4, rect, &clip_rect) == 0)
         return NULL;
@@ -2041,7 +1996,6 @@ struct Obj42ff20 * AM_FASTCALL Grid_FindOverlapsInRect_42fd40(const struct tagRE
 uint32_t ObjUntyped::Grids_FindOverlapsInRectAllThree_42ff20(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x42ff20);
     int32_t r1 = (int)(Grid_FindOverlapsInRect_42fd40((const struct tagRECT *)(arg_1), (struct CellGrid *)(a_4e3590), 0));
     int32_t r2 = (int)(Grid_FindOverlapsInRect_42fd40((const struct tagRECT *)(arg_1), (struct CellGrid *)(a_4e357c), (struct Obj42ff20 *)(r1)));
     return (uint32_t)Grid_FindOverlapsInRect_42fd40((const struct tagRECT *)(arg_1), (struct CellGrid *)(a_4e3568), (struct Obj42ff20 *)(r2));

@@ -5,13 +5,11 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/090_weapon.h"
 
 /* 0x445a50 */
 uint32_t AM_FASTCALL Sound_PlayByKindAtPoint_445a50(uint32_t ecx_arg, int32_t edx_arg, uint32_t kind, int16_t *pos, struct Rec445a50 *rec, uint32_t arg4)
@@ -20,7 +18,6 @@ uint32_t AM_FASTCALL Sound_PlayByKindAtPoint_445a50(uint32_t ecx_arg, int32_t ed
     uint32_t r;
     int32_t dx, dy, i;
 
-    AM_TRACE(0x445a50);
     switch (kind) {
     case 3:
     case 4:
@@ -73,7 +70,6 @@ uint32_t AM_FASTCALL Sound_PlayByKindAtPoint_445a50(uint32_t ecx_arg, int32_t ed
 /* 0x445c70 */
 void AM_FASTCALL Obj_FireWeaponDispatch_445c70(int32_t army, struct Weapon *obj, const struct tagPOINTS *point, int32_t arg4, uint32_t arg5, int32_t arg6, uint32_t arg7, uint32_t id)
 {
-    AM_TRACE(0x445c70);
     uint32_t result = 0;
     int32_t kind = obj->kind;
 
@@ -148,7 +144,6 @@ uint64_t AM_FASTCALL GetFireRangeAndAngle_445fe0(struct Weapon *arg_1, void *arg
     int32_t angle;
     int32_t scaled;
 
-    AM_TRACE(0x445fe0);
     kind = arg_1->kind;
     range = ((struct ObjUntyped *)(kind))->Table50504e_GetShortByIndex_445c60();
 
@@ -183,7 +178,6 @@ uint64_t AM_FASTCALL GetFireRangeAndAngle_445fe0(struct Weapon *arg_1, void *arg
 /* 0x4460e0 */
 uint32_t AM_FASTCALL SetField19_4460e0(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4460e0);
     ((uint8_t *)arg_1)[0x19] = (uint8_t)arg_2;
     return 0;
 }
@@ -192,7 +186,6 @@ uint32_t AM_FASTCALL SetField19_4460e0(int32_t arg_1, uint32_t arg_2)
 uint32_t Weapon::Obj_AddGlobal4b3f70Field4c_ToField8(void)
 {
     struct Weapon * obj = this;
-    AM_TRACE(0x4460f0);
     obj->reload_elapsed_ms += (int32_t)g_game->frame_delta_ms;
     return (uint32_t)obj->reload_elapsed_ms;
 }
@@ -201,7 +194,6 @@ uint32_t Weapon::Obj_AddGlobal4b3f70Field4c_ToField8(void)
 uint32_t ObjE4::Obj_ClearWeaponElapsedMs_446110(void)
 {
     struct ObjE4 * self_ = this;
-    AM_TRACE(0x446110);
     self_->field_0x008 = 0;
     return 0;
 }
@@ -210,7 +202,6 @@ uint32_t ObjE4::Obj_ClearWeaponElapsedMs_446110(void)
 uint32_t Weapon::Weapon_IntervalElapsed_446120(void)
 {
     struct Weapon * weapon = this;
-    AM_TRACE(0x446120);
     int32_t eax;
     int32_t esi;
 
@@ -226,7 +217,6 @@ uint32_t Weapon::Weapon_IntervalElapsed_446120(void)
 uint32_t Weapon::Value_IsNotOneOf_1_3_7_8_10(void)
 {
     struct Weapon * obj = this;
-    AM_TRACE(0x446140);
     switch (obj->kind) {
     case 1:
     case 3:
@@ -242,7 +232,6 @@ uint32_t Weapon::Value_IsNotOneOf_1_3_7_8_10(void)
 /* 0x446190 */
 struct Weapon * AM_FASTCALL Obj446190_Init_446190(struct Weapon *obj, int32_t kind, int32_t count)
 {
-    AM_TRACE(0x446190);
     if (obj == NULL)
         obj = (struct Weapon *)lib_malloc(0x28);
     const struct WeaponTypeRecord *rec = &g_505044[kind];
@@ -311,7 +300,6 @@ struct Weapon * AM_FASTCALL Obj446190_Init_446190(struct Weapon *obj, int32_t ki
 uint32_t ObjUntyped::Obj_FreeField20Block(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x446350);
     if (arg_1 != 0) {
         struct Obj4490d0 *obj = (struct Obj4490d0 *)arg_1;
         if (obj->field_0x068_low == 0x19 || obj->field_0x06c_b2 == 0x6) {
@@ -332,7 +320,6 @@ uint32_t ObjUntyped::Obj_FreeField20Block(void)
 uint32_t ObjUntyped::Obj_SendMsgType7ThenCall4463b0_446390(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x446390);
     uint32_t esi = arg_1;
     uint32_t eax = ((struct ObjUntyped *)((void *)esi))->Net_SendMsgType7();
     uint32_t result = ((struct ObjUntyped *)((int32_t)esi))->Rec4e30ec_ClearPosSetFlags64UpdateCell_4463b0();
@@ -343,7 +330,6 @@ uint32_t ObjUntyped::Obj_SendMsgType7ThenCall4463b0_446390(void)
 uint32_t ObjUntyped::Rec4e30ec_ClearPosSetFlags64UpdateCell_4463b0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4463b0);
     struct MapObject *rec = (struct MapObject *)(uintptr_t)arg_1;
     uint32_t edi = rec->cell;
 
@@ -359,7 +345,6 @@ uint32_t ObjUntyped::Rec4e30ec_ClearPosSetFlags64UpdateCell_4463b0(void)
 /* 0x4463e0 */
 uint32_t AM_FASTCALL Rec4e30ec_SetPosOfFirstFlag20RecAndDispatchOrQueue_4463e0(void *arg_1, int32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x4463e0);
 
     struct Weapon *obj = (struct Weapon *)arg_1;
     struct MapObject *recs = g_4e30ec_recs;
@@ -419,8 +404,6 @@ uint32_t AM_FASTCALL SetPointAndCell_446530(struct Obj4490d0 *obj, uint32_t a2, 
     uint32_t cell;
     int32_t x, y;
 
-    AM_TRACE(0x446530);
-
     flags_7c = obj->field_0x07c | 1;
 
     x = (int16_t)((int16_t)(uint16_t)a3 >> 4);
@@ -458,8 +441,6 @@ uint32_t AM_FASTCALL Army_SnapPointIfOccupied_446600(struct Weapon *a1, uint32_t
     int32_t index;
     struct MapObject *rec;
     uint32_t cell_arg;
-
-    AM_TRACE(0x446600);
 
     if (a1 == NULL)
         return 0;

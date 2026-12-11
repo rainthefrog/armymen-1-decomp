@@ -4,21 +4,18 @@
 #include <string.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "imports.h"
 #include "input.h"
 
-#include "hybrid/129_lobby.h"
-
 /* 0x4662c0 */
 uint32_t ObjUntyped::Lobby_Initialize(void)
 {
     struct Obj6a5944 ** self = (struct Obj6a5944 **)this;
-    AM_TRACE(0x4662c0);
     Table4d8108_StopAndReleaseEntriesByCategory();
     imp_GetFocus();
     ((struct ObjUntyped *)((int32_t)g_main_wnd))->CMainFrame_GetWindowHandle();
@@ -80,7 +77,6 @@ uint32_t ObjUntyped::Lobby_Initialize(void)
 uint32_t ObjUntyped::MainFrame_KillTimerResetState_4664d0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4664d0);
     if (g_main_wnd->timer_id != 0) {
         imp_KillTimer(g_main_wnd->hwnd, g_main_wnd->timer_id);
         g_main_wnd->timer_id = 0;
@@ -95,7 +91,6 @@ uint32_t ObjUntyped::MainFrame_KillTimerResetState_4664d0(void)
 /* 0x466530 */
 uint32_t Lobby_RefreshOnFocus(void)
 {
-    AM_TRACE(0x466530);
     if (g_lobby != 0) {
         uint32_t r = Obj6a5944_GetStateIndex();
         if (r == 5) {
@@ -117,7 +112,6 @@ uint32_t Lobby_RefreshOnFocus(void)
 uint32_t ObjUntyped::ScreenState6_Construct_StartTimer(void)
 {
     void * context = (void *)this;
-    AM_TRACE(0x466590);
 
     Table4d8108_StopAndReleaseEntriesByCategory();
     imp_GetFocus();
@@ -168,7 +162,6 @@ uint32_t ObjUntyped::ScreenState6_Construct_StartTimer(void)
 uint32_t ObjUntyped::MainFrame_KillTimerResetState_466720(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x466720);
     struct CMainFrame *mw = g_main_wnd;
 
     if (mw->timer_id != 0) {
@@ -187,7 +180,6 @@ uint32_t ObjUntyped::MainFrame_KillTimerResetState_466720(void)
 /* 0x466780 */
 uint32_t Lobby_CheckFocusUpdate(void)
 {
-    AM_TRACE(0x466780);
     uint32_t eax;
     eax = (uint32_t)g_lobby;
     uint32_t esi;
@@ -219,7 +211,6 @@ skip:
 uint32_t Obj6a5050::Obj6a5050_SetAndSend_4667e0(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x4667e0);
 
     int32_t idx = self->field_0x038;
     int32_t cur = (int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
@@ -258,7 +249,6 @@ uint32_t Obj6a5050::Obj6a5050_SetAndSend_4667e0(void)
 /* 0x4668b0 */
 uint32_t AM_FASTCALL Obj6a5050_ChdirToCampaignsAndSetState_4668b0(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4668b0);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(uintptr_t)arg_1;
     (void)arg_2;
 
@@ -294,7 +284,6 @@ uint32_t AM_FASTCALL Obj6a5050_ChdirToCampaignsAndSetState_4668b0(uint32_t arg_1
 uint32_t ObjUntyped::ResetNetConnectionOpenAudioAndClearGameField0x68_4669b0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4669b0);
     (void)arg_1;
 
     struct NetConnection *connection = g_obj_4b4188;
@@ -315,7 +304,6 @@ uint32_t ObjUntyped::ResetNetConnectionOpenAudioAndClearGameField0x68_4669b0(voi
 uint32_t Obj6a5050::Lobby_LoadRuleFile(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x466a00);
     struct Obj4678c0 record;
     char name[0x40];
 
@@ -380,7 +368,6 @@ uint32_t Obj6a5050::Lobby_LoadRuleFile(void)
 uint32_t Obj6a5050::RulList_SetEntryTextsAndMarkCurrent(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x466c90);
     if (g_ruleListScrollIndex != 0) {
         int32_t idx = (int32_t)(g_ruleListScrollIndex - 1);
         struct Obj45cc50 *panel = g_lobby->children[19];
@@ -420,7 +407,6 @@ uint32_t Obj6a5050::RulList_SetEntryTextsAndMarkCurrent(void)
 uint32_t Obj6a5050::Obj6a5944_SetEntryStatesByRulNameMatch(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x466e50);
 
     if ((int32_t)(g_ruleListScrollIndex + 4) <= (int32_t)g_ruleFileNameCount) {
         int32_t idx = (int32_t)(g_ruleListScrollIndex + 1);
@@ -464,14 +450,12 @@ uint32_t Obj6a5050::Obj6a5944_SetEntryStatesByRulNameMatch(void)
 /* 0x467010 */
 uint32_t ReturnConst_0_467010(void)
 {
-    AM_TRACE(0x467010);
     return 0;
 }
 
 /* 0x467020 */
 uint32_t ReturnConst_0_467020(void)
 {
-    AM_TRACE(0x467020);
     return 0;
 }
 
@@ -479,7 +463,6 @@ uint32_t ReturnConst_0_467020(void)
 uint32_t Obj6a5944::Lobby_UpdateSlotObjectStates(void)
 {
     struct Obj6a5944 * context = this;
-    AM_TRACE(0x467030);
     uint32_t result;
 
     for (int32_t group_index = 0; group_index < 4; ++group_index) {
@@ -516,7 +499,6 @@ uint32_t Obj6a5944::Lobby_UpdateSlotObjectStates(void)
 uint32_t Obj6a5944::Lobby_UpdateSelectedBitmaps(void)
 {
     struct Obj6a5944 * context = this;
-    AM_TRACE(0x4670e0);
     int32_t group_index;
 
     ((struct ObjUntyped *)((uint32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
@@ -547,7 +529,6 @@ uint32_t Obj6a5944::Lobby_UpdateSelectedBitmaps(void)
 /* 0x467160 */
 int32_t AM_FASTCALL Gfx_TruncateStringToFitWidth(char *text, struct Obj45cc50 *box)
 {
-    AM_TRACE(0x467160);
 
     size_t len = 0;
     while (text[len] != '\0') {
@@ -572,7 +553,6 @@ int32_t AM_FASTCALL Gfx_TruncateStringToFitWidth(char *text, struct Obj45cc50 *b
 /* 0x4671c0 */
 uint32_t Lobby_UpdateItemTexts_4671c0(void)
 {
-    AM_TRACE(0x4671c0);
     HWND hWnd = (HWND)((struct ObjUntyped *)((int32_t)g_main_wnd))->CMainFrame_GetWindowHandle();
     HWND hFocusedWnd = imp_GetFocus();
     if (hFocusedWnd == hWnd) {
@@ -594,7 +574,6 @@ uint32_t Lobby_UpdateItemTexts_4671c0(void)
 uint32_t Obj6a5944::Lobby_UpdateFourItemTextsFromObj4b4188_467200(void)
 {
     struct Obj6a5944 * context = this;
-    AM_TRACE(0x467200);
 
     for (int32_t slot = 0; slot < 4; ++slot) {
         struct ArmyItem *item = (struct ArmyItem *)(uintptr_t)
@@ -631,7 +610,6 @@ uint32_t Obj6a5944::Lobby_UpdateFourItemTextsFromObj4b4188_467200(void)
 uint32_t ObjUntyped::Net_GetPlayerStatus_4672a0(void)
 {
     int32_t player_id = (int32_t)this;
-    AM_TRACE(0x4672a0);
 
     uint32_t average = (uint32_t)((struct ObjUntyped *)((uint32_t)player_id))->Net_AverageEntry674268Samples();
     if (player_id == g_obj_4b4188->created_player_id) {
@@ -698,7 +676,6 @@ static int rule_name_matches(char *path, const char *name)
 uint32_t Obj6a5944::Lobby_ScanRuleFiles(void)
 {
     struct Obj6a5944 * self = this;
-    AM_TRACE(0x467330);
     char **names = (char ** )(a_6a5a98);
     union {
         char path[0x8c + sizeof(WIN32_FIND_DATAA)];
@@ -812,7 +789,6 @@ uint32_t Obj6a5944::Lobby_ScanRuleFiles(void)
 /* 0x467720 */
 uint32_t AM_FASTCALL Net_ReportRemoteMapError(int32_t error_code, uint32_t map_name)
 {
-    AM_TRACE(0x467720);
     char tagged_message[0x7f];
     char formatted_message[0x40];
     const char *name = (const char *)(uintptr_t)map_name;
@@ -850,7 +826,6 @@ uint32_t AM_FASTCALL Net_ReportRemoteMapError(int32_t error_code, uint32_t map_n
 /* 0x467830 */
 uint32_t Packet506b68_SendWithCode0_467830(void)
 {
-    AM_TRACE(0x467830);
     return ((struct ObjUntyped *)(0))->Packet506b68_SendWithCode();
 }
 
@@ -858,7 +833,6 @@ uint32_t Packet506b68_SendWithCode0_467830(void)
 int32_t Obj6a5944::Lobby_RevalidateMapAndLoadImage_467840(void)
 {
     struct Obj6a5944 * this_obj = this;
-    AM_TRACE(0x467840);
     struct Obj4678c0 result;
     struct Obj45cc50 *ctrl;
     int32_t res;
@@ -889,7 +863,6 @@ int32_t Obj6a5944::Lobby_RevalidateMapAndLoadImage_467840(void)
 int32_t Obj4678c0::Lobby_ValidateMap(void)
 {
     struct Obj4678c0 * result = this;
-    AM_TRACE(0x4678c0);
     memset(result, 0, sizeof(*result));
     ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
 
@@ -936,7 +909,6 @@ int32_t Obj4678c0::Lobby_ValidateMap(void)
 uint32_t ObjUntyped::Net_ReportRemoteMapErrorForCode(void)
 {
     int32_t selector = (int32_t)this;
-    AM_TRACE(0x467a70);
     switch (selector) {
     case 1:
         Net_ReportRemoteMapError(1, (uint32_t)(uintptr_t)g_game->string_5c.data);
@@ -957,7 +929,6 @@ uint32_t ObjUntyped::Net_ReportRemoteMapErrorForCode(void)
 uint32_t Obj6a5944::TextLines6a570c_DrawInChildRect(void)
 {
     struct Obj6a5944 * arg_1 = this;
-    AM_TRACE(0x467ad0);
     RECT box;
     int16_t extent[4];
     char text[0x84];
@@ -1006,7 +977,6 @@ uint32_t Obj6a5944::TextLines6a570c_DrawInChildRect(void)
 uint32_t ObjUntyped::Lobby_UpdateRule(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x467c10);
     uint32_t result;
     int32_t length = 0;
     int32_t buf_size;
@@ -1036,7 +1006,6 @@ uint32_t ObjUntyped::Lobby_UpdateRule(void)
 uint32_t Obj6a5944::DrawTextBoxes6a5a50_6a5948_467c90(void)
 {
     struct Obj6a5944 * arg_1 = this;
-    AM_TRACE(0x467c90);
     struct {
         RECT rect;
         char text[0x104];
@@ -1092,7 +1061,6 @@ uint32_t Obj6a5944::DrawTextBoxes6a5a50_6a5948_467c90(void)
 uint32_t ObjUntyped::ClearAndTestField9cPair_467e40(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x467e40);
     uint32_t result = 0;
     int32_t *field_b0 = *(int32_t **)(arg_1 + 0xb0);
     int32_t *field_9c_b0 = field_b0 + 0x9c / 4;
@@ -1115,7 +1083,6 @@ uint32_t ObjUntyped::ClearAndTestField9cPair_467e40(void)
 uint32_t ObjUntyped::Obj_DrawTextLinesThenTextBoxes(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x467e90);
     uint32_t esi = arg_1;
     uint32_t eax = ((struct Obj6a5944 *)(esi))->TextLines6a570c_DrawInChildRect();
     uint32_t result = ((struct Obj6a5944 *)(esi))->DrawTextBoxes6a5a50_6a5948_467c90();
@@ -1125,7 +1092,6 @@ uint32_t ObjUntyped::Obj_DrawTextLinesThenTextBoxes(void)
 /* 0x467eb0 */
 uint32_t PtrArray6a5a98_FreeAll(void)
 {
-    AM_TRACE(0x467eb0);
     uint32_t count;
     count = g_ruleFileNameCount;
     uint32_t i;
@@ -1155,7 +1121,6 @@ skip_loop:
 uint32_t ObjUntyped::StrQueue6a570c_AppendLine(void)
 {
     char * a1 = (char *)this;
-    AM_TRACE(0x467f00);
     uint32_t eax = 0;
 
     if (!g_lobby) {
@@ -1213,7 +1178,6 @@ uint32_t ObjUntyped::StrQueue6a570c_AppendLine(void)
 /* 0x467ff0 */
 int32_t AM_FASTCALL Gfx_DrawTextWrapped(struct tagRECT *bounds, char *text, int32_t limit, uint32_t color, int32_t font)
 {
-    AM_TRACE(0x467ff0);
 
     if (bounds == NULL || text == NULL)
         return 0;

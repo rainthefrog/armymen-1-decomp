@@ -3,19 +3,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/024_command_list.h"
 
 /* 0x4157e0 */
 void ObjE4SeqTable::CommandList_Check(void)
 {
     struct ObjE4SeqTable * table = this;
-    AM_TRACE(0x4157e0);
     int32_t count = table->entry_count;
     struct ObjE4SeqEntry *entry = table->sequence_entries;
 
@@ -31,14 +28,12 @@ void ObjE4SeqTable::CommandList_Check(void)
 void ObjUntyped::CommandList_CheckSmashed(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x415830);
     ((struct ObjE4SeqTable *)((void *)((struct Game *)(arg_1))->boot_camp_active))->CommandList_Check();
 }
 
 /* 0x415840 */
 uint32_t AM_FASTCALL Obj416430_TurnTurretByMouseOrCommand_415840(struct Vehicle *obj, int32_t cmd, int32_t ref)
 {
-    AM_TRACE(0x415840);
 
     struct ObjE4 *sprites = obj->sprite;
 

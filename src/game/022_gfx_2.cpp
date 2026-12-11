@@ -3,21 +3,18 @@
 #include <string.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "imports.h"
 #include "input.h"
 #include "army.h"
 
-#include "hybrid/022_gfx_2.h"
-
 /* 0x413800 */
 uint32_t Text_CreateFontsAndInitGlyphTables(void)
 {
-    AM_TRACE(0x413800);
     {
         HDC hdc;
 
@@ -42,7 +39,6 @@ uint32_t Text_CreateFontsAndInitGlyphTables(void)
 /* 0x4138e0 */
 uint32_t Shutdown_FreePtrArrayAndDeleteGdiTable4e9f48(void)
 {
-    AM_TRACE(0x4138e0);
     uint32_t result = 0;
     uint32_t *entry = &g_fontHandles;
     uint32_t *end = &g_4e9f68;
@@ -58,7 +54,6 @@ uint32_t Shutdown_FreePtrArrayAndDeleteGdiTable4e9f48(void)
 /* 0x413900 */
 uint32_t AM_FASTCALL Surface_RestoreAndGetDC_413900(void *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x413900);
     IDirectDrawSurface *surface = (struct IDirectDrawSurface *)(arg_1);
 
     if (surface == NULL || IDirectDrawSurface_Restore(surface) != DD_OK)
@@ -70,7 +65,6 @@ uint32_t AM_FASTCALL Surface_RestoreAndGetDC_413900(void *arg_1, uint32_t arg_2)
 /* 0x413930 */
 uint32_t AM_FASTCALL fn_413930(void *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x413930);
     IDirectDrawSurface *surface = (struct IDirectDrawSurface *)(arg_1);
     return (uint32_t)IDirectDrawSurface_ReleaseDC(surface, (HDC)(uintptr_t)arg_2);
 }
@@ -78,7 +72,6 @@ uint32_t AM_FASTCALL fn_413930(void *arg_1, uint32_t arg_2)
 /* 0x413940 */
 uint32_t AM_FASTCALL Gfx_TextOut(void *arg_1, int32_t arg_2, int32_t arg_3, char *arg_4, int32_t arg_5)
 {
-    AM_TRACE(0x413940);
     if (arg_5 != 0) {
         imp_SetTextColor(arg_1, g_textColor);
         imp_SetBkColor(arg_1, g_4e9f6c);
@@ -91,14 +84,12 @@ uint32_t AM_FASTCALL Gfx_TextOut(void *arg_1, int32_t arg_2, int32_t arg_3, char
 /* 0x4139a0 */
 uint32_t AM_FASTCALL wrap_SelectObject(void *arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4139a0);
     return (uint32_t)imp_SelectObject(arg_1, (void *)(*(int32_t *)((char *)a_4e9f48 + arg_2 * 4)));
 }
 
 /* 0x4139b0 */
 void AM_FASTCALL Gfx_GetTextExtent(struct HDC__ *hdc, const char *text, struct tagSIZE *size)
 {
-    AM_TRACE(0x4139b0);
     int len = (int)strlen(text);
     if (len == 0) {
         size->cx = 0;
@@ -111,7 +102,6 @@ void AM_FASTCALL Gfx_GetTextExtent(struct HDC__ *hdc, const char *text, struct t
 /* 0x4139f0 */
 uint32_t AM_FASTCALL Gdi_SetTextCharExtraThenMapMode(void *arg_1, int32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x4139f0);
     int32_t result = imp_SetTextCharacterExtra(arg_1, arg_3);
     if (result != 0x80000000) {
         imp_SetMapMode(arg_1, arg_2);
@@ -123,14 +113,12 @@ uint32_t AM_FASTCALL Gdi_SetTextCharExtraThenMapMode(void *arg_1, int32_t arg_2,
 void ObjUntyped::Set_g_4b2878_ToTwoMinusEcxNonzero_413a20(void)
 {
     int32_t x = (int32_t)this;
-    AM_TRACE(0x413a20);
     g_4b2878 = x ? 1 : 2;
 }
 
 /* 0x413a30 */
 uint32_t AM_FASTCALL Gfx_DrawText(void *surface, uint32_t x, int32_t y, char *text, int32_t font, void *size)
 {
-    AM_TRACE(0x413a30);
     uint32_t result = 1;
     int len = (int)strlen(text);
     uint32_t colours[16] = {
@@ -174,7 +162,6 @@ uint32_t AM_FASTCALL Gfx_DrawText(void *surface, uint32_t x, int32_t y, char *te
 /* 0x413be0 */
 int32_t AM_FASTCALL Gfx_TextWidth(const char *text, int32_t font)
 {
-    AM_TRACE(0x413be0);
     if (strlen(text) == 0)
         return 0;
     IDirectDrawSurface *surf = g_primarySurface;
@@ -191,7 +178,6 @@ int32_t AM_FASTCALL Gfx_TextWidth(const char *text, int32_t font)
 /* 0x413c50 */
 int32_t AM_FASTCALL Gfx_MeasureText(const char *text, int16_t *out, int32_t font)
 {
-    AM_TRACE(0x413c50);
     if (strlen(text) == 0)
         return 0;
     IDirectDrawSurface *surf = g_primarySurface;
@@ -217,7 +203,6 @@ uint32_t AM_FASTCALL Gfx_SelectFontOnSurfaceDC_413cf0(void *arg_1, int32_t arg_2
     HDC dc;
     uint32_t result;
 
-    AM_TRACE(0x413cf0);
     font = g_4e9f48_fonts[arg_2];
     methods = *(void ***)arg_1;
     result = ((uint32_t (AM_STDCALL *)(void *))methods[0x6c / 4])(arg_1);
@@ -234,7 +219,6 @@ uint32_t AM_FASTCALL Gfx_SelectFontOnSurfaceDC_413cf0(void *arg_1, int32_t arg_2
 /* 0x413d30 */
 uint32_t AM_FASTCALL Gfx_CreateFontFromStyleBits(char *face_name, int32_t height, uint32_t flags)
 {
-    AM_TRACE(0x413d30);
     uint32_t style = flags & 0xffff;
     return (uint32_t)(uintptr_t)imp_CreateFontA(
         height,
@@ -258,7 +242,6 @@ uint32_t AM_FASTCALL Gfx_CreateFontFromStyleBits(char *face_name, int32_t height
 int32_t ObjUntyped::Gdi_DeleteObjectIfNonNull(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x413d70);
     if (arg_1 != NULL) {
         return (int32_t)imp_DeleteObject(arg_1);
     }
@@ -268,7 +251,6 @@ int32_t ObjUntyped::Gdi_DeleteObjectIfNonNull(void)
 /* 0x413d90 */
 uint32_t AM_FASTCALL Gfx_GetTextExtentViaSurfaceDC(void *arg_1, char *arg_2, void *arg_3)
 {
-    AM_TRACE(0x413d90);
     IDirectDrawSurface *surface = (struct IDirectDrawSurface *)(arg_1);
     SIZE *extent = (struct tagSIZE *)(arg_3);
     const char *end = arg_2;
@@ -299,7 +281,6 @@ uint32_t AM_FASTCALL Gfx_GetTextExtentViaSurfaceDC(void *arg_1, char *arg_2, voi
 /* 0x413e00 */
 uint32_t AM_FASTCALL SetTextColours_413e00(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x413e00);
     g_textColor = arg_1;
     g_4e9f6c = arg_2;
     return 0;
@@ -308,7 +289,6 @@ uint32_t AM_FASTCALL SetTextColours_413e00(uint32_t arg_1, uint32_t arg_2)
 /* 0x413e10 */
 uint32_t AM_FASTCALL fn_413e10(void *arg_1, void *arg_2)
 {
-    AM_TRACE(0x413e10);
     *(uint32_t *)arg_1 = g_textColor;
     *(uint32_t *)arg_2 = g_4e9f6c;
     return 0;
@@ -321,8 +301,6 @@ int32_t ObjUntyped::Surface_SetupTextDC(void)
     const IDirectDrawSurfaceVtbl *vtable;
     HDC hdc;
     HRESULT hr;
-
-    AM_TRACE(0x413e20);
 
     vtable = surface->lpVtbl;
     hr = vtable->Restore(surface);

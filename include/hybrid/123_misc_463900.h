@@ -1,5 +1,0 @@
-#if AM_HYBRID
-#undef Screen_CreateFromDesc4d1158_StampTime
-#undef OnTimeout5000_463970
-#undef ClearFlag6a5b68ReleaseHeldAndSetSubState0Return0_463a00
-#endif

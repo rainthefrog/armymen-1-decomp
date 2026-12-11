@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/016_string.h"
 
 /* 0x40e730 */
 void AM_FASTCALL StrSlots_Set_40e730(const char *text, int32_t slot)
 {
-    AM_TRACE(0x40e730);
     if (g_4e2ef8_strs[slot] == NULL)
         g_4e2ef8_strs[slot] = (char *)lib_malloc(0x40);
     if (g_4e2ef8_strs[slot] != NULL)
@@ -27,7 +24,6 @@ void AM_FASTCALL StrSlots_Set_40e730(const char *text, int32_t slot)
 /* 0x40e790 */
 uint32_t CopyToNames_40e790(void)
 {
-    AM_TRACE(0x40e790);
 
     uint32_t eax = g_4e3688;
 
@@ -41,7 +37,6 @@ uint32_t CopyToNames_40e790(void)
 /* 0x40e7b0 */
 uint32_t StrSlots_FreeAll_40e7b0(void)
 {
-    AM_TRACE(0x40e7b0);
     uint32_t *slot = (uint32_t *)a_4e2ef8;
     uint32_t *end = (uint32_t *)a_4e2f38;
 
@@ -61,7 +56,6 @@ uint32_t StrSlots_FreeAll_40e7b0(void)
 uint32_t ObjUntyped::File_ComputeDwordXorChecksum(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x40e7f0);
     uint32_t loc_4;
     uint32_t result;
     uint32_t file_handle;
@@ -86,7 +80,6 @@ uint32_t ObjUntyped::File_ComputeDwordXorChecksum(void)
 uint32_t ObjUntyped::File_ChecksumOfNamePlus_1txt(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x40e850);
     char local_buf[0x100];
     char *src;
     char *dst;
@@ -141,7 +134,6 @@ uint32_t ObjUntyped::File_ChecksumOfNamePlus_1txt(void)
 uint32_t ObjUntyped::DirectDraw_ErrorString(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x40e8c0);
     if (arg_1 < -0x7fffbffa) {
         if (arg_1 == -0x7fffbffb) {
             return (uint32_t)s_4b1e48;
@@ -421,7 +413,6 @@ uint32_t ObjUntyped::DirectDraw_ErrorString(void)
 char * ObjUntyped::DirectSound_ErrorString(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x40ee30);
     if (arg_1 > -0x7ffbfeef) {
         if (arg_1 == -0x7ff8ffa9) {
             return (char *)s_4b20e4;
@@ -474,7 +465,6 @@ char * ObjUntyped::DirectSound_ErrorString(void)
 /* 0x40eec0 */
 uint32_t DirectSound_ErrorString_ControlNotAvailableCase_40eec0(void)
 {
-    AM_TRACE(0x40eec0);
     return (uint32_t)s_4b1fa8;
 }
 
@@ -482,7 +472,6 @@ uint32_t DirectSound_ErrorString_ControlNotAvailableCase_40eec0(void)
 char * ObjUntyped::Errno_ErrorString(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x40efb0);
     uint32_t idx = arg_1 - 2;
     if (idx > 0x22) {
         return (char *)(s_4b0474);
@@ -512,7 +501,6 @@ char * ObjUntyped::Errno_ErrorString(void)
 char * ObjUntyped::DirectInput_ErrorString(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x40f0a0);
     if (arg_1 < -0x7ffbfeef) {
         if (arg_1 == -0x7ffbfef0) {
             return (char *)(s_4b2734);

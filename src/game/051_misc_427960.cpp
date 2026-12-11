@@ -3,19 +3,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/051_misc_427960.h"
 
 /* 0x427960 */
 uint32_t ObjUntyped::DDraw_PageLockOffscreenSurface(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x427960);
     uint32_t *ecx = (uint32_t *)arg_1;
     uint32_t v1;
     uint32_t v2;
@@ -41,7 +38,6 @@ uint32_t ObjUntyped::DDraw_PageLockOffscreenSurface(void)
 uint32_t Display::Display_Flip(void)
 {
     struct Display * self = this;
-    AM_TRACE(0x4279c0);
     struct CMainFrame *main_wnd = g_main_wnd;
     if (main_wnd->flipped_to_gdi != 0)
         return (uint32_t)(uintptr_t)main_wnd;

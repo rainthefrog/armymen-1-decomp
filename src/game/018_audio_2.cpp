@@ -7,13 +7,11 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/018_audio_2.h"
 
 struct Audio_ChannelRecord {
     int32_t field_0x00;
@@ -32,7 +30,6 @@ struct Audio_SecondaryRecord {
 /* 0x40ff70 */
 int32_t AM_FASTCALL Audio_Init(uint32_t hwnd, uint32_t channels)
 {
-    AM_TRACE(0x40ff70);
 
     g_4e3aec = channels;
     g_audioChannelCount = 0x10;
@@ -93,8 +90,6 @@ uint32_t Tables4e3ae4_FreeAndCloseFiles(void)
     struct Rec4e3afc *files;
     uint32_t i;
 
-    AM_TRACE(0x410090);
-
     if (g_waveTable != 0) {
         records = (struct SoundRecord *)(uintptr_t)g_waveTable;
         for (i = 0; i < g_4e3aec; ++i, ++records) {
@@ -141,7 +136,6 @@ uint32_t Tables4e3ae4_FreeAndCloseFiles(void)
 /* 0x410190 */
 uint32_t AM_FASTCALL Audio_LoadWave(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, void *arg_4)
 {
-    AM_TRACE(0x410190);
     struct SoundRecord *rec;
     uint32_t index;
     index = 0xffffffff;
@@ -231,7 +225,6 @@ fail:
 uint32_t ObjUntyped::Table4e3ae4_ReleaseRef(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4103f0);
     if (g_waveTable == 0) {
         return 0;
     }
@@ -274,7 +267,6 @@ uint32_t ObjUntyped::Table4e3ae4_ReleaseRef(void)
 /* 0x4104b0 */
 uint32_t Obj4e3af4_ReleaseAndClear(void)
 {
-    AM_TRACE(0x4104b0);
 
     if (g_dsound != 0) {
         uint32_t result = ((uint32_t (AM_STDCALL *)(void *))(*(void ***)g_dsound)[2])((void *)g_dsound);
@@ -289,49 +281,42 @@ uint32_t Obj4e3af4_ReleaseAndClear(void)
 /* 0x4104d0 */
 uint32_t Audio_GetGlobalPtr4e3af4_4104d0(void)
 {
-    AM_TRACE(0x4104d0);
     return *(uint32_t *)a_4e3af4;
 }
 
 /* 0x4104e0 */
 long AM_FASTCALL DSBuffer_GetFrequency(struct IDirectSoundBuffer *buf, unsigned long *frequency)
 {
-    AM_TRACE(0x4104e0);
     return IDirectSoundBuffer_GetFrequency(buf, frequency);
 }
 
 /* 0x4104f0 */
 long AM_FASTCALL DSBuffer_SetFrequency(struct IDirectSoundBuffer *buf, unsigned long frequency)
 {
-    AM_TRACE(0x4104f0);
     return IDirectSoundBuffer_SetFrequency(buf, frequency);
 }
 
 /* 0x410500 */
 long AM_FASTCALL DSBuffer_GetVolume(struct IDirectSoundBuffer *buf, long *volume)
 {
-    AM_TRACE(0x410500);
     return IDirectSoundBuffer_GetVolume(buf, volume);
 }
 
 /* 0x410510 */
 long AM_FASTCALL DSBuffer_SetVolume(struct IDirectSoundBuffer *buf, long volume)
 {
-    AM_TRACE(0x410510);
     return IDirectSoundBuffer_SetVolume(buf, volume);
 }
 
 /* 0x410520 */
 long AM_FASTCALL DSBuffer_GetPan(struct IDirectSoundBuffer *buf, long *pan)
 {
-    AM_TRACE(0x410520);
     return IDirectSoundBuffer_GetPan(buf, pan);
 }
 
 /* 0x410530 */
 long AM_FASTCALL DSBuffer_SetPan(struct IDirectSoundBuffer *buf, long pan)
 {
-    AM_TRACE(0x410530);
     return IDirectSoundBuffer_SetPan(buf, pan);
 }
 
@@ -339,7 +324,6 @@ long AM_FASTCALL DSBuffer_SetPan(struct IDirectSoundBuffer *buf, long pan)
 int32_t ObjUntyped::DSBuffer_StopIfNonNull(void)
 {
     struct IDirectSoundBuffer * buf = (struct IDirectSoundBuffer *)this;
-    AM_TRACE(0x410540);
     if (buf == NULL)
         return 1;
     IDirectSoundBuffer_Stop(buf);
@@ -350,7 +334,6 @@ int32_t ObjUntyped::DSBuffer_StopIfNonNull(void)
 uint32_t CrtFile::ValidateRiffWave(void)
 {
     struct CrtFile * stream = this;
-    AM_TRACE(0x410560);
     uint32_t result = 1;
     uint64_t header;
     int found;
@@ -403,7 +386,6 @@ uint32_t CrtFile::ValidateRiffWave(void)
 /* 0x410650 */
 uint32_t AM_FASTCALL CheckFmtChunk(FILE *fp, uint32_t offset, WAVEFORMATEX *out)
 {
-    AM_TRACE(0x410650);
 
     if (lib_fseek((uint32_t)(uintptr_t)fp, offset, 0) != 0) {
         return 1;
@@ -450,7 +432,6 @@ uint32_t AM_FASTCALL CheckFmtChunk(FILE *fp, uint32_t offset, WAVEFORMATEX *out)
 /* 0x410710 */
 uint32_t AM_FASTCALL Audio_FindDataChunk(int32_t stream_handle, uint32_t start_offset, uint32_t unused_arg, void *out_size)
 {
-    AM_TRACE(0x410710);
 
     uint32_t chunk[2];
     uint32_t found = 0;
@@ -487,7 +468,6 @@ uint32_t AM_FASTCALL Audio_FindDataChunk(int32_t stream_handle, uint32_t start_o
 /* 0x4107b0 */
 uint32_t AM_FASTCALL Table4e3ae4_FindEntryById(int32_t arg_1, struct SoundRecord **arg_2, uint32_t *arg_3)
 {
-    AM_TRACE(0x4107b0);
 
     uint32_t esi_val;
     uint32_t ebx_val;
@@ -540,7 +520,6 @@ uint32_t AM_FASTCALL Table4e3ae4_FindEntryById(int32_t arg_1, struct SoundRecord
 uint32_t ObjUntyped::Table4e3ae4_HasEntryById(void)
 {
     uint32_t self_ = (uint32_t)this;
-    AM_TRACE(0x410840);
 
     uint8_t buf[56];
     uint32_t var1 = Table4e3ae4_FindEntryById(self_, (struct SoundRecord ** )(&buf[4]), (unsigned int *)(&buf[8]));
@@ -551,7 +530,6 @@ uint32_t ObjUntyped::Table4e3ae4_HasEntryById(void)
 /* 0x410870 */
 uint32_t AM_FASTCALL Table4e3ae4_FindEntryByKey0_Status(int32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x410870);
     uint32_t esi;
     esi = g_waveTable;
     uint32_t ebx;
@@ -604,8 +582,6 @@ int32_t ObjUntyped::Table4e3ae4_FindFreeSlot(void)
     uint32_t index;
     uint32_t record;
 
-    AM_TRACE(0x4108c0);
-
     count = g_audioWaveCount;
     if (count >= g_4e3aec) {
         *(uint32_t *)self_ = UINT32_MAX;
@@ -631,7 +607,6 @@ int32_t ObjUntyped::Table4e3ae4_FindFreeSlot(void)
 /* 0x410910 */
 uint32_t AM_FASTCALL StringTable4e3afc_FindOrAddByTagAndText(uint32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x410910);
     uint32_t * ebx;
     ebx = (uint32_t *)g_stringTableHead;
     uint32_t ebp;
@@ -771,8 +746,6 @@ int32_t ObjUntyped::StringTable4e3afc_GetTagById(void)
     uint32_t esi;
     uint32_t edi;
 
-    AM_TRACE(0x410a30);
-
     if (g_audioInitialized == 0) {
         return 0;
     }
@@ -806,7 +779,6 @@ int32_t ObjUntyped::StringTable4e3afc_GetTagById(void)
 int32_t ObjUntyped::StringTable4e3afc_GetStringById(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x410a70);
     int32_t edx;
     edx = g_audioInitialized;
     int32_t eax;
@@ -850,7 +822,6 @@ uint32_t ObjUntyped::Table4e3afc_ReleaseEntryFileAndBuffer(void)
     struct Rec4e3afc *rec;
     uint32_t i;
 
-    AM_TRACE(0x410ab0);
     if (g_audioInitialized == 0 || g_stringTableHead == (uint32_t)-1)
         return 0;
     rec = (struct Rec4e3afc *)(uintptr_t)g_stringTableHead;
@@ -878,7 +849,6 @@ uint32_t ObjUntyped::Table4e3afc_ReleaseEntryFileAndBuffer(void)
 uint32_t ObjUntyped::Table4e3b0c_AllocAndInitEntries(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x410b20);
 
     uint32_t size = arg_1 * sizeof(struct SoundBufferRecord);
     g_audioEntryCount = arg_1;
@@ -929,7 +899,6 @@ uint32_t TimerTable_FreeAll(void)
     uint32_t i;
     uint32_t result = 0;
 
-    AM_TRACE(0x410be0);
     g_4e3b20 = 0;
     g_4e3b34 = 0;
 
@@ -967,7 +936,6 @@ uint32_t TimerTable_FreeAll(void)
 uint32_t ObjUntyped::File_OpenAndReadFirstBlock_410c90(void)
 {
     const char * filename = (const char *)this;
-    AM_TRACE(0x410c90);
 
     uint32_t result = 0xffffffff;
 
@@ -1004,7 +972,6 @@ uint32_t ObjUntyped::File_OpenAndReadFirstBlock_410c90(void)
 /* 0x410d40 */
 uint32_t Buf4e3b04_GetDword4(void)
 {
-    AM_TRACE(0x410d40);
     struct ObjE4 *obj = (struct ObjE4 *)(uintptr_t)g_4e3b04;
     if (obj != NULL) {
         return (unsigned int)(obj->current_image);
@@ -1012,15 +979,12 @@ uint32_t Buf4e3b04_GetDword4(void)
     return 0;
 }
 
-#if defined(_MSC_VER)
 typedef DSBUFFERDESC DSBUFFERDESC1;
 typedef char fn_410d50_desc_size[sizeof(DSBUFFERDESC1) == 0x14 ? 1 : -1];
-#endif
 
 /* 0x410d50 */
 int32_t AM_FASTCALL Audio_CreateStreamingBufferFromWave(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x410d50);
     struct SoundBufferRecord * rec;
     rec = NULL;
     int32_t id;
@@ -1119,14 +1083,12 @@ done:
 /* 0x410fd0 */
 uint32_t fn_410fd0(void)
 {
-    AM_TRACE(0x410fd0);
     return 1;
 }
 
 /* 0x410fe0 */
 uint32_t fn_410fe0(void)
 {
-    AM_TRACE(0x410fe0);
     return 1;
 }
 
@@ -1145,7 +1107,6 @@ int32_t ObjUntyped::Audio_LockBufferAndPadSilence(void)
     DWORD audio_bytes2;
     HRESULT hr;
 
-    AM_TRACE(0x410ff0);
     if (g_4e3b08 == 0 || arg_1 == -1)
         return 0;
 
@@ -1209,8 +1170,6 @@ int32_t ObjUntyped::Audio_ResetStreamAndFillBuffer(void)
     void *audio_ptr2;
     DWORD audio_bytes2;
     HRESULT hr;
-
-    AM_TRACE(0x411120);
 
     if (g_4e3b08 == 0 || arg_1 == -1) {
         return 0;
@@ -1280,7 +1239,6 @@ uint32_t ObjUntyped::Audio_StartStreamingBuffer(void)
     uint32_t level;
     MMRESULT timer_id;
 
-    AM_TRACE(0x411250);
     if (g_4e3b08 == 0 || arg_1 == -1)
         return 0;
 
@@ -1329,7 +1287,6 @@ uint32_t ObjUntyped::Audio_StartStreamingBuffer(void)
 /* 0x4113c0 */
 uint32_t AM_FASTCALL Table4e3b0c_SetFlag200Or400Key4_4113c0(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4113c0);
 
     uint32_t obj_ptr = g_4e3b08;
     uint32_t ret_val = 1;
@@ -1373,7 +1330,6 @@ uint32_t AM_FASTCALL Table4e3b0c_SetFlag200Or400Key4_4113c0(int32_t arg_1, int32
 /* 0x411430 */
 uint32_t AM_FASTCALL Table4e3b0c_SetFlag200Or400Key0xc_411430(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x411430);
 
     uint32_t esi;
     esi = 1;
@@ -1415,7 +1371,6 @@ label_41146e:
 uint32_t ObjUntyped::Timer_KillEntryTimerByKey4_4114a0(void)
 {
     int32_t key = (int32_t)this;
-    AM_TRACE(0x4114a0);
     uint32_t result = 1;
 
     if (g_4e3b08 == 0 || key == -1)
@@ -1454,7 +1409,6 @@ uint32_t ObjUntyped::Timer_KillEntryTimerByKey4_4114a0(void)
 uint32_t ObjUntyped::Timer_KillEntryTimerById_411530(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x411530);
 
     uint32_t eax = g_4e3b08;
 
@@ -1511,7 +1465,6 @@ uint32_t ObjUntyped::Timer_KillEntryTimerById_411530(void)
 uint32_t ObjUntyped::Timer_KillEvent_4115c0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4115c0);
     uint32_t eax;
     eax = g_4e3b08;
     uint32_t esi;
@@ -1581,7 +1534,6 @@ return_one:
 int32_t ObjUntyped::Table4e3b0c_ReleaseEntryByKey4(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x411680);
 
     int32_t rec_addr;
     struct SoundBufferRecord *rec;
@@ -1636,7 +1588,6 @@ finish:
 int32_t ObjUntyped::Timer_FreeEntryById(void)
 {
     int32_t id = (int32_t)this;
-    AM_TRACE(0x411720);
 
     if (g_4e3b08 == 0 || id == -1) {
         return 0;
@@ -1714,7 +1665,6 @@ done:
 uint32_t ObjUntyped::Table4e3afc_ReleaseEntryAndClear4e3b28_411820(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x411820);
     if (g_4e3b08 != 0) {
         ((struct ObjUntyped *)(arg_1))->Table4e3afc_ReleaseEntryFileAndBuffer();
         g_audioFileHandle = 0;
@@ -1726,7 +1676,6 @@ uint32_t ObjUntyped::Table4e3afc_ReleaseEntryAndClear4e3b28_411820(void)
 int32_t ObjUntyped::Table4e3b0c_GetEntryFrequencyByKey4(void)
 {
     int32_t self_ = (int32_t)this;
-    AM_TRACE(0x411840);
     int32_t loc_0;
 
     if (g_4e3b08 == 0) {
@@ -1758,7 +1707,6 @@ uint32_t AM_FASTCALL Table4e3b0c_SetEntryFrequencyByKey4(int32_t arg_1, uint32_t
     int32_t found;
     struct SoundBufferRecord *rec;
 
-    AM_TRACE(0x411880);
     if (g_4e3b08 == 0 || arg_1 == -1)
         return 0;
     found = ((struct ObjUntyped *)(arg_1))->Table4e3b0c_FindEntryByKey4();
@@ -1778,7 +1726,6 @@ int32_t ObjUntyped::Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0(void)
     struct SoundBufferRecord *rec;
     long volume;
 
-    AM_TRACE(0x4118c0);
     if (g_4e3b08 == 0)
         return 0;
     if (id == -1)
@@ -1795,7 +1742,6 @@ int32_t ObjUntyped::Table4e3b0c_IdIfFoundAndCall410500Zero_4118c0(void)
 /* 0x411900 */
 uint32_t AM_FASTCALL Audio_SetBufferVolumeById(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x411900);
     uint32_t esi = 1;
 
     if (g_4e3b08 == 0 || arg_1 == -1) {
@@ -1824,7 +1770,6 @@ int32_t ObjUntyped::Table4e3b0c_GetEntryPanByKey4(void)
     struct SoundBufferRecord *rec;
     long pan;
 
-    AM_TRACE(0x411940);
     if (g_4e3b08 == 0)
         return 0;
     if (arg_1 == -1)
@@ -1841,7 +1786,6 @@ int32_t ObjUntyped::Table4e3b0c_GetEntryPanByKey4(void)
 /* 0x411980 */
 uint32_t AM_FASTCALL Table4e3b0c_SetEntryPanByKey4(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x411980);
     uint32_t eax = g_4e3b08;
     uint32_t esi = 1;
     uint32_t edi = arg_2;
@@ -1880,7 +1824,6 @@ uint32_t AM_STDCALL Table4e3b0c_TimeKillEventAndFlag80ByField28_4119c0(int32_t a
     } *timer_flags;
     uint16_t flags;
 
-    AM_TRACE(0x4119c0);
     eax = g_4e3b08;
     if (eax == 0)
         return eax;
@@ -1944,7 +1887,6 @@ uint32_t ObjUntyped::Audio_UpdateStreamingBuffer(void)
     DWORD bytes2;
     struct SoundBufferRecord *linked;
 
-    AM_TRACE(0x411a40);
     buf = rec->field_0x014;
     if (buf == NULL)
         goto	done;
@@ -2030,7 +1972,6 @@ done:
 /* 0x411df0 */
 uint32_t AM_FASTCALL Audio_ReadStreamFromDataStart_PadSilence(struct SoundBufferRecord *rec, void *dest, uint32_t size)
 {
-    AM_TRACE(0x411df0);
 
     if (g_4e3b08 == 0 || rec->field_0x00c == -1)
         return 0;
@@ -2081,7 +2022,6 @@ uint32_t AM_FASTCALL Audio_ReadStreamFromDataStart_PadSilence(struct SoundBuffer
 /* 0x411f90 */
 uint32_t AM_FASTCALL Audio_ReadStreamFromCurrentPos_PadSilence(struct SoundBufferRecord *rec, void *dest, uint32_t size, uint32_t mark)
 {
-    AM_TRACE(0x411f90);
     struct SoundRecord *entry;
     uint32_t index;
     uint32_t file;
@@ -2162,7 +2102,6 @@ int32_t ObjUntyped::Table4e3b0c_FindEntryByKey4(void)
     uint32_t index;
     uint32_t count;
 
-    AM_TRACE(0x4121a0);
     if (g_4e3b08 == 0)
         return -1;
     if (arg_1 == -1)
@@ -2191,7 +2130,6 @@ int32_t ObjUntyped::Table4e3b0c_FindEntryByKey4(void)
 int32_t ObjUntyped::Table4e3b0c_FindEntryByKey0xc(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4121e0);
     int32_t eax;
     int32_t esi;
     uint32_t edx;
@@ -2235,7 +2173,6 @@ int32_t Table4e3b0c_FindFreeEntry(void)
     uint32_t index;
     uint32_t limit;
 
-    AM_TRACE(0x412220);
     if (g_4e3b08 != 0) {
         result = g_audioEntryTable;
         if (result != UINT32_MAX) {
@@ -2261,7 +2198,6 @@ int32_t ObjUntyped::Table4e3b0c_FindEntryByField28(void)
     uint32_t index;
     uint32_t count;
 
-    AM_TRACE(0x412260);
     if (g_4e3b08 == 0)
         return -1;
     if (arg_1 == 0)
@@ -2294,7 +2230,6 @@ uint32_t AM_FASTCALL Buf4e3b04_GetValueByKeyAndOffset(int32_t arg_1, int32_t arg
     uint32_t count;
     uint32_t target;
 
-    AM_TRACE(0x4122a0);
     if (g_4e3b08 == 0 || arg_1 == -1)
         return UINT32_MAX;
 
@@ -2323,7 +2258,6 @@ uint32_t AM_FASTCALL Buf4e3b04_GetValueByKeyAndOffset(int32_t arg_1, int32_t arg
 uint32_t ObjUntyped::Table4e3b0c_HasEntryWithField28(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4122f0);
     uint32_t edx;
     edx = g_4e3b08;
     uint32_t eax;
@@ -2368,7 +2302,6 @@ check_thresholds:
 /* 0x412340 */
 uint32_t AM_FASTCALL Table4e3b0c_SetEntryField44ByKey4(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x412340);
     if (g_4e3b08 != 0 && arg_1 != -1) {
         int32_t result = ((struct ObjUntyped *)(arg_1))->Table4e3b0c_FindEntryByKey4();
         if (result != -1) {
@@ -2383,7 +2316,6 @@ uint32_t AM_FASTCALL Table4e3b0c_SetEntryField44ByKey4(int32_t arg_1, uint32_t a
 int32_t ObjUntyped::Table4e3b08_GetEntryField44ById(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x412370);
     int32_t esi;
     esi = -1;
     int32_t eax;
@@ -2410,7 +2342,6 @@ end:
 /* 0x4123a0 */
 uint32_t fn_4123a0(void)
 {
-    AM_TRACE(0x4123a0);
     return g_4b2834;
 }
 
@@ -2418,7 +2349,6 @@ uint32_t fn_4123a0(void)
 uint32_t ObjUntyped::g_4b2834_Set_4123b0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4123b0);
     g_4b2834 = arg_1;
     return 0;
 }
@@ -2426,7 +2356,6 @@ uint32_t ObjUntyped::g_4b2834_Set_4123b0(void)
 /* 0x4123c0 */
 uint32_t Audio_ReturnVolume_4123c0(void)
 {
-    AM_TRACE(0x4123c0);
     return g_4b2838;
 }
 
@@ -2439,7 +2368,6 @@ uint32_t ObjUntyped::Table4e3b0c_SetVolumeOnAllEntries(void)
     int32_t count;
     int32_t index;
 
-    AM_TRACE(0x4123d0);
     eax = g_4e3b08;
     g_4b2838 = arg_1;
     if (eax == 0)
@@ -2469,7 +2397,6 @@ uint32_t ObjUntyped::Table4e3b0c_SetVolumeOnAllEntries(void)
 /* 0x412420 */
 uint32_t AM_FASTCALL Audio_CreateStreamingBufferFromWave_Forward_412420(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x412420);
     return Audio_CreateStreamingBufferFromWave(arg_1, arg_2, arg_3, arg_4);
 }
 
@@ -2477,7 +2404,6 @@ uint32_t AM_FASTCALL Audio_CreateStreamingBufferFromWave_Forward_412420(uint32_t
 uint32_t ObjUntyped::Audio_FreeTimerAndClearEntryById(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x412440);
     uint32_t esi = arg_1;
     ((struct ObjUntyped *)(esi))->Timer_FreeEntryById();
     return ((struct ObjUntyped *)(esi))->Table4d8108_ClearEntryById();
@@ -2487,7 +2413,6 @@ uint32_t ObjUntyped::Audio_FreeTimerAndClearEntryById(void)
 uint32_t ObjUntyped::Audio_ServiceEntryByIdFlags(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x412460);
     uint32_t edi;
     edi = (uint32_t)arg_1;
     uint16_t ax;
@@ -2523,7 +2448,6 @@ label_4124c9:
 /* 0x4124d0 */
 uint32_t Audio_ServiceStreamingEntries(void)
 {
-    AM_TRACE(0x4124d0);
     uint32_t ebx = g_audioEntryTable;
     uint32_t eax;
     uint16_t si;
@@ -2564,7 +2488,6 @@ uint32_t Audio_ServiceStreamingEntries(void)
 uint32_t ObjUntyped::Table4e3b0c_GetWord10ByKey0xc(void)
 {
     uint32_t self_ = (uint32_t)this;
-    AM_TRACE(0x412560);
     int32_t result = ((struct ObjUntyped *)(self_))->Table4e3b0c_FindEntryByKey0xc();
     if (result != -1) {
         return ((struct ObjE4 *)result)->x;

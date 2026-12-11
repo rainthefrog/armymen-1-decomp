@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/069_net_5.h"
 
 /* 0x438120 */
 uint32_t AM_FASTCALL Net_AppendMsgType0xa_438120(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x438120);
 
     uint16_t v_si = (uint16_t)(arg_1 & 0xffff);
     uint16_t v_di = (uint16_t)(arg_2 & 0xffff);
@@ -43,7 +40,6 @@ uint32_t AM_FASTCALL Net_AppendMsgType0xa_438120(uint32_t arg_1, uint32_t arg_2,
 uint32_t ObjectMsg::Obj_PlaySoundFromMsgFields_438180(void)
 {
     struct ObjectMsg * msg = this;
-    AM_TRACE(0x438180);
     return (uint32_t)Obj_PlaySound_434be0(
         ((uint32_t)(uintptr_t)msg & 0xFFFF0000u) | msg->u.k4.field_0x00c,
         msg->u.k4.field_0x00e,
@@ -68,7 +64,6 @@ uint32_t ObjectMsg::Msg_PlaySoundFromFieldsIfValue6_4381b0(void)
     uint32_t loc_c;
     uint32_t result;
 
-    AM_TRACE(0x4381b0);
     result = PackedId_Unpack4Fields_427af0(msg->target_object_id, &loc_0, &loc_4, &loc_c, &loc_8);
     if (loc_c == 6)
         result = ((struct ObjectMsg *)(msg))->Obj_PlaySoundFromMsgFields_438180();
@@ -78,21 +73,18 @@ uint32_t ObjectMsg::Msg_PlaySoundFromFieldsIfValue6_4381b0(void)
 /* 0x4381f0 */
 uint32_t fn_4381f0(void)
 {
-    AM_TRACE(0x4381f0);
     return 0;
 }
 
 /* 0x438200 */
 uint32_t fn_438200(void)
 {
-    AM_TRACE(0x438200);
     return 0;
 }
 
 /* 0x438210 */
 uint32_t AM_FASTCALL Obj_SetPositionAndCreateNode691968(uint32_t unused_param, int32_t target_obj, void *src_pos)
 {
-    AM_TRACE(0x438210);
     struct Obj4490d0 *obj = (struct Obj4490d0 *)(uintptr_t)target_obj;
     struct Point16 *source = (struct Point16 *)(uintptr_t)src_pos;
     uint32_t result;
@@ -114,7 +106,6 @@ uint32_t AM_FASTCALL Obj_SetPositionAndCreateNode691968(uint32_t unused_param, i
 uint32_t ArmyItem::Obj_SetAngle8TowardLinkTargetIfInRange_438260(void)
 {
     struct ArmyItem * self = this;
-    AM_TRACE(0x438260);
     uint32_t result = 0;
     struct Game *game = (struct Game *)(uintptr_t)self->link_object;
 
@@ -141,16 +132,14 @@ uint32_t ArmyItem::Obj_SetAngle8TowardLinkTargetIfInRange_438260(void)
 /* 0x4382e0 */
 uint32_t AM_FASTCALL ArmyItem_SetWordField0x8_4382e0(struct ObjE4 *arg_1, uint16_t arg_2)
 {
-    AM_TRACE(0x4382e0);
     *(uint16_t *)&arg_1->field_0x008 = arg_2;
     return (uint32_t)(arg_1);
 }
 
 static uint32_t direction_index(int32_t dy, int32_t distance)
 {
-    const double *scale = (const double *)(uintptr_t)0x4a0d08;
+    const double *scale = (const double *)(uintptr_t)am_addr_0x4a0d08;
     uint32_t index;
-#if defined(_MSC_VER)
     double product;
     __asm {
         fild dy
@@ -160,24 +149,12 @@ static uint32_t direction_index(int32_t dy, int32_t distance)
         fstp qword ptr product
     }
     index = (uint32_t)(int64_t)product;
-#else
-    __asm__ volatile (
-        "fildl %[dy]\n\t"
-        "fidivl %[distance]\n\t"
-        "fmull %[scale]\n\t"
-        "movl $0x471060, %%eax\n\t"
-        "call *%%eax"
-        : "=a" (index)
-        : [dy] "m" (dy), [distance] "m" (distance), [scale] "m" (*scale)
-        : "ecx", "edx", "st", "cc", "memory");
-#endif
     return index;
 }
 
 /* 0x4382f0 */
 uint32_t AM_FASTCALL Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0(struct MapObject *self, struct MapObject *target)
 {
-    AM_TRACE(0x4382f0);
     uint32_t result = ((struct ObjUntyped *)((int32_t)((self->object_id >> 26) & 7) - 1))->Army_IsOccupied_41ac10();
     if ((result && self->field_0x01c <= 0) || !target)
         return result;
@@ -229,7 +206,6 @@ uint32_t AM_FASTCALL Obj_ComputeRandomizedHeadingAndSendMsgType2_4382f0(struct M
 /* 0x438490 */
 uint32_t fn_438490(void)
 {
-    AM_TRACE(0x438490);
     return 0;
 }
 
@@ -237,7 +213,6 @@ uint32_t fn_438490(void)
 uint32_t ObjUntyped::ObjId_FindRecord(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4384a0);
     uint32_t idx = arg_1 & 0xffff;
     struct MapObject *base = g_4e30ec_recs;
     struct MapObject *entry = &base[idx];
@@ -271,7 +246,6 @@ uint32_t MapObject::Net_SendMsgType2(void)
     } msg = {0};
     uint32_t result;
 
-    AM_TRACE(0x438500);
     msg.hdr.msg_len = 0x10;
     msg.hdr.subtype = 0x2;
     msg.hdr.object_id = self->object_id;
@@ -284,7 +258,6 @@ uint32_t MapObject::Net_SendMsgType2(void)
 /* 0x438550 */
 uint32_t AM_FASTCALL ObjId_RemapIdFindRecord_438550(struct ObjectMsg *msg, struct MapObject *self)
 {
-    AM_TRACE(0x438550);
     uint32_t id = Obj4b4188_RemapIdPlayerBitsViaGetValue(msg->u.unit.attacker_id);
     uint32_t target = ((struct ObjUntyped *)(id))->ObjId_FindRecord();
 
@@ -299,7 +272,6 @@ uint32_t AM_FASTCALL ObjId_RemapIdFindRecord_438550(struct ObjectMsg *msg, struc
 uint32_t ObjUntyped::NetMsg_FindRecordAndDispatch_438580(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x438580);
     struct NetConnection * obj;
     obj = (struct NetConnection *)arg_1;
     uint32_t ecx;

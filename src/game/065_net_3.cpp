@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/065_net_3.h"
 
 /* 0x432740 */
 uint32_t fn_432740(void)
 {
-    AM_TRACE(0x432740);
     return 0;
 }
 
@@ -24,7 +21,6 @@ uint32_t fn_432740(void)
 uint32_t ObjUntyped::Net_CreateMutex(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x432750);
     uint32_t *esi = (uint32_t *)arg_1;
     esi[1] = 0;
     esi[2] = 0;
@@ -39,14 +35,12 @@ uint32_t ObjUntyped::Net_CreateMutex(void)
 int32_t NetQueue::NetQueue_GetCount_432790(void)
 {
     struct NetQueue * self = this;
-    AM_TRACE(0x432790);
     return self->count;
 }
 
 /* 0x4327a0 */
 uint32_t AM_FASTCALL Net_QueueAppend_4327a0(struct NetQueue *queue, struct NetQueueNode *node)
 {
-    AM_TRACE(0x4327a0);
 
     imp_WaitForSingleObject(queue->mutex, INFINITE);
     node->next = 0;
@@ -65,7 +59,6 @@ uint32_t AM_FASTCALL Net_QueueAppend_4327a0(struct NetQueue *queue, struct NetQu
 uint32_t NetQueue::Obj_GetField4Field14OrZero_4327e0(void)
 {
     struct NetQueue * queue = this;
-    AM_TRACE(0x4327e0);
     struct NetQueueNode *head = queue->head;
     return head == NULL ? 0 : (uint32_t)head->priority;
 }
@@ -75,8 +68,6 @@ struct NetQueueNode * NetQueue::Net_Queue_PopHead(void)
 {
     struct NetQueue * queue = this;
     struct NetQueueNode *head;
-
-    AM_TRACE(0x4327f0);
 
     imp_WaitForSingleObject(queue->mutex, INFINITE);
 
@@ -103,7 +94,6 @@ struct NetQueueNode * AM_FASTCALL Net_LockedList_InsertSorted(struct NetQueue *q
     struct NetQueueNode *cur;
     uint32_t prio;
 
-    AM_TRACE(0x432830);
     imp_WaitForSingleObject(queue->mutex, INFINITE);
 
     prio = (uint32_t)node->priority;
@@ -154,7 +144,6 @@ struct NetQueueNode * AM_FASTCALL Net_LockedList_InsertSorted(struct NetQueue *q
 uint32_t ObjUntyped::Net_MoveAllToQueue6101d0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4328e0);
     uint32_t esi;
     int32_t eax;
     uint32_t edx;
@@ -174,7 +163,6 @@ uint32_t ObjUntyped::Net_MoveAllToQueue6101d0(void)
 /* 0x432910 */
 int32_t AM_FASTCALL Net_SetOrClearNodeFlagsById(void *arg_1, int32_t arg_2, int32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x432910);
     struct NetConnection * mutex_obj;
     mutex_obj = (struct NetConnection *)arg_1;
     int32_t ebx;
@@ -218,7 +206,6 @@ label_432978:
 /* 0x432990 */
 uint32_t AM_FASTCALL Net_Queue_CopyNodeDataById(void *arg_1, int32_t arg_2, void *arg_3)
 {
-    AM_TRACE(0x432990);
     struct NetConnection **mutex_handle = (struct NetConnection **)arg_1;
     int32_t search_key = arg_2;
     void *dest = arg_3;
@@ -265,7 +252,6 @@ uint32_t AM_FASTCALL Net_Queue_CopyNodeDataById(void *arg_1, int32_t arg_2, void
 /* 0x432a00 */
 uint32_t AM_FASTCALL NodeList_TakeNodeMatchingMask67b480(void *arg_1, void *arg_2)
 {
-    AM_TRACE(0x432a00);
     struct NetQueue *queue = (struct NetQueue *)(arg_1);
     uint32_t matched = 0;
 
@@ -306,7 +292,6 @@ uint32_t NetQueue::MutexList_Walk_432a80(void)
     struct NetQueue * queue = this;
     struct NetQueueNode *node;
 
-    AM_TRACE(0x432a80);
     imp_WaitForSingleObject(queue->mutex, 0xffffffff);
 
     node = queue->head;
@@ -319,7 +304,6 @@ uint32_t NetQueue::MutexList_Walk_432a80(void)
 /* 0x432ab0 */
 void AM_FASTCALL MutexList_RemoveNode(struct NetQueue *arg_1, struct NetQueueNode *arg_2)
 {
-    AM_TRACE(0x432ab0);
 
     imp_WaitForSingleObject(arg_1->mutex, 0xffffffff);
 
@@ -355,14 +339,12 @@ void AM_FASTCALL MutexList_RemoveNode(struct NetQueue *arg_1, struct NetQueueNod
 /* 0x432b40 */
 uint32_t thunk_GetTickCount_432b40(void)
 {
-    AM_TRACE(0x432b40);
     return imp_GetTickCount();
 }
 
 /* 0x432b50 */
 int32_t GetTickCount_Add_432b50(void)
 {
-    AM_TRACE(0x432b50);
     uint32_t tick = thunk_GetTickCount_432b40();
     return (int32_t)(tick + g_67b47c);
 }
@@ -393,7 +375,6 @@ static void ack_node(struct NetPlayerRecord *p, struct NetQueueNode *n, uint32_t
 int32_t ObjUntyped::Net_ReceiveMsg_432b60(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x432b60);
     struct NetReceivedPacket * self;
     self = (struct NetReceivedPacket *)(uintptr_t)arg_1;
     struct NetMessage *msg;
@@ -604,7 +585,6 @@ finish:
 /* 0x433140 */
 uint32_t fn_433140(void)
 {
-    AM_TRACE(0x433140);
     uint32_t ustk_c;
     void *austk_8;
     void *austk_4;
@@ -619,7 +599,6 @@ uint32_t fn_433140(void)
 /* 0x433180 */
 uint32_t Net_ReceiveThread(void)
 {
-    AM_TRACE(0x433180);
 
     BOOL (WINAPI *post_message)(HWND, UINT, WPARAM, LPARAM) = imp_PostMessageA;
     DWORD (WINAPI *wait_for_events)(DWORD, const HANDLE *, BOOL, DWORD) = imp_WaitForMultipleObjects;
@@ -674,7 +653,6 @@ uint32_t Net_ReceiveThread(void)
 /* 0x4332b0 */
 uint32_t Net_StopReceiveThread(void)
 {
-    AM_TRACE(0x4332b0);
     DWORD code;
     uint32_t h;
 
@@ -704,7 +682,6 @@ uint32_t Net_StopReceiveThread(void)
 uint32_t ObjUntyped::Handle_Close(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x433360);
     uint32_t * esi = (unsigned int *)(arg_1);
     uint32_t eax = esi[0];
     esi[1] = 0;
@@ -719,7 +696,6 @@ uint32_t ObjUntyped::Handle_Close(void)
 /* 0x433390 */
 uint32_t Net_StartReceiveThread(void)
 {
-    AM_TRACE(0x433390);
     uint32_t eax;
 
     eax = ((struct ObjUntyped *)(a_6101d0))->Net_CreateMutex();
@@ -774,7 +750,6 @@ uint32_t Net_StartReceiveThread(void)
 /* 0x4334a0 */
 int32_t AM_FASTCALL Net_SendPacket_4334a0(void *packet_data, int32_t destination, uint32_t flags)
 {
-    AM_TRACE(0x4334a0);
     struct NetPacketHeader *packet = (struct NetPacketHeader *)(packet_data);
     struct NetPlayerRecord *recipient = NULL;
 
@@ -882,7 +857,6 @@ int32_t AM_FASTCALL Net_SendPacket_4334a0(void *packet_data, int32_t destination
 uint32_t ObjUntyped::Obj_SetGlobalFlagIfMatch_4337d0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4337d0);
     struct NetReceivedPacket *self = (struct NetReceivedPacket *)(uintptr_t)arg_1;
 
     if (self->msg->type == 0x31) {
@@ -897,7 +871,6 @@ uint32_t Net_ProcessQueue(void)
     struct NetQueueNode *node;
     uint32_t result = (uint32_t)(uintptr_t)g_obj_4b4188;
 
-    AM_TRACE(0x4337f0);
     if (g_obj_4b4188->net_session_active == 0)
         return result;
 
@@ -920,7 +893,6 @@ uint32_t Net_ProcessQueue(void)
 uint32_t ObjUntyped::Buf_XorChecksumDwords(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x433860);
     uint32_t result = 0;
     uint32_t *p = (uint32_t *)arg_1;
     uint32_t count = p[1] >> 2;
@@ -944,7 +916,6 @@ uint32_t ObjUntyped::Buf_XorChecksumDwords(void)
 uint32_t ObjUntyped::LoadAndFormatString(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x433880);
     char loc_120[32];
     char loc_100[256];
 
@@ -957,7 +928,6 @@ uint32_t ObjUntyped::LoadAndFormatString(void)
 /* 0x4338e0 */
 uint32_t wrap_PostMessageA_4338e0(void)
 {
-    AM_TRACE(0x4338e0);
     g_67b060 = 1;
     imp_PostMessageA((void *)(g_mainFrameWnd), 0x10, 0, 0);
     return 0;
@@ -967,7 +937,6 @@ uint32_t wrap_PostMessageA_4338e0(void)
 uint32_t ObjUntyped::Net_ResetTable674268Entry(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x433900);
     int32_t offset = (arg_1 * 64 - arg_1) * 32;
     uint32_t shift_val = 1;
     shift_val <<= (arg_1 & 0x1f);
@@ -1000,7 +969,6 @@ uint32_t ObjUntyped::Net_ResetTable674268Entry(void)
 uint32_t ObjUntyped::Table674268_AddEntry(void)
 {
     int32_t id = (int32_t)this;
-    AM_TRACE(0x433990);
     uint32_t found = 0;
 
     for (size_t i = 0; i < sizeof(g_674268_players) / sizeof(g_674268_players[0]); ++i) {
@@ -1057,7 +1025,6 @@ uint32_t ObjUntyped::Table674268_AddEntry(void)
 int32_t ObjUntyped::Net_FindEntryInTable674268ByFirstDword(void)
 {
     int32_t id = (int32_t)this;
-    AM_TRACE(0x433af0);
     int32_t result = 0;
 
     for (size_t i = 0; i < 6; ++i) {
@@ -1071,7 +1038,6 @@ int32_t ObjUntyped::Net_FindEntryInTable674268ByFirstDword(void)
 /* 0x433b10 */
 int32_t Table674268_FindEntryByLocalId(void)
 {
-    AM_TRACE(0x433b10);
     int *result = 0;
     struct LookupEntry20 *cursor = (struct LookupEntry20 *)a_674268;
     struct LookupEntry20 *end = (struct LookupEntry20 *)a_6771a8;
@@ -1091,7 +1057,6 @@ int32_t Table674268_FindEntryByLocalId(void)
 uint32_t ObjUntyped::Net_RemovePlayer(void)
 {
     int32_t id = (int32_t)this;
-    AM_TRACE(0x433b40);
     if (id == 0 || id == -1)
         return 0;
 
@@ -1130,7 +1095,6 @@ uint32_t ObjUntyped::Net_RemovePlayer(void)
 uint32_t ObjUntyped::Net_LookupEntryValueByFirstDword(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x433c80);
     int32_t result = ((struct ObjUntyped *)(arg_1))->Net_FindEntryInTable674268ByFirstDword();
     if (result != 0) {
         return ((struct Game *)result)->field_0x018;
@@ -1142,7 +1106,6 @@ uint32_t ObjUntyped::Net_LookupEntryValueByFirstDword(void)
 uint32_t ObjUntyped::Net_GetTable674268EntryDword18(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x433c90);
     int32_t result = ((struct ObjUntyped *)(arg_1))->Net_FindEntryInTable674268ByFirstDword();
     if (result != 0) {
         return ((struct Game *)result)->field_0x018;
@@ -1154,8 +1117,6 @@ uint32_t ObjUntyped::Net_GetTable674268EntryDword18(void)
 uint32_t AM_FASTCALL Obj433ca0_ResetFields(struct NetPlayerRecord *self, int32_t mode)
 {
     struct NetQueueNode *node;
-
-    AM_TRACE(0x433ca0);
 
     if (self->id != 0) {
         self->next_send_seq = 1;
@@ -1207,7 +1168,6 @@ uint32_t AM_FASTCALL Obj433ca0_ResetFields(struct NetPlayerRecord *self, int32_t
 /* 0x433da0 */
 uint32_t Table674268_ResetActiveEntries_433da0(void)
 {
-    AM_TRACE(0x433da0);
     uint32_t esi = (uint32_t)a_674268;
     do {
         uint32_t eax = *(uint32_t *)esi;
@@ -1227,7 +1187,6 @@ uint32_t Table674268_ResetActiveEntries_433da0(void)
 /* 0x433df0 */
 uint32_t AM_FASTCALL Net_AllowIdAfterInterval(int32_t this_, int32_t id)
 {
-    AM_TRACE(0x433df0);
     struct NetPlayerRecord *self = (struct NetPlayerRecord *)(uintptr_t)this_;
     uint32_t now = imp_GetTickCount();
     uint32_t interval = self->acked_packet_count;
@@ -1268,7 +1227,6 @@ uint32_t AM_FASTCALL Net_AllowIdAfterInterval(int32_t this_, int32_t id)
 /* 0x433ee0 */
 uint32_t AM_FASTCALL Net_RemoveRecordByKey(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x433ee0);
     struct Game *game = (struct Game *)arg_1;
     int32_t count = game->sfx_enabled;
     int32_t i = 0;
@@ -1314,7 +1272,6 @@ uint32_t AM_FASTCALL Net_RemoveRecordByKey(int32_t arg_1, int32_t arg_2)
 /* 0x433f70 */
 uint32_t AM_FASTCALL Samples32_Push(struct NetPlayerRecord *rec, uint32_t value)
 {
-    AM_TRACE(0x433f70);
 
     uint32_t index = rec->ring_index;
     rec->samples[index] = (int32_t)value;
@@ -1332,7 +1289,6 @@ uint32_t AM_FASTCALL Samples32_Push(struct NetPlayerRecord *rec, uint32_t value)
 int32_t NetPlayerRecord::Samples32_Average(void)
 {
     struct NetPlayerRecord * player = this;
-    AM_TRACE(0x433fa0);
     uint32_t sum = 0;
 
     for (int i = 0; i < 0x20; ++i)
@@ -1348,7 +1304,6 @@ int32_t NetPlayerRecord::Samples32_Average(void)
 int32_t ObjUntyped::Net_AverageEntry674268Samples(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x433fd0);
     int esi = 0;
     int eax = ((struct ObjUntyped *)(arg_1))->Net_FindEntryInTable674268ByFirstDword();
     if (eax == 0) {
@@ -1373,7 +1328,6 @@ int32_t ObjUntyped::Net_AverageEntry674268Samples(void)
 /* 0x434000 */
 uint32_t AM_FASTCALL Random_DiscardDraws100MinusEdx_434000(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x434000);
 
     if (arg_2 == 0) {
         return arg_1;
@@ -1397,7 +1351,6 @@ uint32_t AM_FASTCALL Random_DiscardDraws100MinusEdx_434000(uint32_t arg_1, int32
 /* 0x434040 */
 uint32_t Net_SendDueQueueEntries(void)
 {
-    AM_TRACE(0x434040);
     uint32_t ebx = imp_GetTickCount();
     while (1) {
         uint32_t eax_67b06c = g_67b06c;
@@ -1451,8 +1404,6 @@ uint32_t Net_SendPendingQueueToPeers(void)
     int32_t round = 0;
     int32_t i;
 
-    AM_TRACE(0x434100);
-
     mask = NodeList_TakeNodeMatchingMask67b480(&g_6101c0_queue, a_506268);
     while (mask != 0) {
         for (i = 1; i < 4; i++) {
@@ -1498,14 +1449,12 @@ uint32_t Net_SendPendingQueueToPeers(void)
 /* 0x434250 */
 uint32_t fn_434250(void)
 {
-    AM_TRACE(0x434250);
     return 0;
 }
 
 /* 0x434260 */
 uint32_t FormatStringAndSetState3Once_434260(void)
 {
-    AM_TRACE(0x434260);
     if (g_6771c8 == 0) {
         g_6771c8 = 1;
         ((struct ObjUntyped *)(0x46))->LoadAndFormatString();
@@ -1517,7 +1466,6 @@ uint32_t FormatStringAndSetState3Once_434260(void)
 /* 0x434290 */
 uint32_t AM_FASTCALL SetDwordAt0x420IndexedMod0x78To1_434290(int32_t *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x434290);
     if (arg_1 != NULL) {
         uint32_t quotient = arg_2 / 0x78;
         uint32_t remainder = arg_2 % 0x78;
@@ -1531,7 +1479,6 @@ uint32_t AM_FASTCALL SetDwordAt0x420IndexedMod0x78To1_434290(int32_t *arg_1, uin
 /* 0x4342b0 */
 uint32_t AM_FASTCALL ClearDwordAt0x420IndexedMod0x78_4342b0(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4342b0);
     if (arg_1 != 0) {
         int index = arg_2 % 0x78;
         int offset = 0x420 + index * 4;
@@ -1543,7 +1490,6 @@ uint32_t AM_FASTCALL ClearDwordAt0x420IndexedMod0x78_4342b0(int32_t arg_1, uint3
 /* 0x4342d0 */
 uint32_t AM_FASTCALL Obj_SetField420IndexedMod78To2_4342d0(struct NetPlayerRecord *rec, uint32_t value)
 {
-    AM_TRACE(0x4342d0);
     if (rec != NULL) {
         rec->resent_seq_marks[value % 0x78] = 2;
         return value / 0x78;
@@ -1554,7 +1500,6 @@ uint32_t AM_FASTCALL Obj_SetField420IndexedMod78To2_4342d0(struct NetPlayerRecor
 /* 0x4342f0 */
 uint32_t AM_FASTCALL Net_SetOneAndReturnQuotient_4342f0(uint32_t *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4342f0);
 
     if (arg_1 == NULL) {
         return arg_2;
@@ -1571,7 +1516,6 @@ uint32_t AM_FASTCALL Net_SetOneAndReturnQuotient_4342f0(uint32_t *arg_1, uint32_
 /* 0x434310 */
 uint32_t AM_FASTCALL ClearDwordAt0x600IndexedMod0x78_434310(struct NetPlayerRecord *rec, uint32_t value)
 {
-    AM_TRACE(0x434310);
     if (rec != NULL) {
         rec->requested_seq_marks[value % 0x78] = 0;
         return value / 0x78;
@@ -1582,7 +1526,6 @@ uint32_t AM_FASTCALL ClearDwordAt0x600IndexedMod0x78_434310(struct NetPlayerReco
 /* 0x434330 */
 uint32_t AM_FASTCALL SetDwordAt0x600IndexedMod0x78To2_434330(struct NetPlayerRecord *rec, uint32_t value)
 {
-    AM_TRACE(0x434330);
     if (rec != NULL) {
         rec->requested_seq_marks[value % 0x78] = 2;
         return value / 0x78;
@@ -1594,7 +1537,6 @@ uint32_t AM_FASTCALL SetDwordAt0x600IndexedMod0x78To2_434330(struct NetPlayerRec
 uint32_t ObjUntyped::NetMsg_SendSubtype0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x434350);
     struct Vehicle *obj = (struct Vehicle *)arg_1;
     struct {
         uint16_t field_0x000;
@@ -1632,7 +1574,6 @@ uint32_t ObjUntyped::NetMsg_SendSubtype0(void)
 uint32_t ObjUntyped::NetMsg_SendType10Subtype11(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x434400);
     struct NetConnection * obj = g_obj_4b4188;
     if (obj->direct_play_interface != 0) {
         struct Msg425330 msg;
@@ -1647,7 +1588,6 @@ uint32_t ObjUntyped::NetMsg_SendType10Subtype11(void)
 /* 0x434450 */
 uint32_t AM_FASTCALL NetMsg_SendSubtype1(const uint32_t *arg_1, uint32_t arg_2, uint32_t arg_3, const struct Pair434450 *arg_4)
 {
-    AM_TRACE(0x434450);
     if (g_obj_4b4188->direct_play_interface != NULL) {
         struct Msg425330Len14 msg;
 
@@ -1668,7 +1608,6 @@ uint32_t AM_FASTCALL NetMsg_SendSubtype1(const uint32_t *arg_1, uint32_t arg_2, 
 uint32_t ObjUntyped::NetMsg_SendSubtype2(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4344c0);
     struct NetConnection * obj = g_obj_4b4188;
     if (obj->direct_play_interface != 0) {
         struct Msg425330 msg;
@@ -1683,7 +1622,6 @@ uint32_t ObjUntyped::NetMsg_SendSubtype2(void)
 void Vehicle::NetMsg_SendSubtype13h(void)
 {
     struct Vehicle * self = this;
-    AM_TRACE(0x434500);
     if (g_obj_4b4188->direct_play_interface != NULL) {
         struct {
             struct Msg425330 header;
@@ -1701,7 +1639,6 @@ void Vehicle::NetMsg_SendSubtype13h(void)
 uint32_t ObjUntyped::NetMsg_DispatchOnSubtypeWord(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x434540);
     struct UnknownStruct {
         uint16_t field_0x002;
         uint16_t field_0x00c;
@@ -1739,7 +1676,6 @@ uint32_t ObjUntyped::NetMsg_DispatchOnSubtypeWord(void)
 uint32_t ObjUntyped::NetMsg_HandleItemDeploy_4345c0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4345c0);
     const struct Msg425330Len14 *msg = (const struct Msg425330Len14 *)(uintptr_t)arg_1;
     struct ArmyItem *item = ((struct ObjUntyped *)(msg->hdr.object_id))->Army_GetItemById();
     struct Vehicle *unit;
@@ -1771,7 +1707,6 @@ uint32_t ObjUntyped::NetMsg_HandleItemDeploy_4345c0(void)
 uint32_t ObjUntyped::NetMsg_RecvSubtype2(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x434640);
     struct ArmyItem *ecx = ((struct ObjUntyped *)(arg_1))->Army_GetItemById();
     if (ecx != NULL) {
         ((struct Vehicle *)(ecx))->Obj_FireWeapon_416c60();
@@ -1783,7 +1718,6 @@ uint32_t ObjUntyped::NetMsg_RecvSubtype2(void)
 uint32_t ObjUntyped::NetMsg_RecvSubtype13h(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x434660);
     struct ArmyItem *ecx = ((struct ObjUntyped *)(arg_1))->Army_GetItemById();
     if (ecx != NULL) {
         ((struct Vehicle *)(ecx))->Obj416430_EnterState2AndClearArmyLinks_4185f0();
@@ -1795,7 +1729,6 @@ uint32_t ObjUntyped::NetMsg_RecvSubtype13h(void)
 uint32_t ArmyItem::NetMsg_RecvSubtype11h(void)
 {
     struct ArmyItem * self = this;
-    AM_TRACE(0x434680);
     uint32_t id = (uint32_t)self->position;
     uint16_t position[2];
     uint32_t result;
@@ -1820,7 +1753,6 @@ uint32_t ArmyItem::NetMsg_RecvSubtype11h(void)
 /* 0x4346e0 */
 uint32_t AM_FASTCALL NetMsg_DispatchOnKindBits(struct ObjectMsg *msg, int32_t a2, uint32_t a3)
 {
-    AM_TRACE(0x4346e0);
     int32_t army;
     uint32_t next;
     uint32_t kind;
@@ -1884,20 +1816,17 @@ uint32_t AM_FASTCALL NetMsg_DispatchOnKindBits(struct ObjectMsg *msg, int32_t a2
 /* 0x434870 */
 uint32_t Nop_434870(void)
 {
-    AM_TRACE(0x434870);
     return 0;
 }
 
 /* 0x434880 */
 uint32_t Nop_434880(void)
 {
-    AM_TRACE(0x434880);
     return 0;
 }
 
 /* 0x434890 */
 uint32_t Nop_434890(void)
 {
-    AM_TRACE(0x434890);
     return 0;
 }

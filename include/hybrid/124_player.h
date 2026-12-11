@@ -1,5 +1,0 @@
-#if AM_HYBRID
-#undef Obj6a5944_CreateWithPlayerStats_463a20
-#undef Obj6a5050_CancelNameEntry
-#undef Player_StoreNameRowAndUpdateStats
-#endif

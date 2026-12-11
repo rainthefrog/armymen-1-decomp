@@ -3,20 +3,17 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/025_misc_415a20.h"
 
 /* 0x415a20 */
 uint32_t AM_FASTCALL Obj416430_UpdateAngle_415a20(struct Vehicle *obj, uint32_t count)
 {
-    AM_TRACE(0x415a20);
     int32_t scaled = (int32_t)(((uint32_t)g_game->frame_delta_ms * count) << 3);
-    int32_t converted = (int32_t)((double)scaled * *(const double *)0x4a08d0);
+    int32_t converted = (int32_t)((double)scaled * *(const double *)am_addr_0x4a08d0);
 
     int32_t angle = (int32_t)obj->turret_facing_angle - converted;
     uint32_t wrapped = (uint32_t)((struct ObjUntyped *)(angle))->Math_Mod256_414160();
@@ -28,7 +25,6 @@ uint32_t AM_FASTCALL Obj416430_UpdateAngle_415a20(struct Vehicle *obj, uint32_t 
 /* 0x415a80 */
 uint32_t AM_FASTCALL Obj_AdjustFieldBcByCodeAfter0x3cTicks_415a80(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x415a80);
     struct Vehicle *obj = (struct Vehicle *)(uintptr_t)arg_1;
 
     if ((int32_t)obj->incremented_timer_ms < 60)
@@ -57,7 +53,6 @@ uint32_t AM_FASTCALL Obj_AdjustFieldBcByCodeAfter0x3cTicks_415a80(int32_t arg_1,
 /* 0x415af0 */
 void AM_FASTCALL Obj_RampSpeedWordB8TowardTarget(struct Vehicle *self_, int32_t request)
 {
-    AM_TRACE(0x415af0);
     int32_t target;
     uint32_t step;
 
@@ -135,7 +130,6 @@ void AM_FASTCALL Obj_RampSpeedWordB8TowardTarget(struct Vehicle *self_, int32_t 
 /* 0x415cb0 */
 uint32_t AM_FASTCALL Obj_UpdateSpeedWordB8ByMode(struct Vehicle *self, int32_t mode)
 {
-    AM_TRACE(0x415cb0);
 
     uint32_t eax = g_game->frame_delta_ms;
     uint32_t edx;
@@ -206,14 +200,12 @@ uint32_t AM_FASTCALL Obj_UpdateSpeedWordB8ByMode(struct Vehicle *self, int32_t m
 /* 0x415dc0 */
 uint32_t Nop_415dc0(void)
 {
-    AM_TRACE(0x415dc0);
     return 0;
 }
 
 /* 0x415dd0 */
 uint32_t Table4f7330_LoadFromTable4fe9f4(void)
 {
-    AM_TRACE(0x415dd0);
     const uint16_t (*source)[4] = (const uint16_t (*)[4])a_4fe9f4;
     uint16_t (*destination)[16] = (uint16_t (*)[16])a_4f7330;
     static const unsigned int source_columns[] = {2, 0, 1, 1};
@@ -230,6 +222,5 @@ uint32_t Table4f7330_LoadFromTable4fe9f4(void)
 /* 0x415e70 */
 uint32_t fn_415e70(void)
 {
-    AM_TRACE(0x415e70);
     return 0;
 }

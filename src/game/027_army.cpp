@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/027_army.h"
 
 /* 0x4162d0 */
 uint32_t AM_FASTCALL Map_AreAllMaskCellsInBoundsAndEmpty(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4162d0);
 
     struct Mask16 *mask = (struct Mask16 *)(uintptr_t)arg_2;
     uint32_t ebx = 0;
@@ -49,7 +46,6 @@ uint32_t AM_FASTCALL Map_AreAllMaskCellsInBoundsAndEmpty(uint32_t arg_1, int32_t
 /* 0x416350 */
 uint32_t AM_FASTCALL Map_IsCellInBoundsAndEmpty(int32_t arg_1, int32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x416350);
     int32_t ecx;
     ecx = arg_1;
     int32_t edx;
@@ -84,7 +80,6 @@ L_fail:
 void ObjUntyped::Grid507f78_DecrementByMask16(void)
 {
     const struct Mask16 * m = (const struct Mask16 *)this;
-    AM_TRACE(0x4163a0);
     for (int32_t r = 0; r < 16; r++) {
         int32_t y = r + m->y_offset;
         if (y < 0 || y >= (int32_t)g_4e2ef0)
@@ -103,7 +98,6 @@ void ObjUntyped::Grid507f78_DecrementByMask16(void)
 void Vehicle::Obj416430_DecrementMask16_416430(void)
 {
     struct Vehicle * obj = this;
-    AM_TRACE(0x416430);
     ((struct ObjUntyped *)(&obj->footprint_mask))->Grid507f78_DecrementByMask16();
 }
 
@@ -111,7 +105,6 @@ void Vehicle::Obj416430_DecrementMask16_416430(void)
 void Vehicle::Grid507f78_IncrementByMask16(void)
 {
     struct Vehicle * obj = this;
-    AM_TRACE(0x416440);
     const struct Mask16 *m = &obj->footprint_mask;
     for (int32_t r = 0; r < 16; r++) {
         int32_t y = r + m->y_offset;
@@ -131,7 +124,6 @@ void Vehicle::Grid507f78_IncrementByMask16(void)
 uint32_t Vehicle::Obj_RunAndClearIfField148Eq2(void)
 {
     struct Vehicle * obj = this;
-    AM_TRACE(0x4164e0);
 
     if (obj->field_0x148 != 2)
         return 0;
@@ -144,7 +136,6 @@ uint32_t Vehicle::Obj_RunAndClearIfField148Eq2(void)
 /* 0x416510 */
 void AM_FASTCALL Obj_IncrementGridMaskAndSetField148(struct Vehicle *obj, int32_t flag)
 {
-    AM_TRACE(0x416510);
 
     if (flag != 0) {
         ((struct Vehicle *)(obj))->Grid507f78_IncrementByMask16();
@@ -155,7 +146,6 @@ void AM_FASTCALL Obj_IncrementGridMaskAndSetField148(struct Vehicle *obj, int32_
 /* 0x416530 */
 uint32_t AM_FASTCALL Map_CountMaskCellsAndBlocked(uint32_t arg_1, int32_t arg_2, void *arg_3, void *arg_4)
 {
-    AM_TRACE(0x416530);
     struct Mask16 *mask = (struct Mask16 *)(uintptr_t)arg_2;
     uint32_t *out1 = (uint32_t *)arg_3;
     uint32_t *out2 = (uint32_t *)arg_4;
@@ -189,7 +179,6 @@ uint32_t AM_FASTCALL Map_CountMaskCellsAndBlocked(uint32_t arg_1, int32_t arg_2,
 /* 0x4165d0 */
 void AM_FASTCALL Mask16_CountSetBitsAndFailedCellTests(uint32_t n, const struct Mask16 *m, int32_t *count, int32_t *blocked)
 {
-    AM_TRACE(0x4165d0);
     *count = 0;
     *blocked = 0;
     for (int32_t r = 0; r < 16; r++) {
@@ -206,7 +195,6 @@ void AM_FASTCALL Mask16_CountSetBitsAndFailedCellTests(uint32_t n, const struct 
 /* 0x416670 */
 uint32_t AM_FASTCALL Map_IsCellInBoundsAndByteBelow0f(int32_t arg_1, int32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x416670);
     int32_t ecx;
     ecx = arg_1;
     int32_t edx;
@@ -253,14 +241,12 @@ done:
 /* 0x4166c0 */
 uint32_t fn_4166c0(void)
 {
-    AM_TRACE(0x4166c0);
     return 0;
 }
 
 /* 0x4166d0 */
 uint32_t AM_FASTCALL ItemMask_CopyClearingBitsOfOther(struct Mask16 *base_mask, struct Mask16 *source_mask, struct Mask16 *dest_mask)
 {
-    AM_TRACE(0x4166d0);
     *dest_mask = *source_mask;
 
     int32_t xdiff = (int32_t)source_mask->x_offset -
@@ -302,7 +288,6 @@ uint32_t AM_FASTCALL ItemMask_CopyClearingBitsOfOther(struct Mask16 *base_mask, 
 /* 0x4167f0 */
 uint32_t AM_FASTCALL ItemMask_TestCell(int32_t x, int32_t y, const struct Mask16 *m)
 {
-    AM_TRACE(0x4167f0);
     int32_t mx = m->x_offset;
     if (x < mx || x > mx + 15)
         return 0;
@@ -315,7 +300,6 @@ uint32_t AM_FASTCALL ItemMask_TestCell(int32_t x, int32_t y, const struct Mask16
 /* 0x416860 */
 int32_t AM_FASTCALL Army_FindItemAtCell(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x416860);
 
     for (int32_t army_index = 0; army_index < 4; army_index++) {
         struct Army *army = Army_Get(army_index);
@@ -344,7 +328,6 @@ int32_t AM_FASTCALL Army_FindItemAtCell(uint32_t arg_1, uint32_t arg_2)
 /* 0x4168e0 */
 uint32_t Vehicles_Init(void)
 {
-    AM_TRACE(0x4168e0);
     char path[0x20];
     char name[0x40];
     int32_t files;
@@ -432,7 +415,6 @@ uint32_t Vehicles_Init(void)
 /* 0x416b80 */
 void Ptrs4f72b0_ReleaseAll(void)
 {
-    AM_TRACE(0x416b80);
     if (g_vehiclesInitialized == 0)
         return;
     for (int group = 0; group < 4; group++) {
@@ -455,7 +437,6 @@ void Ptrs4f72b0_ReleaseAll(void)
 /* 0x416c00 */
 uint32_t AM_FASTCALL Obj_GetPointFromTableEntryPlusPos(struct Vehicle *self, int16_t *out)
 {
-    AM_TRACE(0x416c00);
 
     struct ObjE4 *sprite = self->sprite;
     if (self->use_second_sprite != 0) {
@@ -473,7 +454,6 @@ uint32_t AM_FASTCALL Obj_GetPointFromTableEntryPlusPos(struct Vehicle *self, int
 uint32_t Vehicle::Obj_FireWeapon_416c60(void)
 {
     struct Vehicle * self_ = this;
-    AM_TRACE(0x416c60);
 
     struct Weapon *weapon = self_->weapon;
     if (weapon == NULL || weapon->kind == 0) {
@@ -513,7 +493,6 @@ uint32_t Vehicle::Obj_FireWeapon_416c60(void)
 uint32_t Vehicle::Obj_StoreFireRangeAndAngle_416d10(uint32_t point)
 {
     struct Vehicle * self_ = this;
-    AM_TRACE(0x416d10);
     uint64_t res = GetFireRangeAndAngle_445fe0(self_->weapon, &point, (int32_t)self_->turret_facing_angle, NULL);
     self_->fire_range = (uint8_t)res;
     self_->fire_angle = (uint16_t)(res >> 32);
@@ -523,7 +502,6 @@ uint32_t Vehicle::Obj_StoreFireRangeAndAngle_416d10(uint32_t point)
 /* 0x416d40 */
 uint32_t AM_FASTCALL Army_AddDeployUnit_416d40(uint32_t army_index, int32_t type)
 {
-    AM_TRACE(0x416d40);
 
     struct Army *army = Army_Get(army_index);
     if (army->deploy_count == 50)
@@ -565,7 +543,6 @@ uint32_t AM_FASTCALL Army_AddDeployUnit_416d40(uint32_t army_index, int32_t type
 uint32_t ObjUntyped::Obj_FreeOwnedBlocksAndSelf(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x416ea0);
     ((struct Vehicle *)(arg_1))->Obj_RunAndClearIfField148Eq2();
     ((struct ObjUntyped *)(arg_1))->Game_FreeString();
     if (((struct Obj4490d0 *)arg_1)->field_0x0e0 != 0) {
@@ -596,7 +573,6 @@ uint32_t ObjUntyped::Obj_FreeOwnedBlocksAndSelf(void)
 void Vehicle::Obj_ClearAndDeploy_416f40(void)
 {
     struct Vehicle * self = this;
-    AM_TRACE(0x416f40);
     struct ObjE4 *sprite = self->sprite;
 
     self->field_0x068 = 0;
@@ -626,7 +602,6 @@ void Vehicle::Obj_ClearAndDeploy_416f40(void)
 /* 0x416fd0 */
 uint32_t AM_FASTCALL Army_ClaimFreeItemAndDeploy(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x416fd0);
     uint32_t result;
     result = Army_ClaimFreeItem(arg_1, arg_2);
     if (result != 0) {
@@ -639,7 +614,6 @@ uint32_t AM_FASTCALL Army_ClaimFreeItemAndDeploy(uint32_t arg_1, uint32_t arg_2,
 uint32_t ObjUntyped::Map_CellIndexIfCheck41adf0AndBit8Set_416ff0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x416ff0);
     uint32_t result = ((struct ObjUntyped *)(arg_1))->Map_CellOrZeroIfBlockedOrKind3HitAt_41adf0();
     if (result != 0) {
         uint32_t val = ((struct ObjUntyped *)(arg_1))->Map_CellIndexIfTable608434Bit8Set_430010();
@@ -652,7 +626,6 @@ uint32_t ObjUntyped::Map_CellIndexIfCheck41adf0AndBit8Set_416ff0(void)
 /* 0x417010 */
 uint32_t AM_FASTCALL DeployUnit_417010(struct Vehicle *obj, int16_t *point, int16_t angle)
 {
-    AM_TRACE(0x417010);
     int32_t type0 = (int32_t)((obj->packed_type_flags >> 16) & 0x3f) - 1;
     if (((obj->packed_type_flags >> 26) & 7) != 1 && g_game->net_role == 0)
         obj->collision_mode = 1;
@@ -714,7 +687,6 @@ uint32_t AM_FASTCALL DeployUnit_417010(struct Vehicle *obj, int16_t *point, int1
 /* 0x417250 */
 void AM_FASTCALL Army_BuildItemFootprintMask(int32_t angle, int32_t kind, uint32_t pos, struct Mask16 *mask)
 {
-    AM_TRACE(0x417250);
     int16_t x = (int16_t)pos, y = (int16_t)(pos >> 16);
     int32_t qx = ((int8_t)x >> 2) & 3;
     int32_t qy = ((int8_t)y >> 2) & 3;
@@ -740,7 +712,6 @@ void AM_FASTCALL Army_BuildItemFootprintMask(int32_t angle, int32_t kind, uint32
 /* 0x417330 */
 uint32_t AM_FASTCALL ArmyItem_SetDword6cWord70_417330(struct ArmyItem *item, uint32_t *src, uint16_t value)
 {
-    AM_TRACE(0x417330);
     uint32_t loaded = *src;
     item->field_0x06c_dword = loaded;
     item->state_code = value;
@@ -750,7 +721,6 @@ uint32_t AM_FASTCALL ArmyItem_SetDword6cWord70_417330(struct ArmyItem *item, uin
 /* 0x417350 */
 uint32_t AM_FASTCALL DeployUnit_AndSendNetMsg(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x417350);
     ((uint32_t (AM_FASTCALL *)(void *, void *, uint32_t))DeployUnit_417010)(
         (void *)(uintptr_t)arg_1, (void *)(uintptr_t)arg_2, arg_3);
     return ((struct ObjUntyped *)((void *)(uintptr_t)arg_1))->NetMsg_SendType10Subtype11();
@@ -759,7 +729,6 @@ uint32_t AM_FASTCALL DeployUnit_AndSendNetMsg(uint32_t arg_1, uint32_t arg_2, ui
 /* 0x417370 */
 int32_t AM_FASTCALL Army_ClaimFreeItem(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x417370);
     struct Army *army = Army_Get(arg_1);
     int8_t count = (int8_t)army->deploy_count;
     if (count <= 0) {
@@ -784,7 +753,6 @@ int32_t AM_FASTCALL Army_ClaimFreeItem(uint32_t arg_1, int32_t arg_2)
 void Vehicle::DeployUnit_Init_4173d0(void)
 {
     struct Vehicle * obj = this;
-    AM_TRACE(0x4173d0);
 
     int32_t idx = (int32_t)(((obj->packed_type_flags >> 16) & 0x3fu) - 1u);
     const struct Rec504b44 *rec = &g_504b44_table[idx];
@@ -817,7 +785,6 @@ void Vehicle::DeployUnit_Init_4173d0(void)
 /* 0x4174a0 */
 uint32_t AM_FASTCALL ItemFootprint_AllCellsPassMapCheck(void *pos, int32_t angle, int32_t kind)
 {
-    AM_TRACE(0x4174a0);
     const struct SoundPlayRecord *point = (const struct SoundPlayRecord *)pos;
     int16_t x = point->field_0x000[0];
     int16_t y = point->field_0x000[1];
@@ -851,7 +818,6 @@ uint32_t AM_FASTCALL ItemFootprint_AllCellsPassMapCheck(void *pos, int32_t angle
 /* 0x4175f0 */
 uint32_t AM_FASTCALL Table4eb2a8_HasArmyEntry_4175f0(void *arg_1, int32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x4175f0);
     struct SoundPlayRecord *point = (struct SoundPlayRecord *)arg_1;
 
     int32_t x_base = (int32_t)point->field_0x000[0] >> 4;
@@ -894,7 +860,6 @@ uint32_t AM_FASTCALL Table4eb2a8_HasArmyEntry_4175f0(void *arg_1, int32_t arg_2,
 void Vehicle::Obj416430_UpdatePosition_4176f0(void)
 {
     struct Vehicle * obj = this;
-    AM_TRACE(0x4176f0);
 
     union {
         uint32_t packed;
@@ -1121,7 +1086,6 @@ void AM_FASTCALL Obj416430_UpdateAngle_417eb0(struct Vehicle *obj, int32_t delta
     struct ObjE4 *sprites;
     int16_t wrapped;
 
-    AM_TRACE(0x417eb0);
     cur_angle = obj->turret_facing_angle;
     sprites = obj->sprite;
     wrapped = (int16_t)((struct ObjUntyped *)((int32_t)((uint32_t)delta + (uint32_t)(int32_t)cur_angle)))->Math_Mod256_414160();
@@ -1132,7 +1096,6 @@ void AM_FASTCALL Obj416430_UpdateAngle_417eb0(struct Vehicle *obj, int32_t delta
 /* 0x417ef0 */
 int32_t AM_FASTCALL Obj416430_CollectHits_417ef0(struct Vehicle *obj, struct Mask16 *mask, int32_t *cells)
 {
-    AM_TRACE(0x417ef0);
     uint32_t id = obj->packed_type_flags;
     int32_t c4 = obj->field_0x0c4_s16;
     int32_t total = 0;
@@ -1250,8 +1213,6 @@ uint32_t AM_FASTCALL ArmyItem_AdvancePositionAndAnim_418280(struct ArmyItem *sel
     uint32_t position;
     struct ObjE4 *sprite;
 
-    AM_TRACE(0x418280);
-
     position = (uint32_t)x | ((uint32_t)y << 16);
     sprite = self->field_0x09c;
     Obj_SetPosNotifyCell_44b080((uint32_t)self, (uint32_t)&position);
@@ -1266,7 +1227,6 @@ uint32_t AM_FASTCALL ArmyItem_AdvancePositionAndAnim_418280(struct ArmyItem *sel
 uint32_t Vehicle::Obj416430_ApplyDriveFireAndTurret_4182e0(void)
 {
     struct Vehicle * self_ = this;
-    AM_TRACE(0x4182e0);
 
     if (self_->field_0x01c == 0) {
         return 0;
@@ -1321,7 +1281,6 @@ uint32_t Vehicle::Obj416430_ApplyDriveFireAndTurret_4182e0(void)
 /* 0x4183e0 */
 uint32_t AM_FASTCALL fn_4183e0(struct ObjE4 *obj, int32_t frame)
 {
-    AM_TRACE(0x4183e0);
     uint32_t val = *(uint32_t *)&obj->dir_slot;
     return Obj_SetReturnSeqQuotient_414660((struct ObjE4 *)(int32_t)val, frame);
 }
@@ -1330,7 +1289,6 @@ uint32_t AM_FASTCALL fn_4183e0(struct ObjE4 *obj, int32_t frame)
 int32_t Obj4490d0::Rec_GetCurPercentOfMax_4183f0(void)
 {
     struct Obj4490d0 * self = this;
-    AM_TRACE(0x4183f0);
     int32_t reduction = 0;
     int16_t current = (int16_t)self->field_0x01e;
 

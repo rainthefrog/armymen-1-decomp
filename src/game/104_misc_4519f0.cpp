@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/104_misc_4519f0.h"
 
 /* 0x4519f0 */
 int32_t ObjUntyped::Str_AtoiNonNegative(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4519f0);
     int32_t v0 = lib_atoi(arg_1);
     if (v0 < 0) {
         v0 = 0;
@@ -28,7 +25,6 @@ int32_t ObjUntyped::Str_AtoiNonNegative(void)
 int32_t ObjUntyped::Str_ParseDecimalTimes10_451a00(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x451a00);
 
     char *ebx = arg_1;
 

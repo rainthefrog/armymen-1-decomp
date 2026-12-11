@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/053_misc_427d40.h"
 
 /* 0x427d40 */
 int32_t Vehicle::Obj416430_GetField0xbe_427d40(void)
 {
     struct Vehicle * self_ = this;
-    AM_TRACE(0x427d40);
     return (int16_t)self_->forward_speed_limit;
 }
 
@@ -24,7 +21,6 @@ int32_t Vehicle::Obj416430_GetField0xbe_427d40(void)
 uint32_t Vehicle::CalcAngleDeltaFlags_427d50(uint32_t arg_2)
 {
     struct Vehicle * self = this;
-    AM_TRACE(0x427d50);
     union {
         uint32_t packed;
         int16_t point[2];
@@ -63,7 +59,6 @@ uint32_t Vehicle::CalcAngleDeltaFlags_427d50(uint32_t arg_2)
 uint32_t Vehicle::Obj_TargetAimTurn_427dd0(uint32_t target)
 {
     struct Vehicle * self = this;
-    AM_TRACE(0x427dd0);
     union {
         uint32_t packed;
         int16_t xy[2];
@@ -108,7 +103,6 @@ uint32_t Vehicle::Obj_TargetAimTurn_427dd0(uint32_t target)
 uint32_t ObjUntyped::Army_GetRecordField74ById(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x427f30);
     uint32_t esi;
     esi = 0;
     uint32_t eax;
@@ -125,21 +119,18 @@ loc_427f3f:
 /* 0x427f50 */
 uint32_t AM_FASTCALL Obj_AdjustFieldBc_427f50(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x427f50);
     return Obj_AdjustFieldBcByCodeAfter0x3cTicks_415a80(arg_1, arg_2);
 }
 
 /* 0x427f60 */
 uint32_t AM_FASTCALL Forward_Obj_UpdateSpeedWordB8ByMode_427f60(struct Vehicle *self, int32_t mode)
 {
-    AM_TRACE(0x427f60);
     return Obj_UpdateSpeedWordB8ByMode(self, mode);
 }
 
 /* 0x427f70 */
 uint32_t AM_FASTCALL Call415840WithShortAt8_427f70(struct Vehicle *self, uint32_t action)
 {
-    AM_TRACE(0x427f70);
     return Obj416430_TurnTurretByMouseOrCommand_415840(self, action, (int32_t)self->angle);
 }
 
@@ -147,7 +138,6 @@ uint32_t AM_FASTCALL Call415840WithShortAt8_427f70(struct Vehicle *self, uint32_
 uint32_t ObjUntyped::a_5042c4_Get_427f80(void)
 {
     int32_t index = (int32_t)this;
-    AM_TRACE(0x427f80);
     return ((uint32_t *)a_5042c4)[index];
 }
 
@@ -155,7 +145,6 @@ uint32_t ObjUntyped::a_5042c4_Get_427f80(void)
 uint32_t ObjUntyped::Item_FormatName(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x427f90);
     uint32_t var_0x84;
     uint32_t var_ecx;
     void * ptr_50431c;

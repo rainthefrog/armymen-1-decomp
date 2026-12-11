@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/111_misc_45ce30.h"
 
 /* 0x45ce30 */
 int32_t ObjUntyped::AddrOfField0xA8_45ce30(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x45ce30);
     return arg_1 + 0xa8;
 }
 
@@ -27,7 +24,6 @@ uint32_t AM_FASTCALL SetTextFromStringOrResource(struct Obj45cc50 *arg_1, char *
     uint32_t length;
     int16_t size[2];
 
-    AM_TRACE(0x45ce40);
     if (arg_2 == NULL) {
         return 0U;
     }
@@ -71,14 +67,12 @@ uint32_t AM_FASTCALL SetTextFromStringOrResource(struct Obj45cc50 *arg_1, char *
 int32_t ObjUntyped::AddrOfField0xC0_45cf50(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x45cf50);
     return arg_1 + 0xc0;
 }
 
 /* 0x45cf60 */
 uint32_t AM_FASTCALL Obj45cc50_SetSums_45cf60(struct Obj45cc50 *arg_1, void *arg_2)
 {
-    AM_TRACE(0x45cf60);
     int16_t val0 = arg_1->origin_x;
     int16_t val1 = arg_1->origin_y;
     int16_t *src = (int16_t *)arg_2;
@@ -91,14 +85,12 @@ uint32_t AM_FASTCALL Obj45cc50_SetSums_45cf60(struct Obj45cc50 *arg_1, void *arg
 int32_t ObjUntyped::AddrOfField0xAC_45cf90(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x45cf90);
     return arg_1 + 0xac;
 }
 
 /* 0x45cfa0 */
 uint32_t AM_FASTCALL SetThisB0ToEdxReturnZero_45cfa0(struct Obj45cc50 *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45cfa0);
     arg_1->font_index = arg_2;
     return 0;
 }
@@ -107,14 +99,12 @@ uint32_t AM_FASTCALL SetThisB0ToEdxReturnZero_45cfa0(struct Obj45cc50 *arg_1, ui
 uint32_t Obj45cc50::fn_45cfb0(void)
 {
     struct Obj45cc50 * self = this;
-    AM_TRACE(0x45cfb0);
     return self->font_index;
 }
 
 /* 0x45cfc0 */
 uint32_t AM_FASTCALL Obj45cc50_SetField0xb4_AndReturn0_45cfc0(struct Obj45cc50 *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45cfc0);
     arg_1->background_colour_index = arg_2;
     return 0;
 }

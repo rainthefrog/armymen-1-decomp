@@ -5,19 +5,18 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 
-#include "hybrid/100_dlg.h"
+#undef TreeView_InsertItem
 
 /* 0x44f250 */
 uint32_t ObjUntyped::DlgWindowProc_NoScreenSave_44f250(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44f250);
     if (arg_2 == 0x112 && arg_3 == 0xf140) {
         return 1;
     }
@@ -28,7 +27,6 @@ uint32_t ObjUntyped::DlgWindowProc_NoScreenSave_44f250(int32_t arg_2, int32_t ar
 uint32_t ConnectionDlg::Dialog_InitServiceProvider(void)
 {
     struct ConnectionDlg * self = this;
-    AM_TRACE(0x44f300);
     uint32_t length = 0x27;
     char provider[0x28];
     WCHAR provider_wide[0x28];
@@ -83,7 +81,6 @@ uint32_t ConnectionDlg::Dialog_InitServiceProvider(void)
 uint32_t ObjUntyped::Dialog_FreeListBoxDataAndEnd(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44f480);
     uint32_t esi;
     uint32_t eax;
     uint32_t result;
@@ -103,7 +100,6 @@ uint32_t ConnectionDlg::ConnectionDlg_Cmd3f9_ApplySelectedItem(void)
     struct Obj699ad0 *window;
     uint32_t result;
 
-    AM_TRACE(0x44f4a0);
     ((struct ObjUntyped *)(g_obj_4b4188))->Net_Reset();
 
     if (self->list_index != -1) {
@@ -146,7 +142,6 @@ uint32_t ObjUntyped::OnCancel_44f580(void)
     uint32_t dialog = (uint32_t)this;
     uint32_t pending;
 
-    AM_TRACE(0x44f580);
     ListBox_FreeAllItemData_451350();
     ((struct ObjUntyped *)(g_obj_4b4188))->Net_Reset();
     pending = g_699ae8;
@@ -161,7 +156,6 @@ uint32_t ObjUntyped::OnCancel_44f580(void)
 uint32_t ConnectionDlg::wrap_SendMessageA_44f5c0(void)
 {
     struct ConnectionDlg * self = this;
-    AM_TRACE(0x44f5c0);
 
     struct Obj699ad0 *window = (struct Obj699ad0 *)(uintptr_t)g_699ad0;
     uint32_t result = (uint32_t)imp_SendMessageA((HWND)window->hwnd, 0x188, 0, 0);
@@ -173,7 +167,6 @@ uint32_t ConnectionDlg::wrap_SendMessageA_44f5c0(void)
 uint32_t ObjUntyped::OnMove_44f5e0(uint32_t arg_2, uint32_t arg_3)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44f5e0);
     Obj6a5944_SetFlagsOnAllGroupsAndItems_Then_CallCallbackThenFn4206a0_409ce0();
     ((struct ObjUntyped *)(g_main_wnd))->lib_CWnd_Default();
     imp_RedrawWindow(g_main_wnd->hwnd, 0, 0, 0x505);
@@ -184,7 +177,6 @@ uint32_t ObjUntyped::OnMove_44f5e0(uint32_t arg_2, uint32_t arg_3)
 uint32_t ObjUntyped::DlgWindowProc_NoScreenSave_44f610(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44f610);
     if (arg_2 == 0x112 && arg_3 == 0xf140) {
         return 1;
     }
@@ -195,7 +187,6 @@ uint32_t ObjUntyped::DlgWindowProc_NoScreenSave_44f610(int32_t arg_2, int32_t ar
 uint32_t ObjUntyped::Dlg114_Destructor_44f690(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x44f690);
     return ((struct ObjUntyped *)(arg_1))->fn_48cf14();
 }
 
@@ -203,7 +194,6 @@ uint32_t ObjUntyped::Dlg114_Destructor_44f690(void)
 uint32_t ObjUntyped::OnInitDialog_44f6c0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44f6c0);
     ((struct ObjUntyped *)(arg_1))->lib_CDialog_OnInitDialog();
     return 1;
 }
@@ -212,7 +202,6 @@ uint32_t ObjUntyped::OnInitDialog_44f6c0(void)
 uint32_t ObjUntyped::DlgWindowProc_NoScreenSave_44f6d0(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44f6d0);
     if (arg_2 == 0x112 && arg_3 == 0xf140) {
         return 1;
     }
@@ -223,7 +212,6 @@ uint32_t ObjUntyped::DlgWindowProc_NoScreenSave_44f6d0(int32_t arg_2, int32_t ar
 uint32_t ObjUntyped::OnInitDialog_44f770(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44f770);
     ((struct ObjUntyped *)(arg_1))->lib_CDialog_OnInitDialog();
     ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x3ec, 0x30, g_italicDialogFont, (void *)(1));
     ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x404, 0x30, g_dialogFont, (void *)(1));
@@ -240,7 +228,6 @@ uint32_t ObjUntyped::OnInitDialog_44f770(void)
 uint32_t ObjUntyped::EndDialog_44f810(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44f810);
     return ((struct ObjUntyped *)((void *)arg_1))->lib_CDialog_EndDialog(0x3f8);
 }
 
@@ -248,7 +235,6 @@ uint32_t ObjUntyped::EndDialog_44f810(void)
 uint32_t Dlg108::Dlg_OnCommand1017_ApplyRadioChoice(void)
 {
     struct Dlg108 * self = this;
-    AM_TRACE(0x44f820);
 
     if (self->radio_choice == 0) {
         if (((struct ObjUntyped *)((int32_t)(uintptr_t)self))->lib_CWnd_SendDlgItemMessage(0x404, 0xf0, 1, NULL) == 1) {
@@ -273,7 +259,6 @@ uint32_t Dlg108::Dlg_OnCommand1017_ApplyRadioChoice(void)
 uint32_t ObjUntyped::Dlg108_OnCancel(void)
 {
     uint32_t this_ = (uint32_t)this;
-    AM_TRACE(0x44f930);
     ((struct ObjUntyped *)(g_obj_4b4188))->Net_Reset();
     return ((struct ObjUntyped *)((void *)(uintptr_t)this_))->fn_48d6d3_this();
 }
@@ -282,7 +267,6 @@ uint32_t ObjUntyped::Dlg108_OnCancel(void)
 uint32_t ObjUntyped::Dlg108_OnCommand1027_CheckRadio403(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44f950);
     int32_t *esi = (int32_t *)arg_1;
     int32_t eax = 1;
     esi[0x17] = eax;
@@ -297,7 +281,6 @@ uint32_t ObjUntyped::Dlg108_OnCommand1027_CheckRadio403(void)
 uint32_t ObjUntyped::Dlg108_OnCommand1028_CheckRadio404(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44f990);
     struct GameWnd *esi = (struct GameWnd *)arg_1;
     esi->field_0x05c = 0;
     esi->field_0x060 = 0;
@@ -313,7 +296,6 @@ uint32_t ObjUntyped::Dialog44f710_RunModalBySelector(void)
     int32_t arg_1 = (int32_t)this;
     struct Dlg108 *dialog = (struct Dlg108 *)(uintptr_t)arg_1;
 
-    AM_TRACE(0x44f9e0);
     if (dialog->radio_choice == 1)
         return Dlg131_RunModal();
     return Dlg130_RunModal();
@@ -323,7 +305,6 @@ uint32_t ObjUntyped::Dialog44f710_RunModalBySelector(void)
 uint32_t ObjUntyped::Dlg131_Destructor_44fa60(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x44fa60);
     return ((struct ObjUntyped *)(arg_1))->fn_48cf14();
 }
 
@@ -331,7 +312,6 @@ uint32_t ObjUntyped::Dlg131_Destructor_44fa60(void)
 uint32_t ObjUntyped::Vtable4a15c0_Destructor_44fad0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x44fad0);
     return ((struct ObjUntyped *)(arg_1))->fn_48cf14();
 }
 
@@ -339,7 +319,6 @@ uint32_t ObjUntyped::Vtable4a15c0_Destructor_44fad0(void)
 uint32_t CWndControl::Wnd_DefaultThenRedraw_44fae0(uint32_t a2, uint32_t a3)
 {
     struct CWndControl * self = this;
-    AM_TRACE(0x44fae0);
     Obj6a5944_SetFlagsOnAllGroupsAndItems_Then_CallCallbackThenFn4206a0_409ce0();
     ((struct ObjUntyped *)(self))->lib_CWnd_Default();
     return imp_RedrawWindow(self->hwnd, NULL, NULL,
@@ -350,7 +329,6 @@ uint32_t CWndControl::Wnd_DefaultThenRedraw_44fae0(uint32_t a2, uint32_t a3)
 uint32_t ObjUntyped::DlgWindowProc_NoScreenSave_44fb10(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44fb10);
     if (arg_2 == 0x112 && arg_3 == 0xf140) {
         return 1;
     }
@@ -361,7 +339,6 @@ uint32_t ObjUntyped::DlgWindowProc_NoScreenSave_44fb10(int32_t arg_2, int32_t ar
 uint32_t ObjUntyped::Dialog_InitPlayerSession(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44fbb0);
     ((struct ObjUntyped *)(arg_1))->lib_CDialog_OnInitDialog();
     ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x3ed, 0x30, g_italicDialogFont, (void *)1);
     ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x3ee, 0x30, g_dialogFont, (void *)1);
@@ -385,7 +362,6 @@ uint32_t ObjUntyped::Dialog_InitPlayerSession(void)
 uint32_t ObjUntyped::EndDialog_44fcb0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44fcb0);
     return ((struct ObjUntyped *)((void *)arg_1))->lib_CDialog_EndDialog(0x3f8);
 }
 
@@ -393,7 +369,6 @@ uint32_t ObjUntyped::EndDialog_44fcb0(void)
 uint32_t ObjUntyped::Net_SaveLobbyConfig(void)
 {
     void * dialog = (void *)this;
-    AM_TRACE(0x44fcc0);
     char text[40];
     uint16_t wide[40];
 
@@ -426,7 +401,6 @@ uint32_t ObjUntyped::Net_SaveLobbyConfig(void)
 uint32_t ObjUntyped::ResetAndCancelDialog(void)
 {
     void * dialog = (void *)this;
-    AM_TRACE(0x44fe20);
     ((struct ObjUntyped *)(g_obj_4b4188))->Net_Reset();
     if (g_699ae8 != 0) {
         lib_free((void *)(uintptr_t)g_699ae8);
@@ -439,7 +413,6 @@ uint32_t ObjUntyped::ResetAndCancelDialog(void)
 uint32_t ObjUntyped::GetDlgItemText_44fe60(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44fe60);
     return ((struct ObjUntyped *)(arg_1))->lib_CWnd_GetDlgItemText(0x3e9, a_699b28, 0x20);
 }
 
@@ -447,7 +420,6 @@ uint32_t ObjUntyped::GetDlgItemText_44fe60(void)
 uint32_t ObjUntyped::GetDlgItemText_44fe80(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44fe80);
     return ((struct ObjUntyped *)(arg_1))->lib_CWnd_GetDlgItemText(0x401, a_699bc8, 0x20);
 }
 
@@ -455,7 +427,6 @@ uint32_t ObjUntyped::GetDlgItemText_44fe80(void)
 uint32_t ObjUntyped::OnMove_44fea0(uint32_t arg_2, uint32_t arg_3)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44fea0);
     struct CWndControl *self = (struct CWndControl *)arg_1;
     Obj6a5944_SetFlagsOnAllGroupsAndItems_Then_CallCallbackThenFn4206a0_409ce0();
     ((struct ObjUntyped *)(self))->lib_CWnd_Default();
@@ -467,7 +438,6 @@ uint32_t ObjUntyped::OnMove_44fea0(uint32_t arg_2, uint32_t arg_3)
 uint32_t ObjUntyped::Wnd_WindowProc_IgnoreScreenSaveSysCommand(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44fed0);
     if (arg_2 == 0x112 && arg_3 == 0xf140) {
         return 1;
     }
@@ -478,7 +448,6 @@ uint32_t ObjUntyped::Wnd_WindowProc_IgnoreScreenSaveSysCommand(int32_t arg_2, in
 uint32_t ObjUntyped::Dialog_InitPlayerName(void)
 {
     int32_t self = (int32_t)this;
-    AM_TRACE(0x44ff70);
 
     ((struct ObjUntyped *)(self))->lib_CDialog_OnInitDialog();
 
@@ -545,7 +514,6 @@ uint32_t ObjUntyped::Dialog_InitPlayerName(void)
 uint32_t ObjUntyped::Obj699bec_StoreRecordGetTreeSelection(void *record, void *result)
 {
     uint32_t self = (uint32_t)this;
-    AM_TRACE(0x4501b0);
     memcpy(a_699b58, record, 0x68);
 
     struct TreeViewWnd *control = (struct TreeViewWnd *)(uintptr_t)g_treeViewWnd;
@@ -566,7 +534,6 @@ uint32_t ObjUntyped::Obj699bec_StoreRecordGetTreeSelection(void *record, void *r
 uint32_t ObjUntyped::Dlg450220_GetItemTextAndTreeSelection(void)
 {
     uint32_t self = (uint32_t)this;
-  AM_TRACE(0x450220);
   uint32_t result = g_treeViewWnd;
   struct TreeViewWnd *control = (struct TreeViewWnd *)(uintptr_t)g_treeViewWnd;
   HWND tree = control->field_0x01c;
@@ -582,7 +549,6 @@ uint32_t ObjUntyped::Dlg450220_GetItemTextAndTreeSelection(void)
 uint32_t ObjUntyped::OnTimer_450260(int32_t value)
 {
     uint32_t self = (uint32_t)this;
-    AM_TRACE(0x450260);
 
     if ((uint32_t)value != g_timerId)
         return (uint32_t)value;
@@ -630,7 +596,6 @@ uint32_t ObjUntyped::OnTimer_450260(int32_t value)
 uint32_t ObjUntyped::Net_ResetAndEndDialog(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4503b0);
     TreeView_FreeItemLParams();
     if (g_timerId != 0) {
         imp_KillTimer(*(HWND **)(arg_1 + 0x1c), g_timerId);
@@ -650,7 +615,6 @@ uint32_t ObjUntyped::Net_ResetAndEndDialog(void)
 uint32_t ObjUntyped::ProviderDlg_Cmd3f9_ConnectAndSaveRegistry(void)
 {
     int32_t self = (int32_t)this;
-    AM_TRACE(0x450410);
 
     uint32_t result = 2;
     struct TreeViewWnd *control = (struct TreeViewWnd *)(uintptr_t)((struct ObjUntyped *)(self))->lib_CWnd_GetDlgItem(0x400);
@@ -708,7 +672,6 @@ uint32_t ObjUntyped::ProviderDlg_Cmd3f9_ConnectAndSaveRegistry(void)
 uint32_t DlgMap4a0fe0Obj::DlgMap4a0fe0_OnCancel_4505d0(void)
 {
     struct DlgMap4a0fe0Obj * self = this;
-    AM_TRACE(0x4505d0);
     TreeView_FreeItemLParams();
     if (g_timerId != 0) {
         imp_KillTimer((HWND)(intptr_t)self->hwnd, g_timerId);
@@ -722,7 +685,6 @@ uint32_t DlgMap4a0fe0Obj::DlgMap4a0fe0_OnCancel_4505d0(void)
 uint32_t ObjUntyped::Wnd_DefaultThenRedraw_450610(uint32_t arg_2, uint32_t arg_3)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x450610);
     Obj6a5944_SetFlagsOnAllGroupsAndItems_Then_CallCallbackThenFn4206a0_409ce0();
     ((struct ObjUntyped *)(arg_1))->lib_CWnd_Default();
     imp_RedrawWindow(*(HWND *)(arg_1 + 0x1c), 0, 0, 0x505);
@@ -733,7 +695,6 @@ uint32_t ObjUntyped::Wnd_DefaultThenRedraw_450610(uint32_t arg_2, uint32_t arg_3
 uint32_t ListBoxDialog::OnInitDialog_4506e0(void)
 {
     struct ListBoxDialog * self = this;
-    AM_TRACE(0x4506e0);
 
     ((struct ObjUntyped *)((int32_t)(uintptr_t)self))->lib_CDialog_OnInitDialog();
     ((struct ObjUntyped *)((uint32_t)(uintptr_t)g_main_wnd->hwnd))->Audio_Open();
@@ -789,7 +750,6 @@ uint32_t ListBoxDialog::OnInitDialog_4506e0(void)
 uint32_t Obj450880::Dlg699bc0_ShowMode0_SelectFirstGetSel(void)
 {
     struct Obj450880 * self = this;
-    AM_TRACE(0x450880);
     uint32_t result;
     HWND hwnd;
 
@@ -815,7 +775,6 @@ uint32_t Obj450880::Dlg699bc0_ShowMode0_SelectFirstGetSel(void)
 uint32_t ObjUntyped::Dlg699bc0_ShowMode1_SelectFirstGetSel(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x450900);
     struct CWndControl *self = (struct CWndControl *)(uintptr_t)(uint32_t)arg_1;
     struct CWndControl *control = g_listBox;
     uint32_t result;
@@ -842,7 +801,6 @@ uint32_t ObjUntyped::Dlg699bc0_ShowMode1_SelectFirstGetSel(void)
 uint32_t ObjUntyped::Dlg699bc0_ShowMode2_SelectFirstGetSel(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x450980);
     struct CWndControl *self = (struct CWndControl *)(uintptr_t)(uint32_t)arg_1;
     struct CWndControl *control = g_listBox;
     uint32_t result;
@@ -869,7 +827,6 @@ uint32_t ObjUntyped::Dlg699bc0_ShowMode2_SelectFirstGetSel(void)
 uint32_t ObjUntyped::Dlg699bc0_StopPrevStartSelectedItem_450a00(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x450a00);
     struct CWndControl *self = (struct CWndControl *)(uintptr_t)(uint32_t)arg_1;
     struct CWndControl *wnd = g_listBox;
     uint64_t loc_40;
@@ -894,7 +851,6 @@ uint32_t ObjUntyped::Dlg699bc0_StopPrevStartSelectedItem_450a00(void)
 uint32_t ObjUntyped::ListBox_DispatchItemDataAtIndex(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x450aa0);
     struct Obj450aa0 *self = (struct Obj450aa0 *)(uintptr_t)arg_1;
     char stack_buf[0x44];
     uint32_t result;
@@ -912,7 +868,6 @@ uint32_t ObjUntyped::ListBox_DispatchItemDataAtIndex(void)
 uint32_t ObjUntyped::OnOK_450b00(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x450b00);
     uint32_t esi = arg_1;
     uint32_t edi = 0;
     uint8_t al;
@@ -960,7 +915,6 @@ uint32_t ObjUntyped::OnOK_450b00(void)
 uint32_t ObjUntyped::wrap_SendMessageA_450be0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x450be0);
     uint32_t *esi = (uint32_t *)arg_1;
     uint32_t eax = esi[0x18];
     esi[0x18] = eax;
@@ -977,7 +931,6 @@ uint32_t ObjUntyped::wrap_SendMessageA_450be0(void)
 /* 0x450c10 */
 uint32_t AM_STDCALL ConnectionList_AddEntryCallback(void *arg_1, void *arg_2, uint32_t arg_3, int32_t arg_4, uint32_t arg_5, int32_t arg_6)
 {
-    AM_TRACE(0x450c10);
     void ** loc_4;
     loc_4 = (void **)arg_4;
     void * str_ptr;
@@ -1068,7 +1021,6 @@ L_done:
 /* 0x450cf0 */
 uint32_t AM_STDCALL PlayerName_InsertItem_450cf0(uint32_t arg_1, uint32_t arg_2, struct Obj4490d0 *arg_3, uint32_t arg_4, void *arg_5)
 {
-    AM_TRACE(0x450cf0);
     TreeView_InsertItem(arg_5, (uint32_t)arg_3->next_node, 0, -1);
     return 1;
 }
@@ -1076,7 +1028,6 @@ uint32_t AM_STDCALL PlayerName_InsertItem_450cf0(uint32_t arg_1, uint32_t arg_2,
 /* 0x450d10 */
 uint32_t AM_STDCALL TreeView_SelectItemFromNode(int32_t arg_1, uint32_t arg_2, uint8_t arg_3, void *arg_4)
 {
-    AM_TRACE(0x450d10);
     uint8_t al = arg_3;
     void *esi;
     int32_t ebp;
@@ -1129,7 +1080,6 @@ struct SoundListEntry {
 uint32_t ObjUntyped::Dlg699bc0_FillListBoxFromModeTable(void)
 {
     int32_t mode = (int32_t)this;
-    AM_TRACE(0x450db0);
     const struct SoundListEntry *entry = NULL;
 
     if (mode == 0) {
@@ -1156,7 +1106,6 @@ uint32_t ObjUntyped::Dlg699bc0_FillListBoxFromModeTable(void)
 /* 0x450e20 */
 uint32_t AM_FASTCALL Dlg_ListBoxAddStringSetItemData(int32_t id, void *text, struct CWndControl *wnd, int32_t mode)
 {
-    AM_TRACE(0x450e20);
     LRESULT idx;
     uint32_t src;
     uint32_t flags;
@@ -1195,7 +1144,6 @@ uint32_t AM_FASTCALL Dlg_ListBoxAddStringSetItemData(int32_t id, void *text, str
 uint32_t ObjUntyped::Dialog_InitPlayerName_ImageList(void)
 {
     void * this_ = (void *)this;
-    AM_TRACE(0x450ec0);
     void *himl;
     HBITMAP ho;
     HBITMAP ho2;
@@ -1232,7 +1180,6 @@ uint32_t ObjUntyped::Dialog_InitPlayerName_ImageList(void)
 /* 0x450f90 */
 void * AM_FASTCALL TreeView_MarkFirstMatchingItem(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x450f90);
     struct TreeViewWnd *tree;
     struct Rec4c8290 *item;
     uint32_t loc_28[10];
@@ -1269,7 +1216,6 @@ void * AM_FASTCALL TreeView_MarkFirstMatchingItem(uint32_t arg_1, uint32_t arg_2
 /* 0x451060 */
 uint32_t AM_FASTCALL TreeView_InsertItem(void *hwnd, uint32_t a2, uint32_t a3, int32_t a4)
 {
-    AM_TRACE(0x451060);
     struct Msg1100Block msg;
     uint32_t src[10];
     uint32_t var1;
@@ -1319,7 +1265,6 @@ uint32_t AM_FASTCALL TreeView_InsertItem(void *hwnd, uint32_t a2, uint32_t a3, i
 /* 0x451160 */
 uint32_t TreeView_ResetRootItemParams(void)
 {
-    AM_TRACE(0x451160);
     LPARAM LStack_28[10];
     int istk_24;
     int istk_4;
@@ -1366,7 +1311,6 @@ uint32_t TreeView_ResetRootItemParams(void)
 /* 0x451210 */
 void Tree699bec_FreeItemDataAndDeleteAll(void)
 {
-    AM_TRACE(0x451210);
     struct TreeViewWnd *tree = (struct TreeViewWnd *)(uintptr_t)g_treeViewWnd;
     if (!tree) {
         return;
@@ -1401,7 +1345,6 @@ void Tree699bec_FreeItemDataAndDeleteAll(void)
 /* 0x4512c0 */
 uint32_t TreeView_FreeItemLParams(void)
 {
-    AM_TRACE(0x4512c0);
     uint32_t result;
     uint32_t lParam;
 
@@ -1424,7 +1367,6 @@ uint32_t TreeView_FreeItemLParams(void)
 /* 0x451350 */
 uint32_t ListBox_FreeAllItemData_451350(void)
 {
-    AM_TRACE(0x451350);
     struct GameWnd {
         uint8_t unknown_0x000[0x1c];
         HWND field_0x01c;
@@ -1457,7 +1399,6 @@ uint32_t ListBox_FreeAllItemData_451350(void)
 /* 0x4513c0 */
 void Dlg699bc0_ResetListBoxReleaseItems(void)
 {
-    AM_TRACE(0x4513c0);
 
     struct CWndControl *control;
     HWND hwnd;

@@ -7,7 +7,6 @@
 #include <dinput.h>
 #include <objbase.h>
 #include "am.h"
-#if AM_HYBRID
 #define imp_DirectDrawCreate DirectDrawCreate
 #define imp_DirectSoundCreate DirectSoundCreate
 #define imp_timeBeginPeriod timeBeginPeriod
@@ -443,7 +442,6 @@
 #define imp_SHGetFileInfoA SHGetFileInfoA
 #define imp_DragAcceptFiles DragAcceptFiles
 #define imp_DragFinish DragFinish
-#endif
 #include "imports.h"
-#include "orig.h"
+#include "game_decls.h"
 #endif

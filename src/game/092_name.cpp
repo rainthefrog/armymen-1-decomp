@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/092_name.h"
 
 /* 0x446710 */
 uint32_t ObjUntyped::Vehicle_GetTypeName(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x446710);
     return ((uint32_t *)a_4bd06c)[arg_1 * 2];
 }
 
@@ -24,7 +21,6 @@ uint32_t ObjUntyped::Vehicle_GetTypeName(void)
 void * ObjUntyped::UnitType_Name(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x446720);
     if (arg_1 < 8) {
         return ((void **)a_4bd620)[arg_1];
     }
@@ -35,7 +31,6 @@ void * ObjUntyped::UnitType_Name(void)
 uint32_t ObjUntyped::TrooperType_Name(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x446740);
     if (arg_1 < 8) {
         return *(uint32_t *)((char *)a_4bd648 + arg_1 * 4);
     }
@@ -46,7 +41,6 @@ uint32_t ObjUntyped::TrooperType_Name(void)
 char * ObjUntyped::GetWeaponString_446760(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x446760);
     uint32_t idx = arg_1 - 1;
     if (idx > 0x14) {
         return (char *)(s_4bdcd8);
@@ -91,7 +85,6 @@ char * ObjUntyped::GetWeaponString_446760(void)
 uint32_t ArmyItem::Item_GetName(void)
 {
     struct ArmyItem * item = this;
-    AM_TRACE(0x446830);
     if (item == NULL) {
         return (uint32_t)s_4bdd9c;
     }

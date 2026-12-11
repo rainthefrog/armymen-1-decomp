@@ -4,13 +4,11 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/081_misc_43e2f0.h"
 
 /* 0x43e2f0 */
 void Table691a10_BuildLineStepDeltaLists(void)
@@ -23,8 +21,6 @@ void Table691a10_BuildLineStepDeltaLists(void)
     uint32_t total_count = 0;
     uint32_t byte_size;
     int16_t *final_buf;
-
-    AM_TRACE(0x43e2f0);
 
     origin = ((uint32_t)g_4e368c + 1U) * 100U;
 
@@ -80,7 +76,6 @@ void Table691a10_BuildLineStepDeltaLists(void)
 /* 0x43e440 */
 int32_t AM_FASTCALL Map_BuildLineStepDeltas(uint32_t arg_1, uint32_t arg_2, int16_t *arg_3)
 {
-    AM_TRACE(0x43e440);
 
     uint32_t width = g_4e368c;
     uint32_t x1 = arg_1 % width;
@@ -138,7 +133,6 @@ int32_t AM_FASTCALL Map_BuildLineStepDeltas(uint32_t arg_1, uint32_t arg_2, int1
 /* 0x43e5d0 */
 uint32_t Ptr6968b0_FreeAndClear(void)
 {
-    AM_TRACE(0x43e5d0);
     uint32_t *ptr = &g_lineStepDeltaLists;
     if (*ptr) {
         lib_free((void *)*ptr);

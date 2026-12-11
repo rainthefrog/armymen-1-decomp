@@ -1,13 +1,12 @@
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 
 /* 0x4025a0 */
 void Table4d8108_StopAndReleaseEntriesByCategory(void)
 {
-    AM_TRACE(0x4025a0);
     if (g_audioOpen == 0)
         return;
     for (uint32_t i = 0; i < g_4e2140; i++) {

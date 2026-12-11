@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/087_game.h"
 
 /* 0x441e50 */
 uint32_t Game_ResetFields34And98_441e50(void)
 {
-    AM_TRACE(0x441e50);
     g_game->input_delay = -1;
     g_game->on_input_delay_done = 0;
     return 0;
@@ -26,7 +23,6 @@ uint32_t Game_ResetFields34And98_441e50(void)
 uint32_t ObjUntyped::Event_ShowBriefingAndInstallHandlers_441e70(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x441e70);
     ((struct Game *)(g_game))->Game_SetFlags(8);
     Net_SendPacket1_4254c0(1, 8);
     ReleaseLoopedAudio_418aa0();
@@ -42,7 +38,6 @@ uint32_t ObjUntyped::Event_ShowBriefingAndInstallHandlers_441e70(void)
 /* 0x441ef0 */
 void Game_SetFlagsAndSendPacket_441ef0(void)
 {
-    AM_TRACE(0x441ef0);
     ((struct Game *)(g_game))->Game_SetFlags(8U);
     Net_SendPacket1_4254c0(1U, 8U);
     ((struct ObjUntyped *)(0U))->Brief_ReleaseImageAndLoad();
@@ -58,7 +53,6 @@ void Game_SetFlagsAndSendPacket_441ef0(void)
 /* 0x441f70 */
 uint32_t Map_ReleaseAndLoadImageThenInstallHandlerTable_441f70(void)
 {
-    AM_TRACE(0x441f70);
 
     if (g_mapImage != 0) {
         ((struct Image *)((struct Obj413050 *)a_505c70))->Image_Release();
@@ -80,7 +74,6 @@ void AM_FASTCALL Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_44
     int32_t y;
     void *input_tbl;
 
-    AM_TRACE(0x441fe0);
     x = arg_1;
     y = arg_2;
     if ((((struct Game *)(g_game))->Game_GetFlags() & 8U) != 0U) {
@@ -122,7 +115,6 @@ void AM_FASTCALL Game_InstallKeyHandlersAndResetInputDelay_ZeroOutOfRangeArgs_44
 uint32_t ObjUntyped::Obj696eac_CreateFromRecords(void)
 {
     const struct Obj696eacInitRecord * records = (const struct Obj696eacInitRecord *)this;
-    AM_TRACE(0x442110);
     g_dashboard = (struct Dashboard *)(uintptr_t)lib_malloc(sizeof(struct Dashboard));
     memset(g_dashboard, 0, sizeof(*g_dashboard));
     g_dashboard->entry_text_buffer = g_dashboard->entry_text;
@@ -396,7 +388,6 @@ uint32_t ObjUntyped::Obj696eac_CreateFromRecords(void)
 /* 0x442b20 */
 void * AM_FASTCALL Dashboard_FindObjectByKey_442b20(struct ImageLoadEntry *images, int32_t key, struct Dashboard *obj)
 {
-    AM_TRACE(0x442b20);
 
     void **slots = obj->sprites;
     if (slots == NULL) {
@@ -415,7 +406,6 @@ void * AM_FASTCALL Dashboard_FindObjectByKey_442b20(struct ImageLoadEntry *image
 /* 0x442b80 */
 int32_t AM_FASTCALL LoadObjects_Dashboard(struct DashboardDescriptor *descs, struct ImageLoadEntry *images)
 {
-    AM_TRACE(0x442b80);
     if (g_dashboard == NULL || g_dashboard->images_loaded != 0)
         return 0;
 
@@ -591,7 +581,6 @@ int32_t AM_FASTCALL LoadObjects_Dashboard(struct DashboardDescriptor *descs, str
 /* 0x443070 */
 uint32_t Dashboard_FreeImages(void)
 {
-    AM_TRACE(0x443070);
     if (g_dashboard == NULL)
         return 0;
 
@@ -622,7 +611,6 @@ uint32_t Dashboard_FreeImages(void)
 /* 0x443120 */
 uint32_t Obj696eac_Free(void)
 {
-    AM_TRACE(0x443120);
     if (g_dashboard == NULL)
         return 0;
     for (int32_t i = 0; i < 0x4e; ++i) {
@@ -672,7 +660,6 @@ uint32_t Obj696eac_Free(void)
 /* 0x4432a0 */
 uint32_t LoadObjects_DashboardSelectTablePair(void)
 {
-    AM_TRACE(0x4432a0);
     int32_t eax = Obj4b4188_CountMatchingSlots1to3();
     eax--;
     if ((uint32_t)eax > 3U) {
@@ -699,7 +686,6 @@ uint32_t LoadObjects_DashboardSelectTablePair(void)
 /* 0x443300 */
 void Obj696eac_CreateForSelectedRecordTable(void)
 {
-    AM_TRACE(0x443300);
 
     const uint32_t (*table_4bc370)[2] = (const uint32_t (*)[2])a_4bc370;
     const uint32_t (*table_4bc390)[2] = (const uint32_t (*)[2])a_4bc390;
@@ -840,14 +826,12 @@ void Obj696eac_CreateForSelectedRecordTable(void)
 /* 0x443760 */
 uint32_t ArmyItems_CollectInto696aa8_443760(void)
 {
-    AM_TRACE(0x443760);
     return ((struct ObjUntyped *)(a_696aa8))->ArmyItems_Collect_43e840();
 }
 
 /* 0x443770 */
 uint32_t AM_STDCALL ClearByteG6968e0ReturnAddr_443770(uint32_t arg_1)
 {
-    AM_TRACE(0x443770);
     g_6968e0 = 0;
     return (uint32_t)a_6968e0;
 }
@@ -855,7 +839,6 @@ uint32_t AM_STDCALL ClearByteG6968e0ReturnAddr_443770(uint32_t arg_1)
 /* 0x443780 */
 uint32_t Obj696eac_SubmitTextEntryIfPresent_443780(void)
 {
-    AM_TRACE(0x443780);
     struct Dashboard *dashboard = g_dashboard;
     if (dashboard != NULL) {
         Obj696eac_SubmitTextEntry();
@@ -870,7 +853,6 @@ uint32_t Obj696eac_SubmitTextEntryIfPresent_443780(void)
 /* 0x4437b0 */
 uint32_t Globals696eb4_ResetIfFlag4b8a88Set(void)
 {
-    AM_TRACE(0x4437b0);
     if (g_4b8a88 == 0) {
         return 0;
     }
@@ -882,7 +864,6 @@ uint32_t Globals696eb4_ResetIfFlag4b8a88Set(void)
 uint32_t ObjUntyped::Brief_ReleaseImageAndLoad(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4437d0);
     uint32_t v0 = g_mapImage;
     if (v0 != 0) {
         ((struct Image *)(a_505c70))->Image_Release();
@@ -898,7 +879,6 @@ uint32_t ObjUntyped::Brief_ReleaseImageAndLoad(void)
 /* 0x443810 */
 uint32_t Map_LoadImage(void)
 {
-    AM_TRACE(0x443810);
     char filename[32];
 
     ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
@@ -916,7 +896,6 @@ uint32_t Map_LoadImage(void)
 uint32_t ObjUntyped::Brief_LoadCurrentEntryImage(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x443870);
     int32_t esi;
     uint32_t eax;
     uint32_t edx;
@@ -965,7 +944,6 @@ L_4438f4:
 uint32_t ObjUntyped::Brief_LoadImage(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x443900);
     char local_buf[32];
     int32_t esi;
 

@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/122_btn.h"
 
 /* 0x462f70 */
 uint32_t ObjUntyped::UI_ReportMissingFile(uint32_t arg_2)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x462f70);
     struct CString local_str;
     uint32_t local_flags;
     uint32_t prev_fs;
@@ -53,7 +50,6 @@ uint32_t ObjUntyped::UI_ReportMissingFile(uint32_t arg_2)
 uint32_t Obj6a5050::Audio_MuteFindCdromOpen_463030(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x463030);
     (void)self;
 
     Table4d8108_MuteActiveCategories();
@@ -66,7 +62,6 @@ uint32_t Obj6a5050::Audio_MuteFindCdromOpen_463030(void)
 uint32_t Obj6a5050::BootCamp_Load_4630a0(void)
 {
     struct Obj6a5050 * self = this;
-    AM_TRACE(0x4630a0);
     char name[0x40];
 
     if (((struct Obj6a5050 *)(self))->Audio_MuteFindCdromOpen_463030() == 0)
@@ -113,7 +108,6 @@ uint32_t Obj6a5050::BootCamp_Load_4630a0(void)
 uint32_t ObjUntyped::Obj_SetBit800CallStateHandlerAfterAudio463030_463250(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x463250);
     uint32_t result = ((struct Obj6a5050 *)((uint32_t)arg_1))->Audio_MuteFindCdromOpen_463030();
     if (result != 0) {
         uint32_t val = *(uint32_t *)arg_1;
@@ -128,7 +122,6 @@ uint32_t ObjUntyped::Obj_SetBit800CallStateHandlerAfterAudio463030_463250(void)
 /* 0x463280 */
 uint32_t Multi_RunDialogThenEnterHostOrRemoteScreen(void)
 {
-    AM_TRACE(0x463280);
     int32_t result;
 
     g_lobby->modal_dialog_active = 1;
@@ -165,7 +158,6 @@ uint32_t Multi_RunDialogThenEnterHostOrRemoteScreen(void)
 /* 0x463370 */
 uint32_t Btn_Options_463370(void)
 {
-    AM_TRACE(0x463370);
     ((struct ObjUntyped *)(7))->Obj6a5944_CallStateHandler();
     return 1;
 }
@@ -173,7 +165,6 @@ uint32_t Btn_Options_463370(void)
 /* 0x463380 */
 uint32_t Game_HandleEscapeKey(void)
 {
-    AM_TRACE(0x463380);
     if (((struct Game *)(g_game))->GameState_GetSubState() == 2 && g_4b8a88 == 2U) {
         return ObjSlots_MoveG6968b8ToFirstFreeSlotAndSelectSlot0_43f670();
     }
@@ -201,7 +192,6 @@ uint32_t Game_HandleEscapeKey(void)
 /* 0x463450 */
 uint32_t MainWnd_PostClose_463450(void)
 {
-    AM_TRACE(0x463450);
     Audio_ReleaseAllEntries();
     ((struct ObjUntyped *)(-1))->Obj6a5944_CallStateHandler();
     ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(0);
@@ -216,7 +206,6 @@ uint32_t MainWnd_PostClose_463450(void)
 uint32_t Game::Btn_Back_4634b0(void)
 {
     struct Game * self = this;
-    AM_TRACE(0x4634b0);
 
     Audio_ReleaseGlobalIdEntries();
 
@@ -240,7 +229,6 @@ AM_FIELD_AT(struct Obj4634f0, field_0x38, 0x38);
 uint32_t ObjUntyped::Btn_BackReloadKeyConfig_4634f0(void)
 {
     const struct Obj4634f0 * this_ptr = (const struct Obj4634f0 *)this;
-    AM_TRACE(0x4634f0);
     if (Obj6a5944_GetStateIndex() == 0x13u) {
         ((struct ObjUntyped *)(2))->Input_LoadKeyConfig();
     }
@@ -257,7 +245,6 @@ uint32_t ObjUntyped::Btn_BackReloadKeyConfig_4634f0(void)
 uint32_t Trooper::Input_LoadKeyConfigThenCallStateHandler_463540(void)
 {
     struct Trooper * self = this;
-  AM_TRACE(0x463540);
   ((struct ObjUntyped *)(3))->Input_LoadKeyConfig();
   if (((struct Game *)(g_game))->Game_GetState() == 5) {
     DDraw_BltBackToPrimary();
@@ -272,7 +259,6 @@ uint32_t Trooper::Input_LoadKeyConfigThenCallStateHandler_463540(void)
 uint32_t Obj463580This::Game_InstallKeyHandlersAndResetInputDelay(void)
 {
     struct Obj463580This * arg_1 = this;
-    AM_TRACE(0x463580);
     ((struct ObjUntyped *)(0))->SetSubState_420610();
     DDraw_BltBackToPrimary();
     ((struct Game *)(g_game))->Game_ClearFlags(8);
@@ -295,7 +281,6 @@ uint32_t Obj463580This::Game_InstallKeyHandlersAndResetInputDelay(void)
 /* 0x463630 */
 uint32_t ControlsDeviceScreen_ApplyConfigAndReturnToOptions(void)
 {
-    AM_TRACE(0x463630);
     ((struct ObjUntyped *)(0))->SetSubState_420610();
     DDraw_BltBackToPrimary();
     uint32_t eax;
@@ -342,7 +327,6 @@ L_463694:
 uint32_t ObjUntyped::Btn_TypicalConfig_4636b0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4636b0);
     uint32_t ecx = 0;
     ((struct ObjUntyped *)(ecx))->Input_SelectBindingByteAndRefreshRows();
     Obj6a5944_SetFlagsOnAllGroupsAndItems();
@@ -355,7 +339,6 @@ uint32_t ObjUntyped::Btn_TypicalConfig_4636b0(void)
 uint32_t ObjUntyped::RefreshInputRowsSetFlagsSetState_4636d0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4636d0);
     ((struct ObjUntyped *)(1))->Input_SelectBindingByteAndRefreshRows();
     Obj6a5944_SetFlagsOnAllGroupsAndItems();
     Obj6a5050_SetState((struct Obj6a5050 *)(arg_1), 0);
@@ -366,7 +349,6 @@ uint32_t ObjUntyped::RefreshInputRowsSetFlagsSetState_4636d0(void)
 uint32_t ObjUntyped::Btn_ResetToDefaults_463700(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x463700);
     uint32_t esi = arg_1;
     uint32_t eax;
 
@@ -383,7 +365,6 @@ uint32_t ObjUntyped::Btn_ResetToDefaults_463700(void)
 uint32_t Obj6a5050::Input_ToggleJoystickOn(void)
 {
     struct Obj6a5050 * self_ = this;
-    AM_TRACE(0x463730);
 
     g_joystickOn ^= 1;
 
@@ -427,7 +408,6 @@ uint32_t Obj6a5050::Input_ToggleJoystickOn(void)
 /* 0x4637a0 */
 uint32_t Btn_Cancel_4637a0(void)
 {
-    AM_TRACE(0x4637a0);
     if (((struct Game *)(g_game))->Game_GetState() == 5) {
         Audio_OpenAndDispatchPendingFlags();
         ((struct ObjUntyped *)(-1))->Obj6a5944_CallStateHandler();
@@ -442,7 +422,6 @@ uint32_t Btn_Cancel_4637a0(void)
 /* 0x4637f0 */
 uint32_t Input_SaveAndReloadKeyConfig(void)
 {
-    AM_TRACE(0x4637f0);
     ((struct ObjUntyped *)(0x3))->Input_WriteKeyConfig();
     ((struct ObjUntyped *)(0x3))->Input_LoadKeyConfig();
     int state = ((struct Game *)(g_game))->Game_GetState();
@@ -471,7 +450,6 @@ uint32_t Obj6a5944_CallCallbackThenFn4206a0(void)
   struct Obj6a5944 *ctx;
   Callback463840 callback;
 
-  AM_TRACE(0x463840);
   ctx = g_lobby;
   if (ctx == NULL) {
     return 0;
@@ -501,8 +479,6 @@ void Obj6a5944_CallCallback_463870(void)
     struct Obj6a5944 *ctx;
     Callback463870 callback;
 
-    AM_TRACE(0x463870);
-
     ctx = g_lobby;
     if (ctx == NULL) {
         return;
@@ -529,7 +505,6 @@ AM_STATIC_ASSERT(sizeof(struct Rec4d3568) == 0x14, "Rec4d3568 stride");
 uint32_t ObjUntyped::Obj6a5944_TailCallTableHandlerIfSet(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x463890);
     {
         const struct Rec4d3568 *table = (const struct Rec4d3568 *)a_4d3568;
         Callback463890 callback = table[arg_1].field_0x00;
@@ -543,14 +518,12 @@ uint32_t ObjUntyped::Obj6a5944_TailCallTableHandlerIfSet(void)
 /* 0x4638b0 */
 uint32_t ScreenTable4d355c_Entry15_Empty_4638b0(void)
 {
-    AM_TRACE(0x4638b0);
     return 0;
 }
 
 /* 0x4638c0 */
 uint32_t Obj6a5944_SetFlagsOnAllGroupsAndItems(void)
 {
-    AM_TRACE(0x4638c0);
     struct Obj6a5944 * ebx;
     ebx = g_lobby;
     if (ebx == NULL) {

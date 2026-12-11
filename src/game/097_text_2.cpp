@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/097_text_2.h"
 
 /* 0x44b740 */
 int32_t AM_FASTCALL fn_44b740(int32_t table_index, char glyph)
 {
-    AM_TRACE(0x44b740);
     uint32_t entry = AM_AT(uint32_t, (uintptr_t)g_6975e0 +
                            (int32_t)table_index * sizeof(uint32_t));
     uint16_t value = AM_AT(uint16_t, (uintptr_t)entry +
@@ -27,7 +24,6 @@ int32_t AM_FASTCALL fn_44b740(int32_t table_index, char glyph)
 /* 0x44b760 */
 int32_t AM_FASTCALL Text_DrawWrappedString(struct IDirectDrawSurface *surface, int32_t x, int32_t y, const char *text, uint32_t font_index, const struct tagSIZE *bounds, uint32_t colour)
 {
-    AM_TRACE(0x44b760);
     DDSURFACEDESC desc;
     desc.dwSize = sizeof(desc);
     const IDirectDrawSurfaceVtbl *vtable = surface->lpVtbl;
@@ -79,7 +75,6 @@ int32_t AM_FASTCALL Text_DrawWrappedString(struct IDirectDrawSurface *surface, i
 /* 0x44b920 */
 uint32_t AM_FASTCALL Rle_DrawText_44b920(int32_t x, int32_t y, const char *text, uint32_t font_index, const struct tagSIZE *bounds, uint32_t colour)
 {
-    AM_TRACE(0x44b920);
     const struct GlyphOffsetTable *font =
         ((const struct GlyphOffsetTable *const *)(uintptr_t)g_6975e0)[font_index];
     int32_t max_width = bounds ? bounds->cx : 0x270 - x;
@@ -120,7 +115,6 @@ struct Result44ba60 {
 /* 0x44ba60 */
 uint32_t AM_FASTCALL Font_MeasureString(char *text, int32_t font_index, void *result)
 {
-    AM_TRACE(0x44ba60);
     uint32_t font_base = AM_AT(uint32_t, (uintptr_t)g_6975e0 +
                                (uint32_t)font_index * sizeof(uint32_t));
     uint32_t width = 0;
@@ -148,7 +142,6 @@ uint32_t AM_FASTCALL Font_MeasureString(char *text, int32_t font_index, void *re
 void * ObjUntyped::fn_44bac0(uint8_t arg_2, int32_t arg_3)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x44bac0);
 
     uint8_t *out = (uint8_t *)arg_1;
     out[0] = arg_2;
@@ -258,7 +251,6 @@ typedef struct {
 int32_t ObjUntyped::Glyph_RleEncodeFromSurface(uint32_t width, int32_t height)
 {
     void * output = (void *)this;
-    AM_TRACE(0x44bc00);
 
     volatile SpriteRunHeader44bc00 *header = (volatile SpriteRunHeader44bc00 *)(output);
     uint32_t size = 4u + 2u * (uint32_t)height;
@@ -312,7 +304,6 @@ int32_t ObjUntyped::Glyph_RleEncodeFromSurface(uint32_t width, int32_t height)
 uint32_t ObjUntyped::Text_BuildGlyphTable(void)
 {
     uint32_t font_id = (uint32_t)this;
-    AM_TRACE(0x44bd60);
 
     Surface_ColorFillBlt(g_backSurface, g_4e9f40);
 
@@ -345,7 +336,6 @@ uint32_t ObjUntyped::Text_BuildGlyphTable(void)
 /* 0x44be60 */
 uint32_t PtrArray6975e0_FreeAllAndReset(void)
 {
-    AM_TRACE(0x44be60);
     uint32_t count;
     count = g_6975dc;
     uint32_t * ptr;
@@ -379,7 +369,6 @@ skip_loop:
 /* 0x44bed0 */
 uint32_t Text_InitGlyphTables(void)
 {
-    AM_TRACE(0x44bed0);
     PtrArray6975e0_FreeAllAndReset();
     ((struct ObjUntyped *)(1))->Set_g_4b2878_ToTwoMinusEcxNonzero_413a20();
     g_6975e0 = lib_malloc(0xc);

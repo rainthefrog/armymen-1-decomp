@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/119_control.h"
 
 /* 0x460af0 */
 uint32_t MainWnd_PostClose_460af0(void)
 {
-    AM_TRACE(0x460af0);
     uint32_t r = Globals696eb4_ResetIfFlag4b8a88Set();
     if (r != 0) {
         return r;
@@ -29,7 +26,6 @@ uint32_t MainWnd_PostClose_460af0(void)
 /* 0x460b10 */
 uint32_t Control_Right(void)
 {
-    AM_TRACE(0x460b10);
     g_controlInputBits |= 0x20;
     return 0;
 }
@@ -37,7 +33,6 @@ uint32_t Control_Right(void)
 /* 0x460b20 */
 uint32_t Control_Left(void)
 {
-    AM_TRACE(0x460b20);
     g_controlInputBits |= 0x10;
     return 0;
 }
@@ -45,7 +40,6 @@ uint32_t Control_Left(void)
 /* 0x460b30 */
 uint32_t Control_Dive(void)
 {
-    AM_TRACE(0x460b30);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->vehicle != 0) {
         g_controlInputBits |= 2;
@@ -58,7 +52,6 @@ uint32_t Control_Dive(void)
 /* 0x460b60 */
 uint32_t Control_RollRight(void)
 {
-    AM_TRACE(0x460b60);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->vehicle != 0) {
         g_controlInputBits |= 0x80;
@@ -71,7 +64,6 @@ uint32_t Control_RollRight(void)
 /* 0x460b90 */
 uint32_t Control_RollLeft(void)
 {
-    AM_TRACE(0x460b90);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     int val = (int)(obj->vehicle);
     if (val != 0) {
@@ -85,7 +77,6 @@ uint32_t Control_RollLeft(void)
 /* 0x460bc0 */
 uint32_t Control_GunRight(void)
 {
-    AM_TRACE(0x460bc0);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     int val = (int)(obj->vehicle);
     if (val != 0) {
@@ -99,7 +90,6 @@ uint32_t Control_GunRight(void)
 /* 0x460bf0 */
 uint32_t Control_GunLeft(void)
 {
-    AM_TRACE(0x460bf0);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->vehicle != 0) {
         g_controlInputBits |= 0x40;
@@ -112,7 +102,6 @@ uint32_t Control_GunLeft(void)
 /* 0x460c20 */
 uint32_t Control_Forward(void)
 {
-    AM_TRACE(0x460c20);
     g_controlInputBits |= 2;
     return 0;
 }
@@ -120,7 +109,6 @@ uint32_t Control_Forward(void)
 /* 0x460c30 */
 uint32_t fn_460c30(void)
 {
-    AM_TRACE(0x460c30);
     g_controlInputBits |= 0x12;
     return 0;
 }
@@ -128,7 +116,6 @@ uint32_t fn_460c30(void)
 /* 0x460c40 */
 uint32_t fn_460c40(void)
 {
-    AM_TRACE(0x460c40);
     g_controlInputBits |= 0x22;
     return 0;
 }
@@ -136,7 +123,6 @@ uint32_t fn_460c40(void)
 /* 0x460c50 */
 uint32_t AM_FASTCALL Control_Back(uint32_t arg_1, uint8_t arg_2)
 {
-    AM_TRACE(0x460c50);
     uint32_t v = g_controlInputBits | 4;
     if ((arg_2 & 2) == 0) {
         v = g_controlInputBits | 0x40004;
@@ -148,7 +134,6 @@ uint32_t AM_FASTCALL Control_Back(uint32_t arg_1, uint8_t arg_2)
 /* 0x460c70 */
 uint32_t AM_FASTCALL Control_KneelProne(uint32_t arg_1, uint8_t arg_2)
 {
-    AM_TRACE(0x460c70);
     if ((arg_2 & 6) != 0) {
         goto	label_4473a0;
     }
@@ -161,7 +146,6 @@ label_4473a0:
 /* 0x460c80 */
 uint32_t Control_Slow(void)
 {
-    AM_TRACE(0x460c80);
     g_controlInputBits |= 0x100;
     return 0;
 }
@@ -169,7 +153,6 @@ uint32_t Control_Slow(void)
 /* 0x460c90 */
 uint32_t SetBits_g_6a547c_460c90(void)
 {
-    AM_TRACE(0x460c90);
     g_controlInputBits |= 0x200;
     return 0;
 }
@@ -177,7 +160,6 @@ uint32_t SetBits_g_6a547c_460c90(void)
 /* 0x460ca0 */
 uint32_t AM_FASTCALL Control_Fire(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x460ca0);
     (void)arg_1;
     int32_t eax = (int8_t)g_4b8a88;
     if (eax == 0) {
@@ -206,7 +188,6 @@ uint32_t AM_FASTCALL Control_Fire(uint32_t arg_1, uint32_t arg_2)
 /* 0x460d00 */
 uint32_t Control_MainWeapon(void)
 {
-    AM_TRACE(0x460d00);
     if ((g_controlInputBits & 1) == 0) {
         struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
         SetCurrentWeapon((struct Obj4490d0 *)((int32_t)obj), 0);
@@ -218,7 +199,6 @@ uint32_t Control_MainWeapon(void)
 /* 0x460d20 */
 uint32_t Control_HeavyWeapon(void)
 {
-    AM_TRACE(0x460d20);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj == NULL || obj->vehicle != 0 || (g_controlInputBits & 1) != 0) {
         return 0;
@@ -230,7 +210,6 @@ uint32_t Control_HeavyWeapon(void)
 /* 0x460d50 */
 uint32_t Control_SpecialItem(void)
 {
-    AM_TRACE(0x460d50);
     struct Obj4490d0 *p = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (p == NULL || p->vehicle != 0 || (g_controlInputBits & 1) != 0) {
         return 0;
@@ -242,7 +221,6 @@ uint32_t Control_SpecialItem(void)
 /* 0x460d80 */
 uint32_t Army_CycleWeaponSlotIfNotLocked(void)
 {
-    AM_TRACE(0x460d80);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->vehicle != 0) {
         return 0;
@@ -258,7 +236,6 @@ uint32_t Army_CycleWeaponSlotIfNotLocked(void)
 /* 0x460db0 */
 uint32_t fn_460db0(void)
 {
-    AM_TRACE(0x460db0);
     g_controlInputBits |= 8;
     return 0;
 }
@@ -266,14 +243,12 @@ uint32_t fn_460db0(void)
 /* 0x460dc0 */
 uint32_t Control_Follow(void)
 {
-    AM_TRACE(0x460dc0);
     return Sarge_FollowIfActive_440d00();
 }
 
 /* 0x460dd0 */
 uint32_t Control_Attack(void)
 {
-    AM_TRACE(0x460dd0);
     if (g_69195c == 0) {
         return 0;
     }
@@ -286,7 +261,6 @@ uint32_t Control_Attack(void)
 /* 0x460e00 */
 uint32_t Control_Defend(void)
 {
-    AM_TRACE(0x460e00);
     if (g_69195c == 0) {
         return 0;
     }
@@ -299,7 +273,6 @@ uint32_t Control_Defend(void)
 /* 0x460e30 */
 uint32_t Control_AttackNow(void)
 {
-    AM_TRACE(0x460e30);
     if (g_69195c == 0) {
         return 0;
     }
@@ -310,7 +283,6 @@ uint32_t Control_AttackNow(void)
 /* 0x460e50 */
 uint32_t Control_DefendNow(void)
 {
-    AM_TRACE(0x460e50);
     if (g_69195c == 0) {
         return 0;
     }
@@ -321,7 +293,6 @@ uint32_t Control_DefendNow(void)
 /* 0x460e70 */
 uint32_t Control_Objective(void)
 {
-    AM_TRACE(0x460e70);
     ReleaseLoopedAudio_418aa0();
     Game_SetFlagsAndSendPacket_441ef0();
     return 0;
@@ -330,28 +301,24 @@ uint32_t Control_Objective(void)
 /* 0x460e80 */
 uint32_t Control_ViewMap(void)
 {
-    AM_TRACE(0x460e80);
     return Map_ReleaseAndLoadImageThenInstallHandlerTable_441f70();
 }
 
 /* 0x460e90 */
 uint32_t Control_Scroll(void)
 {
-    AM_TRACE(0x460e90);
     return Control_Scroll_Perform();
 }
 
 /* 0x460ea0 */
 uint32_t Control_Chat(void)
 {
-    AM_TRACE(0x460ea0);
     return Control_ChatHandler();
 }
 
 /* 0x460eb0 */
 uint32_t Control_AirParatroop(void)
 {
-    AM_TRACE(0x460eb0);
     return Army_AddTextSelectSlot_440d30();
 }
 
@@ -359,28 +326,24 @@ uint32_t Control_AirParatroop(void)
 uint32_t ObjUntyped::Control_AirRecon(void)
 {
     uint32_t self_ = (uint32_t)this;
-    AM_TRACE(0x460ec0);
     return ((struct ObjUntyped *)(self_))->AirRecon_QueueEventAtCursor_440e50();
 }
 
 /* 0x460ed0 */
 uint32_t Control_AirStrike(void)
 {
-    AM_TRACE(0x460ed0);
     return AirStrike_AirSupportCheck_440dc0();
 }
 
 /* 0x460ee0 */
 uint32_t Control_NextUnit(void)
 {
-    AM_TRACE(0x460ee0);
     return ArmySelection_SelectNextAndCenterViewport();
 }
 
 /* 0x460ef0 */
 uint32_t Input_ToggleCursorColor(void)
 {
-    AM_TRACE(0x460ef0);
     uint32_t original = g_cursorColor;
     g_cursorColor = original == 0;
     return ((struct ObjUntyped *)(original))->Input_SaveCursorColor();
@@ -389,7 +352,6 @@ uint32_t Input_ToggleCursorColor(void)
 /* 0x460f10 */
 uint32_t Input_ToggleMouseRight(void)
 {
-    AM_TRACE(0x460f10);
     uint32_t old = g_mouseRight;
     g_mouseRight = (uint32_t)(old == 0);
     return ((struct ObjUntyped *)(old))->Input_SaveMouseRight();
@@ -398,7 +360,6 @@ uint32_t Input_ToggleMouseRight(void)
 /* 0x460f30 */
 uint32_t Input_LoadCursorColor(void)
 {
-    AM_TRACE(0x460f30);
     {
         uint8_t loc_10[16];
         uint32_t loc_14;
@@ -448,7 +409,6 @@ LAB_00460f91:
 /* 0x460fb0 */
 uint32_t Input_LoadMouseRight(void)
 {
-    AM_TRACE(0x460fb0);
     {
         uint8_t buffer[16];
         uint32_t buf_len;
@@ -499,7 +459,6 @@ LAB_00461011:
 uint32_t ObjUntyped::Input_SaveCursorColor(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x461030);
     const char *pc_v3;
     uint32_t u_v2;
     const char *pc_v4;
@@ -523,7 +482,6 @@ uint32_t ObjUntyped::Input_SaveCursorColor(void)
 uint32_t ObjUntyped::Input_SaveMouseRight(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x461070);
     const char *edx;
     if (g_mouseRight != 0) {
         edx = s_4d0da8;
@@ -546,7 +504,6 @@ uint32_t ObjUntyped::Input_SaveMouseRight(void)
 /* 0x4610b0 */
 uint32_t Input_LoadJoystickOn(void)
 {
-    AM_TRACE(0x4610b0);
     {
         uint8_t buf[16];
         uint32_t size = 0x10;
@@ -572,7 +529,6 @@ uint32_t Input_LoadJoystickOn(void)
 /* 0x461140 */
 uint32_t Input_SaveJoystickOn(void)
 {
-    AM_TRACE(0x461140);
     const char *val = (g_joystickOn != 0) ? (const char *)a_4d0dcc : (const char *)a_4d0ddc;
     uint32_t len = (uint32_t)(strlen(val) + 1);
     return ((struct NetConnection *)(g_obj_4b4188))->RegSetValueExA_Succeeded_427860((uint32_t)s_4d0dd0, (uint32_t)val, len);
@@ -582,7 +538,6 @@ uint32_t Input_SaveJoystickOn(void)
 uint32_t ObjUntyped::Game_HandleEscapeKey_KeyEntry_461180(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x461180);
     Game_HandleEscapeKey();
     return 0;
 }
@@ -590,7 +545,6 @@ uint32_t ObjUntyped::Game_HandleEscapeKey_KeyEntry_461180(void)
 /* 0x4611a0 */
 uint32_t Control_DropItem(void)
 {
-    AM_TRACE(0x4611a0);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     int32_t slot = ((struct ObjUntyped *)(0))->ArmySub124_GetField2c4ByArmyIndex();
 
@@ -601,7 +555,6 @@ uint32_t Control_DropItem(void)
 /* 0x4611d0 */
 uint32_t Control_EnterVehicle(void)
 {
-    AM_TRACE(0x4611d0);
     if (g_controlInputBits & 1) {
         return 0;
     }
@@ -612,7 +565,6 @@ uint32_t Control_EnterVehicle(void)
 /* 0x4611e0 */
 uint32_t Set_g_6a547c_Zero_4611e0(void)
 {
-    AM_TRACE(0x4611e0);
     g_controlInputBits = 0;
     return 0;
 }
@@ -621,7 +573,6 @@ uint32_t Set_g_6a547c_Zero_4611e0(void)
 uint32_t ObjUntyped::Input_LoadKeyConfig(void)
 {
     int32_t config_id = (int32_t)this;
-    AM_TRACE(0x4611f0);
 
     static const unsigned binding_byte[] = {2, 3, 0};
     const char *name;
@@ -700,7 +651,6 @@ uint32_t ObjUntyped::Input_LoadKeyConfig(void)
 uint32_t ObjUntyped::Input_WriteKeyConfig(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x461480);
 
     const struct InputBindingRecord *joy_bindings = g_4d0a40_bindings;
     const struct InputBindingRecord *rec;
@@ -916,7 +866,6 @@ void ObjUntyped::Input_SelectBindingByteAndRefreshRows(void)
     int32_t arg_1 = (int32_t)this;
     struct ControlBindingRow *entry;
 
-    AM_TRACE(0x461970);
     if (arg_1 != 3) {
         entry = (struct ControlBindingRow *)a_4d0710;
         while (entry->field_0x000 != 0U) {
@@ -956,7 +905,6 @@ void ObjUntyped::Input_SelectBindingByteAndRefreshRows(void)
 uint32_t ObjUntyped::Input_SetControlConfig(void)
 {
     int32_t config = (int32_t)this;
-    AM_TRACE(0x461a20);
     const struct InputBindingRecord *lists[2];
     struct KeyBinding *targets[2];
     const char *name;
@@ -1000,7 +948,6 @@ uint32_t ObjUntyped::Input_SetControlConfig(void)
 /* 0x461b60 */
 void Rows4d0be4_CopyByteFromMatchingRows(void)
 {
-    AM_TRACE(0x461b60);
 
     uint32_t *baseA;
     uint32_t *baseB;

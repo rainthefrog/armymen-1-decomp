@@ -4,13 +4,11 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/140_smack.h"
 
 #define SMACK_OPEN_FLAGS_CLEAR 0xfe040
 #define SMACK_OPEN_FLAGS_SET   0x1fe440
@@ -20,8 +18,6 @@ uint32_t SmackMovie::SmackVideo_ConstructAndOpen(char *path, uint32_t width, uin
 {
     struct SmackMovie * self = this;
     struct Smack *smack;
-
-    AM_TRACE(0x46bbd0);
 
     self->open_flags = flag;
     self->requested_width = width;
@@ -80,8 +76,6 @@ uint32_t SmackMovie::Timer_StopEvent(void)
     uint32_t smack_handle;
     IDirectDrawSurface *surface;
 
-    AM_TRACE(0x46bd30);
-
     smack_handle = (uint32_t)(uintptr_t)self->movie_handle;
     self->vtable = g_vtbl_4a1adc;
     if (smack_handle != 0 && self->timer_running != 0) {
@@ -102,7 +96,6 @@ uint32_t SmackMovie::Timer_StopEvent(void)
 /* 0x46bd80 */
 uint32_t Palette6a65a0_LoadSystemEntriesAndSetFlags(void)
 {
-    AM_TRACE(0x46bd80);
     struct GameWnd *wnd = g_main_wnd;
     HWND hWnd = (HWND)(uintptr_t)wnd->hwnd;
     HDC hdc = imp_GetDC(hWnd);
@@ -139,17 +132,12 @@ uint32_t SmackMovie::Timer_StartEvent(uint32_t unused)
     uint32_t timer_id;
     struct SmackMovie *old_obj;
 
-    AM_TRACE(0x46bdf0);
     if (g_6a99a8 == 0)
         return 0;
 
     if (self->movie_handle != 0 && self->playing == 0) {
         self->playing = 1;
-#ifdef _MSC_VER
         (g_obj_6a69a0->*g_obj_6a69a0->vtable->slot_0x00)();
-#else
-        g_obj_6a69a0->vtable->slot_0x00(g_obj_6a69a0);
-#endif
         timer_id = imp_timeSetEvent(0x32, 0xa,
                                     (LPTIMECALLBACK)(void *)TimeSetEventCallback_46c200,
                                     0, 1);
@@ -177,7 +165,6 @@ uint32_t SmackMovie::Timer_StartEvent(uint32_t unused)
 void SmackMovie::SmackVideo_SetVolume(uint32_t volume)
 {
     struct SmackMovie * self = this;
-    AM_TRACE(0x46beb0);
 
     if (g_6a99a8 != 0) {
         imp_SmackVolumePan(self->movie_handle, 0x2000, volume, 0x7ff6);
@@ -194,7 +181,6 @@ void SmackMovie::SmackVideo_SetVolume(uint32_t volume)
 uint32_t SmackMovie::Smack_ApplyPaletteToSurface(struct Obj46bf50Source *arg_2)
 {
     struct SmackMovie * arg_1 = this;
-    AM_TRACE(0x46bf50);
 
     const uint8_t *src = arg_1->movie_handle->frame_bytes;
     uint8_t *dst = (uint8_t *)a_6a65c9;
@@ -209,19 +195,11 @@ uint32_t SmackMovie::Smack_ApplyPaletteToSurface(struct Obj46bf50Source *arg_2)
     } while (dst < end);
 
     struct Obj46bf50Resource *resource = NULL;
-#ifdef _MSC_VER
     arg_2->vtable->slot_0x50(arg_2, &resource);
     if (resource != NULL) {
         resource->vtable->slot_0x18(resource, 0, 0, 0x100, a_6a65a0);
         resource->vtable->slot_0x08(resource);
     }
-#else
-    arg_2->vtable->slot_0x50(arg_2, &resource);
-    if (resource != NULL) {
-        resource->vtable->slot_0x18(resource, 0, 0, 0x100, a_6a65a0);
-        resource->vtable->slot_0x08(resource);
-    }
-#endif
 
     return 0;
 }
@@ -230,7 +208,6 @@ uint32_t SmackMovie::Smack_ApplyPaletteToSurface(struct Obj46bf50Source *arg_2)
 uint32_t SmackMovie::Smack_WaitAndStep(void)
 {
     struct SmackMovie * self = this;
-    AM_TRACE(0x46bfc0);
 
     if (self->playing != 0) {
         if (imp_SmackWait(self->movie_handle) == 0) {
@@ -244,7 +221,6 @@ uint32_t SmackMovie::Smack_WaitAndStep(void)
 void SmackMovie::Smack_ProcessFrame(uint32_t dst_surface)
 {
     struct SmackMovie * self = this;
-    AM_TRACE(0x46bff0);
     DDSURFACEDESC ddsd;
     HWND main_hwnd;
     IDirectDrawSurface *surface = (IDirectDrawSurface *)(uintptr_t)dst_surface;
@@ -296,8 +272,6 @@ void SmackMovie::Smack_BlitFrameCentered(struct IDirectDrawSurface *dst_surface)
     RECT dst;
     RECT src;
 
-    AM_TRACE(0x46c130);
-
     smack = self->movie_handle;
     if (dst_surface == g_primarySurface) {
         left = (((uint32_t)g_4e2dd8_rect->right - (uint32_t)g_4e2dd8_rect->left -
@@ -328,7 +302,6 @@ void SmackMovie::Smack_BlitFrameCentered(struct IDirectDrawSurface *dst_surface)
 /* 0x46c200 */
 uint32_t AM_STDCALL TimeSetEventCallback_46c200(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x46c200);
     uint32_t *ptr = (uint32_t *)g_6a69a0;
     if (ptr) {
         ptr[0x14 / 4] = 1;
@@ -339,7 +312,6 @@ uint32_t AM_STDCALL TimeSetEventCallback_46c200(uint32_t arg_1, uint32_t arg_2, 
 /* 0x46c220 */
 uint32_t wrap_PostMessageA_46c220(void)
 {
-    AM_TRACE(0x46c220);
     return (uint32_t)imp_PostMessageA(g_main_wnd->hwnd, 0x400, 0, 0);
 }
 
@@ -347,7 +319,6 @@ uint32_t wrap_PostMessageA_46c220(void)
 uint32_t ObjUntyped::SetG6a69a0FromEcx_46c240(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x46c240);
     g_6a69a0 = arg_1;
     return 0;
 }
@@ -357,13 +328,8 @@ uint32_t Obj6a69a0_CallVtableSlot0AndClearField5_46c250(void)
 {
     uint32_t result = 0;
 
-    AM_TRACE(0x46c250);
     if (g_obj_6a69a0 != NULL) {
-#ifdef _MSC_VER
         result = (g_obj_6a69a0->*g_obj_6a69a0->vtable->slot_0x00)();
-#else
-        result = g_obj_6a69a0->vtable->slot_0x00(g_obj_6a69a0);
-#endif
         g_obj_6a69a0->timer_callback_set = 0;
     }
     return result;
@@ -372,7 +338,6 @@ uint32_t Obj6a69a0_CallVtableSlot0AndClearField5_46c250(void)
 /* 0x46c270 */
 uint32_t Obj6a69a0_ClearFieldAndPostMessage(void)
 {
-    AM_TRACE(0x46c270);
     uint32_t *ptr = (uint32_t *)g_6a69a0;
     if (ptr != 0) {
         ptr[3] = 0;
@@ -385,7 +350,6 @@ uint32_t Obj6a69a0_ClearFieldAndPostMessage(void)
 /* 0x46c290 */
 uint32_t ClearG6a69a0_46c290(void)
 {
-    AM_TRACE(0x46c290);
     if (g_6a69a0 != 0) {
         g_6a69a0 = 0;
     }
@@ -395,6 +359,5 @@ uint32_t ClearG6a69a0_46c290(void)
 /* 0x46c2b0 */
 uint32_t DDraw_CreateColorKeyedSurface640x480(void)
 {
-    AM_TRACE(0x46c2b0);
     return (uint32_t)DDraw_CreateColorKeyedSurface(640, 480, 0x40, 0);
 }

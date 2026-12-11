@@ -5,19 +5,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/136_misc_46b2e0.h"
 
 /* 0x46b2e0 */
 uint32_t ObjUntyped::fn_46b2e0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b2e0);
     void *ptr;
     if (arg_1 == -1) {
         ptr = a_6a6490;
@@ -31,7 +28,6 @@ uint32_t ObjUntyped::fn_46b2e0(void)
 uint32_t ObjUntyped::fn_46b300(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b300);
     void *ptr;
     if (arg_1 == -1) {
         ptr = a_6a6490;
@@ -45,7 +41,6 @@ uint32_t ObjUntyped::fn_46b300(void)
 uint32_t ObjUntyped::fn_46b320(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b320);
     void *ptr;
     if (arg_1 == -1) {
         ptr = a_6a6490;
@@ -59,7 +54,6 @@ uint32_t ObjUntyped::fn_46b320(void)
 uint32_t ObjUntyped::fn_46b340(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b340);
     void *ptr;
     if (arg_1 == -1) {
         ptr = a_6a6490;
@@ -73,7 +67,6 @@ uint32_t ObjUntyped::fn_46b340(void)
 uint32_t ObjUntyped::fn_46b360(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b360);
     void *ptr;
     if (arg_1 == -1) {
         ptr = a_6a6490;
@@ -87,7 +80,6 @@ uint32_t ObjUntyped::fn_46b360(void)
 uint32_t ObjUntyped::fn_46b380(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b380);
     void *ptr;
     if (arg_1 == -1) {
         ptr = a_6a6490;
@@ -101,7 +93,6 @@ uint32_t ObjUntyped::fn_46b380(void)
 uint32_t ObjUntyped::fn_46b3a0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b3a0);
     void *ptr;
     if (arg_1 == -1) {
         ptr = a_6a6490;
@@ -115,7 +106,6 @@ uint32_t ObjUntyped::fn_46b3a0(void)
 uint32_t ObjUntyped::fn_46b3c0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x46b3c0);
     void *target;
     if (arg_1 == -1) {
         target = a_6a6490;
@@ -128,7 +118,6 @@ uint32_t ObjUntyped::fn_46b3c0(void)
 /* 0x46b3e0 */
 uint32_t AM_FASTCALL CheckNewPlayer(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x46b3e0);
     const char *name = g_playerNames[arg_1];
     char buf[0x14];
     if (strcmp(name, s_4bd368) == 0)
@@ -141,7 +130,6 @@ uint32_t AM_FASTCALL CheckNewPlayer(int32_t arg_1, uint32_t arg_2)
 int32_t ObjUntyped::Table6a63e8_ContainsStringIgnoreCase(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x46b470);
     int32_t edi = 0;
     char *esi = (char *)a_6a63e8;
 
@@ -163,7 +151,6 @@ int32_t ObjUntyped::Table6a63e8_ContainsStringIgnoreCase(void)
 uint32_t ObjUntyped::Table6a63e8_ClearEntryMatchingString(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x46b4b0);
 
     uint32_t loc_0;
     loc_0 = 0;
@@ -227,7 +214,6 @@ done:
 /* 0x46b530 */
 uint32_t Rec4fe4c0_SetBit0OnAllRecordsAndSubentries(void)
 {
-    AM_TRACE(0x46b530);
     uint32_t eax = g_campaignCount;
     uint32_t ebx = 0;
     uint32_t esi = 1;
@@ -266,6 +252,5 @@ uint32_t Rec4fe4c0_SetBit0OnAllRecordsAndSubentries(void)
 /* 0x46b5b0 */
 uint32_t fn_46b5b0(void)
 {
-    AM_TRACE(0x46b5b0);
     return 0;
 }

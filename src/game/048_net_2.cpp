@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/048_net_2.h"
 
 /* 0x427410 */
 int32_t NetConnection::NetConnection_GetSlotStatus_427410(int32_t idx)
 {
     struct NetConnection * self = this;
-    AM_TRACE(0x427410);
 
     if (self->army_slot_used_by_army[idx] == 0) {
         return 0;
@@ -29,7 +26,6 @@ int32_t NetConnection::NetConnection_GetSlotStatus_427410(int32_t idx)
 uint32_t NetConnection::fn_427440(int32_t idx)
 {
     struct NetConnection * self = this;
-    AM_TRACE(0x427440);
 
     if (self->player_id_by_army[idx] == -1) {
         return 0xffffffff;
@@ -42,7 +38,6 @@ uint32_t NetConnection::fn_427440(int32_t idx)
 uint32_t NetConnection::StoreOneInDwordArrayAt4ByIndex_427470(int32_t arg_2)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x427470);
     arg_1->army_slot_used_by_army[arg_2] = 1;
     return arg_2;
 }
@@ -51,7 +46,6 @@ uint32_t NetConnection::StoreOneInDwordArrayAt4ByIndex_427470(int32_t arg_2)
 uint32_t NetConnection::ClearDwordAtIndexFrom4_427480(int32_t index)
 {
     struct NetConnection * self_ = this;
-    AM_TRACE(0x427480);
     self_->field_0x004_by_index[index] = 0;
     return (uint32_t)index;
 }
@@ -60,7 +54,6 @@ uint32_t NetConnection::ClearDwordAtIndexFrom4_427480(int32_t index)
 uint32_t NetConnection::fn_427490(void)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x427490);
     return (uint32_t)arg_1->registry_key_handle;
 }
 
@@ -68,7 +61,6 @@ uint32_t NetConnection::fn_427490(void)
 uint32_t ObjUntyped::SetField2ec_4274a0(uint32_t arg_2)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4274a0);
     ((struct Obj6a5050 *)arg_1)->variant0_source = arg_2;
     return 0;
 }
@@ -77,14 +69,12 @@ uint32_t ObjUntyped::SetField2ec_4274a0(uint32_t arg_2)
 uint32_t ObjUntyped::fn_4274b0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4274b0);
     return ((struct Obj6a5050 *)arg_1)->variant0_source;
 }
 
 /* 0x4274c0 */
 uint32_t AM_STDCALL Table4b4188_RemoveEntryAndShiftDown(int32_t id)
 {
-    AM_TRACE(0x4274c0);
     int32_t slot = (int32_t)Obj4b4188_FindNonLocalPlayerSlot_Forward_4270d0((uint32_t)id);
     if (slot == 0) {
         return 0;
@@ -116,7 +106,6 @@ uint32_t AM_STDCALL Table4b4188_RemoveEntryAndShiftDown(int32_t id)
 uint32_t NetConnection::RemovePlayer_427630(int32_t arg_2)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x427630);
     int32_t eax = arg_1->net_session_active;
     if (eax == 0) {
         return 0;
@@ -173,7 +162,6 @@ uint32_t NetConnection::RemovePlayer_427630(int32_t arg_2)
 uint32_t NetConnection::NetConnection_NoFlaggedSlot_427780(void)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x427780);
     int32_t count = g_obj_4b4188->slot_count;
 
     if (count <= 0) {
@@ -195,7 +183,6 @@ uint32_t NetConnection::NetConnection_NoFlaggedSlot_427780(void)
 uint32_t NetConnection::AllValidSlotsHaveFlag2bc_4277d0(void)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x4277d0);
     int32_t count = g_obj_4b4188->slot_count;
     int32_t i;
 
@@ -217,7 +204,6 @@ uint32_t NetConnection::AllValidSlotsHaveFlag2bc_4277d0(void)
 uint32_t ObjUntyped::Obj_GetArmyDwordByOwnerBits_427820(void)
 {
     int32_t arg = (int32_t)this;
-    AM_TRACE(0x427820);
     int32_t v = arg >> 0x1a;
     v &= 0x7;
     v--;

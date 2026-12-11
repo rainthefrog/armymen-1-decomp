@@ -3,18 +3,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/029_misc_418b10.h"
 
 /* 0x418b10 */
 uint32_t Pal_BuildNearestColourRemapTables(void)
 {
-    AM_TRACE(0x418b10);
     struct PaletteRemapRecord *rec = &g_4b2d18_records;
     struct ColourRefEntry *entries = &g_4ab6bc_entries;
     uint32_t eax = 0;
@@ -57,7 +54,6 @@ uint32_t Pal_BuildNearestColourRemapTables(void)
 uint32_t ObjUntyped::Table4f75e8_GetEntry_418ba0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x418ba0);
     return (unsigned int)(((uint32_t **)a_4f75e8)[arg_1]);
 }
 
@@ -65,14 +61,12 @@ uint32_t ObjUntyped::Table4f75e8_GetEntry_418ba0(void)
 uint32_t ObjUntyped::Obj4b4188_GetArray218Entry_418bb0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x418bb0);
     return ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_GetArray218Entry(arg_1);
 }
 
 /* 0x418bc0 */
 uint32_t Obj4b4188_FillTable4f75e8FromArray218Slots_418bc0(void)
 {
-    AM_TRACE(0x418bc0);
 
     uint32_t *dst = (uint32_t *)a_4f75e8;
     const uint32_t *table = (const uint32_t *)a_4b2d1c;
@@ -100,7 +94,6 @@ uint32_t Obj4b4188_FillTable4f75e8FromArray218Slots_418bc0(void)
 /* 0x418c20 */
 int32_t Load_RunUnitInitStagesOnce(void)
 {
-    AM_TRACE(0x418c20);
     if (g_unitInitStagesDone == 0) {
         Pal_BuildNearestColourRemapTables();
         if (Units_InitSprites() == 0) {
@@ -120,7 +113,6 @@ int32_t Load_RunUnitInitStagesOnce(void)
 /* 0x418c90 */
 uint32_t PlayState_ReleaseTable4fdfd8AndPtrs4f72b0(void)
 {
-    AM_TRACE(0x418c90);
     Table4fdfd8_ReleaseAllAndAnimSeqs();
     Ptrs4f72b0_ReleaseAll();
     g_unitInitStagesDone = 0;

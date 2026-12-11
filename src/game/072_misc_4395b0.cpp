@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/072_misc_4395b0.h"
 
 /* 0x4395b0 */
 int32_t ObjUntyped::Obj4395b0_Create(void)
 {
     int32_t self_ = (int32_t)this;
-    AM_TRACE(0x4395b0);
 
     int32_t ebx = self_;
 
@@ -76,7 +73,6 @@ int32_t ObjUntyped::Obj4395b0_Create(void)
 /* 0x439660 */
 uint32_t AM_FASTCALL Obj4395b0_SetIndex_439660(struct ActionState *obj, int32_t row)
 {
-    AM_TRACE(0x439660);
     obj->row = row;
     return ObjE4_SetField80_4143b0((int32_t)obj->sprite, (uint32_t)g_4b5920_table[row]);
 }
@@ -85,7 +81,6 @@ uint32_t AM_FASTCALL Obj4395b0_SetIndex_439660(struct ActionState *obj, int32_t 
 void ActionState::Obj4395b0_Free(void)
 {
     struct ActionState * obj = this;
-    AM_TRACE(0x439680);
     if (obj == NULL)
         return;
     if (obj->sprite != NULL) {
@@ -100,6 +95,5 @@ void ActionState::Obj4395b0_Free(void)
 uint32_t ActionState::Obj4395b0_SetPointAndDir_4396c0(uint32_t xy)
 {
     struct ActionState * obj = this;
-    AM_TRACE(0x4396c0);
     return ObjE4_SetPointAndDir_414400((struct ObjE4 *)((int32_t)obj->sprite), xy, (uint16_t)(xy >> 16), 0xffffffffu);
 }

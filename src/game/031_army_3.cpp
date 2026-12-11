@@ -5,19 +5,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "army.h"
 
-#include "hybrid/031_army_3.h"
-
 /* 0x419430 */
 uint32_t AM_FASTCALL LoadMissionStatsAndResetArmyTotals_419430(uint32_t arg_1)
 {
-    AM_TRACE(0x419430);
     struct Game *game = g_game;
     uint32_t group = g_leafEntryIndex;
     uint32_t selected;
@@ -60,7 +57,6 @@ uint32_t AM_FASTCALL LoadMissionStatsAndResetArmyTotals_419430(uint32_t arg_1)
 /* 0x4194f0 */
 void AM_FASTCALL Army_ResetTotalsAndPlaceUnitRecords(int32_t army, int32_t group)
 {
-    AM_TRACE(0x4194f0);
     struct Army *a = &g_armies[army];
     struct ScenarioGroupArmy *sub = &g_4fdfac[group].armies[army];
     uint32_t ids[64];
@@ -88,7 +84,6 @@ void Armies_ClearObjHeadFields10To18_4195d0(void)
 {
     int32_t army_idx;
 
-    AM_TRACE(0x4195d0);
     for (army_idx = 0; army_idx < ARMY_COUNT; army_idx++) {
         struct Army *army = &g_armies[army_idx];
         if (army->active != 0U) {
@@ -118,7 +113,6 @@ void Armies_ClearObjHeadFields10To18_4195d0(void)
 /* 0x419660 */
 void Army_Items_Vehicles_Obj_419660(void)
 {
-    AM_TRACE(0x419660);
 
     for (int32_t i = 0; i < ARMY_COUNT; i++) {
         struct Army *army = &g_armies[i];
@@ -138,7 +132,6 @@ void Army_Items_Vehicles_Obj_419660(void)
 /* 0x4196e0 */
 int32_t AM_FASTCALL UnitRecords_PlaceAll(void *records, int32_t count, int32_t restore)
 {
-    AM_TRACE(0x4196e0);
     struct MissionDeployment *entry = (struct MissionDeployment *)(records);
     int32_t found = 0;
     union {
@@ -223,7 +216,6 @@ int32_t AM_FASTCALL UnitRecords_PlaceAll(void *records, int32_t count, int32_t r
 void ObjUntyped::Army_CreateObjectsFromTable4fdfac(void)
 {
     int32_t army = (int32_t)this;
-    AM_TRACE(0x419910);
 
     for (int32_t group = 0; group < (int32_t)g_paraItemCount; group++) {
         struct ScenarioGroupArmy *sub = &g_4fdfac[group].armies[army];
@@ -259,7 +251,6 @@ void ObjUntyped::Army_CreateObjectsFromTable4fdfac(void)
 /* 0x4199e0 */
 uint32_t Army_InitAllSlots_4199e0(void)
 {
-    AM_TRACE(0x4199e0);
     int32_t army;
 
     for (army = 0; army < ARMY_COUNT; army++) {
@@ -331,7 +322,6 @@ uint32_t Army_InitAllSlots_4199e0(void)
 /* 0x419ba0 */
 void PlayState_RunFrameUpdate_419ba0(void)
 {
-    AM_TRACE(0x419ba0);
     Nop_40e680();
     if ((int32_t)g_6a5664 > 0) {
         int32_t left = (int32_t)g_6a5664 - (int32_t)g_game->frame_delta_ms;
@@ -356,7 +346,6 @@ void PlayState_RunFrameUpdate_419ba0(void)
 /* 0x419c10 */
 uint32_t Army_RunUpdatesAndAnimFrames_419c10(void)
 {
-    AM_TRACE(0x419c10);
     ArmySub124_RunFrameUpdate_4479b0();
     Army_RunUpdateSequence();
     Army_UpdateAll_419c30();
@@ -370,7 +359,6 @@ uint32_t Army_UpdateAll_419c30(void)
     uint32_t result = 0;
     int32_t army_index;
 
-    AM_TRACE(0x419c30);
     for (army_index = 0; army_index < ARMY_COUNT; army_index++) {
         struct Army *army = &g_armies[army_index];
         int32_t count;
@@ -392,7 +380,6 @@ uint32_t Army_UpdateAll_419c30(void)
 /* 0x419c90 */
 uint32_t Army_ForEachItemRunArmyItem4373c0(void)
 {
-    AM_TRACE(0x419c90);
     int32_t i = 0;
     do {
         struct Army *army = &g_armies[i];
@@ -421,7 +408,6 @@ void AM_FASTCALL Army_FreeAndClear(int32_t arg_1, int32_t arg_2)
     struct ArmyItem *it;
     int32_t i;
 
-    AM_TRACE(0x419d00);
     handle = g_obj_4b4188->player_id_by_army[arg_1];
     if (handle != -1 && arg_2 != 0) {
         ((struct NetConnection *)(g_obj_4b4188))->RemovePlayer_427630(handle);
@@ -470,7 +456,6 @@ void AM_FASTCALL Army_FreeAndClear(int32_t arg_1, int32_t arg_2)
 /* 0x419e60 */
 uint32_t Armies_FreeAndClearAll(void)
 {
-    AM_TRACE(0x419e60);
     int esi = 0;
     do {
         Army_FreeAndClear(esi, 0);
@@ -483,7 +468,6 @@ uint32_t Armies_FreeAndClearAll(void)
 uint32_t ObjUntyped::Army_IncrementByteTable4f91a4_419e80(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x419e80);
     uint32_t eax = ((struct ObjUntyped *)(arg_1))->WeaponType_GetIndex_449980();
     g_4f91a4[eax] += 1;
     return eax;
@@ -492,7 +476,6 @@ uint32_t ObjUntyped::Army_IncrementByteTable4f91a4_419e80(void)
 /* 0x419e90 */
 uint32_t AM_FASTCALL Army_InitFromSlot_419e90(uint32_t army_index, int32_t slot_addr)
 {
-    AM_TRACE(0x419e90);
     struct ArmyBlock *slot = (struct ArmyBlock *)(intptr_t)slot_addr;
     struct Army *army = (struct Army *)slot->army_record;
     int32_t total;
@@ -551,7 +534,6 @@ uint32_t AM_FASTCALL Army_InitFromSlot_419e90(uint32_t army_index, int32_t slot_
 /* 0x419ff0 */
 void AM_FASTCALL Army_AssignParaItemNames(int32_t army_index, int32_t slot_addr, int32_t army_addr, int32_t count)
 {
-    AM_TRACE(0x419ff0);
     const struct ArmyBlock *slot = (const struct ArmyBlock *)(intptr_t)slot_addr;
     const struct Army *army = (const struct Army *)(intptr_t)army_addr;
     const struct ScenarioGroup *groups = g_4fdfac;
@@ -617,7 +599,6 @@ void AM_FASTCALL Army_AssignParaItemNames(int32_t army_index, int32_t slot_addr,
 uint32_t ObjUntyped::Obj4490d0_GetField2d0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x41a150);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(arg_1))->Army_GetObj4490d0();
     return (unsigned int)(obj->vehicle);
 }
@@ -625,21 +606,18 @@ uint32_t ObjUntyped::Obj4490d0_GetField2d0(void)
 /* 0x41a160 */
 struct Army * AM_FASTCALL Army_Get(int32_t index)
 {
-    AM_TRACE(0x41a160);
     return &g_armies[index];
 }
 
 /* 0x41a180 */
 uint32_t fn_41a180(void)
 {
-    AM_TRACE(0x41a180);
     return 0;
 }
 
 /* 0x41a190 */
 uint32_t AM_FASTCALL Army_SetDwordAt4f9194(int32_t a, int32_t b, uint32_t value)
 {
-    AM_TRACE(0x41a190);
     g_armies[a].field_0x1974_by_army[b] = value;
     return value;
 }
@@ -647,7 +625,6 @@ uint32_t AM_FASTCALL Army_SetDwordAt4f9194(int32_t a, int32_t b, uint32_t value)
 /* 0x41a1b0 */
 uint32_t Army_ClearHeadDwordsAt4f9194(void)
 {
-    AM_TRACE(0x41a1b0);
     struct Army *army = &g_armies[0];
 
     do {
@@ -663,7 +640,6 @@ uint32_t Army_ClearHeadDwordsAt4f9194(void)
 /* 0x41a1e0 */
 uint32_t AM_FASTCALL Army_GetDwordAt4f9194(int32_t a, int32_t b)
 {
-    AM_TRACE(0x41a1e0);
     return g_armies[a].field_0x1974_by_army[b];
 }
 
@@ -674,8 +650,6 @@ int32_t ObjUntyped::Army_SumItemField68WhereField70AtLeast2(void)
     int32_t sum = 0;
     struct ArmyItem *item;
     struct ArmyItem *end;
-
-    AM_TRACE(0x41a200);
 
     item = g_armies[index].items_begin;
     end = g_armies[index].items_end;
@@ -694,7 +668,6 @@ int32_t ObjUntyped::Army_SumItemField68WhereField70AtLeast2(void)
 uint32_t ObjUntyped::PlayerTable4f91c4_GetField20(void)
 {
     int32_t index = (int32_t)this;
-    AM_TRACE(0x41a240);
     return g_armies[index].field_0x19c4;
 }
 
@@ -702,7 +675,6 @@ uint32_t ObjUntyped::PlayerTable4f91c4_GetField20(void)
 uint32_t ObjUntyped::PlayerTable4f91c4_GetField24(void)
 {
     int32_t army_index = (int32_t)this;
-    AM_TRACE(0x41a260);
     return g_armies[army_index].field_0x19c8;
 }
 
@@ -710,7 +682,6 @@ uint32_t ObjUntyped::PlayerTable4f91c4_GetField24(void)
 int32_t ObjUntyped::PlayerTable4f91c4_SumField20ExceptIndex(void)
 {
     int32_t excluded_army = (int32_t)this;
-    AM_TRACE(0x41a280);
     int32_t sum = 0;
 
     for (int32_t i = 0; i < ARMY_COUNT; i++) {
@@ -726,7 +697,6 @@ int32_t ObjUntyped::PlayerTable4f91c4_SumField20ExceptIndex(void)
 int32_t ObjUntyped::PlayerTable4f91c4_SumField24ExceptIndex(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x41a2b0);
     int32_t *edx = (int *)(&g_armies[0].field_0x19c8);
     int32_t esi = 0;
     int32_t eax = 0;
@@ -748,7 +718,6 @@ int32_t ObjUntyped::PlayerTable4f91c4_SumField24ExceptIndex(void)
 uint32_t ObjUntyped::PlayerTable4f91c4_GetField28(void)
 {
     int32_t index = (int32_t)this;
-    AM_TRACE(0x41a2e0);
     return g_armies[index].kills_by_kind5_attacker;
 }
 
@@ -756,7 +725,6 @@ uint32_t ObjUntyped::PlayerTable4f91c4_GetField28(void)
 int32_t ObjUntyped::Army4f91c4_SumFirst4Dwords(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x41a300);
     int32_t v1 = arg_1;
     int32_t v2 = v1 + v1 * 2;
     int32_t v3 = 0;
@@ -778,7 +746,6 @@ int32_t ObjUntyped::Army4f91c4_SumFirst4Dwords(void)
 int32_t ObjUntyped::Army_SumOtherSlotsTable4f91b4(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x41a330);
     int32_t total = 0;
     int32_t i = 0;
 
@@ -805,14 +772,12 @@ int32_t ObjUntyped::Army_SumOtherSlotsTable4f91b4(void)
 /* 0x41a360 */
 uint32_t AM_FASTCALL Army4f91c4_GetDwordArrayElement(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x41a360);
     return g_armies[arg_1].field_0x19b4_by_army[arg_2];
 }
 
 /* 0x41a380 */
 uint32_t AM_FASTCALL Army4f91c4_IncrementDwordArrayElement(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x41a380);
     uint32_t count;
 
     count = g_armies[arg_1].field_0x19b4_by_army[arg_2] + 1;
@@ -824,7 +789,6 @@ uint32_t AM_FASTCALL Army4f91c4_IncrementDwordArrayElement(int32_t arg_1, int32_
 uint32_t ObjUntyped::Army_GetField198c_41a3c0(void)
 {
     int32_t index = (int32_t)this;
-    AM_TRACE(0x41a3c0);
     return g_armies[index].field_0x198c;
 }
 
@@ -845,7 +809,6 @@ static void copy_mission_string(char *dest, const char *src)
 uint32_t ObjUntyped::SaveMissionData(void)
 {
     uint32_t stream = (uint32_t)this;
-    AM_TRACE(0x41a3e0);
     struct Game *game = g_game;
     uint32_t mission_tag = 0x4e53494d;
     uint32_t player_tag = 0x59414c50;
@@ -973,7 +936,6 @@ uint32_t ObjUntyped::SaveMissionData(void)
 /* 0x41a970 */
 uint32_t AM_FASTCALL Stats_LoadMissionAsf(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x41a970);
     char path[32];
     uint8_t mission_block[0x60];
     uint8_t loc_1c[12];
@@ -1038,7 +1000,6 @@ uint32_t AM_FASTCALL Stats_LoadMissionAsf(uint32_t arg_1, uint32_t arg_2)
 /* 0x41ab30 */
 uint32_t AM_FASTCALL Records_ObjIdLookupSetField0xc_41ab30(void *arg_1, int32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x41ab30);
     struct MissionDeployment *item;
     struct Vehicle *vehicle;
     int32_t count;
@@ -1066,7 +1027,6 @@ uint32_t AM_FASTCALL Records_ObjIdLookupSetField0xc_41ab30(void *arg_1, int32_t 
 /* 0x41ab80 */
 uint32_t Table4fe4c0_IsCurrentKeyAtIndexZero(void)
 {
-    AM_TRACE(0x41ab80);
     struct Game *game = g_game;
     int32_t res1 = ((struct ObjUntyped *)(game->record_id))->Table4fe4c0_FindIndexById();
     const struct AiDefaultRecord *rec = g_4fe4c0_table[res1];
@@ -1080,7 +1040,6 @@ uint32_t Table4fe4c0_IsCurrentKeyAtIndexZero(void)
 int32_t ObjUntyped::Army_FindNextWithFirstDwordSet(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x41abd0);
     int32_t index = arg_1 + 1;
     while (index < 4) {
         if (g_armies[index].active != 0) {
@@ -1095,7 +1054,6 @@ int32_t ObjUntyped::Army_FindNextWithFirstDwordSet(void)
 uint32_t ObjUntyped::Army_IsOccupied_41ac10(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x41ac10);
     if (arg_1 != -1) {
         if (g_game->net_role == 0) {
             return 1;
@@ -1115,7 +1073,6 @@ uint32_t ObjUntyped::Army_IsOccupied_41ac10(void)
 int32_t ObjUntyped::Army_FindNextOccupied_41ac60(void)
 {
     int32_t army = (int32_t)this;
-    AM_TRACE(0x41ac60);
     int32_t i;
     for (i = army + 1; i < ARMY_COUNT; i++)
         if (g_armies[i].active != 0 && ((struct ObjUntyped *)(i))->Army_IsOccupied_41ac10() != 0)
@@ -1126,7 +1083,6 @@ int32_t ObjUntyped::Army_FindNextOccupied_41ac60(void)
 /* 0x41acb0 */
 uint32_t Units_InitSprites(void)
 {
-    AM_TRACE(0x41acb0);
     if (g_4fe120 == 0) {
         uint32_t result = Units_LoadSprites();
         if (result != 0) {
@@ -1140,7 +1096,6 @@ uint32_t Units_InitSprites(void)
 /* 0x41ace0 */
 uint32_t AM_FASTCALL Obj4490d0_SetField0xe0_ThenForward_ResetAndNewObj43b480s_41ace0(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x41ace0);
     ((struct NetConnection *)arg_1)->field_0x0e0 = arg_2;
     return Obj4490d0_ResetAndNewObj43b480s_41be40((struct Obj4490d0 *)(arg_1), arg_2);
 }
@@ -1148,7 +1103,6 @@ uint32_t AM_FASTCALL Obj4490d0_SetField0xe0_ThenForward_ResetAndNewObj43b480s_41
 /* 0x41acf0 */
 void AM_FASTCALL Army_Init_41acf0(int32_t army_index, uint32_t context, struct ArmyItem *items, int32_t count)
 {
-    AM_TRACE(0x41acf0);
 
     struct Army *army = Army_Get(army_index);
     if (army->cell_buffer == NULL && g_armies[army_index].active != 0) {
@@ -1171,7 +1125,6 @@ void AM_FASTCALL Army_Init_41acf0(int32_t army_index, uint32_t context, struct A
 /* 0x41ad90 */
 uint32_t AM_FASTCALL ArmyItem_SetDword8aWord8e_41ad90(struct ArmyItem *arg_1, uint32_t *arg_2, uint16_t arg_3)
 {
-    AM_TRACE(0x41ad90);
     uint32_t value = *arg_2;
     arg_1->field_0x08a_dword = value;
     arg_1->field_0x08e = arg_3;
@@ -1182,7 +1135,6 @@ uint32_t AM_FASTCALL ArmyItem_SetDword8aWord8e_41ad90(struct ArmyItem *arg_1, ui
 uint32_t ObjUntyped::Map_FindCell_Callback_NoChainHit_41adb0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x41adb0);
     uint32_t esi;
     esi = arg_1;
     uint32_t eax;
@@ -1207,7 +1159,6 @@ loc_41adc1:
 uint32_t ObjUntyped::Map_CellOrZeroIfBlockedOrKind3HitAt_41adf0(void)
 {
     uint32_t self_ = (uint32_t)this;
-    AM_TRACE(0x41adf0);
 
     uint16_t point[2];
     struct Node42fca0 *node;
@@ -1238,7 +1189,6 @@ uint32_t ObjUntyped::Map_CellOrZeroIfBlockedOrKind3HitAt_41adf0(void)
 /* 0x41ae60 */
 uint32_t AM_FASTCALL DeployUnit_41ae60(struct ArmyItem *item, int16_t arg2, uint32_t position, uint32_t arg4, int32_t arg5)
 {
-    AM_TRACE(0x41ae60);
     int32_t x = (int16_t)position;
     int32_t y = (int16_t)(position >> 16);
     uint32_t cell = (y >> 4) * g_4e368c + (x >> 4);
@@ -1285,7 +1235,6 @@ uint32_t AM_FASTCALL DeployUnit_41ae60(struct ArmyItem *item, int16_t arg2, uint
 /* 0x41aff0 */
 uint32_t AM_FASTCALL ArmyItem_41aff0(struct ArmyItem *arg_1, uint32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x41aff0);
 
     struct ArmyItem * esi;
     esi = arg_1;
@@ -1321,7 +1270,6 @@ end_loop:
 /* 0x41b050 */
 void AM_FASTCALL DeployUnitAndSendMsg_41b050(struct ArmyItem *arg_1, uint32_t *arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x41b050);
 
     uint32_t position = *arg_2;
 
@@ -1341,7 +1289,6 @@ uint32_t Armies_ResetState_41b080(void)
     int32_t squad_count;
     int32_t i;
 
-    AM_TRACE(0x41b080);
     g_4fe158 = 0;
 
     index = 0;
@@ -1391,7 +1338,6 @@ uint32_t Armies_ResetState_41b080(void)
 /* 0x41b1a0 */
 uint32_t AM_FASTCALL Army_DispatchToItems_41b1a0(struct ArmyItem *item, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
-    AM_TRACE(0x41b1a0);
     uint32_t eax;
     uint32_t snd;
     struct Army *army;
@@ -1434,7 +1380,6 @@ uint32_t AM_FASTCALL Army_DispatchToItems_41b1a0(struct ArmyItem *item, uint32_t
 /* 0x41b270 */
 uint32_t AM_FASTCALL ArmyItem_StorePos94Cell98ByEdxSelector_41b270(struct Obj4490d0 *a1, int32_t a2, uint32_t a3, struct Obj4490d0 *a4, uint32_t a5)
 {
-    AM_TRACE(0x41b270);
     struct Obj4490d0 *esi;
     uint32_t ebx;
     uint32_t result;
@@ -1468,7 +1413,6 @@ uint32_t AM_FASTCALL ArmyItem_StorePos94Cell98ByEdxSelector_41b270(struct Obj449
 /* 0x41b310 */
 void Army_RunUpdateSequence(void)
 {
-    AM_TRACE(0x41b310);
     g_armyUpdateTimeMs = (uint32_t)g_game->time_ms_a;
     if (g_game->sub_state != 2)
         Armies_RefreshItemTargets_41c840();
@@ -1485,7 +1429,6 @@ void Army_RunUpdateSequence(void)
 uint32_t ArmyItem::ArmyItem_Dispatch_41b350(void)
 {
     struct ArmyItem * self = this;
-    AM_TRACE(0x41b350);
 
     struct Army *army;
     struct ArmyItem *item;
@@ -1537,7 +1480,6 @@ uint32_t ArmyItem::ArmyItem_Dispatch_41b350(void)
 uint32_t ArmyItem::ArmyItem_41b3d0(void)
 {
     struct ArmyItem * self = this;
-    AM_TRACE(0x41b3d0);
 
     int32_t prev_2c = self->link_object;
     self->field_0x070 = 1;
@@ -1561,7 +1503,6 @@ uint32_t ArmyItem::ArmyItem_41b3d0(void)
 void Army::Army_ReleaseItems(void)
 {
     struct Army * army = this;
-    AM_TRACE(0x41b440);
     if (army->cell_buffer != NULL) {
         lib_free(army->cell_buffer);
         army->cell_buffer = NULL;
@@ -1573,7 +1514,6 @@ void Army::Army_ReleaseItems(void)
 /* 0x41b480 */
 void Table4fdfd8_ReleaseAllAndAnimSeqs(void)
 {
-    AM_TRACE(0x41b480);
     if (g_4fe120 == 0)
         return;
     for (int group = 0; group < 8; group++) {
@@ -1590,21 +1530,18 @@ void Table4fdfd8_ReleaseAllAndAnimSeqs(void)
 /* 0x41b4e0 */
 uint32_t fn_41b4e0(void)
 {
-    AM_TRACE(0x41b4e0);
     return 0;
 }
 
 /* 0x41b4f0 */
 uint32_t fn_41b4f0(void)
 {
-    AM_TRACE(0x41b4f0);
     return 0;
 }
 
 /* 0x41b500 */
 uint32_t Army_FindNextWithFirstDwordSetLoop_41b500(void)
 {
-    AM_TRACE(0x41b500);
     int32_t esi = 0;
     do {
         struct Army *army = Army_Get(esi);
@@ -1622,7 +1559,6 @@ uint32_t Army_FindNextWithFirstDwordSetLoop_41b500(void)
 int32_t ObjUntyped::fn_41b530(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x41b530);
     struct ArmyItem *self = (struct ArmyItem *)arg_1;
     return self->last_used_index + 1;
 }
@@ -1631,7 +1567,6 @@ int32_t ObjUntyped::fn_41b530(void)
 int32_t ArmyItem::Obj_MaxOf427b50OverSlotsB4(void)
 {
     struct ArmyItem * item = this;
-    AM_TRACE(0x41b540);
     int32_t best = 0;
     for (int32_t i = 0; i <= item->last_used_index; i++) {
         int32_t v = (int32_t)((struct ObjUntyped *)(item->unit_slots[i]))->Obj_Kind2SlotsMaxOrTable50504eShort_427b50();
@@ -1644,7 +1579,6 @@ int32_t ArmyItem::Obj_MaxOf427b50OverSlotsB4(void)
 /* 0x41b590 */
 struct Trooper * AM_FASTCALL ArmyItem_FindNearestSlotToPoint(struct ArmyItem *item, void *p)
 {
-    AM_TRACE(0x41b590);
     struct Trooper *best = NULL;
     int32_t best_d = 1000000;
     for (int32_t i = 0; i <= item->last_used_index; i++) {
@@ -1663,7 +1597,6 @@ struct Trooper * AM_FASTCALL ArmyItem_FindNearestSlotToPoint(struct ArmyItem *it
 /* 0x41b610 */
 uint32_t AM_FASTCALL fn_41b610(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x41b610);
 
     struct ArmyItem *army = (struct ArmyItem *)arg_1;
 
@@ -1704,8 +1637,6 @@ struct ArmyItem * ObjUntyped::Army_GetRecordById(void)
     struct ArmyItem *item;
     uint32_t item_no;
 
-    AM_TRACE(0x41b690);
-
     army_index = (int32_t)(((int32_t)id >> 0x1a) & 7) - 1;
     if (g_armies[army_index].active == 0) {
         return NULL;
@@ -1732,7 +1663,6 @@ int32_t AM_FASTCALL Army_CollectItemIds_41b700(uint32_t arg_1, int32_t arg_2, vo
     uint32_t *out;
     int32_t count;
 
-    AM_TRACE(0x41b700);
     army = Army_Get(arg_1);
     out = (uint32_t *)arg_3;
     count = 0;
@@ -1754,7 +1684,6 @@ int32_t AM_FASTCALL Army_CollectItemIds_41b700(uint32_t arg_1, int32_t arg_2, vo
 /* 0x41b750 */
 int32_t AM_FASTCALL Army_CollectEntryIdsAndCount_41b750(uint32_t arg_1, void *arg_2)
 {
-    AM_TRACE(0x41b750);
 
     struct Army *army = Army_Get(arg_1);
     struct ArmyItem *cur = (struct ArmyItem *)army->items_capacity_end;
@@ -1778,7 +1707,6 @@ int32_t AM_FASTCALL Army_CollectEntryIdsAndCount_41b750(uint32_t arg_1, void *ar
 /* 0x41b7a0 */
 struct ArmyItem * AM_FASTCALL Army_FindItemAndSetField8a_41b7a0(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x41b7a0);
     struct Army *army = Army_Get(arg_1);
     struct ArmyItem *item = army->slot_ptr[arg_2];
     struct ArmyItem *end = army->slot_ptr[arg_2 + 8];
@@ -1804,7 +1732,6 @@ uint32_t ObjUntyped::Army_FindFirstItem_41b800(void)
     struct ArmyItem *item;
     struct ArmyItem *end;
 
-    AM_TRACE(0x41b800);
     army = Army_Get(arg_1);
     item = army->items_capacity_end;
     end = (struct ArmyItem *)(uintptr_t)army->field_0x02c;
@@ -1825,7 +1752,6 @@ int32_t AM_FASTCALL Army_GetEntryCountByIndex_41b840(uint32_t arg_1, int32_t arg
     uint32_t *words;
     int32_t diff;
 
-    AM_TRACE(0x41b840);
     army = Army_Get(arg_1);
     if (arg_2 == 0) {
         return army->item_count;
@@ -1843,7 +1769,6 @@ uint32_t ObjUntyped::ArmyRecords_FindNextEligibleWrapping(void)
     struct Army *army;
     struct ArmyItem *p;
 
-    AM_TRACE(0x41b880);
     army = Army_Get(0);
     for (p = army->items_begin; p < army->items_end; p++) {
         if (p > current && (int32_t)p->field_0x070 >= 2 && p->pending_count == 0)
@@ -1860,7 +1785,6 @@ uint32_t ObjUntyped::ArmyRecords_FindNextEligibleWrapping(void)
 int32_t ObjUntyped::Army_FindNextKind345ItemAtTimeA_41b8e0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x41b8e0);
     struct ArmyItem *this_ptr = (struct ArmyItem *)arg_1;
     int32_t limit;
     int32_t index = 0;

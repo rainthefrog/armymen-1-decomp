@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/117_misc_4609f0.h"
 
 /* 0x4609f0 */
 uint32_t Arr6a5058_ForEachCall460a20(void)
 {
-    AM_TRACE(0x4609f0);
     int32_t count = g_playerListCount;
     if (count <= 0) {
         return 0;
@@ -33,7 +30,6 @@ uint32_t Arr6a5058_ForEachCall460a20(void)
 /* 0x460a20 */
 uint32_t Obj_FirstDwordBit0_460a20(void)
 {
-    AM_TRACE(0x460a20);
     return 0;
 }
 
@@ -41,7 +37,6 @@ uint32_t Obj_FirstDwordBit0_460a20(void)
 char * ObjUntyped::SBTN_GetString_460a30(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x460a30);
     if (arg_1 > 0x10) {
         return (char *)(s_4cff9c);
     }

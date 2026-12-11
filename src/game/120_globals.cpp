@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/120_globals.h"
 
 /* 0x461bd0 */
 uint32_t LoadObjects_Misc_airs(void)
 {
-    AM_TRACE(0x461bd0);
 
     char local_buf[80];
 
@@ -43,7 +40,6 @@ uint32_t LoadObjects_Misc_airs(void)
 /* 0x461c90 */
 uint32_t Globals6a564c_ClearSeven(void)
 {
-    AM_TRACE(0x461c90);
     g_6a5650 = 0;
     g_6a565c = 0;
     g_6a5654 = 0;
@@ -57,7 +53,6 @@ uint32_t Globals6a564c_ClearSeven(void)
 /* 0x461cc0 */
 uint32_t Globals6a5638_ReleaseImagesAndReset(void)
 {
-    AM_TRACE(0x461cc0);
     if (g_airImage != 0) {
         ((struct ObjUntyped *)(a_6a563c))->ImagePtr_ReleaseAndClear_44c020();
     }
@@ -70,7 +65,6 @@ uint32_t Globals6a5638_ReleaseImagesAndReset(void)
 /* 0x461cf0 */
 uint32_t AM_STDCALL StartPara_461cf0(uint32_t arg_1)
 {
-    AM_TRACE(0x461cf0);
     if ((int32_t)g_6a5668 <= 0) {
         int16_t si = (int16_t)(arg_1 & 0xffff);
         int32_t ecx = (int32_t)g_4d0f98;
@@ -94,7 +88,6 @@ uint32_t AM_STDCALL StartPara_461cf0(uint32_t arg_1)
 /* 0x461d70 */
 void TimedOverlays6a5650_DrawAndAdvance(void)
 {
-    AM_TRACE(0x461d70);
 
     if ((int32_t)g_6a5650 > 0) {
         int32_t elapsed = (int32_t)g_6a5650;
@@ -193,7 +186,6 @@ uint32_t Queue6a564c_DispatchFirstAndShift(void)
     uint32_t *queue;
     uint32_t count;
 
-    AM_TRACE(0x461fd0);
     if (g_queuedEventCount == 0)
         return 0;
 
@@ -217,7 +209,6 @@ uint32_t Queue6a564c_DispatchFirstAndShift(void)
 /* 0x462030 */
 int32_t Army_DeployUnitAndRand_462030(void)
 {
-    AM_TRACE(0x462030);
     uint32_t var_ecx;
     struct Obj6a5050 *var_obj;
     int32_t var_field_0x0dc;
@@ -247,7 +238,6 @@ int32_t Army_DeployUnitAndRand_462030(void)
 /* 0x4620a0 */
 uint32_t TimedOverlay_RunAirSupportEffectByMode_4620a0(void)
 {
-    AM_TRACE(0x4620a0);
     uint32_t mode = g_6a5644;
 
     if (mode == 0) {
@@ -313,7 +303,6 @@ uint32_t TimedOverlay_RunAirSupportEffectByMode_4620a0(void)
 uint32_t ObjUntyped::Table4e31ec_HasEntryNearPoint(uint32_t arg_2)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x462220);
 
     int32_t count = (int32_t)(int16_t)g_4e31a2;
     if (count <= 0) {
@@ -345,7 +334,6 @@ uint32_t ObjUntyped::Table4e31ec_HasEntryNearPoint(uint32_t arg_2)
 /* 0x4622d0 */
 void AM_FASTCALL DispatchEvent_4622d0(int32_t kind, uint32_t id, uint32_t arg)
 {
-    AM_TRACE(0x4622d0);
     if (kind == 3) {
         StartPara_461cf0(arg);
         return;
@@ -357,11 +345,7 @@ void AM_FASTCALL DispatchEvent_4622d0(int32_t kind, uint32_t id, uint32_t arg)
 
         int32_t cell = ((int16_t)(arg >> 16) >> 4) * g_4e368c
                      + ((int16_t)arg >> 4);
-#ifdef _MSC_VER
         int32_t found = Map_FindFirstCellInExpandingSquareRings(0, cell, 25, &ObjUntyped::Map_FindCell_Callback_NoChainHit_41adb0);
-#else
-        int32_t found = Map_FindFirstCellInExpandingSquareRings(0, cell, 25, (void *)0x41adb0);
-#endif
         if (found == 0) {
             Obj696eac_AddWrappedTextForKey(0x1006, 100);
             return;
@@ -389,7 +373,6 @@ void AM_FASTCALL DispatchEvent_4622d0(int32_t kind, uint32_t id, uint32_t arg)
 /* 0x462410 */
 uint32_t AM_FASTCALL Army_ConsumeKindCounterAndQueueEvent(int32_t arg_1, uint32_t arg_2, uint32_t arg_3)
 {
-    AM_TRACE(0x462410);
     struct Army *army;
 
     if (arg_1 != 1 && ((struct ObjUntyped *)(arg_2))->Table4e31ec_HasEntryNearPoint(arg_3) != 0)
@@ -437,7 +420,6 @@ uint32_t ObjUntyped::Army_StoreGameField_462500(uint32_t arg_2, uint32_t arg_3)
     int32_t slot = 0;
     int32_t next;
 
-    AM_TRACE(0x462500);
     for (;;) {
         if (slot != arg_1) {
             struct Army *army = Army_Get(slot);
@@ -479,7 +461,6 @@ uint32_t ObjUntyped::ObjHead_4625f0(uint32_t min_pos, uint32_t max_pos)
     int16_t x;
     int16_t y;
 
-    AM_TRACE(0x4625f0);
     x = obj->x_coord;
     if (x < (int16_t)(min_pos & 0xffffU)) {
         return 0U;
@@ -497,7 +478,6 @@ uint32_t ObjUntyped::ObjHead_4625f0(uint32_t min_pos, uint32_t max_pos)
 /* 0x462630 */
 uint32_t Player_ClearFlagBytesAndTable(void)
 {
-    AM_TRACE(0x462630);
     g_6a5948 = 2;
     *(uint8_t *)a_6a5920 = 0;
     *(uint8_t *)a_6a5948 = 0;
@@ -509,7 +489,6 @@ uint32_t Player_ClearFlagBytesAndTable(void)
 /* 0x462650 */
 uint32_t FreeBuf6a5944AndReleaseGlobals(void)
 {
-    AM_TRACE(0x462650);
     PtrArray6a5a98_FreeAll();
     if (g_lobby != 0) {
         Arr6a4e40_FreeAll_45cbd0();

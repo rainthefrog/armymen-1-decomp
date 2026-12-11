@@ -1,18 +1,15 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
-
-#include "hybrid/079_misc_43b480.h"
 
 /* 0x43b480 */
 uint32_t AM_FASTCALL Obj43b480_InitObj43b480_43b480(uint32_t *item, struct Trooper *self, uint32_t kind)
 {
-    AM_TRACE(0x43b480);
 
     uint32_t *dst = (uint32_t *)self;
     uint32_t i;
@@ -39,7 +36,6 @@ uint32_t AM_FASTCALL Obj43b480_InitObj43b480_43b480(uint32_t *item, struct Troop
 /* 0x43b4f0 */
 uint32_t AM_FASTCALL ObjHead_Init_43b4f0(uint32_t arg_1, void *arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x43b4f0);
 
     struct Trooper *self = (struct Trooper *)arg_2;
     uint32_t *dst = (uint32_t *)self;
@@ -70,7 +66,6 @@ uint32_t AM_FASTCALL Obj43b480_InitSpriteAtPointWithDir_43b550(struct Trooper *a
     uint32_t updated_param_3;
     int16_t direction;
 
-    AM_TRACE(0x43b550);
     updated_param_3 = arg_3;
     ObjHead_449bf0((struct ObjHead *)arg_1, (short *)(&updated_param_3));
 
@@ -100,7 +95,6 @@ uint32_t AM_FASTCALL Obj43b480_InitSpriteAtPointWithDir_43b550(struct Trooper *a
 /* 0x43b5f0 */
 uint32_t AM_FASTCALL Obj_AppendToArray0B8CountDC_43b5f0(struct Trooper *unit, struct ArmyItem *item)
 {
-    AM_TRACE(0x43b5f0);
     int32_t idx = item->last_used_index + 1;
     item->last_used_index = idx;
     unit->owning_army_item = item;

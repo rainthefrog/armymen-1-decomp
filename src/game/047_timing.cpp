@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/047_timing.h"
 
 /* 0x427260 */
 uint32_t fn_427260_GetTickCount(void)
 {
-    AM_TRACE(0x427260);
     return imp_GetTickCount();
 }
 
@@ -23,7 +20,6 @@ uint32_t fn_427260_GetTickCount(void)
 uint32_t NetConnection::Timing_UpdateTickStats(void)
 {
     struct NetConnection * self_ = this;
-    AM_TRACE(0x427270);
 
     uint32_t sum = 0;
     int i = 0x1e;
@@ -64,7 +60,6 @@ uint32_t NetConnection::Timing_UpdateTickStats(void)
 uint32_t NetConnection::Timing_RatePerSecondFromTickRing(void)
 {
     struct NetConnection * self = this;
-    AM_TRACE(0x4272f0);
 
     uint32_t sum = 0;
     uint32_t i;
@@ -97,7 +92,6 @@ uint32_t NetConnection::Timing_RatePerSecondFromTickRing(void)
 uint32_t CMainFrame::Timing_EventsPerSecondFromOldestTick(void)
 {
     struct CMainFrame * arg_1 = this;
-    AM_TRACE(0x427370);
 
     uint32_t tick = imp_GetTickCount();
     uint32_t min_val = tick;
@@ -121,15 +115,10 @@ uint32_t CMainFrame::Timing_EventsPerSecondFromOldestTick(void)
     return 0x7530 / diff;
 }
 
-#if !AM_HYBRID
-#define imp_GetTickCount GetTickCount
-#endif
-
 /* 0x4273b0 */
 uint32_t ObjUntyped::FrameTimes_CalcFramesPerSecondFromRing_4273b0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4273b0);
     struct NetConnection *connection = (struct NetConnection *)arg_1;
     uint32_t sample = connection->tick_ring[connection->field_0x014];
     uint32_t elapsed = imp_GetTickCount() - sample;
@@ -140,7 +129,6 @@ uint32_t ObjUntyped::FrameTimes_CalcFramesPerSecondFromRing_4273b0(void)
 int32_t ObjUntyped::Obj4b4188_CountZeroSlots(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4273e0);
 
     int32_t result = 4;
     if (g_game->net_role != 0) {

@@ -1,0 +1,8 @@
+LIBRARY MSDIS100
+EXPORTS
+  "??0DISMIPS@@QAE@W4DIST@DIS@@@Z" = stub_ctor
+  "??0DISX86@@QAE@W4DIST@DIS@@@Z" = stub_ctor
+  "??0DISPPC@@QAE@W4DIST@DIS@@@Z" = stub_ctor
+  "??0DISAXP@@QAE@W4DIST@DIS@@@Z" = stub_ctor
+  "?CchFormatAddr@DIS@@QBEIKPADI@Z" = stub_cch
+  "?CchFormatInstr@DIS@@QBEIPADI@Z" = stub_cch

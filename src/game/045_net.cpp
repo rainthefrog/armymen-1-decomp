@@ -7,18 +7,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/045_net.h"
 
 /* 0x424ce0 */
 uint32_t Net_InitPacketDescriptors(void)
 {
-    AM_TRACE(0x424ce0);
     g_5077a8 = 8;
     g_5077a4 = 8;
     g_507388 = 1;
@@ -61,7 +58,6 @@ uint32_t Net_InitPacketDescriptors(void)
 /* 0x424e20 */
 uint32_t fn_424e20(void)
 {
-    AM_TRACE(0x424e20);
     return 0;
 }
 
@@ -76,7 +72,6 @@ uint32_t ObjUntyped::Net_DispatchQueuedMessage(uint32_t arg_2, uint32_t arg_3)
     } *action = (struct Action *)arg_1;
     uint32_t state = action->field_0x000 - 1U;
 
-    AM_TRACE(0x424e30);
     if (state > 0xeU) {
         return state;
     }
@@ -130,7 +125,6 @@ uint32_t ObjUntyped::Net_DispatchQueuedMessage(uint32_t arg_2, uint32_t arg_3)
 /* 0x424f80 */
 uint32_t Net_ShutdownSession(void)
 {
-    AM_TRACE(0x424f80);
     struct NetConnection *obj = g_obj_4b4188;
     if (obj->direct_play_interface != 0 && obj->created_player_id != 0 && obj->created_player_id != 0xffffffff) {
         ((struct NetConnection *)(obj))->Net_DestroyPlayerAndClearId();
@@ -144,7 +138,6 @@ uint32_t Net_ShutdownSession(void)
 uint32_t ObjUntyped::Net_HandleSystemMessageByType(uint32_t a2, uint32_t a3)
 {
     void * self_ = (void *)this;
-    AM_TRACE(0x424fc0);
 
     struct NetSystemMsg *msg = (struct NetSystemMsg *)(self_);
     struct DirectPlaySessionDesc *desc;
@@ -215,7 +208,6 @@ uint32_t ObjUntyped::Net_HandleSystemMessageByType(uint32_t a2, uint32_t a3)
 /* 0x425200 */
 uint32_t wrap_CreateDialogParamA(void)
 {
-    AM_TRACE(0x425200);
     return (unsigned int)(imp_CreateDialogParamA((void *)(g_moduleInstance), (LPCSTR)0x72, (void *)(g_mainFrameWnd), (DLGPROC)0, 0));
 }
 
@@ -231,7 +223,6 @@ uint32_t ObjUntyped::Net_SendPacketToPeers(void)
     int32_t i;
     DWORD (WINAPI *get_tick_count)(void);
 
-    AM_TRACE(0x425220);
     obj = g_obj_4b4188;
     if (obj->net_session_active == 0 || (uint32_t)obj->slot_count < 2U)
         return 1U;
@@ -271,7 +262,6 @@ uint32_t ObjUntyped::Net_SendPacketToPeers(void)
 void Msg425330::Net_AppendMsgToSendBuffer(void)
 {
     struct Msg425330 * msg = this;
-    AM_TRACE(0x425330);
     if (g_obj_4b4188->direct_play_interface == NULL)
         return;
     while (1) {
@@ -300,7 +290,6 @@ void Msg425330::Net_AppendMsgToSendBuffer(void)
 /* 0x425440 */
 uint32_t AM_FASTCALL Net_DispatchPacketSubMessages(struct NetConnection *conn, uint32_t arg_2)
 {
-    AM_TRACE(0x425440);
 
     struct NetConnection *esi = conn;
     int32_t ebp = esi->field_0x004;
@@ -350,7 +339,6 @@ uint32_t AM_FASTCALL Net_DispatchPacketSubMessages(struct NetConnection *conn, u
 /* 0x4254c0 */
 uint32_t AM_FASTCALL Net_SendPacket1_4254c0(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x4254c0);
     struct Game * game;
     game = g_game;
     int32_t field_0x068;
@@ -375,7 +363,6 @@ end:
 /* 0x425500 */
 uint32_t AM_FASTCALL Net_ApplyPlayerSlotFlagsMessage(int32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x425500);
     struct NetConnection * edi;
     edi = (struct NetConnection *)arg_1;
     uint32_t esi;
@@ -454,7 +441,6 @@ void ObjUntyped::Obj4b4188_StoreSlotAndSendPacket_425630(void)
     int32_t slot;
     int32_t i;
 
-    AM_TRACE(0x425630);
     slot = Obj4b4188_FindNonLocalPlayerSlot(g_obj_4b4188->created_player_id);
     g_obj_4b4188->army_ready_state[slot] = arg_1;
     g_505e30 = arg_1;
@@ -474,7 +460,6 @@ void ObjUntyped::Obj4b4188_StoreSlotAndSendPacket_425630(void)
 /* 0x4256c0 */
 uint32_t Game_EnterPlaySubState_4256c0(void)
 {
-    AM_TRACE(0x4256c0);
     ((struct Game *)(g_game))->GameState_SetSubState(1);
     return 0;
 }
@@ -488,7 +473,6 @@ uint32_t AM_FASTCALL Net_StorePlayerFlagAndSendWhenAllSet(struct Msg424e30 *msg,
     int32_t i;
     uint32_t *ptr;
 
-    AM_TRACE(0x4256d0);
     slot = Obj4b4188_FindNonLocalPlayerSlot((int32_t)army_id);
     g_obj_4b4188->army_ready_state[slot] = msg->player_flag;
     obj = g_obj_4b4188;
@@ -524,7 +508,6 @@ uint32_t AM_FASTCALL Net_StorePlayerFlagAndSendWhenAllSet(struct Msg424e30 *msg,
 /* 0x425780 */
 uint32_t Net_SendPacket_SetSubState_425780(void)
 {
-    AM_TRACE(0x425780);
     struct NetConnection *connection = g_obj_4b4188;
     if (connection->is_host == 0) {
         return (uint32_t)(uintptr_t)connection;
@@ -546,7 +529,6 @@ uint32_t Net_SendPacket_SetSubState_425780(void)
 /* 0x4257e0 */
 uint32_t AM_STDCALL Net_CountPlayersCallback_4257e0(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x4257e0);
     g_507380 = g_507380 + 1;
     return 1;
 }
@@ -554,7 +536,6 @@ uint32_t AM_STDCALL Net_CountPlayersCallback_4257e0(uint32_t arg_1, uint32_t arg
 /* 0x425800 */
 uint32_t Net_EnumPlayersWithCallback(void)
 {
-    AM_TRACE(0x425800);
     struct NetConnection *connection = g_obj_4b4188;
 
     g_507380 = 0;
@@ -568,7 +549,6 @@ uint32_t Net_EnumPlayersWithCallback(void)
 uint32_t ObjUntyped::Net_AddSlotEntry_425830(int32_t army_id, uint32_t arg2, int32_t msg_arg, uint32_t arg4, uint32_t arg5)
 {
     uint32_t ecx_arg = (uint32_t)this;
-    AM_TRACE(0x425830);
     struct NetPlayerEnumEntry *msg = (struct NetPlayerEnumEntry *)(uintptr_t)msg_arg;
     const char *src = msg->text;
     size_t length = strlen(src) + 1;
@@ -607,19 +587,14 @@ uint32_t ObjUntyped::Net_AddSlotEntry_425830(int32_t army_id, uint32_t arg2, int
 /* 0x425910 */
 uint32_t Net_QuerySessionAndEnumPlayers(void)
 {
-    AM_TRACE(0x425910);
     ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_QueryIntoGrowableBuffer();
     g_507380 = 1;
     g_obj_4b4188->field_0x240 = g_obj_4b4188->created_player_id;
     g_obj_4b4188->field_0x218 = ((struct NetConnection *)g_obj_4b4188->session_desc_buffer)->field_0x02c - 1;
     g_obj_4b4188->slot_count = ((struct NetConnection *)g_obj_4b4188->session_desc_buffer)->field_0x02c;
-#if defined(_MSC_VER)
     union { uint32_t (ObjUntyped::*method)(int32_t, uint32_t, int32_t, uint32_t, uint32_t); uint32_t address; } callback;
     callback.method = &ObjUntyped::Net_AddSlotEntry_425830;
     Net_EnumPlayers((uint32_t)g_obj_4b4188->session_desc_buffer + 8, callback.address, (uint32_t)g_obj_4b4188->session_desc_buffer, 0);
-#else
-    Net_EnumPlayers((uint32_t)g_obj_4b4188->session_desc_buffer + 8, (uint32_t)am_fnaddr_of(&ObjUntyped::Net_AddSlotEntry_425830), (uint32_t)g_obj_4b4188->session_desc_buffer, 0);
-#endif
     return 0;
 }
 
@@ -629,7 +604,6 @@ uint32_t Net_UpdateSessionDescAndSendTrackedPacket(void)
     struct NetConnection *obj = g_obj_4b4188;
     struct DirectPlaySessionDesc *desc;
 
-    AM_TRACE(0x425980);
     if (obj->is_host == 0)
         return (uint32_t)(uintptr_t)obj;
 
@@ -649,7 +623,6 @@ uint32_t Net_UpdateSessionDescAndSendTrackedPacket(void)
 uint32_t ObjUntyped::Net_SnapshotPlayerInfoAndSend(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x425a10);
     struct NetPlayerSlotsMsg *msg = (struct NetPlayerSlotsMsg *)a_5077a8;
     uint32_t count;
     int i;
@@ -687,7 +660,6 @@ uint32_t ObjUntyped::Net_SnapshotPlayerInfoAndSend(void)
 uint32_t ObjUntyped::Lobby_CheckAndPostMessage(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x425b50);
     struct NetConnection *obj = g_obj_4b4188;
     uint32_t ecx = obj->is_host;
     uint32_t ebx = 1;
@@ -730,7 +702,6 @@ uint32_t ObjUntyped::Lobby_CheckAndPostMessage(void)
 uint32_t ObjUntyped::NetMsg_StorePlayerSlotsFromMessage(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x425c30);
     const struct NetPlayerSlotsMsg *msg = (const struct NetPlayerSlotsMsg *)(uintptr_t)arg_1;
     int slot;
     int i;
@@ -787,7 +758,6 @@ uint32_t ObjUntyped::NetMsg_StorePlayerSlotsFromMessage(void)
 uint32_t ObjUntyped::Packet506b68_SendWithCode(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x425df0);
     struct NetConnection *edx = g_obj_4b4188;
     g_506b70 = arg_1;
     if (edx->is_host != 0) {
@@ -811,7 +781,6 @@ uint32_t AM_FASTCALL SetNonLocalPlayerSlotFlagByMsgValue_425e50(int32_t arg_1, u
         uint32_t field_0x008;
     } *param;
 
-    AM_TRACE(0x425e50);
     if (g_obj_4b4188->is_host == 0) {
         return 0;
     }
@@ -838,7 +807,6 @@ uint32_t AM_FASTCALL SetNonLocalPlayerSlotFlagByMsgValue_425e50(int32_t arg_1, u
 uint32_t ObjUntyped::g_507ac0_SetAndSendPacketIfNet_425ec0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x425ec0);
     g_507ac0 = arg_1;
     if (g_obj_4b4188->host_player_created != 0) {
         Net_SendPacket_4334a0(a_507ab8, 0, 1);
@@ -851,7 +819,6 @@ uint32_t AM_FASTCALL Net_HandleSlotMsgAsHost_425ef0(struct Msg424e30 *msg, uint3
 {
     uint32_t result;
 
-    AM_TRACE(0x425ef0);
     result = (uint32_t)(uintptr_t)msg;
     if (g_obj_4b4188->is_host != 0) {
         if (((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_SetSlots_426fe0(arg_2, (int32_t)msg->player_flag) != 0xffffffffU) {
@@ -869,7 +836,6 @@ uint32_t AM_FASTCALL Net_HandleSlotMsgAsHost_425ef0(struct Msg424e30 *msg, uint3
 uint32_t ObjUntyped::Net_StoreMsgValuesInTable674268Entry(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x425f30);
     struct NetConnection *self_ = (struct NetConnection *)arg_1;
     int32_t *ptr = (int32_t *)a_4b4188;
     int32_t val_280 = ptr[0x280 / 4];
@@ -895,7 +861,6 @@ void Net_PostMessage46cToWindow_425f80(void)
     uint32_t mask;
     BOOL (WINAPI *post_message)(HWND, UINT, WPARAM, LPARAM);
 
-    AM_TRACE(0x425f80);
     flags = ((struct Game *)(g_game))->Game_GetFlags();
     if (flags == 0 || (flags & 0x38000U) != 0 ||
         (flags & 0x70U) != 0 || (flags & 0x1c00U) == 0) {
@@ -940,7 +905,6 @@ void Net_PostMessage46cToWindow_425f80(void)
 /* 0x426090 */
 uint32_t Net_InitGlobalAndRegisterAtexit_426090(void)
 {
-    AM_TRACE(0x426090);
     Net_InitGlobal_4260a0();
     return Net_Atexit_4260b0();
 }
@@ -948,14 +912,12 @@ uint32_t Net_InitGlobalAndRegisterAtexit_426090(void)
 /* 0x4260a0 */
 uint32_t Net_InitGlobal_4260a0(void)
 {
-    AM_TRACE(0x4260a0);
     return ((struct ObjUntyped *)(a_507ac8))->Net_Init();
 }
 
 /* 0x4260b0 */
 uint32_t Net_Atexit_4260b0(void)
 {
-    AM_TRACE(0x4260b0);
 
     return (uint32_t)crt_atexit((void (__cdecl *)(void))Net_ResetAndCloseKey);
 }
@@ -963,7 +925,6 @@ uint32_t Net_Atexit_4260b0(void)
 /* 0x4260c0 */
 uint32_t Net_ResetAndCloseKey(void)
 {
-    AM_TRACE(0x4260c0);
     struct NetConnection *obj = (struct NetConnection *)a_507ac8;
     int i;
 
@@ -981,7 +942,6 @@ uint32_t Net_ResetAndCloseKey(void)
 int32_t ObjUntyped::Net_Init(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4260d0);
 
     struct NetConnection *obj = (struct NetConnection *)arg_1;
     uint32_t now;
@@ -1051,7 +1011,6 @@ uint32_t Net_CloseDirectPlay(void)
 {
     void *object;
 
-    AM_TRACE(0x426290);
     object = g_obj_4b4188->direct_play_interface;
     if (object == NULL)
         return 0x80004005u;
@@ -1071,17 +1030,12 @@ void * NetConnection::Net_CreateDirectPlay(int32_t arg_2)
     struct NetConnection * self_ = this;
     uint32_t result;
 
-    AM_TRACE(0x4262b0);
     if (self_->direct_play_interface != NULL)
         ((struct ObjUntyped *)(self_))->Net_Reset();
 
     result = (uint32_t)imp_CoCreateInstance(
-#ifdef __cplusplus
         *(const CLSID *)a_4a1ae0, NULL, 1, *(const IID *)a_4a1af0,
         &self_->direct_play_interface);
-#else
-        a_4a1ae0, NULL, 1, a_4a1af0, &self_->direct_play_interface);
-#endif
     if (result == 0 && arg_2 != 0) {
         struct fn_4262b0_vtable *vtable;
 
@@ -1098,14 +1052,9 @@ void * NetConnection::Net_CreateDirectPlay(int32_t arg_2)
 uint32_t ObjUntyped::Net_CreateDirectPlayLobby(void *out)
 {
     uint32_t unused_ecx = (uint32_t)this;
-    AM_TRACE(0x426310);
     (void)unused_ecx;
     void *obj = NULL;
-#ifdef __cplusplus
     HRESULT hr = imp_CoCreateInstance(*(const CLSID *)a_4a1b00, NULL, CLSCTX_INPROC_SERVER, *(const IID *)a_4a1b10, &obj);
-#else
-    HRESULT hr = imp_CoCreateInstance((REFCLSID)a_4a1b00, NULL, CLSCTX_INPROC_SERVER, (REFIID)a_4a1b10, &obj);
-#endif
     *(void **)out = obj;
     return (uint32_t)hr;
 }
@@ -1114,7 +1063,6 @@ uint32_t ObjUntyped::Net_CreateDirectPlayLobby(void *out)
 int32_t NetConnection::Net_CreatePlayerAndRegister(uint32_t arg_2, int32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x426340);
 
     uint32_t var1;
     int32_t  result;
@@ -1162,7 +1110,6 @@ uint32_t AM_STDCALL Net_CreateSession_426430(char *arg_1)
     struct NetConnection *obj;
     uint32_t result = 0x80004005U;
 
-    AM_TRACE(0x426430);
     memset(&desc, 0, sizeof(desc));
 
     desc.session_name_a = arg_1;
@@ -1192,7 +1139,6 @@ uint32_t AM_STDCALL Net_CreateSession_426430(char *arg_1)
 /* 0x4264c0 */
 uint32_t Net_HasDirectPlayInterface(void)
 {
-    AM_TRACE(0x4264c0);
     if (g_obj_4b4188->direct_play_interface != 0) {
         return 1;
     }
@@ -1208,7 +1154,6 @@ uint32_t NetConnection::Net_DestroyPlayerAndClearId(void)
     uint32_t result = 0x80004005U;
     void *dp;
 
-    AM_TRACE(0x4264e0);
     dp = arg_1->direct_play_interface;
     if (dp != NULL) {
         uint32_t player_id = (uint32_t)arg_1->created_player_id;
@@ -1228,7 +1173,6 @@ uint32_t AM_STDCALL Net_EnumPlayers(uint32_t arg_1, uint32_t arg_2, uint32_t arg
 {
     void *dp;
 
-    AM_TRACE(0x426520);
     dp = g_obj_4b4188->direct_play_interface;
     if (dp == NULL) {
         return 0x80004005U;
@@ -1241,7 +1185,6 @@ uint32_t AM_STDCALL Net_EnumPlayers(uint32_t arg_1, uint32_t arg_2, uint32_t arg
 uint32_t NetConnection::Net_EnumSessions_426560(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x426560);
 
     uint32_t loc_50[0x14];
     uint32_t i;
@@ -1275,7 +1218,6 @@ uint32_t NetConnection::NetConnection_EnumConnections_4265e0(uint32_t arg_2, uin
     uint32_t result;
     void *session;
 
-    AM_TRACE(0x4265e0);
     result = (uint32_t)E_FAIL;
     session = self_->direct_play_interface;
     if (session != NULL) {
@@ -1304,7 +1246,6 @@ int32_t NetConnection::Obj4b4188_QueryIntoGrowableBuffer(void)
     struct fn_426630_vtable *vtable;
     int32_t result = (int32_t)0x80004005U;
 
-    AM_TRACE(0x426630);
     if (self_->session_desc_buffer != NULL) {
         lib_free(self_->session_desc_buffer);
         self_->session_desc_buffer = NULL;
@@ -1334,7 +1275,6 @@ uint32_t NetConnection::Net_SetSessionDesc(uint32_t a2, uint32_t a3)
     void *target;
     void **methods;
 
-    AM_TRACE(0x4266c0);
     target = self_->direct_play_interface;
     if (target == NULL)
         return 0x80004005u;
@@ -1347,7 +1287,6 @@ uint32_t NetConnection::Net_SetSessionDesc(uint32_t a2, uint32_t a3)
 uint32_t ObjUntyped::Net_GetCapsAndSetPacketLimits_4266f0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4266f0);
     struct NetConnection *connection = (struct NetConnection *)(uintptr_t)arg_1;
     uint32_t result;
     uint32_t payload_limit;
@@ -1373,7 +1312,6 @@ uint32_t ObjUntyped::Net_GetCapsAndSetPacketLimits_4266f0(void)
 int32_t NetConnection::Net_OpenSessionJoin(void *arg_2)
 {
     struct NetConnection * self_ = this;
-    AM_TRACE(0x426770);
     DPSESSIONDESC2 desc;
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = sizeof(desc);
@@ -1402,7 +1340,6 @@ int32_t NetConnection::Net_OpenSessionJoin(void *arg_2)
 int32_t NetConnection::Net_ReceiveTracked(void *from, uint32_t to, uint32_t flags, void *data, void *size)
 {
     struct NetConnection * self = this;
-    AM_TRACE(0x426830);
     LPDIRECTPLAY3 direct_play = (struct IDirectPlay3 *)(self->direct_play_interface);
     DWORD *data_size = (unsigned long *)(size);
 
@@ -1453,7 +1390,6 @@ int32_t NetConnection::Net_ReceiveTracked(void *from, uint32_t to, uint32_t flag
 uint32_t ObjUntyped::Net_Reset(void)
 {
     struct Obj4b4188 * obj_arg = (struct Obj4b4188 *)this;
-    AM_TRACE(0x426990);
     struct NetConnection *this_ = (struct NetConnection *)obj_arg;
     uint32_t result = 0x80004005;
 
@@ -1517,7 +1453,6 @@ uint32_t NetConnection::Net_SendTracked(uint32_t arg_2, uint32_t arg_3, uint32_t
     struct NetConnection * arg_1 = this;
     uint32_t result = 0x80004005U;
 
-    AM_TRACE(0x426ae0);
     if (arg_1->direct_play_interface != NULL) {
         uint32_t tick;
         uint32_t next_idx;
@@ -1570,7 +1505,6 @@ uint32_t NetConnection::fn_426be0(uint32_t a2, uint32_t a3, uint32_t a4)
     void *entry;
     void **methods;
 
-    AM_TRACE(0x426be0);
     session = self_->direct_play_interface;
     if (session == NULL)
         return 0x80004005u;
@@ -1584,7 +1518,6 @@ uint32_t NetConnection::fn_426be0(uint32_t a2, uint32_t a3, uint32_t a4)
 uint32_t NetConnection::fn_426c10(void)
 {
     struct NetConnection * self_ = this;
-    AM_TRACE(0x426c10);
     return self_->direct_play_interface != 0;
 }
 
@@ -1597,8 +1530,6 @@ uint32_t NetConnection::Obj_FreeBufferAndReleaseInterface(void)
     uint32_t result = 0x80004005U;
     void *buf;
     void *obj;
-
-    AM_TRACE(0x426c20);
 
     buf = self->lobby_connection_settings;
     if (buf != NULL) {
@@ -1620,7 +1551,6 @@ uint32_t NetConnection::Obj_FreeBufferAndReleaseInterface(void)
 uint32_t NetConnection::Net_ConnectFromLobby(void)
 {
     struct NetConnection * this_ = this;
-    AM_TRACE(0x426c70);
     DWORD size = 0x800;
     IDirectPlay2 *connected;
     DPCAPS caps;
@@ -1663,11 +1593,7 @@ uint32_t NetConnection::Net_ConnectFromLobby(void)
         return 0;
 
     if (connected != NULL) {
-#ifdef __cplusplus
         hr = IDirectPlay2_QueryInterface(connected, *(const IID *)a_4a1af0, (void **)&this_->direct_play_interface);
-#else
-        hr = IDirectPlay2_QueryInterface(connected, (REFIID)a_4a1af0, (void **)&this_->direct_play_interface);
-#endif
         IDirectPlay2_Release(connected);
         if (hr < 0)
             return 0;
@@ -1696,7 +1622,6 @@ uint32_t NetConnection::Net_ConnectFromLobby(void)
 /* 0x426ee0 */
 uint32_t Obj4b4188_SetField2a8To1_426ee0(void)
 {
-    AM_TRACE(0x426ee0);
     g_obj_4b4188->local_player_created = 1;
     return 0;
 }
@@ -1704,7 +1629,6 @@ uint32_t Obj4b4188_SetField2a8To1_426ee0(void)
 /* 0x426ef0 */
 uint32_t GetObj4b4188Field2a8_426ef0(void)
 {
-    AM_TRACE(0x426ef0);
     return g_obj_4b4188->local_player_created;
 }
 
@@ -1712,7 +1636,6 @@ uint32_t GetObj4b4188Field2a8_426ef0(void)
 uint32_t NetConnection::Net_ResetConnection_426f00(void)
 {
     struct NetConnection * self_ = this;
-    AM_TRACE(0x426f00);
     g_obj_4b4188->local_player_created = 0;
     return ((struct ObjUntyped *)(self_))->Net_Reset();
 }

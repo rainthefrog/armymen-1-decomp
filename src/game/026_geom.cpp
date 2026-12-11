@@ -3,18 +3,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/026_geom.h"
 
 /* 0x415e80 */
 uint32_t AM_STDCALL Geom_CrossProductSignNonNegative(uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    AM_TRACE(0x415e80);
 
     int32_t x1 = (int16_t)(a1 & 0xFFFF);
     int32_t y1 = (int16_t)(a1 >> 16);
@@ -36,7 +33,6 @@ uint32_t AM_STDCALL Geom_CrossProductSignNonNegative(uint32_t a1, uint32_t a2, u
 /* 0x415ed0 */
 uint32_t AM_STDCALL Geom_IsPointInConvexQuad(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x415ed0);
     uint32_t eax;
 
     eax = Geom_CrossProductSignNonNegative(arg_1, arg_2, arg_5);
@@ -65,7 +61,6 @@ uint32_t AM_STDCALL Geom_IsPointInConvexQuad(uint32_t arg_1, uint32_t arg_2, uin
 /* 0x415f40 */
 void Table4eb2a8_Build_415f40(void)
 {
-    AM_TRACE(0x415f40);
     uint8_t (*spans)[16] = (uint8_t (*)[16])a_4eb2a8;
     uint32_t *clear = (uint32_t *)a_4eb2a8;
     int i, rec, step, qx, qy, row, col;

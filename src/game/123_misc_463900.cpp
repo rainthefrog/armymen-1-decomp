@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/123_misc_463900.h"
 
 /* 0x463900 */
 uint32_t ObjUntyped::Screen_CreateFromDesc4d1158_StampTime(void)
 {
     void * self = (void *)this;
-    AM_TRACE(0x463900);
     struct Obj6a5944 *obj;
 
     g_game->boot_camp_active = 0;
@@ -35,7 +32,6 @@ uint32_t ObjUntyped::Screen_CreateFromDesc4d1158_StampTime(void)
 /* 0x463970 */
 uint32_t OnTimeout5000_463970(void)
 {
-    AM_TRACE(0x463970);
     if (g_6a5b68 != 0) {
         uint32_t diff = g_game->last_tick_ms - g_6a5b68;
         if (diff > 0x1388) {
@@ -61,7 +57,6 @@ uint32_t OnTimeout5000_463970(void)
 uint32_t ObjUntyped::ClearFlag6a5b68ReleaseHeldAndSetSubState0Return0_463a00(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x463a00);
     if (g_6a5b68 != 0) {
         g_6a5b68 = 0;
     }

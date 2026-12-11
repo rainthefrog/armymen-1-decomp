@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/078_misc_43b2c0.h"
 
 /* 0x43b2c0 */
 uint32_t ObjUntyped::Table4e3564_IsByteAtLeast696840(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x43b2c0);
     uint8_t val = *(uint8_t *)(arg_1 + g_cellMaxObjValueBytes);
     uint32_t cmp_val = g_696840;
     uint32_t result = (val >= cmp_val);
@@ -34,8 +31,6 @@ int32_t AM_FASTCALL Obj_CheckDistanceBandThenTraceLine(struct Weapon *weapon, st
     int32_t blocked;
     uint32_t count;
     int32_t i;
-
-    AM_TRACE(0x43b2e0);
 
     kind = weapon->kind;
     max_range = (int32_t)((struct ObjUntyped *)(shooter))->Obj_Kind2SlotsMaxOrTable50504eShort_427b50();
@@ -88,7 +83,6 @@ int32_t AM_FASTCALL Obj_CheckDistanceBandThenTraceLine(struct Weapon *weapon, st
 /* 0x43b430 */
 uint32_t Buf6968ac_AllocZeroed(void)
 {
-    AM_TRACE(0x43b430);
 
     uint32_t product = g_4e2fa0 * (uint32_t)g_4e2f9c;
     g_691a08 = product;

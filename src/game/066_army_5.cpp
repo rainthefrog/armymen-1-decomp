@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/066_army_5.h"
 
 /* 0x4348a0 */
 uint32_t Explosions_Init(void)
 {
-    AM_TRACE(0x4348a0);
 
     if (g_6918dc != 0) {
         return 0;
@@ -41,7 +38,6 @@ uint32_t Explosions_Init(void)
 /* 0x434900 */
 uint32_t ReleaseSpriteCatalog_434900(void)
 {
-    AM_TRACE(0x434900);
     if (g_6918dc != 0) {
         ((struct CSpriteCatalog *)((void *)g_6918d8))->SpriteCatalog_Release();
         g_6918dc = 0;
@@ -52,7 +48,6 @@ uint32_t ReleaseSpriteCatalog_434900(void)
 /* 0x434930 */
 void ObjE4Table67b498_ClearAndCreateAll_434930(void)
 {
-    AM_TRACE(0x434930);
     g_objRingIndex = 0;
     {
         uint8_t *esi = (uint8_t *)a_67b578;
@@ -68,7 +63,6 @@ void ObjE4Table67b498_ClearAndCreateAll_434930(void)
 /* 0x434970 */
 uint32_t Table67b498_FreeAllEntryBuffers(void)
 {
-    AM_TRACE(0x434970);
     void **esi = (void **)a_67b510;
     do {
         ((struct ObjUntyped *)((uint32_t)(esi - 0x78 / sizeof(void *))))->ObjE4_ClearBit0ChainThenReleaseEntryArray();
@@ -83,14 +77,12 @@ uint32_t Table67b498_FreeAllEntryBuffers(void)
 /* 0x4349a0 */
 uint32_t Nop_4349a0(void)
 {
-    AM_TRACE(0x4349a0);
     return 0;
 }
 
 /* 0x4349b0 */
 uint32_t AM_FASTCALL Obj67b498Pool_InitNextRingSlot(uint32_t start, uint32_t x_low, int32_t y, int32_t arg)
 {
-    AM_TRACE(0x4349b0);
 
     uint32_t slot = g_objRingIndex;
     uint32_t x = (start & 0xffff0000u) | (uint16_t)x_low;
@@ -110,14 +102,12 @@ uint32_t AM_FASTCALL Obj67b498Pool_InitNextRingSlot(uint32_t start, uint32_t x_l
 /* 0x434a40 */
 uint32_t Noop_434a40(void)
 {
-    AM_TRACE(0x434a40);
     return 0;
 }
 
 /* 0x434a50 */
 uint32_t ObjE4Array67b498_UpdateActiveEntries(void)
 {
-    AM_TRACE(0x434a50);
 
     Noop_434a40();
 
@@ -142,7 +132,6 @@ uint32_t ObjE4::ObjE4_434a90(void)
     struct ObjE4 * obj = this;
     struct SoundPlayRecord *record;
 
-    AM_TRACE(0x434a90);
     record = obj->sound_record;
     if (record == NULL)
         return UINT32_MAX;
@@ -167,7 +156,6 @@ void AM_FASTCALL ObjList_Dispatch3ArgsToAllExcept(int16_t arg_1, int16_t arg_2, 
     uint32_t packed_pt;
     struct Obj42ff20 *obj;
 
-    AM_TRACE(0x434af0);
     (void)arg_7;
     bounds = (arg_3 != NULL) ? arg_3 : (const int16_t *)a_4b4878;
     packed_pt = ((uint32_t)(uint16_t)arg_2 << 16) | (uint32_t)(uint16_t)arg_1;
@@ -190,7 +178,6 @@ void AM_FASTCALL ObjList_Dispatch3ArgsToAllExcept(int16_t arg_1, int16_t arg_2, 
 /* 0x434b90 */
 uint32_t AM_FASTCALL Obj_PlaySoundWithZeroArg_434b90(uint32_t cx, uint32_t dx, uint32_t s1, uint32_t s2, uint32_t s3, uint32_t s4, uint32_t s5, uint32_t s6, uint32_t s7, uint32_t s8)
 {
-    AM_TRACE(0x434b90);
     return (uint32_t)Obj_PlaySound_434be0((uint16_t)cx, (uint16_t)dx, s1, s2, s3, (int32_t)s4, s5,
                                (int32_t)s6, 0, s7, (int32_t)s8);
 }
@@ -198,7 +185,6 @@ uint32_t AM_FASTCALL Obj_PlaySoundWithZeroArg_434b90(uint32_t cx, uint32_t dx, u
 /* 0x434be0 */
 int32_t AM_FASTCALL Obj_PlaySound_434be0(uint32_t x, uint32_t y, uint32_t sequence, uint32_t arg4, uint32_t arg5, int32_t arg6, uint32_t arg7, int32_t arg8, int32_t arg9, uint32_t arg10, int32_t sound)
 {
-    AM_TRACE(0x434be0);
     int16_t point[2];
     int32_t cell_x, cell_y, strength, index, level, handle, next;
     struct SoundPlayRecord *record;
@@ -266,11 +252,7 @@ int32_t AM_FASTCALL Obj_PlaySound_434be0(uint32_t x, uint32_t y, uint32_t sequen
                   (AM_THISCALL void (*)(struct ObjE4 *))(void *)am_fnaddr_of(&ObjE4::ObjE4_434a90), 3, sequence);
         index = g_objRingIndex;
     }
-#ifdef _MSC_VER
     ObjE4_SetFlag1Chain_414770(&a_67b498_objs[g_objRingIndex], 0);
-#else
-    ObjE4_SetFlag1Chain_414770(&a_67b498_objs[index], 0);
-#endif
     if (arg9 != 0)
         Obj_SetField98PlusThousand_4143c0((struct Obj4490d0 *)&a_67b498_objs[g_objRingIndex], arg9);
     ((struct ObjE4 *)(&a_67b498_objs[g_objRingIndex]))->ObjE4_ClampXYToRegionWithMargin32();
@@ -286,7 +268,6 @@ int32_t AM_FASTCALL Obj_PlaySound_434be0(uint32_t x, uint32_t y, uint32_t sequen
 /* 0x4351e0 */
 uint32_t AM_FASTCALL ArmyItem_AllocObjE4AtField68(struct Projectile *rec, uint32_t army_index, uint32_t unused)
 {
-    AM_TRACE(0x4351e0);
     (void)unused;
     uint32_t result = 0;
 
@@ -304,7 +285,6 @@ uint32_t AM_FASTCALL ArmyItem_AllocObjE4AtField68(struct Projectile *rec, uint32
 uint32_t ObjUntyped::ArmyItem_FreeObjE4AtField68(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x435220);
     struct Game *game = (struct Game *)arg_1;
     if (game->net_role != 0) {
         ((struct ObjUntyped *)((uint32_t)game->net_role))->ObjE4_ClearBit0ChainThenReleaseEntryArray();
@@ -317,7 +297,6 @@ uint32_t ObjUntyped::ArmyItem_FreeObjE4AtField68(void)
 /* 0x435250 */
 uint32_t AM_FASTCALL Army_InitNextObjE4_435250(int32_t army_idx, struct Weapon *weapon, int32_t x, int32_t y, int32_t height_override, uint32_t dir, int32_t range, uint8_t arg8, struct Vehicle *vehicle, uint32_t owner_id)
 {
-    AM_TRACE(0x435250);
 
     struct Army *army = &g_armies[army_idx];
     uint32_t slot = army->next_entry_index;
@@ -487,7 +466,6 @@ uint32_t AM_FASTCALL Army_InitNextObjE4_435250(int32_t army_idx, struct Weapon *
 /* 0x435750 */
 uint32_t AM_FASTCALL Army_SetNextEntryAndAdvanceIndex_435750(int32_t army, struct Weapon *obj, int16_t x, int16_t y, int32_t dir, uint32_t arg6, int32_t arg7, uint32_t id)
 {
-    AM_TRACE(0x435750);
     struct Army *a = &g_armies[army];
     int32_t slot = a->next_entry_index;
     struct Projectile *rec = &a->objE4_entries[slot];
@@ -560,7 +538,6 @@ uint32_t AM_FASTCALL Display_SetPixelIfInRect4e2fd4(uint16_t arg_1, uint16_t arg
 {
     uint32_t point;
 
-    AM_TRACE(0x435990);
     point = (uint32_t)arg_1 | ((uint32_t)arg_2 << 16);
     if (Rect_ContainsPoint16(&g_4e2fd4_viewport, &point) != 0) {
         return Display_SetPixelViaSurfaceDC(&point, 0x14fff2);
@@ -571,7 +548,6 @@ uint32_t AM_FASTCALL Display_SetPixelIfInRect4e2fd4(uint16_t arg_1, uint16_t arg
 /* 0x4359c0 */
 uint32_t AM_FASTCALL fn_4359c0(void *arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4359c0);
     uint32_t v1;
     v1 = *(uint32_t *)arg_1;
     uint32_t v2;
@@ -611,7 +587,6 @@ default_ret:
 /* 0x435a10 */
 uint32_t AM_FASTCALL ObjE4_CollectHitsAtPoint_435a10(struct tagPOINTS *point, struct Obj42ff20 **hit)
 {
-    AM_TRACE(0x435a10);
     *hit = NULL;
     struct Projectile * source;
     source = g_6918ec_rec;
@@ -721,7 +696,6 @@ accepted:
 /* 0x435c80 */
 uint32_t AM_FASTCALL Obj_CheckHitHeight_435c80(struct Obj42ff20 *obj, struct Projectile *rec, uint32_t height, int32_t arg_4)
 {
-    AM_TRACE(0x435c80);
 
     uint32_t obj_id = obj->head.field_0x000;
     if (obj_id == rec->owner_id) {
@@ -786,7 +760,6 @@ uint32_t AM_FASTCALL Obj_CheckHitHeight_435c80(struct Obj42ff20 *obj, struct Pro
 int32_t ObjUntyped::TileGrid_GetCellValuePlusMaxObjValueAtPoint(void)
 {
     int16_t * point = (int16_t *)this;
-    AM_TRACE(0x435dc0);
     int16_t row = (int16_t)(point[1] >> 4);
     uint32_t cell_index = (uint32_t)(int32_t)row * (uint32_t)g_4e368c
                           + (uint32_t)(int32_t)(int16_t)(point[0] >> 4);
@@ -805,10 +778,7 @@ int32_t ObjUntyped::TileGrid_GetCellValuePlusMaxObjValueAtPoint(void)
     return best + bits;
 }
 
-#ifdef _MSC_VER
 #define __builtin_fabsl(x) fabs((double)(x))
-
-#endif
 
 #define SOURCE  ((struct Projectile *)(uintptr_t)g_6918ec)
 #define DRIVER  ((struct Projectile *)(uintptr_t)g_6918f0)
@@ -823,13 +793,10 @@ typedef uint32_t (AM_FASTCALL *Place4366e0)(struct Obj4490d0 *, int32_t, int32_t
 typedef int32_t (AM_FASTCALL *InRect404d90)(void *, void *);
 #define IN_RECT(rect, pt) (((InRect404d90)Rect_ContainsPoint16)((rect), (pt)))
 
-#ifdef _MSC_VER
 #pragma optimize("g", off)
-#endif
 /* 0x435e20 */
 uint32_t Rec435220_AdvanceByDeltaMsAndCollide_435e20(void)
 {
-    AM_TRACE(0x435e20);
     uint32_t delta;
     delta = g_game->frame_delta_ms;
     struct Projectile * driver;
@@ -1099,14 +1066,11 @@ check_range:
     ObjE4_ForceRelinkGridCells_42d4e0(LEAD, 0);
     return ObjE4_ForceRelinkGridCells_42d4e0(SPRITE, 0);
 }
-#ifdef _MSC_VER
 #pragma optimize("", on)
-#endif
 
 /* 0x4366e0 */
 uint32_t AM_FASTCALL Rec435220_SetPosAndPlaySound_4366e0(struct Obj4490d0 *arg_1, uint16_t arg_2, uint16_t arg_3, int16_t arg_4, int32_t arg_5)
 {
-    AM_TRACE(0x4366e0);
     struct Obj4490d0_068 *rec = (struct Obj4490d0_068 *)(uintptr_t)arg_1->action;
     rec->point_low_word = arg_2;
     rec->point_high_word = arg_3;
@@ -1147,7 +1111,6 @@ uint32_t AM_FASTCALL Rec435220_SetPosAndPlaySound_4366e0(struct Obj4490d0 *arg_1
 /* 0x4367c0 */
 uint32_t AM_FASTCALL CheckGridHits_4367c0(int16_t *arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4367c0);
 
     struct ObjE4 *sprite = g_6918ec_rec->next_obj;
     if (sprite->field_0x0b6 < 0x20) {
@@ -1189,7 +1152,6 @@ uint32_t AM_FASTCALL CheckGridHits_4367c0(int16_t *arg_1, int32_t arg_2)
 /* 0x4368f0 */
 uint32_t Sprite_AnimateAndMove_4368f0(void)
 {
-    AM_TRACE(0x4368f0);
 
     struct Game *game = g_game;
     uint32_t delta = game->frame_delta_ms;
@@ -1336,7 +1298,6 @@ uint32_t Sprite_AnimateAndMove_4368f0(void)
 uint32_t ObjUntyped::Army_UpdateRec435220EntriesByKind_436e50(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x436e50);
     g_6918f8 = arg_1;
     uint32_t eax;
     eax = ((struct ObjUntyped *)(arg_1))->Army_IsOccupied_41ac10();

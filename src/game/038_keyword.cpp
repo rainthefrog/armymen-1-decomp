@@ -6,19 +6,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/038_keyword.h"
 
 /* 0x421a80 */
 uint32_t ObjUntyped::Keyword_LAT(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x421a80);
 
     uint32_t local_value = arg_1;
     uint32_t result = ((struct ObjUntyped *)(&local_value))->Text_ReadIntField();
@@ -35,7 +32,6 @@ uint32_t ObjUntyped::Keyword_LAT(void)
 uint32_t ObjUntyped::Keyword_MLA(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x421aa0);
 
     uint32_t local_value = arg_1;
     uint32_t result = ((struct ObjUntyped *)(&local_value))->Text_ReadIntField();
@@ -50,7 +46,6 @@ uint32_t ObjUntyped::Keyword_MLA(void)
 uint32_t ObjUntyped::Keyword_VIS_RANGE(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x421ac0);
     uint32_t eax;
     eax = ((struct ObjUntyped *)(&arg_1))->Text_ReadIntField();
     if (eax == 0) {
@@ -73,14 +68,12 @@ static void read_number_into(uint32_t *dst)
 /* 0x421af0 */
 void Keyword_VEHICLE_DANGER(void)
 {
-    AM_TRACE(0x421af0);
     read_number_into(&g_4b8994);
 }
 
 /* 0x421b10 */
 void Keyword_VEHICLE_STANDOFF(void)
 {
-    AM_TRACE(0x421b10);
     read_number_into(&g_4b8998);
 }
 
@@ -88,7 +81,6 @@ void Keyword_VEHICLE_STANDOFF(void)
 uint32_t ObjUntyped::Keyword_TROOPER_TURN_RATE(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x421b30);
     uint32_t eax;
     eax = ((struct ObjUntyped *)(&arg_1))->Text_ReadIntField();
     if (eax == 0) {
@@ -103,7 +95,6 @@ loc_421b47:
 uint32_t ObjUntyped::Keyword_TROOPER_POSE_RATE(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x421b50);
     uint32_t eax;
     eax = ((struct ObjUntyped *)(&arg_1))->Text_ReadIntField();
     if (eax == 0) {
@@ -117,21 +108,18 @@ loc_421b67:
 /* 0x421b70 */
 void Keyword_TROOPER_SLIDE_RATE(void)
 {
-    AM_TRACE(0x421b70);
     read_number_into(&g_4b89a4);
 }
 
 /* 0x421b90 */
 void Keyword_DEFENSE_RADIUS(void)
 {
-    AM_TRACE(0x421b90);
     read_number_into(&g_4b2e14);
 }
 
 /* 0x421bb0 */
 void Keyword_ATTACK_RADIUS(void)
 {
-    AM_TRACE(0x421bb0);
     read_number_into(&g_4b2e18);
 }
 
@@ -139,7 +127,6 @@ void Keyword_ATTACK_RADIUS(void)
 uint32_t ObjUntyped::Keyword_ATTACK_HUNT_RADIUS(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x421bd0);
     uint32_t result;
 
     result = ((struct ObjUntyped *)((void *)&arg_1))->Text_ReadIntField();
@@ -155,21 +142,18 @@ uint32_t ObjUntyped::Keyword_ATTACK_HUNT_RADIUS(void)
 /* 0x421bf0 */
 void Keyword_FOLLOW_RADIUS(void)
 {
-    AM_TRACE(0x421bf0);
     read_number_into(&g_4b2e48);
 }
 
 /* 0x421c10 */
 void Keyword_FOLLOW_ENGAGED_RADIUS(void)
 {
-    AM_TRACE(0x421c10);
     read_number_into(&g_4b2e4c);
 }
 
 /* 0x421c30 */
 void Keyword_PARACOUNT(void)
 {
-    AM_TRACE(0x421c30);
     read_number_into(&g_paraCount);
 }
 
@@ -177,7 +161,6 @@ void Keyword_PARACOUNT(void)
 uint32_t ObjUntyped::Keyword_SelectUnitRecord(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x421c50);
     g_4fe5f0 = 0;
     g_4fe5e4 = arg_1 * 0x40 + (uint32_t)a_501144;
     return 0;
@@ -187,7 +170,6 @@ uint32_t ObjUntyped::Keyword_SelectUnitRecord(void)
 uint32_t ObjUntyped::Keyword_SelectMenRecord(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x421c70);
     g_4fe5f0 = 3;
     g_4fe5e4 = (uint32_t)a_503e14 + arg_1 * 4;
     return 0;
@@ -197,7 +179,6 @@ uint32_t ObjUntyped::Keyword_SelectMenRecord(void)
 uint32_t ObjUntyped::Keyword_SelectRecordMode1(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x421c90);
     g_4fe5f0 = 0x1;
     g_4fe5e4 = arg_1 * 0x28 + (uint32_t)a_500cc4;
     return 0;
@@ -207,7 +188,6 @@ uint32_t ObjUntyped::Keyword_SelectRecordMode1(void)
 uint32_t ObjUntyped::Keyword_SelectRecordMode2(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x421cb0);
     uint32_t v1 = arg_1 * 3;
     g_4fe5f0 = 2;
     uint32_t v2 = v1 * 8 + (uint32_t)a_502164;
@@ -218,7 +198,6 @@ uint32_t ObjUntyped::Keyword_SelectRecordMode2(void)
 /* 0x421cd0 */
 uint32_t Keyword_TROOPERS(void)
 {
-    AM_TRACE(0x421cd0);
 
     uint32_t *edi = (unsigned int *)(g_4fe5e4);
     uint32_t esi = 0;
@@ -245,7 +224,6 @@ uint32_t Keyword_TROOPERS(void)
 uint32_t ObjUntyped::Keyword_CAPACITY(void)
 {
     uint8_t arg_1 = (uint8_t)this;
-    AM_TRACE(0x421d20);
 
     uint32_t loc_0;
     uint32_t eax = ((struct ObjUntyped *)(&loc_0))->Text_ReadIntField();
@@ -262,7 +240,6 @@ uint32_t ObjUntyped::Keyword_CAPACITY(void)
 uint32_t ObjUntyped::Keyword_TROOPS(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x421d40);
     uint32_t eax = ((struct ObjUntyped *)(&arg_1))->Text_ReadIntField();
     if (eax != 0) {
         struct Rec500cc4 *record = (struct Rec500cc4 *)(uintptr_t)g_4fe5e4;
@@ -280,8 +257,6 @@ void ObjUntyped::Keyword_WEAPON(void)
     struct Rec500cc4 *rec1;
     int32_t count;
     int32_t i;
-
-    AM_TRACE(0x421d60);
 
     if (g_4fe5f0 == 3) {
         rec3 = (uint32_t *)(uintptr_t)g_4fe5e4;
@@ -322,7 +297,6 @@ uint32_t ObjUntyped::Keyword_TROOP_STRENGTH(void)
     uint32_t loc_0 = arg_1;
     uint32_t result;
 
-    AM_TRACE(0x421e00);
     result = ((struct ObjUntyped *)(&loc_0))->Text_ReadIntField();
     if (result == 0) {
         return result;
@@ -352,8 +326,6 @@ void ObjUntyped::Keyword_SPEED(void)
     struct Rec500cc4 *rec1;
     int32_t count;
     int32_t i;
-
-    AM_TRACE(0x421e40);
 
     val = arg_1;
     if (g_4fe5f0 == 0) {
@@ -395,7 +367,6 @@ void ObjUntyped::Keyword_SPEED(void)
 uint32_t ObjUntyped::Keyword_AMMO(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x421ef0);
 
     struct ObjE4 *edi = (struct ObjE4 *)(intptr_t)g_4fe5e4;
     uint32_t esi = 0;
@@ -424,7 +395,6 @@ uint32_t ObjUntyped::Keyword_FUEL(void)
     uint32_t result;
     uint32_t i;
 
-    AM_TRACE(0x421f30);
     for (i = 0; i < 2; i++) {
         result = ((struct ObjUntyped *)(&arg_1))->Text_ReadIntField();
         if (result != 0) {
@@ -443,7 +413,6 @@ uint32_t ObjUntyped::Keyword_FUEL(void)
 uint32_t ObjUntyped::Keyword_RATE_OF_FIRE(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x421f70);
     uint32_t loc_0 = arg_1;
     struct AiTrooperData *rec = (struct AiTrooperData *)(uintptr_t)g_4fe5e4;
     uint32_t esi = 0;
@@ -466,7 +435,6 @@ uint32_t ObjUntyped::Keyword_RATE_OF_FIRE(void)
 /* 0x421fb0 */
 uint32_t Record4fe5e4_SetField4To1_421fb0(void)
 {
-    AM_TRACE(0x421fb0);
     uint32_t eax = g_4fe5e4;
     ((struct AiTrooperData *)(uintptr_t)eax)->field_0x004 = 1;
     return eax;
@@ -476,7 +444,6 @@ uint32_t Record4fe5e4_SetField4To1_421fb0(void)
 uint32_t Keyword_GROUND_MISSILE_421fc0(void)
 {
     struct Rec4273e0 *object = (struct Rec4273e0 *)(uintptr_t)g_4fe5e4;
-    AM_TRACE(0x421fc0);
     object->field_0x004 = 2;
     return (uint32_t)(uintptr_t)object;
 }
@@ -484,7 +451,6 @@ uint32_t Keyword_GROUND_MISSILE_421fc0(void)
 /* 0x421fd0 */
 uint32_t Keyword_CONE_421fd0(void)
 {
-    AM_TRACE(0x421fd0);
     uint32_t eax = g_4fe5e4;
     ((struct AiTrooperData *)(uintptr_t)eax)->field_0x004 = 3;
     return eax;
@@ -493,7 +459,6 @@ uint32_t Keyword_CONE_421fd0(void)
 /* 0x421fe0 */
 uint32_t Keyword_AREA_421fe0(void)
 {
-    AM_TRACE(0x421fe0);
     uint32_t eax = g_4fe5e4;
     ((struct AiTrooperData *)(uintptr_t)eax)->field_0x004 = 4;
     return eax;
@@ -503,7 +468,6 @@ uint32_t Keyword_AREA_421fe0(void)
 uint32_t ObjUntyped::Keyword_MINIMUM_RANGE(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x421ff0);
 
     uint32_t slot = arg_1;
     uint32_t eax = ((struct ObjUntyped *)(&slot))->Text_ReadIntField();
@@ -520,8 +484,6 @@ void ObjUntyped::Keyword_MAXIMUM_RANGE(void)
     int32_t arg_1 = (int32_t)this;
     int32_t val;
 
-    AM_TRACE(0x422010);
-
     val = arg_1;
     if (((struct ObjUntyped *)(&val))->Text_ReadIntField() != 0) {
         struct Rec500cc4 *rec = (struct Rec500cc4 *)(uintptr_t)g_4fe5e4;
@@ -535,8 +497,6 @@ void ObjUntyped::Keyword_VELOCITY(void)
     int32_t arg_1 = (int32_t)this;
     int32_t val;
 
-    AM_TRACE(0x422030);
-
     val = arg_1;
     if (((struct ObjUntyped *)(&val))->Text_ReadIntField() != 0) {
         struct Rec500cc4 *rec = (struct Rec500cc4 *)(uintptr_t)g_4fe5e4;
@@ -549,8 +509,6 @@ void ObjUntyped::Keyword_Z_VELOCITY(void)
 {
     int32_t arg_1 = (int32_t)this;
     int32_t val;
-
-    AM_TRACE(0x422050);
 
     val = arg_1;
     if (((struct ObjUntyped *)(&val))->Text_ReadIntField() != 0) {
@@ -566,7 +524,6 @@ uint32_t ObjUntyped::Keyword_COLLISION(void)
     uint32_t eax;
     struct Rec500cc4 *record;
 
-    AM_TRACE(0x422070);
     eax = ((struct ObjUntyped *)(&arg_1))->Text_ReadIntField();
     if (eax != 0) {
         record = (struct Rec500cc4 *)(uintptr_t)g_4fe5e4;
@@ -581,8 +538,6 @@ void ObjUntyped::Keyword_ARMOR(void)
     int32_t arg_1 = (int32_t)this;
     int32_t val;
 
-    AM_TRACE(0x422090);
-
     val = arg_1;
     if (((struct ObjUntyped *)(&val))->Text_ReadIntField() != 0) {
         struct Rec500cc4 *rec = (struct Rec500cc4 *)(uintptr_t)g_4fe5e4;
@@ -594,7 +549,6 @@ void ObjUntyped::Keyword_ARMOR(void)
 uint32_t ObjUntyped::Keyword_PERCENTAGE_DECREASE_RATE(void)
 {
     uint8_t arg_1 = (uint8_t)this;
-    AM_TRACE(0x4220b0);
     uint32_t loc_0 = arg_1;
     uint32_t eax = ((struct ObjUntyped *)(&loc_0))->Text_ReadIntField();
     if (eax != 0) {
@@ -610,8 +564,6 @@ uint32_t ObjUntyped::Keyword_DAMAGE(void)
     uint16_t arg_1 = (uint16_t)this;
     struct Rec500cc4 *record;
     uint32_t eax;
-
-    AM_TRACE(0x4220d0);
 
     eax = ((struct ObjUntyped *)(&arg_1))->Text_ReadIntField();
     if (eax != 0) {
@@ -629,7 +581,6 @@ uint32_t ObjUntyped::Keyword_DAMAGE_DECREASE_RATE(void)
     struct Rec500cc4 *record;
     uint32_t eax;
 
-    AM_TRACE(0x4220f0);
     eax = ((struct ObjUntyped *)(&arg_1))->Text_ReadIntField();
     if (eax != 0) {
         record = (struct Rec500cc4 *)(uintptr_t)g_4fe5e4;
@@ -642,7 +593,6 @@ uint32_t ObjUntyped::Keyword_DAMAGE_DECREASE_RATE(void)
 uint32_t ObjUntyped::Keyword_DRIFT(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x422110);
     uint32_t slot = arg_1;
     uint32_t eax = ((struct ObjUntyped *)(&slot))->Text_ReadIntField();
     struct Rec500cc4 *rec;
@@ -662,8 +612,6 @@ void ObjUntyped::Keyword_ACCEL(void)
     int32_t val;
     struct Rec500cc4 *rec;
     int32_t i;
-
-    AM_TRACE(0x422130);
 
     val = arg_1;
     if (g_4fe5f0 == 1) {
@@ -688,7 +636,6 @@ void ObjUntyped::Keyword_ACCEL(void)
 /* 0x422190 */
 uint32_t Keyword_TARGET(void)
 {
-    AM_TRACE(0x422190);
 
     struct Rec500cc4 *record = (struct Rec500cc4 *)(uintptr_t)g_4fe5e4;
     uint32_t loc_4;
@@ -735,8 +682,6 @@ uint32_t ObjUntyped::Keyword_T_0_to_T_15(void)
     uint32_t var3 = 0;
     uint32_t loc_0 = (uint32_t)self_;
 
-    AM_TRACE(0x422210);
-
     g_4fe5f0 = 5;
     g_4fe5e4 = (uint32_t)(uintptr_t)record;
 
@@ -776,8 +721,6 @@ uint32_t ObjUntyped::Keyword_ROCK_to_SITEMS(void)
     struct AiKeyEntry *table;
     uint32_t count;
     uint32_t i;
-
-    AM_TRACE(0x422230);
 
     g_4fe5f0 = 6;
     g_4fe5e0 = (uint16_t)((int32_t)arg_1 - 801);
@@ -865,7 +808,6 @@ uint32_t ObjUntyped::Keyword_ROCK_to_SITEMS(void)
 uint32_t ObjUntyped::Table4ff2c4_FindOrAddAndReadRecord(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4222d0);
 
     int32_t local_var;
 
@@ -959,7 +901,6 @@ end:
 uint32_t ObjUntyped::Keyword_UNIT_POWER(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x4225d0);
     uint32_t esi = (uint32_t)a_50435a;
     uint32_t eax;
     do {
@@ -978,8 +919,6 @@ void Keyword_UNIT(void)
     struct TokenHandlerEntry *rec;
     int32_t idx;
 
-    AM_TRACE(0x422600);
-
     rec = (struct TokenHandlerEntry *)(uintptr_t)Table4b3208_FindEntryByToken();
     if (rec != NULL) {
         idx = (int32_t)rec->argument;
@@ -995,7 +934,6 @@ void Keyword_UNIT(void)
 uint32_t ObjUntyped::Script_ReadQuotedNameOrNoUnit_422640(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x422640);
     uint32_t next_ptr = g_4fe5e4 + 0x18U;
     char *destination = (char *)(uintptr_t)next_ptr;
 
@@ -1018,7 +956,6 @@ uint32_t ObjUntyped::Script_ReadQuotedNameOrNoUnit_422640(void)
 /* 0x4226a0 */
 uint32_t Keyword_COMPOSITION(void)
 {
-    AM_TRACE(0x4226a0);
     uint32_t loc_84 = 0;
     struct ObjE4 *target;
     volatile uint8_t *composition;
@@ -1059,7 +996,6 @@ uint32_t ObjUntyped::Keyword_BASEDOOR(void)
     struct ActionStep *record;
     int32_t esi;
 
-    AM_TRACE(0x422720);
     eax = ((struct ObjUntyped *)(&loc_0))->Text_ReadIntField();
     if (eax == 0) {
         return eax;
@@ -1100,7 +1036,6 @@ uint32_t ObjUntyped::Keyword_CAMPAIGN(void)
     uint32_t idx;
     int32_t ret;
 
-    AM_TRACE(0x422790);
     (void)arg_1;
 
     esi = (struct AiDefaultRecord *)(uintptr_t)lib_malloc(0x1094);
@@ -1131,7 +1066,6 @@ uint32_t ObjUntyped::Keyword_CAMPAIGN(void)
 uint32_t ObjUntyped::Keyword_SCENARIO(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x422820);
     struct AiDefaultRecord *obj = (struct AiDefaultRecord *)(uintptr_t)g_4fe710;
     struct AiDefaultSubRecord *sub = &obj->sub_entries[obj->field_0x0d0];
     uint32_t loc_0 = arg_1;
@@ -1152,7 +1086,6 @@ uint32_t ObjUntyped::Keyword_SCENARIO(void)
 uint32_t ObjUntyped::Text_ReadIntFieldAndStoreWord8_422880(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x422880);
 
     struct AiDefaultRecord *obj = (struct AiDefaultRecord *)g_4fe710;
     int32_t idx = obj->field_0x0d0;
@@ -1182,7 +1115,6 @@ struct TextRecord422900 {
 /* 0x422900 */
 uint32_t Text_ReadQuotedField(void)
 {
-    AM_TRACE(0x422900);
 
     char *text = NULL;
     if (g_4fe5f0 == 7U) {
@@ -1203,7 +1135,6 @@ uint32_t Text_ReadQuotedField(void)
 /* 0x422940 */
 uint32_t Text_ReadIntFieldIntoCurrent(void)
 {
-    AM_TRACE(0x422940);
     uint32_t eax;
     eax = g_4fe5f0;
     int ecx;
@@ -1235,7 +1166,6 @@ uint32_t Keyword_MESSAGE(void)
     int32_t result;
     int32_t slot;
 
-    AM_TRACE(0x422960);
     result = (int32_t)g_4fe5f0;
     if (result != 9) {
         return (uint32_t)result;
@@ -1281,7 +1211,6 @@ uint32_t Keyword_MESSAGE(void)
 /* 0x4229e0 */
 void Token_MapFile_CopyArg_4229e0(void)
 {
-    AM_TRACE(0x4229e0);
 
     if (g_4fe5f0 != 9U) {
         return;
@@ -1294,7 +1223,6 @@ void Token_MapFile_CopyArg_4229e0(void)
 /* 0x422a00 */
 void ObjE4_ReadToken_422a00(void)
 {
-    AM_TRACE(0x422a00);
 
     if (g_4fe5f0 == 9U) {
         struct AiDefaultLeafRecord *leaf = (struct AiDefaultLeafRecord *)(uintptr_t)g_4fe5e4;
@@ -1305,7 +1233,6 @@ void ObjE4_ReadToken_422a00(void)
 /* 0x422a20 */
 uint32_t Keyword_MUSIC(void)
 {
-    AM_TRACE(0x422a20);
     char token[0x34];
     uint32_t state = g_4fe5f0;
     int32_t count = 0;
@@ -1339,7 +1266,6 @@ uint32_t Keyword_MUSIC(void)
 /* 0x422aa0 */
 void Keyword_AVI(void)
 {
-    AM_TRACE(0x422aa0);
 
     if (g_4fe5f0 != 8) {
         return;
@@ -1364,7 +1290,6 @@ void Keyword_AVI(void)
 uint32_t ObjUntyped::Keyword_KEY(void)
 {
     uint16_t arg_1 = (uint16_t)this;
-    AM_TRACE(0x422ae0);
     uint32_t esi = g_4fe5e4;
     uint32_t val = arg_1;
     uint32_t eax = ((struct ObjUntyped *)(&val))->Text_ReadIntField();
@@ -1384,7 +1309,6 @@ struct CommandEntry422b10 {
 /* 0x422b10 */
 uint32_t Table4b3208_FindEntryByToken(void)
 {
-    AM_TRACE(0x422b10);
 
     char token[132];
     const struct CommandEntry422b10 *entry = (const struct CommandEntry422b10 *)(a_4b3208);
@@ -1408,7 +1332,6 @@ uint32_t Table4b3208_FindEntryByToken(void)
 int32_t ObjUntyped::Text_ReadNextToken(void)
 {
     char * dst = (char *)this;
-    AM_TRACE(0x422c50);
     g_4fe5fc = ((struct ObjUntyped *)((char *)g_4fe5fc))->Text_SkipLeadingBlanksAndSemicolons();
     char *tok = (char *)lib_strtok((void *)g_4fe5fc, (void *)s_4b3e58);
     if (tok == NULL) {
@@ -1424,7 +1347,6 @@ int32_t ObjUntyped::Text_ReadNextToken(void)
 uint32_t ObjUntyped::Text_ReadIntField(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x422cd0);
     g_4fe5fc = ((struct ObjUntyped *)((char *)g_4fe5fc))->Text_SkipLeadingBlanksAndSemicolons();
     *(uint32_t *)arg_1 = 0;
     char *token = (char *)lib_strtok((void *)g_4fe5fc, (void *)s_4b3e58);
@@ -1453,7 +1375,6 @@ uint32_t ObjUntyped::Text_ReadIntField(void)
 /* 0x422d80 */
 uint32_t AM_FASTCALL Text_ReadQuotedString_422d80(char *out_buf, uint32_t max_len)
 {
-    AM_TRACE(0x422d80);
 
     g_4fe5fc = ((struct ObjUntyped *)((char *)(uintptr_t)g_4fe5fc))->Text_SkipLeadingBlanksAndSemicolons();
     out_buf[0] = '\0';
@@ -1484,7 +1405,6 @@ uint32_t AM_FASTCALL Text_ReadQuotedString_422d80(char *out_buf, uint32_t max_le
 /* 0x422e00 */
 uint32_t Ai_ReadNextLine(void)
 {
-    AM_TRACE(0x422e00);
 
     memset(a_4fe608, 0, 0xff);
     g_aiLineIndex += 1;
@@ -1509,7 +1429,6 @@ uint32_t Ai_ReadNextLine(void)
 /* 0x422e70 */
 uint32_t Text_ForceNewlineAtCursor(void)
 {
-    AM_TRACE(0x422e70);
     uint8_t *ptr = (uint8_t *)g_4fe5fc;
     uint8_t val = *ptr;
     if (val == 0) {
@@ -1525,7 +1444,6 @@ uint32_t Text_ForceNewlineAtCursor(void)
 /* 0x422e90 */
 uint32_t Rec4fe4c0_CallTable6a5bb8LookupPerEntryCount_422e90(void)
 {
-    AM_TRACE(0x422e90);
     int32_t count;
     count = g_campaignCount;
     struct AiDefaultRecord ** table_ptr;
@@ -1585,7 +1503,6 @@ uint32_t Rec4fe4c0_CallTable6a5bb8LookupPerEntryCount_422e90(void)
 /* 0x422f30 */
 int32_t fn_422f30(void)
 {
-    AM_TRACE(0x422f30);
 
     int32_t eax = (int32_t)g_campaignCount;
     if (eax <= 0) {
@@ -1615,7 +1532,6 @@ int32_t fn_422f30(void)
 /* 0x422f70 */
 uint32_t Nop_422f70(void)
 {
-    AM_TRACE(0x422f70);
     return 0;
 }
 
@@ -1623,7 +1539,6 @@ uint32_t Nop_422f70(void)
 uint32_t ObjUntyped::Char_IsDigitOrSign(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x422f80);
     uint32_t eax;
     eax = 0;
     uint8_t cl;
@@ -1659,7 +1574,6 @@ done:
 uint32_t ObjUntyped::Text_IsSeparatorOrNul(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x422fa0);
     uint32_t cl = (uint8_t)*arg_1;
     uint32_t eax = 0;
     if (cl == 0x20) {
@@ -1681,7 +1595,6 @@ uint32_t ObjUntyped::Text_IsSeparatorOrNul(void)
 uint32_t ObjUntyped::Text_SkipLeadingBlanksAndSemicolons(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x422fd0);
     char * esi;
     esi = arg_1;
     char * edi;
@@ -1729,7 +1642,6 @@ done:
 uint32_t ObjUntyped::Text_FindNextSeparator(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x423000);
 
     char * esi;
     esi = arg_1;

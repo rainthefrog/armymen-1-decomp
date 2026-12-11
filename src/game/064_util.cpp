@@ -1,18 +1,15 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
-
-#include "hybrid/064_util.h"
 
 /* 0x432530 */
 int32_t AM_FASTCALL File_ScanToDword(struct CrtFile *file, uint32_t target)
 {
-    AM_TRACE(0x432530);
     int64_t pos = 0;
     uint32_t tag;
     int32_t chunk_len;
@@ -47,7 +44,6 @@ int32_t AM_FASTCALL File_ScanToDword(struct CrtFile *file, uint32_t target)
 /* 0x432610 */
 int32_t AM_FASTCALL File_FindChunk(struct CrtFile *f, int32_t tag)
 {
-    AM_TRACE(0x432610);
     int32_t found = 0;
     int32_t stop = 0;
     int32_t chunk_tag;
@@ -84,7 +80,6 @@ int32_t AM_FASTCALL File_FindChunk(struct CrtFile *f, int32_t tag)
 /* 0x4326e0 */
 uint32_t AM_FASTCALL File_ReadClampedBlock(uint32_t stream, uint32_t dst, uint32_t *max_len)
 {
-    AM_TRACE(0x4326e0);
     uint32_t len = stream;
 
     File_ReadChecked((uint32_t)&len, 1, 4, stream, (uint32_t)s_4b46ec, 0x216);

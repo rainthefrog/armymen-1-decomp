@@ -3,18 +3,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/035_audio_3.h"
 
 /* 0x420e70 */
 uint32_t Rec4fe4c0_AddTextAndStartOrStopSound_420e70(void)
 {
-    AM_TRACE(0x420e70);
     struct AiDefaultRecord *rec = g_4fe4c0_table[g_currentEntryIndex];
     int32_t r1 = Rec4fe4c0_FindSubIndexByWord(rec, (uint32_t)g_game->sub_record_id);
     struct AiDefaultSubRecord *sub = &rec->sub_entries[r1];
@@ -37,7 +34,6 @@ int32_t AM_FASTCALL SelectTextKey_420ef0(int32_t arg1, int32_t use_config)
     const struct AiDefaultLeafRecord *leaf;
     int32_t index, sound, result, random, row;
 
-    AM_TRACE(0x420ef0);
     if (use_config != 0) {
         record = g_4fe4c0_table[g_currentEntryIndex];
         sub = &record->sub_entries[Rec4fe4c0_FindSubIndexByWord(record, g_game->sub_record_id)];
@@ -62,7 +58,6 @@ int32_t AM_FASTCALL SelectTextKey_420ef0(int32_t arg1, int32_t use_config)
 /* 0x420fc0 */
 uint32_t AM_FASTCALL Obj696eac_AddWrappedTextForKey(uint32_t key, uint32_t volume)
 {
-    AM_TRACE(0x420fc0);
     uint32_t key_id = key;
     uint32_t result = Audio_StartSoundByIdWithPercentVolume(key, volume);
     uint32_t text = ((struct ObjUntyped *)(key_id))->Table6a5bb8_LookupValueByKey();
@@ -75,7 +70,6 @@ uint32_t AM_FASTCALL Obj696eac_AddWrappedTextForKey(uint32_t key, uint32_t volum
 /* 0x420ff0 */
 int32_t AM_FASTCALL Audio_StartSoundByIdWithPercentVolume(int32_t id, int32_t b)
 {
-    AM_TRACE(0x420ff0);
     if (g_6a5bac == 0 || id == -1)
         return -1;
     int32_t level = (int32_t)(((struct ObjUntyped *)(4))->Audio_GetCategoryVolume() * (uint32_t)b) / 100;
@@ -94,7 +88,6 @@ int32_t AM_FASTCALL Audio_StartSoundByIdWithPercentVolume(int32_t id, int32_t b)
 void ObjUntyped::Audio_StartMappedSoundForCode(void)
 {
     int32_t n = (int32_t)this;
-    AM_TRACE(0x421080);
     int32_t id = -1;
     switch (n) {
     case 7:

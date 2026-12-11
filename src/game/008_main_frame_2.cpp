@@ -5,28 +5,18 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "mfc.h"
 
-#include "hybrid/008_main_frame_2.h"
-
-#if AM_HYBRID && !AM_STANDALONE
-#define Dlg108_Create(m) ((void)((struct ObjUntyped *)((m)))->Dlg108_Construct(0))
-#define Dlg108_Destroy(m) ((void)((struct ObjUntyped *)((m)))->fn_48cf14())
-#define ConnectionDlg_Create(m) ((void)((struct ObjUntyped *)((m)))->Dlg129_Construct(0))
-#define ConnectionDlg_Destroy(m) ((void)((struct ObjUntyped *)((m)))->fn_48cf14())
-#else
 #include "dialog_glue_dlg.h"
-#endif
 
 /* 0x407460 */
 void Game_FrameTick(void)
 {
-    AM_TRACE(0x407460);
     if (g_4e2e2c == 0 || g_4e2e7c != 0)
         return;
     Audio_ServiceReleaseCompact_4037c0();
@@ -84,7 +74,6 @@ void Game_FrameTick(void)
 uint32_t CMainFrame::KeyBinding_DispatchKey(const struct KeyDispatchEntry *rec, uint32_t value, uint32_t arg)
 {
     struct CMainFrame * frame = this;
-    AM_TRACE(0x407690);
     for (; rec->key_min <= rec->key_max; rec++) {
         if (rec->field_0x008 == NULL)
             return 0;
@@ -100,7 +89,6 @@ uint32_t CMainFrame::KeyBinding_DispatchKey(const struct KeyDispatchEntry *rec, 
 /* 0x407710 */
 uint32_t MainWnd_PostClose_407710(void)
 {
-    AM_TRACE(0x407710);
     uint32_t v0;
     v0 = Globals696eb4_ResetIfFlag4b8a88Set();
     if (v0 != 0) {
@@ -123,7 +111,6 @@ loc_40773e:
 /* 0x407740 */
 uint32_t Audio_ToggleVolume_407740(void)
 {
-    AM_TRACE(0x407740);
     int toggled = g_game->music_enabled ^ 1;
     g_game->music_enabled = toggled;
     if (toggled == 0) {
@@ -137,7 +124,6 @@ uint32_t Audio_ToggleVolume_407740(void)
 /* 0x407750 */
 uint32_t ToggleGameField2c_MuteOrRestoreFlag1Entries_407750(void)
 {
-    AM_TRACE(0x407750);
     uint32_t var1 = g_game->sfx_enabled ^ 1;
     g_game->sfx_enabled ^= 1;
     if (var1 == 0) {
@@ -151,28 +137,24 @@ uint32_t ToggleGameField2c_MuteOrRestoreFlag1Entries_407750(void)
 /* 0x407760 */
 uint32_t WM_COMMAND_32774_Set_g_60c2e0_1_407760(void)
 {
-    AM_TRACE(0x407760);
     return WM_COMMAND_32774_Set_g_60c2e0_1_409490();
 }
 
 /* 0x407770 */
 uint32_t OnCommand40012_407770(void)
 {
-    AM_TRACE(0x407770);
     return CMainFrame_OnCommand40012_Set60c2e0To4_409a50();
 }
 
 /* 0x407780 */
 uint32_t fn_407780(void)
 {
-    AM_TRACE(0x407780);
     return CMainFrame_OnCommand40017_Set60c2e0To3_409a70();
 }
 
 /* 0x407790 */
 uint32_t fn_407790(void)
 {
-    AM_TRACE(0x407790);
     return WM_COMMAND_32778_Set_g_60c2e0_0_4098b0();
 }
 
@@ -180,7 +162,6 @@ uint32_t fn_407790(void)
 uint32_t ObjUntyped::CMainFrame_CreateObject(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4077a0);
     (void)arg_1;
 
     uint32_t prev_fs0 = __readfsdword(0);
@@ -198,7 +179,6 @@ uint32_t ObjUntyped::CMainFrame_CreateObject(void)
 uint32_t CMainFrame::CMainFrame_4079b0(CString *title)
 {
     struct CMainFrame * self = this;
-    AM_TRACE(0x4079b0);
 
     CString class_name;
     ICONINFO icon_info;
@@ -250,8 +230,6 @@ struct tagRECT * CMainFrame::MainFrame_CenterWindowAndCursor(struct tagRECT *out
     int32_t height;
     RECT win_rect;
     struct Display *display_cfg;
-
-    AM_TRACE(0x407ae0);
 
     width = self->display_width;
     height = self->display_height;
@@ -321,7 +299,6 @@ struct tagRECT * CMainFrame::MainFrame_CenterWindowAndCursor(struct tagRECT *out
 uint32_t ObjUntyped::CMainFrame_GetWindowHandle(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x407ca0);
     return (unsigned int)(((struct CMainFrame *)arg_1)->hwnd);
 }
 
@@ -329,7 +306,6 @@ uint32_t ObjUntyped::CMainFrame_GetWindowHandle(void)
 uint32_t ObjUntyped::CMainFrame_407cb0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x407cb0);
     return ((struct ObjUntyped *)(arg_1))->Display_UpdateMenuAndRects();
 }
 
@@ -337,7 +313,6 @@ uint32_t ObjUntyped::CMainFrame_407cb0(void)
 uint32_t ObjUntyped::Display_UpdateMenuAndRects(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x407cc0);
     struct CMainFrame *self = (struct CMainFrame *)(intptr_t)arg_1;
     RECT centered;
     RECT rect = *((struct CMainFrame *)(self))->MainFrame_CenterWindowAndCursor(&centered);
@@ -388,7 +363,6 @@ uint32_t ObjUntyped::Display_UpdateMenuAndRects(void)
 uint32_t ObjUntyped::CMainFrame_407eb0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x407eb0);
     struct GameWnd *wnd = (struct GameWnd *)arg_1;
     return (uint32_t)wnd->field_0x0bc;
 }
@@ -397,22 +371,16 @@ uint32_t ObjUntyped::CMainFrame_407eb0(void)
 uint32_t ObjUntyped::CMainFrame_407ec0(uint32_t value)
 {
     struct GameWnd * frame = (struct GameWnd *)this;
-    AM_TRACE(0x407ec0);
     frame->field_0x0bc = value;
     return 0;
 }
 
-#ifdef __cplusplus
 #define IID_AT(p) (*(const IID *)(p))
-#else
-#define IID_AT(p) (p)
-#endif
 
 /* 0x407ed0 */
 uint32_t CMainFrame::Display_Init(void)
 {
     struct CMainFrame * self = this;
-    AM_TRACE(0x407ed0);
     HDC dc = imp_GetDC(self->hwnd);
     int depth = imp_GetDeviceCaps(dc, BITSPIXEL);
     HRESULT hr;
@@ -549,7 +517,6 @@ uint32_t CMainFrame::Display_Init(void)
 uint32_t ObjUntyped::Gfx_DDraw_Release(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4083c0);
 
     ((struct CMainFrame *)((int32_t)arg_1))->Gfx_ReleaseDDrawObjectsAndRestoreDisplayMode();
     if (g_4e2e40_ddraw != NULL) {
@@ -569,8 +536,6 @@ void CMainFrame::Gfx_ReleaseDDrawObjectsAndRestoreDisplayMode(void)
     IDirectDrawSurface *backSurface;
     IDirectDrawSurface *primary;
     IDirectDrawSurface *tiles;
-
-    AM_TRACE(0x4083e0);
 
     ddraw2 = g_4e2e44_ddraw2;
     if (ddraw2 != NULL) {
@@ -630,8 +595,6 @@ uint32_t ObjUntyped::Game_Init(uint32_t arg_2)
     uint32_t result;
     uint32_t module_state;
 
-    AM_TRACE(0x4084a0);
-
     (void)arg_2;
 
     if (g_obj_4b4188->lobby_connect_started == 0) {
@@ -673,7 +636,6 @@ uint32_t ObjUntyped::Game_Init(uint32_t arg_2)
 uint32_t ObjUntyped::Game_Shutdown(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4085b0);
     g_4e2e2c = 0;
     ((struct ObjUntyped *)(0xffffffff))->Obj6a5944_CallStateHandler();
     ((struct Game *)(g_game))->Game_SetState(0);
@@ -693,7 +655,6 @@ uint32_t ObjUntyped::Game_Shutdown(void)
 /* 0x408610 */
 uint32_t AM_STDCALL Key_MapNavVkToNumpadVk(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x408610);
     if ((arg_1 > 0x20) && (arg_1 < 0x2f) && ((arg_2 & 0x100) == 0)) {
         arg_1 = *(uint32_t *)(a_4abae4 + arg_1 * 4);
     }
@@ -704,7 +665,6 @@ uint32_t AM_STDCALL Key_MapNavVkToNumpadVk(uint32_t arg_1, uint32_t arg_2)
 void CMainFrame::CMainFrame_OnKeyUp(uint32_t key, uint32_t repeat, uint32_t flags)
 {
     struct CMainFrame * frame = this;
-    AM_TRACE(0x408640);
     (void)repeat;
     if (key == 0x10)
         frame->key_modifier_bits &= ~1u;
@@ -732,7 +692,6 @@ void CMainFrame::CMainFrame_OnKeyUp(uint32_t key, uint32_t repeat, uint32_t flag
 void CMainFrame::CMainFrame_OnChar(uint32_t ch, uint32_t rep, uint32_t flags)
 {
     struct CMainFrame * frame = this;
-    AM_TRACE(0x408700);
     (void)rep; (void)flags;
     int32_t delay = g_game->input_delay;
     if (delay == 0 && frame->char_callback != NULL)
@@ -747,8 +706,6 @@ uint32_t CMainFrame::KeyBinding_ProcessKey(uint32_t arg1, uint32_t arg2, uint32_
     uint32_t input_delay;
     uint32_t found;
     uint32_t reg;
-
-    AM_TRACE(0x408720);
 
     lib_AfxGetModuleState();
 
@@ -796,7 +753,6 @@ uint32_t CMainFrame::KeyBinding_ProcessKey(uint32_t arg1, uint32_t arg2, uint32_
 /* 0x408800 */
 uint32_t DDraw_FlipToGDISurface(void)
 {
-    AM_TRACE(0x408800);
 
     ((struct Game *)(g_game))->Game_SetFlags(4);
     return IDirectDraw_FlipToGDISurface(g_4e2e40_ddraw);
@@ -807,7 +763,6 @@ uint32_t CMainFrame::MainFrame_ClearGameFlagsAndRestoreSurfaces(void)
 {
     struct CMainFrame * frame = this;
     (void)frame;
-    AM_TRACE(0x408820);
     ((struct Game *)(g_game))->Game_ClearFlags(4);
     return Display_RestoreLostSurfaces(0);
 }
@@ -816,7 +771,6 @@ uint32_t CMainFrame::MainFrame_ClearGameFlagsAndRestoreSurfaces(void)
 uint32_t CMainFrame::CMainFrame_EnterFullScreen(void)
 {
     struct CMainFrame * self_ = this;
-    AM_TRACE(0x408840);
 
     if (g_obj_4b41e4->fullscreen != 0) {
         return 0;
@@ -841,7 +795,6 @@ uint32_t CMainFrame::CMainFrame_EnterFullScreen(void)
 uint32_t CMainFrame::CMainFrame_4088a0(void)
 {
     struct CMainFrame * self = this;
-    AM_TRACE(0x4088a0);
 
     self->flipped_to_gdi = 1;
     return IDirectDraw_FlipToGDISurface(g_4e2e40_ddraw);
@@ -851,7 +804,6 @@ uint32_t CMainFrame::CMainFrame_4088a0(void)
 uint32_t ObjUntyped::CMainFrame_4088c0(void)
 {
     struct GameWnd * arg_1 = (struct GameWnd *)this;
-    AM_TRACE(0x4088c0);
     arg_1->flipped_to_gdi = 0;
     return Display_RestoreLostSurfaces(0);
 }
@@ -872,7 +824,6 @@ struct CMainFrameHandlerTable {
 void CMainFrame::CMainFrame_fn_4088e0(const void *table_address)
 {
     struct CMainFrame * frame_address = this;
-    AM_TRACE(0x4088e0);
     uint32_t previous_table = g_4e2e8c;
     struct CMainFrame *frame = (struct CMainFrame *)frame_address;
     const struct CMainFrameHandlerTable * table = (const struct CMainFrameHandlerTable *)table_address;
@@ -909,7 +860,6 @@ void CMainFrame::CMainFrame_fn_4088e0(const void *table_address)
 uint32_t ObjUntyped::fn_4089a0(uint32_t a2)
 {
     void * self_ = (void *)this;
-    AM_TRACE(0x4089a0);
     ((struct NetConnection *)self_)->field_0x0e8 = a2;
     return a2;
 }
@@ -918,7 +868,6 @@ uint32_t ObjUntyped::fn_4089a0(uint32_t a2)
 uint32_t CMainFrame::CMainFrame_SetKeyDispatchTable_4089b0(uint32_t arg_2)
 {
     struct CMainFrame * self = this;
-    AM_TRACE(0x4089b0);
     self->key_dispatch_tables = (const struct KeyDispatchEntry *const *)(uintptr_t)arg_2;
     return arg_2;
 }
@@ -927,7 +876,6 @@ uint32_t CMainFrame::CMainFrame_SetKeyDispatchTable_4089b0(uint32_t arg_2)
 uint32_t CMainFrame::CMainFrame_4089c0(uint32_t arg_2)
 {
     struct CMainFrame * arg_1 = this;
-    AM_TRACE(0x4089c0);
     arg_1->char_callback = (void (__fastcall *)(unsigned int,int))(arg_2);
     return 0;
 }
@@ -936,7 +884,6 @@ uint32_t CMainFrame::CMainFrame_4089c0(uint32_t arg_2)
 uint32_t ObjUntyped::CMainFrame_4089d0(uint32_t arg_2)
 {
     struct GameWnd * arg_1 = (struct GameWnd *)this;
-    AM_TRACE(0x4089d0);
     arg_1->key_up_callback = (int (__fastcall *)(unsigned int,int))(arg_2);
     return 0;
 }
@@ -945,7 +892,6 @@ uint32_t ObjUntyped::CMainFrame_4089d0(uint32_t arg_2)
 void CMainFrame::CMainFrame_OnLButtonDown(uint32_t flags, int32_t x, int32_t y)
 {
     struct CMainFrame * frame = this;
-    AM_TRACE(0x4089e0);
 
     if (g_game->input_delay <= 0) {
         CMainFrameMouseFn cb = frame->lbutton_down_callback;
@@ -960,7 +906,6 @@ void CMainFrame::CMainFrame_OnLButtonDown(uint32_t flags, int32_t x, int32_t y)
 uint32_t ObjUntyped::CMainFrame_OnLButtonUp(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x408a10);
     if (g_game->input_delay > 0)
         return 0;
     void (AM_FASTCALL *handler)(uint32_t, uint32_t, uint32_t, uint32_t) =
@@ -974,7 +919,6 @@ uint32_t ObjUntyped::CMainFrame_OnLButtonUp(uint32_t arg_2, uint32_t arg_3, uint
 uint32_t ObjUntyped::CMainFrame_OnRButtonDown(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x408a40);
     uint32_t *g_4b3f70_ptr = (uint32_t *)g_4b3f70;
     int32_t val = g_4b3f70_ptr[0x34 / sizeof(int32_t)];
     if (val < 1) {
@@ -991,7 +935,6 @@ uint32_t ObjUntyped::CMainFrame_OnRButtonDown(uint32_t arg_2, uint32_t arg_3, ui
 uint32_t ObjUntyped::CMainFrame_OnRButtonUp(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x408a70);
     if (g_game->input_delay > 0)
         return 0;
     void (AM_FASTCALL *handler)(uint32_t, uint32_t, uint32_t, uint32_t) =
@@ -1005,7 +948,6 @@ uint32_t ObjUntyped::CMainFrame_OnRButtonUp(uint32_t arg_2, uint32_t arg_3, uint
 uint32_t ObjUntyped::GameWnd_OnMouseMove(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x408aa0);
     struct CMainFrame *frame = (struct CMainFrame *)(uintptr_t)arg_1;
     uint32_t (AM_FASTCALL *handler)(uint32_t, uint32_t, uint32_t, uint32_t) =
         (uint32_t (AM_FASTCALL *)(uint32_t, uint32_t, uint32_t, uint32_t))(uintptr_t)frame->mouse_move_callback;
@@ -1019,7 +961,6 @@ uint32_t ObjUntyped::GameWnd_OnMouseMove(uint32_t arg_2, uint32_t arg_3, uint32_
 uint32_t CMainFrame::CMainFrame_WindowProc(uint32_t message, uint32_t wParam, int32_t lParam)
 {
     struct CMainFrame * self = this;
-    AM_TRACE(0x408ac0);
 
     if (g_4e2e7c != 0) {
         return 1;
@@ -1299,7 +1240,6 @@ default_window_proc:
 /* 0x409290 */
 uint32_t AM_STDCALL Display_RestoreLostSurfaces(uint32_t flag)
 {
-    AM_TRACE(0x409290);
     if (g_primarySurface == NULL)
         return 0;
     if (IDirectDrawSurface_IsLost(g_primarySurface) == DDERR_SURFACELOST &&
@@ -1336,7 +1276,6 @@ uint32_t AM_STDCALL Display_RestoreLostSurfaces(uint32_t flag)
 void * ObjUntyped::CObject_ScalarDeletingDestructor_409390(uint8_t arg_2)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x409390);
     void * esi = arg_1;
     uint8_t al = arg_2;
     *(void **)esi = a_4a1cc4;
@@ -1349,14 +1288,12 @@ void * ObjUntyped::CObject_ScalarDeletingDestructor_409390(uint8_t arg_2)
 /* 0x4093b0 */
 void __fastcall CObject_SetVtable_4093b0(void *self_)
 {
-	AM_TRACE(0x4093b0);
 	*(void **)self_ = (void *)(g_vtbl_4a1cc4);
 }
 
 /* 0x4093c0 */
 uint32_t AM_STDCALL CMainFrame_OnPaletteChanged(uint32_t arg_1)
 {
-    AM_TRACE(0x4093c0);
     return ((struct ObjUntyped *)(arg_1))->lib_CFrameWnd_OnPaletteChanged(0);
 }
 
@@ -1364,7 +1301,6 @@ uint32_t AM_STDCALL CMainFrame_OnPaletteChanged(uint32_t arg_1)
 uint32_t ObjUntyped::CMainFrame_OnClose(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4093d0);
     uint32_t esi = arg_1;
     Table4d8108_MuteActiveCategories();
     ((struct Game *)(g_game))->Game_SetState(6);
@@ -1384,7 +1320,6 @@ uint32_t ObjUntyped::CMainFrame_OnClose(void)
 /* 0x409430 */
 uint32_t WM_COMMAND_32771_Toggle_g_4e2e70_409430(void)
 {
-    AM_TRACE(0x409430);
     g_4e2e70 ^= 1;
     return 0;
 }
@@ -1398,7 +1333,6 @@ uint32_t AM_STDCALL CMainFrame_OnUpdateCommand32771_SetCheckFrom4e2e70(void *arg
     } *vtable;
     int32_t value;
 
-    AM_TRACE(0x409440);
     value = (int32_t)(int8_t)g_4e2e70;
     vtable = *(struct Fn409440Vtable **)arg_1;
     return (((struct ObjUntyped *)(arg_1))->*am_pmf_at((const void *)(vtable->slot_1), (uint32_t (ObjUntyped::**)(int32_t))0))(value);
@@ -1407,7 +1341,6 @@ uint32_t AM_STDCALL CMainFrame_OnUpdateCommand32771_SetCheckFrom4e2e70(void *arg
 /* 0x409460 */
 uint32_t CMainFrame_Command_32795_409460(void)
 {
-    AM_TRACE(0x409460);
     g_4d8100 ^= 1;
     return 0;
 }
@@ -1415,7 +1348,6 @@ uint32_t CMainFrame_Command_32795_409460(void)
 /* 0x409470 */
 uint32_t AM_STDCALL CMainFrame_OnUpdateCommand32795_SetCheckFromDword4d8100(void *arg_1)
 {
-    AM_TRACE(0x409470);
     struct CCmdUI * ui = (struct CCmdUI *)arg_1;
     (((struct CCmdUI *)(ui))->*(ui->vtbl->SetCheck))((int32_t)g_4d8100);
     return 0;
@@ -1424,7 +1356,6 @@ uint32_t AM_STDCALL CMainFrame_OnUpdateCommand32795_SetCheckFromDword4d8100(void
 /* 0x409490 */
 uint32_t WM_COMMAND_32774_Set_g_60c2e0_1_409490(void)
 {
-    AM_TRACE(0x409490);
 
     return ((struct ObjUntyped *)(1))->Set_g_60c2e0_Clear_g_60c2e4_ThenForward_Map60c2e4_SetIfBuffersAllocated_WithEcx0_42b8f0();
 }
@@ -1432,13 +1363,8 @@ uint32_t WM_COMMAND_32774_Set_g_60c2e0_1_409490(void)
 /* 0x4094a0 */
 uint32_t AM_STDCALL CMainFrame_OnUpdateUntrafficable_4094a0(void *arg_1)
 {
-    AM_TRACE(0x4094a0);
     struct CCmdUI *ui = (struct CCmdUI *)(arg_1);
-#ifdef _MSC_VER
     (ui->*ui->vtbl->Enable)(1);
-#else
-    (((struct CCmdUI *)(ui))->*(ui->vtbl->Enable))(1);
-#endif
     return 0;
 }
 
@@ -1446,7 +1372,6 @@ uint32_t AM_STDCALL CMainFrame_OnUpdateUntrafficable_4094a0(void *arg_1)
 void CMainFrame::CMainFrame_4094b0(void)
 {
     struct CMainFrame * frame = this;
-    AM_TRACE(0x4094b0);
     g_4e2e68 = 1;
     if (g_4d8100 == 0)
         ((struct CMainFrame *)(frame))->CMainFrame_EnterFullScreen();
@@ -1468,8 +1393,6 @@ int32_t Dialog44f710_RunModalLoop(void)
     int32_t loc_0;
     int32_t result;
     int32_t selector_result;
-
-    AM_TRACE(0x409520);
 
     Dlg108_Create(&dialog);
     loc_0 = 0;
@@ -1497,7 +1420,6 @@ int32_t Dialog44f710_RunModalLoop(void)
 uint32_t ObjUntyped::Dlg108_Destructor_4095c0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4095c0);
     return ((struct ObjUntyped *)(arg_1))->fn_48cf14();
 }
 
@@ -1505,7 +1427,6 @@ uint32_t ObjUntyped::Dlg108_Destructor_4095c0(void)
 int32_t ObjUntyped::CMainFrame_4095d0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4095d0);
     struct Dlg129 dlg;
     int32_t result;
     int32_t done = 0;

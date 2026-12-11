@@ -1,5 +1,4 @@
 #pragma once
-#ifdef __cplusplus
 #include <afxwin.h>
 #include <objbase.h>
 #include <stdint.h>
@@ -146,4 +145,3 @@ MFC_STATIC_ASSERT(offsetof(App, product_version_ms) == 0xc0, App_product_version
 MFC_STATIC_ASSERT(offsetof(App, file_version_ls) == 0xcc, App_file_version_ls);
 
 }
-#endif

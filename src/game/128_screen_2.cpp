@@ -6,19 +6,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "game_objects.h"
 
-#include "hybrid/128_screen_2.h"
-
 /* 0x4652e0 */
 uint32_t fn_4652e0(void)
 {
-    AM_TRACE(0x4652e0);
     int result = ((struct Game *)(g_game))->GameState_GetSubState();
     if (result == 4) {
         Game_SetStateOrAdvanceMapEntry_465750();
@@ -29,7 +26,6 @@ uint32_t fn_4652e0(void)
 /* 0x465300 */
 uint32_t Game_SaveAsfAndCallMainFrame_465300(void)
 {
-    AM_TRACE(0x465300);
     Audio_ReleaseAllEntries();
     struct Game *game = g_game;
     int32_t field_0x068 = game->net_role;
@@ -52,7 +48,6 @@ uint32_t Game_SaveAsfAndCallMainFrame_465300(void)
 /* 0x465370 */
 uint32_t Game_SaveAsfThenSelectNextScreen(void)
 {
-    AM_TRACE(0x465370);
     Audio_ReleaseAllEntries();
     struct Game * game;
     game = g_game;
@@ -105,7 +100,6 @@ L_skip_0:
 /* 0x465470 */
 uint32_t AM_FASTCALL Outcome_BuildBitmapName(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x465470);
     char frame[0x60 + 4 * sizeof(uint32_t)];
     char *name = frame + 0x20;
     const char *fallback = (const char *)g_obj_4e2f59;
@@ -151,7 +145,6 @@ uint32_t AM_FASTCALL Outcome_BuildBitmapName(int32_t arg_1, int32_t arg_2)
 uint32_t ObjUntyped::ScreenStats_Construct(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x465630);
 
     struct Game *g = g_game;
     const struct Rec462e70 *desc = (const struct Rec462e70 *)a_4d2f58;
@@ -197,7 +190,6 @@ uint32_t ObjUntyped::ScreenStats_Construct(void)
 uint32_t ObjUntyped::ReleaseHeldAndSetSubState0Return1_465740(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x465740);
     ((struct ObjUntyped *)((void *)arg_1))->Obj462740_ReleaseHeldAndSetSubState0();
     return 1;
 }
@@ -205,7 +197,6 @@ uint32_t ObjUntyped::ReleaseHeldAndSetSubState0Return1_465740(void)
 /* 0x465750 */
 uint32_t Game_SetStateOrAdvanceMapEntry_465750(void)
 {
-    AM_TRACE(0x465750);
     ((struct ObjUntyped *)(0))->SetSubState_420610();
     Audio_ReleaseAllEntries();
     ((struct Game *)(g_game))->GameState_SetSubState(0);
@@ -244,7 +235,6 @@ uint32_t Game_SetStateOrAdvanceMapEntry_465750(void)
 /* 0x465840 */
 uint32_t Obj6a5050_PostWmCloseAndResetState(void)
 {
-    AM_TRACE(0x465840);
     HWND hwnd = g_main_wnd->hwnd;
     PostMessageA(hwnd, 0x10, 0, 0);
     Obj6a5050_SetState(NULL, 0);
@@ -254,7 +244,6 @@ uint32_t Obj6a5050_PostWmCloseAndResetState(void)
 /* 0x465870 */
 uint32_t GameState_EnterStatSubState(void)
 {
-    AM_TRACE(0x465870);
     ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(a_4c60a0);
     ((struct ObjUntyped *)((int32_t)g_main_wnd))->CMainFrame_4089d0((uint32_t)ScreenStats_KeyCallback_45c390);
     ((struct CMainFrame *)((int32_t)g_main_wnd))->CMainFrame_4088a0();
@@ -266,7 +255,6 @@ uint32_t GameState_EnterStatSubState(void)
 /* 0x4658b0 */
 uint32_t GameState_ResetScreenAndInstallHandlerTableBySubState(void)
 {
-    AM_TRACE(0x4658b0);
 
     struct Obj6a5944 *screen = g_lobby;
     if (screen != NULL) {
@@ -288,7 +276,6 @@ uint32_t GameState_ResetScreenAndInstallHandlerTableBySubState(void)
 /* 0x465920 */
 uint32_t ScreenPlayOptions_Enter(void)
 {
-    AM_TRACE(0x465920);
     DDraw_BltBackToPrimary();
     ((struct CMainFrame *)(g_main_wnd))->CMainFrame_fn_4088e0(a_4c5ee8);
     ((struct ObjUntyped *)(g_main_wnd))->CMainFrame_4089d0((unsigned int)(HandlerTable4c5ee8_KeyCallback_45be40));
@@ -301,7 +288,6 @@ uint32_t ScreenPlayOptions_Enter(void)
 /* 0x465970 */
 uint32_t G6a5944_ReleaseAndClear(void)
 {
-    AM_TRACE(0x465970);
     if (g_lobby != 0) {
         ((struct ObjUntyped *)(g_lobby))->Obj462740_ReleaseEntriesAndFree();
         g_lobby = 0;
@@ -313,7 +299,6 @@ uint32_t G6a5944_ReleaseAndClear(void)
 uint32_t ObjUntyped::Screen_CreateInputBindingRows_Variant0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x465990);
     uint32_t eax;
     uint32_t esi;
     void *edi;
@@ -339,7 +324,6 @@ uint32_t ObjUntyped::Screen_CreateInputBindingRows_Variant0(void)
 uint32_t ObjUntyped::Screen_CreateInputBindingRows_Variant1(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x465a00);
 
     void *ebx = arg_1;
     void *edi;
@@ -368,7 +352,6 @@ uint32_t ObjUntyped::Screen_CreateInputBindingRows_Variant1(void)
 uint32_t ObjUntyped::Screen_CreateInputBindingRows_Variant2(void)
 {
     void * slot = (void *)this;
-    AM_TRACE(0x465a70);
     const struct Rec462e70 *desc;
     struct Obj6a5944 *obj;
 
@@ -391,7 +374,6 @@ uint32_t ObjUntyped::Screen_CreateInputBindingRows_Variant2(void)
 /* 0x465ae0 */
 uint32_t AM_FASTCALL Input_SetAllBindingRowTexts(struct Obj6a5944 *context, uint32_t mode, int32_t move)
 {
-    AM_TRACE(0x465ae0);
     enum {
         FIRST_BINDING_GROUP = 3,
         SECOND_BINDING_GROUP = 35,
@@ -436,8 +418,6 @@ uint32_t AM_FASTCALL Input_SetAllBindingRowTexts_465be0(struct Obj6a5944 *arg_1,
     int32_t nonzero_count;
     int32_t entry;
 
-    AM_TRACE(0x465be0);
-
     row = (struct InputBindingRecord *)a_4d0a40;
     if (row->code == 0) {
         return 0;
@@ -470,7 +450,6 @@ uint32_t AM_FASTCALL Input_SetAllBindingRowTexts_465be0(struct Obj6a5944 *arg_1,
 /* 0x465c70 */
 uint32_t AM_FASTCALL Input_SetBindingRowText(int32_t arg_1, int32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x465c70);
     struct Obj45cc50 *row = (struct Obj45cc50 *)(intptr_t)arg_1;
     uint32_t mode = (uint32_t)arg_2;
     struct Obj6a5050 *key_text = (struct Obj6a5050 *)row->children[1];
@@ -535,7 +514,6 @@ uint32_t AM_FASTCALL Input_SetBindingRowText(int32_t arg_1, int32_t arg_2, int32
 /* 0x465e00 */
 uint32_t AM_FASTCALL KeyBinding_SetRowText_465e00(int32_t arg_1, uint32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x465e00);
     struct Obj45cc50 *row = (struct Obj45cc50 *)(uintptr_t)arg_1;
     struct Obj6a5050 *slot1 = (struct Obj6a5050 *)row->children[1];
     struct Obj6a5050 *slot0 = (struct Obj6a5050 *)row->children[0];
@@ -598,7 +576,6 @@ uint32_t AM_FASTCALL KeyBinding_SetRowText_465e00(int32_t arg_1, uint32_t arg_2,
 char * ObjUntyped::KeyBinding_FindNameByScanCode(void)
 {
     char arg_1 = (char)this;
-    AM_TRACE(0x465f30);
     uint32_t eax = 0;
     uint32_t esi = (uint32_t)(uint8_t)arg_1;
     uint32_t edi = 0;
@@ -633,7 +610,6 @@ char * ObjUntyped::KeyBinding_FindNameByScanCode(void)
 char * ObjUntyped::ActionTable4d0380_GetNameByCodeByte(void)
 {
     char arg_1 = (char)this;
-    AM_TRACE(0x465f90);
 
     uint32_t idx = 0;
     uint32_t edi = 0;
@@ -669,7 +645,6 @@ char * ObjUntyped::ActionTable4d0380_GetNameByCodeByte(void)
 uint32_t ObjUntyped::Screen_CreateJoystickToggle(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x465ff0);
     struct Obj6a5944 *eax_4626f0;
     uint32_t eax;
     uint16_t dx;
@@ -705,7 +680,6 @@ uint32_t AM_FASTCALL SetTextInt_466080(struct Obj45cc50 *arg_1, uint32_t arg_2)
 {
     char buf[8];
 
-    AM_TRACE(0x466080);
     lib_sprintf(buf, (const char *)a_4d3a7c, arg_2);
     SetThisB0ToEdxReturnZero_45cfa0(arg_1, 0);
     Obj45cc50_SetField0xb4_AndReturn0_45cfc0(arg_1, 0);
@@ -717,7 +691,6 @@ uint32_t AM_FASTCALL SetTextInt_466080(struct Obj45cc50 *arg_1, uint32_t arg_2)
 uint32_t ObjUntyped::Stats_DeleteAsfFiles(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4660d0);
     char pattern[32];
     WIN32_FIND_DATAA find_data;
     HANDLE hFind;
@@ -740,7 +713,6 @@ uint32_t ObjUntyped::Stats_DeleteAsfFiles(void)
 void * ObjUntyped::ScreenState_Name(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x466160);
     void *result = (void *)g_4d3700;
     if (arg_1 != -1) {
         result = ((void * *)a_4d3708)[arg_1];
@@ -754,7 +726,6 @@ uint32_t Game_AdvanceToNextMapEntry_466180(void)
     char name[32];
     struct AiDefaultLeafRecord *leaf;
 
-    AM_TRACE(0x466180);
     if (List4fe4c0_AdvanceToNextEntry() != 0) {
         Audio_OpenAndDispatchPendingFlags();
         g_game->mission_selected = 0;

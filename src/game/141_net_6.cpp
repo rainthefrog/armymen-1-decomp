@@ -1,19 +1,16 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "obj431e70.h"
 
-#include "hybrid/141_net_6.h"
-
 /* 0x46c2d0 */
 uint32_t Records6a99c0_AppendZeroed(void)
 {
-  AM_TRACE(0x46c2d0);
   uint32_t capacity = g_6a99bc;
   uint32_t count = g_6a99b8;
 
@@ -41,7 +38,6 @@ uint32_t Records6a99c0_AppendZeroed(void)
 struct Obj46c390 * ObjUntyped::Table6a99c0_FindByLeadingDword(void)
 {
     int32_t id = (int32_t)this;
-    AM_TRACE(0x46c390);
 
     int32_t count = (int32_t)g_6a99b8;
     if (count <= 0) {
@@ -63,7 +59,6 @@ struct Obj46c390 * ObjUntyped::Table6a99c0_FindByLeadingDword(void)
 uint32_t ObjUntyped::Records6a99c0_AppendAndInitFromObj_46c3d0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x46c3d0);
     struct Vehicle *obj = (struct Vehicle *)arg_1;
     struct MapObjectWithMask *entry = (struct MapObjectWithMask *)(uintptr_t)Records6a99c0_AppendZeroed();
     struct MapObject *rec = &entry->object_record;
@@ -125,7 +120,6 @@ uint32_t ObjUntyped::Records6a99c0_AppendAndInitFromObj_46c3d0(void)
 uint32_t Obj4490d0::Obj_ClearFlag0Field7c_46c500(void)
 {
     struct Obj4490d0 * arg_1 = this;
-    AM_TRACE(0x46c500);
 
     if (arg_1 != NULL) {
         Pool698d88_AllocEntryInitAndAppendRandomRecords_44d090((int32_t)arg_1->field_0x06a, &arg_1->field_0x08c,
@@ -147,8 +141,6 @@ uint32_t Array6a99c0_FreeUnflaggedEntries(void)
     uint32_t i;
     uint32_t offset;
     struct MapObject **records;
-
-    AM_TRACE(0x46c550);
 
     count = g_6a99b8;
     i = 0;
@@ -186,7 +178,6 @@ uint32_t Array6a99c0_FreeAllElements(void)
     uint32_t i;
     uint32_t *table;
 
-    AM_TRACE(0x46c5e0);
     i = g_6a99b8 - 1;
     table = (uint32_t *)(uintptr_t)g_recordPtrArray;
     while ((int32_t)i >= 0) {
@@ -210,7 +201,6 @@ uint32_t Array6a99c0_FreeAllElements(void)
 uint32_t ObjectMsg::Net_DispatchMessageType6ToObject(void)
 {
     struct ObjectMsg * arg_1 = this;
-    AM_TRACE(0x46c660);
     struct Obj46c390 *obj;
     uint32_t result;
 
@@ -242,7 +232,6 @@ AM_STATIC_ASSERT(sizeof(struct MsgType6) == 0x14, "type 6 message size");
 /* 0x46c690 */
 uint32_t AM_FASTCALL Net_QueueMessageType6(void *arg_1, uint32_t arg_2, uint32_t arg_3, void *arg_4)
 {
-    AM_TRACE(0x46c690);
     const struct Obj431e70 *obj = (const struct Obj431e70 *)(arg_1);
     const uint32_t *value = (const unsigned int *)(arg_4);
     struct MsgType6 msg;

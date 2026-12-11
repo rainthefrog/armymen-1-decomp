@@ -6,18 +6,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/043_misc_4236d0.h"
 
 /* 0x4236d0 */
 int ShowError(const char *fmt, ...)
 {
-    AM_TRACE(0x4236d0);
     va_list ap;
     va_start(ap, fmt);
     crt_vsprintf(g_505ac8_message, fmt, ap);
@@ -29,14 +26,12 @@ int ShowError(const char *fmt, ...)
 /* 0x423710 */
 uint32_t Nop_423710(void)
 {
-    AM_TRACE(0x423710);
     return 0;
 }
 
 /* 0x423720 */
 uint32_t Net_ClassifySlotSampleAverages_423720(void)
 {
-    AM_TRACE(0x423720);
     struct NetConnection * obj;
     obj = g_obj_4b4188;
     int32_t count;
@@ -100,7 +95,6 @@ cleanup:
 /* 0x4237f0 */
 uint32_t AM_FASTCALL DDraw_FillBackSurfaceRects_4237f0(int32_t a1, int32_t a2, uint32_t a3, uint32_t *a4)
 {
-    AM_TRACE(0x4237f0);
     uint32_t result;
     int32_t i;
 
@@ -137,7 +131,6 @@ uint32_t AM_FASTCALL DDraw_FillBackSurfaceRects_4237f0(int32_t a1, int32_t a2, u
 /* 0x4238c0 */
 void Rects505348_Init_4238c0(void)
 {
-    AM_TRACE(0x4238c0);
 
     RECT *r = g_505348_rects;
     int i;

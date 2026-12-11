@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/062_misc_432450.h"
 
 /* 0x432450 */
 int32_t AM_FASTCALL GetRandomInRange_432450(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x432450);
     {
         int32_t rand_val = lib_rand();
         int32_t range = arg_2 - arg_1;
@@ -36,7 +33,6 @@ int32_t AM_FASTCALL GetRandomInRange_432450(int32_t arg_1, int32_t arg_2)
 /* 0x432470 */
 double AM_STDCALL Rand_DoubleInRange(double arg_1, double arg_2)
 {
-    AM_TRACE(0x432470);
 
     uint32_t r = lib_rand();
     double scale = *(double *)g_4a0cb0;
@@ -50,7 +46,6 @@ double AM_STDCALL Rand_DoubleInRange(double arg_1, double arg_2)
 /* 0x4324a0 */
 int32_t AM_FASTCALL Math_ApproxDistanceShortPoints(void *arg_1, void *arg_2)
 {
-    AM_TRACE(0x4324a0);
     int32_t var_eax;
     int32_t var_esi;
     int32_t var_ecx;

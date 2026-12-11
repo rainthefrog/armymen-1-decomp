@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/110_misc_45cbb0.h"
 
 /* 0x45cbb0 */
 uint32_t Player_ClearTableAndInit(void)
 {
-    AM_TRACE(0x45cbb0);
 
     uint32_t i = 8;
     uint32_t *dst = &g_6a4e40;
@@ -37,8 +34,6 @@ void Arr6a4e40_FreeAll_45cbd0(void)
     int32_t i;
     struct Obj45cc50 **slot;
     struct Obj45cc50 *group;
-
-    AM_TRACE(0x45cbd0);
 
     Arr6a4f60_FreeAll_45da90();
     Arr6a5058_FreeAll_45e060();
@@ -66,14 +61,12 @@ void Arr6a4e40_FreeAll_45cbd0(void)
 /* 0x45cc30 */
 uint32_t fn_45cc30(void)
 {
-    AM_TRACE(0x45cc30);
     return 0;
 }
 
 /* 0x45cc40 */
 uint32_t fn_45cc40(void)
 {
-    AM_TRACE(0x45cc40);
     return 0;
 }
 
@@ -84,7 +77,6 @@ struct Obj45cc50 * AM_FASTCALL Obj45cc50_Create_45cc50(uint32_t arg_1, uint32_t 
     uint32_t mode;
     int32_t path_index;
 
-    AM_TRACE(0x45cc50);
     ((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
     mode = Obj6a5944_GetStateIndex();
     if ((int32_t)mode < 5) {
@@ -118,7 +110,6 @@ struct Obj45cc50 * AM_FASTCALL Obj45cc50_Create_45cc50(uint32_t arg_1, uint32_t 
 uint32_t Obj45cc50::Obj45cd10_ReleaseImageAndChildrenThenFree(void)
 {
     struct Obj45cc50 * obj = this;
-    AM_TRACE(0x45cd10);
     uint32_t err = 0;
     int32_t i;
 
@@ -143,7 +134,6 @@ uint32_t Obj45cc50::Obj45cd10_ReleaseImageAndChildrenThenFree(void)
 /* 0x45cd80 */
 uint32_t Arr6a4e40_ReleaseAll(void)
 {
-    AM_TRACE(0x45cd80);
     while (g_6a4fe0 != 0) {
         int32_t ecx = g_6a4e40;
         if (ecx != 0) {
@@ -157,7 +147,6 @@ uint32_t Arr6a4e40_ReleaseAll(void)
 /* 0x45cdb0 */
 uint32_t AM_FASTCALL Flags_OrMaskOrClear(void *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45cdb0);
     if (arg_2 != 0) {
         *(uint32_t *)arg_1 |= arg_2;
         return 0;
@@ -169,7 +158,6 @@ uint32_t AM_FASTCALL Flags_OrMaskOrClear(void *arg_1, uint32_t arg_2)
 /* 0x45cdd0 */
 uint32_t AM_FASTCALL ClearBits_45cdd0(void *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45cdd0);
     if (arg_2 != 0) {
         uint32_t *ptr = (uint32_t *)arg_1;
         *ptr &= ~arg_2;
@@ -181,14 +169,12 @@ uint32_t AM_FASTCALL ClearBits_45cdd0(void *arg_1, uint32_t arg_2)
 uint32_t ObjUntyped::fn_45cde0(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x45cde0);
     return *(uint32_t *)arg_1;
 }
 
 /* 0x45cdf0 */
 uint32_t AM_FASTCALL Flags_TestAllMaskBitsSet(void *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x45cdf0);
     uint32_t result = 0;
     if (arg_2 == 0) {
         if (*(uint32_t *)arg_1 == 0) {
@@ -205,7 +191,6 @@ uint32_t AM_FASTCALL Flags_TestAllMaskBitsSet(void *arg_1, uint32_t arg_2)
 /* 0x45ce10 */
 uint32_t AM_FASTCALL Obj45cc50_StoreShortPairAtA8_45ce10(struct Obj45cc50 *arg_1, void *arg_2)
 {
-    AM_TRACE(0x45ce10);
     const int16_t *src = (const int16_t *)arg_2;
     arg_1->origin_x = src[0];
     arg_1->origin_y = src[1];

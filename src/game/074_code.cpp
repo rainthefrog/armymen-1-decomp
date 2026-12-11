@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/074_code.h"
 
 /* 0x439c50 */
 int32_t AM_FASTCALL Obj4395b0_SetAction_439c50(int32_t action, int32_t alternate, uint32_t direction, int32_t unused, struct ActionState *obj)
 {
-    AM_TRACE(0x439c50);
     struct ObjE4 *image = obj->sprite;
     struct Trooper *unit = image->field_0x00c_unit;
     const struct ActionStep *record;
@@ -116,7 +113,6 @@ int32_t AM_FASTCALL Obj4395b0_SetAction_439c50(int32_t action, int32_t alternate
 int32_t ObjUntyped::Table4b83b0_GetEntryWord2OrOneForCodes15To20_439f10(uint32_t arg_2)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x439f10);
 
     if (arg_1 >= 0xf && arg_1 <= 0x14)
         return 1;
@@ -134,7 +130,6 @@ uint32_t AM_FASTCALL Obj4395b0_Code14OrSeq_439f40(int32_t code, struct ActionSta
     struct ObjE4 *e4;
     struct ObjE4Seq *seq;
 
-    AM_TRACE(0x439f40);
     rec = (const int16_t *)Table4b83b0_GetEntryPtr(obj, code);
     if (code == 0x14)
         return 1;
@@ -150,7 +145,6 @@ uint32_t AM_FASTCALL Obj4395b0_Code14OrSeq_439f40(int32_t code, struct ActionSta
 /* 0x439fa0 */
 uint32_t AM_FASTCALL Obj43b480_ComputeAndStorePos_439fa0(int32_t action, int32_t alternate, uint32_t direction, int32_t flag, struct ActionState *obj)
 {
-    AM_TRACE(0x439fa0);
 
     const volatile struct ObjE4 *image = obj->sprite;
     const struct Trooper *unit = image->field_0x00c_unit;
@@ -201,7 +195,6 @@ uint32_t AM_FASTCALL Obj43b480_ComputeAndStorePos_439fa0(int32_t action, int32_t
 /* 0x43a0f0 */
 int32_t AM_FASTCALL Table4b83b0_GetEntryPtr(struct ActionState *arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x43a0f0);
 
     struct ActionRecord *row =
         g_4b83b0_table[arg_1->row] + arg_1->entry_index;
@@ -225,7 +218,6 @@ int32_t AM_FASTCALL Table4b83b0_GetEntryPtr(struct ActionState *arg_1, int32_t a
 int32_t ObjUntyped::Obj4395b0_GetTable4b83b0Entry8_43a140(void)
 {
     const struct ActionState * obj = (const struct ActionState *)this;
-    AM_TRACE(0x43a140);
     return g_4b83b0_table[obj->row][obj->entry_index].field_0x008;
 }
 
@@ -233,7 +225,6 @@ int32_t ObjUntyped::Obj4395b0_GetTable4b83b0Entry8_43a140(void)
 int32_t AM_FASTCALL Forward_Obj4395b0_GetTable4b83b0Entry8_43a160(int32_t unused, const struct ActionState *obj)
 {
     (void)unused;
-    AM_TRACE(0x43a160);
     return ((struct ObjUntyped *)(obj))->Obj4395b0_GetTable4b83b0Entry8_43a140();
 }
 
@@ -241,7 +232,6 @@ int32_t AM_FASTCALL Forward_Obj4395b0_GetTable4b83b0Entry8_43a160(int32_t unused
 uint32_t ObjUntyped::ObjId_ResolveByTypeNibble(void)
 {
     int32_t self_ = (int32_t)this;
-    AM_TRACE(0x43a170);
 
     uint32_t val = (uint32_t)self_;
     val = val >> 0x16;
@@ -261,7 +251,6 @@ uint32_t ObjUntyped::ObjId_ResolveByTypeNibble(void)
 uint32_t ObjE4::Obj_ClearByte26AndClearCC_43a190(void)
 {
     struct ObjE4 * self = this;
-    AM_TRACE(0x43a190);
     struct Obj4490d0 *target = self->field_0x00c_army;
     ((struct ObjE4 *)((struct ObjE4 *)target->current_weapon))->Obj_ClearWeaponElapsedMs_446110();
     ((struct ObjUntyped *)(target))->Obj_ClearByte26_UpdateIfBits22to25Eq5Else447c30();
@@ -272,7 +261,6 @@ uint32_t ObjE4::Obj_ClearByte26AndClearCC_43a190(void)
 uint32_t ObjUntyped::Obj_ClearByte26_UpdateIfBits22to25Eq5Else447c30(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x43a1b0);
     ((struct Obj4490d0 *)arg_1)->field_0x026 = 0x0;
     if ((((uint32_t)*(int **)arg_1) >> 0x16 & 0xf) == 5) {
         ((struct Trooper *)(arg_1))->Obj43b480_FireWeaponFromSpritePoint_43c150();
@@ -285,7 +273,6 @@ uint32_t ObjUntyped::Obj_ClearByte26_UpdateIfBits22to25Eq5Else447c30(void)
 /* 0x43a1d0 */
 uint32_t AM_FASTCALL Fire_ProcessOrStoreTargetRange_43a1d0(void *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x43a1d0);
     int32_t ecx;
     ecx = *(int32_t *)arg_1;
     int32_t tmp;
@@ -317,7 +304,6 @@ end:
 /* 0x43a220 */
 uint32_t AM_FASTCALL Fire_ProcessOrStoreTargetRange_43a220(void *arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x43a220);
     int32_t esi;
     esi = (int32_t)arg_1;
     uint32_t edi;
@@ -349,7 +335,6 @@ end:
 /* 0x43a270 */
 uint32_t AM_FASTCALL Code_Map0B0C0DAtLeastArg2_43a270(uint32_t arg_1, int16_t arg_2)
 {
-    AM_TRACE(0x43a270);
     int32_t eax = ((struct ObjUntyped *)(arg_1))->Code_Map0B0C0D();
     if (eax < 0) {
         return 0;
@@ -364,7 +349,6 @@ uint32_t AM_FASTCALL Code_Map0B0C0DAtLeastArg2_43a270(uint32_t arg_1, int16_t ar
 uint32_t ObjUntyped::Obj_IsField14In8To10_43a290(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x43a290);
     if (arg_1 != 0) {
         if (7 < ((struct NetConnection *)arg_1)->field_0x014 && ((struct NetConnection *)arg_1)->field_0x014 < 0xb) {
             return 1;
@@ -377,7 +361,6 @@ uint32_t ObjUntyped::Obj_IsField14In8To10_43a290(void)
 uint32_t ObjUntyped::Code_Map0B0C0D(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x43a2b0);
     if (arg_1 == 0xb) {
         return 6;
     }
@@ -394,14 +377,12 @@ uint32_t ObjUntyped::Code_Map0B0C0D(void)
 uint32_t ActionState::Obj_GetPtr1cField10_43a2e0(void)
 {
     struct ActionState * obj = this;
-    AM_TRACE(0x43a2e0);
     return obj->sprite->packed_point;
 }
 
 /* 0x43a2f0 */
 uint32_t AM_FASTCALL Obj_Mod256ArgIfIdIn13_31to35_3f_40_43a2f0(struct ObjE4 *obj, int32_t index, uint32_t direction)
 {
-    AM_TRACE(0x43a2f0);
 
     if (index == -1) {
         index = obj->sequence_id;

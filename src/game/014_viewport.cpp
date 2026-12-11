@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/014_viewport.h"
 
 /* 0x40dcb0 */
 uint32_t AM_FASTCALL Short_ClampInPlace(void *arg_1, int32_t arg_2, int32_t arg_3)
 {
-    AM_TRACE(0x40dcb0);
     int16_t *in_ecx = (int16_t *)arg_1;
     int32_t in_edx = arg_2;
     int32_t val = arg_3;
@@ -33,7 +30,6 @@ uint32_t AM_FASTCALL Short_ClampInPlace(void *arg_1, int32_t arg_2, int32_t arg_
 /* 0x40dcd0 */
 void Viewport_UpdateRectFromCenter(void)
 {
-    AM_TRACE(0x40dcd0);
     uint32_t cam = g_viewportCenter;
     int32_t w = (int16_t)g_viewportWidth, h = (int16_t)g_4e2fba;
     int16_t left = (int16_t)(cam - (uint32_t)(w / 2));
@@ -66,7 +62,6 @@ uint64_t Viewport_GetOriginAndSize_40dda0(void)
     uint32_t lo;
     uint32_t hi;
 
-    AM_TRACE(0x40dda0);
     lo = (uint32_t)g_4e2fb4 | ((uint32_t)g_4e2fb6 << 16);
     hi = (uint32_t)g_viewportWidth | ((uint32_t)g_4e2fba << 16);
     return ((uint64_t)hi << 32) | (uint64_t)lo;
@@ -79,7 +74,6 @@ uint64_t Viewport_GetOriginAndSize_40dda0(void)
 /* 0x40ddb0 */
 void AM_FASTCALL Extents4e3034_UpdateMaxByDistance_40ddb0(const int16_t *pt, int32_t strength)
 {
-    AM_TRACE(0x40ddb0);
     int32_t s = strength > 10 ? 10 : strength;
     int32_t cx = (int16_t)(((int16_t)g_viewportWidth >> 1) + g_viewportRect);
     int32_t cy = (int16_t)(((int16_t)g_4e2fba >> 1) + g_viewportOriginY);
@@ -103,7 +97,6 @@ void AM_FASTCALL Extents4e3034_UpdateMaxByDistance_40ddb0(const int16_t *pt, int
 /* 0x40de80 */
 uint32_t AM_FASTCALL Extents4e3034_UpdateMax(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, int32_t arg_4)
 {
-    AM_TRACE(0x40de80);
     uint32_t old_3034 = g_4e3034;
     g_4e3038 = 0;
     g_4e3040 = 0;
@@ -141,7 +134,6 @@ uint32_t AM_FASTCALL Extents4e3034_UpdateMax(int32_t arg_1, uint32_t arg_2, uint
 /* 0x40df00 */
 uint32_t Viewport_Move_40df00(void)
 {
-    AM_TRACE(0x40df00);
     int32_t dt = (int32_t)g_game->frame_delta_ms;
     int32_t rem = (int32_t)g_4e3034 - dt;
     int32_t limit, d;
@@ -196,7 +188,6 @@ uint32_t Viewport_Move_40df00(void)
 /* 0x40e090 */
 uint32_t MousePoint_CopyTo_g_4e3050_40e090(void)
 {
-    AM_TRACE(0x40e090);
     g_viewportCenter = g_4e304c;
     return g_viewportCenter;
 }
@@ -204,7 +195,6 @@ uint32_t MousePoint_CopyTo_g_4e3050_40e090(void)
 /* 0x40e0a0 */
 void AM_FASTCALL Vec2s16_ClampLengthTo32(int16_t *x, int16_t *y)
 {
-    AM_TRACE(0x40e0a0);
     int32_t vx = *x, vy = *y;
     int32_t sq = vx * vx + vy * vy;
     if (sq <= 0x400)
@@ -217,7 +207,6 @@ void AM_FASTCALL Vec2s16_ClampLengthTo32(int16_t *x, int16_t *y)
 /* 0x40e100 */
 void AM_FASTCALL MousePoint_AddDeltaClamped_40e100(int32_t dx, int32_t dy)
 {
-    AM_TRACE(0x40e100);
     int16_t vx = (int16_t)dx, vy = (int16_t)dy;
     Vec2s16_ClampLengthTo32(&vx, &vy);
     a_4e3050[0] += vx;
@@ -245,7 +234,6 @@ void AM_FASTCALL MousePoint_AddDeltaClamped_40e100(int32_t dx, int32_t dy)
 /* 0x40e1e0 */
 uint32_t AM_FASTCALL MousePoint_Delta_40e1e0(uint32_t arg_1, uint32_t arg_2, void *arg_3, void *arg_4)
 {
-    AM_TRACE(0x40e1e0);
     uint32_t saved_val = g_viewportCenter;
     uint16_t saved_dx = (uint16_t)arg_2;
     uint16_t saved_cx = (uint16_t)arg_1;
@@ -267,8 +255,6 @@ uint32_t AM_FASTCALL MousePoint_AddScaledDeltaFromOrigin_40e230(uint32_t arg_1, 
     int32_t dx;
     int32_t dy;
 
-    AM_TRACE(0x40e230);
-
     dx = (int32_t)(arg_1 - (uint32_t)(int32_t)(int16_t)g_4e304c);
     dy = (int32_t)(arg_2 - (uint32_t)(int32_t)(int16_t)g_4e304e);
 
@@ -289,7 +275,6 @@ uint32_t AM_FASTCALL MousePoint_AddScaledDeltaFromOrigin_40e230(uint32_t arg_1, 
 /* 0x40e2b0 */
 uint32_t AM_FASTCALL MousePoint_AddDeltaClamped_40e2b0(int16_t arg_1, int16_t arg_2)
 {
-    AM_TRACE(0x40e2b0);
     int32_t eax = g_4e304c;
     int16_t dx = arg_2 - g_4e304e;
     int32_t ecx = eax;
@@ -300,7 +285,6 @@ uint32_t AM_FASTCALL MousePoint_AddDeltaClamped_40e2b0(int16_t arg_1, int16_t ar
 /* 0x40e2d0 */
 uint32_t AM_FASTCALL Viewport_SetCenterClamped(int32_t x, int32_t y)
 {
-    AM_TRACE(0x40e2d0);
     int32_t hw = (int16_t)g_viewportWidth >> 1;
     a_4e3050[0] = (int16_t)x;
     a_4e3050[1] = (int16_t)y;
@@ -312,7 +296,6 @@ uint32_t AM_FASTCALL Viewport_SetCenterClamped(int32_t x, int32_t y)
 /* 0x40e330 */
 uint32_t AM_FASTCALL Point_OffsetByHeading_40e330(void *pos, int32_t reverse, uint32_t dir, int32_t min_dist)
 {
-    AM_TRACE(0x40e330);
 
     int16_t *pt = (int16_t *)pos;
 
@@ -343,7 +326,6 @@ uint32_t AM_FASTCALL Point_OffsetByHeading_40e330(void *pos, int32_t reverse, ui
 uint32_t Obj4490d0::SetPaddedRectFromPoint_40e400(void)
 {
     struct Obj4490d0 * self_ = this;
-    AM_TRACE(0x40e400);
     struct ActionState *sprite = self_->field_0x268;
     if (sprite == NULL) {
         return 0;
@@ -382,7 +364,6 @@ uint32_t Obj4490d0::SetPaddedRectFromPoint_40e400(void)
 /* 0x40e4e0 */
 uint32_t AM_FASTCALL ObjE4_40e4e0(struct ObjE4 *obj, int32_t flag, int32_t a, int32_t b)
 {
-    AM_TRACE(0x40e4e0);
     uint32_t pos = (uint16_t)obj->x | ((uint32_t)(uint16_t)obj->y << 16);
 
     if (flag)
@@ -394,7 +375,6 @@ uint32_t AM_FASTCALL ObjE4_40e4e0(struct ObjE4 *obj, int32_t flag, int32_t a, in
 /* 0x40e520 */
 uint32_t AM_FASTCALL Viewport_SetCenterFromObj_40e520(void *p, int32_t flag, int32_t a, int32_t b)
 {
-    AM_TRACE(0x40e520);
     struct ObjE4 *obj = (struct ObjE4 *)(p);
     uint32_t pos = (uint32_t)(uint16_t)obj->x | ((uint32_t)(uint16_t)obj->y << 16);
     if (flag)

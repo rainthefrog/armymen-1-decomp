@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/095_obj_head.h"
 
 /* 0x449a90 */
 uint32_t AM_FASTCALL Obj_StoreGameField44AndField4ByIndex_449a90(int32_t index, struct Obj4490d0 *obj)
 {
-    AM_TRACE(0x449a90);
     obj->sighted_time_ms_by_army[index] = (int32_t)g_game->time_ms_a;
     obj->sighted_pos_by_army[index] = obj->field_0x004;
     return obj->field_0x004;
@@ -25,7 +22,6 @@ uint32_t AM_FASTCALL Obj_StoreGameField44AndField4ByIndex_449a90(int32_t index, 
 /* 0x449ab0 */
 uint32_t AM_FASTCALL Obj_HasIndexEntry_449ab0(int32_t index, struct Obj4490d0 *obj)
 {
-    AM_TRACE(0x449ab0);
     int32_t entry = obj->sighted_time_ms_by_army[index];
     if (entry == -1)
         return 0;
@@ -43,7 +39,6 @@ uint32_t AM_FASTCALL Obj_HasIndexEntry_449ab0(int32_t index, struct Obj4490d0 *o
 /* 0x449b10 */
 uint32_t AM_FASTCALL Obj_WasSightedByArmyIndexRecently_449b10(uint32_t index, void *object)
 {
-    AM_TRACE(0x449b10);
     struct Obj4490d0 *obj = (struct Obj4490d0 *)object;
     uint8_t mode = g_flipAllahMode;
     uint32_t slot;
@@ -74,7 +69,6 @@ uint32_t AM_FASTCALL Obj_WasSightedByArmyIndexRecently_449b10(uint32_t index, vo
 /* 0x449bd0 */
 uint32_t AM_FASTCALL ObjHead_449bd0(void *arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x449bd0);
     uint32_t result = ObjId_Pack(arg_2, arg_3, arg_4, arg_5);
     *(uint32_t *)arg_1 = result;
     return result;
@@ -83,7 +77,6 @@ uint32_t AM_FASTCALL ObjHead_449bd0(void *arg_1, uint32_t arg_2, uint32_t arg_3,
 /* 0x449bf0 */
 uint32_t AM_FASTCALL ObjHead_449bf0(struct ObjHead *self, int16_t *pos)
 {
-    AM_TRACE(0x449bf0);
 
     self->x_coord = pos[0];
     self->y = pos[1];
@@ -117,7 +110,6 @@ uint32_t AM_FASTCALL ObjHead_449bf0(struct ObjHead *self, int16_t *pos)
 uint32_t ObjHead::ObjHead_449c80(void)
 {
     struct ObjHead * arg_1 = this;
-    AM_TRACE(0x449c80);
     uint32_t field_0x00c = arg_1->field_0x00c;
     uint32_t field_0x004 = arg_1->field_0x004;
     uint16_t field_0x008 = arg_1->field_0x008;
@@ -154,7 +146,6 @@ uint32_t ObjUntyped::ObjHead_ClearFields10_12_14_18_449cf0(void)
     int32_t arg_1 = (int32_t)this;
     struct Obj4490d0 *obj = (struct Obj4490d0 *)(uintptr_t)arg_1;
 
-    AM_TRACE(0x449cf0);
     obj->field_0x018 = 0;
     obj->field_0x010_low = 0;
     obj->field_0x012 = 0;
@@ -173,7 +164,6 @@ static uint32_t rect_centre(int32_t x0, int32_t y0, int32_t x1, int32_t y1)
 int32_t ObjHead::ObjHead_449d10(void)
 {
     struct ObjHead * obj = this;
-    AM_TRACE(0x449d10);
     struct ObjE4 *s = NULL;
     switch (OBJID_KIND(obj->field_0x000)) {
     case 3:
@@ -204,7 +194,6 @@ uint32_t ObjHead::Obj_GetHighNibbleX4_From4e355c(void)
 {
     struct ObjHead * obj = this;
     uint32_t r = 0;
-    AM_TRACE(0x449db0);
     switch (OBJID_KIND((int32_t)obj->field_0x000)) {
     case 3:
         if (((struct ArmyItem *)obj)->field_0x09c != NULL) {
@@ -234,7 +223,6 @@ uint32_t ObjHead::ObjHead_449e90(void)
     int32_t kind;
     const struct ActionState *sub;
 
-    AM_TRACE(0x449e90);
     if (arg_1 == NULL) {
         return 0U;
     }
@@ -277,7 +265,6 @@ int32_t ObjHead::Obj_GetKindValuePlusCellNibble_449f20(void)
 {
     struct ObjHead * obj = this;
     int32_t r = 0;
-    AM_TRACE(0x449f20);
     if (obj == NULL)
         return r;
     switch (OBJID_KIND((int32_t)obj->field_0x000)) {
@@ -315,7 +302,6 @@ int32_t ObjHead::Obj_GetKindValuePlusCellNibble_449f20(void)
 uint32_t ArmyItem::FormatUnitString(void)
 {
     struct ArmyItem * item = this;
-    AM_TRACE(0x44a030);
     char name[100];
     char *out = (char *)a_697568;
     uint32_t packed_id;
@@ -384,7 +370,6 @@ uint32_t ArmyItem::FormatUnitString(void)
 uint32_t ObjUntyped::Obj_Call449a90ForSlots0To3(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x44a2f0);
     Obj_StoreGameField44AndField4ByIndex_449a90(0, (struct Obj4490d0 *)(arg_1));
     Obj_StoreGameField44AndField4ByIndex_449a90(1, (struct Obj4490d0 *)(arg_1));
     Obj_StoreGameField44AndField4ByIndex_449a90(2, (struct Obj4490d0 *)(arg_1));
@@ -396,7 +381,6 @@ uint32_t ObjUntyped::Obj_Call449a90ForSlots0To3(void)
 uint32_t Obj4490d0::ObjHead_MoveListNodeIfPosChanged(void)
 {
     struct Obj4490d0 * self_ = this;
-    AM_TRACE(0x44a330);
 
     uint32_t field_0x2c = (uint32_t)(uintptr_t)self_->released_object;
     if (field_0x2c == 0) {
@@ -422,7 +406,6 @@ uint32_t Obj4490d0::ObjHead_MoveListNodeIfPosChanged(void)
 /* 0x44a360 */
 void AM_FASTCALL Obj_RecordSightingByArmy(struct Obj4490d0 *source, struct SightedObject *target)
 {
-    AM_TRACE(0x44a360);
     int32_t army;
     army = (int32_t)OBJID_ARMY_PLUS1(source->field_0x000) - 1;
     if (g_6975d0 != 0 && OBJID_ARMY_PLUS1(target->head.field_0x000) == 1
@@ -475,7 +458,6 @@ seen:
 /* 0x44a4e0 */
 uint32_t AM_FASTCALL Map_AreCellsWithinLimits4bdf1c(uint32_t cell_a, uint32_t cell_b)
 {
-    AM_TRACE(0x44a4e0);
     uint32_t width = g_4e368c;
     int32_t dx = (int32_t)(((cell_a % width) << 4) - ((cell_b % width) << 4));
     int32_t dy = (int32_t)(((cell_a / width) << 4) - ((cell_b / width) << 4));
@@ -490,7 +472,6 @@ uint32_t AM_FASTCALL Map_AreCellsWithinLimits4bdf1c(uint32_t cell_a, uint32_t ce
 /* 0x44a550 */
 uint32_t AM_FASTCALL Map_AreCellsWithinLimits4bdf24(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x44a550);
     uint32_t divisor = g_4e368c;
     int32_t dx = (int32_t)((arg_1 % divisor) << 4) - (int32_t)((arg_2 % divisor) << 4);
     int32_t dy = (int32_t)((arg_1 / divisor) << 4) - (int32_t)((arg_2 / divisor) << 4);
@@ -505,7 +486,6 @@ uint32_t AM_FASTCALL Map_AreCellsWithinLimits4bdf24(uint32_t arg_1, uint32_t arg
 /* 0x44a5c0 */
 uint32_t AM_FASTCALL ObjHead_SetPositionAndNotifyCellChange(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x44a5c0);
     uint32_t edi = arg_2;
     uint32_t esi = arg_1;
     uint32_t result1 = ((struct ObjHead *)(esi))->ObjHead_449c80();
@@ -514,11 +494,7 @@ uint32_t AM_FASTCALL ObjHead_SetPositionAndNotifyCellChange(uint32_t arg_1, uint
     return result3;
 }
 
-#ifdef _MSC_VER
 #define CALL_CELL_CB(fn, cell_idx) ((((struct ObjUntyped *)(uintptr_t)(cell_idx))->*(fn))())
-#else
-#define CALL_CELL_CB(fn, cell_idx) ((fn)(cell_idx))
-#endif
 
 /* 0x44a5e0 */
 uint32_t AM_FASTCALL Map_FindFirstCellInExpandingSquareRings(uint32_t arg_1, uint32_t cell, int32_t radius, CellCallback44a5e0 cb)
@@ -526,7 +502,6 @@ uint32_t AM_FASTCALL Map_FindFirstCellInExpandingSquareRings(uint32_t arg_1, uin
     uint32_t x, y, flag, res;
     int32_t r, xl, xr, yt, yb, cxl, cxr, cyt, cyb, i;
 
-    AM_TRACE(0x44a5e0);
     g_69755c = arg_1;
     x = cell % g_4e368c;
     y = cell / g_4e368c;
@@ -595,12 +570,8 @@ uint32_t AM_FASTCALL Map_FindFirstCellInExpandingSquareRings(uint32_t arg_1, uin
     return 0;
 }
 
-#ifdef _MSC_VER
 #define CALL_CELL_CB(fn, cell_idx) ((((struct ObjUntyped *)(uintptr_t)(cell_idx))->*(fn))())
 #pragma optimize("g", off)
-#else
-#define CALL_CELL_CB(fn, cell_idx) ((fn)(cell_idx))
-#endif
 
 /* 0x44a8c0 */
 uint32_t AM_FASTCALL Map_FindFirstCellInRings_Margin14_44a8c0(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, CellCallback44aca0 arg_4)
@@ -613,8 +584,6 @@ uint32_t AM_FASTCALL Map_FindFirstCellInRings_Margin14_44a8c0(uint32_t arg_1, ui
     uint32_t max_x_u;
     uint32_t dx_minus_dy;
     uint32_t dy_minus_dx;
-
-    AM_TRACE(0x44a8c0);
 
     cur_w = g_4e368c;
     cell_x = arg_2 % (uint32_t)cur_w;
@@ -712,9 +681,7 @@ uint32_t AM_FASTCALL Map_FindFirstCellInRings_Margin14_44a8c0(uint32_t arg_1, ui
 
     return 0U;
 }
-#ifdef _MSC_VER
 #pragma optimize("", on)
-#endif
 
 /* 0x44aab0 */
 uint32_t AM_FASTCALL fn_44aab0(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, AM_THISCALL uint32_t (*arg_4)(uint32_t), int32_t arg_5, int32_t arg_6)
@@ -732,7 +699,6 @@ uint32_t AM_FASTCALL fn_44aab0(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, AM
     int32_t top_y;
     int32_t bot_y;
 
-    (void)AM_TRACE(0x44aab0);
     width = (uint32_t)g_4e368c;
     g_69755c = arg_1;
     cell_x = arg_2 % width;
@@ -842,7 +808,6 @@ uint32_t AM_FASTCALL fn_44aab0(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, AM
 /* 0x44aca0 */
 uint32_t AM_FASTCALL Map_AddCellsToList_44aca0(void *unit, int32_t start_cell, int32_t ring_count, CellCallback44aca0 callback)
 {
-  AM_TRACE(0x44aca0);
   int32_t list[1000];
   int32_t *entry;
   int32_t count;
@@ -900,7 +865,6 @@ uint32_t AM_FASTCALL Map_AddCellsToList_44aca0(void *unit, int32_t start_cell, i
 /* 0x44add0 */
 uint32_t AM_FASTCALL Map_AddCellToList(int32_t cell, int32_t *list)
 {
-    AM_TRACE(0x44add0);
     uint16_t *table;
     int32_t count;
 
@@ -922,7 +886,6 @@ uint32_t AM_FASTCALL Map_AddCellToList(int32_t cell, int32_t *list)
 /* 0x44ae40 */
 uint32_t AM_FASTCALL Obj5c_SetStringTruncatedAtCtrl(int32_t ecx, char *edx)
 {
-  AM_TRACE(0x44ae40);
   struct MapObject *self = (struct MapObject *)(uintptr_t)ecx;
   char *src = edx;
   uint32_t length = 0;
@@ -957,7 +920,6 @@ uint32_t AM_FASTCALL Obj5c_SetStringTruncatedAtCtrl(int32_t ecx, char *edx)
 uint32_t ObjUntyped::Game_FreeString(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44aed0);
     struct Game * const self_ = (struct Game *)arg_1;
     if (self_->string_5c.data != 0) {
         lib_free((void *)self_->string_5c.data);
@@ -970,7 +932,6 @@ uint32_t ObjUntyped::Game_FreeString(void)
 uint32_t ObjUntyped::CellCallback_GridAtLeast_44aef0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x44aef0);
     uint8_t *grid = (uint8_t *)(uintptr_t)g_cellMaxObjValueBytes;
     int32_t val = (int32_t)grid[arg_1];
     return (uint32_t)(val >= (int32_t)g_697550);
@@ -986,7 +947,6 @@ uint32_t AM_FASTCALL ObjHead_44af10(struct ObjHead *arg_1, uint32_t arg_2)
     int32_t lim_y;
     uint32_t src_cell;
 
-    AM_TRACE(0x44af10);
     width = (uint32_t)g_4e368c;
     dx = (int32_t)(int16_t)(arg_1->field_0x004 & 0xffffU) - (int32_t)((arg_2 % width) << 4);
     dy = (int32_t)(int16_t)(arg_1->field_0x004 >> 16) - (int32_t)((arg_2 / width) << 4);
@@ -1009,8 +969,6 @@ typedef AM_THISCALL int32_t (*fn_44af90_callback)(uint32_t);
 int32_t AM_FASTCALL PairIndexedOffsetList_CallUntilNonzero(uint32_t arg_1, uint32_t arg_2, void *callback_ptr)
 {
     fn_44af90_callback callback = (fn_44af90_callback)callback_ptr;
-
-    AM_TRACE(0x44af90);
 
     uint32_t low = arg_1;
     uint32_t high = arg_2;
@@ -1055,7 +1013,6 @@ int32_t AM_FASTCALL PairIndexedOffsetList_CallUntilNonzero(uint32_t arg_1, uint3
 int32_t ObjUntyped::Obj_FindOwningArmyObj4490d0_44b020(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x44b020);
     struct ObjHead *object = (struct ObjHead *)(arg_1);
     uint32_t kind = OBJID_KIND(object->field_0x000);
 
@@ -1082,7 +1039,6 @@ int32_t ObjUntyped::Obj_FindOwningArmyObj4490d0_44b020(void)
 /* 0x44b080 */
 uint32_t AM_FASTCALL Obj_SetPosNotifyCell_44b080(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x44b080);
     uint32_t edi = arg_2;
     uint32_t esi = arg_1;
     uint32_t result1 = ObjHead_SetPositionAndNotifyCellChange(arg_1, arg_2);
@@ -1096,7 +1052,6 @@ int32_t ObjHead::ObjHead_44b0a0(void)
 {
     struct ObjHead * arg_1 = this;
     int32_t v;
-    AM_TRACE(0x44b0a0);
     switch ((int32_t)OBJID_KIND(arg_1->field_0x000) - 1) {
     case 1:
         memcpy(&v, ((struct ArmyItem *)arg_1)->position_bytes, sizeof v);

@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/137_object.h"
 
 /* 0x46b5c0 */
 uint32_t ObjUntyped::Save_WriteFlaggedObjectRecords(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x46b5c0);
     int32_t count = g_4e30e8;
     if (count <= 0) {
         return 0;
@@ -46,7 +43,6 @@ uint32_t ObjUntyped::Save_WriteFlaggedObjectRecords(void)
 uint32_t ObjUntyped::Object_LoadAsf(void)
 {
     int32_t self_ = (int32_t)this;
-    AM_TRACE(0x46b6c0);
     struct CrtFile *file = (struct CrtFile *)(uintptr_t)(uint32_t)self_;
     struct AsfObjectRecord record;
     uint32_t record_size;
@@ -86,7 +82,6 @@ uint32_t AsfObjectRecord::ObjAsf_ApplyRecordToObject(void)
     struct AiKeyEntry *rec;
     uint32_t image_owner;
 
-    AM_TRACE(0x46b750);
     army = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     image_owner = (uint32_t)(uintptr_t)army;
     obj = (struct Trooper *)((struct ObjUntyped *)((int32_t)self->id))->ObjId_Lookup();

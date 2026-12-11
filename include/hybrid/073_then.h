@@ -1,9 +1,0 @@
-#if AM_HYBRID
-#undef Obj_CallObjE4SetFieldA0ThenStoreField0C_4396e0
-#undef Obj_RateLimitedTargetCheck_439700
-#undef Obj_CollectHitsAndVisitSurroundingCells_439800
-#undef Obj_ClearBit30OrCall439970After6000ms_4398d0
-#undef Obj_Call446390ThenPlaySound8b_439970
-#undef Obj_VisitSurroundingCells
-#undef Obj_ClearHit_439bb0
-#endif

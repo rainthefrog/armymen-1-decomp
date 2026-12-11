@@ -5,14 +5,12 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "dialog_glue_dlg.h"
-
-#include "hybrid/100_dlg_glue.h"
 
 /* 0x44f250 */
 uint32_t DlgGlue_44f250(void *self, int32_t a2, int32_t a3, uint32_t a4)

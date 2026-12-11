@@ -348,21 +348,6 @@ struct CatalogSlotTable {
     struct CatalogSlot *slots;
 };
 
-#ifndef __cplusplus
-struct CSpriteCatalog {
-    const struct CSpriteCatalogVtable *vtable;
-    int32_t entry_count;
-    struct CSpriteCatalogEntry *entries;
-    struct CatalogSlotTable *slot_table;
-    uint32_t flags;
-    struct CString name;
-    int32_t objects_size;
-    struct CObArray objects;
-    uint32_t field_0x030;
-    AM_METHODS(CSpriteCatalog)
-};
-#endif
-
 struct CPtrArrayVtable;
 struct CPtrArray {
     const struct CPtrArrayVtable *vtable;
@@ -401,34 +386,7 @@ struct CSpriteSequenceMemberVtable {
     void (ObjUntyped::*slot_2)(struct CArchive *);
 };
 
-#ifndef __cplusplus
-struct CSpriteSequence {
-    const struct CSpriteSequenceVtable *vtable;
-    struct CString field_0x004;
-    uint32_t slot_key;
-    uint32_t frame_index;
-    uint32_t frames_per_second;
-    uint32_t field_0x014;
-    int32_t entry_count;
-    int32_t entry_count_multiplier;
-    uint32_t version;
-    const struct CSpriteSequenceMemberVtable *member_vtable;
-    union {
-        int32_t field_0x028;
-        uint32_t *element_buffer;
-    };
-    int32_t element_count;
-    int32_t element_capacity;
-    int32_t growth;
-    struct CPtrArray pairs;
-    struct CPtrArray points;
-    struct CPtrArray field_0x060;
-    uint32_t field_0x074;
-    AM_METHODS(CSpriteSequence)
-};
-#else
 #include "sprite_catalog_class.h"
-#endif
 
 AM_STATIC_ASSERT(sizeof(struct CSpriteSequence) == 0x78, "CSpriteSequence runtime-class size");
 AM_FIELD_AT(struct CSpriteSequence, field_0x004, 0x04);
@@ -1943,9 +1901,6 @@ struct AudioEntry {
     };
     uint8_t unknown_0x00a[2];
     int32_t sound_handle;
-#if defined(__cplusplus) && defined(__GNUC__)
-#include "audio_entry_members.h"
-#endif
 };
 AM_FIELD_AT(struct AudioEntry, field_0x004, 0x4);
 AM_FIELD_AT(struct AudioEntry, field_0x008, 0x8);

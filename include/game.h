@@ -6,11 +6,7 @@
 
 struct PathLine {
     int32_t count;
-#if defined(_MSC_VER)
     uint32_t cells[0];
-#else
-    uint32_t cells[];
-#endif
 };
 AM_FIELD_AT(struct PathLine, cells, 4);
 
@@ -210,12 +206,10 @@ AM_STATIC_ASSERT(sizeof(struct GameStateHandlers) == 20, "state record size (lea
 
 #define LOAD_PROGRESS_TOTAL      0x4e20
 
-#if AM_HYBRID
-#define g_game               AM_AT(struct Game *, 0x4b3f70)
-#define g_game_state_handlers (&AM_AT(struct GameStateHandlers, 0x4b3f78))
-#define g_game_state_names   (&AM_AT(const char *, 0x4b40b8))
-#define g_sub_state_names    (&AM_AT(const char *, 0x4b4138))
-#endif
+#define g_game               (*(struct Game * *)am_addr_0x4b3f70)
+#define g_game_state_handlers (&(*(struct GameStateHandlers *)am_addr_0x4b3f78))
+#define g_game_state_names   (&(*(const char * *)am_addr_0x4b40b8))
+#define g_sub_state_names    (&(*(const char * *)am_addr_0x4b4138))
 
 struct Obj6a5050;
 
@@ -289,8 +283,6 @@ struct ObjHead;
 struct Weapon;
 
 struct MapObject;
-
-#define TileGrid_GetCellValuePlusMaxObjValueAtPoint ((int32_t (ObjUntyped::*)(void))0x435dc0)
 
 struct IndexLinkNode;
 
@@ -547,7 +539,6 @@ struct tagPOINTS;
 
 struct _iobuf;
 struct tWAVEFORMATEX;
-#undef CheckFmtChunk
 uint32_t AM_FASTCALL CheckFmtChunk(struct _iobuf *fp, uint32_t offset, struct tWAVEFORMATEX *out);
 
 struct CMainFrame;

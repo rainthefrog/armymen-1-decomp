@@ -3,19 +3,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/101_misc_451450.h"
 
 /* 0x451450 */
 uint32_t ObjUntyped::InitFont(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x451450);
     char loc_5c[32];
     struct {
         int32_t lfHeight;
@@ -139,7 +136,6 @@ uint32_t ObjUntyped::InitFont(void)
 /* 0x4515c0 */
 uint32_t GdiObjects_DeleteGlobals(void)
 {
-    AM_TRACE(0x4515c0);
     if (g_italicDialogFont != 0) {
         imp_DeleteObject((void *)g_italicDialogFont);
     }

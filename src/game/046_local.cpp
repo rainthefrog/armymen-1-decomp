@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/046_local.h"
 
 /* 0x426f20 */
 int32_t AM_STDCALL Obj4b4188_FindNonLocalPlayerSlot(int32_t arg_1)
 {
-    AM_TRACE(0x426f20);
     struct NetConnection *obj = g_obj_4b4188;
     int32_t limit = obj->slot_count;
     int32_t *ptr;
@@ -47,7 +44,6 @@ int32_t AM_STDCALL Obj4b4188_FindNonLocalPlayerSlot(int32_t arg_1)
 uint32_t NetConnection::Obj4b4188_GetArray218Entry_426f60(int32_t arg_2)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x426f60);
     if (arg_2 == -1)
         return (uint32_t)arg_2;
     return (uint32_t)(&arg_1->field_0x218)[arg_2];
@@ -57,7 +53,6 @@ uint32_t NetConnection::Obj4b4188_GetArray218Entry_426f60(int32_t arg_2)
 uint32_t ObjUntyped::fn_426f80(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x426f80);
     return ((struct NetConnection *)arg_1)->slot_count;
 }
 
@@ -65,7 +60,6 @@ uint32_t ObjUntyped::fn_426f80(void)
 uint32_t NetConnection::Obj4b4188_GetArray218Entry(int32_t arg_2)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x426f90);
     if (arg_2 == -1) {
         return 0xffffffff;
     }
@@ -76,7 +70,6 @@ uint32_t NetConnection::Obj4b4188_GetArray218Entry(int32_t arg_2)
 uint32_t NetConnection::Obj4b4188_FindIndexInArray218(int32_t arg_2)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x426fb0);
     int32_t edx;
     edx = arg_2;
     uint32_t eax;
@@ -112,7 +105,6 @@ uint32_t NetConnection::Obj4b4188_SetSlots_426fe0(uint32_t arg_2, int32_t arg_3)
     int32_t *slots;
     int32_t saved;
 
-    AM_TRACE(0x426fe0);
     if (arg_3 == -1)
         return (uint32_t)arg_3;
 
@@ -132,7 +124,6 @@ uint32_t NetConnection::Obj4b4188_SetSlots_426fe0(uint32_t arg_2, int32_t arg_3)
 /* 0x427050 */
 uint32_t AM_STDCALL Obj_FindNonLocalPlayerSlot_427050(uint32_t arg_1)
 {
-    AM_TRACE(0x427050);
     Obj4b4188_FindNonLocalPlayerSlot(arg_1);
     return 0;
 }
@@ -141,7 +132,6 @@ uint32_t AM_STDCALL Obj_FindNonLocalPlayerSlot_427050(uint32_t arg_1)
 uint32_t NetConnection::Obj_GetField240ByIndex_427060(int32_t arg_2)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x427060);
     if (arg_2 == -1) {
         return 0;
     }
@@ -152,7 +142,6 @@ uint32_t NetConnection::Obj_GetField240ByIndex_427060(int32_t arg_2)
 uint32_t ObjUntyped::Obj4b4188_LookupValueById(int32_t arg_2)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x427080);
     uint32_t eax;
     uint32_t esi;
     uint32_t edi;
@@ -195,7 +184,6 @@ pop_and_ret:
 /* 0x4270d0 */
 uint32_t AM_STDCALL Obj4b4188_FindNonLocalPlayerSlot_Forward_4270d0(uint32_t arg_1)
 {
-    AM_TRACE(0x4270d0);
     return Obj4b4188_FindNonLocalPlayerSlot(arg_1);
 }
 
@@ -203,7 +191,6 @@ uint32_t AM_STDCALL Obj4b4188_FindNonLocalPlayerSlot_Forward_4270d0(uint32_t arg
 uint32_t NetConnection::Obj4b4188_LookupByKey(int32_t arg_2)
 {
     struct NetConnection * arg_1 = this;
-    AM_TRACE(0x4270e0);
     struct NetConnection *edx_val = g_obj_4b4188;
     int32_t *esi_ptr;
     int32_t eax = 1;
@@ -233,7 +220,6 @@ uint32_t NetConnection::Obj4b4188_LookupByKey(int32_t arg_2)
 /* 0x427140 */
 uint32_t AM_STDCALL Obj4b4188_RemapIdPlayerBitsViaArray218(uint32_t arg_1)
 {
-    AM_TRACE(0x427140);
     uint32_t esi;
     esi = arg_1;
     int32_t ecx;
@@ -256,7 +242,6 @@ loc_42716e:
 /* 0x427180 */
 uint32_t AM_STDCALL Obj4b4188_RemapIdPlayerBitsViaGetValue(uint32_t arg_1)
 {
-    AM_TRACE(0x427180);
     uint32_t esi;
     esi = arg_1;
     int32_t ecx;
@@ -282,7 +267,6 @@ loc_4271ae:
 uint32_t ObjUntyped::ArmyColor_Name(uint32_t arg_2)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4271c0);
     uint32_t eax = ((struct NetConnection *)((struct NetConnection *)arg_1))->Obj4b4188_LookupByKey((int32_t)arg_2);
     return ((uint32_t *)a_4b4190)[eax];
 }
@@ -291,7 +275,6 @@ uint32_t ObjUntyped::ArmyColor_Name(uint32_t arg_2)
 uint32_t NetConnection::Obj4b4188_ResetTimers_4271e0(void)
 {
     struct NetConnection * conn = this;
-    AM_TRACE(0x4271e0);
     uint32_t tick = imp_GetTickCount();
 
     conn->field_0x2d0 = tick;
@@ -315,7 +298,5 @@ uint32_t NetConnection::Obj4b4188_ResetTimers_4271e0(void)
     conn->send_rate_sample_count = 0;
     conn->send_rate_over_2880_count = 0;
     conn->receive_rate_over_2880_count = 0;
-#ifdef _MSC_VER
     return tick;
-#endif
 }

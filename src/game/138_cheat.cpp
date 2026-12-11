@@ -4,25 +4,21 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/138_cheat.h"
 
 /* 0x46b840 */
 uint32_t Cheat_Succumb_46b840(void)
 {
-    AM_TRACE(0x46b840);
     return ((struct ObjUntyped *)(1))->Script_FireArmyWinsEvent_424870();
 }
 
 /* 0x46b850 */
 uint32_t Game_FireArmyWinsEventIfSubState1(void)
 {
-    AM_TRACE(0x46b850);
     if (((struct Game *)(g_game))->GameState_GetSubState() != 1) {
         return 0;
     }
@@ -32,7 +28,6 @@ uint32_t Game_FireArmyWinsEventIfSubState1(void)
 /* 0x46b870 */
 uint32_t FlipAllahMode_Cycle_46b870(void)
 {
-    AM_TRACE(0x46b870);
     uint8_t al = g_flipAllahMode;
     al++;
     if (al == 3) {
@@ -74,21 +69,18 @@ uint32_t FlipAllahMode_Cycle_46b870(void)
 /* 0x46b8d0 */
 uint32_t Counter4e3ab8_IncrementMod29_46b8d0(void)
 {
-    AM_TRACE(0x46b8d0);
     return Counter4e3ab8_IncrementMod29();
 }
 
 /* 0x46b8e0 */
 uint32_t Cheat_Aeroballistic_46b8e0(void)
 {
-    AM_TRACE(0x46b8e0);
     return Army0_SetBytes42dTo42fTo3_448f60();
 }
 
 /* 0x46b8f0 */
 uint32_t Cheat_Invulnerable_46b8f0(void)
 {
-    AM_TRACE(0x46b8f0);
     uint8_t cl = g_invulnerable;
     uint8_t al = (cl == 0);
     g_invulnerable = al;
@@ -98,7 +90,6 @@ uint32_t Cheat_Invulnerable_46b8f0(void)
 /* 0x46b910 */
 uint32_t Cheat_Paralysis_46b910(void)
 {
-    AM_TRACE(0x46b910);
     uint8_t cl = g_cheatParalysis;
     uint8_t al = (cl == 0);
     g_cheatParalysis = al;
@@ -108,7 +99,6 @@ uint32_t Cheat_Paralysis_46b910(void)
 /* 0x46b930 */
 uint32_t Flag4e3abc_Toggle(void)
 {
-    AM_TRACE(0x46b930);
     uint32_t val = g_4e3abc;
     uint32_t result = (val == 0);
     g_4e3abc = result;
@@ -118,7 +108,6 @@ uint32_t Flag4e3abc_Toggle(void)
 /* 0x46b950 */
 uint32_t Cheat_Pyromancer_46b950(void)
 {
-    AM_TRACE(0x46b950);
     uint32_t ecx = g_4e3abc;
     uint32_t eax = 0;
     if (ecx == 0) {
@@ -138,7 +127,6 @@ uint32_t Cheat_Telekinetic_46b970(void)
     int32_t cell;
     uint32_t result;
 
-    AM_TRACE(0x46b970);
     point.x = (uint16_t)g_4fe3e8_x;
     point.y = (uint16_t)g_4fe3ec_y;
     ((struct Point16 *)(&point))->Vec2s16_AddOffsetFrom4e2de8();
@@ -157,7 +145,6 @@ uint32_t Cheat_Telekinetic_46b970(void)
 /* 0x46b9e0 */
 uint32_t Obj4490d0_SetField0x280Shorts0xc0xeToFFFF_46b9e0(void)
 {
-    AM_TRACE(0x46b9e0);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     struct Obj4490d0 *ptr = (struct Obj4490d0 *)obj->weapon_slots[1];
     if (ptr != 0) {
@@ -170,7 +157,6 @@ uint32_t Obj4490d0_SetField0x280Shorts0xc0xeToFFFF_46b9e0(void)
 /* 0x46ba10 */
 uint32_t Cheat_Kahuna_46ba10(void)
 {
-    AM_TRACE(0x46ba10);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     uint8_t al = g_4e2e30;
     uint8_t dl = g_invulnerable;

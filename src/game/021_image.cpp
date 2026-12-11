@@ -5,18 +5,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/021_image.h"
 
 /* 0x412610 */
 uint32_t AM_FASTCALL File_LoadText(uint32_t arg_1, char *arg_2)
 {
-    AM_TRACE(0x412610);
 
     char local_buf[0x2c];
     uint32_t file_handle;
@@ -88,8 +85,6 @@ int32_t AM_FASTCALL NamedBitmapTable4e3b38_FindOrLoad(const char *name, struct D
     struct NamedBitmapRecord *entry;
     int32_t loaded;
 
-    AM_TRACE(0x4126e0);
-
     for (i = 0; i < 256; i++) {
         entry = &g_4e3b38_recs[i];
         if (strcmp(name, entry->name) == 0) {
@@ -134,7 +129,6 @@ int32_t AM_FASTCALL NamedBitmapTable4e3b38_FindOrLoad(const char *name, struct D
 /* 0x412840 */
 int32_t AM_FASTCALL Image_Load(struct Image *img, const char *name, uint32_t flags)
 {
-    AM_TRACE(0x412840);
 
     struct DibImage out_img;
     struct DibImage *bmp = &out_img;
@@ -170,30 +164,18 @@ int32_t AM_FASTCALL Image_Load(struct Image *img, const char *name, uint32_t fla
         int16_t v;
         v = img->field_0x028;
         if (v > 0x2a8) img->field_0x028 = 0; else {
-#ifdef __GNUC__
-            __asm__ volatile("" : "+r"(v));
-#endif
             if (v < -0x2a8) img->field_0x028 = 0;
         }
         v = img->field_0x02a;
         if (v > 0x2a8) img->field_0x02a = 0; else {
-#ifdef __GNUC__
-            __asm__ volatile("" : "+r"(v));
-#endif
             if (v < -0x2a8) img->field_0x02a = 0;
         }
         v = (int16_t)img->field_0x02c_words[0];
         if (v > 0x2a8) img->field_0x02c_words[0] = 0; else {
-#ifdef __GNUC__
-            __asm__ volatile("" : "+r"(v));
-#endif
             if (v < -0x2a8) img->field_0x02c_words[0] = 0;
         }
         v = (int16_t)img->field_0x02c_words[1];
         if (v > 0x2a8) img->field_0x02c_words[1] = 0; else {
-#ifdef __GNUC__
-            __asm__ volatile("" : "+r"(v));
-#endif
             if (v < -0x2a8) img->field_0x02c_words[1] = 0;
         }
     }
@@ -232,7 +214,6 @@ int32_t AM_FASTCALL Sprite_LoadAssets(struct Image *obj, const char *name, uint3
     HANDLE h;
     int i;
 
-    AM_TRACE(0x412a00);
     for (i = 0; i < 0x12; i++) {
         ((uint32_t *)obj)[i] = 0;
     }
@@ -366,7 +347,6 @@ int32_t AM_FASTCALL Sprite_LoadAssets(struct Image *obj, const char *name, uint3
 /* 0x412e30 */
 int32_t AM_FASTCALL Image_InitFromBitmap_412e30(struct Image *self, uint32_t dib, uint32_t src, struct DibImage *rec, uint32_t table)
 {
-    AM_TRACE(0x412e30);
     int32_t result;
     uint16_t flags;
 
@@ -420,7 +400,6 @@ int32_t AM_FASTCALL Image_InitFromBitmap_412e30(struct Image *self, uint32_t dib
 /* 0x412f70 */
 uint32_t AM_FASTCALL Obj_Blit_412f70(struct Image *obj, int32_t a2, int32_t a3)
 {
-    AM_TRACE(0x412f70);
     uint32_t result = 0;
     DDSURFACEDESC desc;
     uint16_t flags;
@@ -468,7 +447,6 @@ uint32_t AM_FASTCALL Obj_Blit_412f70(struct Image *obj, int32_t a2, int32_t a3)
 /* 0x413050 */
 void AM_FASTCALL Obj413050_BltToPrimary(struct Image *obj, int32_t x, int32_t y)
 {
-    AM_TRACE(0x413050);
     if (obj == NULL || obj->source_surface == NULL)
         return;
     uint16_t flags = obj->flags;
@@ -491,7 +469,6 @@ void AM_FASTCALL Obj413050_Draw(struct Image *obj, int32_t x, int32_t y)
     RECT clip;
     uint16_t flags;
 
-    AM_TRACE(0x4130e0);
     if (obj == NULL) {
         return;
     }
@@ -596,8 +573,6 @@ uint32_t AM_FASTCALL Image_BltToPrimaryClipped_413610(struct Image *obj, int32_t
     RECT destination;
     uint32_t flags;
 
-    AM_TRACE(0x413610);
-
     if (obj->source_surface == NULL) {
         return 0;
     }
@@ -649,7 +624,6 @@ void Image::Image_Release(void)
     struct Image * img = this;
     struct NamedBitmapRecord *shared;
 
-    AM_TRACE(0x413700);
     shared = img->shared_record;
     if (shared == NULL) {
         release_413700(img);
@@ -664,7 +638,6 @@ void Image::Image_Release(void)
 /* 0x4137d0 */
 uint32_t AM_FASTCALL Image_GetBounds(const struct Image *obj, struct Box16 *out)
 {
-    AM_TRACE(0x4137d0);
     out->x = (int16_t)obj->source_rect.left;
     out->y = (int16_t)obj->source_rect.top;
     out->width = (int16_t)((uint16_t)obj->source_rect.right - (uint16_t)obj->source_rect.left);

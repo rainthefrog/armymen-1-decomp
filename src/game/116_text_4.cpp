@@ -6,19 +6,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/116_text_4.h"
 
 /* 0x45fe20 */
 uint32_t ObjUntyped::Obj6a5050_HandleKeyChar(void)
 {
     char key = (char)this;
-    AM_TRACE(0x45fe20);
     struct Obj6a5050 *obj = g_6a5050;
     if (obj == NULL)
         return 0;
@@ -92,7 +89,6 @@ uint32_t ObjUntyped::Obj6a5050_HandleKeyChar(void)
 uint32_t ObjUntyped::Obj6a5050_RestoreDefaultName(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x460140);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)(uintptr_t)arg_1;
 
     if (obj->field_0x328 == 0) {
@@ -144,7 +140,6 @@ uint32_t ObjUntyped::Obj6a5050_RestoreDefaultName(void)
 uint32_t ObjUntyped::Obj6a5050_BeginNameEntry(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x460200);
     struct Obj6a5050 *self = (struct Obj6a5050 *)arg_1;
     uint32_t v_eax = self->field_0x328;
     if (v_eax != 0) {
@@ -157,16 +152,12 @@ uint32_t ObjUntyped::Obj6a5050_BeginNameEntry(void)
     }
     self->text_width = 0xc8;
     self->field_0x328 = 1;
-#ifdef _MSC_VER
     union {
         uint32_t (ObjUntyped::*method)(void);
         uint32_t address;
     } callback;
     callback.method = &ObjUntyped::Obj6a5050_HandleKeyChar;
     ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(callback.address);
-#else
-    ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0((uint32_t)am_fnaddr_of(&ObjUntyped::Obj6a5050_HandleKeyChar));
-#endif
     g_6a5050 = self;
     self->needs_redraw = 1;
     return 0;
@@ -176,7 +167,6 @@ uint32_t ObjUntyped::Obj6a5050_BeginNameEntry(void)
 uint32_t ObjUntyped::g_6a5050_Set_460260(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x460260);
     g_6a5050 = (struct Obj6a5050 *)(arg_1);
     return 0;
 }
@@ -184,7 +174,6 @@ uint32_t ObjUntyped::g_6a5050_Set_460260(void)
 /* 0x460270 */
 uint32_t G6a5050_Get_460270(void)
 {
-    AM_TRACE(0x460270);
     return (unsigned int)(g_6a5050);
 }
 
@@ -192,7 +181,6 @@ uint32_t G6a5050_Get_460270(void)
 uint32_t ObjUntyped::Obj6a5050_HandleTextEditKey(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x460280);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)G6a5050_Get_460270();
     uint8_t bl = (uint8_t)arg_1;
 
@@ -260,7 +248,6 @@ uint32_t ObjUntyped::Obj6a5050_HandleTextEditKey(void)
 uint32_t ObjUntyped::Obj6a5050_EndTextEntry(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4603a0);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)arg_1;
     if (obj->field_0x328 != 0) {
         obj->field_0x328 = 0;
@@ -291,7 +278,6 @@ uint32_t ObjUntyped::Obj6a5050_EndTextEntry(void)
 uint32_t ObjUntyped::Obj6a5050_BeginNameEntryAppendCursor(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x460400);
     struct Obj6a5050 *self = (struct Obj6a5050 *)(uintptr_t)arg_1;
     uint32_t active = self->field_0x328;
     if (active != 0) {
@@ -314,22 +300,17 @@ uint32_t ObjUntyped::Obj6a5050_BeginNameEntryAppendCursor(void)
     int32_t width = Gfx_TextWidth(label, self->field_0x00c);
     self->field_0x328 = 1;
     self->text_width = (int32_t)(0x20du - (uint32_t)width);
-#ifdef _MSC_VER
     union {
         uint32_t (ObjUntyped::*method)(void);
         uint32_t address;
     } callback;
     callback.method = &ObjUntyped::Obj6a5050_HandleTextEditKey;
     return ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0(callback.address);
-#else
-    return ((struct CMainFrame *)(g_main_wnd))->CMainFrame_4089c0((uint32_t)(uintptr_t)am_fnaddr_of(&ObjUntyped::Obj6a5050_HandleTextEditKey));
-#endif
 }
 
 /* 0x4604d0 */
 uint32_t AM_FASTCALL TextEdit_AppendLineToMsgRingAndSendPacket(int32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x4604d0);
     uint32_t eax, ebx, ecx, edx, esi, edi, ebp;
     char local_buf[135];
 
@@ -471,7 +452,6 @@ uint32_t AM_FASTCALL TextEdit_AppendLineToMsgRingAndSendPacket(int32_t arg_1, in
 uint32_t ObjUntyped::Input_AssignKeyCode_4605b0(void)
 {
     uint32_t key_code = (uint32_t)this;
-    AM_TRACE(0x4605b0);
     uint8_t key = (uint8_t)key_code;
     struct ControlBindingRow *gameplay = (struct ControlBindingRow *)a_4d0380;
     struct ControlBindingRow *sarge = (struct ControlBindingRow *)a_4d0710;
@@ -556,7 +536,6 @@ uint32_t ObjUntyped::Input_AssignKeyCode_4605b0(void)
 uint32_t ObjUntyped::AssignKey_4607e0(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4607e0);
     struct Obj6a5050 *obj = (struct Obj6a5050 *)G6a5050_Get_460270();
     if (obj == 0) {
         return 0;
@@ -615,7 +594,6 @@ uint32_t ObjUntyped::AssignKey_4607e0(void)
 uint32_t ObjUntyped::Obj6a5050_Clear_4608f0(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x4608f0);
     int32_t *esi = (int32_t *)arg_1;
     int32_t field_0x328 = esi[0x328 / 4];
     if (field_0x328 != 0) {
@@ -635,7 +613,6 @@ uint32_t ObjUntyped::Obj6a5050_Clear_4608f0(void)
 uint32_t ObjUntyped::Obj6a5050_EnterMode2IfIdle(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x460940);
     struct NetConnection *obj = (struct NetConnection *)arg_1;
     if (obj->field_0x328 == 0) {
         obj->field_0x328 = 2;
@@ -649,7 +626,6 @@ uint32_t ObjUntyped::Obj6a5050_EnterMode2IfIdle(void)
 uint32_t ObjUntyped::Obj6a5050_EnterMode3IfIdle(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x460970);
     struct NetConnection *self = (struct NetConnection *)arg_1;
     if (self->field_0x328 == 0) {
         self->field_0x328 = 3;
@@ -663,7 +639,6 @@ uint32_t ObjUntyped::Obj6a5050_EnterMode3IfIdle(void)
 uint32_t ObjUntyped::Input_KeyName(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x4609a0);
     uint8_t cl = (uint8_t)arg_1;
     const char *result = *(const char **)(a_4cf940 + cl * 4);
     if (result == 0) {
@@ -681,7 +656,6 @@ uint32_t ObjUntyped::Input_KeyName(void)
 uint32_t ObjUntyped::fn_4609e0(void)
 {
     int16_t arg_1 = (int16_t)this;
-    AM_TRACE(0x4609e0);
 
     int32_t index = (int32_t)arg_1;
     uint32_t result = (uint32_t)index & 0xffffff00U;

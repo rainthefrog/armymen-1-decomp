@@ -4,19 +4,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
 #include "platform_palette.h"
 
-#include "hybrid/005_palette.h"
-
 /* 0x403850 */
 uint32_t Pal_ResetSystemPaletteUse(void)
 {
-    AM_TRACE(0x403850);
     HDC hdc;
     hdc = imp_GetDC((HWND)0);
     imp_SetSystemPaletteUse(hdc, 2);
@@ -50,8 +47,6 @@ void * ObjUntyped::CreateSystemPalette(void)
     HDC hdc;
     HPALETTE hOldPal;
     unsigned int index;
-
-    AM_TRACE(0x403880);
 
     Pal_ResetSystemPaletteUse();
 
@@ -95,7 +90,6 @@ void * ObjUntyped::CreateSystemPalette(void)
 /* 0x403970 */
 uint32_t AM_FASTCALL Bitmap_LoadData(char *arg_1, struct BitmapInfo256 *arg_2)
 {
-    AM_TRACE(0x403970);
     uint32_t hResInfo;
     uint32_t hResData;
     uint32_t pResource;
@@ -144,7 +138,6 @@ uint32_t AM_FASTCALL Bitmap_LoadData(char *arg_1, struct BitmapInfo256 *arg_2)
 /* 0x403a80 */
 uint32_t DDraw_SetPrimaryPalette(void)
 {
-    AM_TRACE(0x403a80);
 
     if (g_primaryPalette != 0 && g_primarySurface != NULL) {
         if (IDirectDrawSurface_SetPalette(
@@ -167,7 +160,6 @@ uint32_t DDraw_SetPrimaryPalette(void)
 uint32_t GdiObjectPair::Palette_SetCurrent(void)
 {
     struct GdiObjectPair * pair = this;
-    AM_TRACE(0x403ae0);
 
     g_gdiPalette = (uint32_t)pair->hpalette;
     g_primaryPalette = (uint32_t)pair->ddpalette;
@@ -180,8 +172,6 @@ void GdiObjectPair::GdiObjectPair_Release(void)
     struct GdiObjectPair * pair = this;
     IDirectDrawPalette *ddpalette;
     HPALETTE hpalette;
-
-    AM_TRACE(0x403b00);
 
     ddpalette = pair->ddpalette;
     if (ddpalette != NULL) {
@@ -222,7 +212,6 @@ uint32_t AM_FASTCALL InitSystemPalette(char *name, struct GdiObjectPair *out)
     HDC dc;
     int i, k;
 
-    AM_TRACE(0x403b30);
     if (((struct ObjUntyped *)((int32_t)(uintptr_t)g_main_wnd))->CMainFrame_407eb0() != 8)
         return 1;
     DDraw_ClearBuffers();
@@ -273,7 +262,6 @@ uint32_t AM_FASTCALL InitSystemPalette(char *name, struct GdiObjectPair *out)
 uint32_t ObjUntyped::Palette_LoadFinal(void)
 {
     uint32_t arg_1 = (uint32_t)this;
-    AM_TRACE(0x403eb0);
 
     char name[64];
 
@@ -285,7 +273,6 @@ uint32_t ObjUntyped::Palette_LoadFinal(void)
 /* 0x403ef0 */
 uint32_t Palette_LoadFinalUnlessMainFrameFlagSet(void)
 {
-    AM_TRACE(0x403ef0);
     uint32_t eax = g_4d80fc;
     int32_t edx = g_main_wnd->vtable;
     if (edx == 0) {
@@ -297,7 +284,6 @@ uint32_t Palette_LoadFinalUnlessMainFrameFlagSet(void)
 /* 0x403f10 */
 uint32_t AM_FASTCALL Table696f00_ScatterReadFile256(uint32_t arg_1, int32_t arg_2)
 {
-    AM_TRACE(0x403f10);
     uint32_t file_handle;
     uint32_t bytes_read;
     uint8_t buffer[0x100];

@@ -1,4 +1,0 @@
-#if AM_HYBRID
-#undef Obj_SetG2cAndRestoreFlag1EntriesVolume_464bd0
-#undef Obj_ClearG2cAndMuteFlag1Entries_464c20
-#endif

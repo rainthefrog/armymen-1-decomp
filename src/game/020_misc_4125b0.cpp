@@ -4,25 +4,21 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/020_misc_4125b0.h"
 
 /* 0x4125b0 */
 uint32_t fn_4125b0(void)
 {
-    AM_TRACE(0x4125b0);
     return 0;
 }
 
 /* 0x4125c0 */
 uint32_t Rec4e3b38_ClearAll(void)
 {
-    AM_TRACE(0x4125c0);
     memset(g_4e3b38_recs, 0, 0x6400);
     return 0;
 }
@@ -30,7 +26,6 @@ uint32_t Rec4e3b38_ClearAll(void)
 /* 0x4125e0 */
 uint32_t fn_4125e0(void)
 {
-    AM_TRACE(0x4125e0);
     return 0;
 }
 
@@ -38,7 +33,6 @@ uint32_t fn_4125e0(void)
 void ObjE4::Obj_SetHalfExtentsFromSize(void)
 {
     struct ObjE4 * self_ = this;
-    AM_TRACE(0x4125f0);
 
     if (self_ != NULL) {
         int32_t val_20 = self_->field_0x020;

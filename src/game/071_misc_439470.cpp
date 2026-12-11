@@ -1,21 +1,18 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "imports.h"
 #include "input.h"
 
-#include "hybrid/071_misc_439470.h"
-
 /* 0x439470 */
 uint32_t ObjUntyped::Obj691960_ClearEntriesForArmy(void)
 {
     int32_t arg_1 = (int32_t)this;
-    AM_TRACE(0x439470);
     struct MapView *collection = g_obj_691960;
     if (collection == NULL)
         return 0;
@@ -41,7 +38,6 @@ uint32_t ObjUntyped::Obj691960_ClearEntriesForArmy(void)
 uint32_t ObjUntyped::Obj691960_AddEntryIfAbsent(void)
 {
     void * arg_1 = (void *)this;
-    AM_TRACE(0x4394e0);
     struct ObjHead *object = (struct ObjHead *)arg_1;
     int32_t kind = ((int32_t)object->field_0x000 >> 22) & 0xf;
     if (kind == 6 || kind == 2 || kind == 3)
@@ -72,7 +68,6 @@ uint32_t ObjUntyped::Obj691960_AddEntryIfAbsent(void)
 /* 0x439570 */
 uint32_t BlitAndTextSound_439570(void)
 {
-    AM_TRACE(0x439570);
     if (g_505d00 != 0) {
         Obj_Blit_412f70((struct Image *)(a_505c70), 0xa0, 0);
         if (g_505d04 != 0 && g_game->net_role == 0) {

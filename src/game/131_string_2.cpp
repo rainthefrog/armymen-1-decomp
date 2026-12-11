@@ -1,21 +1,18 @@
 #include <windows.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "imports.h"
 #include "input.h"
 
-#include "hybrid/131_string_2.h"
-
 /* 0x468560 */
 uint32_t ObjUntyped::Lobby_ParseRuleFile(void)
 {
     char * path = (char *)this;
-    AM_TRACE(0x468560);
     uint32_t result;
     result = 1;
     char name[0x20];
@@ -90,28 +87,24 @@ done:
 /* 0x468760 */
 uint32_t fn_468760(void)
 {
-    AM_TRACE(0x468760);
     return 0;
 }
 
 /* 0x468770 */
 uint32_t fn_468770(void)
 {
-    AM_TRACE(0x468770);
     return 0;
 }
 
 /* 0x468780 */
 uint32_t fn_468780(void)
 {
-    AM_TRACE(0x468780);
     return 0;
 }
 
 /* 0x468790 */
 uint32_t AM_FASTCALL String_CopyTruncateAtFirstDot(char *dest, char *src)
 {
-    AM_TRACE(0x468790);
     size_t length = 0;
     while (src[length] != '\0')
         length++;
@@ -126,7 +119,6 @@ uint32_t AM_FASTCALL String_CopyTruncateAtFirstDot(char *dest, char *src)
 uint32_t ObjUntyped::String_StripTrailingNewline(void)
 {
     char * arg_1 = (char *)this;
-    AM_TRACE(0x4687d0);
     char *edi = arg_1;
     uint32_t ecx = 0xffffffff;
     uint8_t al;

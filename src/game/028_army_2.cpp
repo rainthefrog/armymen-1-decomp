@@ -5,19 +5,16 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/028_army_2.h"
 
 /* 0x418420 */
 uint32_t ObjE4::ObjE4_ClearAndAppendRecord_418420(void)
 {
     struct ObjE4 * obj = this;
-    AM_TRACE(0x418420);
     struct Vehicle *param = (struct Vehicle *)obj->field_0x00c;
     ((struct Vehicle *)(param))->Obj_RunAndClearIfField148Eq2();
     ((struct ObjE4 *)(obj))->ObjE4_ClearCC_D0_414860();
@@ -30,7 +27,6 @@ uint32_t ObjE4::ObjE4_ClearAndAppendRecord_418420(void)
 /* 0x418460 */
 int32_t AM_FASTCALL Obj416430_Damage_418460(void *arg_1, int32_t arg_2, int32_t arg_3, uint32_t arg_4, int32_t arg_5)
 {
-    AM_TRACE(0x418460);
     struct Vehicle *obj = (struct Vehicle *)arg_1;
     int32_t amount = arg_2;
     int32_t army = (int32_t)((obj->packed_type_flags >> 26) & 7) - 1;
@@ -82,7 +78,6 @@ int32_t AM_FASTCALL Obj416430_Damage_418460(void *arg_1, int32_t arg_2, int32_t 
 uint32_t Vehicle::Obj416430_EnterState2AndClearArmyLinks_4185f0(void)
 {
     struct Vehicle * self = this;
-    AM_TRACE(0x4185f0);
     int32_t army_plus_one = OBJID_ARMY_PLUS1(self->packed_type_flags);
     struct ObjE4 *sprites = self->sprite;
     self->field_0x068 = 2;
@@ -140,7 +135,6 @@ uint32_t Vehicle::Obj416430_EnterState2AndClearArmyLinks_4185f0(void)
 /* 0x4187b0 */
 uint32_t AM_FASTCALL Obj_ControlLoopedAudioHandle(int32_t object, int32_t command)
 {
-    AM_TRACE(0x4187b0);
     struct Vehicle *obj = (struct Vehicle *)(uintptr_t)object;
 
     uint32_t type_flags = ((const volatile struct Vehicle *)obj)->packed_type_flags;
@@ -195,7 +189,6 @@ uint32_t AM_FASTCALL Obj_ControlLoopedAudioHandle(int32_t object, int32_t comman
 struct ArmyItem * ObjUntyped::Army_GetItemById(void)
 {
     uint32_t id = (uint32_t)this;
-    AM_TRACE(0x4188c0);
     int army = (int)OBJID_ARMY_PLUS1(id) - 1;
     if (g_armies[army].active != 0) {
         struct ArmyItem *item = Army_Get(army)->items[(id & 0xffff) - 1];
@@ -208,7 +201,6 @@ struct ArmyItem * ObjUntyped::Army_GetItemById(void)
 /* 0x418910 */
 void Sarge_EnterOrExitVehicle_418910(void)
 {
-    AM_TRACE(0x418910);
 
     struct Obj4490d0 *sarge = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (g_4b8a88 != 0) {
@@ -254,7 +246,6 @@ void Sarge_EnterOrExitVehicle_418910(void)
 /* 0x418a20 */
 int32_t AM_FASTCALL Army_CollectItemsMatchingIdField(uint32_t arg_1, int32_t arg_2, void *arg_3)
 {
-    AM_TRACE(0x418a20);
     struct Army *army = Army_Get(arg_1);
     int8_t count = (int8_t)army->deploy_count;
     int32_t result = 0;
@@ -280,7 +271,6 @@ int32_t AM_FASTCALL Army_CollectItemsMatchingIdField(uint32_t arg_1, int32_t arg
 /* 0x418a80 */
 uint32_t AM_FASTCALL Obj_IsDxAtMostKindValuePlusCellNibble_418a80(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x418a80);
     int32_t value = ((struct ObjHead *)((struct ObjHead *)(uintptr_t)arg_1))->Obj_GetKindValuePlusCellNibble_449f20();
     return ((int32_t)(int16_t)arg_2 <= value) ? 1u : 0u;
 }
@@ -288,7 +278,6 @@ uint32_t AM_FASTCALL Obj_IsDxAtMostKindValuePlusCellNibble_418a80(uint32_t arg_1
 /* 0x418aa0 */
 uint32_t ReleaseLoopedAudio_418aa0(void)
 {
-    AM_TRACE(0x418aa0);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->vehicle != NULL) {
         return Obj_ControlLoopedAudioHandle((int32_t)(uintptr_t)obj->vehicle, 6);
@@ -299,7 +288,6 @@ uint32_t ReleaseLoopedAudio_418aa0(void)
 /* 0x418ac0 */
 uint32_t Obj4490d0_ControlLoopedAudioIfField2D0_418ac0(void)
 {
-    AM_TRACE(0x418ac0);
     struct Obj4490d0 *obj = ((struct ObjUntyped *)(0))->Army_GetObj4490d0();
     if (obj->vehicle != NULL) {
         return Obj_ControlLoopedAudioHandle((int32_t)(uintptr_t)obj->vehicle, 4);
@@ -310,7 +298,6 @@ uint32_t Obj4490d0_ControlLoopedAudioIfField2D0_418ac0(void)
 /* 0x418ae0 */
 void Block4f7808_ZeroFill(void)
 {
-    AM_TRACE(0x418ae0);
     g_4fdfa8 = 0;
     g_4fdfac = 0;
     memset(g_4f7808_block, 0, 0x19e8 * 4);
@@ -319,7 +306,6 @@ void Block4f7808_ZeroFill(void)
 /* 0x418b00 */
 uint32_t Armies_FreeAllWithBufs_418b00(void)
 {
-    AM_TRACE(0x418b00);
     Bufs6968ac_6968b0_FreeAll();
     return Armies_FreeAndClearAll();
 }

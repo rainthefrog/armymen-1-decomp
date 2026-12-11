@@ -1,5 +1,4 @@
 #pragma once
-#ifdef __cplusplus
 #include "am.h"
 #include <stdint.h>
 
@@ -70,4 +69,3 @@ struct CSpriteSequence : public CObjectBase {
 };
 
 }
-#endif

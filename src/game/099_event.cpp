@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/099_event.h"
 
 /* 0x44ea80 */
 int32_t Counter4be610_Next(void)
 {
-    AM_TRACE(0x44ea80);
     int32_t result = g_4be610;
     g_4be610 = result + 1;
     return result;
@@ -25,7 +22,6 @@ int32_t Counter4be610_Next(void)
 uint32_t ObjUntyped::TimedEventList699268_InsertSorted(void)
 {
     int32_t slot_idx = (int32_t)this;
-    AM_TRACE(0x44ea90);
     uint32_t cur = g_699a38;
     uint32_t *prev_link = &g_699a38;
 
@@ -49,7 +45,6 @@ uint32_t ObjUntyped::TimedEventList699268_InsertSorted(void)
 /* 0x44eae0 */
 int32_t AM_FASTCALL TimedEventList699268_Schedule(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5)
 {
-    AM_TRACE(0x44eae0);
     uint32_t slot = g_699a88;
     if (slot == 0xffffffffu)
         return -100;
@@ -92,14 +87,12 @@ int32_t AM_FASTCALL TimedEventList699268_Schedule(int32_t arg1, int32_t arg2, in
 /* 0x44ebb0 */
 uint32_t g_699a3c_Get(void)
 {
-    AM_TRACE(0x44ebb0);
     return g_timedEventTick;
 }
 
 /* 0x44ebc0 */
 void TimedEventList699268_Update(void)
 {
-    AM_TRACE(0x44ebc0);
     if (((struct Game *)(g_game))->Game_GetFlags() != 0)
         return;
     if (((struct Game *)(g_game))->GameState_GetSubState() != 1)
@@ -132,7 +125,6 @@ void TimedEventList699268_Update(void)
 /* 0x44ecf0 */
 uint32_t Clear_g_699a3c_g_699a8c_44ecf0(void)
 {
-    AM_TRACE(0x44ecf0);
     g_timedEventTick = 0;
     g_699a8c = 0;
     return 0;
@@ -141,14 +133,12 @@ uint32_t Clear_g_699a3c_g_699a8c_44ecf0(void)
 /* 0x44ed00 */
 uint32_t Nop_44ed00(void)
 {
-    AM_TRACE(0x44ed00);
     return 0;
 }
 
 /* 0x44ed10 */
 uint32_t Table699278_InitSequentialIds(void)
 {
-    AM_TRACE(0x44ed10);
     int *p = (int *)a_699278;
     int i = 0;
     while (1) {
@@ -167,7 +157,6 @@ uint32_t Table699278_InitSequentialIds(void)
 /* 0x44ed40 */
 uint32_t AM_FASTCALL Net_SendMsgType0x1b(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
 {
-    AM_TRACE(0x44ed40);
 
     uint32_t v_ret;
     struct Msg425330 msg;
@@ -193,7 +182,6 @@ uint32_t AM_FASTCALL Net_SendMsgType0x1b(uint32_t arg_1, uint32_t arg_2, uint32_
 /* 0x44eda0 */
 uint32_t fn_44eda0(void)
 {
-    AM_TRACE(0x44eda0);
 
     if (g_699a94 != 0) {
         struct EventIdNode **pi_v3 = g_699a40_events;
@@ -225,7 +213,6 @@ void AM_FASTCALL Event_Bucket_AddEntry_44ede0(int32_t arg_1, int32_t arg_2, uint
     struct Node44ede0Bucket *bucket;
     struct EventBucketNode *entry;
 
-    AM_TRACE(0x44ede0);
     if (arg_2 == -2) {
         return;
     }
@@ -250,7 +237,6 @@ void AM_FASTCALL Event_Bucket_AddEntry_44ede0(int32_t arg_1, int32_t arg_2, uint
 /* 0x44ee70 */
 void AM_FASTCALL Event_InvokeRegisteredCallbacks(int32_t category, int32_t id, uint32_t arg3, uint32_t arg4, int32_t skip)
 {
-    AM_TRACE(0x44ee70);
     char description[256];
 
     if (g_699a94 == 0) {
@@ -274,7 +260,6 @@ void AM_FASTCALL Event_InvokeRegisteredCallbacks(int32_t category, int32_t id, u
 uint32_t NetConnection::Event_InvokeCallbacksForRecord(void)
 {
     struct NetConnection * self_ = this;
-    AM_TRACE(0x44ef30);
     char description[256];
     uint32_t remapped;
 
@@ -291,7 +276,6 @@ uint32_t NetConnection::Event_InvokeCallbacksForRecord(void)
 /* 0x44ef80 */
 uint32_t AM_STDCALL List699a90_RemoveNodeAndFree(uint32_t arg_1, struct EventListNode *node)
 {
-    AM_TRACE(0x44ef80);
     struct EventListNode *prev;
 
     Event_InvokeRegisteredCallbacks(node->field_0x000, node->event_id, node->object_id, node->field_0x00c, 0);
@@ -319,7 +303,6 @@ uint32_t AM_STDCALL List699a90_RemoveNodeAndFree(uint32_t arg_1, struct EventLis
 /* 0x44efe0 */
 uint32_t AM_FASTCALL Event_AddToList_44efe0(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x44efe0);
     uint8_t desc[256];
     struct EventListNode *node;
     int32_t handle;
@@ -350,7 +333,6 @@ uint32_t AM_FASTCALL Event_AddToList_44efe0(uint32_t arg_1, uint32_t arg_2, uint
 /* 0x44f080 */
 uint32_t AM_FASTCALL Event_DispatchOrQueue(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, int32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x44f080);
     uint8_t al;
     int32_t esi;
     struct Game *eax;
@@ -382,7 +364,6 @@ L_ret:
 /* 0x44f0e0 */
 uint32_t AM_STDCALL TimedEventList699268_ScheduleWithCounter4be614(uint32_t arg_1, uint32_t arg_2)
 {
-    AM_TRACE(0x44f0e0);
     uint32_t counter = g_4be614;
     int32_t result = TimedEventList699268_Schedule(3, 0, 3, (int32_t)counter, (int32_t)counter);
     g_4be614 = counter + 1;
@@ -392,7 +373,6 @@ uint32_t AM_STDCALL TimedEventList699268_ScheduleWithCounter4be614(uint32_t arg_
 /* 0x44f100 */
 uint32_t Block699a40_Clear(void)
 {
-    AM_TRACE(0x44f100);
     {
         int i;
         for (i = 0x12; i != 0; --i) {
@@ -406,7 +386,6 @@ uint32_t Block699a40_Clear(void)
 /* 0x44f120 */
 uint32_t RegisterParticipants_AddEntries_44f120(void)
 {
-    AM_TRACE(0x44f120);
     if (g_game->net_role < 0 || (g_699a94 = 2, 1 < g_game->net_role)) {
         g_699a94 = 1;
     }
@@ -425,7 +404,6 @@ uint32_t Lists699a40_FreeAll(void)
     struct EventHandlerNode *handler;
     struct EventHandlerNode *handler_next;
 
-    AM_TRACE(0x44f150);
     g_699a94 = 0;
     node = (struct EventListNode *)(uintptr_t)g_eventListHead;
     while (node != NULL) {
@@ -459,7 +437,6 @@ uint32_t Lists699a40_FreeAll(void)
 /* 0x44f1e0 */
 uint32_t Obj699ad0_ResetGlobalsInitFont(void)
 {
-    AM_TRACE(0x44f1e0);
     g_699ad0 = 0;
     g_treeViewWnd = 0;
     g_listBox = 0;
@@ -479,6 +456,5 @@ uint32_t Obj699ad0_ResetGlobalsInitFont(void)
 /* 0x44f240 */
 uint32_t DeleteGdiObjectsIfNonNull_44f240(void)
 {
-    AM_TRACE(0x44f240);
     return GdiObjects_DeleteGlobals();
 }

@@ -1,6 +1,0 @@
-#if AM_HYBRID
-#undef Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull_423560
-#undef Ai_ResetAndLoadDefaults
-#undef Ai_ClearStateAndLoadDefault
-#undef Ai_FreeDataAfterEmptyCall43a3c0_4235b0
-#endif

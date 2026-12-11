@@ -7,6 +7,6 @@ struct MapTileLayer {
 };
 AM_STATIC_ASSERT(sizeof(struct MapTileLayer) == 12, "0x4e306c: stride 12 (0x40c3f3..0x40c40f)");
 
-#define g_4e306c_layers ((struct MapTileLayer *)0x4e306c)
+#define g_4e306c_layers ((struct MapTileLayer *)am_addr_0x4e306c)
 
 #endif

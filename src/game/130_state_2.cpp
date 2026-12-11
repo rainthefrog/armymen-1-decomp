@@ -2,21 +2,18 @@
 #include <math.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "imports.h"
 #include "input.h"
 
-#include "hybrid/130_state_2.h"
-
 /* 0x468360 */
 uint32_t Obj6a5050::Obj6a5944List_SetStateZeroExcept_468360(void)
 {
     struct Obj6a5050 * keep = this;
-    AM_TRACE(0x468360);
     struct Obj45cc50 *group = g_lobby->children[0];
     int32_t count = group->count;
     uint32_t result = 0;
@@ -38,7 +35,6 @@ uint32_t Obj6a5050::Obj6a5944List_SetStateZeroExcept_468360(void)
 uint32_t Obj6a5050::Obj6a5944List_SetStateZeroExcept_4683a0(void)
 {
     struct Obj6a5050 * arg_1 = this;
-    AM_TRACE(0x4683a0);
     struct Obj45cc50 *group = g_lobby->children[0];
     uint32_t result = (uint32_t)(uintptr_t)group;
     int32_t count = group->count;
@@ -56,7 +52,6 @@ uint32_t Obj6a5050::Obj6a5944List_SetStateZeroExcept_4683a0(void)
 /* 0x4683e0 */
 uint32_t Stamp6a5b68_ExpireAfter5000(void)
 {
-    AM_TRACE(0x4683e0);
 
     uint32_t stamp = g_6a5b68;
     if (stamp != 0) {
@@ -73,7 +68,6 @@ uint32_t Stamp6a5b68_ExpireAfter5000(void)
 /* 0x468420 */
 uint32_t Global6a5944_GetDwordAtA4PlusE8_468420(void)
 {
-    AM_TRACE(0x468420);
     struct Obj6a5944 *ctx = g_lobby;
     struct Obj45cc50 *group = ctx->children[13];
     return (uint32_t)(uintptr_t)group->children[0];
@@ -82,7 +76,6 @@ uint32_t Global6a5944_GetDwordAtA4PlusE8_468420(void)
 /* 0x468440 */
 uint32_t Obj6a5050_Init_468440(void)
 {
-    AM_TRACE(0x468440);
     uint32_t esi = Global6a5944_GetDwordAtA4PlusE8_468420();
     uint32_t edi = esi + 0x44;
     uint32_t ecx = 0x10;
@@ -112,7 +105,6 @@ uint32_t Screens_LoadImageOrTitleLegal(void)
 {
     char *path;
 
-    AM_TRACE(0x4684b0);
     DDraw_ClearBuffers();
     ((struct ObjUntyped *)((int32_t)s_4abbd0))->DriveManager_ChdirDotThenPath();
 
@@ -139,7 +131,6 @@ uint32_t Screens_LoadImageOrTitleLegal(void)
 /* 0x468510 */
 uint32_t Obj6a5944_IsStateInSet(void)
 {
-    AM_TRACE(0x468510);
     uint32_t esi = 0;
     uint32_t eax = Obj6a5944_GetStateIndex();
     eax = eax + 0xfffffff9;

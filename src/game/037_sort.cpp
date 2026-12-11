@@ -4,18 +4,15 @@
 #include "globals.h"
 #include "imports.h"
 #include "input.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "imports_auto.h"
 #include "globals_auto.h"
-
-#include "hybrid/037_sort.h"
 
 /* 0x421440 */
 uint32_t Tables4fe600_4fe708_Clear(void)
 {
-    AM_TRACE(0x421440);
     uint32_t *dst = (uint32_t *)a_4fe730;
     uint32_t count = 0x1b05;
     while (count != 0) {
@@ -35,8 +32,6 @@ uint32_t ObjUntyped::Next_421460(void)
     uintptr_t address = (uintptr_t)arg_1;
     uintptr_t end;
     struct AiKeyEntry *entry;
-
-    AM_TRACE(0x421460);
 
     if (address > (uintptr_t)a_4ff2c4) {
         end = (uintptr_t)a_4ff2b0 + (uintptr_t)g_4fe708 * 20U;
@@ -69,7 +64,6 @@ struct AiKeyEntry * AM_FASTCALL Tables4ff2c4_4feaf8_FindRecordByKey(int32_t key_
     int32_t lo;
     int32_t hi;
 
-    AM_TRACE(0x4214d0);
     key1 = (((key_part1 << 10) + key_part2) << 5) + key_part3;
     if (key_part2 != 0) {
         struct AiKeyEntry *tbl1 = (struct AiKeyEntry *)a_4ff2c4;
@@ -116,7 +110,6 @@ struct AiKeyEntry * AM_FASTCALL Tables4ff2c4_4feaf8_FindRecordByKey(int32_t key_
 /* 0x4215a0 */
 uint32_t AM_FASTCALL Struct20_Swap(void *a, void *b)
 {
-    AM_TRACE(0x4215a0);
     uint32_t local_buf[5];
     uint32_t *src1 = (uint32_t *)a;
     uint32_t *src2 = (uint32_t *)b;
@@ -141,7 +134,6 @@ uint32_t AM_FASTCALL Struct20_Swap(void *a, void *b)
 /* 0x4215e0 */
 uint32_t Table4ff2c4_SortByPackedKey(void)
 {
-    AM_TRACE(0x4215e0);
 
     for (;;) {
         const uint32_t *count_ptr = &g_4fe708;
@@ -191,8 +183,6 @@ void Table4feaf4_SortByPackedKey(void)
     uint32_t called;
     int32_t visited;
 
-    AM_TRACE(0x421670);
-
     count = g_rockToSitemCount;
     if ((int32_t)count < 1)
         return;
@@ -234,7 +224,6 @@ uint32_t Tables4ff2c4_4feaf4_SortAndFindRecords(void)
     int32_t i;
     uint32_t eax;
 
-    AM_TRACE(0x421700);
     Table4ff2c4_SortByPackedKey();
     Table4feaf4_SortByPackedKey();
 
@@ -282,7 +271,6 @@ uint32_t ObjUntyped::Ai_LoadDefault(void)
     uint32_t h_data;
     uint32_t result;
 
-    AM_TRACE(0x4217b0);
     g_aiLineIndex = 0xffffffff;
     src = s_4b3e40;
     len = 0;
@@ -337,7 +325,6 @@ cleanup:
 void ObjUntyped::Ai_LoadResource(void)
 {
     const char * name = (const char *)this;
-    AM_TRACE(0x4218a0);
     char saved[252];
     if (g_4fe70c != 0)
         Ai_FreeData();
@@ -385,7 +372,6 @@ void ObjUntyped::Ai_LoadResource(void)
 /* 0x421a00 */
 uint32_t Ai_FreeData(void)
 {
-    AM_TRACE(0x421a00);
 
     volatile uint32_t *count_address = &g_campaignCount;
     uint32_t count = *count_address;
@@ -411,7 +397,6 @@ uint32_t Ai_ReadLinesAndDispatchTokenHandlers(void)
 {
     uint32_t done;
 
-    AM_TRACE(0x421a40);
     done = 0;
     g_4fe5f0 = 0xffffffff;
     do {

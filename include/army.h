@@ -62,7 +62,7 @@ struct ArmyBlock {
     uint8_t army_record[0x19e8 - 0x18];
 };
 AM_STATIC_ASSERT(sizeof(struct ArmyBlock) == 0x19e8, "0x419b5d: add ebp, 0x19e8");
-#define g_4f7808_slots ((struct ArmyBlock *)0x4f7808)
+#define g_4f7808_slots ((struct ArmyBlock *)am_addr_0x4f7808)
 
 struct PathFollower {
     union {
@@ -1264,11 +1264,9 @@ AM_FIELD_AT(struct ArmyItem, last_used_index, 0xdc);
 
 #define ARMY_COUNT 4
 
-#if AM_HYBRID
-#define g_armies (&AM_AT(struct Army, 0x4f7820))
+#define g_armies (&(*(struct Army *)am_addr_0x4f7820))
 struct Army * AM_FASTCALL Army_Get(int32_t index);
 #define OBJID_ARMY_PLUS1(id)  (((id) >> 26) & 7)
 #define OBJID_KIND(id)        (((id) >> 22) & 0xf)
-#endif
 
 #endif

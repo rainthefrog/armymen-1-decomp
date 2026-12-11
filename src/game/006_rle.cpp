@@ -4,21 +4,18 @@
 #include <stdarg.h>
 #include "game.h"
 #include "globals.h"
-#include "orig.h"
-#include "orig_auto.h"
-#include "lifted_auto.h"
+#include "game_decls.h"
+#include "game_decls_auto.h"
+#include "lifted_decls.h"
 #include "globals_auto.h"
 #include "imports_auto.h"
 #include "point_hit_test.h"
 #include "imports.h"
 #include "input.h"
 
-#include "hybrid/006_rle.h"
-
 /* 0x403f80 */
 void AM_FASTCALL Bytes_CopyWithOptionalLookup(uint8_t *dst, const uint8_t *src, const uint8_t *remap, int32_t n)
 {
-    AM_TRACE(0x403f80);
     if (remap == NULL) {
         memcpy(dst, src, (uint32_t)n);
         return;
@@ -30,7 +27,6 @@ void AM_FASTCALL Bytes_CopyWithOptionalLookup(uint8_t *dst, const uint8_t *src, 
 /* 0x403fd0 */
 uint32_t AM_FASTCALL PointHitTest_403fd0(uint32_t arg_1, uint32_t arg_2, void *arg_3)
 {
-    AM_TRACE(0x403fd0);
     const uint16_t x = (uint16_t)arg_1;
     const uint16_t y = (uint16_t)arg_2;
     const struct Obj403fd0 * image = (const struct Obj403fd0 *)arg_3;
@@ -58,7 +54,6 @@ uint32_t AM_FASTCALL PointHitTest_403fd0(uint32_t arg_1, uint32_t arg_2, void *a
 /* 0x404040 */
 uint32_t AM_FASTCALL Rle_HitTestPoint(uint32_t arg_1, uint32_t arg_2, void *arg_3)
 {
-    AM_TRACE(0x404040);
     uint16_t x = (uint16_t)arg_1;
     uint16_t y = (uint16_t)arg_2;
     uint16_t *img = (uint16_t *)arg_3;
@@ -134,28 +129,24 @@ static void rle_draw(int32_t x, int32_t y, const uint8_t *data, uint32_t skip, i
 /* 0x4040c0 */
 void AM_FASTCALL Gfx_DrawRleSprite(int32_t x, int32_t y, const uint8_t *data, uint32_t skip, int32_t row0, uint32_t width, int32_t row1)
 {
-    AM_TRACE(0x4040c0);
     rle_draw(x, y, data, skip, row0, width, row1, 4, NULL);
 }
 
 /* 0x4041b0 */
 void AM_FASTCALL Gfx_BlitRleRowsToScreenBuffer(int32_t x, int32_t y, const uint8_t *data, uint32_t skip, int32_t row0, uint32_t width, int32_t row1)
 {
-    AM_TRACE(0x4041b0);
     rle_draw(x, y, data, skip, row0, width, row1, 2, NULL);
 }
 
 /* 0x4042a0 */
 void AM_FASTCALL Gfx_DrawRleSpriteRemap(int32_t x, int32_t y, const uint8_t *data, uint32_t skip, int32_t row0, uint32_t width, int32_t row1, const uint8_t *remap)
 {
-    AM_TRACE(0x4042a0);
     rle_draw(x, y, data, skip, row0, width, row1, 2, remap);
 }
 
 /* 0x404380 */
 uint32_t AM_STDCALL fn_404380(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x404380);
     return 0x14;
 }
 
@@ -197,7 +188,6 @@ static void remap_run(uint8_t *p, uint32_t n, const uint8_t *t)
 /* 0x404390 */
 void AM_FASTCALL RemapBackBufferPixels(int32_t x, int32_t y, const uint8_t *shape, uint32_t left, uint32_t first_row, uint32_t right, uint32_t end_row)
 {
-    AM_TRACE(0x404390);
     uint8_t *row_dst = g_backPixels + (uint32_t)(y * g_backPitch + x);
     uint32_t row = (uint32_t)shape + first_row * 2 + 4;
     uint32_t row_end = (uint32_t)shape + end_row * 2 + 4;
@@ -237,7 +227,6 @@ void AM_FASTCALL RemapBackBufferPixels(int32_t x, int32_t y, const uint8_t *shap
 /* 0x404610 */
 uint32_t AM_FASTCALL Rle_FillShapeRunsUnclipped(int32_t arg_1, int32_t arg_2, int32_t arg_3, uint8_t arg_4)
 {
-    AM_TRACE(0x404610);
     int32_t esi = arg_1;
     int32_t ebx = g_4e2880;
     int32_t edx = ebx * arg_3;
@@ -271,7 +260,6 @@ uint32_t AM_FASTCALL Rle_FillShapeRunsUnclipped(int32_t arg_1, int32_t arg_2, in
 /* 0x404660 */
 void AM_FASTCALL Rle_FillClippedRuns(int32_t x, int32_t y, const uint8_t *shape, uint32_t left, uint32_t first_row, uint32_t right, uint32_t end_row, uint32_t colour)
 {
-    AM_TRACE(0x404660);
     uint8_t *row_dst = g_backPixels + (uint32_t)(y * g_backPitch + x);
     uint32_t row = (uint32_t)shape + first_row * 2 + 4;
     uint32_t row_end = (uint32_t)shape + end_row * 2 + 4;
@@ -311,7 +299,6 @@ void AM_FASTCALL Rle_FillClippedRuns(int32_t x, int32_t y, const uint8_t *shape,
 /* 0x404730 */
 uint32_t AM_FASTCALL Bitmap_EncodeRowRuns_Offsets32(const uint8_t *pixels, uint8_t **out, int32_t width, int32_t height, int32_t unused, const uint8_t *remap)
 {
-    AM_TRACE(0x404730);
     uint32_t work[50000];
     uint8_t *base = (uint8_t *)work;
     uint32_t *row_table = &work[1];
@@ -379,7 +366,6 @@ uint32_t AM_FASTCALL Bitmap_EncodeRowRuns_Offsets32(const uint8_t *pixels, uint8
 /* 0x404880 */
 uint32_t AM_FASTCALL Bitmap_EncodeRowRuns_Offsets16(const uint8_t *bits, struct DibImage *out, int32_t width, int32_t height, uint32_t unused, const uint8_t *remap)
 {
-    AM_TRACE(0x404880);
     union {
         uint8_t bytes[200000];
         uint16_t words[100000];
@@ -444,7 +430,6 @@ uint32_t AM_FASTCALL Bitmap_EncodeRowRuns_Offsets16(const uint8_t *bits, struct 
 /* 0x4049e0 */
 uint32_t AM_FASTCALL Rows_CopyRunsWithLookup_4049e0(uint8_t *dst, const uint8_t *src, int32_t count, const uint8_t *remap, uint32_t n)
 {
-    AM_TRACE(0x4049e0);
 
     const uint16_t *src_words = (const uint16_t *)src;
     uint16_t limit = src_words[0];
@@ -483,7 +468,6 @@ uint32_t AM_FASTCALL Rows_CopyRunsWithLookup_4049e0(uint8_t *dst, const uint8_t 
 /* 0x404ae0 */
 int32_t AM_FASTCALL RunRows_Copy(char *arg_1, char *arg_2, int32_t arg_3, uint32_t arg_4, uint32_t arg_5)
 {
-    AM_TRACE(0x404ae0);
     char * esi;
     esi = arg_1;
     char * edi;
@@ -542,7 +526,6 @@ L_done:
 /* 0x404b50 */
 int32_t AM_FASTCALL Bitmap_EncodeSkipLiteralRuns(void *dst_arg, void *src_arg, int32_t width, uint32_t height_arg, uint32_t match_arg, uint32_t remap_arg, uint32_t size)
 {
-    AM_TRACE(0x404b50);
 
     uint8_t *dst = (uint8_t *)dst_arg;
     const uint8_t *src = (const uint8_t *)src_arg;
