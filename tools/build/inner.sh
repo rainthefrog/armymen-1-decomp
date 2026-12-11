@@ -9,7 +9,7 @@ export WINEDEBUG=-all
 wp() { printf 'Z:%s' "$(printf '%s' "$1" | sed 's|/|\\|g')"; }
 VC=$(wp "$AM_VC/DEVSTUDIO/VC")
 export WINEPATH="$(wp "$AM_W/stub");$VC\\BIN;$(wp "$AM_VC/DEVSTUDIO/SHAREDIDE/BIN")"
-export INCLUDE="$(wp "$AM_W/tree/include");$(wp "$AM_W/platform");$(wp "$AM_DX/inc");$VC\\INCLUDE;$VC\\MFC\\INCLUDE"
+export INCLUDE="$(wp "$AM_W/tree/include");$(wp "$AM_DX/inc");$VC\\INCLUDE;$VC\\MFC\\INCLUDE"
 export LIB="$(wp "$AM_W/lib");$(wp "$AM_DX/lib");$VC\\LIB;$VC\\MFC\\LIB"
 export TMP=${TMP:-/tmp}
 quiet() { grep -v "XDG_RUNTIME_DIR\|starting debugger"; }
@@ -46,7 +46,9 @@ link)
   cd "$AM_W/obj"
   RES=; [ -f "$AM_W/armymen.res" ] && RES=$(wp "$AM_W/armymen.res")
   if [ "$N" = 1 ]; then rm -f "$AM_W/obj/thunks.obj" "$AM_W"/log/link.[0-9].log "$AM_W/armymen_vc5.exe"; cp "$AM_W/tree/am_libsyms.obj" "$AM_W/obj/" 2>/dev/null; fi
-  ls *.obj | sed "s|^|Z:$AM_W/obj/|; s|/|\\\\|g" > "$AM_W/log/objs.rsp"
+  # link order: tools/data/link_order.txt (the former address order of the source files), then any object not listed
+  { sed 's|$|.obj|' "$AM_T/data/link_order.txt" | while read -r o; do [ -f "$o" ] && echo "$o"; done; ls *.obj; } | awk '!seen[$0]++' \
+    | sed "s|^|Z:$AM_W/obj/|; s|/|\\\\|g" > "$AM_W/log/objs.rsp"
   wine "$AM_VC/DEVSTUDIO/VC/BIN/LINK.EXE" /nologo /subsystem:windows /machine:ix86 /out:"$(wp "$AM_W/armymen_vc5.exe")" /map:"$(wp "$AM_W/log/link.map")" \
     @"$(wp "$AM_W/log/objs.rsp")" $RES nafxcw.lib libcmt.lib ctl3d32s.lib smackw32.lib ddraw.lib dsound.lib dinput.lib dplayx.lib dxguid.lib \
     kernel32.lib user32.lib gdi32.lib winmm.lib advapi32.lib shell32.lib comdlg32.lib comctl32.lib ole32.lib oleaut32.lib uuid.lib winspool.lib wsock32.lib version.lib 2>&1 | quiet > "$AM_W/log/link.$N.log"

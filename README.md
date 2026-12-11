@@ -8,11 +8,45 @@ marker comment with the address of the original function it was written from.
 **No game data is stored here.** Strings, tables, vtables, static data and resources are read from your own copy of the game
 at build time. You need to own the game.
 
-## What you supply
+## Where to put your files
+
+Create the folder `orig/` in the repository root (it is ignored by git; nothing in it is ever committed or copied into an image) and
+put your own originals there under these names:
+
+| File in `orig/` | What it is | Used for |
+|---|---|---|
+| `setup_army_men_2.0.0.6.exe` | the GOG installer | game source A: `Armymen.exe` and `SmackW32.dll` (read with `innoextract`) |
+| `ARMYMEN.iso` | the original game CD image | game source B: `Armymen.exe` and `SMACKW32.DLL` (read with `7z` or `bsdtar`) |
+| `VCPP-5.00.iso` | the Visual C++ 5.0 CD image (SHA-256 `3328b827ad403957b6b621bffb9d9619e1407950c52d4663e4c9d0315291a1aa`) | compiler, linker, CRT/MFC headers and libraries |
+| `idx5sdk.exe` | the DirectX 5 SDK installer (SHA-256 `6cde9ba718866e21e8b197b599fc9193a9044b8159af8baddbefec16ae531b51`) | DirectX 5 headers and import libraries |
+
+You need one of the two game files (the GOG installer wins if both are present; `--game iso` selects the CD) plus the last two.
+`tools/build/check_exe.py` checks the `Armymen.exe` it gets: the GOG one (SHA-256
+`0c3ad26468be7d1b597ab698a3e86ba81b6f26542369e0e34e811348dd846caa`) and the CD one
+(`87b600d78652fda5e596daf8460d8891ab74a57a7ddc95a872cb864e20a6e134`) are accepted. The two differ in six bytes: the GOG exe has the
+disc check bypassed (two conditional jumps at 0x44f862 and 0x463049), the CD exe still has it. The build reads the data of the
+exe at build time, and the sources are the same for both.
+
+## Build in Docker (nothing to install but Docker)
+
+```
+docker build -t armymen-build .
+docker run --rm -v "$PWD":/repo:ro -v "$PWD/orig":/orig:ro -v "$PWD/build":/out armymen-build
+```
+
+The image holds Wine, innoextract, 7-Zip, Python 3 and a mingw stub compiler; your originals are mounted at run time and never copied
+into the image. The container unpacks the originals into `build/orig_unpacked/`, builds, and leaves `build/work/armymen_vc5.exe`
+(add `--game iso` after the image name to build from the CD image, `--jobs N` for more compile jobs). Files in `build/` are owned
+by root when Docker runs as root.
+
+Without Docker (Linux with Wine, Python 3, `innoextract` or `7z`, and `i686-w64-mingw32-gcc`):
+`python3 -I tools/build/build_from_orig.py` does the same on the host.
+
+## What you supply, step by step
 
 | Input | Check |
 |---|---|
-| `Armymen.exe` of the GOG release (with `SmackW32.dll` in the same folder) | SHA-256 `0c3ad26468be7d1b597ab698a3e86ba81b6f26542369e0e34e811348dd846caa` (checked by `tools/build/check_exe.py`) |
+| `Armymen.exe` of the GOG release or of the original CD (with `SmackW32.dll` in the same folder) | SHA-256 as above (`tools/build/check_exe.py`) |
 | the Visual C++ 5.0 CD image `VCPP-5.00.iso` | SHA-256 `3328b827ad403957b6b621bffb9d9619e1407950c52d4663e4c9d0315291a1aa` |
 | the DirectX 5 SDK installer `idx5sdk.exe` | SHA-256 `6cde9ba718866e21e8b197b599fc9193a9044b8159af8baddbefec16ae531b51` |
 | Wine, Python 3 and `i686-w64-mingw32-gcc` (one stub DLL) | or a Docker image that has them (`AM_BUILD_IMAGE`) |
@@ -50,13 +84,11 @@ folders) and run it from there; it needs the game's files at runtime, as the ori
 ## Layout
 
 ```
-src/game/         the game, one file per original object file, in address order
-src/platform/     crash log helper
-include/          headers (types, recovered structs, function declarations by address, global data members)
-platform/         stdint.h for VC5
+src/game/         the game, one file per original object file (tools/data/link_order.txt has their address order)
+include/          headers (types, recovered structs, function declarations by address, global data members, stdint.h for VC5)
 tools/data/       offset tables of the binary (addresses, regions, library symbol names); no bytes, no text of the game
 tools/extract/    build-time extraction from your exe
-tools/build/      build scripts
+tools/build/      build scripts (build_from_orig.py unpacks orig/ and calls build.sh)
 tools/inputs/     unpackers for the VC5 CD image and the DirectX 5 SDK installer
 ```
 

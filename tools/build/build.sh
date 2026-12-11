@@ -15,14 +15,14 @@ abs() { (cd "$1" && pwd); }
 EXE=$(abs "$(dirname "$EXE")")/$(basename "$EXE"); GAME=$(dirname "$EXE"); VC5=$(abs "$VC5"); DX5=$(abs "$DX5")
 mkdir -p "$OUT"; B=$(abs "$OUT")
 python3 -I "$T/build/check_exe.py" "$EXE"
-rm -rf "$B/tree" "$B/gen" "$B/platform" "$B/lib" "$B/log"; mkdir -p "$B/gen" "$B/tree" "$B/platform"
+rm -rf "$B/tree" "$B/gen" "$B/lib" "$B/log"; mkdir -p "$B/gen" "$B/tree"
 python3 -I "$T/extract/extract_res.py" "$EXE" "$B/armymen.res"
 python3 -I "$T/extract/gen_globals.py" --exe "$EXE" --out "$B/gen" > "$B/gen/stats.txt"
 python3 -I "$T/extract/gen_startup.py" --exe "$EXE" --out "$B/gen" >> "$B/gen/stats.txt"
 python3 -I "$T/extract/libsyms.py" --map "$T/data/libdata_map.csv" --out "$B/gen/am_libsyms.obj" >> "$B/gen/stats.txt"
 cp -r "$REPO/src" "$REPO/include" "$B/tree/"
 cp "$B/gen/am_data.h" "$B/tree/include/"; cp "$B/gen/am_data.cpp" "$B/gen/am_startup.cpp" "$B/tree/src/"; cp "$B/gen/am_libsyms.obj" "$B/tree/"
-cp "$REPO/platform/stdint.h" "$B/platform/"; cp "$T/data/thunk_map.json" "$B/"
+cp "$T/data/thunk_map.json" "$B/"
 if [ -n "${AM_BUILD_IMAGE:-}" ]; then
   chown -R 1000:1000 "$B" 2>/dev/null || true
   run() { docker run --rm --network none --memory 12g -e WINEDEBUG=-all -v "$VC5:/vc:ro" -v "$DX5:/dx:ro" -v "$GAME:/game:ro" -v "$B:/w" -v "$T:/t:ro" \

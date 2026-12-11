@@ -1,3 +1,4 @@
+/* Visual C++ 5 has no <stdint.h>: this stands in for it. */
 #ifndef AM_VC5_STDINT_H
 #define AM_VC5_STDINT_H
 typedef signed char int8_t;
