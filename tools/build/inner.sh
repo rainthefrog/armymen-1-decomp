@@ -20,17 +20,22 @@ stub() {
 case "$1" in
 compile)
   JOBS=${2:-4}
-  mkdir -p "$AM_W/obj" "$AM_W/log"; rm -f "$AM_W"/log/cl.*.log "$AM_W"/obj/*.obj
+  # AM_FILELIST=<file of tree-relative .cpp paths>: compile only those (the objects of the others stay: an incremental build);
+  # without it every source is compiled from an empty obj/. JOBS compiler processes run at once, each taking small batches.
+  mkdir -p "$AM_W/obj" "$AM_W/log"; rm -f "$AM_W"/log/cl.*.log "$AM_W"/log/batch.*
   cd "$AM_W/obj"
   wineboot -i >/dev/null 2>&1 || true
+  [ -n "${AM_FILELIST:-}" ] || rm -f "$AM_W"/obj/*.obj
   (cd "$AM_W/tree" && ls src/*/*.cpp src/*.cpp 2>/dev/null) | sort > "$AM_W/log/files.txt"
-  rm -f "$AM_W"/log/batch.*; split -l 120 -d -a 3 "$AM_W/log/files.txt" "$AM_W/log/batch."
+  LIST=${AM_FILELIST:-$AM_W/log/files.txt}
+  N=$(wc -l < "$LIST"); PER=$(( (N + JOBS * 4 - 1) / (JOBS * 4) )); [ "$PER" -ge 1 ] || PER=1   # about 4 batches per process: the slow files do not pile up
+  [ "$N" -gt 0 ] && split -l "$PER" -d -a 3 "$LIST" "$AM_W/log/batch."
   export AM_W AM_VC
-  ls "$AM_W"/log/batch.* | xargs -P "$JOBS" -I{} sh -c '
+  ls "$AM_W"/log/batch.* 2>/dev/null | xargs -r -P "$JOBS" -I{} sh -c '
     b=$(basename {}); cd "$AM_W/obj"
     files=$(sed "s|^|Z:$AM_W/tree/|; s|/|\\\\|g" {} | tr "\n" " ")
     wine "$AM_VC/DEVSTUDIO/VC/BIN/CL.EXE" /nologo /c /MT /O2 /Gy /TP /DCINTERFACE /DNDEBUG $files > "$AM_W/log/cl.$b.log" 2>&1 || true'
-  cat "$AM_W"/log/cl.*.log | quiet > "$AM_W/log/cl.all.log"
+  cat "$AM_W"/log/cl.*.log 2>/dev/null | quiet > "$AM_W/log/cl.all.log"
   echo "objects: $(ls "$AM_W"/obj/*.obj 2>/dev/null | wc -l) of $(wc -l < "$AM_W/log/files.txt")" ;;
 smacklib)
   stub
@@ -45,7 +50,7 @@ link)
   N=${2:-1}
   cd "$AM_W/obj"
   RES=; [ -f "$AM_W/armymen.res" ] && RES=$(wp "$AM_W/armymen.res")
-  if [ "$N" = 1 ]; then rm -f "$AM_W/obj/thunks.obj" "$AM_W"/log/link.[0-9].log "$AM_W/armymen_vc5.exe"; cp "$AM_W/tree/am_libsyms.obj" "$AM_W/obj/" 2>/dev/null; fi
+  if [ "$N" = 1 ]; then [ -n "${AM_KEEP_THUNKS:-}" ] || rm -f "$AM_W/obj/thunks.obj"; rm -f "$AM_W"/log/link.[0-9].log "$AM_W/armymen_vc5.exe"; cp "$AM_W/tree/am_libsyms.obj" "$AM_W/obj/" 2>/dev/null; fi
   # link order: tools/data/link_order.txt (the former address order of the source files), then any object not listed
   { sed 's|$|.obj|' "$AM_T/data/link_order.txt" | while read -r o; do [ -f "$o" ] && echo "$o"; done; ls *.obj; } | awk '!seen[$0]++' \
     | sed "s|^|Z:$AM_W/obj/|; s|/|\\\\|g" > "$AM_W/log/objs.rsp"

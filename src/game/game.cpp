@@ -5,9 +5,9 @@
 #include "game_decls.h"
 
 /* 0x423b10 */
-void Game::Game_Destruct(void)
+void Game::Game_Destroy(void)
 {
     struct Game * game = this;
-    ((struct ObjUntyped *)(&game->string_5c))->CString_Destruct();
-    ((struct ObjUntyped *)(&game->map_name))->CString_Destruct();
+    ((struct ObjUntyped *)(&game->rule_filename))->CString_Destruct();
+    ((struct ObjUntyped *)(&game->map_filename))->CString_Destruct();
 }

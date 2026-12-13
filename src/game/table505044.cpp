@@ -2,15 +2,15 @@
 #include "globals.h"
 
 /* 0x445c50 */
-int32_t ObjUntyped::Table50504c_GetShort_445c50(void)
+int32_t ObjUntyped::Weapon_GetMinRange(void)
 {
-    int32_t index = (int32_t)this;
-    return g_505044[index].min_range;
+    int32_t weapon_kind = (int32_t)this;
+    return g_weaponTypes[weapon_kind].min_range;
 }
 
 /* 0x445c60 */
-int32_t ObjUntyped::Table50504e_GetShortByIndex_445c60(void)
+int32_t ObjUntyped::Weapon_GetMaxRange(void)
 {
-    int32_t index = (int32_t)this;
-    return g_505044[index].max_range;
+    int32_t weapon_kind = (int32_t)this;
+    return g_weaponTypes[weapon_kind].max_range;
 }

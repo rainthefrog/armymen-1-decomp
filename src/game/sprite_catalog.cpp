@@ -36,7 +36,7 @@ const void *CSpriteCatalog::GetRuntimeClass()
 }
 
 /* 0x428040 */
-uint32_t CSpriteCatalog_RegisterClass_428040(void)
+uint32_t CSpriteCatalog_ForwardClassRegistration(void)
 {
     return CSpriteCatalog_RegisterClass();
 }
@@ -48,11 +48,11 @@ uint32_t CSpriteCatalog_RegisterClass(void)
 }
 
 /* 0x428060 */
-uint32_t AM_STDCALL CSpriteCatalog_ArchiveReadPtr(uint32_t arg_1, void *arg_2)
+uint32_t AM_STDCALL CSpriteCatalog_ReadObject(uint32_t archive, void *catalog_out)
 {
-    uint32_t result = ((struct ObjUntyped *)(arg_1))->lib_CArchive_ReadObject((int32_t)(uintptr_t)a_4b4290);
-    *(uint32_t *)arg_2 = result;
-    return arg_1;
+    uint32_t catalog = ((struct ObjUntyped *)(archive))->lib_CArchive_ReadObject((int32_t)(uintptr_t)a_4b4290);
+    *(uint32_t *)catalog_out = catalog;
+    return archive;
 }
 
 /* 0x428080 */
@@ -74,43 +74,43 @@ CSpriteCatalog::CSpriteCatalog()
 /* 0x428100 */
 CSpriteCatalog::~CSpriteCatalog()
 {
-    CSpriteCatalog_428150();
+    CSpriteCatalog_Destroy();
 }
 
 /* 0x428120 */
-uint32_t ObjUntyped::Obj4a0c08_ScalarDeletingDestructor(uint8_t arg_2)
+uint32_t ObjUntyped::CatalogObjectArray_DeleteScalar(uint8_t delete_flags)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t esi = arg_1;
-    ((struct CObArray *)((struct CObArray *)(uintptr_t)esi))->thunk_CObArray_Destructor_428140();
-    if (arg_2 & 0x1) {
-        lib_operator_delete(esi);
+    uint32_t array_object = (uint32_t)this;
+    uint32_t array = array_object;
+    ((struct CObArray *)((struct CObArray *)(uintptr_t)array))->CatalogObjectArray_ForwardDestruction();
+    if (delete_flags & 0x1) {
+        lib_operator_delete(array);
     }
-    return esi;
+    return array;
 }
 
 /* 0x428140 */
-void CObArray::thunk_CObArray_Destructor_428140(void)
+void CObArray::CatalogObjectArray_ForwardDestruction(void)
 {
     struct CObArray * array = this;
     ((struct CObArray *)(array))->CObArray_Destruct();
 }
 
 /* 0x428150 */
-void CSpriteCatalog::CSpriteCatalog_428150(void)
+void CSpriteCatalog::CSpriteCatalog_Destroy(void)
 {
     struct CSpriteCatalog *self = AM_THIS;
-    int32_t i;
+    int32_t sequence_index;
 
-    i = 0;
+    sequence_index = 0;
     if ((int32_t)((uint32_t)self->objects.size - 1u) >= 0) {
         do {
-            CObjectBase *obj = (CObjectBase *)self->objects.data[i];
-            if (obj != NULL) {
-                AM_DELETE_OBJECT(obj);
+            CObjectBase *sequence = (CObjectBase *)self->objects.data[sequence_index];
+            if (sequence != NULL) {
+                AM_DELETE_OBJECT(sequence);
             }
-            i++;
-        } while (i <= (int32_t)((uint32_t)self->objects.size - 1u));
+            sequence_index++;
+        } while (sequence_index <= (int32_t)((uint32_t)self->objects.size - 1u));
     }
 
     if (self->entries != NULL) {
@@ -119,7 +119,7 @@ void CSpriteCatalog::CSpriteCatalog_428150(void)
     }
 
     if (self->slot_table != NULL) {
-        self->CSpriteCatalog_428900();
+        self->CSpriteCatalog_ReleaseSlots();
         self->slot_table = NULL;
     }
 
@@ -129,20 +129,20 @@ void CSpriteCatalog::CSpriteCatalog_428150(void)
 }
 
 /* 0x428200 */
-uint32_t CSpriteCatalog::Obj_DeleteAllInObArray1c(void)
+uint32_t CSpriteCatalog::SpriteCatalog_ClearSequences(void)
 {
     struct CSpriteCatalog *self = AM_THIS;
-    int32_t i;
+    int32_t sequence_index;
 
-    i = 0;
+    sequence_index = 0;
     if ((int32_t)((uint32_t)self->objects.size - 1u) >= 0) {
         do {
-            CObjectBase *obj = (CObjectBase *)self->objects.data[i];
-            if (obj != NULL) {
-                AM_DELETE_OBJECT(obj);
+            CObjectBase *sequence = (CObjectBase *)self->objects.data[sequence_index];
+            if (sequence != NULL) {
+                AM_DELETE_OBJECT(sequence);
             }
-            i++;
-        } while (i <= (int32_t)((uint32_t)self->objects.size - 1u));
+            sequence_index++;
+        } while (sequence_index <= (int32_t)((uint32_t)self->objects.size - 1u));
     }
     return ((struct ObjUntyped *)((int32_t)(uintptr_t)&self->objects))->lib_CObArray_SetSize(0, -1);
 }
@@ -156,34 +156,34 @@ uint32_t CSpriteCatalog::SpriteCatalog_SetFlags(uint32_t new_flags)
 }
 
 /* 0x428250 */
-void CSpriteCatalog::Serialize(struct CArchive *ar)
+void CSpriteCatalog::Serialize(struct CArchive *archive)
 {
     struct CSpriteCatalog *self_ = AM_THIS;
 
     struct CArchive *ar2;
-    uint32_t tag;
-    uint32_t tail;
+    uint32_t format_tag;
+    uint32_t trailer;
     uint32_t flags;
 
-    if (ar->cursor + 4 > ar->end) {
-        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_FillBuffer((uint32_t)(ar->cursor - ar->end) + 4);
+    if (archive->cursor + 4 > archive->buffer_end) {
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_FillBuffer((uint32_t)(archive->cursor - archive->buffer_end) + 4);
     }
-    ar->cursor += 4;
+    archive->cursor += 4;
 
-    ar2 = (struct CArchive *)(uintptr_t)lib_operator_CArchive_CString((uint32_t)(uintptr_t)ar,
+    ar2 = (struct CArchive *)(uintptr_t)lib_operator_CArchive_CString((uint32_t)(uintptr_t)archive,
                                                                       &self_->name);
 
-    if (ar2->cursor + 4 > ar2->end) {
-        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar2))->lib_CArchive_FillBuffer((uint32_t)(ar2->cursor - ar2->end) + 4);
+    if (ar2->cursor + 4 > ar2->buffer_end) {
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar2))->lib_CArchive_FillBuffer((uint32_t)(ar2->cursor - ar2->buffer_end) + 4);
     }
     self_->objects_size = *(int32_t *)ar2->cursor;
     ar2->cursor += 4;
 
     ((struct ObjUntyped *)((int32_t)(uintptr_t)&self_->objects))->lib_CObArray_SetSize(self_->objects_size, -1);
-    (self_->objects.*self_->objects.vtable->slot_0x08)(ar);
+    (self_->objects.*self_->objects.vtable->slot_0x08)(archive);
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&tag, 4);
-    if (crt_strncmp((const char *)&tag, s_4b42b8, 4) == 0) {
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)&format_tag, 4);
+    if (crt_strncmp((const char *)&format_tag, s_4b42b8, 4) == 0) {
         flags = self_->flags | 0x8000;
         self_->flags = flags;
         if ((flags & 0x80) == 0) {
@@ -194,96 +194,96 @@ void CSpriteCatalog::Serialize(struct CArchive *ar)
         self_->flags = flags;
     }
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&tail, 4);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)&trailer, 4);
 
-    self_->CSpriteCatalog_428360(ar);
+    self_->CSpriteCatalog_ReadImages(archive);
 }
 
 /* 0x428330 */
-uint32_t ObjUntyped::fn_428330(void *arg_2)
+uint32_t ObjUntyped::DwordTable_InitIdentity(void *source)
 {
-    void * arg_1 = (void *)this;
-    uint32_t *dst = (uint32_t *)arg_1;
-    const uint32_t *src = (const uint32_t *)arg_2;
-    int i;
+    void * destination = (void *)this;
+    uint32_t *destination_dwords = (uint32_t *)destination;
+    const uint32_t *source_dwords = (const uint32_t *)source;
+    int index;
 
-    for (i = 0; i < 10; i++) {
-        dst[i] = src[i];
+    for (index = 0; index < 10; index++) {
+        destination_dwords[index] = source_dwords[index];
     }
 
-    struct Rec428330 {
+    struct Record428330 {
         uint32_t field_0x000[10];
         uint16_t field_0x028[0x100];
     };
-    struct Rec428330 *rec = (struct Rec428330 *)(void *)dst;
-    for (i = 0; i < 0x100; i++) {
-        rec->field_0x028[i] = (uint16_t)i;
+    struct Record428330 *rec = (struct Record428330 *)(void *)destination_dwords;
+    for (index = 0; index < 0x100; index++) {
+        rec->field_0x028[index] = (uint16_t)index;
     }
 
     return 0;
 }
 
 /* 0x428360 */
-uint32_t CSpriteCatalog::CSpriteCatalog_428360(struct CArchive *ar)
+uint32_t CSpriteCatalog::CSpriteCatalog_ReadImages(struct CArchive *archive)
 {
     struct CSpriteCatalog *self = AM_THIS;
-    BITMAPFILEHEADER file_header;
-    struct DibImage rec;
-    struct BitmapInfo256 *info;
-    uint32_t colors;
+    BITMAPFILEHEADER bitmap_header;
+    struct ConvertedBitmap rec;
+    struct IndexedBitmapHeader *info;
+    uint32_t palette_count;
 
-    uint32_t cursor = (uint32_t)(uintptr_t)ar->cursor;
-    uint32_t end = (uint32_t)(uintptr_t)ar->end;
-    if (cursor + 4u > end) {
-        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_FillBuffer(cursor + 4u - end);
+    uint32_t cursor_address = (uint32_t)(uintptr_t)archive->cursor;
+    uint32_t buffer_end = (uint32_t)(uintptr_t)archive->buffer_end;
+    if (cursor_address + 4u > buffer_end) {
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_FillBuffer(cursor_address + 4u - buffer_end);
     }
-    int32_t entry_count;
-    memcpy(&entry_count, ar->cursor, sizeof entry_count);
-    self->entry_count = entry_count;
-    ar->cursor = (uint8_t *)(uintptr_t)((uint32_t)(uintptr_t)ar->cursor + 4u);
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&file_header, sizeof file_header);
+    int32_t image_count;
+    memcpy(&image_count, archive->cursor, sizeof image_count);
+    self->entry_count = image_count;
+    archive->cursor = (uint8_t *)(uintptr_t)((uint32_t)(uintptr_t)archive->cursor + 4u);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)&bitmap_header, sizeof bitmap_header);
 
-    info = (struct BitmapInfo256 *)(uintptr_t)lib_operator_new(sizeof *info);
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&info->header, sizeof info->header);
+    info = (struct IndexedBitmapHeader *)(uintptr_t)lib_operator_new(sizeof *info);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)&info->header, sizeof info->header);
     if (info->header.biClrUsed == 0) {
         info->header.biClrUsed = 256;
     }
-    colors = info->header.biClrUsed;
+    palette_count = info->header.biClrUsed;
     memset(info->palette, 0, sizeof info->palette);
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)info->palette, colors * sizeof info->palette[0]);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)info->palette, palette_count * sizeof info->palette[0]);
 
-    g_507eec += (uint32_t)self->entry_count * sizeof *self->entries;
+    g_catalogEntryBytes += (uint32_t)self->entry_count * sizeof *self->entries;
     self->entries = (struct CSpriteCatalogEntry *)(uintptr_t)lib_operator_new(
         (uint32_t)self->entry_count * sizeof *self->entries);
 
     for (int32_t entry_index = 0; entry_index < self->entry_count; ++entry_index) {
-        rec.flags = self->flags;
-        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&info->header, sizeof info->header);
-        uint32_t size = info->header.biSizeImage;
-        void *pixels = (void *)(uintptr_t)lib_operator_new(size);
-        ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)pixels, size);
+        rec.format_flags = self->flags;
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)&info->header, sizeof info->header);
+        uint32_t block_size = info->header.biSizeImage;
+        void *pixels = (void *)(uintptr_t)lib_operator_new(block_size);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)pixels, block_size);
 
-        int32_t image_size = Image_InitFromBitmap_412e30(
+        int32_t image_size = Image_InitFromDib(
             &self->entries[entry_index].image, (uint32_t)(uintptr_t)info,
-            (uint32_t)(uintptr_t)pixels, &rec, (uint32_t)(uintptr_t)g_697000_table);
+            (uint32_t)(uintptr_t)pixels, &rec, (uint32_t)(uintptr_t)g_reservedIndexRemap);
 
         ((uint8_t *)&self->entries[entry_index].image.flags)[0] |= 0x80;
         if ((self->flags & 0x400) != 0) {
             ((uint8_t *)&self->entries[entry_index].image.flags)[1] |= 1;
         }
         if ((self->flags & 0x200) != 0) {
-            ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)&size, sizeof size);
-            if ((int32_t)size > 0) {
-                void *extra = (void *)(uintptr_t)lib_malloc(size);
-                self->entries[entry_index].image.field_0x030 = extra;
-                if (extra != NULL) {
-                    ((struct ObjUntyped *)((int32_t)(uintptr_t)ar))->lib_CArchive_Read((int32_t)(uintptr_t)extra, size);
-                    g_507ef0 += size;
+            ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)&block_size, sizeof block_size);
+            if ((int32_t)block_size > 0) {
+                void *image_extension = (void *)(uintptr_t)lib_malloc(block_size);
+                self->entries[entry_index].image.shadow_runs = image_extension;
+                if (image_extension != NULL) {
+                    ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_Read((int32_t)(uintptr_t)image_extension, block_size);
+                    g_catalogImageBytes += block_size;
                 }
             }
         }
 
-        g_507ef0 += (uint32_t)image_size;
+        g_catalogImageBytes += (uint32_t)image_size;
         lib_operator_delete((uint32_t)(uintptr_t)pixels);
     }
     lib_operator_delete((uint32_t)(uintptr_t)info);
@@ -293,26 +293,26 @@ uint32_t CSpriteCatalog::CSpriteCatalog_428360(struct CArchive *ar)
 /* 0x428550 */
 uint32_t ObjUntyped::CSpriteCatalog_ReleaseImages(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    int32_t *esi = (int32_t *)arg_1;
-    int32_t count = esi[1];
-    int32_t edi = 0;
-    int32_t ebx = 0;
+    int32_t catalog = (int32_t)this;
+    int32_t *catalog_words = (int32_t *)catalog;
+    int32_t image_count = catalog_words[1];
+    int32_t image_index = 0;
+    int32_t entry_offset = 0;
 
-    if (count > 0) {
+    if (image_count > 0) {
         do {
-            int32_t ecx = esi[2] + ebx;
-            ((struct Image *)((struct Image *)ecx))->Image_Release();
-            edi++;
-            ebx += 0x48;
-        } while (edi < count);
+            int32_t image = catalog_words[2] + entry_offset;
+            ((struct Image *)((struct Image *)image))->Image_Release();
+            image_index++;
+            entry_offset += 0x48;
+        } while (image_index < image_count);
     }
 
     return 0;
 }
 
 /* 0x428580 */
-uint32_t CSpriteCatalog::CSpriteCatalog_SetupSlotsFromTable_428580(struct CatalogSlotTable *table)
+uint32_t CSpriteCatalog::CSpriteCatalog_BuildSlots(struct CatalogSlotTable *table)
 {
     struct CSpriteCatalog *self = AM_THIS;
     int32_t delays[150];
@@ -326,20 +326,20 @@ uint32_t CSpriteCatalog::CSpriteCatalog_SetupSlotsFromTable_428580(struct Catalo
     for (k = 0; k < seq_count; k++) {
         struct CSpriteSequence *seq = (struct CSpriteSequence *)self->objects.data[k];
         uint16_t key = (uint16_t)seq->slot_key;
-        uint16_t frames = (uint16_t)seq->entry_count;
+        uint16_t record_count = (uint16_t)seq->entry_count;
         for (j = 0; j < slot_count; j++) {
             struct CatalogSlot *slot = &slots[j];
             if (slot->key != key)
                 continue;
             if (slot->field_0x004_data == 0) {
                 struct CatalogSlotData *data;
-                g_507ef4 += sizeof(struct CatalogSlotData);
+                g_slotPayloadBytes += sizeof(struct CatalogSlotData);
                 slot->field_0x004_data =
                     (struct CatalogSlotData *)lib_operator_new(sizeof(struct CatalogSlotData));
                 slot->not_owned = 0;
                 data = slot->field_0x004_data;
                 memset(data, 0, sizeof(struct CatalogSlotData));
-                slot->field_0x004_data->records_per_frame = frames;
+                slot->field_0x004_data->records_per_frame = record_count;
                 slot->field_0x004_data->field_0x006 = 0xffff;
             }
             slot->field_0x004_data->sequence_count++;
@@ -351,9 +351,9 @@ uint32_t CSpriteCatalog::CSpriteCatalog_SetupSlotsFromTable_428580(struct Catalo
     seq_count = self->objects.size;
     for (k = 0; k < seq_count; k++) {
         struct CSpriteSequence *seq = (struct CSpriteSequence *)self->objects.data[k];
-        int16_t frame = (int16_t)seq->frame_index;
-        int32_t nrec = seq->entry_count;
-        int32_t dirs = seq->entry_count_multiplier;
+        int16_t group_index = (int16_t)seq->frame_index;
+        int32_t records_per_group = seq->entry_count;
+        int32_t point_stride = seq->entry_count_multiplier;
         uint32_t v14 = seq->field_0x014;
         int16_t key = (int16_t)seq->slot_key;
         int32_t delay = 1000 / (int32_t)seq->frames_per_second;
@@ -364,80 +364,80 @@ uint32_t CSpriteCatalog::CSpriteCatalog_SetupSlotsFromTable_428580(struct Catalo
         }
         for (j = 0; j < slot_count; j++) {
             struct CatalogSlot *slot = &slots[j];
-            struct CatalogSlotRec *rec;
-            int32_t count;
-            int32_t *pdelay;
+            struct CatalogSlotRecord *rec;
+            int32_t group_count;
+            int32_t *delay_entry;
 
             if (slot->key != (uint16_t)key || slot->field_0x004_data == 0)
                 continue;
-            count = slot->field_0x004_data->sequence_count;
-            frame = (int16_t)(frame / (32 / count));
-            pdelay = &delays[key];
-            if (frame == 0) {
+            group_count = slot->field_0x004_data->sequence_count;
+            group_index = (int16_t)(group_index / (32 / group_count));
+            delay_entry = &delays[key];
+            if (group_index == 0) {
                 slot->field_0x004_data->field_0x006 = (uint16_t)v14;
                 slot->field_0x004_data->field_0x012 =
                     (uint16_t)((struct CSpriteSequence *)self->objects.data[k])->version;
-                *pdelay = delay;
-            } else if (*pdelay == -1) {
-                *pdelay = delay;
+                *delay_entry = delay;
+            } else if (*delay_entry == -1) {
+                *delay_entry = delay;
             }
 
             if (slot->field_0x004_data->records == 0) {
-                uint32_t size;
-                slot->field_0x004_data->step_256_div_count = (uint16_t)(0x100 / count);
-                size = (uint32_t)count * (uint32_t)nrec * sizeof(struct CatalogSlotRec);
-                slot->field_0x004_data->records = (struct CatalogSlotRec *)lib_operator_new(size);
-                g_507ef8 += size;
-                memset(slot->field_0x004_data->records, 0, size);
+                uint32_t record_bytes;
+                slot->field_0x004_data->step_256_div_count = (uint16_t)(0x100 / group_count);
+                record_bytes = (uint32_t)group_count * (uint32_t)records_per_group * sizeof(struct CatalogSlotRecord);
+                slot->field_0x004_data->records = (struct CatalogSlotRecord *)lib_operator_new(record_bytes);
+                g_slotRecordBytes += record_bytes;
+                memset(slot->field_0x004_data->records, 0, record_bytes);
                 slot->field_0x004_data->entries = self->entries;
                 slot->field_0x004_data->last_entry_index = (uint16_t)((uint16_t)self->entry_count - 1);
             }
 
-            rec = &slot->field_0x004_data->records[frame * nrec];
-            if (nrec > 0) {
-                uint16_t value = (uint16_t)*pdelay;
-                int32_t offset = 0;
-                for (i = 0; i < nrec; i++, rec++) {
-                    POINT *pt;
-                    rec->delay_ms = value;
-                    pt = (POINT *)((struct CSpriteSequence *)self->objects.data[k])->points.data[i];
-                    rec->x = (int16_t)pt->x;
-                    rec->y = (int16_t)pt->y;
+            rec = &slot->field_0x004_data->records[group_index * records_per_group];
+            if (records_per_group > 0) {
+                uint16_t record_delay = (uint16_t)*delay_entry;
+                int32_t point_index = 0;
+                for (i = 0; i < records_per_group; i++, rec++) {
+                    POINT *point;
+                    rec->delay_ms = record_delay;
+                    point = (POINT *)((struct CSpriteSequence *)self->objects.data[k])->points.data[i];
+                    rec->x = (int16_t)point->x;
+                    rec->y = (int16_t)point->y;
                     if (rec->x > 192 || rec->x < -192)
                         rec->x = 0;
                     if (rec->y > 192 || rec->y < -192)
                         rec->y = 0;
-                    if (dirs > 0) {
+                    if (point_stride > 0) {
                         POINT *other = (POINT *)
-                            ((struct CSpriteSequence *)self->objects.data[k])->field_0x060.data[offset];
-                        rec->delta_x = (uint16_t)((uint16_t)other->x - (uint16_t)pt->x);
-                        rec->delta_y = (uint16_t)((uint16_t)other->y - (uint16_t)pt->y);
+                            ((struct CSpriteSequence *)self->objects.data[k])->field_0x060.data[point_index];
+                        rec->delta_x = (uint16_t)((uint16_t)other->x - (uint16_t)point->x);
+                        rec->delta_y = (uint16_t)((uint16_t)other->y - (uint16_t)point->y);
                     } else {
                         rec->delta_x = 0;
                         rec->delta_y = 0;
                     }
                     rec->field_0x002 = (uint16_t)
                         ((struct CSpriteSequence *)self->objects.data[k])->element_buffer[i];
-                    offset += dirs;
+                    point_index += point_stride;
                 }
             }
         }
     }
-    return self->Obj_DeleteAllInObArray1c();
+    return self->SpriteCatalog_ClearSequences();
 }
 
 /* 0x428900 */
-void CSpriteCatalog::CSpriteCatalog_428900(void)
+void CSpriteCatalog::CSpriteCatalog_ReleaseSlots(void)
 {
     struct CSpriteCatalog *arg_1 = AM_THIS;
     struct CatalogSlotTable *table;
     struct CatalogSlot *slot;
-    int32_t n;
+    int32_t remaining_slots;
 
     table = arg_1->slot_table;
-    n = table->count;
+    remaining_slots = table->count;
     slot = table->slots;
-    if (n <= 0) {
+    if (remaining_slots <= 0) {
         return;
     }
     do {
@@ -450,16 +450,16 @@ void CSpriteCatalog::CSpriteCatalog_428900(void)
         slot->owned_object = NULL;
         slot->not_owned = 0;
         slot++;
-    } while (--n != 0);
+    } while (--remaining_slots != 0);
 }
 
 /* 0x428950 */
-uint32_t Globals507eec_Clear(void)
+uint32_t SpriteCatalog_ResetByteCounts(void)
 {
-    g_507eec = 0;
-    g_507ef0 = 0;
-    g_507ef4 = 0;
-    g_507ef8 = 0;
+    g_catalogEntryBytes = 0;
+    g_catalogImageBytes = 0;
+    g_slotPayloadBytes = 0;
+    g_slotRecordBytes = 0;
     return 0;
 }
 
@@ -481,7 +481,7 @@ const void *CSpriteSequence::GetRuntimeClass()
 }
 
 /* 0x4289e0 */
-uint32_t CSpriteSequence_RegisterClass_4289e0(void)
+uint32_t CSpriteSequence_ForwardClassRegistration(void)
 {
     return CSpriteSequence_RegisterClass();
 }
@@ -494,11 +494,11 @@ uint32_t CSpriteSequence_RegisterClass(void)
 }
 
 /* 0x428a00 */
-uint32_t AM_STDCALL CSpriteSequence_ArchiveReadPtr(uint32_t arg_1, void *arg_2)
+uint32_t AM_STDCALL CSpriteSequence_ReadObject(uint32_t archive, void *sequence_out)
 {
-    uint32_t eax = ((struct ObjUntyped *)(arg_1))->lib_CArchive_ReadObject((int32_t)(uintptr_t)a_4b42c0);
-    *(uint32_t *)arg_2 = eax;
-    return arg_1;
+    uint32_t sequence = ((struct ObjUntyped *)(archive))->lib_CArchive_ReadObject((int32_t)(uintptr_t)a_4b42c0);
+    *(uint32_t *)sequence_out = sequence;
+    return archive;
 }
 
 /* 0x428a20 */
@@ -506,83 +506,83 @@ CSpriteSequence::CSpriteSequence()
 {
     struct CSpriteSequence *seq = AM_THIS;
     ((struct ObjUntyped *)(&seq->field_0x004))->CString_Construct();
-    seq->member_vtable = g_vtbl_4a0c50;
+    seq->member_vtable = g_dwordArrayVtable;
     seq->field_0x028 = 0;
     seq->growth = 0;
     seq->element_capacity = 0;
     seq->element_count = 0;
     ((struct ObjUntyped *)(&seq->pairs))->lib_CPtrArray_CPtrArray();
-    seq->pairs.vtable = g_vtbl_4a0c38;
+    seq->pairs.vtable = g_sequencePointerArrayVtable;
     ((struct ObjUntyped *)(&seq->points))->lib_CPtrArray_CPtrArray();
-    seq->points.vtable = g_vtbl_4a0c38;
+    seq->points.vtable = g_sequencePointerArrayVtable;
     ((struct ObjUntyped *)(&seq->field_0x060))->lib_CPtrArray_CPtrArray();
-    seq->field_0x060.vtable = g_vtbl_4a0c38;
+    seq->field_0x060.vtable = g_sequencePointerArrayVtable;
     seq->field_0x074 = 0;
 }
 
 /* 0x428ad0 */
 CSpriteSequence::~CSpriteSequence()
 {
-    CSpriteSequence_428b20();
+    CSpriteSequence_Destroy();
 }
 
 /* 0x428af0 */
-uint32_t thunk_CPtrArray_Destructor_428af0(void)
+uint32_t SequencePointerArray_ForwardDestruction(void)
 {
     return fn_48a0ad();
 }
 
 /* 0x428b00 */
-uint32_t ObjUntyped::Obj4a0c38_ScalarDeletingDestructor(uint8_t arg_2)
+uint32_t ObjUntyped::SequencePointerArray_DeleteScalar(uint8_t delete_flags)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t esi = arg_1;
-    uint32_t eax = thunk_CPtrArray_Destructor_428af0();
-    if (arg_2 & 0x1) {
-        lib_operator_delete(esi);
+    uint32_t array_object = (uint32_t)this;
+    uint32_t array = array_object;
+    uint32_t eax = SequencePointerArray_ForwardDestruction();
+    if (delete_flags & 0x1) {
+        lib_operator_delete(array);
     }
-    return esi;
+    return array;
 }
 
 /* 0x428b20 */
-void CSpriteSequence::CSpriteSequence_428b20(void)
+void CSpriteSequence::CSpriteSequence_Destroy(void)
 {
     struct CSpriteSequence *self = AM_THIS;
-    int32_t i;
+    int32_t element_index;
 
-    i = 0;
+    element_index = 0;
     if (self->pairs.size - 1 >= 0) {
         do {
-            lib_operator_delete((uint32_t)(uintptr_t)self->pairs.data[i]);
-            i += 1;
-        } while (i <= self->pairs.size - 1);
+            lib_operator_delete((uint32_t)(uintptr_t)self->pairs.data[element_index]);
+            element_index += 1;
+        } while (element_index <= self->pairs.size - 1);
     }
 
-    i = 0;
+    element_index = 0;
     if (self->points.size - 1 >= 0) {
         do {
-            lib_operator_delete((uint32_t)(uintptr_t)self->points.data[i]);
-            i += 1;
-        } while (i <= self->points.size - 1);
+            lib_operator_delete((uint32_t)(uintptr_t)self->points.data[element_index]);
+            element_index += 1;
+        } while (element_index <= self->points.size - 1);
     }
 
-    i = 0;
+    element_index = 0;
     if (self->field_0x060.size - 1 >= 0) {
         do {
-            lib_operator_delete((uint32_t)(uintptr_t)self->field_0x060.data[i]);
-            i += 1;
-        } while (i <= self->field_0x060.size - 1);
+            lib_operator_delete((uint32_t)(uintptr_t)self->field_0x060.data[element_index]);
+            element_index += 1;
+        } while (element_index <= self->field_0x060.size - 1);
     }
 
     (((struct ObjUntyped *)(&self->field_0x060))->*am_pmf_at((const void *)(fn_48a0ad), (uint32_t (ObjUntyped::**)(void))0))();
     (((struct ObjUntyped *)(&self->points))->*am_pmf_at((const void *)(fn_48a0ad), (uint32_t (ObjUntyped::**)(void))0))();
     (((struct ObjUntyped *)(&self->pairs))->*am_pmf_at((const void *)(fn_48a0ad), (uint32_t (ObjUntyped::**)(void))0))();
 
-    self->member_vtable = g_vtbl_4a0c50;
+    self->member_vtable = g_dwordArrayVtable;
     if (self->field_0x028 != 0)
         lib_operator_delete((uint32_t)self->field_0x028);
 
-    self->member_vtable = (const struct CSpriteSequenceMemberVtable *)(g_vtbl_4a1cc4);
+    self->member_vtable = (const struct CSpriteSequenceMemberVtable *)(g_objectVtable);
     ((struct ObjUntyped *)(&self->field_0x004))->fn_48c6d3();
 }
 
@@ -594,7 +594,7 @@ struct SpriteSequencePair {
 static void read_sequence_dword(struct CArchive *archive, uint32_t *destination)
 {
     uint32_t next = (uint32_t)(uintptr_t)archive->cursor + 4u;
-    uint32_t end = (uint32_t)(uintptr_t)archive->end;
+    uint32_t end = (uint32_t)(uintptr_t)archive->buffer_end;
     if (next > end)
         ((struct ObjUntyped *)((int32_t)(uintptr_t)archive))->lib_CArchive_FillBuffer(next - end);
 
@@ -618,34 +618,34 @@ void CSpriteSequence::Serialize(struct CArchive *archive)
     if (!(archive->mode & 1u))
         return;
 
-    int32_t archive_address = (int32_t)(uintptr_t)archive;
-    uint32_t version;
-    ((struct CArchive *)(archive))->CArchive_ReadDword_429210(&version);
+    int32_t archive_handle = (int32_t)(uintptr_t)archive;
+    uint32_t format_version;
+    ((struct CArchive *)(archive))->Archive_ReadDword(&format_version);
     struct CArchive *stream = (struct CArchive *)(uintptr_t)
-        lib_operator_CArchive_CString((uint32_t)archive_address, &seq->field_0x004);
+        lib_operator_CArchive_CString((uint32_t)archive_handle, &seq->field_0x004);
     read_sequence_dword(stream, &seq->slot_key);
-    stream = ((struct CArchive *)(stream))->CArchive_ReadDword_429210(&seq->frame_index);
-    stream = ((struct CArchive *)(stream))->CArchive_ReadDword_429210(&seq->frames_per_second);
-    stream = ((struct CArchive *)(stream))->CArchive_ReadDword_429210(&seq->field_0x014);
-    stream = ((struct CArchive *)(stream))->CArchive_ReadDword_429210((uint32_t *)&seq->entry_count);
-    ((struct CArchive *)(stream))->CArchive_ReadDword_429210((uint32_t *)&seq->entry_count_multiplier);
-    if (version == 3)
-        ((struct CArchive *)(archive))->CArchive_ReadDword_429210(&seq->version);
+    stream = ((struct CArchive *)(stream))->Archive_ReadDword(&seq->frame_index);
+    stream = ((struct CArchive *)(stream))->Archive_ReadDword(&seq->frames_per_second);
+    stream = ((struct CArchive *)(stream))->Archive_ReadDword(&seq->field_0x014);
+    stream = ((struct CArchive *)(stream))->Archive_ReadDword((uint32_t *)&seq->entry_count);
+    ((struct CArchive *)(stream))->Archive_ReadDword((uint32_t *)&seq->entry_count_multiplier);
+    if (format_version == 3)
+        ((struct CArchive *)(archive))->Archive_ReadDword(&seq->version);
     else
         seq->version = 0;
 
     int32_t count = seq->entry_count;
-    uint32_t *data = (uint32_t *)(uintptr_t)(uint32_t)seq->field_0x028;
+    uint32_t *elements = (uint32_t *)(uintptr_t)(uint32_t)seq->field_0x028;
     if (count == 0) {
-        if (data != NULL) {
-            lib_operator_delete((uint32_t)(uintptr_t)data);
+        if (elements != NULL) {
+            lib_operator_delete((uint32_t)(uintptr_t)elements);
             seq->field_0x028 = 0;
         }
         seq->element_capacity = 0;
         seq->element_count = 0;
-    } else if (data == NULL) {
+    } else if (elements == NULL) {
         seq->field_0x028 = lib_operator_new((uint32_t)count * 4u);
-        Mem_ZeroDwords((void *)(uintptr_t)(uint32_t)seq->field_0x028, count);
+        Memory_ZeroDwords((void *)(uintptr_t)(uint32_t)seq->field_0x028, count);
         seq->element_capacity = count;
         seq->element_count = count;
     } else if (count > seq->element_capacity) {
@@ -657,24 +657,24 @@ void CSpriteSequence::Serialize(struct CArchive *archive)
             else if (growth > 0x400)
                 growth = 0x400;
         }
-        int32_t capacity = (int32_t)((uint32_t)seq->element_capacity + (uint32_t)growth);
-        if (capacity < count)
-            capacity = count;
+        int32_t new_capacity = (int32_t)((uint32_t)seq->element_capacity + (uint32_t)growth);
+        if (new_capacity < count)
+            new_capacity = count;
 
-        int32_t allocation = lib_operator_new((uint32_t)capacity * 4u);
-        uint32_t *new_data = (uint32_t *)(uintptr_t)(uint32_t)allocation;
-        memcpy(new_data, (const void *)(uintptr_t)(uint32_t)seq->field_0x028,
+        int32_t allocation_handle = lib_operator_new((uint32_t)new_capacity * 4u);
+        uint32_t *new_elements = (uint32_t *)(uintptr_t)(uint32_t)allocation_handle;
+        memcpy(new_elements, (const void *)(uintptr_t)(uint32_t)seq->field_0x028,
                (uint32_t)seq->element_count * 4u);
         int32_t old_count = seq->element_count;
-        Mem_ZeroDwords(new_data + old_count, (int32_t)((uint32_t)count - (uint32_t)old_count));
+        Memory_ZeroDwords(new_elements + old_count, (int32_t)((uint32_t)count - (uint32_t)old_count));
         lib_operator_delete((uint32_t)seq->field_0x028);
         seq->element_count = count;
-        seq->field_0x028 = allocation;
-        seq->element_capacity = capacity;
+        seq->field_0x028 = allocation_handle;
+        seq->element_capacity = new_capacity;
     } else {
         int32_t old_count = seq->element_count;
         if (count > old_count)
-            Mem_ZeroDwords(data + old_count, (int32_t)((uint32_t)count - (uint32_t)old_count));
+            Memory_ZeroDwords(elements + old_count, (int32_t)((uint32_t)count - (uint32_t)old_count));
         seq->element_count = count;
     }
 
@@ -699,127 +699,127 @@ void CSpriteSequence::Serialize(struct CArchive *archive)
 }
 
 /* 0x428fe0 */
-void CSpriteSequenceMember::CSpriteSequenceMember_Destructor(void)
+void DwordArray::DwordArray_Destroy(void)
 {
-    struct CSpriteSequenceMember * self = this;
+    struct DwordArray * array = this;
 
-    self->vtable = g_vtbl_4a0c50;
-    if (self->data != NULL) {
-        lib_operator_delete((uint32_t)self->data);
+    array->vtable = g_dwordArrayVtable;
+    if (array->elements != NULL) {
+        lib_operator_delete((uint32_t)array->elements);
     }
-    self->vtable = (const struct CSpriteSequenceMemberVtable *)g_vtbl_4a1cc4;
+    array->vtable = (const struct CSpriteSequenceMemberVtable *)g_objectVtable;
 }
 
 /* 0x429040 */
-void CSpriteSequenceMember::DwordArray_Serialize(struct CArchive *ar)
+void DwordArray::DwordArray_Serialize(struct CArchive *archive)
 {
-    struct CSpriteSequenceMember * self = this;
+    struct DwordArray * array = this;
 
-    if (!(ar->mode & 1)) {
-        ((struct CArchive *)(ar))->lib_CArchive_WriteCount(self->size);
+    if (!(archive->mode & 1)) {
+        ((struct CArchive *)(archive))->lib_CArchive_WriteCount(array->element_count);
     } else {
-        int32_t count = ((struct CArchive *)(ar))->lib_CArchive_ReadCount();
+        int32_t count = ((struct CArchive *)(archive))->lib_CArchive_ReadCount();
         if (count == 0) {
-            if (self->data != NULL) {
-                lib_operator_delete((uint32_t)self->data);
-                self->data = NULL;
+            if (array->elements != NULL) {
+                lib_operator_delete((uint32_t)array->elements);
+                array->elements = NULL;
             }
-            self->capacity = 0;
-            self->size = 0;
-        } else if (self->data == NULL) {
-            self->data = (void *)lib_operator_new(count * 4);
-            memset(self->data, 0, (uint32_t)count * 4);
-            self->capacity = count;
-            self->size = count;
-        } else if (count <= self->capacity) {
-            if (count > self->size) {
-                uint32_t *elements = (unsigned int *)(self->data);
-                memset(elements + self->size, 0, (uint32_t)(count - self->size) * 4);
+            array->capacity = 0;
+            array->element_count = 0;
+        } else if (array->elements == NULL) {
+            array->elements = (void *)lib_operator_new(count * 4);
+            memset(array->elements, 0, (uint32_t)count * 4);
+            array->capacity = count;
+            array->element_count = count;
+        } else if (count <= array->capacity) {
+            if (count > array->element_count) {
+                uint32_t *elements = (unsigned int *)(array->elements);
+                memset(elements + array->element_count, 0, (uint32_t)(count - array->element_count) * 4);
             }
-            self->size = count;
+            array->element_count = count;
         } else {
-            int32_t grow = self->grow_by;
+            int32_t grow = array->growth;
             int32_t new_capacity;
-            uint32_t *new_data;
+            uint32_t *new_elements;
             uint32_t *tail;
             if (grow == 0) {
-                grow = self->size / 8;
+                grow = array->element_count / 8;
                 if (grow < 4) {
                     grow = 4;
                 } else if (grow > 0x400) {
                     grow = 0x400;
                 }
             }
-            new_capacity = self->capacity + grow;
+            new_capacity = array->capacity + grow;
             if (count >= new_capacity) {
                 new_capacity = count;
             }
-            new_data = (uint32_t *)lib_operator_new(new_capacity * 4);
-            memcpy(new_data, self->data, (uint32_t)self->size * 4);
-            tail = new_data + self->size;
-            memset(tail, 0, (uint32_t)(count - self->size) * 4);
-            lib_operator_delete((uint32_t)self->data);
-            self->data = new_data;
-            self->size = count;
-            self->capacity = new_capacity;
+            new_elements = (uint32_t *)lib_operator_new(new_capacity * 4);
+            memcpy(new_elements, array->elements, (uint32_t)array->element_count * 4);
+            tail = new_elements + array->element_count;
+            memset(tail, 0, (uint32_t)(count - array->element_count) * 4);
+            lib_operator_delete((uint32_t)array->elements);
+            array->elements = new_elements;
+            array->element_count = count;
+            array->capacity = new_capacity;
         }
     }
 
-    if (!(ar->mode & 1)) {
-        ((struct ObjUntyped *)((int32_t)ar))->lib_CArchive_Write((int32_t)self->data, self->size << 2);
+    if (!(archive->mode & 1)) {
+        ((struct ObjUntyped *)((int32_t)archive))->lib_CArchive_Write((int32_t)array->elements, array->element_count << 2);
     } else {
-        ((struct ObjUntyped *)((int32_t)ar))->lib_CArchive_Read((int32_t)self->data, self->size * 4);
+        ((struct ObjUntyped *)((int32_t)archive))->lib_CArchive_Read((int32_t)array->elements, array->element_count * 4);
     }
 }
 
 /* 0x4291d0 */
-uint32_t ObjUntyped::CSpriteSequenceMember_ScalarDeletingDestructor(uint8_t arg_2)
+uint32_t ObjUntyped::DwordArray_DeleteScalar(uint8_t delete_flags)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    ((struct CSpriteSequenceMember *)((struct CSpriteSequenceMember *)(uintptr_t)arg_1))->CSpriteSequenceMember_Destructor();
-    if (arg_2 & 0x1) {
-        lib_operator_delete(arg_1);
+    uint32_t array = (uint32_t)this;
+    ((struct DwordArray *)((struct DwordArray *)(uintptr_t)array))->DwordArray_Destroy();
+    if (delete_flags & 0x1) {
+        lib_operator_delete(array);
     }
-    return arg_1;
+    return array;
 }
 
 /* 0x4291f0 */
-uint32_t AM_STDCALL Mem_ZeroDwords(void *arg_1, int32_t arg_2)
+uint32_t AM_STDCALL Memory_ZeroDwords(void *destination, int32_t dword_count)
 {
-    uint32_t *edi = (uint32_t *)arg_1;
-    uint32_t count = (uint32_t)arg_2;
+    uint32_t *cursor = (uint32_t *)destination;
+    uint32_t remaining = (uint32_t)dword_count;
 
-    while (count != 0) {
-        *edi = 0;
-        edi = edi + 1;
-        count = count - 1;
+    while (remaining != 0) {
+        *cursor = 0;
+        cursor = cursor + 1;
+        remaining = remaining - 1;
     }
 
     return 0;
 }
 
 /* 0x429210 */
-struct CArchive * CArchive::CArchive_ReadDword_429210(uint32_t *out)
+struct CArchive * CArchive::Archive_ReadDword(uint32_t *destination)
 {
-    struct CArchive * self = this;
-    if ((uintptr_t)self->cursor + 4 > (uintptr_t)self->end) {
-        ((struct ObjUntyped *)((int32_t)self))->lib_CArchive_FillBuffer((uint32_t)((uintptr_t)self->cursor - (uintptr_t)self->end + 4));
+    struct CArchive * archive = this;
+    if ((uintptr_t)archive->cursor + 4 > (uintptr_t)archive->buffer_end) {
+        ((struct ObjUntyped *)((int32_t)archive))->lib_CArchive_FillBuffer((uint32_t)((uintptr_t)archive->cursor - (uintptr_t)archive->buffer_end + 4));
     }
-    *out = *(uint32_t *)self->cursor;
-    self->cursor += 4;
-    return self;
+    *destination = *(uint32_t *)archive->cursor;
+    archive->cursor += 4;
+    return archive;
 }
 
 /* 0x429250 */
-int32_t AM_FASTCALL LoadAxsFile(char *path, uint32_t flags)
+int32_t AM_FASTCALL SpriteCatalog_LoadFile(char *path, uint32_t flags)
 {
     struct CFile file;
     struct AFX_EXCEPTION_LINK exception_link;
     struct CArchive archive;
     char extension[4];
     struct CSpriteCatalog *catalog;
-    uint32_t result = 0;
-    uint32_t len;
+    uint32_t catalog_result = 0;
+    uint32_t path_length;
 
     ((struct ObjUntyped *)(&file))->lib_CFile_ctor();
     if (((struct ObjUntyped *)(&file))->lib_CFile_Open_member(path, 0, NULL) == 0) {
@@ -828,10 +828,10 @@ int32_t AM_FASTCALL LoadAxsFile(char *path, uint32_t flags)
     }
 
     catalog = AM_NEW_OBJECT(CSpriteCatalog);
-    result = (uint32_t)(uintptr_t)catalog;
+    catalog_result = (uint32_t)(uintptr_t)catalog;
 
-    len = (uint32_t)strlen(path);
-    memcpy(extension, path + len - 3, 4);
+    path_length = (uint32_t)strlen(path);
+    memcpy(extension, path + path_length - 3, 4);
     crt_strupr(extension);
     if (strcmp(extension, (const char *)a_4b4304) == 0)
         flags |= 0x200;
@@ -845,7 +845,7 @@ int32_t AM_FASTCALL LoadAxsFile(char *path, uint32_t flags)
     lib_AfxTryCleanup();
 
     ((struct ObjUntyped *)(&file))->lib_CFile_dtor();
-    return (int32_t)result;
+    return (int32_t)catalog_result;
 }
 
 /* 0x4293e0 */
@@ -858,70 +858,70 @@ void CSpriteCatalog::SpriteCatalog_Release(void)
 }
 
 /* 0x4293f0 */
-uint32_t AM_FASTCALL CSpriteCatalog_SetupSlotsFromTable_Forward_4293f0(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL CSpriteCatalog_ForwardSlotBuild(uint32_t catalog, uint32_t slot_table)
 {
-    return ((struct CSpriteCatalog *)(uintptr_t)arg_1)->CSpriteCatalog_SetupSlotsFromTable_428580((struct CatalogSlotTable *)((void *)arg_2));
+    return ((struct CSpriteCatalog *)(uintptr_t)catalog)->CSpriteCatalog_BuildSlots((struct CatalogSlotTable *)((void *)slot_table));
 }
 
 /* 0x429400 */
-uint32_t Rec429400Table::Table429400_ResolveMissingValuesFromSource(struct Rec429400Table *src)
+uint32_t SlotTable::SlotTable_BorrowMissingPayloads(struct SlotTable *source_table)
 {
-    struct Rec429400Table * tbl = this;
+    struct SlotTable * target_table = this;
 
-    uint32_t result = 1;
-    int32_t i;
+    uint32_t complete = 1;
+    int32_t target_index;
 
-    if (tbl->count <= 0) {
-        return result;
+    if (target_table->slot_count <= 0) {
+        return complete;
     }
 
-    for (i = 0; i < tbl->count; i++) {
-        struct Rec429400Entry *ent = &tbl->entries[i];
+    for (target_index = 0; target_index < target_table->slot_count; target_index++) {
+        struct SlotEntry *ent = &target_table->slots[target_index];
 
-        if (ent->value == 0) {
-            if (src != NULL && src->count > 0) {
-                int32_t j;
+        if (ent->slot_payload == 0) {
+            if (source_table != NULL && source_table->slot_count > 0) {
+                int32_t source_index;
 
-                for (j = 0; j < src->count; j++) {
-                    if (ent->key == src->entries[j].key) {
-                        ent->value = src->entries[j].value;
-                        ent->flag = 1;
+                for (source_index = 0; source_index < source_table->slot_count; source_index++) {
+                    if (ent->key == source_table->slots[source_index].key) {
+                        ent->slot_payload = source_table->slots[source_index].slot_payload;
+                        ent->borrowed = 1;
                         break;
                     }
                 }
             }
 
-            if (ent->value == 0) {
-                result = 0;
+            if (ent->slot_payload == 0) {
+                complete = 0;
             }
         }
     }
 
-    return result;
+    return complete;
 }
 
 /* 0x4294c0 */
-uint32_t ObjE4SeqTable::AnimSeq_DeleteAll(void)
+uint32_t AnimationSequenceTable::SequenceTable_ClearEntries(void)
 {
-    struct ObjE4SeqTable * table = this;
-    uint32_t result = 1;
+    struct AnimationSequenceTable * table = this;
+    uint32_t all_deleted = 1;
     int32_t count = table->entry_count;
-    struct ObjE4SeqEntry *entry = table->sequence_entries;
+    struct AnimationSequenceEntry *entry = table->entries;
 
     for (int32_t i = 0; i < count; ++i, ++entry) {
-        if (entry->anim_seq != NULL && entry->deleted == 0) {
-            ShowError(s_4b4308);
-            result = 0;
+        if (entry->sequence != NULL && entry->deleted == 0) {
+            Dialog_ShowError(s_4b4308);
+            all_deleted = 0;
         }
-        entry->anim_seq = NULL;
+        entry->sequence = NULL;
         entry->deleted = 0;
     }
 
-    return result;
+    return all_deleted;
 }
 
 /* 0x429520 */
-uint32_t thunk_AfxTryCleanup_429520(void)
+uint32_t thunk_AfxTryCleanup(void)
 {
     return lib_AfxTryCleanup();
 }

@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 
-extern "C" uint32_t Obj6a5944_SetFlagsOnAllGroupsAndItems_Then_CallCallbackThenFn4206a0_409ce0(void);
+extern "C" uint32_t Screen_RequestRedraw(void);
 
 extern "C" {
 uint32_t Dialog205_RunModal(const char *text, int32_t mode);

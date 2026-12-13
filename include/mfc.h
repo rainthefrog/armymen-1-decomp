@@ -31,24 +31,24 @@ struct CFileFind {
 
 struct TreeViewWnd {
     unsigned char unknown_0x000[0x1c];
-    void *field_0x01c;
+    void *hwnd;
 };
 
-struct TreeItemData {
+struct TreeItemPayload {
     unsigned char unknown_0x000[0x10];
-    unsigned int keep_on_clear;
+    unsigned int retain_item;
 };
 
-struct CrtFile {
+struct FileStream {
     char *_ptr;
     int _cnt;
     char *_base;
-    int _flag;
+    int stream_flags;
     int _file;
     int _charbuf;
     int _bufsiz;
     char *_tmpfname;
-    AM_METHODS(CrtFile)
+    AM_METHODS(FileStream)
 };
 #define CRT_IOEOF 0x10
 #define CRT_IOERR 0x20
@@ -56,8 +56,8 @@ struct CrtFile {
 struct AfxModuleState {
     void *field_0x000;
     void *field_0x004;
-    void *hInstance;
-    void *hResource;
+    void *instance_handle;
+    void *resource_handle;
 };
 
 #endif

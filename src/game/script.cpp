@@ -13,133 +13,133 @@
 #include "event_control.h"
 
 /* 0x451aa0 */
-int32_t ObjUntyped::Table699bf8_AppendEntry(void)
+int32_t ObjUntyped::Script_RegisterUnnamedItem(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    int32_t eax = g_namedItemCount;
-    if (eax == 0x100) {
-        eax = -1;
-        return eax;
+    int32_t item = (int32_t)this;
+    int32_t item_index = g_registeredItemCount;
+    if (item_index == 0x100) {
+        item_index = -1;
+        return item_index;
     }
-    ((void **)a_699bf8)[eax] = (void *)arg_1;
-    int32_t edx = eax;
-    edx <<= 5;
-    ((uint8_t *)a_69bbc0)[edx] = 0;
-    ((struct Obj4490d0 *)arg_1)->field_0x058 = eax + 1;
-    eax = g_namedItemCount;
-    eax++;
-    g_namedItemCount = eax;
-    return eax;
+    ((void **)a_699bf8)[item_index] = (void *)item;
+    int32_t name_offset = item_index;
+    name_offset <<= 5;
+    ((uint8_t *)a_69bbc0)[name_offset] = 0;
+    ((struct Sarge *)item)->event_id = item_index + 1;
+    item_index = g_registeredItemCount;
+    item_index++;
+    g_registeredItemCount = item_index;
+    return item_index;
 }
 
 /* 0x451ae0 */
-int32_t MapObject::Script_ProcessItemScript(void)
+int32_t MapObject::Script_RegisterNamedItem(void)
 {
-    struct MapObject * record = this;
+    struct MapObject * item = this;
     struct ScriptToken tokens[16];
     struct ScriptToken *names = (struct ScriptToken *)a_69bbc0;
-    int32_t count;
-    int32_t i;
+    int32_t token_count;
+    int32_t item_index;
 
-    if (record->string == NULL)
+    if (item->name == NULL)
         return 0;
-    count = Script_Tokenize(record->string, tokens, 16);
-    if (count < 0) {
-        ShowError(s_4c470c);
+    token_count = Script_TokenizeMessages(item->name, tokens, 16);
+    if (token_count < 0) {
+        Dialog_ShowError(s_4c470c);
         return -1;
     }
-    if (count == 0)
+    if (token_count == 0)
         return 0;
-    if (count > 2) {
-        ShowError(s_4c46e4);
+    if (token_count > 2) {
+        Dialog_ShowError(s_4c46e4);
         return -1;
     }
-    if (((struct ObjUntyped *)(tokens[0].text))->Script_ClassifyToken() != 3) {
-        ShowError(s_4c46a4, tokens[0].text);
+    if (((struct ObjUntyped *)(tokens[0].text))->Token_Classify() != 3) {
+        Dialog_ShowError(s_4c46a4, tokens[0].text);
         return -1;
     }
-    if (count == 2 && ((struct ObjUntyped *)(tokens[1].text))->Script_ClassifyToken() != 1) {
-        ShowError(s_4c4680, record->string);
+    if (token_count == 2 && ((struct ObjUntyped *)(tokens[1].text))->Token_Classify() != 1) {
+        Dialog_ShowError(s_4c4680, item->name);
         return -1;
     }
-    for (i = 0; i < (int32_t)g_namedItemCount; i++) {
-        if (strcmp(tokens[0].text, names[i].text) == 0) {
-            ShowError(s_4c461c, tokens[0].text);
+    for (item_index = 0; item_index < (int32_t)g_registeredItemCount; item_index++) {
+        if (strcmp(tokens[0].text, names[item_index].text) == 0) {
+            Dialog_ShowError(s_4c461c, tokens[0].text);
             return -1;
         }
     }
-    if (g_namedItemCount == 0x100) {
-        ShowError(s_4c4654, g_namedItemCount);
+    if (g_registeredItemCount == 0x100) {
+        Dialog_ShowError(s_4c4654, g_registeredItemCount);
         return -1;
     }
-    lib_sprintf(names[g_namedItemCount].text, s_4b2840, tokens[0].text);
-    ((struct MapObject **)a_699bf8)[g_namedItemCount] = record;
-    record->item_number = g_namedItemCount + 1;
-    g_namedItemCount++;
-    return g_namedItemCount;
+    lib_sprintf(names[g_registeredItemCount].text, g_stringFormat, tokens[0].text);
+    ((struct MapObject **)a_699bf8)[g_registeredItemCount] = item;
+    item->script_item_number = g_registeredItemCount + 1;
+    g_registeredItemCount++;
+    return g_registeredItemCount;
 }
 
 /* 0x451ca0 */
-uint32_t Script_RegisterGameObjects(void)
+uint32_t Script_RegisterItems(void)
 {
-    uint32_t *words;
-    int32_t i;
-    int32_t group;
-    int32_t army_idx;
-    int32_t item_no;
-    int32_t vehicle_no;
+    uint32_t *table_words;
+    int32_t word_index;
+    int32_t army_color;
+    int32_t army_index;
+    int32_t object_index;
+    int32_t vehicle_index;
     int32_t vehicle_count;
-    int32_t result;
+    int32_t registration_result;
     struct Army *army;
     struct ArmyItem *item;
 
-    words = (uint32_t *)a_69bbc0;
-    for (i = 0; i < 0x800; i++) {
-        words[i] = 0;
+    table_words = (uint32_t *)a_69bbc0;
+    for (word_index = 0; word_index < 0x800; word_index++) {
+        table_words[word_index] = 0;
     }
 
-    words = (uint32_t *)a_699bf8;
-    for (i = 0; i < 0x100; i++) {
-        words[i] = 0;
+    table_words = (uint32_t *)a_699bf8;
+    for (word_index = 0; word_index < 0x100; word_index++) {
+        table_words[word_index] = 0;
     }
 
-    g_namedItemCount = 0;
+    g_registeredItemCount = 0;
 
-    for (item_no = 0; item_no < g_4e30e8_count; item_no++) {
-        result = ((struct MapObject *)((int32_t)(uintptr_t)&g_4e30ec_recs[item_no]))->Script_ProcessItemScript();
-        if (result < 0) {
-            ShowError(s_4c47b8);
+    for (object_index = 0; object_index < g_mapObjectCount; object_index++) {
+        registration_result = ((struct MapObject *)((int32_t)(uintptr_t)&g_mapObjects[object_index]))->Script_RegisterNamedItem();
+        if (registration_result < 0) {
+            Dialog_ShowError(s_4c47b8);
         }
     }
 
-    for (group = 0; group < 4; group++) {
-        for (army_idx = 0; army_idx < 4; army_idx++) {
-            if ((int32_t)(int16_t)((struct ObjUntyped *)((uint32_t)army_idx))->Obj4b4188_GetArray218Entry_418bb0() != group) {
+    for (army_color = 0; army_color < 4; army_color++) {
+        for (army_index = 0; army_index < 4; army_index++) {
+            if ((int32_t)(int16_t)((struct ObjUntyped *)((uint32_t)army_index))->Obj4b4188_GetArray218Entry_418bb0() != army_color) {
                 continue;
             }
 
-            army = Army_Get(army_idx);
+            army = Army_Get(army_index);
 
             item = army->items_begin;
             while (item < army->items_end) {
-                result = ((struct MapObject *)((int32_t)(uintptr_t)item))->Script_ProcessItemScript();
-                if (result < 0) {
-                    ShowError(s_4c4790);
+                registration_result = ((struct MapObject *)((int32_t)(uintptr_t)item))->Script_RegisterNamedItem();
+                if (registration_result < 0) {
+                    Dialog_ShowError(s_4c4790);
                 }
                 item++;
             }
 
-            vehicle_count = (int8_t)army->deploy_count;
-            for (vehicle_no = 0; vehicle_no < vehicle_count; vehicle_no++) {
-                result = ((struct MapObject *)((int32_t)(uintptr_t)army->vehicles[vehicle_no]))->Script_ProcessItemScript();
-                if (result < 0) {
-                    ShowError(s_4c4764);
+            vehicle_count = (int8_t)army->vehicle_count;
+            for (vehicle_index = 0; vehicle_index < vehicle_count; vehicle_index++) {
+                registration_result = ((struct MapObject *)((int32_t)(uintptr_t)army->vehicles[vehicle_index]))->Script_RegisterNamedItem();
+                if (registration_result < 0) {
+                    Dialog_ShowError(s_4c4764);
                 }
             }
 
-            result = ((struct MapObject *)((int32_t)(uintptr_t)&army->sarge_obj))->Script_ProcessItemScript();
-            if (result < 0) {
-                ShowError(s_4c473c);
+            registration_result = ((struct MapObject *)((int32_t)(uintptr_t)&army->sarge))->Script_RegisterNamedItem();
+            if (registration_result < 0) {
+                Dialog_ShowError(s_4c473c);
             }
         }
     }
@@ -148,68 +148,68 @@ uint32_t Script_RegisterGameObjects(void)
 }
 
 /* 0x451dd0 */
-int32_t ObjUntyped::Event_ParseName(void)
+int32_t ObjUntyped::Script_FindItemNumber(void)
 {
-    void * arg_1 = (void *)this;
-    char *name = (char *)arg_1;
-    int len = 0;
-    char *p = name;
-    while (*p++) len++;
-    if (len > 0xf) {
-        ShowError((const char *)s_4c47e0, name);
+    void * input_name = (void *)this;
+    char *item_name = (char *)input_name;
+    int name_length = 0;
+    char *name_cursor = item_name;
+    while (*name_cursor++) name_length++;
+    if (name_length > 0xf) {
+        Dialog_ShowError((const char *)s_4c47e0, item_name);
         return -1;
     }
 
-    int idx = 0;
-    if (g_namedItemCount > 0) {
-        char *table = (char *)a_69bbc0;
+    int item_index = 0;
+    if (g_registeredItemCount > 0) {
+        char *item_names = (char *)a_69bbc0;
         do {
-            char *t = table + idx * 0x20;
-            char *n = name;
+            char *table_cursor = item_names + item_index * 0x20;
+            char *input_cursor = item_name;
             while (1) {
-                char tc = *t;
-                char nc = *n;
-                if (tc != nc) {
+                char table_char = *table_cursor;
+                char input_char = *input_cursor;
+                if (table_char != input_char) {
                     break;
                 }
-                if (tc == '\0') {
-                    return idx + 1;
+                if (table_char == '\0') {
+                    return item_index + 1;
                 }
-                t++; n++;
-                tc = *t;
-                nc = *n;
-                if (tc != nc) {
+                table_cursor++; input_cursor++;
+                table_char = *table_cursor;
+                input_char = *input_cursor;
+                if (table_char != input_char) {
                     break;
                 }
-                if (tc == '\0') {
-                    return idx + 1;
+                if (table_char == '\0') {
+                    return item_index + 1;
                 }
-                t++; n++;
+                table_cursor++; input_cursor++;
             }
-            idx++;
-        } while (idx < g_namedItemCount);
+            item_index++;
+        } while (item_index < g_registeredItemCount);
     }
 
-    char buf[64];
-    lib_sprintf(buf, (const char *)a_4b2840, name);
+    char prefix_buffer[64];
+    lib_sprintf(prefix_buffer, (const char *)a_4b2840, item_name);
 
-    const struct { const char *name; int32_t n; } colours[4] = {
+    const struct { const char *item_name; int32_t input_cursor; } colours[4] = {
         { s_4b2d4c, 0 }, { s_4b2d40, 2 }, { (const char *)a_4b2d48, 1 }, { s_4b2d38, 3 }
     };
     for (int c = 0; c < 4; c++) {
-        const char *cmp = colours[c].name;
+        const char *army_color = colours[c].item_name;
         if (c != 0) {
-            lib_sprintf(buf, (const char *)a_4b2840, name);
+            lib_sprintf(prefix_buffer, (const char *)a_4b2840, item_name);
         }
-        int cl = 0;
-        while (cmp[cl]) cl++;
-        buf[cl] = '\0';
-        const char *pc = cmp;
-        char *pbuf = buf;
-        while (*pc && *pc == *pbuf) { pc++; pbuf++; }
-        if (*pc == '\0' && *pbuf == '\0') {
-            uint32_t slot = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(colours[c].n);
-            if (g_armies[slot].active == 0) return 0;
+        int color_length = 0;
+        while (army_color[color_length]) color_length++;
+        prefix_buffer[color_length] = '\0';
+        const char *color_cursor = army_color;
+        char *prefix_cursor = prefix_buffer;
+        while (*color_cursor && *color_cursor == *prefix_cursor) { color_cursor++; prefix_cursor++; }
+        if (*color_cursor == '\0' && *prefix_cursor == '\0') {
+            uint32_t army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(colours[c].input_cursor);
+            if (g_armies[army_slot].active == 0) return 0;
         }
     }
 
@@ -217,98 +217,98 @@ int32_t ObjUntyped::Event_ParseName(void)
 }
 
 /* 0x4520b0 */
-uint32_t ObjUntyped::Table699bf4_GetByIndex(void)
+uint32_t ObjUntyped::Script_GetItemByNumber(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    if (arg_1 > 0 && arg_1 <= (int32_t)g_namedItemCount) {
-        return ((uint32_t *)a_699bf4)[arg_1];
+    int32_t item_number = (int32_t)this;
+    if (item_number > 0 && item_number <= (int32_t)g_registeredItemCount) {
+        return ((uint32_t *)a_699bf4)[item_number];
     }
     return 0;
 }
 
 /* 0x4520d0 */
-uint32_t AM_STDCALL Game_SetField7cFromObj4b4188_4520d0(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Game_SelectGreenWinner(uint32_t arg_1, uint32_t arg_2)
 {
     if (g_game->boot_camp_active != 0) {
-        g_505d10 = 2;
-        uint32_t ret = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(1);
-        g_game->army_slot_index = ret;
-        return 0;
+        g_winnerOutcomeCode = 2;
+        uint32_t army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(1);
+        g_game->army_slot_index = army_slot;
+        return army_slot;
     }
-    uint32_t tmp = ((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
-    g_505d10 = (tmp != 0) + 1;
-    uint32_t ret = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(0);
-    g_game->army_slot_index = ret;
-    return 0;
+    uint32_t local_army_color = ((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+    g_winnerOutcomeCode = (local_army_color != 0) + 1;
+    uint32_t army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(0);
+    g_game->army_slot_index = army_slot;
+    return army_slot;
 }
 
 /* 0x452130 */
-uint32_t AM_STDCALL Game_SetArray218Index_452130(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Game_SelectTanWinner(uint32_t arg_1, uint32_t arg_2)
 {
     if (g_game->boot_camp_active != 0) {
-        g_505d10 = 2;
-        uint32_t tmp = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(0);
-        g_game->army_slot_index = tmp;
-        return tmp;
+        g_winnerOutcomeCode = 2;
+        uint32_t training_army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(0);
+        g_game->army_slot_index = training_army_slot;
+        return training_army_slot;
     }
-    uint32_t tmp2 = ((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
-    g_505d10 = (tmp2 != 1) + 1;
-    uint32_t tmp3 = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(1);
-    g_game->army_slot_index = tmp3;
-    return tmp3;
+    uint32_t local_army_color = ((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+    g_winnerOutcomeCode = (local_army_color != 1) + 1;
+    uint32_t army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(1);
+    g_game->army_slot_index = army_slot;
+    return army_slot;
 }
 
 /* 0x4521a0 */
-uint32_t AM_STDCALL Game_SetField7cToArray218Index2_4521a0(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Game_SelectBlueWinner(uint32_t local_army_slot, uint32_t winner_color)
 {
     if (g_game->boot_camp_active == 0) {
-        uint16_t ax = ((struct ObjUntyped *)(arg_1))->Obj4b4188_GetArray218Entry_418bb0();
-        uint32_t edx = (ax != 2) + 1;
-        g_505d10 = edx;
-        arg_2 = 2;
+        uint16_t local_army_color = ((struct ObjUntyped *)(local_army_slot))->Obj4b4188_GetArray218Entry_418bb0();
+        uint32_t outcome_code = (local_army_color != 2) + 1;
+        g_winnerOutcomeCode = outcome_code;
+        winner_color = 2;
     } else {
-        g_505d10 = 2;
-        arg_2 = 0;
+        g_winnerOutcomeCode = 2;
+        winner_color = 0;
     }
-    uint32_t eax = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(arg_2);
-    g_game->army_slot_index = eax;
-    return eax;
+    uint32_t army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(winner_color);
+    g_game->army_slot_index = army_slot;
+    return army_slot;
 }
 
 /* 0x4521f0 */
-uint32_t AM_STDCALL Game_SetField7cToArray218Index3_4521f0(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Game_SelectGrayWinner(uint32_t local_army_slot, uint32_t winner_color)
 {
     if (g_game->boot_camp_active == 0) {
-        uint16_t ax = ((struct ObjUntyped *)(arg_1))->Obj4b4188_GetArray218Entry_418bb0();
-        uint32_t edx = (ax != 3) + 1;
-        g_505d10 = edx;
-        arg_2 = 3;
+        uint16_t local_army_color = ((struct ObjUntyped *)(local_army_slot))->Obj4b4188_GetArray218Entry_418bb0();
+        uint32_t outcome_code = (local_army_color != 3) + 1;
+        g_winnerOutcomeCode = outcome_code;
+        winner_color = 3;
     } else {
-        g_505d10 = 2;
-        arg_2 = 0;
+        g_winnerOutcomeCode = 2;
+        winner_color = 0;
     }
-    uint32_t eax = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(arg_2);
-    g_game->army_slot_index = eax;
-    return 0;
+    uint32_t army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(winner_color);
+    g_game->army_slot_index = army_slot;
+    return army_slot;
 }
 
 /* 0x452240 */
-uint32_t ObjUntyped::Table69a540_ContainsString(void)
+uint32_t ObjUntyped::Event_HasControlName(void)
 {
-    const char * arg_1 = (const char *)this;
+    const char * event_name = (const char *)this;
     const char (*entries)[0x24] = (const char (*)[0x24])a_69a540;
-    int32_t count = (int32_t)g_69dbc0;
-    int32_t i;
+    int32_t event_count = (int32_t)g_controlEventCount;
+    int32_t event_index;
 
-    for (i = 0; i < count; i++) {
-        const char *a = entries[i];
-        const char *b = arg_1;
-        while (*a == *b) {
-            if (*a == '\0') {
+    for (event_index = 0; event_index < event_count; event_index++) {
+        const char *table_cursor = entries[event_index];
+        const char *name_cursor = event_name;
+        while (*table_cursor == *name_cursor) {
+            if (*table_cursor == '\0') {
                 return 1U;
             }
-            a++;
-            b++;
+            table_cursor++;
+            name_cursor++;
         }
     }
     return 0U;
@@ -332,329 +332,329 @@ int event_names_equal(const char *left, const char *right)
 }
 
 /* 0x4522b0 */
-uint32_t ObjUntyped::ValidateEventName(void)
+uint32_t ObjUntyped::Event_RegisterControlName(void)
 {
-    void * arg_1 = (void *)this;
+    void * input_name = (void *)this;
 
-    const char *name = (const char *)(arg_1);
+    const char *event_name = (const char *)(input_name);
     const char *const *reserved;
-    struct EventControlEntry *entries = (struct EventControlEntry *)(a_69a540);
+    struct ControlEventName *entries = (struct ControlEventName *)(a_69a540);
     int32_t (*numbers)[sizeof(*entries) / sizeof(int32_t)] = (int32_t (*)[sizeof(*entries) / sizeof(int32_t)])a_69a560;
-    volatile uint16_t *uses = (unsigned short *)(a_69a3f8);
-    int32_t count;
-    int32_t i;
-    int32_t number;
+    volatile uint16_t *use_counts = (unsigned short *)(a_69a3f8);
+    int32_t event_count;
+    int32_t name_index;
+    int32_t event_id;
 
-    if (strlen(name) > 0x1f) {
-        ShowError(s_4c48b8, name, 0x1f);
+    if (strlen(event_name) > 0x1f) {
+        Dialog_ShowError(s_4c48b8, event_name, 0x1f);
         return (uint32_t)-2;
     }
 
     for (reserved = (const char *const *)a_4c3f30; reserved < (const char *const *)a_4c40a4; reserved++) {
-        if (event_names_equal(name, *reserved)) {
-            ShowError(s_4c4818, name);
+        if (event_names_equal(event_name, *reserved)) {
+            Dialog_ShowError(s_4c4818, event_name);
             return (uint32_t)-2;
         }
     }
 
-    for (i = 0; i < (int32_t)strlen(name); i++) {
-        if (name[i] == '_') {
-            ShowError(s_4c486c);
+    for (name_index = 0; name_index < (int32_t)strlen(event_name); name_index++) {
+        if (event_name[name_index] == '_') {
+            Dialog_ShowError(s_4c486c);
             return (uint32_t)-2;
         }
     }
 
-    count = (int32_t)g_69dbc0;
-    for (i = 0; i < count; i++) {
-        if (event_names_equal(entries[i].name, name))
+    event_count = (int32_t)g_controlEventCount;
+    for (name_index = 0; name_index < event_count; name_index++) {
+        if (event_names_equal(entries[name_index].name, event_name))
             break;
     }
 
-    if (i < count) {
-        uses[i]++;
-        return (uint32_t)numbers[i][0];
+    if (name_index < event_count) {
+        use_counts[name_index]++;
+        return (uint32_t)numbers[name_index][0];
     }
 
-    if (count == 0xa0) {
-        ShowError(s_4c4844);
+    if (event_count == 0xa0) {
+        Dialog_ShowError(s_4c4844);
         return (uint32_t)-2;
     }
 
-    lib_sprintf(entries[count].name, s_4b2840, name);
-    number = Counter4be610_Next();
-    count = (int32_t)g_69dbc0;
-    uses[count]++;
-    numbers[count][0] = number;
-    g_69dbc0 = (uint32_t)count + 1;
-    return (uint32_t)number;
+    lib_sprintf(entries[event_count].name, g_stringFormat, event_name);
+    event_id = Event_AllocateId();
+    event_count = (int32_t)g_controlEventCount;
+    use_counts[event_count]++;
+    numbers[event_count][0] = event_id;
+    g_controlEventCount = (uint32_t)event_count + 1;
+    return (uint32_t)event_id;
 }
 
 /* 0x452460 */
-int32_t AM_FASTCALL Event_SelectParam_452460(int32_t arg_1, int32_t arg_2)
+int32_t AM_FASTCALL Action_ResolveItemId(int32_t item_id, int32_t source_id)
 {
-    if (arg_1 == 0) {
+    if (item_id == 0) {
         return 0;
     }
-    if (arg_1 == -1) {
-        if (arg_2 == 0) {
+    if (item_id == -1) {
+        if (source_id == 0) {
             return 0;
         }
-        if (arg_1 == -1) {
-            return arg_2;
+        if (item_id == -1) {
+            return source_id;
         }
     }
-    return arg_1;
+    return item_id;
 }
 
 /* 0x452480 */
-uint32_t AM_FASTCALL Event_DispatchEntryByIndex_452480(struct CompoundEvent *ev, int32_t index, uint32_t arg)
+uint32_t AM_FASTCALL Action_Dispatch(struct CompoundEvent *compound_event, int32_t action_index, uint32_t source_id)
 {
-    struct ThingToDo *t = &ev->entries[index];
+    struct ScriptAction *t = &compound_event->actions[action_index];
     int32_t a, b;
-    struct ObjFlags427b80 *o;
+    struct StrategicObject *o;
 
-    if (t->field_0x00 != -2 && t->action_code != 0x20) {
-        return Event_DispatchOrQueue(t->event_id, (uint32_t)t->field_0x00, arg, t->trigger_delay, 0);
+    if (t->trigger_id != -2 && t->action_code != 0x20) {
+        return Event_Post(t->trigger_type, (uint32_t)t->trigger_id, source_id, t->trigger_delay, 0);
     }
     if (t->message_table_dword != 0) {
-        char buf[0x400] = {0};
-        lib_sprintf(buf, s_4b2840, t->message_table_dword);
-        t = &ev->entries[index];
-        int32_t message_op = (int8_t)t->operation;
+        char message_buffer[0x400] = {0};
+        lib_sprintf(message_buffer, g_stringFormat, t->message_table_dword);
+        t = &compound_event->actions[action_index];
+        int32_t message_op = (int8_t)t->message_operation;
         switch (message_op) {
         case 1:
-            return Obj696eac_AddWrappedText(buf, 0);
+            return Dashboard_AppendWrappedText(message_buffer, 0);
         case 2:
-            return ((struct ObjUntyped *)(t->message_table_dword))->Event_ShowBriefingAndInstallHandlers_441e70();
+            return ((struct ObjUntyped *)(t->message_table_dword))->Overlay_ShowBriefing();
         default:
             return (uint32_t)(message_op - 2);
         }
     }
 
-    uint32_t opcode = (uint32_t)t->action_code - 1;
-    switch (opcode) {
+    uint32_t action_opcode = (uint32_t)t->action_code - 1;
+    switch (action_opcode) {
     case 0:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        if (t->second_item_id == 0) {
-            return Army_ItemCellTarget_41d940(a, 1, t->behavior, t->field_0x18, t->field_0x24,
-                             (uint32_t)(uintptr_t)&t->map_coordinate, 0, t->field_0x34, t->event_type);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        if (t->target_item_id == 0) {
+            return Order_SetObjectDestination(a, 1, t->behavior, t->field_0x18, t->action_operand,
+                             (uint32_t)(uintptr_t)&t->position_x, 0, t->action_reference, t->arrival_event_type);
         }
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        t = &ev->entries[index];
-        return Army_ItemCellTarget_41d940(a, 1, t->behavior, t->field_0x18, t->field_0x24, 0, b,
-                         t->field_0x34, t->event_type);
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Order_SetObjectDestination(a, 1, t->behavior, t->field_0x18, t->action_operand, 0, b,
+                         t->action_reference, t->arrival_event_type);
     case 1:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        if (t->second_item_id != 0) {
-            b = Event_SelectParam_452460(t->second_item_id, arg);
-            t = &ev->entries[index];
-            return DispatchUnitDeployment(a, (uint32_t)t->field_0x18, 0, b);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        if (t->target_item_id != 0) {
+            b = Action_ResolveItemId(t->target_item_id, source_id);
+            t = &compound_event->actions[action_index];
+            return Deployment_DeployById(a, (uint32_t)t->field_0x18, 0, b);
         }
-        if ((int16_t)t->map_coordinate > 0 && (int16_t)t->map_coordinate_second > 0) {
-            return DispatchUnitDeployment(a, (uint32_t)t->field_0x18,
-                                          (uint32_t)(uintptr_t)&t->map_coordinate, 0);
+        if ((int16_t)t->position_x > 0 && (int16_t)t->position_y > 0) {
+            return Deployment_DeployById(a, (uint32_t)t->field_0x18,
+                                          (uint32_t)(uintptr_t)&t->position_x, 0);
         }
-        return DispatchUnitDeployment(a, (uint32_t)t->field_0x18, 0, 0);
+        return Deployment_DeployById(a, (uint32_t)t->field_0x18, 0, 0);
     case 2:
-        return ((struct ObjUntyped *)(Event_SelectParam_452460(t->item_id, arg)))->ObjId_DispatchByKind_41e300();
+        return ((struct ObjUntyped *)(Action_ResolveItemId(t->item_id, source_id)))->ObjectId_WithdrawObject();
     case 3:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        return ArmyItem_CopyFieldsFromItemById(a, b);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        return ArmyItem_CopyOrderById(a, b);
     case 4:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        return ObjId_HealByPercent(a, t->field_0x24);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return ObjectId_AdjustHitPointsByPercent(a, t->action_operand);
     case 5:
-        return ((struct ObjUntyped *)(Event_SelectParam_452460(t->item_id, arg)))->ObjId_ClearKindFlag_41e6c0();
+        return ((struct ObjUntyped *)(Action_ResolveItemId(t->item_id, source_id)))->ObjectId_ClearPendingOrder();
     case 6:
-        return ((struct ObjUntyped *)(Event_SelectParam_452460(t->item_id, arg)))->Army_SetFlagByIdKind_41e750();
+        return ((struct ObjUntyped *)(Action_ResolveItemId(t->item_id, source_id)))->ObjectId_SetPendingOrder();
     case 7:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        t = &ev->entries[index];
-        return Event_ArmyItemStoreObjectPosition_41e9c0(a, b, (uint32_t)t->behavior, (uint32_t)t->field_0x18,
-                         (uint32_t)t->field_0x34, (uint32_t)t->event_type);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Order_SetItemFollowTarget(a, b, (uint32_t)t->behavior, (uint32_t)t->field_0x18,
+                         (uint32_t)t->action_reference, (uint32_t)t->arrival_event_type);
     case 8:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        return Army_CopyObj1eTo1cOrRaise42dOr42fTo3ByEdx_41e250(a, t->field_0x24);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Army_ReplenishSargeOrLimits(a, t->action_operand);
     case 9:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        t = &ev->entries[index];
-        return ObjId_DispatchByTypeField(a, (uint32_t)(uintptr_t)&t->map_coordinate, b);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Deployment_RedeployById(a, (uint32_t)(uintptr_t)&t->position_x, b);
     case 10:
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        t = &ev->entries[index];
-        return SnapPositionAndQueueEvent_41eac0((uint32_t)(uintptr_t)&t->map_coordinate, b);
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Event_QueueAtSnappedPosition((uint32_t)(uintptr_t)&t->position_x, b);
     case 11:
-        if ((int8_t)t->weapon_count > 0) {
-            Army_SetPtrTableEntryField0c_448d30(t->weapon_slot, (int8_t)t->weapon_count);
+        if ((int8_t)t->byte_operand > 0) {
+            Sarge_SetWeaponSlotCount(t->weapon_slot, (int8_t)t->byte_operand);
         }
-        return GetArmy0_448da0();
+        return Army_GetPrimary();
     case 12:
-        Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        return Obj696eac_AddWrappedTextForKey((uint32_t)t->field_0x34, 100);
+        Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Obj696eac_AddWrappedTextForKey((uint32_t)t->action_reference, 100);
     case 13:
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        t = &ev->entries[index];
-        return Event_PlaySound_41ec70((const uint32_t *)(const void *)&t->map_coordinate, b, t->field_0x24);
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Event_PlaySoundAtObject((const uint32_t *)(const void *)&t->position_x, b, t->action_operand);
     case 14:
-        return ((struct ObjUntyped *)(Event_SelectParam_452460(t->item_id, arg)))->Event_ClearPosAndGridMaskOfObjId_41ef00();
+        return ((struct ObjUntyped *)(Action_ResolveItemId(t->item_id, source_id)))->Event_ClearMapObjectPosition();
     case 15:
-        return ((struct ObjUntyped *)(Event_SelectParam_452460(t->item_id, arg)))->ObjId_LookupDispatch_41e530();
+        return ((struct ObjUntyped *)(Action_ResolveItemId(t->item_id, source_id)))->ObjectId_DispatchResolvedObject();
     case 16:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        t = &ev->entries[index];
-        return Event_MoveRecToPosition_41ed40(a, (uint32_t *)(void *)&t->map_coordinate, b);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Event_MoveMapObject(a, (uint32_t *)(void *)&t->position_x, b);
     case 17:
-        switch ((uint32_t)t->field_0x24) {
+        switch ((uint32_t)t->action_operand) {
         case 0:
-            return KeyBindings_InstallListOnce_46bac0();
+            return Input_InstallBindingOverride();
         case 1:
-            return Viewport_SetCenterClampedFromG6a6590If6a659c_46bb00();
+            return Input_RestoreBindingOverride();
         case 2:
-            if (t->second_item_id == 0) {
+            if (t->target_item_id == 0) {
                 Nop_46bb90();
                 return 2;
             }
-            o = (struct ObjFlags427b80 *)((struct ObjUntyped *)(Event_SelectParam_452460(t->second_item_id, arg)))->ObjId_Lookup();
+            o = (struct StrategicObject *)((struct ObjUntyped *)(Action_ResolveItemId(t->target_item_id, source_id)))->ObjectId_Find();
             if (o == NULL) {
                 return 0;
             }
             Nop_46bba0();
             return (uint32_t)(uintptr_t)o;
         case 3:
-            if (t->second_item_id == 0) {
+            if (t->target_item_id == 0) {
                 Nop_46bbb0();
                 return 3;
             }
-            o = (struct ObjFlags427b80 *)((struct ObjUntyped *)(Event_SelectParam_452460(t->second_item_id, arg)))->ObjId_Lookup();
+            o = (struct StrategicObject *)((struct ObjUntyped *)(Action_ResolveItemId(t->target_item_id, source_id)))->ObjectId_Find();
             if (o == NULL) {
                 return 0;
             }
             Nop_46bbc0();
             return (uint32_t)(uintptr_t)o;
         default:
-            return (uint32_t)t->field_0x24;
+            return (uint32_t)t->action_operand;
         }
     case 18:
-        return Army_SetDwordAt4f9194BothWays_41ebf0((uint32_t)t->field_0x24, (uint32_t)(int32_t)(int8_t)t->weapon_count);
+        return Army_SetMutualAffiliation((uint32_t)t->action_operand, (uint32_t)(int32_t)(int8_t)t->byte_operand);
     case 19:
-        ((struct ObjUntyped *)(1))->Audio_StartOrStopSoundOfTable4fe4c0Entry();
-        t = &ev->entries[index];
-        if (t->field_0x24 == 0) {
+        ((struct ObjUntyped *)(1))->Audio_SetProgressSoundStopped();
+        t = &compound_event->actions[action_index];
+        if (t->action_operand == 0) {
             ((struct ObjUntyped *)(1))->SetG4e2118FromEcx_4036f0();
-        } else if (t->field_0x24 == 1) {
+        } else if (t->action_operand == 1) {
             ((struct ObjUntyped *)(0))->SetG4e2118FromEcx_4036f0();
         }
-        ((struct ObjUntyped *)(0))->Audio_StartOrStopSoundOfTable4fe4c0Entry();
+        ((struct ObjUntyped *)(0))->Audio_SetProgressSoundStopped();
         return 0;
     case 20:
-        return Army_ClearDword_41ec30((uint32_t)t->field_0x24, (uint32_t)(int32_t)(int8_t)t->weapon_count);
+        return Army_ClearMutualAffiliation((uint32_t)t->action_operand, (uint32_t)(int32_t)(int8_t)t->byte_operand);
     case 21:
-        o = (struct ObjFlags427b80 *)((struct ObjUntyped *)(Event_SelectParam_452460(t->item_id, arg)))->ObjId_Lookup();
+        o = (struct StrategicObject *)((struct ObjUntyped *)(Action_ResolveItemId(t->item_id, source_id)))->ObjectId_Find();
         if (o == NULL) {
             return 0;
         }
-        o->flags_listed_0x10 |= 0x10;
-        return ((struct ObjUntyped *)(o))->Obj691960_AddEntryIfAbsent();
+        o->strategic_flags |= 0x10;
+        return ((struct ObjUntyped *)(o))->MapView_AddObjectMarker();
     case 22:
-        o = (struct ObjFlags427b80 *)((struct ObjUntyped *)(Event_SelectParam_452460(t->item_id, arg)))->ObjId_Lookup();
+        o = (struct StrategicObject *)((struct ObjUntyped *)(Action_ResolveItemId(t->item_id, source_id)))->ObjectId_Find();
         if (o == NULL) {
             return 0;
         }
-        o->flags_listed_0x10 &= 0xef;
+        o->strategic_flags &= 0xef;
         {
-            uint32_t kind = (o->id >> 22) & 0xf;
-            if (kind >= 7 && kind <= 9) {
-                o->field_0x070 &= 0xf7;
+            uint32_t object_kind = (o->object_id >> 22) & 0xf;
+            if (object_kind >= 7 && object_kind <= 9) {
+                o->flags_070 &= 0xf7;
             }
         }
         return (uint32_t)(uintptr_t)o;
     case 23:
-        return ArmyItem_Call43b6c0Or43b660_41df50(Event_SelectParam_452460(t->item_id, arg), 1);
+        return ArmyItem_Call43b6c0Or43b660_41df50(Action_ResolveItemId(t->item_id, source_id), 1);
     case 24:
-        return ArmyItem_Call43b6c0Or43b660_41df50(Event_SelectParam_452460(t->item_id, arg), 0);
+        return ArmyItem_Call43b6c0Or43b660_41df50(Action_ResolveItemId(t->item_id, source_id), 0);
     case 25:
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        t = &ev->entries[index];
-        return Army_SnapPosThenConsumeKindCounterAndQueueEvent_41eae0((uint32_t)(uintptr_t)&t->map_coordinate, b, (uint32_t)t->field_0x24);
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Event_ConsumeLimitAndQueueAtPosition((uint32_t)(uintptr_t)&t->position_x, b, (uint32_t)t->action_operand);
     case 26:
-        return ((struct ObjUntyped *)(0))->Obj4b4188_SetFlagByArrayIndex();
+        return ((struct ObjUntyped *)(0))->Army_SetSlotFlag();
     case 27:
-        return ((struct ObjUntyped *)(0))->Array697528_ClearEntryForItem();
+        return ((struct ObjUntyped *)(0))->Army_ClearSlotFlag();
     case 28:
-        Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        return ((struct ObjUntyped *)(t->field_0x34))->Event_PlaySoundId_4032b0(0x801);
+        Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return ((struct ObjUntyped *)(t->action_reference))->Audio_PlayNewSoundFlags(0x801);
     case 29:
-        Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        return ((struct ObjUntyped *)(t->field_0x34))->Rec4d8108_ReleaseByIdIfValid();
+        Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return ((struct ObjUntyped *)(t->action_reference))->Audio_ReleaseSoundIfValid();
     case 30:
-        a = Event_SelectParam_452460(t->item_id, arg);
-        t = &ev->entries[index];
-        b = Event_SelectParam_452460(t->second_item_id, arg);
-        t = &ev->entries[index];
-        return Army_IncrementDwordArray_41ee50(a, b, t->field_0x24);
+        a = Action_ResolveItemId(t->item_id, source_id);
+        t = &compound_event->actions[action_index];
+        b = Action_ResolveItemId(t->target_item_id, source_id);
+        t = &compound_event->actions[action_index];
+        return Army_UpdateSlotPairCountOrIcons(a, b, t->action_operand);
     case 31: {
-        int32_t count = ev->event_count;
+        int32_t count = compound_event->participant_count;
         if (count <= 0) {
-            return opcode;
+            return action_opcode;
         }
         for (int32_t i = 0; i < count; i++) {
-            if (ev->event_types[i] != t->event_id || ev->event_ids[i] != t->field_0x00) {
+            if (compound_event->participant_types[i] != t->trigger_type || compound_event->participant_ids[i] != t->trigger_id) {
                 continue;
             }
-            uint32_t fired = (uint32_t)ev->fired_flags[i];
-            if (fired != 0) {
-                return fired;
+            uint32_t already_matched = (uint32_t)compound_event->match_flags[i];
+            if (already_matched != 0) {
+                return already_matched;
             }
-            uint32_t marked = (uint32_t)ev->marked_entries_count + 1;
-            ev->marked_entries_count = (int32_t)marked;
-            ev->fired_flags[i] = 1;
+            uint32_t marked = (uint32_t)compound_event->match_count + 1;
+            compound_event->match_count = (int32_t)marked;
+            compound_event->match_flags[i] = 1;
             return marked;
         }
-        return (uint32_t)(uintptr_t)&ev->event_ids[count];
+        return (uint32_t)(uintptr_t)&compound_event->participant_ids[count];
     }
     default:
-        return opcode;
+        return action_opcode;
     }
 }
 
 /* 0x452d40 */
-void AM_FASTCALL Event_RunEntriesByMode(struct CompoundEvent *ev, uint32_t arg)
+void AM_FASTCALL CompoundEvent_DispatchActions(struct CompoundEvent *compound_event, uint32_t source_id)
 {
-    if (ev->entries == NULL) {
+    if (compound_event->actions == NULL) {
         return;
     }
 
-    switch (ev->event_type) {
+    switch (compound_event->action_mode) {
     case 0: {
         int32_t i;
-        for (i = 0; i < ev->count; i++) {
-            Event_DispatchEntryByIndex_452480(ev, i, arg);
+        for (i = 0; i < compound_event->action_count; i++) {
+            Action_Dispatch(compound_event, i, source_id);
         }
         break;
     }
     case 1: {
-        int32_t idx = (int32_t)lib_rand() % ev->count;
-        Event_DispatchEntryByIndex_452480(ev, idx, arg);
+        int32_t random_action_index = (int32_t)lib_rand() % compound_event->action_count;
+        Action_Dispatch(compound_event, random_action_index, source_id);
         break;
     }
     case 2: {
-        Event_DispatchEntryByIndex_452480(ev, ev->action_index, arg);
-        ev->action_index = (int8_t)((ev->action_index + 1) % ev->count);
+        Action_Dispatch(compound_event, compound_event->action_index, source_id);
+        compound_event->action_index = (int8_t)((compound_event->action_index + 1) % compound_event->action_count);
         break;
     }
     default:
@@ -663,46 +663,46 @@ void AM_FASTCALL Event_RunEntriesByMode(struct CompoundEvent *ev, uint32_t arg)
 }
 
 /* 0x452db0 */
-uint32_t ObjUntyped::Script_IsBlankOrCR(void)
+uint32_t ObjUntyped::Token_IsInlineWhitespace(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint8_t cl = (uint8_t)arg_1;
-    if (cl == 0x20 || cl == 0x9 || cl == 0xd) {
+    uint32_t character_code = (uint32_t)this;
+    uint8_t character = (uint8_t)character_code;
+    if (character == 0x20 || character == 0x9 || character == 0xd) {
         return 1;
     }
     return 0;
 }
 
 /* 0x452dd0 */
-uint32_t ObjUntyped::Script_IsDelimiterChar(void)
+uint32_t ObjUntyped::Token_IsDelimiter(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint8_t cl = (uint8_t)arg_1;
-    if (cl == 0x29 || cl == 0x28 || cl == 0x2c || cl == 0x3c ||
-        cl == 0x3d || cl == 0x3e || cl == 0x7b || cl == 0x7d ||
-        cl == 0x26 || cl == 0x2b)
+    uint32_t character_code = (uint32_t)this;
+    uint8_t character = (uint8_t)character_code;
+    if (character == 0x29 || character == 0x28 || character == 0x2c || character == 0x3c ||
+        character == 0x3d || character == 0x3e || character == 0x7b || character == 0x7d ||
+        character == 0x26 || character == 0x2b)
         return 1;
     return 0;
 }
 
 /* 0x452e10 */
-uint32_t ObjUntyped::Script_LookupKeyword(void)
+uint32_t ObjUntyped::Token_IsKeyword(void)
 {
-    const char * str = (const char *)this;
+    const char * token_text = (const char *)this;
 
     const char *const *entry = (const char *const *)a_4c3f30;
     const char *const *end = (const char *const *)a_4c40a4;
 
     for (; entry < end; ++entry) {
-        const char *a = str;
-        const char *b = *entry;
+        const char *token_cursor = token_text;
+        const char *keyword_cursor = *entry;
 
-        while (*a == *b) {
-            if (*a == '\0') {
+        while (*token_cursor == *keyword_cursor) {
+            if (*token_cursor == '\0') {
                 return 1;
             }
-            ++a;
-            ++b;
+            ++token_cursor;
+            ++keyword_cursor;
         }
     }
 
@@ -710,778 +710,778 @@ uint32_t ObjUntyped::Script_LookupKeyword(void)
 }
 
 /* 0x452e70 */
-int32_t AM_FASTCALL Script_Tokenize(char *text, void *tokens, int32_t max)
+int32_t AM_FASTCALL Script_TokenizeMessages(char *script_text, void *token_buffer, int32_t token_limit)
 {
-    struct ScriptToken *token = (struct ScriptToken *)tokens;
-    char **messages = (char **)a_699ff8;
-    int32_t count = 0;
-    int32_t i = 0;
+    struct ScriptToken *token = (struct ScriptToken *)token_buffer;
+    char **message_table = (char **)a_699ff8;
+    int32_t token_count = 0;
+    int32_t text_index = 0;
 
-    if (text[0] == '\0')
+    if (script_text[0] == '\0')
         return 0;
 
     do {
-        if (count == max) {
-            ShowError(s_4c4940, max);
-            EdxMinus15FloorZeroPlus1_453110((uint32_t)tokens, count);
+        if (token_count == token_limit) {
+            Dialog_ShowError(s_4c4940, token_limit);
+            Token_ComputeContextStart((uint32_t)token_buffer, token_count);
             return -1;
         }
 
-        if (text[i] == '"') {
-            int32_t start = ++i;
-            int32_t len;
-            uint32_t size;
+        if (script_text[text_index] == '"') {
+            int32_t message_start = ++text_index;
+            int32_t message_length;
+            uint32_t allocation_size;
 
-            while (text[i] != '\0' && text[i] != '"') {
-                i++;
-                if (i - start > 0xc0) {
-                    ShowError(s_4c491c);
+            while (script_text[text_index] != '\0' && script_text[text_index] != '"') {
+                text_index++;
+                if (text_index - message_start > 0xc0) {
+                    Dialog_ShowError(s_4c491c);
                     return -1;
                 }
             }
-            if (text[i] == '\0') {
-                ShowError(s_4c48f0, text);
+            if (script_text[text_index] == '\0') {
+                Dialog_ShowError(s_4c48f0, script_text);
                 return -1;
             }
-            len = i - start;
-            size = len + 1;
-            messages[g_tokenCount] = (char *)lib_malloc(size);
-            messages[g_tokenCount][len] = '\0';
-            memcpy(messages[g_tokenCount], &text[start], len);
-            lib_sprintf(token->text, (const char *)a_4c49dc, g_tokenCount);
+            message_length = text_index - message_start;
+            allocation_size = message_length + 1;
+            message_table[g_scriptMessageCount] = (char *)lib_malloc(allocation_size);
+            message_table[g_scriptMessageCount][message_length] = '\0';
+            memcpy(message_table[g_scriptMessageCount], &script_text[message_start], message_length);
+            lib_sprintf(token->text, (const char *)a_4c49dc, g_scriptMessageCount);
             token++;
-            count++;
-            g_tokenCount++;
-            if (g_tokenCount == 0x100) {
-                ShowError(s_4c49b4, g_tokenCount);
-                g_tokenCount--;
+            token_count++;
+            g_scriptMessageCount++;
+            if (g_scriptMessageCount == 0x100) {
+                Dialog_ShowError(s_4c49b4, g_scriptMessageCount);
+                g_scriptMessageCount--;
             }
-            i++;
-        } else if (text[i] == '\\' || text[i] == '/') {
-            while (text[i] != '\0' && text[i] != '\n')
-                i++;
-        } else if (((struct ObjUntyped *)((uint8_t)text[i]))->Script_IsBlankOrCR() != 0 || text[i] == '\n') {
-            while (((struct ObjUntyped *)((uint8_t)text[i]))->Script_IsBlankOrCR() != 0 || text[i] == '\n')
-                i++;
-        } else if (((struct ObjUntyped *)((uint8_t)text[i]))->Script_IsDelimiterChar() != 0) {
-            lib_sprintf(token->text, (const char *)a_4c49b0, (int)(signed char)text[i]);
+            text_index++;
+        } else if (script_text[text_index] == '\\' || script_text[text_index] == '/') {
+            while (script_text[text_index] != '\0' && script_text[text_index] != '\n')
+                text_index++;
+        } else if (((struct ObjUntyped *)((uint8_t)script_text[text_index]))->Token_IsInlineWhitespace() != 0 || script_text[text_index] == '\n') {
+            while (((struct ObjUntyped *)((uint8_t)script_text[text_index]))->Token_IsInlineWhitespace() != 0 || script_text[text_index] == '\n')
+                text_index++;
+        } else if (((struct ObjUntyped *)((uint8_t)script_text[text_index]))->Token_IsDelimiter() != 0) {
+            lib_sprintf(token->text, (const char *)a_4c49b0, (int)(signed char)script_text[text_index]);
             token++;
-            count++;
-            i++;
+            token_count++;
+            text_index++;
         } else {
-            int32_t j = 0;
+            int32_t token_offset = 0;
 
             memset(token->text, 0, sizeof(token->text));
-            if (((struct ObjUntyped *)((uint8_t)text[i]))->Script_IsBlankOrCR() == 0) {
+            if (((struct ObjUntyped *)((uint8_t)script_text[text_index]))->Token_IsInlineWhitespace() == 0) {
                 do {
-                    if (text[i] == '\n' || text[i] == '\0' || ((struct ObjUntyped *)((uint8_t)text[i]))->Script_IsDelimiterChar() != 0)
+                    if (script_text[text_index] == '\n' || script_text[text_index] == '\0' || ((struct ObjUntyped *)((uint8_t)script_text[text_index]))->Token_IsDelimiter() != 0)
                         break;
-                    if (j < 31)
-                        token->text[j] = text[i];
-                    else if (j == 31)
-                        ShowError(s_4c4964, token->text);
-                    j++;
-                    i++;
-                } while (((struct ObjUntyped *)((uint8_t)text[i]))->Script_IsBlankOrCR() == 0);
+                    if (token_offset < 31)
+                        token->text[token_offset] = script_text[text_index];
+                    else if (token_offset == 31)
+                        Dialog_ShowError(s_4c4964, token->text);
+                    token_offset++;
+                    text_index++;
+                } while (((struct ObjUntyped *)((uint8_t)script_text[text_index]))->Token_IsInlineWhitespace() == 0);
             }
-            count++;
+            token_count++;
             token++;
         }
-    } while (text[i] != '\0');
+    } while (script_text[text_index] != '\0');
 
-    return count;
+    return token_count;
 }
 
 /* 0x453110 */
-int32_t AM_FASTCALL EdxMinus15FloorZeroPlus1_453110(uint32_t arg_1, int32_t arg_2)
+int32_t AM_FASTCALL Token_ComputeContextStart(uint32_t arg_1, int32_t token_index)
 {
-    int32_t v = arg_2 - 0xf;
-    if (v < 0) {
-        v = 0;
+    int32_t context_offset = token_index - 0xf;
+    if (context_offset < 0) {
+        context_offset = 0;
     }
-    return v + 1;
+    return context_offset + 1;
 }
 
 #define WITH_CHAR(ecx, ch) (((ecx) & 0xffffff00u) | (uint8_t)(ch))
 
-int32_t AM_FASTCALL ParseTokens(const char *src, char *tokens, int32_t max_tokens)
+int32_t AM_FASTCALL Script_TokenizeLines(const char *script_text, char *token_buffer, int32_t token_limit)
 {
 
     enum { TOKEN_SIZE = 32 };
-    int32_t count = 0;
-    int32_t index = 0;
-    char *slot = tokens;
-    uint32_t ecx = (uint32_t)(uintptr_t)src;
+    int32_t token_count = 0;
+    int32_t text_index = 0;
+    char *token_slot = token_buffer;
+    uint32_t ecx = (uint32_t)(uintptr_t)script_text;
 
-    while (src[index] != '\0') {
-        if (count == max_tokens) {
-            ShowError(s_4c49e0, count);
-            EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, count);
+    while (script_text[text_index] != '\0') {
+        if (token_count == token_limit) {
+            Dialog_ShowError(s_4c49e0, token_count);
+            Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_count);
             return -1;
         }
 
-        char ch = src[index];
-        if (ch == '\\' || ch == '/') {
+        char character = script_text[text_index];
+        if (character == '\\' || character == '/') {
             do {
-                ch = src[index + 1];
-                ++index;
-            } while (ch != '\0' && ch != '\n');
-            ecx = WITH_CHAR(ecx, ch);
+                character = script_text[text_index + 1];
+                ++text_index;
+            } while (character != '\0' && character != '\n');
+            ecx = WITH_CHAR(ecx, character);
             continue;
         }
 
-        ecx = WITH_CHAR(ecx, ch);
-        uint32_t blank = ((struct ObjUntyped *)(ecx))->Script_IsBlankOrCR();
-        ch = src[index];
-        ecx = WITH_CHAR(ecx, ch);
-        if (blank != 0) {
-            while (((struct ObjUntyped *)(ecx))->Script_IsBlankOrCR() != 0) {
-                ch = src[index + 1];
-                ++index;
-                ecx = WITH_CHAR(ecx, ch);
+        ecx = WITH_CHAR(ecx, character);
+        uint32_t is_whitespace = ((struct ObjUntyped *)(ecx))->Token_IsInlineWhitespace();
+        character = script_text[text_index];
+        ecx = WITH_CHAR(ecx, character);
+        if (is_whitespace != 0) {
+            while (((struct ObjUntyped *)(ecx))->Token_IsInlineWhitespace() != 0) {
+                character = script_text[text_index + 1];
+                ++text_index;
+                ecx = WITH_CHAR(ecx, character);
             }
             continue;
         }
 
-        if (ch == '\n') {
-            if (count <= 0 || slot[-TOKEN_SIZE] != '\n') {
-                lib_sprintf(slot, (const char *)a_4c4a00);
-                slot += TOKEN_SIZE;
-                ++count;
+        if (character == '\n') {
+            if (token_count <= 0 || token_slot[-TOKEN_SIZE] != '\n') {
+                lib_sprintf(token_slot, (const char *)a_4c4a00);
+                token_slot += TOKEN_SIZE;
+                ++token_count;
             }
             for (;;) {
-                ch = src[index];
-                ecx = WITH_CHAR(ecx, ch);
-                if (ch != '\n' && ((struct ObjUntyped *)(ecx))->Script_IsBlankOrCR() == 0) {
+                character = script_text[text_index];
+                ecx = WITH_CHAR(ecx, character);
+                if (character != '\n' && ((struct ObjUntyped *)(ecx))->Token_IsInlineWhitespace() == 0) {
                     break;
                 }
-                ++index;
+                ++text_index;
             }
             continue;
         }
 
-        if (((struct ObjUntyped *)(ecx))->Script_IsDelimiterChar() != 0) {
-            ecx = (uint32_t)(uintptr_t)slot;
-            lib_sprintf(slot, (const char *)a_4c49b0, (int)(int8_t)src[index]);
-            ++index;
+        if (((struct ObjUntyped *)(ecx))->Token_IsDelimiter() != 0) {
+            ecx = (uint32_t)(uintptr_t)token_slot;
+            lib_sprintf(token_slot, (const char *)a_4c49b0, (int)(int8_t)script_text[text_index]);
+            ++text_index;
         } else {
-            memset(slot, 0, TOKEN_SIZE);
-            ecx = (uint8_t)src[index];
-            int32_t length = 0;
-            while (((struct ObjUntyped *)(ecx))->Script_IsBlankOrCR() == 0) {
-                ch = src[index];
-                ecx = WITH_CHAR(ecx, ch);
-                if (ch == '\n' || ch == '\0' || ((struct ObjUntyped *)(ecx))->Script_IsDelimiterChar() != 0) {
+            memset(token_slot, 0, TOKEN_SIZE);
+            ecx = (uint8_t)script_text[text_index];
+            int32_t token_length = 0;
+            while (((struct ObjUntyped *)(ecx))->Token_IsInlineWhitespace() == 0) {
+                character = script_text[text_index];
+                ecx = WITH_CHAR(ecx, character);
+                if (character == '\n' || character == '\0' || ((struct ObjUntyped *)(ecx))->Token_IsDelimiter() != 0) {
                     break;
                 }
-                if (length < TOKEN_SIZE - 1) {
-                    slot[length] = src[index];
-                    ecx = (uint32_t)(uintptr_t)slot;
-                } else if (length == TOKEN_SIZE - 1) {
-                    ShowError(s_4c4964, slot);
+                if (token_length < TOKEN_SIZE - 1) {
+                    token_slot[token_length] = script_text[text_index];
+                    ecx = (uint32_t)(uintptr_t)token_slot;
+                } else if (token_length == TOKEN_SIZE - 1) {
+                    Dialog_ShowError(s_4c4964, token_slot);
                 }
-                ch = src[index + 1];
-                ++length;
-                ++index;
-                ecx = WITH_CHAR(ecx, ch);
+                character = script_text[text_index + 1];
+                ++token_length;
+                ++text_index;
+                ecx = WITH_CHAR(ecx, character);
             }
-            ecx = (uint32_t)count + 1;
+            ecx = (uint32_t)token_count + 1;
         }
-        ++count;
-        slot += TOKEN_SIZE;
+        ++token_count;
+        token_slot += TOKEN_SIZE;
     }
-    return count;
+    return token_count;
 }
 
 /* 0x4532e0 */
-uint32_t ObjUntyped::Script_ClassifyToken(void)
+uint32_t ObjUntyped::Token_Classify(void)
 {
-    char * arg_1 = (char *)this;
-    uint32_t length;
-    uint32_t index;
-    uint32_t dot_count;
-    unsigned char c;
+    char * token_text = (char *)this;
+    uint32_t token_length;
+    uint32_t text_index;
+    uint32_t decimal_points;
+    unsigned char character;
 
-    if (arg_1 == NULL)
+    if (token_text == NULL)
         return 0;
 
-    c = (unsigned char)arg_1[0];
-    if (c == 0)
+    character = (unsigned char)token_text[0];
+    if (character == 0)
         return 0;
-    if (c == '\n')
+    if (character == '\n')
         return 1;
-    if (c == '$')
+    if (character == '$')
         return 6;
 
-    if (((struct ObjUntyped *)(((uint32_t)(uintptr_t)arg_1 & ~0xffu) | c))->Script_IsDelimiterChar() != 0)
+    if (((struct ObjUntyped *)(((uint32_t)(uintptr_t)token_text & ~0xffu) | character))->Token_IsDelimiter() != 0)
         return 2;
-    if (((struct ObjUntyped *)(arg_1))->Script_LookupKeyword() != 0)
+    if (((struct ObjUntyped *)(token_text))->Token_IsKeyword() != 0)
         return 5;
 
-    if (c != '-') {
-        if ((char)c < '0' || (char)c > '9')
+    if (character != '-') {
+        if ((char)character < '0' || (char)character > '9')
             return 3;
     }
 
-    length = 0;
-    while (arg_1[length] != '\0')
-        ++length;
+    token_length = 0;
+    while (token_text[token_length] != '\0')
+        ++token_length;
 
-    dot_count = 0;
-    index = 1;
-    if (length <= index)
+    decimal_points = 0;
+    text_index = 1;
+    if (token_length <= text_index)
         return 4;
 
     for (;;) {
-        c = (unsigned char)arg_1[index];
-        if ((char)c < '0' || (char)c > '9') {
-            if (c != '.')
+        character = (unsigned char)token_text[text_index];
+        if ((char)character < '0' || (char)character > '9') {
+            if (character != '.')
                 return 3;
-            ++dot_count;
-            if (dot_count > 1)
+            ++decimal_points;
+            if (decimal_points > 1)
                 return 3;
         }
 
-        ++index;
-        length = 0;
-        while (arg_1[length] != '\0')
-            ++length;
-        if (index >= length)
-            return dot_count != 0 ? 7 : 4;
+        ++text_index;
+        token_length = 0;
+        while (token_text[token_length] != '\0')
+            ++token_length;
+        if (text_index >= token_length)
+            return decimal_points != 0 ? 7 : 4;
     }
 }
 
 /* 0x4533c0 */
 uint32_t ObjUntyped::Script_ParseWeaponType(void)
 {
-    void * arg_1 = (void *)this;
-    const char *str = (const char *)arg_1;
-    const char *target;
-    int result;
+    void * weapon_name = (void *)this;
+    const char *name_cursor = (const char *)weapon_name;
+    const char *keyword_cursor;
+    int comparison;
 
-    target = s_4b3c2c;
-    result = 0;
+    keyword_cursor = s_4b3c2c;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 2;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c4400;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c4400;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 3;
     }
 
-    str = (const char *)arg_1;
-    target = s_4b3c24;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4b3c24;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 4;
     }
 
-    str = (const char *)arg_1;
-    target = s_4b3c1c;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4b3c1c;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 5;
     }
 
-    str = (const char *)arg_1;
-    target = s_4b3c04;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4b3c04;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 9;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43f4;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43f4;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 10;
     }
 
-    str = (const char *)arg_1;
-    target = s_4b3be8;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4b3be8;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 11;
     }
 
-    str = (const char *)arg_1;
-    target = s_4b3bdc;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4b3bdc;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 12;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43e8;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43e8;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 13;
     }
 
-    str = (const char *)arg_1;
-    target = s_4b3bf0;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4b3bf0;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 20;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43e0;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43e0;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 14;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43d8;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43d8;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 15;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43cc;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43cc;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 16;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43c4;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43c4;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 17;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43b8;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43b8;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 18;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43ac;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43ac;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 19;
     }
 
-    str = (const char *)arg_1;
-    target = s_4c43a0;
-    result = 0;
+    name_cursor = (const char *)weapon_name;
+    keyword_cursor = s_4c43a0;
+    comparison = 0;
     while (1) {
-        char c = *str;
-        char t = *target;
-        if (c != t) {
-            result = -1;
+        char name_char = *name_cursor;
+        char keyword_char = *keyword_cursor;
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        if (c == 0) {
-            result = 0;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
-        c = str[1];
-        t = target[1];
-        if (c != t) {
-            result = -1;
+        name_char = name_cursor[1];
+        keyword_char = keyword_cursor[1];
+        if (name_char != keyword_char) {
+            comparison = -1;
             break;
         }
-        str += 2;
-        target += 2;
-        if (c == 0) {
-            result = 0;
+        name_cursor += 2;
+        keyword_cursor += 2;
+        if (name_char == 0) {
+            comparison = 0;
             break;
         }
     }
-    if (result == 0) {
+    if (comparison == 0) {
         return 19;
     }
 
@@ -1489,93 +1489,93 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
 }
 
 /* 0x453820 */
-uint32_t ObjUntyped::Script_ParseArmyType(void)
+uint32_t ObjUntyped::Script_ParseArmyColor(void)
 {
-    const char * name = (const char *)this;
+    const char * army_name = (const char *)this;
 
-    if (strcmp(name, s_4c4a40) == 0)
+    if (strcmp(army_name, s_4c4a40) == 0)
         return 0;
-    if (strcmp(name, a_4c4a3c) == 0)
+    if (strcmp(army_name, a_4c4a3c) == 0)
         return 1;
-    if (strcmp(name, s_4c4a34) == 0)
+    if (strcmp(army_name, s_4c4a34) == 0)
         return 2;
-    if (strcmp(name, s_4c4a2c) == 0 || strcmp(name, s_4c4a24) == 0)
+    if (strcmp(army_name, s_4c4a2c) == 0 || strcmp(army_name, s_4c4a24) == 0)
         return 3;
 
-    ShowError(s_4c4a04, name);
+    Dialog_ShowError(s_4c4a04, army_name);
     return UINT32_MAX;
 }
 
 /* 0x453980 */
-int32_t AM_FASTCALL Pack_HighWordPlus0x80PlusLow_453980(int32_t arg_1, int32_t arg_2)
+int32_t AM_FASTCALL Event_PackItemAndWeapon(int32_t item_number, int32_t weapon_type)
 {
-    return (arg_1 << 16) + arg_2 + 0x80;
+    return (item_number << 16) + weapon_type + 0x80;
 }
 
 /* 0x453990 */
-int32_t AM_FASTCALL Dword_PackEcxHighEdxLow_453990(int32_t high, int32_t low)
+int32_t AM_FASTCALL Event_PackItemPair(int32_t first_item_number, int32_t second_item_number)
 {
-    return (high << 16) + low;
+    return (first_item_number << 16) + second_item_number;
 }
 
 /* 0x4539a0 */
-int32_t AM_FASTCALL Obj4b4188_TableEntryPlusIndexTimes256(int32_t arg_1, int32_t arg_2)
+int32_t AM_FASTCALL Event_PackItemAndArmy(int32_t item_number, int32_t army_slot)
 {
-    int32_t *ptr = &g_obj_4b4188->field_0x218;
-    int32_t val = ptr[arg_2];
-    return val + (arg_1 << 8);
+    int32_t *player_table = &g_netConnection->army_by_slot;
+    int32_t player_entry = player_table[army_slot];
+    return player_entry + (item_number << 8);
 }
 
 /* 0x4539c0 */
-uint32_t AM_FASTCALL Event_FormatDescription(uint32_t event_type, int32_t event_number, void *output)
+uint32_t AM_FASTCALL Event_FormatDescription(uint32_t event_type, int32_t event_number, void *description_buffer)
 {
 
     switch (event_type) {
     case 0:
-        return lib_sprintf((char *)(output), s_4c4a60, event_number);
+        return lib_sprintf((char *)(description_buffer), s_4c4a60, event_number);
     case 1:
-        if (((struct ObjUntyped *)(event_number))->Array6a45d0_GetByIndex() != 0) {
-            return lib_sprintf((char *)(output), s_4c4b80, (const char *)(uintptr_t)((struct ObjUntyped *)(event_number))->Array6a45d0_GetByIndex());
+        if (((struct ObjUntyped *)(event_number))->Pad_GetName() != 0) {
+            return lib_sprintf((char *)(description_buffer), s_4c4b80, (const char *)(uintptr_t)((struct ObjUntyped *)(event_number))->Pad_GetName());
         }
-        return lib_sprintf((char *)(output), s_4c4b60, event_number);
+        return lib_sprintf((char *)(description_buffer), s_4c4b60, event_number);
     case 2:
-        if (((struct ObjUntyped *)(event_number))->Array6a45d0_GetByIndex() != 0) {
-            return lib_sprintf((char *)(output), s_4c4b58, (const char *)(uintptr_t)((struct ObjUntyped *)(event_number))->Array6a45d0_GetByIndex());
+        if (((struct ObjUntyped *)(event_number))->Pad_GetName() != 0) {
+            return lib_sprintf((char *)(description_buffer), s_4c4b58, (const char *)(uintptr_t)((struct ObjUntyped *)(event_number))->Pad_GetName());
         }
-        return lib_sprintf((char *)(output), s_4c4b38, event_number);
+        return lib_sprintf((char *)(description_buffer), s_4c4b38, event_number);
     case 3:
     case 4:
     case 5:
     case 6: {
         static const char *const named_formats[] = {s_4c4b2c, s_4c4b04, s_4c4ad8, s_4c4ab0};
         static const char *const unnamed_formats[] = {s_4c4b0c, s_4c4ae4, s_4c4abc, s_4c4a94};
-        if (event_number >= 1 && event_number <= (int32_t)g_namedItemCount) {
+        if (event_number >= 1 && event_number <= (int32_t)g_registeredItemCount) {
             const char (*names)[0x20] = (const char (*)[0x20])a_69bba0;
-            return lib_sprintf((char *)(output), named_formats[event_type - 3], names[event_number]);
+            return lib_sprintf((char *)(description_buffer), named_formats[event_type - 3], names[event_number]);
         }
-        return lib_sprintf((char *)(output), unnamed_formats[event_type - 3], event_number);
+        return lib_sprintf((char *)(description_buffer), unnamed_formats[event_type - 3], event_number);
     }
     case 7:
-        *(char *)output = '\0';
+        *(char *)description_buffer = '\0';
         return 0;
     case 8: {
-        const struct EventControlEntry *entries = (const struct EventControlEntry *)(a_69a540);
-        int32_t count = (int32_t)g_69dbc0;
-        for (int32_t i = 0; i < count; ++i) {
-            if (entries[i].event_number == event_number) {
-                return lib_sprintf((char *)(output), entries[i].name);
+        const struct ControlEventName *control_names = (const struct ControlEventName *)(a_69a540);
+        int32_t control_count = (int32_t)g_controlEventCount;
+        for (int32_t i = 0; i < control_count; ++i) {
+            if (control_names[i].event_id == event_number) {
+                return lib_sprintf((char *)(description_buffer), control_names[i].name);
             }
         }
-        return lib_sprintf((char *)(output), s_4c4b88, event_number);
+        return lib_sprintf((char *)(description_buffer), s_4c4b88, event_number);
     }
     case 9:
-        return lib_sprintf((char *)(output), s_4c4bb4);
+        return lib_sprintf((char *)(description_buffer), s_4c4bb4);
     case 10:
-        return lib_sprintf((char *)(output), s_4c4ba4);
+        return lib_sprintf((char *)(description_buffer), s_4c4ba4);
     case 17:
-        return lib_sprintf((char *)(output), s_4c4a7c, event_number);
+        return lib_sprintf((char *)(description_buffer), s_4c4a7c, event_number);
     default:
-        return lib_sprintf((char *)(output), s_4c4a48, (int32_t)event_type, event_number);
+        return lib_sprintf((char *)(description_buffer), s_4c4a48, (int32_t)event_type, event_number);
     }
 }
 
@@ -1602,516 +1602,516 @@ static int32_t str_len_453c80(const char *s)
 }
 
 /* 0x453c80 */
-int32_t AM_FASTCALL Event_ParseSpecialName(char *arg_1, int32_t *arg_2, int32_t *arg_3)
+int32_t AM_FASTCALL Event_ParseName(char *event_name, int32_t *event_type_out, int32_t *event_id_out)
 {
-    const char *wild = (const char *)a_4c4e8c;
-    char *tail;
-    int32_t val;
+    const char *wildcard_name = (const char *)a_4c4e8c;
+    char *name_suffix;
+    int32_t resolved_id;
 
-    if (str_eq_453c80(arg_1, s_4c4e90)) {
-        *arg_2 = 8;
-        *arg_3 = -2;
+    if (str_eq_453c80(event_name, s_4c4e90)) {
+        *event_type_out = 8;
+        *event_id_out = -2;
         return 1;
     }
-    if (str_eq_453c80(arg_1, wild)) {
-        *arg_2 = 8;
-        *arg_3 = -1;
+    if (str_eq_453c80(event_name, wildcard_name)) {
+        *event_type_out = 8;
+        *event_id_out = -1;
         return 1;
     }
 
-    if (crt_strncmp(arg_1, (const char *)a_4c4e88, 3) == 0) {
-        *arg_2 = 1;
-        tail = arg_1 + 3;
+    if (crt_strncmp(event_name, (const char *)a_4c4e88, 3) == 0) {
+        *event_type_out = 1;
+        name_suffix = event_name + 3;
         goto	parse_pad;
     }
-    if (crt_strncmp(arg_1, s_4c4e80, 4) == 0) {
-        *arg_2 = 2;
-        tail = arg_1 + 4;
+    if (crt_strncmp(event_name, s_4c4e80, 4) == 0) {
+        *event_type_out = 2;
+        name_suffix = event_name + 4;
         goto	parse_pad;
     }
 
-    if (crt_strncmp(arg_1, (const char *)a_4c4e44, 3) == 0) {
-        *arg_2 = 11;
-        tail = arg_1 + 3;
+    if (crt_strncmp(event_name, (const char *)a_4c4e44, 3) == 0) {
+        *event_type_out = 11;
+        name_suffix = event_name + 3;
         goto	parse_item_ge0;
     }
-    if (crt_strncmp(arg_1, s_4c4e3c, 5) == 0) {
-        *arg_2 = 12;
-        tail = arg_1 + 5;
+    if (crt_strncmp(event_name, s_4c4e3c, 5) == 0) {
+        *event_type_out = 12;
+        name_suffix = event_name + 5;
         goto	parse_item_ge0;
     }
-    if (crt_strncmp(arg_1, s_4c4e34, 5) == 0) {
-        *arg_2 = 13;
-        tail = arg_1 + 5;
+    if (crt_strncmp(event_name, s_4c4e34, 5) == 0) {
+        *event_type_out = 13;
+        name_suffix = event_name + 5;
         goto	parse_item_ge0;
     }
 
-    if (crt_strncmp(arg_1, s_4c4e2c, 4) == 0) {
-        *arg_2 = 4;
-        tail = arg_1 + 4;
+    if (crt_strncmp(event_name, s_4c4e2c, 4) == 0) {
+        *event_type_out = 4;
+        name_suffix = event_name + 4;
         goto	parse_item_gt0;
     }
-    if (crt_strncmp(arg_1, s_4c4e24, 7) == 0) {
-        *arg_2 = 3;
-        tail = arg_1 + 7;
+    if (crt_strncmp(event_name, s_4c4e24, 7) == 0) {
+        *event_type_out = 3;
+        name_suffix = event_name + 7;
         goto	parse_item_gt0;
     }
-    if (crt_strncmp(arg_1, s_4c4e1c, 7) == 0) {
-        *arg_2 = 6;
-        tail = arg_1 + 7;
+    if (crt_strncmp(event_name, s_4c4e1c, 7) == 0) {
+        *event_type_out = 6;
+        name_suffix = event_name + 7;
         goto	parse_item_gt0;
     }
-    if (crt_strncmp(arg_1, s_4c4e14, 6) == 0) {
-        *arg_2 = 5;
-        tail = arg_1 + 6;
+    if (crt_strncmp(event_name, s_4c4e14, 6) == 0) {
+        *event_type_out = 5;
+        name_suffix = event_name + 6;
         goto	parse_item_gt0;
     }
 
-    if (crt_strncmp(arg_1, s_4c4e0c, 4) == 0) {
-        int32_t len;
-        len = str_len_453c80(arg_1);
-        int32_t pos;
-        pos = 0;
-        int32_t i;
-        *arg_2 = 9;
-        for (i = 4; i < len; i++) {
-            if (arg_1[i] == '_') {
-                pos = i;
+    if (crt_strncmp(event_name, s_4c4e0c, 4) == 0) {
+        int32_t name_length;
+        name_length = str_len_453c80(event_name);
+        int32_t separator_index;
+        separator_index = 0;
+        int32_t name_index;
+        *event_type_out = 9;
+        for (name_index = 4; name_index < name_length; name_index++) {
+            if (event_name[name_index] == '_') {
+                separator_index = name_index;
             }
         }
-        if (pos == 0) {
-            ShowError(s_4c4dd8);
+        if (separator_index == 0) {
+            Dialog_ShowError(s_4c4dd8);
             return -1;
         }
-        arg_1[pos] = '\0';
-        val = ((struct ObjUntyped *)(arg_1 + 4))->Event_ParseName();
-        if (val > 0) {
-            uint32_t wtype;
-            wtype = ((struct ObjUntyped *)(arg_1 + pos + 1))->Script_ParseWeaponType();
-            int32_t second;
-            if (wtype != 0U) {
-                *arg_3 = Pack_HighWordPlus0x80PlusLow_453980(val, (int32_t)wtype);
-                arg_1[pos] = '_';
+        event_name[separator_index] = '\0';
+        resolved_id = ((struct ObjUntyped *)(event_name + 4))->Script_FindItemNumber();
+        if (resolved_id > 0) {
+            uint32_t weapon_type;
+            weapon_type = ((struct ObjUntyped *)(event_name + separator_index + 1))->Script_ParseWeaponType();
+            int32_t second_item_number;
+            if (weapon_type != 0U) {
+                *event_id_out = Event_PackItemAndWeapon(resolved_id, (int32_t)weapon_type);
+                event_name[separator_index] = '_';
                 return 1;
             }
-            second = ((struct ObjUntyped *)(arg_1 + pos + 1))->Event_ParseName();
-            if (second > 0) {
-                *arg_3 = Dword_PackEcxHighEdxLow_453990(val, second);
-                arg_1[pos] = '_';
+            second_item_number = ((struct ObjUntyped *)(event_name + separator_index + 1))->Script_FindItemNumber();
+            if (second_item_number > 0) {
+                *event_id_out = Event_PackItemPair(resolved_id, second_item_number);
+                event_name[separator_index] = '_';
                 return 1;
             }
-            if (second != 0) {
-                ShowError(s_4c4d70, arg_1 + pos + 1);
+            if (second_item_number != 0) {
+                Dialog_ShowError(s_4c4d70, event_name + separator_index + 1);
             }
-            *arg_3 = 0;
+            *event_id_out = 0;
             return 1;
         }
-        if (val != 0) {
-            ShowError(s_4c4da8, arg_1 + 4);
+        if (resolved_id != 0) {
+            Dialog_ShowError(s_4c4da8, event_name + 4);
         }
-        *arg_2 = 8;
-        *arg_3 = -2;
+        *event_type_out = 8;
+        *event_id_out = -2;
         return 1;
     }
 
-    if (crt_strncmp(arg_1, s_4c4d68, 5) == 0) {
-        int32_t len;
-        len = str_len_453c80(arg_1);
-        int32_t pos;
-        pos = 0;
-        int32_t i;
-        *arg_2 = 10;
-        for (i = 5; i < len; i++) {
-            if (arg_1[i] == '_') {
-                pos = i;
+    if (crt_strncmp(event_name, s_4c4d68, 5) == 0) {
+        int32_t name_length;
+        name_length = str_len_453c80(event_name);
+        int32_t separator_index;
+        separator_index = 0;
+        int32_t name_index;
+        *event_type_out = 10;
+        for (name_index = 5; name_index < name_length; name_index++) {
+            if (event_name[name_index] == '_') {
+                separator_index = name_index;
             }
         }
-        if (pos == 0) {
-            ShowError(s_4c4d34);
+        if (separator_index == 0) {
+            Dialog_ShowError(s_4c4d34);
             return -1;
         }
-        arg_1[pos] = '\0';
-        val = ((struct ObjUntyped *)(arg_1 + 5))->Event_ParseName();
-        if (val > 0) {
-            uint32_t wtype;
-            wtype = ((struct ObjUntyped *)(arg_1 + pos + 1))->Script_ParseWeaponType();
-            int32_t second;
-            if (wtype != 0U) {
-                *arg_3 = Pack_HighWordPlus0x80PlusLow_453980(val, (int32_t)wtype);
-                arg_1[pos] = '_';
+        event_name[separator_index] = '\0';
+        resolved_id = ((struct ObjUntyped *)(event_name + 5))->Script_FindItemNumber();
+        if (resolved_id > 0) {
+            uint32_t weapon_type;
+            weapon_type = ((struct ObjUntyped *)(event_name + separator_index + 1))->Script_ParseWeaponType();
+            int32_t second_item_number;
+            if (weapon_type != 0U) {
+                *event_id_out = Event_PackItemAndWeapon(resolved_id, (int32_t)weapon_type);
+                event_name[separator_index] = '_';
                 return 1;
             }
-            second = ((struct ObjUntyped *)(arg_1 + pos + 1))->Event_ParseName();
-            if (second > 0) {
-                *arg_3 = Dword_PackEcxHighEdxLow_453990(val, second);
-                arg_1[pos] = '_';
+            second_item_number = ((struct ObjUntyped *)(event_name + separator_index + 1))->Script_FindItemNumber();
+            if (second_item_number > 0) {
+                *event_id_out = Event_PackItemPair(resolved_id, second_item_number);
+                event_name[separator_index] = '_';
                 return 1;
             }
-            if (second != 0) {
-                ShowError(s_4c4ccc, arg_1 + pos + 1);
+            if (second_item_number != 0) {
+                Dialog_ShowError(s_4c4ccc, event_name + separator_index + 1);
             }
-            *arg_3 = 0;
+            *event_id_out = 0;
             return 1;
         }
-        if (val != 0) {
-            ShowError(s_4c4d04, arg_1 + 4);
+        if (resolved_id != 0) {
+            Dialog_ShowError(s_4c4d04, event_name + 4);
         }
-        *arg_2 = 8;
-        *arg_3 = -2;
+        *event_type_out = 8;
+        *event_id_out = -2;
         return 1;
     }
 
-    if (crt_strncmp(arg_1, s_4c4cc4, 5) == 0) {
-        int32_t len;
-        len = str_len_453c80(arg_1);
-        int32_t pos;
-        pos = 0;
-        int32_t i;
-        *arg_2 = 17;
-        for (i = 5; i < len; i++) {
-            if (arg_1[i] == '_') {
-                pos = i;
+    if (crt_strncmp(event_name, s_4c4cc4, 5) == 0) {
+        int32_t name_length;
+        name_length = str_len_453c80(event_name);
+        int32_t separator_index;
+        separator_index = 0;
+        int32_t name_index;
+        *event_type_out = 17;
+        for (name_index = 5; name_index < name_length; name_index++) {
+            if (event_name[name_index] == '_') {
+                separator_index = name_index;
             }
         }
-        if (pos == 0) {
-            ShowError(s_4c4c90);
+        if (separator_index == 0) {
+            Dialog_ShowError(s_4c4c90);
             return -1;
         }
-        arg_1[pos] = '\0';
-        val = ((struct ObjUntyped *)(arg_1 + 5))->Event_ParseName();
-        if (val > 0) {
-            int32_t army;
-            army = (int32_t)((struct ObjUntyped *)(arg_1 + pos + 1))->Script_ParseArmyType();
-            if (army < 0) {
-                ShowError(s_4c4c30, arg_1 + pos + 1);
+        event_name[separator_index] = '\0';
+        resolved_id = ((struct ObjUntyped *)(event_name + 5))->Script_FindItemNumber();
+        if (resolved_id > 0) {
+            int32_t army_color;
+            army_color = (int32_t)((struct ObjUntyped *)(event_name + separator_index + 1))->Script_ParseArmyColor();
+            if (army_color < 0) {
+                Dialog_ShowError(s_4c4c30, event_name + separator_index + 1);
                 return -1;
             }
-            *arg_3 = Obj4b4188_TableEntryPlusIndexTimes256(val, (int32_t)((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(army));
-            arg_1[pos] = '_';
+            *event_id_out = Event_PackItemAndArmy(resolved_id, (int32_t)((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(army_color));
+            event_name[separator_index] = '_';
             return 1;
         }
-        if (val != 0) {
-            ShowError(s_4c4c60, arg_1 + 4);
+        if (resolved_id != 0) {
+            Dialog_ShowError(s_4c4c60, event_name + 4);
         }
-        *arg_2 = 8;
-        *arg_3 = -2;
+        *event_type_out = 8;
+        *event_id_out = -2;
         return 1;
     }
 
     {
-        int32_t len;
-        len = str_len_453c80(arg_1);
-        int32_t i;
-        for (i = 0; i < len; i++) {
-            if (arg_1[i] == '_') {
-                ShowError(s_4c4bc8, arg_1);
+        int32_t name_length;
+        name_length = str_len_453c80(event_name);
+        int32_t name_index;
+        for (name_index = 0; name_index < name_length; name_index++) {
+            if (event_name[name_index] == '_') {
+                Dialog_ShowError(s_4c4bc8, event_name);
                 return -1;
             }
         }
     }
-    *arg_2 = 8;
-    if (str_eq_453c80(arg_1, wild)) {
-        *arg_3 = -1;
+    *event_type_out = 8;
+    if (str_eq_453c80(event_name, wildcard_name)) {
+        *event_id_out = -1;
         return 1;
     }
-    val = (int32_t)((struct ObjUntyped *)(arg_1))->ValidateEventName();
-    *arg_3 = val;
-    if (val >= 0) {
+    resolved_id = (int32_t)((struct ObjUntyped *)(event_name))->Event_RegisterControlName();
+    *event_id_out = resolved_id;
+    if (resolved_id >= 0) {
         return 1;
     }
-    ShowError(s_4c4c00, arg_1);
+    Dialog_ShowError(s_4c4c00, event_name);
     return -1;
 
 parse_pad:
-    if (str_eq_453c80(tail, wild)) {
-        *arg_3 = -1;
+    if (str_eq_453c80(name_suffix, wildcard_name)) {
+        *event_id_out = -1;
         return 1;
     }
-    val = ((struct ObjUntyped *)(tail))->Table6a45d0_FindIndexByString();
-    *arg_3 = val;
-    if (val >= 0) {
+    resolved_id = ((struct ObjUntyped *)(name_suffix))->Pad_FindByName();
+    *event_id_out = resolved_id;
+    if (resolved_id >= 0) {
         return 1;
     }
-    ShowError(s_4c4e48, arg_1);
-    *arg_2 = 8;
-    *arg_3 = -2;
+    Dialog_ShowError(s_4c4e48, event_name);
+    *event_type_out = 8;
+    *event_id_out = -2;
     return 1;
 
 parse_item_ge0:
-    if (str_eq_453c80(tail, wild)) {
-        *arg_3 = -1;
+    if (str_eq_453c80(name_suffix, wildcard_name)) {
+        *event_id_out = -1;
         return 1;
     }
-    val = ((struct ObjUntyped *)(tail))->Event_ParseName();
-    *arg_3 = val;
-    if (val >= 0) {
+    resolved_id = ((struct ObjUntyped *)(name_suffix))->Script_FindItemNumber();
+    *event_id_out = resolved_id;
+    if (resolved_id >= 0) {
         return 1;
     }
-    ShowError(s_4c4e48, arg_1);
-    *arg_2 = 8;
-    *arg_3 = -2;
+    Dialog_ShowError(s_4c4e48, event_name);
+    *event_type_out = 8;
+    *event_id_out = -2;
     return 1;
 
 parse_item_gt0:
-    if (str_eq_453c80(tail, wild)) {
-        *arg_3 = -1;
+    if (str_eq_453c80(name_suffix, wildcard_name)) {
+        *event_id_out = -1;
         return 1;
     }
-    val = ((struct ObjUntyped *)(tail))->Event_ParseName();
-    *arg_3 = val;
-    if (val > 0) {
+    resolved_id = ((struct ObjUntyped *)(name_suffix))->Script_FindItemNumber();
+    *event_id_out = resolved_id;
+    if (resolved_id > 0) {
         return 1;
     }
-    if (val != 0) {
-        ShowError(s_4c4e48, arg_1);
+    if (resolved_id != 0) {
+        Dialog_ShowError(s_4c4e48, event_name);
     }
-    *arg_2 = 8;
-    *arg_3 = -2;
+    *event_type_out = 8;
+    *event_id_out = -2;
     return 1;
 }
 
 /* 0x454540 */
-int32_t AM_FASTCALL Script_ProcessEventList(int32_t arg_1, int32_t arg_2, struct CompoundEvent *arg_3)
+int32_t AM_FASTCALL CompoundEvent_ParseParticipants(int32_t tokens, int32_t token_count, struct CompoundEvent *compound_event)
 {
 
-    int32_t loc_14 = 0;
-    int32_t loc_1c = 0;
+    int32_t event_id = 0;
+    int32_t event_type = 0;
     struct CompoundEvent *obj;
     struct ScriptToken *tok;
-    int32_t edi = 0;
+    int32_t consumed_tokens = 0;
 
-    if (arg_2 < 1) {
-        ShowError(s_4c4efc);
+    if (token_count < 1) {
+        Dialog_ShowError(s_4c4efc);
         return -1;
     }
 
-    obj = arg_3;
-    tok = (struct ScriptToken *)(uintptr_t)arg_1;
+    obj = compound_event;
+    tok = (struct ScriptToken *)(uintptr_t)tokens;
 
     for (;;) {
-        if (((struct ObjUntyped *)(tok->text))->Script_ClassifyToken() != 3) {
+        if (((struct ObjUntyped *)(tok->text))->Token_Classify() != 3) {
             break;
         }
-        if (obj->event_count == 0x10) {
-            ShowError(s_4c4ec0);
-            EdxMinus15FloorZeroPlus1_453110(loc_14, edi);
+        if (obj->participant_count == 0x10) {
+            Dialog_ShowError(s_4c4ec0);
+            Token_ComputeContextStart(event_id, consumed_tokens);
             return -1;
         }
-        if (Event_ParseSpecialName(tok->text, &loc_1c, &loc_14) < 0) {
-            ShowError(s_4c4e98, (uint32_t)(uintptr_t)tok);
-            EdxMinus15FloorZeroPlus1_453110(arg_1, edi);
+        if (Event_ParseName(tok->text, &event_type, &event_id) < 0) {
+            Dialog_ShowError(s_4c4e98, (uint32_t)(uintptr_t)tok);
+            Token_ComputeContextStart(tokens, consumed_tokens);
             return -1;
         }
-        obj->event_types[obj->event_count] = loc_1c;
-        obj->event_ids[obj->event_count] = loc_14;
-        obj->event_count += 1;
+        obj->participant_types[obj->participant_count] = event_type;
+        obj->participant_ids[obj->participant_count] = event_id;
+        obj->participant_count += 1;
         tok++;
-        edi += 1;
-        if (edi >= arg_2) {
+        consumed_tokens += 1;
+        if (consumed_tokens >= token_count) {
             break;
         }
     }
 
-    return edi;
+    return consumed_tokens;
 }
 
 /* 0x454640 */
-uint32_t AM_FASTCALL Script_ExpectToken(char *tokens, int32_t token_count, int32_t *index_ptr, const char *expected)
+uint32_t AM_FASTCALL Token_Expect(char *token_buffer, int32_t token_count, int32_t *token_index_out, const char *expected_token)
 {
 
-    int32_t idx = *index_ptr;
-    if (idx == token_count) {
+    int32_t token_index = *token_index_out;
+    if (token_index == token_count) {
         return 0xffffffffu;
     }
 
-    char *actual = &tokens[idx * 32];
-    if (strcmp(actual, expected) != 0) {
-        ShowError(s_4c4f28, expected, actual);
-        EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, *index_ptr);
+    char *actual_token = &token_buffer[token_index * 32];
+    if (strcmp(actual_token, expected_token) != 0) {
+        Dialog_ShowError(s_4c4f28, expected_token, actual_token);
+        Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, *token_index_out);
         return 0xffffffffu;
     }
 
-    *index_ptr = idx + 1;
+    *token_index_out = token_index + 1;
     return 0;
 }
 
 /* 0x4546d0 */
-uint32_t AM_FASTCALL Script_GetItemByName(void *arg_1, int32_t arg_2, void *arg_3)
+uint32_t AM_FASTCALL Script_ParseItemId(void *tokens, int32_t token_count, void *item_id_out)
 {
-    uint32_t edi = (uint32_t)arg_1;
-    uint32_t edx = (uint32_t)arg_2;
+    uint32_t token_address = (uint32_t)tokens;
+    uint32_t available_tokens = (uint32_t)token_count;
     uint32_t eax;
     uint32_t esi;
     uint32_t bl;
     uint32_t cl;
-    uint32_t *pu_v4;
+    uint32_t *item_pointer;
     int32_t i_v5;
 
-    if (edx == 0) {
+    if (available_tokens == 0) {
         return 0xffffffff;
     }
 
     {
-        const char *str = (const char *)edi;
-        const char *pat = (const char *)s_4c4a40;
-        int match = 1;
+        const char *token_cursor = (const char *)token_address;
+        const char *keyword_cursor = (const char *)s_4c4a40;
+        int keyword_match = 1;
         while (1) {
-            if (str[0] != pat[0]) { match = 0; break; }
-            if (str[0] == 0) break;
-            if (str[1] != pat[1]) { match = 0; break; }
-            if (str[1] == 0) break;
-            str += 2;
-            pat += 2;
+            if (token_cursor[0] != keyword_cursor[0]) { keyword_match = 0; break; }
+            if (token_cursor[0] == 0) break;
+            if (token_cursor[1] != keyword_cursor[1]) { keyword_match = 0; break; }
+            if (token_cursor[1] == 0) break;
+            token_cursor += 2;
+            keyword_cursor += 2;
         }
-        if (match) {
-            *(uint32_t *)arg_3 = 0xfffffffe;
+        if (keyword_match) {
+            *(uint32_t *)item_id_out = 0xfffffffe;
             return 1;
         }
     }
 
     {
-        const char *str = (const char *)edi;
-        const char *pat = (const char *)a_4c4a3c;
-        int match = 1;
+        const char *token_cursor = (const char *)token_address;
+        const char *keyword_cursor = (const char *)a_4c4a3c;
+        int keyword_match = 1;
         while (1) {
-            if (str[0] != pat[0]) { match = 0; break; }
-            if (str[0] == 0) break;
-            if (str[1] != pat[1]) { match = 0; break; }
-            if (str[1] == 0) break;
-            str += 2;
-            pat += 2;
+            if (token_cursor[0] != keyword_cursor[0]) { keyword_match = 0; break; }
+            if (token_cursor[0] == 0) break;
+            if (token_cursor[1] != keyword_cursor[1]) { keyword_match = 0; break; }
+            if (token_cursor[1] == 0) break;
+            token_cursor += 2;
+            keyword_cursor += 2;
         }
-        if (match) {
-            *(uint32_t *)arg_3 = 0xfffffffd;
+        if (keyword_match) {
+            *(uint32_t *)item_id_out = 0xfffffffd;
             return 1;
         }
     }
 
     {
-        const char *str = (const char *)edi;
-        const char *pat = (const char *)s_4c4a34;
-        int match = 1;
+        const char *token_cursor = (const char *)token_address;
+        const char *keyword_cursor = (const char *)s_4c4a34;
+        int keyword_match = 1;
         while (1) {
-            if (str[0] != pat[0]) { match = 0; break; }
-            if (str[0] == 0) break;
-            if (str[1] != pat[1]) { match = 0; break; }
-            if (str[1] == 0) break;
-            str += 2;
-            pat += 2;
+            if (token_cursor[0] != keyword_cursor[0]) { keyword_match = 0; break; }
+            if (token_cursor[0] == 0) break;
+            if (token_cursor[1] != keyword_cursor[1]) { keyword_match = 0; break; }
+            if (token_cursor[1] == 0) break;
+            token_cursor += 2;
+            keyword_cursor += 2;
         }
-        if (match) {
-            *(uint32_t *)arg_3 = 0xfffffffc;
+        if (keyword_match) {
+            *(uint32_t *)item_id_out = 0xfffffffc;
             return 1;
         }
     }
 
     {
-        const char *str = (const char *)edi;
-        const char *pat = (const char *)s_4c4a24;
-        int match = 1;
+        const char *token_cursor = (const char *)token_address;
+        const char *keyword_cursor = (const char *)s_4c4a24;
+        int keyword_match = 1;
         while (1) {
-            if (str[0] != pat[0]) { match = 0; break; }
-            if (str[0] == 0) break;
-            if (str[1] != pat[1]) { match = 0; break; }
-            if (str[1] == 0) break;
-            str += 2;
-            pat += 2;
+            if (token_cursor[0] != keyword_cursor[0]) { keyword_match = 0; break; }
+            if (token_cursor[0] == 0) break;
+            if (token_cursor[1] != keyword_cursor[1]) { keyword_match = 0; break; }
+            if (token_cursor[1] == 0) break;
+            token_cursor += 2;
+            keyword_cursor += 2;
         }
-        if (match) {
-            *(uint32_t *)arg_3 = 0xfffffffb;
+        if (keyword_match) {
+            *(uint32_t *)item_id_out = 0xfffffffb;
             return 1;
         }
     }
 
     {
-        const char *str = (const char *)edi;
-        const char *pat = (const char *)a_4c4464;
-        int match = 1;
+        const char *token_cursor = (const char *)token_address;
+        const char *keyword_cursor = (const char *)a_4c4464;
+        int keyword_match = 1;
         while (1) {
-            if (str[0] != pat[0]) { match = 0; break; }
-            if (str[0] == 0) break;
-            if (str[1] != pat[1]) { match = 0; break; }
-            if (str[1] == 0) break;
-            str += 2;
-            pat += 2;
+            if (token_cursor[0] != keyword_cursor[0]) { keyword_match = 0; break; }
+            if (token_cursor[0] == 0) break;
+            if (token_cursor[1] != keyword_cursor[1]) { keyword_match = 0; break; }
+            if (token_cursor[1] == 0) break;
+            token_cursor += 2;
+            keyword_cursor += 2;
         }
-        if (match) {
-            *(uint32_t *)arg_3 = 0xffffffff;
+        if (keyword_match) {
+            *(uint32_t *)item_id_out = 0xffffffff;
             return 1;
         }
     }
 
     {
-        uint32_t res = ((struct ObjUntyped *)((int32_t)edi))->Script_ClassifyToken();
-        if (res != 3) {
+        uint32_t token_class = ((struct ObjUntyped *)((int32_t)token_address))->Token_Classify();
+        if (token_class != 3) {
             return 0xffffffff;
         }
 
-        int32_t idx = ((struct ObjUntyped *)((void *)edi))->Event_ParseName();
-        if (idx < 0) {
-            ShowError((const char *)s_4c4f88, (const char *)edi);
-            *(uint32_t *)arg_3 = 0;
+        int32_t item_number = ((struct ObjUntyped *)((void *)token_address))->Script_FindItemNumber();
+        if (item_number < 0) {
+            Dialog_ShowError((const char *)s_4c4f88, (const char *)token_address);
+            *(uint32_t *)item_id_out = 0;
             return 1;
         }
 
-        pu_v4 = (uint32_t *)((struct ObjUntyped *)(idx))->Table699bf4_GetByIndex();
-        if (pu_v4 != 0) {
-            *(uint32_t *)arg_3 = *pu_v4;
+        item_pointer = (uint32_t *)((struct ObjUntyped *)(item_number))->Script_GetItemByNumber();
+        if (item_pointer != 0) {
+            *(uint32_t *)item_id_out = *item_pointer;
             return 1;
         }
 
-        if (idx == 0) {
-            *(uint32_t *)arg_3 = 0;
+        if (item_number == 0) {
+            *(uint32_t *)item_id_out = 0;
             return 1;
         }
 
-        ShowError((const char *)s_4c4f5c, idx);
+        Dialog_ShowError((const char *)s_4c4f5c, item_number);
     }
 
     return 0xffffffff;
 }
 
 /* 0x4548f0 */
-int32_t AM_FASTCALL Script_GetMapPadPosition(struct ScriptToken *tokens, int32_t count, struct ThingToDo *out)
+int32_t AM_FASTCALL Action_ParseLocation(struct ScriptToken *token_buffer, int32_t token_count, struct ScriptAction *action)
 {
-    int32_t index;
-    int32_t pad;
-    int32_t consumed;
+    int32_t token_index;
+    int32_t pad_index;
+    int32_t consumed_tokens;
 
-    index = 0;
-    if (((struct ObjUntyped *)(tokens[0].text))->Script_ClassifyToken() == 2) {
-        if ((int32_t)Script_ExpectToken((char *)((int32_t)tokens), count, &index, a_4c500c) < 0)
+    token_index = 0;
+    if (((struct ObjUntyped *)(token_buffer[0].text))->Token_Classify() == 2) {
+        if ((int32_t)Token_Expect((char *)((int32_t)token_buffer), token_count, &token_index, a_4c500c) < 0)
             return -1;
-        if (index == count || ((struct ObjUntyped *)(tokens[index].text))->Script_ClassifyToken() != 4)
+        if (token_index == token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 4)
             return -1;
-        out->map_coordinate = (uint16_t)((struct ObjUntyped *)((uint32_t)tokens[index].text))->Str_AtoiNonNegative();
-        ++index;
-        if ((int32_t)Script_ExpectToken((char *)((int32_t)tokens), count, &index, a_4c5008) < 0)
+        action->position_x = (uint16_t)((struct ObjUntyped *)((uint32_t)token_buffer[token_index].text))->Number_ParseNonnegativeInteger();
+        ++token_index;
+        if ((int32_t)Token_Expect((char *)((int32_t)token_buffer), token_count, &token_index, a_4c5008) < 0)
             return -1;
-        if (index == count || ((struct ObjUntyped *)(tokens[index].text))->Script_ClassifyToken() != 4)
+        if (token_index == token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 4)
             return -1;
-        out->map_coordinate_second = (uint16_t)((struct ObjUntyped *)((uint32_t)tokens[index].text))->Str_AtoiNonNegative();
-        ++index;
-        if ((int32_t)Script_ExpectToken((char *)((int32_t)tokens), count, &index, a_4c5004) < 0)
+        action->position_y = (uint16_t)((struct ObjUntyped *)((uint32_t)token_buffer[token_index].text))->Number_ParseNonnegativeInteger();
+        ++token_index;
+        if ((int32_t)Token_Expect((char *)((int32_t)token_buffer), token_count, &token_index, a_4c5004) < 0)
             return -1;
-        return index;
+        return token_index;
     }
 
-    pad = ((struct ObjUntyped *)(tokens[index].text))->Table6a45d0_FindIndexByString();
-    if (pad >= 0) {
-        if (MapPadPosition_Read_40dc90(((struct ObjUntyped *)(pad))->Pad_GetValueById(), &out->map_coordinate) < 0) {
-            ShowError(s_4c4fa8);
+    pad_index = ((struct ObjUntyped *)(token_buffer[token_index].text))->Pad_FindByName();
+    if (pad_index >= 0) {
+        if (Map_ReadPadPosition(((struct ObjUntyped *)(pad_index))->Pad_GetMapNumber(), &action->position_x) < 0) {
+            Dialog_ShowError(s_4c4fa8);
             return -1;
         }
-        return index + 1;
+        return token_index + 1;
     }
 
-    consumed = (int32_t)Script_GetItemByName(tokens[0].text, count, &out->second_item_id);
-    if (consumed < 0) {
-        ShowError(s_4c4fd8);
+    consumed_tokens = (int32_t)Script_ParseItemId(token_buffer[0].text, token_count, &action->target_item_id);
+    if (consumed_tokens < 0) {
+        Dialog_ShowError(s_4c4fd8);
         return -1;
     }
-    return consumed + index;
+    return consumed_tokens + token_index;
 }
 
 /* 0x454a70 */
@@ -2150,237 +2150,237 @@ static __inline int32_t parse_behavior(const char *text)
 }
 
 /* 0x454a70 */
-int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int32_t count, struct ThingToDo *out)
+int32_t AM_FASTCALL Action_Parse(struct ScriptToken *token_buffer, int32_t token_count, struct ScriptAction *action)
 {
-    int32_t cursor;
+    int32_t token_index;
     int32_t parsed, behavior;
     const char *command, *error, *error_token;
 
-    cursor = 0;
-    memset(out, 0, sizeof(*out));
-    out->field_0x00 = -2;
-    if (count == 0)
+    token_index = 0;
+    memset(action, 0, sizeof(*action));
+    action->trigger_id = -2;
+    if (token_count == 0)
         return -1;
 
-    if (token_equals(tokens[0].text, s_4c442c)) {
-        cursor = 1;
-        if (count == 1 || ((struct ObjUntyped *)(tokens[1].text))->Script_ClassifyToken() != 5)
+    if (token_equals(token_buffer[0].text, s_4c442c)) {
+        token_index = 1;
+        if (token_count == 1 || ((struct ObjUntyped *)(token_buffer[1].text))->Token_Classify() != 5)
             return -1;
-        if (token_equals(tokens[cursor].text, s_4c4424))
-            out->weapon_slot = 0;
-        else if (token_equals(tokens[cursor].text, s_4c4418))
-            out->weapon_slot = 1;
-        else if (token_equals(tokens[cursor].text, s_4c4410))
-            out->weapon_slot = 2;
+        if (token_equals(token_buffer[token_index].text, s_4c4424))
+            action->weapon_slot = 0;
+        else if (token_equals(token_buffer[token_index].text, s_4c4418))
+            action->weapon_slot = 1;
+        else if (token_equals(token_buffer[token_index].text, s_4c4410))
+            action->weapon_slot = 2;
         else {
             error = s_4c5724;
-            error_token = tokens[cursor].text;
+            error_token = token_buffer[token_index].text;
             goto	report_token_error;
         }
-        ++cursor;
-        if (cursor == count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 5)
+        ++token_index;
+        if (token_index == token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 5)
             return -1;
-        out->weapon_type = ((struct ObjUntyped *)(tokens[cursor].text))->Script_ParseWeaponType();
-        if (out->weapon_type == 0) {
+        action->weapon_type = ((struct ObjUntyped *)(token_buffer[token_index].text))->Script_ParseWeaponType();
+        if (action->weapon_type == 0) {
             error = s_4c5744;
-            error_token = tokens[cursor].text;
+            error_token = token_buffer[token_index].text;
             goto	report_token_error;
         }
-        ++cursor;
-        if (((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 4) {
-            out->weapon_count = 0xff;
-            return cursor;
+        ++token_index;
+        if (((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 4) {
+            action->byte_operand = 0xff;
+            return token_index;
         }
-        out->weapon_count = (uint8_t)((struct ObjUntyped *)((uint32_t)tokens[cursor].text))->Str_AtoiNonNegative();
-        return cursor + 1;
+        action->byte_operand = (uint8_t)((struct ObjUntyped *)((uint32_t)token_buffer[token_index].text))->Number_ParseNonnegativeInteger();
+        return token_index + 1;
     }
-    if (token_equals(tokens[0].text, s_4c45b4)) {
-        out->action_code = 32;
-        cursor = 1;
-        if (count == 1)
+    if (token_equals(token_buffer[0].text, s_4c45b4)) {
+        action->action_code = 32;
+        token_index = 1;
+        if (token_count == 1)
             return -1;
-        parsed = Event_ParseSpecialName(tokens[1].text, &out->event_id, &out->field_0x00);
+        parsed = Event_ParseName(token_buffer[1].text, &action->trigger_type, &action->trigger_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         goto	bad_event;
     }
-    if (token_equals(tokens[0].text, s_4c45c0)) {
-        cursor = 1;
-        if (count == 1)
+    if (token_equals(token_buffer[0].text, s_4c45c0)) {
+        token_index = 1;
+        if (token_count == 1)
             return -1;
-        parsed = Event_ParseSpecialName(tokens[1].text, &out->event_id, &out->field_0x00);
+        parsed = Event_ParseName(token_buffer[1].text, &action->trigger_type, &action->trigger_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         goto	bad_event;
     }
-    if (token_equals(tokens[0].text, s_4c45a4)) {
-        cursor = 1;
-        if (((struct ObjUntyped *)(tokens[1].text))->Script_ClassifyToken() == 4)
+    if (token_equals(token_buffer[0].text, s_4c45a4)) {
+        token_index = 1;
+        if (((struct ObjUntyped *)(token_buffer[1].text))->Token_Classify() == 4)
             goto	parse_trigger_delay;
-        if (((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() == 7)
+        if (((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() == 7)
             goto	parse_trigger_delay;
         error = s_4c56f4;
         goto	report_error;
     }
-    if (token_equals(tokens[0].text, s_4c56b8)) {
-        cursor = 1;
-        if (count == 1 || ((struct ObjUntyped *)(tokens[1].text))->Script_ClassifyToken() != 6)
+    if (token_equals(token_buffer[0].text, s_4c56b8)) {
+        token_index = 1;
+        if (token_count == 1 || ((struct ObjUntyped *)(token_buffer[1].text))->Token_Classify() != 6)
             return -1;
-        parsed = ((struct ObjUntyped *)((uint32_t)(tokens[cursor].text + 1)))->Str_AtoiNonNegative();
-        out->message_table_dword = ((uint32_t *)a_699ff8)[parsed];
-        out->operation = 1;
-        return cursor + 1;
+        parsed = ((struct ObjUntyped *)((uint32_t)(token_buffer[token_index].text + 1)))->Number_ParseNonnegativeInteger();
+        action->message_table_dword = ((uint32_t *)a_699ff8)[parsed];
+        action->message_operation = 1;
+        return token_index + 1;
     }
-    if (token_equals(tokens[0].text, s_4c56ac)) {
-        cursor = 1;
-        if (count == 1 || ((struct ObjUntyped *)(tokens[1].text))->Script_ClassifyToken() != 6)
+    if (token_equals(token_buffer[0].text, s_4c56ac)) {
+        token_index = 1;
+        if (token_count == 1 || ((struct ObjUntyped *)(token_buffer[1].text))->Token_Classify() != 6)
             return -1;
-        parsed = ((struct ObjUntyped *)((uint32_t)(tokens[cursor].text + 1)))->Str_AtoiNonNegative();
-        out->message_table_dword = ((uint32_t *)a_699ff8)[parsed];
-        out->operation = 0;
-        return cursor + 1;
+        parsed = ((struct ObjUntyped *)((uint32_t)(token_buffer[token_index].text + 1)))->Number_ParseNonnegativeInteger();
+        action->message_table_dword = ((uint32_t *)a_699ff8)[parsed];
+        action->message_operation = 0;
+        return token_index + 1;
     }
-    if (token_equals(tokens[0].text, s_4c42ec)) {
-        out->action_code = 20;
-        cursor = 1;
-        if (count == 1 || ((struct ObjUntyped *)(tokens[1].text))->Script_ClassifyToken() != 5)
+    if (token_equals(token_buffer[0].text, s_4c42ec)) {
+        action->action_code = 20;
+        token_index = 1;
+        if (token_count == 1 || ((struct ObjUntyped *)(token_buffer[1].text))->Token_Classify() != 5)
             return -1;
-        if (token_equals(tokens[cursor].text, s_4c42dc)) {
-            out->field_0x24 = 0;
-            return cursor + 1;
+        if (token_equals(token_buffer[token_index].text, s_4c42dc)) {
+            action->action_operand = 0;
+            return token_index + 1;
         }
-        if (token_equals(tokens[cursor].text, s_4c42cc)) {
-            out->field_0x24 = 1;
-            return cursor + 1;
+        if (token_equals(token_buffer[token_index].text, s_4c42cc)) {
+            action->action_operand = 1;
+            return token_index + 1;
         }
         error = s_4c567c;
         goto	report_error;
     }
-    if (token_equals(tokens[0].text, s_4c4318)) {
-        out->action_code = 18;
-        cursor = 1;
-        if (count == 1 || ((struct ObjUntyped *)(tokens[1].text))->Script_ClassifyToken() != 5)
+    if (token_equals(token_buffer[0].text, s_4c4318)) {
+        action->action_code = 18;
+        token_index = 1;
+        if (token_count == 1 || ((struct ObjUntyped *)(token_buffer[1].text))->Token_Classify() != 5)
             return -1;
-        if (token_equals(tokens[cursor].text, s_4c4310)) {
-            out->field_0x24 = 0;
-            return cursor + 1;
+        if (token_equals(token_buffer[token_index].text, s_4c4310)) {
+            action->action_operand = 0;
+            return token_index + 1;
         }
-        if (token_equals(tokens[cursor].text, s_4c4308)) {
-            out->field_0x24 = 1;
-            return cursor + 1;
+        if (token_equals(token_buffer[token_index].text, s_4c4308)) {
+            action->action_operand = 1;
+            return token_index + 1;
         }
-        if (token_equals(tokens[cursor].text, s_4c42fc)) {
-            ++cursor;
-            out->field_0x24 = 2;
-            parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+        if (token_equals(token_buffer[token_index].text, s_4c42fc)) {
+            ++token_index;
+            action->action_operand = 2;
+            parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
             if (parsed >= 0) {
-                out->weapon_count = 100;
-                cursor += parsed;
-                if (cursor >= count)
-                    return cursor;
-                if (((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 4)
-                    return cursor;
-                parsed = ((struct ObjUntyped *)((uint32_t)tokens[cursor].text))->Str_AtoiNonNegative();
-                out->weapon_count = (uint8_t)parsed;
-                return cursor + 1;
+                action->byte_operand = 100;
+                token_index += parsed;
+                if (token_index >= token_count)
+                    return token_index;
+                if (((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 4)
+                    return token_index;
+                parsed = ((struct ObjUntyped *)((uint32_t)token_buffer[token_index].text))->Number_ParseNonnegativeInteger();
+                action->byte_operand = (uint8_t)parsed;
+                return token_index + 1;
             }
             error = s_4c5644;
             goto	report_error;
         }
-        if (token_equals(tokens[cursor].text, s_4c42f4)) {
-            ++cursor;
-            out->field_0x24 = 3;
-            parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+        if (token_equals(token_buffer[token_index].text, s_4c42f4)) {
+            ++token_index;
+            action->action_operand = 3;
+            parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
             if (parsed >= 0)
-                return cursor + parsed;
+                return token_index + parsed;
             error = s_4c5610;
             goto	report_error;
         }
         error = s_4c55e0;
         goto	report_error;
     }
-    if (token_equals(tokens[0].text, s_4c4370)) {
-        out->action_code = 13;
-        cursor = 1;
-        if (count == 1)
+    if (token_equals(token_buffer[0].text, s_4c4370)) {
+        action->action_code = 13;
+        token_index = 1;
+        if (token_count == 1)
             return -1;
-        if (((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() == 4)
-            out->field_0x34 = ((struct ObjUntyped *)((uint32_t)tokens[cursor].text))->Str_AtoiNonNegative();
+        if (((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() == 4)
+            action->action_reference = ((struct ObjUntyped *)((uint32_t)token_buffer[token_index].text))->Number_ParseNonnegativeInteger();
         else
-            out->field_0x34 = ((struct ObjUntyped *)(tokens[cursor].text))->NameTables_FindIdByName();
-        ++cursor;
-        if (cursor == count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 3) {
-            out->item_id = 0;
-            return cursor;
+            action->action_reference = ((struct ObjUntyped *)(token_buffer[token_index].text))->Audio_FindSoundIdByName();
+        ++token_index;
+        if (token_index == token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 3) {
+            action->item_id = 0;
+            return token_index;
         }
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c55a8;
         goto	report_error;
     }
-    if (token_equals(tokens[0].text, s_4c4360)) {
-        out->action_code = 29;
+    if (token_equals(token_buffer[0].text, s_4c4360)) {
+        action->action_code = 29;
         goto	parse_sound_loop;
     }
-    if (token_equals(tokens[0].text, s_4c4350)) {
-        out->action_code = 30;
+    if (token_equals(token_buffer[0].text, s_4c4350)) {
+        action->action_code = 30;
         goto	parse_sound_loop;
     }
-    if (crt_strncmp(tokens[0].text, s_4c5598, 12) == 0) {
-        out->action_code = 27;
+    if (crt_strncmp(token_buffer[0].text, s_4c5598, 12) == 0) {
+        action->action_code = 27;
         return 1;
     }
-    if (crt_strncmp(tokens[0].text, s_4c558c, 10) == 0) {
-        out->action_code = 28;
+    if (crt_strncmp(token_buffer[0].text, s_4c558c, 10) == 0) {
+        action->action_code = 28;
         return 1;
     }
 
-    command = tokens[cursor].text;
+    command = token_buffer[token_index].text;
     if (token_equals(command, s_4c453c)) {
-        ++cursor;
-        out->action_code = 5;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        ++token_index;
+        action->action_code = 5;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0) {
-            cursor += parsed;
-            if (cursor >= count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 4) {
-                out->field_0x24 = 100;
-                return cursor;
+            token_index += parsed;
+            if (token_index >= token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 4) {
+                action->action_operand = 100;
+                return token_index;
             }
-            parsed = ((struct ObjUntyped *)((uint32_t)tokens[cursor].text))->Str_AtoiNonNegative();
-            out->field_0x24 = parsed;
-            return cursor + 1;
+            parsed = ((struct ObjUntyped *)((uint32_t)token_buffer[token_index].text))->Number_ParseNonnegativeInteger();
+            action->action_operand = parsed;
+            return token_index + 1;
         }
         error = s_4c5564;
         goto	report_error;
     }
     if (token_equals(command, s_4c451c)) {
-        out->action_code = 6;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 6;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c552c;
         goto	report_error;
     }
     if (token_equals(command, s_4c452c)) {
-        out->action_code = 7;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 7;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c54f8;
         goto	report_error;
     }
     if (token_equals(command, s_4c4544)) {
-        ++cursor;
-        out->action_code = 4;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        ++token_index;
+        action->action_code = 4;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0) {
-            cursor += parsed;
-            parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->second_item_id);
+            token_index += parsed;
+            parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->target_item_id);
             if (parsed >= 0)
-                return cursor + parsed;
+                return token_index + parsed;
             error = s_4c5498;
             goto	report_error;
         }
@@ -2388,50 +2388,50 @@ int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int3
         goto	report_error;
     }
     if (token_equals(command, s_4c458c)) {
-        out->action_code = 2;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 2;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed < 0) {
             error = s_4c5438;
             goto	report_error;
         }
-        cursor += parsed;
-        if (token_equals(tokens[cursor].text, s_4c450c))
+        token_index += parsed;
+        if (token_equals(token_buffer[token_index].text, s_4c450c))
             goto	parse_deploy_mode;
-        parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+        parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
         if (parsed >= 0) {
-            cursor += parsed;
+            token_index += parsed;
             goto	parse_deploy_mode;
         }
         error = s_4c5464;
         goto	report_error;
     }
     if (token_equals(command, s_4c4580)) {
-        out->action_code = 3;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 3;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c5438;
         goto	report_error;
     }
     if (token_equals(command, s_4c4574)) {
-        out->action_code = 9;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 9;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0) {
-            cursor += parsed;
-            if (token_equals(tokens[cursor].text, s_4c5430)) {
-                out->field_0x24 = 1;
-                return cursor + 1;
+            token_index += parsed;
+            if (token_equals(token_buffer[token_index].text, s_4c5430)) {
+                action->action_operand = 1;
+                return token_index + 1;
             }
-            if (token_equals(tokens[cursor].text, s_4c4458)) {
-                out->field_0x24 = 2;
-                return cursor + 1;
+            if (token_equals(token_buffer[token_index].text, s_4c4458)) {
+                action->action_operand = 2;
+                return token_index + 1;
             }
-            if (token_equals(tokens[cursor].text, s_4c5424)) {
-                out->field_0x24 = 3;
-                return cursor + 1;
+            if (token_equals(token_buffer[token_index].text, s_4c5424)) {
+                action->action_operand = 3;
+                return token_index + 1;
             }
             error = s_4c5408;
             goto	report_error;
@@ -2440,80 +2440,80 @@ int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int3
         goto	report_error;
     }
     if (token_equals(command, s_4c456c)) {
-        ++cursor;
-        if (cursor == count)
+        ++token_index;
+        if (token_index == token_count)
             return -1;
-        if (((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 6)
+        if (((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 6)
             return -1;
-        parsed = ((struct ObjUntyped *)((uint32_t)(tokens[cursor].text + 1)))->Str_AtoiNonNegative();
-        out->operation = 2;
-        out->message_table_dword = ((uint32_t *)a_699ff8)[parsed];
-        return cursor + 1;
+        parsed = ((struct ObjUntyped *)((uint32_t)(token_buffer[token_index].text + 1)))->Number_ParseNonnegativeInteger();
+        action->message_operation = 2;
+        action->message_table_dword = ((uint32_t *)a_699ff8)[parsed];
+        return token_index + 1;
     }
     if (token_equals(command, s_4c4564)) {
-        out->action_code = 24;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 24;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c5438;
         goto	report_error;
     }
     if (token_equals(command, s_4c4558)) {
-        out->action_code = 25;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 25;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c5438;
         goto	report_error;
     }
     if (token_equals(command, s_4c4550)) {
-        out->action_code = 16;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 16;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c53e0;
         goto	report_error;
     }
     if (token_equals(command, s_4c42b4)) {
-        out->action_code = 22;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 22;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c53b0;
         goto	report_error;
     }
     if (token_equals(command, s_4c42a0)) {
-        out->action_code = 23;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 23;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c537c;
         goto	report_error;
     }
     if (token_equals(command, s_4c4458)) {
-        ++cursor;
-        out->action_code = 11;
-        parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+        ++token_index;
+        action->action_code = 11;
+        parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c5348;
         goto	report_error;
     }
     if (token_equals(command, s_4c4450)) {
-        ++cursor;
-        out->action_code = 26;
-        parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+        ++token_index;
+        action->action_code = 26;
+        parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
         if (parsed >= 0) {
-            cursor += parsed;
-            parsed = ((struct ObjUntyped *)(tokens[cursor].text))->Script_ParseArmyType();
-            out->field_0x24 = parsed;
+            token_index += parsed;
+            parsed = ((struct ObjUntyped *)(token_buffer[token_index].text))->Script_ParseArmyColor();
+            action->action_operand = parsed;
             if (parsed >= 0)
-                return cursor + 1;
+                return token_index + 1;
             error = s_4c52dc;
             goto	report_error;
         }
@@ -2521,56 +2521,56 @@ int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int3
         goto	report_error;
     }
     if (token_equals(command, s_4c4448)) {
-        ++cursor;
-        out->action_code = 19;
-        if (cursor == count)
+        ++token_index;
+        action->action_code = 19;
+        if (token_index == token_count)
             return -1;
-        parsed = ((struct ObjUntyped *)(tokens[cursor].text))->Script_ParseArmyType();
-        out->field_0x24 = parsed;
+        parsed = ((struct ObjUntyped *)(token_buffer[token_index].text))->Script_ParseArmyColor();
+        action->action_operand = parsed;
         if (parsed < 0) {
             error = s_4c52a4;
             goto	report_error;
         }
-        ++cursor;
-        if (cursor == count)
+        ++token_index;
+        if (token_index == token_count)
             return -1;
-        parsed = ((struct ObjUntyped *)(tokens[cursor].text))->Script_ParseArmyType();
-        out->weapon_count = (uint8_t)parsed;
+        parsed = ((struct ObjUntyped *)(token_buffer[token_index].text))->Script_ParseArmyColor();
+        action->byte_operand = (uint8_t)parsed;
         if ((int8_t)parsed >= 0)
-            return cursor + 1;
+            return token_index + 1;
         error = s_4c52a4;
         goto	report_error;
     }
     if (token_equals(command, s_4c42c4)) {
-        ++cursor;
-        out->action_code = 21;
-        if (cursor == count)
+        ++token_index;
+        action->action_code = 21;
+        if (token_index == token_count)
             return -1;
-        parsed = ((struct ObjUntyped *)(tokens[cursor].text))->Script_ParseArmyType();
-        out->field_0x24 = parsed;
+        parsed = ((struct ObjUntyped *)(token_buffer[token_index].text))->Script_ParseArmyColor();
+        action->action_operand = parsed;
         if (parsed < 0) {
             error = s_4c5268;
             goto	report_error;
         }
-        ++cursor;
-        if (cursor == count)
+        ++token_index;
+        if (token_index == token_count)
             return -1;
-        parsed = ((struct ObjUntyped *)(tokens[cursor].text))->Script_ParseArmyType();
-        out->weapon_count = (uint8_t)parsed;
+        parsed = ((struct ObjUntyped *)(token_buffer[token_index].text))->Script_ParseArmyColor();
+        action->byte_operand = (uint8_t)parsed;
         if ((int8_t)parsed >= 0)
-            return cursor + 1;
+            return token_index + 1;
         error = s_4c5268;
         goto	report_error;
     }
     if (token_equals(command, s_4c448c)) {
-        ++cursor;
-        out->action_code = 14;
-        parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+        ++token_index;
+        action->action_code = 14;
+        parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
         if (parsed >= 0) {
-            cursor += parsed;
-            if (cursor >= count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 4) {
-                out->field_0x24 = -1;
-                return cursor;
+            token_index += parsed;
+            if (token_index >= token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 4) {
+                action->action_operand = -1;
+                return token_index;
             }
             goto	parse_optional_number;
         }
@@ -2578,24 +2578,24 @@ int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int3
         goto	report_error;
     }
     if (token_equals(command, s_4c447c)) {
-        out->action_code = 15;
-        ++cursor;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->action_code = 15;
+        ++token_index;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         error = s_4c5208;
-        error_token = tokens[cursor].text;
+        error_token = token_buffer[token_index].text;
         goto	report_token_error;
     }
     if (token_equals(command, s_4c4470)) {
-        ++cursor;
-        out->action_code = 17;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        ++token_index;
+        action->action_code = 17;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0) {
-            cursor += parsed;
-            parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+            token_index += parsed;
+            parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
             if (parsed >= 0)
-                return cursor + parsed;
+                return token_index + parsed;
             error = s_4c51a4;
             goto	report_error;
         }
@@ -2603,17 +2603,17 @@ int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int3
         goto	report_error;
     }
     if (token_equals(command, s_4c4468)) {
-        ++cursor;
-        out->action_code = 31;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        ++token_index;
+        action->action_code = 31;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0) {
-            cursor += parsed;
-            parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->second_item_id);
+            token_index += parsed;
+            parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->target_item_id);
             if (parsed >= 0) {
-                cursor += parsed;
-                if (cursor >= count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 4) {
-                    out->field_0x24 = -1;
-                    return cursor;
+                token_index += parsed;
+                if (token_index >= token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 4) {
+                    action->action_operand = -1;
+                    return token_index;
                 }
                 goto	parse_optional_number;
             }
@@ -2624,14 +2624,14 @@ int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int3
         goto	report_error;
     }
     if (token_equals(command, s_4c443c)) {
-        ++cursor;
-        out->action_code = 10;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        ++token_index;
+        action->action_code = 10;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed >= 0) {
-            cursor += parsed;
-            parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+            token_index += parsed;
+            parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
             if (parsed >= 0)
-                return cursor + parsed;
+                return token_index + parsed;
             error = s_4c5144;
             goto	report_error;
         }
@@ -2639,168 +2639,168 @@ int32_t AM_FASTCALL GenerateThingToDoFromTokens(struct ScriptToken *tokens, int3
         goto	report_error;
     }
     if (token_equals(command, s_4c459c)) {
-        out->behavior = -1;
-        out->field_0x18 = -1;
-        ++cursor;
-        out->field_0x34 = -2;
-        parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->item_id);
+        action->behavior = -1;
+        action->field_0x18 = -1;
+        ++token_index;
+        action->action_reference = -2;
+        parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->item_id);
         if (parsed < 0) {
             error = s_4c5438;
             goto	report_error;
         }
-        cursor += parsed;
-        if (cursor == count)
+        token_index += parsed;
+        if (token_index == token_count)
             return -1;
-        if (((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 5)
+        if (((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 5)
             return -1;
-        if (token_equals(tokens[cursor].text, s_4c4494)) {
-            out->action_code = 8;
-            ++cursor;
-            parsed = Script_GetItemByName(tokens[cursor].text, count - cursor, &out->second_item_id);
+        if (token_equals(token_buffer[token_index].text, s_4c4494)) {
+            action->action_code = 8;
+            ++token_index;
+            parsed = Script_ParseItemId(token_buffer[token_index].text, token_count - token_index, &action->target_item_id);
             if (parsed < 0) {
                 error = s_4c511c;
                 goto	report_error;
             }
-            cursor += parsed;
-            if ((int32_t)Script_ExpectToken((char *)tokens, count, &cursor, s_4c4514) < 0)
+            token_index += parsed;
+            if ((int32_t)Token_Expect((char *)token_buffer, token_count, &token_index, s_4c4514) < 0)
                 return -1;
-            if (cursor == count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 5)
+            if (token_index == token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 5)
                 return -1;
-            behavior = parse_behavior(tokens[cursor].text);
+            behavior = parse_behavior(token_buffer[token_index].text);
             if (behavior < 0)
                 goto	bad_behavior;
-            out->behavior = behavior;
-            ++cursor;
-            if (!token_equals(tokens[cursor].text, s_4c4610))
-                return cursor;
-            ++cursor;
-            if (cursor == count)
+            action->behavior = behavior;
+            ++token_index;
+            if (!token_equals(token_buffer[token_index].text, s_4c4610))
+                return token_index;
+            ++token_index;
+            if (token_index == token_count)
                 return -1;
             goto	order_tail;
         }
-        if (token_equals(tokens[cursor].text, s_4c4594)) {
-            ++cursor;
-            out->action_code = 1;
-            out->behavior = 2;
-            out->field_0x18 = 2;
-            parsed = Script_GetMapPadPosition(&tokens[cursor], count - cursor, out);
+        if (token_equals(token_buffer[token_index].text, s_4c4594)) {
+            ++token_index;
+            action->action_code = 1;
+            action->behavior = 2;
+            action->field_0x18 = 2;
+            parsed = Action_ParseLocation(&token_buffer[token_index], token_count - token_index, action);
             if (parsed < 0) {
                 error = s_4c5094;
                 goto	report_error;
             }
-            cursor += parsed;
-            if (cursor == count)
+            token_index += parsed;
+            if (token_index == token_count)
                 return -1;
-            if (token_equals(tokens[cursor].text, s_4c508c)) {
-                out->field_0x24 = 1;
-                ++cursor;
+            if (token_equals(token_buffer[token_index].text, s_4c508c)) {
+                action->action_operand = 1;
+                ++token_index;
             }
-            if (cursor == count)
+            if (token_index == token_count)
                 return -1;
-            if (token_equals(tokens[cursor].text, s_4c4514)) {
-                ++cursor;
-                if (cursor == count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 5)
+            if (token_equals(token_buffer[token_index].text, s_4c4514)) {
+                ++token_index;
+                if (token_index == token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 5)
                     return -1;
-                behavior = parse_behavior(tokens[cursor].text);
+                behavior = parse_behavior(token_buffer[token_index].text);
                 if (behavior < 0)
                     goto	bad_behavior;
-                out->behavior = behavior;
-                ++cursor;
+                action->behavior = behavior;
+                ++token_index;
             }
-            if ((int32_t)Script_ExpectToken((char *)tokens, count, &cursor, s_4c4610) < 0)
+            if ((int32_t)Token_Expect((char *)token_buffer, token_count, &token_index, s_4c4610) < 0)
                 return -1;
             goto	order_tail;
         }
         error = s_4c506c;
-        error_token = tokens[cursor].text;
+        error_token = token_buffer[token_index].text;
         goto	report_token_error;
     }
-    ShowError(s_4c5030, command);
+    Dialog_ShowError(s_4c5030, command);
     return -1;
 
 parse_trigger_delay:
-    parsed = ((struct ObjUntyped *)(tokens[cursor].text))->Str_ParseDecimalTimes10_451a00();
-    out->trigger_delay = parsed;
+    parsed = ((struct ObjUntyped *)(token_buffer[token_index].text))->Number_ParseTenths();
+    action->trigger_delay = parsed;
     if (parsed >= 0) {
-        ++cursor;
-        if (cursor == count)
+        ++token_index;
+        if (token_index == token_count)
             return -1;
-        parsed = Event_ParseSpecialName(tokens[cursor].text, &out->event_id, &out->field_0x00);
+        parsed = Event_ParseName(token_buffer[token_index].text, &action->trigger_type, &action->trigger_id);
         if (parsed >= 0)
-            return cursor + parsed;
+            return token_index + parsed;
         goto	bad_event;
     }
     error = s_4c56c4;
     goto	report_error;
 
 parse_sound_loop:
-    if (count == 1)
+    if (token_count == 1)
         return -1;
-    if (((struct ObjUntyped *)(tokens[1].text))->Script_ClassifyToken() == 4)
-        out->field_0x34 = ((struct ObjUntyped *)((uint32_t)tokens[1].text))->Str_AtoiNonNegative();
+    if (((struct ObjUntyped *)(token_buffer[1].text))->Token_Classify() == 4)
+        action->action_reference = ((struct ObjUntyped *)((uint32_t)token_buffer[1].text))->Number_ParseNonnegativeInteger();
     else
-        out->field_0x34 = ((struct ObjUntyped *)(tokens[1].text))->NameTables_FindIdByName();
-    out->item_id = 0;
+        action->action_reference = ((struct ObjUntyped *)(token_buffer[1].text))->Audio_FindSoundIdByName();
+    action->item_id = 0;
     return 2;
 
 parse_deploy_mode:
-    if ((int32_t)Script_ExpectToken((char *)tokens, count, &cursor, s_4c450c) < 0)
+    if ((int32_t)Token_Expect((char *)token_buffer, token_count, &token_index, s_4c450c) < 0)
         return -1;
-    if (cursor == count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 5)
+    if (token_index == token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 5)
         return -1;
-    behavior = parse_behavior(tokens[cursor].text);
+    behavior = parse_behavior(token_buffer[token_index].text);
     if (behavior < 0)
         goto	bad_behavior;
-    out->field_0x18 = behavior;
-    return cursor + 1;
+    action->field_0x18 = behavior;
+    return token_index + 1;
 
 parse_optional_number:
-    out->field_0x24 = ((struct ObjUntyped *)((uint32_t)tokens[cursor].text))->Str_AtoiNonNegative();
-    return cursor + 1;
+    action->action_operand = ((struct ObjUntyped *)((uint32_t)token_buffer[token_index].text))->Number_ParseNonnegativeInteger();
+    return token_index + 1;
 
 order_tail:
     behavior = -1;
-    if (token_equals(tokens[cursor].text, s_4c450c)) {
-        ++cursor;
-        if (cursor == count || ((struct ObjUntyped *)(tokens[cursor].text))->Script_ClassifyToken() != 5)
+    if (token_equals(token_buffer[token_index].text, s_4c450c)) {
+        ++token_index;
+        if (token_index == token_count || ((struct ObjUntyped *)(token_buffer[token_index].text))->Token_Classify() != 5)
             return -1;
-        behavior = parse_behavior(tokens[cursor].text);
+        behavior = parse_behavior(token_buffer[token_index].text);
         if (behavior < 0)
             goto	bad_behavior;
-        out->field_0x18 = behavior;
-        ++cursor;
+        action->field_0x18 = behavior;
+        ++token_index;
     }
-    if (token_equals(tokens[cursor].text, s_4c45c0)) {
-        ++cursor;
-        if (cursor == count)
+    if (token_equals(token_buffer[token_index].text, s_4c45c0)) {
+        ++token_index;
+        if (token_index == token_count)
             return -1;
-        parsed = Event_ParseSpecialName(tokens[cursor].text, &out->event_type, &out->field_0x34);
+        parsed = Event_ParseName(token_buffer[token_index].text, &action->arrival_event_type, &action->action_reference);
         if (parsed < 0)
             goto	bad_event;
-        return cursor + parsed;
+        return token_index + parsed;
     }
     if (behavior >= 0)
-        return cursor;
+        return token_index;
     error = s_4c50bc;
     goto	report_error;
 
 bad_event:
     error = s_4c50f0;
-    error_token = tokens[cursor].text;
+    error_token = token_buffer[token_index].text;
     goto	report_token_error;
 
 bad_behavior:
     error = s_4c5010;
-    error_token = tokens[cursor].text;
+    error_token = token_buffer[token_index].text;
 
 report_token_error:
-    ShowError(error, error_token);
-    EdxMinus15FloorZeroPlus1_453110((uint32_t)tokens, cursor);
+    Dialog_ShowError(error, error_token);
+    Token_ComputeContextStart((uint32_t)token_buffer, token_index);
     return -1;
 
 report_error:
-    ShowError(error);
-    EdxMinus15FloorZeroPlus1_453110((uint32_t)tokens, cursor);
+    Dialog_ShowError(error);
+    Token_ComputeContextStart((uint32_t)token_buffer, token_index);
     return -1;
 }
 
@@ -2816,293 +2816,293 @@ static int str_eq(const char *a, const char *b)
 }
 
 /* 0x457570 */
-int32_t AM_FASTCALL Script_ParseCompoundEvent(char *tokens, int32_t token_count)
+int32_t AM_FASTCALL CompoundEvent_Parse(char *token_buffer, int32_t token_count)
 {
-    struct ThingToDo things[64];
+    struct ScriptAction things[64];
     struct ScriptToken * toks;
-    toks = (struct ScriptToken *)tokens;
-    int32_t tok_idx;
-    tok_idx = 0;
+    toks = (struct ScriptToken *)token_buffer;
+    int32_t token_index;
+    token_index = 0;
     struct CompoundEvent * cevent;
     cevent = NULL;
-    int32_t consumed;
+    int32_t consumed_tokens;
     int32_t num_things;
 
     if (token_count < 4) {
-        ShowError(s_4c5924);
+        Dialog_ShowError(s_4c5924);
         return -1;
     }
 
-    if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, (const char *)a_4c4618) < 0)
+    if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, (const char *)a_4c4618) < 0)
         goto	cleanup_free;
 
     cevent = (struct CompoundEvent *)(uintptr_t)lib_malloc(sizeof(*cevent));
     memset(cevent, 0, sizeof(*cevent));
 
-    if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() == 5) {
-        if (str_eq(toks[tok_idx].text, s_4c4600)) {
-            cevent->event_kind = 0;
-            tok_idx++;
-            consumed = Script_ProcessEventList((int32_t)(uintptr_t)&toks[tok_idx],
-                                               token_count - tok_idx,
+    if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() == 5) {
+        if (str_eq(toks[token_index].text, s_4c4600)) {
+            cevent->condition_mode = 0;
+            token_index++;
+            consumed_tokens = CompoundEvent_ParseParticipants((int32_t)(uintptr_t)&toks[token_index],
+                                               token_count - token_index,
                                                cevent);
-            if (consumed < 0) {
-                ShowError(s_4c5900);
+            if (consumed_tokens < 0) {
+                Dialog_ShowError(s_4c5900);
                 goto	err_report_and_free;
             }
-            tok_idx += consumed;
-            if (tok_idx == token_count)
+            token_index += consumed_tokens;
+            if (token_index == token_count)
                 goto	cleanup_free;
-            if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 5)
+            if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 5)
                 goto	cleanup_free;
-            if (str_eq(toks[tok_idx].text, s_4c4608)) {
-                cevent->event_kind = 7;
-                tok_idx++;
-                if (tok_idx == token_count)
+            if (str_eq(toks[token_index].text, s_4c4608)) {
+                cevent->condition_mode = 7;
+                token_index++;
+                if (token_index == token_count)
                     goto	cleanup_free;
-                if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 3)
+                if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 3)
                     goto	cleanup_free;
-                if (cevent->event_count == 16)
+                if (cevent->participant_count == 16)
                     goto	err_too_many_butnot;
-                if (Event_ParseSpecialName(toks[tok_idx].text,
-                                           &cevent->event_types[cevent->event_count],
-                                           &cevent->event_ids[cevent->event_count]) < 0) {
+                if (Event_ParseName(toks[token_index].text,
+                                           &cevent->participant_types[cevent->participant_count],
+                                           &cevent->participant_ids[cevent->participant_count]) < 0) {
                     goto	err_bad_event;
                 }
-                cevent->event_count++;
-                tok_idx++;
+                cevent->participant_count++;
+                token_index++;
             }
-        } else if (str_eq(toks[tok_idx].text, s_4c45f8)) {
-            cevent->event_kind = 1;
-            tok_idx++;
-            consumed = Script_ProcessEventList((int32_t)(uintptr_t)&toks[tok_idx],
-                                               token_count - tok_idx,
+        } else if (str_eq(toks[token_index].text, s_4c45f8)) {
+            cevent->condition_mode = 1;
+            token_index++;
+            consumed_tokens = CompoundEvent_ParseParticipants((int32_t)(uintptr_t)&toks[token_index],
+                                               token_count - token_index,
                                                cevent);
-            if (consumed < 0) {
-                ShowError(s_4c5900);
+            if (consumed_tokens < 0) {
+                Dialog_ShowError(s_4c5900);
                 goto	err_report_and_free;
             }
-            tok_idx += consumed;
-            if (tok_idx == token_count)
+            token_index += consumed_tokens;
+            if (token_index == token_count)
                 goto	cleanup_free;
-            if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 5)
+            if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 5)
                 goto	cleanup_free;
-            if (str_eq(toks[tok_idx].text, s_4c4608)) {
-                cevent->event_kind = 8;
-                tok_idx++;
-                if (tok_idx == token_count)
+            if (str_eq(toks[token_index].text, s_4c4608)) {
+                cevent->condition_mode = 8;
+                token_index++;
+                if (token_index == token_count)
                     goto	cleanup_free;
-                if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 3)
+                if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 3)
                     goto	cleanup_free;
-                if (cevent->event_count == 16)
+                if (cevent->participant_count == 16)
                     goto	err_too_many_butnot;
-                if (Event_ParseSpecialName(toks[tok_idx].text,
-                                           &cevent->event_types[cevent->event_count],
-                                           &cevent->event_ids[cevent->event_count]) < 0) {
+                if (Event_ParseName(toks[token_index].text,
+                                           &cevent->participant_types[cevent->participant_count],
+                                           &cevent->participant_ids[cevent->participant_count]) < 0) {
                     goto	err_bad_event;
                 }
-                cevent->event_count++;
-                tok_idx++;
-                if (!str_eq(toks[tok_idx].text, s_4c4610)) {
-                    ShowError(s_4c58a4, toks[tok_idx].text);
+                cevent->participant_count++;
+                token_index++;
+                if (!str_eq(toks[token_index].text, s_4c4610)) {
+                    Dialog_ShowError(s_4c58a4, toks[token_index].text);
                     goto	err_report_and_free;
                 }
             }
-        } else if (str_eq(toks[tok_idx].text, s_4c45f0)) {
-            cevent->event_kind = 2;
-            tok_idx++;
-            consumed = Script_ProcessEventList((int32_t)(uintptr_t)&toks[tok_idx],
-                                               token_count - tok_idx,
+        } else if (str_eq(toks[token_index].text, s_4c45f0)) {
+            cevent->condition_mode = 2;
+            token_index++;
+            consumed_tokens = CompoundEvent_ParseParticipants((int32_t)(uintptr_t)&toks[token_index],
+                                               token_count - token_index,
                                                cevent);
-            if (consumed < 0) {
-                ShowError(s_4c5900);
+            if (consumed_tokens < 0) {
+                Dialog_ShowError(s_4c5900);
                 goto	err_report_and_free;
             }
-            tok_idx += consumed;
-        } else if (str_eq(toks[tok_idx].text, s_4c45e4)) {
-            cevent->event_kind = 4;
-            tok_idx++;
-            if (tok_idx == token_count)
+            token_index += consumed_tokens;
+        } else if (str_eq(toks[token_index].text, s_4c45e4)) {
+            cevent->condition_mode = 4;
+            token_index++;
+            if (token_index == token_count)
                 goto	cleanup_free;
-            if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 4)
+            if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 4)
                 goto	cleanup_free;
-            cevent->repeat_count = (int16_t)((struct ObjUntyped *)((uint32_t)(uintptr_t)toks[tok_idx].text))->Str_AtoiNonNegative();
-            tok_idx++;
-            if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, (const char *)a_4c45ec) < 0)
+            cevent->condition_operand = (int16_t)((struct ObjUntyped *)((uint32_t)(uintptr_t)toks[token_index].text))->Number_ParseNonnegativeInteger();
+            token_index++;
+            if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, (const char *)a_4c45ec) < 0)
                 goto	cleanup_free;
-            consumed = Script_ProcessEventList((int32_t)(uintptr_t)&toks[tok_idx],
-                                               token_count - tok_idx,
+            consumed_tokens = CompoundEvent_ParseParticipants((int32_t)(uintptr_t)&toks[token_index],
+                                               token_count - token_index,
                                                cevent);
-            if (consumed < 0) {
-                ShowError(s_4c5900);
+            if (consumed_tokens < 0) {
+                Dialog_ShowError(s_4c5900);
                 goto	err_report_and_free;
             }
-            tok_idx += consumed;
-        } else if (str_eq(toks[tok_idx].text, s_4c45d4)) {
-            int16_t abs_time;
-            cevent->event_kind = 5;
-            tok_idx++;
-            if (tok_idx == token_count)
+            token_index += consumed_tokens;
+        } else if (str_eq(toks[token_index].text, s_4c45d4)) {
+            int16_t absolute_ticks;
+            cevent->condition_mode = 5;
+            token_index++;
+            if (token_index == token_count)
                 goto	cleanup_free;
-            if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 4 &&
-                ((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 7) {
-                ShowError(s_4c5874);
+            if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 4 &&
+                ((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 7) {
+                Dialog_ShowError(s_4c5874);
                 goto	err_report_and_free;
             }
-            abs_time = (int16_t)((struct ObjUntyped *)(toks[tok_idx].text))->Str_ParseDecimalTimes10_451a00();
-            cevent->repeat_count = abs_time;
-            if (abs_time < 0) {
-                ShowError(s_4c5844);
+            absolute_ticks = (int16_t)((struct ObjUntyped *)(toks[token_index].text))->Number_ParseTenths();
+            cevent->condition_operand = absolute_ticks;
+            if (absolute_ticks < 0) {
+                Dialog_ShowError(s_4c5844);
                 goto	err_report_and_free;
             }
-            tok_idx++;
+            token_index++;
         }
-    } else if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() == 4) {
-        cevent->event_kind = 3;
-        cevent->repeat_count = (int16_t)((struct ObjUntyped *)((uint32_t)(uintptr_t)toks[tok_idx].text))->Str_AtoiNonNegative();
-        tok_idx++;
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, (const char *)a_4c45ec) < 0)
+    } else if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() == 4) {
+        cevent->condition_mode = 3;
+        cevent->condition_operand = (int16_t)((struct ObjUntyped *)((uint32_t)(uintptr_t)toks[token_index].text))->Number_ParseNonnegativeInteger();
+        token_index++;
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, (const char *)a_4c45ec) < 0)
             goto	cleanup_free;
-        consumed = Script_ProcessEventList((int32_t)(uintptr_t)&toks[tok_idx],
-                                           token_count - tok_idx,
+        consumed_tokens = CompoundEvent_ParseParticipants((int32_t)(uintptr_t)&toks[token_index],
+                                           token_count - token_index,
                                            cevent);
-        if (consumed < 0) {
-            ShowError(s_4c5900);
+        if (consumed_tokens < 0) {
+            Dialog_ShowError(s_4c5900);
             goto	err_report_and_free;
         }
-        tok_idx += consumed;
-    } else if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() == 3) {
-        if (str_eq(toks[tok_idx + 1].text, s_4c45cc)) {
-            cevent->event_kind = 6;
-            while (tok_idx < token_count) {
-                if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 3)
+        token_index += consumed_tokens;
+    } else if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() == 3) {
+        if (str_eq(toks[token_index + 1].text, s_4c45cc)) {
+            cevent->condition_mode = 6;
+            while (token_index < token_count) {
+                if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 3)
                     break;
-                if (cevent->event_count == 16) {
-                    ShowError(s_4c5824);
+                if (cevent->participant_count == 16) {
+                    Dialog_ShowError(s_4c5824);
                     goto	err_report_and_free;
                 }
-                if (Event_ParseSpecialName(toks[tok_idx].text,
-                                           &cevent->event_types[cevent->event_count],
-                                           &cevent->event_ids[cevent->event_count]) < 0) {
+                if (Event_ParseName(toks[token_index].text,
+                                           &cevent->participant_types[cevent->participant_count],
+                                           &cevent->participant_ids[cevent->participant_count]) < 0) {
                     goto	err_bad_event;
                 }
-                cevent->event_count++;
-                tok_idx++;
-                if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, s_4c45cc) < 0)
+                cevent->participant_count++;
+                token_index++;
+                if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, s_4c45cc) < 0)
                     goto	cleanup_free;
-                if (cevent->event_count == 16) {
-                    ShowError(s_4c5824);
+                if (cevent->participant_count == 16) {
+                    Dialog_ShowError(s_4c5824);
                     goto	err_report_and_free;
                 }
-                if (Event_ParseSpecialName(toks[tok_idx].text,
-                                           &cevent->event_types[cevent->event_count],
-                                           &cevent->event_ids[cevent->event_count]) < 0) {
+                if (Event_ParseName(toks[token_index].text,
+                                           &cevent->participant_types[cevent->participant_count],
+                                           &cevent->participant_ids[cevent->participant_count]) < 0) {
                     goto	err_bad_event;
                 }
-                cevent->event_count++;
-                tok_idx++;
-                if (tok_idx == token_count)
+                cevent->participant_count++;
+                token_index++;
+                if (token_index == token_count)
                     goto	cleanup_free;
-                if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 5)
+                if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 5)
                     goto	cleanup_free;
-                if (str_eq(toks[tok_idx].text, (const char *)a_4c45c8))
-                    tok_idx++;
+                if (str_eq(toks[token_index].text, (const char *)a_4c45c8))
+                    token_index++;
             }
         } else {
-            cevent->event_kind = 1;
-            consumed = Script_ProcessEventList((int32_t)(uintptr_t)&toks[tok_idx],
-                                               token_count - tok_idx,
+            cevent->condition_mode = 1;
+            consumed_tokens = CompoundEvent_ParseParticipants((int32_t)(uintptr_t)&toks[token_index],
+                                               token_count - token_index,
                                                cevent);
-            if (consumed < 0) {
-                ShowError(s_4c5900);
+            if (consumed_tokens < 0) {
+                Dialog_ShowError(s_4c5900);
                 goto	err_report_and_free;
             }
-            tok_idx += consumed;
-            if (tok_idx == token_count)
+            token_index += consumed_tokens;
+            if (token_index == token_count)
                 goto	cleanup_free;
-            if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 5)
+            if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 5)
                 goto	cleanup_free;
-            if (str_eq(toks[tok_idx].text, s_4c4608)) {
-                cevent->event_kind = 8;
-                tok_idx++;
-                if (tok_idx == token_count)
+            if (str_eq(toks[token_index].text, s_4c4608)) {
+                cevent->condition_mode = 8;
+                token_index++;
+                if (token_index == token_count)
                     goto	cleanup_free;
-                if (((struct ObjUntyped *)(toks[tok_idx].text))->Script_ClassifyToken() != 3)
+                if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 3)
                     goto	cleanup_free;
-                if (cevent->event_count == 16)
+                if (cevent->participant_count == 16)
                     goto	err_too_many_butnot;
-                if (Event_ParseSpecialName(toks[tok_idx].text,
-                                           &cevent->event_types[cevent->event_count],
-                                           &cevent->event_ids[cevent->event_count]) < 0) {
+                if (Event_ParseName(toks[token_index].text,
+                                           &cevent->participant_types[cevent->participant_count],
+                                           &cevent->participant_ids[cevent->participant_count]) < 0) {
                     goto	err_bad_event;
                 }
-                cevent->event_count++;
-                tok_idx++;
+                cevent->participant_count++;
+                token_index++;
             }
         }
     } else {
-        ShowError(s_4c5764);
+        Dialog_ShowError(s_4c5764);
         goto	err_report_and_free;
     }
 
-    if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, s_4c4610) < 0)
+    if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, s_4c4610) < 0)
         goto	cleanup_free;
 
-    if (tok_idx == token_count)
+    if (token_index == token_count)
         goto	cleanup_free;
 
-    if (str_eq(toks[tok_idx].text, s_4c432c)) {
-        cevent->event_type = 1;
-        tok_idx++;
-    } else if (str_eq(toks[tok_idx].text, s_4c4320)) {
-        cevent->event_type = 2;
-        tok_idx++;
+    if (str_eq(toks[token_index].text, s_4c432c)) {
+        cevent->action_mode = 1;
+        token_index++;
+    } else if (str_eq(toks[token_index].text, s_4c4320)) {
+        cevent->action_mode = 2;
+        token_index++;
     }
 
     memset(things, 0, sizeof(things));
-    consumed = GenerateThingToDoFromTokens(&toks[tok_idx], token_count - tok_idx, &things[0]);
-    if (consumed < 0)
+    consumed_tokens = Action_Parse(&toks[token_index], token_count - token_index, &things[0]);
+    if (consumed_tokens < 0)
         goto	err_report_and_free;
 
     num_things = 1;
-    tok_idx += consumed;
+    token_index += consumed_tokens;
 
-    while (tok_idx < token_count) {
-        if (!str_eq(toks[tok_idx].text, (const char *)a_4c5008))
+    while (token_index < token_count) {
+        if (!str_eq(toks[token_index].text, (const char *)a_4c5008))
             break;
         if (num_things == 64) {
-            ShowError(s_4c57b4, 64);
+            Dialog_ShowError(s_4c57b4, 64);
             goto	err_report_and_free;
         }
-        tok_idx++;
-        consumed = GenerateThingToDoFromTokens(&toks[tok_idx], token_count - tok_idx, &things[num_things]);
-        if (consumed < 0) {
-            ShowError(s_4c5788);
+        token_index++;
+        consumed_tokens = Action_Parse(&toks[token_index], token_count - token_index, &things[num_things]);
+        if (consumed_tokens < 0) {
+            Dialog_ShowError(s_4c5788);
             goto	err_report_and_free;
         }
-        tok_idx += consumed;
+        token_index += consumed_tokens;
         num_things++;
     }
 
-    cevent->count = num_things;
-    cevent->entries = (struct ThingToDo *)(uintptr_t)lib_malloc(
-        (uint32_t)num_things * (uint32_t)sizeof(struct ThingToDo));
-    memcpy(cevent->entries, things, (size_t)num_things * sizeof(struct ThingToDo));
+    cevent->action_count = num_things;
+    cevent->actions = (struct ScriptAction *)(uintptr_t)lib_malloc(
+        (uint32_t)num_things * (uint32_t)sizeof(struct ScriptAction));
+    memcpy(cevent->actions, things, (size_t)num_things * sizeof(struct ScriptAction));
 
-    cevent->next = (struct CompoundEvent *)(uintptr_t)g_69dbc8;
-    g_69dbc8 = (uint32_t)(uintptr_t)cevent;
-    return tok_idx;
+    cevent->next = (struct CompoundEvent *)(uintptr_t)g_compoundEventHead;
+    g_compoundEventHead = (uint32_t)(uintptr_t)cevent;
+    return token_index;
 
 err_too_many_butnot:
-    ShowError(s_4c57f4);
+    Dialog_ShowError(s_4c57f4);
     goto	err_report_and_free;
 
 err_bad_event:
-    ShowError(s_4c58d8, toks[tok_idx].text);
+    Dialog_ShowError(s_4c58d8, toks[token_index].text);
     goto	err_report_and_free;
 
 err_report_and_free:
-    EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+    Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
 
 cleanup_free:
     lib_free(cevent);
@@ -3110,110 +3110,110 @@ cleanup_free:
 }
 
 /* 0x458070 */
-void EventRecords69dbc8_RegisterParticipants(void)
+void CompoundEvent_RegisterCallbacks(void)
 {
 
-    struct CompoundEvent *rec = (struct CompoundEvent *)(uintptr_t)g_69dbc8;
-    int32_t i;
+    struct CompoundEvent *rec = (struct CompoundEvent *)(uintptr_t)g_compoundEventHead;
+    int32_t participant_index;
 
     while (rec != NULL) {
-        if (rec->event_kind != 5) {
-            for (i = 0; i < rec->event_count; i++) {
-                Event_Bucket_AddEntry_44ede0(rec->event_types[i], rec->event_ids[i], (unsigned int)(Event_Process), (uint32_t)(uintptr_t)rec);
+        if (rec->condition_mode != 5) {
+            for (participant_index = 0; participant_index < rec->participant_count; participant_index++) {
+                Event_RegisterCallback(rec->participant_types[participant_index], rec->participant_ids[participant_index], (unsigned int)(Event_Process), (uint32_t)(uintptr_t)rec);
             }
-        } else if (g_game->net_role != 2) {
-            uint32_t id = Counter4be610_Next();
-            Event_Bucket_AddEntry_44ede0(8, id, (unsigned int)(Event_Process), (uint32_t)(uintptr_t)rec);
-            Event_DispatchOrQueue(8, id, 0, rec->repeat_count, 1);
+        } else if (g_game->network_role != 2) {
+            uint32_t event_id = Event_AllocateId();
+            Event_RegisterCallback(8, event_id, (unsigned int)(Event_Process), (uint32_t)(uintptr_t)rec);
+            Event_Post(8, event_id, 0, rec->condition_operand, 1);
         }
         rec = rec->next;
     }
 }
 
 /* 0x458100 */
-void AM_FASTCALL Event_Process(int32_t type, int32_t id, uint32_t arg, struct CompoundEvent *rec)
+void AM_FASTCALL Event_Process(int32_t event_type, int32_t event_id, uint32_t source_id, struct CompoundEvent *compound_event)
 {
 
-    char description[256];
-    int32_t found = -1;
+    char event_description[256];
+    int32_t match_index = -1;
     int32_t participant_count;
-    int32_t i;
+    int32_t participant_index;
 
-    description[0] = 0;
-    if (g_4fe148 != 0) {
-        Event_FormatDescription(type, id, description);
+    event_description[0] = 0;
+    if (g_targetTraceToggle != 0) {
+        Event_FormatDescription(event_type, event_id, event_description);
     }
 
-    participant_count = rec->event_count;
-    for (i = 0; i < participant_count; i++) {
-        if (rec->event_types[i] == type &&
-            (rec->event_ids[i] == -1 || rec->event_ids[i] == id)) {
-            found = i;
+    participant_count = compound_event->participant_count;
+    for (participant_index = 0; participant_index < participant_count; participant_index++) {
+        if (compound_event->participant_types[participant_index] == event_type &&
+            (compound_event->participant_ids[participant_index] == -1 || compound_event->participant_ids[participant_index] == event_id)) {
+            match_index = participant_index;
         }
     }
 
-    if (found == -1 && rec->event_kind != 5) {
+    if (match_index == -1 && compound_event->condition_mode != 5) {
         return;
     }
 
-    switch (rec->event_kind) {
+    switch (compound_event->condition_mode) {
     case 0:
-        if (rec->fired_flags[found] != 0) {
+        if (compound_event->match_flags[match_index] != 0) {
             return;
         }
-        rec->marked_entries_count = (int32_t)((uint32_t)rec->marked_entries_count + 1);
-        rec->fired_flags[found] = 1;
-        if (rec->marked_entries_count != rec->event_count) {
+        compound_event->match_count = (int32_t)((uint32_t)compound_event->match_count + 1);
+        compound_event->match_flags[match_index] = 1;
+        if (compound_event->match_count != compound_event->participant_count) {
             return;
         }
-        if (g_4fe148 != 0) {
-            ((struct CompoundEvent *)(rec))->Event_FormatParticipantDescriptions();
+        if (g_targetTraceToggle != 0) {
+            ((struct CompoundEvent *)(compound_event))->CompoundEvent_FormatParticipants();
         }
-        memset(rec->fired_flags, 0, sizeof(rec->fired_flags));
-        rec->marked_entries_count = 0;
+        memset(compound_event->match_flags, 0, sizeof(compound_event->match_flags));
+        compound_event->match_count = 0;
         break;
 
     case 1:
-        if (g_4fe148 != 0) {
-            ((struct CompoundEvent *)(rec))->Event_FormatParticipantDescriptions();
+        if (g_targetTraceToggle != 0) {
+            ((struct CompoundEvent *)(compound_event))->CompoundEvent_FormatParticipants();
         }
         break;
 
     case 2:
-        if (found != rec->marked_entries_count) {
+        if (match_index != compound_event->match_count) {
             return;
         }
-        rec->marked_entries_count = (int32_t)((uint32_t)rec->marked_entries_count + 1);
-        if (rec->marked_entries_count != participant_count) {
+        compound_event->match_count = (int32_t)((uint32_t)compound_event->match_count + 1);
+        if (compound_event->match_count != participant_count) {
             return;
         }
-        if (g_4fe148 != 0) {
-            ((struct CompoundEvent *)(rec))->Event_FormatParticipantDescriptions();
+        if (g_targetTraceToggle != 0) {
+            ((struct CompoundEvent *)(compound_event))->CompoundEvent_FormatParticipants();
         }
-        rec->marked_entries_count = 0;
+        compound_event->match_count = 0;
         break;
 
     case 3:
-        if (rec->fired_flags[found] != 0) {
+        if (compound_event->match_flags[match_index] != 0) {
             return;
         }
-        rec->fired_flags[found] = 1;
-        rec->marked_entries_count = (int32_t)((uint32_t)rec->marked_entries_count + 1);
-        if (rec->marked_entries_count != rec->repeat_count) {
+        compound_event->match_flags[match_index] = 1;
+        compound_event->match_count = (int32_t)((uint32_t)compound_event->match_count + 1);
+        if (compound_event->match_count != compound_event->condition_operand) {
             return;
         }
-        if (g_4fe148 != 0) {
-            ((struct CompoundEvent *)(rec))->Event_FormatParticipantDescriptions();
+        if (g_targetTraceToggle != 0) {
+            ((struct CompoundEvent *)(compound_event))->CompoundEvent_FormatParticipants();
         }
         break;
 
     case 4:
-        rec->marked_entries_count = (int32_t)((uint32_t)rec->marked_entries_count + 1);
-        if (rec->marked_entries_count != rec->repeat_count) {
+        compound_event->match_count = (int32_t)((uint32_t)compound_event->match_count + 1);
+        if (compound_event->match_count != compound_event->condition_operand) {
             return;
         }
-        if (g_4fe148 != 0) {
-            ((struct CompoundEvent *)(rec))->Event_FormatParticipantDescriptions();
+        if (g_targetTraceToggle != 0) {
+            ((struct CompoundEvent *)(compound_event))->CompoundEvent_FormatParticipants();
         }
         break;
 
@@ -3221,59 +3221,59 @@ void AM_FASTCALL Event_Process(int32_t type, int32_t id, uint32_t arg, struct Co
         break;
 
     case 6:
-        if (found % 2 == 0) {
-            if (rec->fired_flags[found / 2] == 0) {
-                rec->fired_flags[found / 2] = 1;
-                rec->marked_entries_count = (int32_t)((uint32_t)rec->marked_entries_count + 1);
+        if (match_index % 2 == 0) {
+            if (compound_event->match_flags[match_index / 2] == 0) {
+                compound_event->match_flags[match_index / 2] = 1;
+                compound_event->match_count = (int32_t)((uint32_t)compound_event->match_count + 1);
             }
-            if (rec->marked_entries_count != rec->event_count / 2) {
+            if (compound_event->match_count != compound_event->participant_count / 2) {
                 return;
             }
         } else {
-            if (rec->fired_flags[found / 2] == 1) {
-                rec->fired_flags[found / 2] = 0;
-                rec->marked_entries_count = (int32_t)((uint32_t)rec->marked_entries_count - 1);
+            if (compound_event->match_flags[match_index / 2] == 1) {
+                compound_event->match_flags[match_index / 2] = 0;
+                compound_event->match_count = (int32_t)((uint32_t)compound_event->match_count - 1);
             }
             return;
         }
-        if (g_4fe148 != 0) {
-            ((struct CompoundEvent *)(rec))->Event_FormatParticipantDescriptions();
+        if (g_targetTraceToggle != 0) {
+            ((struct CompoundEvent *)(compound_event))->CompoundEvent_FormatParticipants();
         }
         break;
 
     case 7:
-        if (found == participant_count - 1) {
-            rec->fired_flags[found] = 1;
+        if (match_index == participant_count - 1) {
+            compound_event->match_flags[match_index] = 1;
             return;
         }
-        if (rec->fired_flags[found] != 0) {
+        if (compound_event->match_flags[match_index] != 0) {
             return;
         }
-        rec->marked_entries_count = (int32_t)((uint32_t)rec->marked_entries_count + 1);
-        rec->fired_flags[found] = 1;
-        if (rec->marked_entries_count != rec->event_count - 1) {
+        compound_event->match_count = (int32_t)((uint32_t)compound_event->match_count + 1);
+        compound_event->match_flags[match_index] = 1;
+        if (compound_event->match_count != compound_event->participant_count - 1) {
             return;
         }
-        if (rec->fired_flags[rec->event_count - 1] != 0) {
+        if (compound_event->match_flags[compound_event->participant_count - 1] != 0) {
             return;
         }
-        if (g_4fe148 != 0) {
-            ((struct CompoundEvent *)(rec))->Event_FormatParticipantDescriptions();
+        if (g_targetTraceToggle != 0) {
+            ((struct CompoundEvent *)(compound_event))->CompoundEvent_FormatParticipants();
         }
-        rec->marked_entries_count = 0;
-        memset(rec->fired_flags, 0, sizeof(rec->fired_flags));
+        compound_event->match_count = 0;
+        memset(compound_event->match_flags, 0, sizeof(compound_event->match_flags));
         break;
 
     case 8:
-        if (found == participant_count - 1) {
-            rec->fired_flags[found] = 1;
+        if (match_index == participant_count - 1) {
+            compound_event->match_flags[match_index] = 1;
             return;
         }
-        if (rec->fired_flags[participant_count - 1] != 0) {
+        if (compound_event->match_flags[participant_count - 1] != 0) {
             return;
         }
-        if (g_4fe148 != 0) {
-            ((struct CompoundEvent *)(rec))->Event_FormatParticipantDescriptions();
+        if (g_targetTraceToggle != 0) {
+            ((struct CompoundEvent *)(compound_event))->CompoundEvent_FormatParticipants();
         }
         break;
 
@@ -3281,20 +3281,20 @@ void AM_FASTCALL Event_Process(int32_t type, int32_t id, uint32_t arg, struct Co
         return;
     }
 
-    Event_RunEntriesByMode(rec, arg);
+    CompoundEvent_DispatchActions(compound_event, source_id);
 }
 
 /* 0x4583d0 */
-uint32_t CompoundEvent::Event_FormatParticipantDescriptions(void)
+uint32_t CompoundEvent::CompoundEvent_FormatParticipants(void)
 {
-    struct CompoundEvent * ev = this;
-    uint64_t loc_60;
-    int32_t i;
+    struct CompoundEvent * compound_event = this;
+    uint64_t event_description;
+    int32_t participant_index;
 
-    for (i = 0; i < ev->event_count; i++) {
-        Event_FormatDescription((uint32_t)ev->event_types[i], (int32_t)ev->event_ids[i], &loc_60);
+    for (participant_index = 0; participant_index < compound_event->participant_count; participant_index++) {
+        Event_FormatDescription((uint32_t)compound_event->participant_types[participant_index], (int32_t)compound_event->participant_ids[participant_index], &event_description);
     }
-    return (uint32_t)ev->event_count;
+    return (uint32_t)compound_event->participant_count;
 }
 
 /* 0x458410 */
@@ -3304,13 +3304,13 @@ uint32_t Nop_458410(void)
 }
 
 /* 0x458420 */
-void List69dbc8_FreeAll(void)
+void CompoundEvent_FreeAll(void)
 {
-    struct CompoundEvent *rec = (struct CompoundEvent *)(uintptr_t)g_69dbc8;
+    struct CompoundEvent *rec = (struct CompoundEvent *)(uintptr_t)g_compoundEventHead;
     while (rec != NULL) {
         struct CompoundEvent *next = rec->next;
-        if (rec->entries != NULL) {
-            lib_free(rec->entries);
+        if (rec->actions != NULL) {
+            lib_free(rec->actions);
         }
         lib_free(rec);
         rec = next;
@@ -3318,375 +3318,375 @@ void List69dbc8_FreeAll(void)
 }
 
 /* 0x458460 */
-void StateAnimator::Obj4589d0_ApplyFrameToObject(void)
+void ScriptAnimator::Animator_ApplyFrame(void)
 {
-    struct StateAnimator * self = this;
+    struct ScriptAnimator * animator = this;
 
-    struct MapObject *obj = self->field_0x000;
-    if (self->dirty_flag == 0 && self->interpolation_flag == 0) {
+    struct MapObject *obj = animator->object;
+    if (animator->frame_changed == 0 && animator->interpolates == 0) {
         return;
     }
 
-    int32_t frame_idx = self->frame_index;
-    struct AnimFrameEvent *frames = self->frame_delay_array;
-    self->dirty_flag = 0;
+    int32_t frame_idx = animator->frame_index;
+    struct ScriptFrame *frames = animator->frames;
+    animator->frame_changed = 0;
 
-    struct AnimFrameEvent *cur_frame = &frames[frame_idx];
-    int32_t frame_id = cur_frame->event;
+    struct ScriptFrame *cur_frame = &frames[frame_idx];
+    int32_t frame_id = cur_frame->image_index;
     int16_t pos_x;
     int16_t pos_y;
 
-    if (self->interpolation_flag != 0) {
-        uint32_t dt = g_game->time_ms_a - self->time_ms;
-        double t = (double)dt * (double)0.014925373f;
-        if (t < 0.0f) {
-            t = 0.0f;
+    if (animator->interpolates != 0) {
+        uint32_t elapsed_ms = g_game->simulation_time_ms - animator->action_start_ms;
+        double interpolation = (double)elapsed_ms * (double)0.014925373f;
+        if (interpolation < 0.0f) {
+            interpolation = 0.0f;
         }
-        if (t > 1.0f) {
-            t = 1.0f;
+        if (interpolation > 1.0f) {
+            interpolation = 1.0f;
         }
 
-        struct AnimFrameEvent *next_frame = &frames[self->next_frame_index];
-        int32_t cur_x = cur_frame->frame_offset_x;
-        int32_t dx = (int32_t)next_frame->frame_offset_x - cur_x;
-        int32_t x0 = (int32_t)self->base_x + cur_x;
-        pos_x = (int16_t)(int64_t)((double)dx * t + (double)x0);
+        struct ScriptFrame *next_frame = &frames[animator->next_frame_index];
+        int32_t current_offset_x = cur_frame->frame_offset_x;
+        int32_t delta_x = (int32_t)next_frame->frame_offset_x - current_offset_x;
+        int32_t start_x = (int32_t)animator->base_x + current_offset_x;
+        pos_x = (int16_t)(int64_t)((double)delta_x * interpolation + (double)start_x);
 
-        int32_t cur_y = cur_frame->frame_offset_y;
-        int32_t dy = (int32_t)next_frame->frame_offset_y - cur_y;
-        int32_t y0 = (int32_t)self->base_y + cur_y;
-        pos_y = (int16_t)(int64_t)((double)dy * t + (double)y0);
+        int32_t current_offset_y = cur_frame->frame_offset_y;
+        int32_t delta_y = (int32_t)next_frame->frame_offset_y - current_offset_y;
+        int32_t start_y = (int32_t)animator->base_y + current_offset_y;
+        pos_y = (int16_t)(int64_t)((double)delta_y * interpolation + (double)start_y);
     } else {
-        if (cur_frame->wildcard != 0) {
-            pos_x = (int16_t)(obj->field_0x08c + cur_frame->frame_offset_x);
+        if (cur_frame->relative_position != 0) {
+            pos_x = (int16_t)(obj->position_x + cur_frame->frame_offset_x);
             pos_y = (int16_t)(obj->position_y + cur_frame->frame_offset_y);
         } else {
-            pos_x = (int16_t)(self->base_x + cur_frame->frame_offset_x);
-            pos_y = (int16_t)(self->base_y + cur_frame->frame_offset_y);
+            pos_x = (int16_t)(animator->base_x + cur_frame->frame_offset_x);
+            pos_y = (int16_t)(animator->base_y + cur_frame->frame_offset_y);
         }
     }
 
-    struct CellMask810 buf;
+    struct CellMask buf;
 
-    if (g_4bcd04 != 0) {
+    if (g_useImageCache != 0) {
         if (frame_id >= 0) {
-            struct AiKeyEntry *entry = Tables4ff2c4_4feaf8_FindRecordByKey(obj->field_0x068, obj->field_0x06a, frame_id);
-            ObjE4_BuildCellMaskAndApplyToGrids_40d3a0((int32_t)(uintptr_t)obj, &buf);
-            uint32_t img = (uint32_t)(uintptr_t)Objects_AcquireByKey((uint32_t)(int32_t)obj->field_0x068,
-                                     (uint32_t)(int32_t)obj->field_0x06a,
+            struct AiKeyEntry *entry = ObjectDefinition_FindByKey(obj->type, obj->subtype, frame_id);
+            MapObject_RemoveCellContributions((int32_t)(uintptr_t)obj, &buf);
+            uint32_t img = (uint32_t)(uintptr_t)ObjectArchive_AcquireImage((uint32_t)(int32_t)obj->type,
+                                     (uint32_t)(int32_t)obj->subtype,
                                      (uint32_t)frame_id);
             if (img != 0) {
-                obj->sprite_image = (struct ObjE4Image *)(uintptr_t)img;
-                obj->animation_state = (int8_t)frame_id;
+                obj->image = (struct ObjectSpriteImage *)(uintptr_t)img;
+                obj->animation_frame = (int8_t)frame_id;
             } else {
-                char err_buf[0x64];
-                err_buf[0] = '\0';
-                if (obj->string != NULL) {
-                    lib_sprintf(err_buf, s_4b2840, obj->string);
+                char error_buffer[0x64];
+                error_buffer[0] = '\0';
+                if (obj->name != NULL) {
+                    lib_sprintf(error_buffer, g_stringFormat, obj->name);
                 }
             }
 
             if (entry != NULL) {
-                obj->field_0x06f = entry->cell_4e3554_increment;
-                ObjE4_ForceRelinkGridCells_42d4e0(&obj->embedded_sprite, 0);
+                obj->cell_increment = entry->cell_increment;
+                Sprite_ForceRelinkCells(&obj->embedded_sprite, 0);
                 if (entry->cell_update_steps > 0) {
-                    Rec4e30ec_UpdateCells_40ce70(obj, &buf, (uint32_t)(int32_t)entry->cell_update_steps);
+                    MapObject_UpdateCellGrids(obj, &buf, (uint32_t)(int32_t)entry->cell_update_steps);
                 } else {
-                    Rec4e30ec_UpdateCells_40ce70(obj, NULL, 0);
+                    MapObject_UpdateCellGrids(obj, NULL, 0);
                 }
-                obj->field_0x01c = entry->field_0x00a;
-                obj->field_0x073 = entry->height;
-                obj->cell_value_4e3564 = entry->cell_value_4e3564;
-                obj->field_0x078 = entry->field_0x00f;
-                obj->field_0x08c = pos_x;
+                obj->hit_points = entry->hit_points;
+                obj->relative_height = entry->height;
+                obj->cell_trace_value = entry->cell_trace_value;
+                obj->hit_threshold = entry->hit_threshold;
+                obj->position_x = pos_x;
                 obj->position_y = pos_y;
                 obj->damage_reduction = entry->damage_reduction;
             } else {
-                obj->field_0x08c = pos_x;
+                obj->position_x = pos_x;
                 obj->position_y = pos_y;
-                ObjE4_ForceRelinkGridCells_42d4e0(&obj->embedded_sprite, 0);
-                Rec4e30ec_UpdateCells_40ce70(obj, NULL, 0);
+                Sprite_ForceRelinkCells(&obj->embedded_sprite, 0);
+                MapObject_UpdateCellGrids(obj, NULL, 0);
             }
         }
     } else {
-        struct ObjectAnimation *group = &g_4e3124_groups[obj->field_0x068][obj->frame_index];
-        if (frame_id >= 0 && frame_id < (int32_t)group->image_count) {
-            ObjE4_BuildCellMaskAndApplyToGrids_40d3a0((int32_t)(uintptr_t)obj, &buf);
-            obj->animation_state = (int8_t)frame_id;
-            obj->sprite_image = &group->images[frame_id];
-            obj->field_0x08c = pos_x;
+        struct ObjectAnimation *group = &g_objectAnimationGroups[obj->type][obj->animation_index];
+        if (frame_id >= 0 && frame_id < (int32_t)group->base_image_count) {
+            MapObject_RemoveCellContributions((int32_t)(uintptr_t)obj, &buf);
+            obj->animation_frame = (int8_t)frame_id;
+            obj->image = &group->images[frame_id];
+            obj->position_x = pos_x;
             obj->position_y = pos_y;
-            ObjE4_ForceRelinkGridCells_42d4e0(&obj->embedded_sprite, 0);
-            Rec4e30ec_UpdateCells_40ce70(obj, NULL, 0);
+            Sprite_ForceRelinkCells(&obj->embedded_sprite, 0);
+            MapObject_UpdateCellGrids(obj, NULL, 0);
         }
     }
 
-    int32_t tile_y = (int32_t)(int16_t)(pos_y >> 4);
-    int32_t tile_x = (int32_t)(int16_t)(pos_x >> 4);
-    obj->cell = (uint32_t)(tile_y * (int32_t)(uint32_t)g_4e368c + tile_x);
+    int32_t cell_y = (int32_t)(int16_t)(pos_y >> 4);
+    int32_t cell_x = (int32_t)(int16_t)(pos_x >> 4);
+    obj->cell_index = (uint32_t)(cell_y * (int32_t)(uint32_t)g_mapCellWidth + cell_x);
 }
 
 /* 0x458700 */
-int32_t AM_FASTCALL Rec458700_FindLastIndexOfValue(struct StateAnimator *self, int32_t index, int32_t target)
+int32_t AM_FASTCALL Animator_FindLastActionAnchor(struct ScriptAnimator *animator, int32_t state_index, int32_t frame_index)
 {
-    struct AnimState *row = &self->field_0x038[index];
-    int32_t result = 0;
-    int32_t *values = row->target_state_index;
+    struct AnimatorState *row = &animator->states[state_index];
+    int32_t action_index = 0;
+    int32_t *values = row->action_anchors;
 
     if (values != NULL) {
-        int32_t count = row->event_type;
+        int32_t count = row->action_count;
         for (int32_t i = 0; i < count; i++) {
-            if (values[i] == target)
-                result = i;
+            if (values[i] == frame_index)
+                action_index = i;
         }
     }
-    return result;
+    return action_index;
 }
 
 /* 0x458740 */
-uint32_t StateAnimator::EventAction_SelectNext_458740(void)
+uint32_t ScriptAnimator::Animator_SelectNextAction(void)
 {
-    struct StateAnimator * self_ = this;
+    struct ScriptAnimator * animator = this;
 
-    struct AnimState *ent = &self_->field_0x038[self_->row_index];
-    struct EventAction *act = &ent->actions[self_->step_index];
-    uint8_t kind = act->action_kind;
+    struct AnimatorState *ent = &animator->states[animator->state_index];
+    struct FrameAction *act = &ent->actions[animator->action_index];
+    uint8_t kind = act->action_type;
 
     if (kind <= 3) {
-        int32_t sequential = 0;
+        int32_t advance_in_state = 0;
         switch (kind) {
         case 0:
         case 1:
-            sequential = 1;
+            advance_in_state = 1;
             break;
 
         case 2:
-            self_->table_index = act->frame_offset_y;
-            self_->action_index = Rec458700_FindLastIndexOfValue(self_, act->frame_offset_y, self_->frame_index);
+            animator->next_state_index = act->action_operand;
+            animator->next_action_index = Animator_FindLastActionAnchor(animator, act->action_operand, animator->frame_index);
             break;
 
         case 3: {
-            int32_t found = 0;
-            if (act->frame_offset_y > 0) {
-                int32_t i;
-                for (i = 0; i < act->frame_offset_y; i++) {
-                    struct EventSwitchNode *sw = &act->switch_nodes[i];
-                    if (sw->event_type == 0x10 || sw->transition_index != 0) {
-                        self_->table_index = sw->event_number;
-                        self_->action_index = Rec458700_FindLastIndexOfValue(self_, sw->event_number, self_->frame_index);
-                        found = 1;
+            int32_t case_matched = 0;
+            if (act->action_operand > 0) {
+                int32_t case_index;
+                for (case_index = 0; case_index < act->action_operand; case_index++) {
+                    struct SwitchCase *sw = &act->switch_nodes[case_index];
+                    if (sw->event_type == 0x10 || sw->matched != 0) {
+                        animator->next_state_index = sw->target_state_index;
+                        animator->next_action_index = Animator_FindLastActionAnchor(animator, sw->target_state_index, animator->frame_index);
+                        case_matched = 1;
                         break;
                     }
                 }
             }
-            if (!found)
-                sequential = 1;
+            if (!case_matched)
+                advance_in_state = 1;
             break;
         }
         }
 
-        if (sequential) {
-            self_->table_index = self_->row_index;
-            self_->action_index = self_->step_index + 1;
-            if (self_->action_index == ent->event_type) {
+        if (advance_in_state) {
+            animator->next_state_index = animator->state_index;
+            animator->next_action_index = animator->action_index + 1;
+            if (animator->next_action_index == ent->action_count) {
                 if (ent->loops == 1)
-                    self_->action_index = 0;
+                    animator->next_action_index = 0;
                 else
-                    self_->action_index = ent->event_type - 1;
+                    animator->next_action_index = ent->action_count - 1;
             }
         }
     }
 
-    int32_t frame = self_->field_0x038[self_->table_index].actions[self_->action_index].frame_index;
+    int32_t frame = animator->states[animator->next_state_index].actions[animator->next_action_index].frame_index;
     uint32_t ret;
 
-    self_->next_frame_index = frame;
-    if (self_->frame_index == frame) {
-        self_->interpolation_flag = 0;
+    animator->next_frame_index = frame;
+    if (animator->frame_index == frame) {
+        animator->interpolates = 0;
         ret = frame;
         return ret;
     }
 
     ret = frame * 3;
-    if (self_->frame_delay_array[self_->frame_index].event ==
-        self_->frame_delay_array[frame].event) {
-        self_->interpolation_flag = 1;
+    if (animator->frames[animator->frame_index].image_index ==
+        animator->frames[frame].image_index) {
+        animator->interpolates = 1;
     } else {
-        self_->interpolation_flag = 0;
+        animator->interpolates = 0;
     }
     return ret;
 }
 
 /* 0x458880 */
-uint32_t AM_FASTCALL EventAction_SetFrame_SelectNext_458880(struct StateAnimator *self, int32_t table_index, int32_t action_index)
+uint32_t AM_FASTCALL Animator_EnterAction(struct ScriptAnimator *animator, int32_t table_index, int32_t frame_action_index)
 {
-    int32_t previous_frame = self->frame_index;
-    struct AnimState *table = self->field_0x038;
-    struct EventAction *action = &table[table_index].actions[action_index];
+    int32_t previous_frame_index = animator->frame_index;
+    struct AnimatorState *table = animator->states;
+    struct FrameAction *action = &table[table_index].actions[frame_action_index];
 
-    self->row_index = table_index;
-    self->step_index = action_index;
-    self->frame_index = action->frame_index;
+    animator->state_index = table_index;
+    animator->action_index = frame_action_index;
+    animator->frame_index = action->frame_index;
 
-    if (action->action_kind == 1) {
-        Event_DispatchOrQueue(action->field_0x00c, (uint32_t)action->frame_offset_y,
-                  self->field_0x000->object_id, 0, 0);
+    if (action->action_type == 1) {
+        Event_Post(action->event_type, (uint32_t)action->action_operand,
+                  animator->object->object_id, 0, 0);
     }
 
-    if (self->interpolation_flag != 0 || self->frame_index != previous_frame)
-        self->dirty_flag = 1;
+    if (animator->interpolates != 0 || animator->frame_index != previous_frame_index)
+        animator->frame_changed = 1;
     else
-        self->dirty_flag = 0;
+        animator->frame_changed = 0;
 
-    return ((struct StateAnimator *)(self))->EventAction_SelectNext_458740();
+    return ((struct ScriptAnimator *)(animator))->Animator_SelectNextAction();
 }
 
 /* 0x4588f0 */
-uint32_t StateAnimator::EventAction_ResetAndSelectNext_4588f0(void)
+uint32_t ScriptAnimator::Animator_Reset(void)
 {
-    struct StateAnimator * self_ = this;
-    struct AnimState *ent;
-    uint32_t action_index;
+    struct ScriptAnimator * animator = this;
+    struct AnimatorState *ent;
+    uint32_t initial_action_index;
 
-    self_->row_index = 0;
-    action_index = (uint32_t)Rec458700_FindLastIndexOfValue(self_, 0, -1);
-    self_->step_index = (int32_t)action_index;
-    ent = &self_->field_0x038[self_->row_index];
-    self_->frame_index = ent->actions[action_index].frame_index;
-    ((struct StateAnimator *)(self_))->EventAction_SelectNext_458740();
-    self_->dirty_flag = 0;
-    self_->time_ms = g_game->time_ms_a;
+    animator->state_index = 0;
+    initial_action_index = (uint32_t)Animator_FindLastActionAnchor(animator, 0, -1);
+    animator->action_index = (int32_t)initial_action_index;
+    ent = &animator->states[animator->state_index];
+    animator->frame_index = ent->actions[initial_action_index].frame_index;
+    ((struct ScriptAnimator *)(animator))->Animator_SelectNextAction();
+    animator->frame_changed = 0;
+    animator->action_start_ms = g_game->simulation_time_ms;
     return (uint32_t)(uintptr_t)g_game;
 }
 
 /* 0x458940 */
-void StateAnimator::Obj4589d0_AdvanceFramesEvery67msAndApply_458940(void)
+void ScriptAnimator::Animator_Update(void)
 {
-    struct StateAnimator * self = this;
+    struct ScriptAnimator * animator = this;
 
-    if (self->enabled == 0) {
+    if (animator->enabled == 0) {
         return;
     }
 
-    self->field_0x000->field_0x070 |= 0x40;
+    animator->object->pickup_flags |= 0x40;
 
-    if (self->time_ms == 0) {
-        self->time_ms = g_game->time_ms_a - 0x43;
+    if (animator->action_start_ms == 0) {
+        animator->action_start_ms = g_game->simulation_time_ms - 0x43;
     }
 
-    if ((int32_t)(g_game->time_ms_a - self->time_ms) > 0x43) {
+    if ((int32_t)(g_game->simulation_time_ms - animator->action_start_ms) > 0x43) {
         do {
-            EventAction_SetFrame_SelectNext_458880(self, self->table_index, self->action_index);
-            self->time_ms += 0x43;
-        } while ((int32_t)(g_game->time_ms_a - self->time_ms) > 0x43);
-        ((struct StateAnimator *)(self))->Obj4589d0_ApplyFrameToObject();
+            Animator_EnterAction(animator, animator->next_state_index, animator->next_action_index);
+            animator->action_start_ms += 0x43;
+        } while ((int32_t)(g_game->simulation_time_ms - animator->action_start_ms) > 0x43);
+        ((struct ScriptAnimator *)(animator))->Animator_ApplyFrame();
         return;
     }
 
-    if (self->interpolation_flag != 0 || self->dirty_flag != 0) {
-        ((struct StateAnimator *)(self))->Obj4589d0_ApplyFrameToObject();
+    if (animator->interpolates != 0 || animator->frame_changed != 0) {
+        ((struct ScriptAnimator *)(animator))->Animator_ApplyFrame();
     }
 }
 
 /* 0x4589d0 */
-uint32_t AM_FASTCALL EventAction_RunMatchingRowEntries_4589d0(struct StateAnimator *self, int32_t event, int32_t qualifier)
+uint32_t AM_FASTCALL Animator_HandleEvent(struct ScriptAnimator *animator, int32_t event_type, int32_t event_id)
 {
     uint32_t incoming_eax;
 
     __asm mov incoming_eax, eax
 
-    if (self->enabled == 0)
+    if (animator->enabled == 0)
         return incoming_eax & 0xffffff00u;
 
-    const struct AnimState *row = &self->field_0x038[self->row_index];
-    int32_t count = row->event_entry_count;
+    const struct AnimatorState *state = &animator->states[animator->state_index];
+    int32_t count = state->event_count;
     if (count <= 0)
         return (uint32_t)count;
 
-    int32_t index = 0;
+    int32_t event_index = 0;
     do {
-        const struct AnimEvent *entry = &row->event_entries[index];
-        if (entry->event_id == event &&
-            (entry->qualifier == -1 || entry->qualifier == qualifier)) {
-            if (entry->event_number >= 0)
-                Event_DispatchOrQueue(entry->event_dispatcher, entry->event_number,
-                          self->field_0x000->object_id, 0, 0);
+        const struct StateEvent *state_event = &state->events[event_index];
+        if (state_event->match_event_type == event_type &&
+            (state_event->match_event_id == -1 || state_event->match_event_id == event_id)) {
+            if (state_event->posted_event_id >= 0)
+                Event_Post(state_event->posted_event_type, state_event->posted_event_id,
+                          animator->object->object_id, 0, 0);
 
-            if (entry->field_0x008 >= 0) {
-                int32_t result = Rec458700_FindLastIndexOfValue((struct StateAnimator *)(uintptr_t)self,
-                                          entry->field_0x008, self->frame_index);
-                EventAction_SetFrame_SelectNext_458880(self, entry->field_0x008, result);
-                self->time_ms = g_game->time_ms_a;
+            if (state_event->target_state_index >= 0) {
+                int32_t result = Animator_FindLastActionAnchor((struct ScriptAnimator *)(uintptr_t)animator,
+                                          state_event->target_state_index, animator->frame_index);
+                Animator_EnterAction(animator, state_event->target_state_index, result);
+                animator->action_start_ms = g_game->simulation_time_ms;
             }
         }
-        ++index;
-    } while (index < row->event_entry_count);
+        ++event_index;
+    } while (event_index < state->event_count);
 
-    return (uint32_t)index;
+    return (uint32_t)event_index;
 }
 
 /* 0x458a80 */
-void AM_FASTCALL Obj4589d0_RunActionOnDamageCrossing_458a80(struct StateAnimator *self, int32_t arg_2, int32_t arg_3)
+void AM_FASTCALL Animator_HandleDamageThresholds(struct ScriptAnimator *animator, int32_t previous_durability, int32_t current_durability)
 {
 
-    if (self->enabled == 0)
+    if (animator->enabled == 0)
         return;
 
-    int32_t count = self->damage_trigger_count;
-    if (count <= 0)
+    int32_t trigger_count = animator->damage_trigger_count;
+    if (trigger_count <= 0)
         return;
 
-    int32_t i = 0;
+    int32_t trigger_index = 0;
     do {
-        if (arg_2 > self->damage_triggers[i] && arg_3 <= self->damage_triggers[i])
-            EventAction_RunMatchingRowEntries_4589d0(self, 0xf, 0);
-        i++;
-    } while (i < self->damage_trigger_count);
+        if (previous_durability > animator->damage_triggers[trigger_index] && current_durability <= animator->damage_triggers[trigger_index])
+            Animator_HandleEvent(animator, 0xf, 0);
+        trigger_index++;
+    } while (trigger_index < animator->damage_trigger_count);
 }
 
 /* 0x458ad0 */
-uint32_t AM_FASTCALL EventAction_RunMatchingRowEntries_Thunk_458ad0(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
+uint32_t AM_FASTCALL Animator_DispatchEventCallback(uint32_t event_type, uint32_t event_id, uint32_t arg_3, uint32_t animator)
 {
-  return EventAction_RunMatchingRowEntries_4589d0((struct StateAnimator *)(uintptr_t)arg_4,
-      (int32_t)arg_1, (int32_t)arg_2);
+  return Animator_HandleEvent((struct ScriptAnimator *)(uintptr_t)animator,
+      (int32_t)event_type, (int32_t)event_id);
 }
 
 /* 0x458af0 */
-uint32_t AM_STDCALL EventSwitchNode_Callback_458af0(uint32_t arg_1, struct EventSwitchNode *arg_2)
+uint32_t AM_STDCALL SwitchCase_MarkMatched(uint32_t arg_1, struct SwitchCase *switch_case)
 {
     (void)arg_1;
 
-    arg_2->transition_index = 1;
-    return (uint32_t)(uintptr_t)arg_2;
+    switch_case->matched = 1;
+    return (uint32_t)(uintptr_t)switch_case;
 }
 
 /* 0x458b00 */
-uint32_t List69a53c_ForEachNode(void)
+uint32_t Animator_UpdateAll(void)
 {
-    struct ArmyItem *item = (struct ArmyItem *)(g_generatedEventListHead);
+    struct ArmyItem *item = (struct ArmyItem *)(g_animatorHead);
     while (item != NULL) {
-        ((struct StateAnimator *)(item))->Obj4589d0_AdvanceFramesEvery67msAndApply_458940();
-        item = (struct ArmyItem *)(item->field_0x044);
+        ((struct ScriptAnimator *)(item))->Animator_Update();
+        item = (struct ArmyItem *)(item->sighted_before);
     }
     return 0;
 }
 
 /* 0x458b20 */
-uint32_t StateAnimator::Obj_SetField10FromField0Field8c_458b20(void)
+uint32_t ScriptAnimator::Animator_CopyBasePosition(void)
 {
-    struct StateAnimator * self = this;
-    if (self != NULL) {
-        self->field_0x010 = self->field_0x000->placed_position;
+    struct ScriptAnimator * animator = this;
+    if (animator != NULL) {
+        animator->placed_position = animator->object->placed_position;
     }
     return 0;
 }
 
 /* 0x458b30 */
-void MapObject::Obj_ClearByte4_458b30(void)
+void MapObject::Object_ClearPointXLowByte(void)
 {
-    struct MapObject * rec = this;
-    if (rec != 0) {
-        *(uint8_t *)&rec->point_x = 0;
+    struct MapObject * object = this;
+    if (object != 0) {
+        *(uint8_t *)&object->x = 0;
     }
 }
 
@@ -3702,25 +3702,25 @@ static int names_equal(const char *left, const char *right)
 }
 
 /* 0x458b40 */
-int32_t AM_FASTCALL EventName_FindOrAdd(struct EventNameEntry *table, struct EventNameCount *count, const char *name)
+int32_t AM_FASTCALL StateName_FindOrAdd(struct StateName *state_names, struct StateNameCount *name_count, const char *state_name)
 {
 
-    if (names_equal(name, a_4b46e8))
+    if (names_equal(state_name, g_conversionFallback))
         return -1;
 
-    int32_t entries = count->count;
-    for (int32_t index = 0; index < entries; ++index) {
-        if (names_equal(table[index].name, name))
+    int32_t entry_count = name_count->count;
+    for (int32_t index = 0; index < entry_count; ++index) {
+        if (names_equal(state_names[index].name, state_name))
             return index;
     }
 
-    uint32_t offset = (uint32_t)entries * sizeof(*table);
-    struct EventNameEntry *entry = (struct EventNameEntry *)((uintptr_t)table + offset);
-    lib_sprintf(entry->name, a_4b2840, name);
+    uint32_t entry_offset = (uint32_t)entry_count * sizeof(*state_names);
+    struct StateName *entry = (struct StateName *)((uintptr_t)state_names + entry_offset);
+    lib_sprintf(entry->name, a_4b2840, state_name);
 
-    int32_t result = count->count;
-    count->count = (int32_t)((uint32_t)result + 1u);
-    return result;
+    int32_t state_index = name_count->count;
+    name_count->count = (int32_t)((uint32_t)state_index + 1u);
+    return state_index;
 }
 
 static int str_eq_458c10(const char *left, const char *right)
@@ -3735,721 +3735,721 @@ static int str_eq_458c10(const char *left, const char *right)
 }
 
 /* 0x458c10 */
-uint32_t AM_FASTCALL Event_ParseGoStopDone(char *arg_1, int32_t *arg_2, int32_t *arg_3, uint32_t arg_4)
+uint32_t AM_FASTCALL Animator_ParseEventName(char *event_name, int32_t *event_type_out, int32_t *event_id_out, uint32_t item_number)
 {
 
-    if (arg_1 == 0 || *arg_1 == '\0')
+    if (event_name == 0 || *event_name == '\0')
         return (uint32_t)-1;
 
-    if (str_eq_458c10(arg_1, (const char *)a_4c4344)) {
-        *arg_2 = 11;
-        *arg_3 = (int32_t)arg_4;
+    if (str_eq_458c10(event_name, (const char *)a_4c4344)) {
+        *event_type_out = 11;
+        *event_id_out = (int32_t)item_number;
         return 1;
     }
 
-    if (str_eq_458c10(arg_1, s_4c433c)) {
-        *arg_2 = 12;
-        *arg_3 = (int32_t)arg_4;
+    if (str_eq_458c10(event_name, s_4c433c)) {
+        *event_type_out = 12;
+        *event_id_out = (int32_t)item_number;
         return 1;
     }
 
-    if (str_eq_458c10(arg_1, s_4c4334)) {
-        *arg_2 = 11;
-        *arg_3 = (int32_t)arg_4;
+    if (str_eq_458c10(event_name, s_4c4334)) {
+        *event_type_out = 11;
+        *event_id_out = (int32_t)item_number;
         return 1;
     }
 
-    return (uint32_t)Event_ParseSpecialName(arg_1, arg_2, arg_3);
+    return (uint32_t)Event_ParseName(event_name, event_type_out, event_id_out);
 }
 
-#define TOK(idx) (tokens + ((uint32_t)(idx) << 5))
+#define TOK(idx) (token_buffer + ((uint32_t)(idx) << 5))
 
 /* 0x458d30 */
-int32_t AM_FASTCALL GenerateEventFromToken(char *tokens, int32_t token_count, struct MapObject *obj)
+int32_t AM_FASTCALL Animator_ParseDefinition(char *token_buffer, int32_t token_count, struct MapObject *obj)
 {
-    struct EventNameEntry state_names[128];
-    struct AnimFrameEvent frames[0x400];
-    struct AnimState states[128];
-    struct AnimEvent state_events[16];
-    struct EventAction state_frames[0x400];
+    struct StateName state_names[128];
+    struct ScriptFrame frames[0x400];
+    struct AnimatorState states[128];
+    struct StateEvent state_events[16];
+    struct FrameAction state_frames[0x400];
     int32_t frame_delays[0x400];
-    struct EventSwitchNode switch_nodes[16];
+    struct SwitchCase switch_nodes[16];
     union {
-        char description[0x64];
+        char event_description[0x64];
         int32_t damage_triggers[16];
     } scratch;
 
-    struct EventNameCount num_state_names;
-    int32_t tok_idx;
-    tok_idx = 0;
-    int32_t num_frames;
-    num_frames = 0;
+    struct StateNameCount num_state_names;
+    int32_t token_index;
+    token_index = 0;
+    int32_t frame_count;
+    frame_count = 0;
     int32_t num_states_defined;
     num_states_defined = 0;
     int32_t num_damage_triggers;
     num_damage_triggers = 0;
-    int32_t last_trigger_frame;
-    last_trigger_frame = -1;
-    int32_t has_frames_section;
-    has_frames_section = 0;
-    struct StateAnimator *sobj;
+    int32_t last_trigger_action;
+    last_trigger_action = -1;
+    int32_t has_frame_table;
+    has_frame_table = 0;
+    struct ScriptAnimator *sobj;
 
     num_state_names.count = 0;
 
-    if (obj->item_number == 0) {
-        if (((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Table699bf8_AppendEntry() < 0) {
-            ShowError(s_4c5c00);
+    if (obj->script_item_number == 0) {
+        if (((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Script_RegisterUnnamedItem() < 0) {
+            Dialog_ShowError(s_4c5c00);
             return -1;
         }
     }
 
     memset(state_names, 0, sizeof(state_names));
     memset(frames, 0, sizeof(frames));
-    sobj = (struct StateAnimator *)(uintptr_t)lib_malloc(sizeof(*sobj));
+    sobj = (struct ScriptAnimator *)(uintptr_t)lib_malloc(sizeof(*sobj));
     memset(sobj, 0, sizeof(*sobj));
     memset(states, 0, sizeof(states));
 
-    sobj->field_0x010 = obj->placed_position;
+    sobj->placed_position = obj->placed_position;
 
-    if (tok_idx == token_count)
+    if (token_index == token_count)
         goto	cleanup;
 
-    if (str_eq(TOK(tok_idx), s_4c5bf8)) {
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, s_4c5bf8) < 0)
+    if (str_eq(TOK(token_index), s_4c5bf8)) {
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, s_4c5bf8) < 0)
             goto	cleanup;
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
             goto	cleanup;
 
-        while (tok_idx < token_count) {
-            if (str_eq(TOK(tok_idx), (const char *)a_4c5bf4))
+        while (token_index < token_count) {
+            if (str_eq(TOK(token_index), (const char *)a_4c5bf4))
                 break;
-            if (tok_idx == token_count)
+            if (token_index == token_count)
                 goto	cleanup;
-            if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 4)
+            if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 4)
                 goto	cleanup;
 
-            if ((int32_t)lib_atoi((uint32_t)(uintptr_t)TOK(tok_idx)) != num_frames) {
-                ShowError(s_4c595c);
-                EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+            if ((int32_t)lib_atoi((uint32_t)(uintptr_t)TOK(token_index)) != frame_count) {
+                Dialog_ShowError(s_4c595c);
+                Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                 goto	cleanup;
             }
 
-            tok_idx++;
-            if (tok_idx == token_count)
+            token_index++;
+            if (token_index == token_count)
                 goto	cleanup;
-            if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 4)
-                goto	cleanup;
-
-            frames[num_frames].event = ((struct ObjUntyped *)((uint32_t)(uintptr_t)TOK(tok_idx)))->Str_AtoiNonNegative();
-            tok_idx++;
-            if (tok_idx == token_count)
+            if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 4)
                 goto	cleanup;
 
-            if (str_eq(TOK(tok_idx), (const char *)a_4c500c)) {
-                tok_idx++;
-                if (tok_idx == token_count)
+            frames[frame_count].image_index = ((struct ObjUntyped *)((uint32_t)(uintptr_t)TOK(token_index)))->Number_ParseNonnegativeInteger();
+            token_index++;
+            if (token_index == token_count)
+                goto	cleanup;
+
+            if (str_eq(TOK(token_index), (const char *)a_4c500c)) {
+                token_index++;
+                if (token_index == token_count)
                     goto	cleanup;
-                if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 4)
+                if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 4)
                     goto	cleanup;
 
-                frames[num_frames].frame_offset_x = (int16_t)lib_atoi((uint32_t)(uintptr_t)TOK(tok_idx));
-                tok_idx++;
-                if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c5008) < 0)
+                frames[frame_count].frame_offset_x = (int16_t)lib_atoi((uint32_t)(uintptr_t)TOK(token_index));
+                token_index++;
+                if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c5008) < 0)
                     goto	cleanup;
-                if (tok_idx == token_count)
+                if (token_index == token_count)
                     goto	cleanup;
-                if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 4)
+                if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 4)
                     goto	cleanup;
 
-                frames[num_frames].frame_offset_y = (int16_t)lib_atoi((uint32_t)(uintptr_t)TOK(tok_idx));
-                tok_idx++;
-                if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c5004) < 0)
+                frames[frame_count].frame_offset_y = (int16_t)lib_atoi((uint32_t)(uintptr_t)TOK(token_index));
+                token_index++;
+                if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c5004) < 0)
                     goto	cleanup;
             }
 
-            if (tok_idx == token_count)
+            if (token_index == token_count)
                 goto	cleanup;
 
-            if (str_eq(TOK(tok_idx), (const char *)a_4c5bf0)) {
-                tok_idx++;
-                frames[num_frames].wildcard = 1;
+            if (str_eq(TOK(token_index), (const char *)a_4c5bf0)) {
+                token_index++;
+                frames[frame_count].relative_position = 1;
             }
 
-            if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+            if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
                 goto	cleanup;
 
-            num_frames++;
+            frame_count++;
         }
 
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c5bf4) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c5bf4) < 0)
             goto	cleanup;
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
             goto	cleanup;
-        has_frames_section = 1;
+        has_frame_table = 1;
     } else {
         for (int32_t i = 0; i < 0x400; ++i)
-            frames[i].event = i;
+            frames[i].image_index = i;
     }
 
-    while (tok_idx < token_count) {
-        if (!str_eq(TOK(tok_idx), s_4c5be8))
+    while (token_index < token_count) {
+        if (!str_eq(TOK(token_index), s_4c5be8))
             break;
 
-        tok_idx++;
-        if (tok_idx == token_count)
+        token_index++;
+        if (token_index == token_count)
             goto	cleanup;
-        if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 3)
+        if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 3)
             goto	cleanup;
 
-        int32_t state_idx;
-        state_idx = EventName_FindOrAdd(state_names, &num_state_names, TOK(tok_idx));
-        if (state_idx < 0) {
-            ShowError(s_4c5ba8);
-            EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+        int32_t state_index;
+        state_index = StateName_FindOrAdd(state_names, &num_state_names, TOK(token_index));
+        if (state_index < 0) {
+            Dialog_ShowError(s_4c5ba8);
+            Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
             goto	cleanup;
         }
-        if (state_idx >= 0x80) {
-            ShowError(s_4c5b88);
-            EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+        if (state_index >= 0x80) {
+            Dialog_ShowError(s_4c5b88);
+            Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
             goto	cleanup;
         }
 
-        tok_idx++;
-        if (tok_idx == token_count)
+        token_index++;
+        if (token_index == token_count)
             goto	cleanup;
 
-        if (str_eq(TOK(tok_idx), s_4c5be0)) {
-            tok_idx++;
-            states[state_idx].loops = 1;
+        if (str_eq(TOK(token_index), s_4c5be0)) {
+            token_index++;
+            states[state_index].loops = 1;
         }
 
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
             goto	cleanup;
 
         memset(state_events, 0, sizeof(state_events));
         int32_t num_state_events;
         num_state_events = 0;
 
-        while (tok_idx < token_count) {
-            if (!str_eq(TOK(tok_idx), s_4c5bd8))
+        while (token_index < token_count) {
+            if (!str_eq(TOK(token_index), s_4c5bd8))
                 break;
 
             if (num_state_events == 0x10) {
-                ShowError(s_4c5b58);
-                EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                Dialog_ShowError(s_4c5b58);
+                Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                 goto	cleanup;
             }
 
-            tok_idx++;
-            if (tok_idx == token_count)
+            token_index++;
+            if (token_index == token_count)
                 goto	cleanup;
 
-            if (str_eq(TOK(tok_idx), s_4b3984)) {
-                tok_idx++;
-                state_events[num_state_events].event_id = 0xf;
-                state_events[num_state_events].qualifier = 0;
+            if (str_eq(TOK(token_index), s_4b3984)) {
+                token_index++;
+                state_events[num_state_events].match_event_type = 0xf;
+                state_events[num_state_events].match_event_id = 0;
             } else {
-                int32_t consumed;
-                consumed = (int32_t)Event_ParseGoStopDone(
-                    TOK(tok_idx),
-                    &state_events[num_state_events].event_id,
-                    &state_events[num_state_events].qualifier,
-                    obj->item_number);
-                if (consumed < 0) {
-                    ShowError(s_4c5b38);
-                    EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                int32_t consumed_tokens;
+                consumed_tokens = (int32_t)Animator_ParseEventName(
+                    TOK(token_index),
+                    &state_events[num_state_events].match_event_type,
+                    &state_events[num_state_events].match_event_id,
+                    obj->script_item_number);
+                if (consumed_tokens < 0) {
+                    Dialog_ShowError(s_4c5b38);
+                    Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                     goto	cleanup;
                 }
-                tok_idx += consumed;
+                token_index += consumed_tokens;
             }
 
-            if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c500c) < 0)
+            if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c500c) < 0)
                 goto	cleanup;
-            if (tok_idx == token_count)
+            if (token_index == token_count)
                 goto	cleanup;
-            if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 3)
-                goto	cleanup;
-
-            state_events[num_state_events].field_0x008 = EventName_FindOrAdd(state_names, &num_state_names, TOK(tok_idx));
-            tok_idx++;
-            if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c5008) < 0)
-                goto	cleanup;
-            if (tok_idx == token_count)
+            if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 3)
                 goto	cleanup;
 
-            if (str_eq(TOK(tok_idx), (const char *)a_4b46e8)) {
-                tok_idx++;
-                state_events[num_state_events].event_number = -1;
+            state_events[num_state_events].target_state_index = StateName_FindOrAdd(state_names, &num_state_names, TOK(token_index));
+            token_index++;
+            if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c5008) < 0)
+                goto	cleanup;
+            if (token_index == token_count)
+                goto	cleanup;
+
+            if (str_eq(TOK(token_index), (const char *)g_conversionFallback)) {
+                token_index++;
+                state_events[num_state_events].posted_event_id = -1;
             } else {
-                int32_t consumed;
-                consumed = (int32_t)Event_ParseGoStopDone(
-                    TOK(tok_idx),
-                    &state_events[num_state_events].event_dispatcher,
-                    &state_events[num_state_events].event_number,
-                    obj->item_number);
-                if (consumed < 0) {
-                    ShowError(s_4c5b38);
-                    EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                int32_t consumed_tokens;
+                consumed_tokens = (int32_t)Animator_ParseEventName(
+                    TOK(token_index),
+                    &state_events[num_state_events].posted_event_type,
+                    &state_events[num_state_events].posted_event_id,
+                    obj->script_item_number);
+                if (consumed_tokens < 0) {
+                    Dialog_ShowError(s_4c5b38);
+                    Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                     goto	cleanup;
                 }
-                tok_idx += consumed;
+                token_index += consumed_tokens;
             }
 
-            if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c5004) < 0)
+            if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c5004) < 0)
                 goto	cleanup;
-            if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+            if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
                 goto	cleanup;
 
             num_state_events++;
         }
 
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, s_4c5bd0) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, s_4c5bd0) < 0)
             goto	cleanup;
 
         memset(state_frames, 0, sizeof(state_frames));
         int32_t num_state_frames;
         num_state_frames = 0;
-        int32_t has_delays;
-        has_delays = 0;
+        int32_t has_action_anchors;
+        has_action_anchors = 0;
         for (int32_t i = 0; i < 0x400; ++i)
             frame_delays[i] = -1000;
 
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
             goto	cleanup;
 
-        while (tok_idx < token_count) {
-            if (str_eq(TOK(tok_idx), (const char *)a_4c5bf4))
+        while (token_index < token_count) {
+            if (str_eq(TOK(token_index), (const char *)a_4c5bf4))
                 break;
 
             if (num_state_frames == 0x400) {
-                ShowError(s_4c5b18, 0x3ff);
-                EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                Dialog_ShowError(s_4c5b18, 0x3ff);
+                Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                 goto	cleanup;
             }
 
-            if (str_eq(TOK(tok_idx), (const char *)a_4c500c)) {
-                tok_idx++;
-                has_delays = 1;
-                if (tok_idx == token_count)
+            if (str_eq(TOK(token_index), (const char *)a_4c500c)) {
+                token_index++;
+                has_action_anchors = 1;
+                if (token_index == token_count)
                     goto	cleanup;
-                if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 4)
+                if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 4)
                     goto	cleanup;
 
-                frame_delays[num_state_frames] = ((struct ObjUntyped *)((uint32_t)(uintptr_t)TOK(tok_idx)))->Str_AtoiNonNegative();
-                tok_idx++;
-                if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c5004) < 0)
+                frame_delays[num_state_frames] = ((struct ObjUntyped *)((uint32_t)(uintptr_t)TOK(token_index)))->Number_ParseNonnegativeInteger();
+                token_index++;
+                if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c5004) < 0)
                     goto	cleanup;
             }
 
-            if (tok_idx == token_count)
+            if (token_index == token_count)
                 goto	cleanup;
-            if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 4)
+            if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 4)
                 goto	cleanup;
 
             int32_t fnum;
-            fnum = ((struct ObjUntyped *)((uint32_t)(uintptr_t)TOK(tok_idx)))->Str_AtoiNonNegative();
+            fnum = ((struct ObjUntyped *)((uint32_t)(uintptr_t)TOK(token_index)))->Number_ParseNonnegativeInteger();
             state_frames[num_state_frames].frame_index = fnum;
-            if (fnum >= num_frames) {
-                if (has_frames_section != 0) {
-                    ShowError(s_4c5af4, fnum);
-                    EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+            if (fnum >= frame_count) {
+                if (has_frame_table != 0) {
+                    Dialog_ShowError(s_4c5af4, fnum);
+                    Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                     goto	cleanup;
                 }
-                num_frames = fnum + 1;
+                frame_count = fnum + 1;
             }
 
-            tok_idx++;
-            if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() == 5) {
-                if (str_eq(TOK(tok_idx), s_4c4594)) {
-                    tok_idx++;
-                    state_frames[num_state_frames].action_kind = 2;
-                    if (tok_idx == token_count)
+            token_index++;
+            if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() == 5) {
+                if (str_eq(TOK(token_index), s_4c4594)) {
+                    token_index++;
+                    state_frames[num_state_frames].action_type = 2;
+                    if (token_index == token_count)
                         goto	cleanup;
-                    if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 3)
-                        goto	cleanup;
-
-                    state_frames[num_state_frames].frame_offset_y = EventName_FindOrAdd(state_names, &num_state_names, TOK(tok_idx));
-                    tok_idx++;
-                } else if (str_eq(TOK(tok_idx), s_4c45c0)) {
-                    tok_idx++;
-                    last_trigger_frame = num_state_frames;
-                    state_frames[num_state_frames].action_kind = 1;
-                    if (tok_idx == token_count)
+                    if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 3)
                         goto	cleanup;
 
-                    int32_t consumed;
-                    consumed = (int32_t)Event_ParseGoStopDone(
-                        TOK(tok_idx),
-                        &state_frames[num_state_frames].field_0x00c,
-                        &state_frames[num_state_frames].frame_offset_y,
-                        obj->item_number);
-                    if (consumed < 0) {
-                        ShowError(s_4c5ad0);
-                        EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                    state_frames[num_state_frames].action_operand = StateName_FindOrAdd(state_names, &num_state_names, TOK(token_index));
+                    token_index++;
+                } else if (str_eq(TOK(token_index), s_4c45c0)) {
+                    token_index++;
+                    last_trigger_action = num_state_frames;
+                    state_frames[num_state_frames].action_type = 1;
+                    if (token_index == token_count)
+                        goto	cleanup;
+
+                    int32_t consumed_tokens;
+                    consumed_tokens = (int32_t)Animator_ParseEventName(
+                        TOK(token_index),
+                        &state_frames[num_state_frames].event_type,
+                        &state_frames[num_state_frames].action_operand,
+                        obj->script_item_number);
+                    if (consumed_tokens < 0) {
+                        Dialog_ShowError(s_4c5ad0);
+                        Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                         goto	cleanup;
                     }
-                    tok_idx += consumed;
-                } else if (str_eq(TOK(tok_idx), s_4c449c)) {
+                    token_index += consumed_tokens;
+                } else if (str_eq(TOK(token_index), s_4c449c)) {
                     memset(switch_nodes, 0, sizeof(switch_nodes));
-                    int32_t num_switch_nodes;
-                    num_switch_nodes = 0;
-                    tok_idx++;
-                    if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+                    int32_t case_count;
+                    case_count = 0;
+                    token_index++;
+                    if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
                         goto	cleanup;
-                    if (tok_idx == token_count)
+                    if (token_index == token_count)
                         goto	cleanup;
-                    if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 3)
+                    if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 3)
                         goto	cleanup;
 
-                    while (!str_eq(TOK(tok_idx), (const char *)a_4c5bf4)) {
-                        if (num_switch_nodes == 0x10) {
-                            ShowError(s_4c5aac);
-                            EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                    while (!str_eq(TOK(token_index), (const char *)a_4c5bf4)) {
+                        if (case_count == 0x10) {
+                            Dialog_ShowError(s_4c5aac);
+                            Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                             goto	cleanup;
                         }
-                        if (tok_idx == token_count)
+                        if (token_index == token_count)
                             goto	cleanup;
 
-                        if (str_eq(TOK(tok_idx), s_4c5bc8)) {
-                            switch_nodes[num_switch_nodes].event_type = 0x10;
-                            tok_idx++;
+                        if (str_eq(TOK(token_index), s_4c5bc8)) {
+                            switch_nodes[case_count].event_type = 0x10;
+                            token_index++;
                         } else {
-                            int32_t consumed;
-                            consumed = (int32_t)Event_ParseGoStopDone(
-                                TOK(tok_idx),
-                                &switch_nodes[num_switch_nodes].event_type,
-                                &switch_nodes[num_switch_nodes].wildcard,
-                                obj->item_number);
-                            if (consumed < 0) {
-                                ShowError(s_4c5a78);
-                                EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                            int32_t consumed_tokens;
+                            consumed_tokens = (int32_t)Animator_ParseEventName(
+                                TOK(token_index),
+                                &switch_nodes[case_count].event_type,
+                                &switch_nodes[case_count].event_id,
+                                obj->script_item_number);
+                            if (consumed_tokens < 0) {
+                                Dialog_ShowError(s_4c5a78);
+                                Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                                 goto	cleanup;
                             }
-                            tok_idx += consumed;
+                            token_index += consumed_tokens;
                         }
 
-                        if (tok_idx == token_count)
+                        if (token_index == token_count)
                             goto	cleanup;
-                        if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 3)
-                            goto	cleanup;
-
-                        switch_nodes[num_switch_nodes].event_number = EventName_FindOrAdd(state_names, &num_state_names, TOK(tok_idx));
-                        tok_idx++;
-                        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+                        if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 3)
                             goto	cleanup;
 
-                        num_switch_nodes++;
-                        if (tok_idx == token_count)
+                        switch_nodes[case_count].target_state_index = StateName_FindOrAdd(state_names, &num_state_names, TOK(token_index));
+                        token_index++;
+                        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
                             goto	cleanup;
-                        if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 3)
+
+                        case_count++;
+                        if (token_index == token_count)
+                            goto	cleanup;
+                        if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 3)
                             goto	cleanup;
                     }
 
-                    if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c5bf4) < 0)
+                    if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c5bf4) < 0)
                         goto	cleanup;
 
-                    state_frames[num_state_frames].action_kind = 3;
-                    state_frames[num_state_frames].frame_offset_y = num_switch_nodes;
-                    uint32_t sw_size;
-                    sw_size = (uint32_t)num_switch_nodes << 4;
-                    struct EventSwitchNode * sw_copy;
-                    sw_copy = (struct EventSwitchNode *)(uintptr_t)lib_malloc(sw_size);
+                    state_frames[num_state_frames].action_type = 3;
+                    state_frames[num_state_frames].action_operand = case_count;
+                    uint32_t case_bytes;
+                    case_bytes = (uint32_t)case_count << 4;
+                    struct SwitchCase * sw_copy;
+                    sw_copy = (struct SwitchCase *)(uintptr_t)lib_malloc(case_bytes);
                     state_frames[num_state_frames].switch_nodes = sw_copy;
-                    memcpy(sw_copy, switch_nodes, sw_size);
+                    memcpy(sw_copy, switch_nodes, case_bytes);
                 } else {
-                    ShowError(s_4c5a58, TOK(tok_idx));
-                    EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                    Dialog_ShowError(s_4c5a58, TOK(token_index));
+                    Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                     goto	cleanup;
                 }
             }
 
-            if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+            if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
                 goto	cleanup;
 
             num_state_frames++;
         }
 
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c5bf4) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c5bf4) < 0)
             goto	cleanup;
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
             goto	cleanup;
 
-        if (num_state_frames == last_trigger_frame + 1) {
+        if (num_state_frames == last_trigger_action + 1) {
             uint32_t evt_type;
             int32_t evt_param;
-            if (last_trigger_frame >= 0) {
-                evt_type = (uint32_t)state_frames[last_trigger_frame].field_0x00c;
-                evt_param = state_frames[last_trigger_frame].frame_offset_y;
+            if (last_trigger_action >= 0) {
+                evt_type = (uint32_t)state_frames[last_trigger_action].event_type;
+                evt_param = state_frames[last_trigger_action].action_operand;
             } else {
-                evt_param = frames[0x3ff].event;
-                memcpy(&evt_type, &frames[0x3ff].wildcard, sizeof(evt_type));
+                evt_param = frames[0x3ff].image_index;
+                memcpy(&evt_type, &frames[0x3ff].relative_position, sizeof(evt_type));
             }
-            Event_FormatDescription(evt_type, evt_param, scratch.description);
+            Event_FormatDescription(evt_type, evt_param, scratch.event_description);
         }
 
         if (num_state_frames < 1) {
-            ShowError(s_4c5a30);
-            EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+            Dialog_ShowError(s_4c5a30);
+            Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
             goto	cleanup;
         }
 
-        states[state_idx].event_type = num_state_frames;
-        uint32_t actions_size;
-        actions_size = (uint32_t)num_state_frames * sizeof(struct EventAction);
-        struct EventAction * actions_copy;
-        actions_copy = (struct EventAction *)(uintptr_t)lib_malloc(actions_size);
-        states[state_idx].actions = actions_copy;
-        memcpy(actions_copy, state_frames, actions_size);
+        states[state_index].action_count = num_state_frames;
+        uint32_t action_bytes;
+        action_bytes = (uint32_t)num_state_frames * sizeof(struct FrameAction);
+        struct FrameAction * actions_copy;
+        actions_copy = (struct FrameAction *)(uintptr_t)lib_malloc(action_bytes);
+        states[state_index].actions = actions_copy;
+        memcpy(actions_copy, state_frames, action_bytes);
 
-        if (has_delays != 0) {
-            uint32_t delays_size;
-            delays_size = (uint32_t)num_state_frames * sizeof(int32_t);
-            int32_t * delays_copy;
-            delays_copy = (int32_t *)(uintptr_t)lib_malloc(delays_size);
-            memcpy(delays_copy, frame_delays, delays_size);
-            states[state_idx].target_state_index = delays_copy;
+        if (has_action_anchors != 0) {
+            uint32_t anchor_bytes;
+            anchor_bytes = (uint32_t)num_state_frames * sizeof(int32_t);
+            int32_t * anchor_copy;
+            anchor_copy = (int32_t *)(uintptr_t)lib_malloc(anchor_bytes);
+            memcpy(anchor_copy, frame_delays, anchor_bytes);
+            states[state_index].action_anchors = anchor_copy;
         }
 
         if (num_state_events > 0) {
-            states[state_idx].event_entry_count = num_state_events;
-            uint32_t events_size;
-            events_size = (uint32_t)num_state_events * sizeof(struct AnimEvent);
-            struct AnimEvent * events_copy;
-            events_copy = (struct AnimEvent *)(uintptr_t)lib_malloc(events_size);
-            states[state_idx].event_entries = events_copy;
-            memcpy(events_copy, state_events, events_size);
+            states[state_index].event_count = num_state_events;
+            uint32_t event_bytes;
+            event_bytes = (uint32_t)num_state_events * sizeof(struct StateEvent);
+            struct StateEvent * events_copy;
+            events_copy = (struct StateEvent *)(uintptr_t)lib_malloc(event_bytes);
+            states[state_index].events = events_copy;
+            memcpy(events_copy, state_events, event_bytes);
         }
 
         num_states_defined++;
     }
 
     if (num_states_defined < 1) {
-        ShowError(s_4c59fc);
-        EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+        Dialog_ShowError(s_4c59fc);
+        Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
         goto	cleanup;
     }
 
     if (num_state_names.count != num_states_defined) {
-        ShowError(s_4c59cc);
-        EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+        Dialog_ShowError(s_4c59cc);
+        Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
         goto	cleanup;
     }
 
-    if (tok_idx < token_count && str_eq(TOK(tok_idx), s_4c59bc)) {
-        tok_idx++;
-        while (tok_idx < token_count) {
-            if (((struct ObjUntyped *)(TOK(tok_idx)))->Script_ClassifyToken() != 4)
+    if (token_index < token_count && str_eq(TOK(token_index), s_4c59bc)) {
+        token_index++;
+        while (token_index < token_count) {
+            if (((struct ObjUntyped *)(TOK(token_index)))->Token_Classify() != 4)
                 break;
             if (num_damage_triggers == 0x10) {
-                ShowError(s_4c5994);
-                EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, tok_idx);
+                Dialog_ShowError(s_4c5994);
+                Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
                 goto	cleanup;
             }
-            int32_t val_tok;
-            val_tok = tok_idx;
-            tok_idx++;
-            scratch.damage_triggers[num_damage_triggers++] = ((struct ObjUntyped *)((uint32_t)(uintptr_t)TOK(val_tok)))->Str_AtoiNonNegative();
+            int32_t threshold_token_index;
+            threshold_token_index = token_index;
+            token_index++;
+            scratch.damage_triggers[num_damage_triggers++] = ((struct ObjUntyped *)((uint32_t)(uintptr_t)TOK(threshold_token_index)))->Number_ParseNonnegativeInteger();
         }
 
         sobj->damage_trigger_count = num_damage_triggers;
-        uint32_t dt_size;
-        dt_size = (uint32_t)num_damage_triggers * sizeof(int32_t);
-        int32_t * dt_copy;
-        dt_copy = (int32_t *)(uintptr_t)lib_malloc(dt_size);
-        sobj->damage_triggers = dt_copy;
-        memcpy(dt_copy, scratch.damage_triggers, dt_size);
+        uint32_t trigger_bytes;
+        trigger_bytes = (uint32_t)num_damage_triggers * sizeof(int32_t);
+        int32_t * trigger_copy;
+        trigger_copy = (int32_t *)(uintptr_t)lib_malloc(trigger_bytes);
+        sobj->damage_triggers = trigger_copy;
+        memcpy(trigger_copy, scratch.damage_triggers, trigger_bytes);
 
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
             goto	cleanup;
     }
 
-    if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, s_4c5988) < 0)
+    if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, s_4c5988) < 0)
         goto	cleanup;
 
-    if (tok_idx != token_count) {
-        if ((int32_t)Script_ExpectToken(tokens, token_count, &tok_idx, a_4c4a00) < 0)
+    if (token_index != token_count) {
+        if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, a_4c4a00) < 0)
             goto	cleanup;
     }
 
-    sobj->field_0x000 = obj;
-    obj->field_0x0c4_sobj = sobj;
+    sobj->object = obj;
+    obj->animator = sobj;
 
     sobj->state_count = num_states_defined;
-    uint32_t states_size;
-    states_size = (uint32_t)num_states_defined * sizeof(struct AnimState);
-    struct AnimState * states_copy;
-    states_copy = (struct AnimState *)(uintptr_t)lib_malloc(states_size);
-    sobj->field_0x038 = states_copy;
-    memcpy(states_copy, states, states_size);
+    uint32_t state_bytes;
+    state_bytes = (uint32_t)num_states_defined * sizeof(struct AnimatorState);
+    struct AnimatorState * states_copy;
+    states_copy = (struct AnimatorState *)(uintptr_t)lib_malloc(state_bytes);
+    sobj->states = states_copy;
+    memcpy(states_copy, states, state_bytes);
 
-    sobj->action_array = num_frames;
-    uint32_t frames_size;
-    frames_size = (uint32_t)num_frames * sizeof(struct AnimFrameEvent);
-    struct AnimFrameEvent * frames_copy;
-    frames_copy = (struct AnimFrameEvent *)(uintptr_t)lib_malloc(frames_size);
-    sobj->frame_delay_array = frames_copy;
-    memcpy(frames_copy, frames, frames_size);
+    sobj->action_array = frame_count;
+    uint32_t frame_bytes;
+    frame_bytes = (uint32_t)frame_count * sizeof(struct ScriptFrame);
+    struct ScriptFrame * frames_copy;
+    frames_copy = (struct ScriptFrame *)(uintptr_t)lib_malloc(frame_bytes);
+    sobj->frames = frames_copy;
+    memcpy(frames_copy, frames, frame_bytes);
 
-    sobj->next = (struct StateAnimator *)(uintptr_t)g_generatedEventListHead;
-    g_generatedEventListHead = (uint32_t)(uintptr_t)sobj;
-    ((struct StateAnimator *)(sobj))->EventAction_ResetAndSelectNext_4588f0();
-    return tok_idx;
+    sobj->next = (struct ScriptAnimator *)(uintptr_t)g_animatorHead;
+    g_animatorHead = (uint32_t)(uintptr_t)sobj;
+    ((struct ScriptAnimator *)(sobj))->Animator_Reset();
+    return token_index;
 
 cleanup:
-    if (sobj->frame_delay_array != NULL)
-        lib_free(sobj->frame_delay_array);
-    if (sobj->field_0x038 != NULL)
-        lib_free(sobj->field_0x038);
+    if (sobj->frames != NULL)
+        lib_free(sobj->frames);
+    if (sobj->states != NULL)
+        lib_free(sobj->states);
     if (sobj->damage_triggers != NULL)
         lib_free(sobj->damage_triggers);
 
     for (int32_t i = 0; i < num_states_defined; ++i) {
         if (states[i].actions != NULL) {
-            int32_t n;
-            n = states[i].event_type;
-            for (int32_t j = 0; j < n; ++j) {
+            int32_t cleanup_action_count;
+            cleanup_action_count = states[i].action_count;
+            for (int32_t j = 0; j < cleanup_action_count; ++j) {
                 if (states[i].actions[j].switch_nodes != NULL)
                     lib_free(states[i].actions[j].switch_nodes);
             }
             lib_free(states[i].actions);
         }
-        if (states[i].target_state_index != NULL)
-            lib_free(states[i].target_state_index);
-        if (states[i].event_entries != NULL)
-            lib_free(states[i].event_entries);
+        if (states[i].action_anchors != NULL)
+            lib_free(states[i].action_anchors);
+        if (states[i].events != NULL)
+            lib_free(states[i].events);
     }
 
     return -1;
 }
 
 /* 0x459ff0 */
-int32_t AM_FASTCALL SOBJ_GenerateFromTokensInternal(char *tokens, int32_t count)
+int32_t AM_FASTCALL Script_ParseObjectDefinition(char *token_buffer, int32_t token_count)
 {
-  struct ScriptToken *toks = (struct ScriptToken *)tokens;
-  int32_t idx = 0;
-  int32_t r;
+  struct ScriptToken *toks = (struct ScriptToken *)token_buffer;
+  int32_t token_index = 0;
+  int32_t consumed_tokens;
 
-  if ((int32_t)Script_ExpectToken(tokens, count, &idx, s_4c44a4) < 0 || idx == count)
+  if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, s_4c44a4) < 0 || token_index == token_count)
     return -1;
 
-  if (((struct ObjUntyped *)(toks[idx].text))->Script_ClassifyToken() == 3) {
-    int32_t name = ((struct ObjUntyped *)(toks[idx].text))->Event_ParseName();
+  if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() == 3) {
+    int32_t item_number = ((struct ObjUntyped *)(toks[token_index].text))->Script_FindItemNumber();
     struct MapObject *item;
-    if (name < 0) {
-      ShowError(s_4c5d54, toks[idx].text);
-      EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, idx);
+    if (item_number < 0) {
+      Dialog_ShowError(s_4c5d54, toks[token_index].text);
+      Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
       return -1;
     }
-    idx++;
-    if ((int32_t)Script_ExpectToken(tokens, count, &idx, (const char *)a_4c4a00) < 0)
+    token_index++;
+    if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, (const char *)a_4c4a00) < 0)
       return -1;
-    item = (struct MapObject *)(uintptr_t)((struct ObjUntyped *)(name))->Table699bf4_GetByIndex();
+    item = (struct MapObject *)(uintptr_t)((struct ObjUntyped *)(item_number))->Script_GetItemByNumber();
     if (item == 0) {
-      ShowError(s_4c5d24, toks[idx].text);
-      EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, idx);
+      Dialog_ShowError(s_4c5d24, toks[token_index].text);
+      Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
       return -1;
     }
     if ((int32_t)(((int32_t)item->object_id >> 22) & 0xf) - 1 < 6) {
-      ShowError(s_4c5cdc, toks[idx].text);
-      EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, idx);
+      Dialog_ShowError(s_4c5cdc, toks[token_index].text);
+      Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
       return -1;
     }
-    r = GenerateEventFromToken(toks[idx].text, count - idx, item);
-    if (r < 0) {
-      ShowError(s_4c5cb0);
-      EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, idx);
+    consumed_tokens = Animator_ParseDefinition(toks[token_index].text, token_count - token_index, item);
+    if (consumed_tokens < 0) {
+      Dialog_ShowError(s_4c5cb0);
+      Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
       return -1;
     }
-    return r + idx;
+    return consumed_tokens + token_index;
   } else {
-    char *cls;
-    int32_t kind;
-    int32_t g;
-    int32_t found = -1;
+    char *class_name;
+    int32_t class_subtype;
+    int32_t class_index;
+    int32_t parsed_token_count = -1;
     const char *const *tab;
     const char *const *end = (const char *const *)s_4c4158;
-    if ((int32_t)Script_ExpectToken(tokens, count, &idx, s_4c4348) < 0 || idx == count)
+    if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, s_4c4348) < 0 || token_index == token_count)
       return -1;
-    if (((struct ObjUntyped *)(toks[idx].text))->Script_ClassifyToken() != 3)
+    if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 3)
       return -1;
-    cls = toks[idx].text;
-    idx++;
-    if (idx == count)
+    class_name = toks[token_index].text;
+    token_index++;
+    if (token_index == token_count)
       return -1;
-    if (((struct ObjUntyped *)(toks[idx].text))->Script_ClassifyToken() != 4)
+    if (((struct ObjUntyped *)(toks[token_index].text))->Token_Classify() != 4)
       return -1;
-    kind = ((struct ObjUntyped *)((uint32_t)(uintptr_t)toks[idx].text))->Str_AtoiNonNegative();
-    idx++;
-    if ((int32_t)Script_ExpectToken(tokens, count, &idx, (const char *)a_4c4a00) < 0)
+    class_subtype = ((struct ObjUntyped *)((uint32_t)(uintptr_t)toks[token_index].text))->Number_ParseNonnegativeInteger();
+    token_index++;
+    if ((int32_t)Token_Expect(token_buffer, token_count, &token_index, (const char *)a_4c4a00) < 0)
       return -1;
-    g = 0;
-    for (tab = (const char *const *)a_4c40f0; tab < end; tab++, g++) {
-      if (strcmp(cls, *tab) == 0)
+    class_index = 0;
+    for (tab = (const char *const *)g_objectTypeDirectories; tab < end; tab++, class_index++) {
+      if (strcmp(class_name, *tab) == 0)
         break;
     }
     if (tab >= end) {
-      ShowError(s_4c5c78, cls);
+      Dialog_ShowError(s_4c5c78, class_name);
       return -1;
     }
-    if (g_4e318c_counts[g] > 0) {
-      int32_t i = 0;
+    if (g_objectGroupCounts[class_index] > 0) {
+      int32_t object_index = 0;
       do {
-        struct MapObject *rec = &g_4e31c0_groups[g][i];
-        if (rec->field_0x06a == kind) {
-          found = GenerateEventFromToken(toks[idx].text, count - idx, rec);
-          if (found < 0) {
-            ShowError(s_4c5cb0);
-            EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, idx);
+        struct MapObject *rec = &g_objectGroups[class_index][object_index];
+        if (rec->subtype == class_subtype) {
+          parsed_token_count = Animator_ParseDefinition(toks[token_index].text, token_count - token_index, rec);
+          if (parsed_token_count < 0) {
+            Dialog_ShowError(s_4c5cb0);
+            Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
             return -1;
           }
         }
-        i++;
-      } while (i < g_4e318c_counts[g]);
+        object_index++;
+      } while (object_index < g_objectGroupCounts[class_index]);
     }
-    if (found == -1) {
+    if (parsed_token_count == -1) {
       struct MapObject dummy;
       memset(&dummy, 0, sizeof(dummy));
-      found = GenerateEventFromToken(toks[idx].text, count - idx, &dummy);
-      if (found < 0) {
-        ShowError(s_4c5c28);
-        EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, idx);
+      parsed_token_count = Animator_ParseDefinition(toks[token_index].text, token_count - token_index, &dummy);
+      if (parsed_token_count < 0) {
+        Dialog_ShowError(s_4c5c28);
+        Token_ComputeContextStart((uint32_t)(uintptr_t)token_buffer, token_index);
         return -1;
       }
     }
-    return found + idx;
+    return parsed_token_count + token_index;
   }
 }
 
 /* 0x45a2d0 */
-uint32_t List69a53c_AddEventBucketEntries(void)
+uint32_t Animator_RegisterCallbacks(void)
 {
 
-    struct StateAnimator *obj = (struct StateAnimator *)g_generatedEventListHead;
+    struct ScriptAnimator *obj = (struct ScriptAnimator *)g_animatorHead;
 
     while (obj != NULL) {
         obj->enabled = 1;
 
         for (int32_t i = 0; i < obj->state_count; i++) {
-            for (int32_t j = 0; j < obj->field_0x038[i].event_entry_count; j++) {
-                struct AnimEvent *e = &obj->field_0x038[i].event_entries[j];
+            for (int32_t j = 0; j < obj->states[i].event_count; j++) {
+                struct StateEvent *e = &obj->states[i].events[j];
 
-                if (e->event_id != 0xf) {
-                    Event_Bucket_AddEntry_44ede0(e->event_id, e->qualifier,
-                              (uint32_t)(uintptr_t)EventAction_RunMatchingRowEntries_Thunk_458ad0,
+                if (e->match_event_type != 0xf) {
+                    Event_RegisterCallback(e->match_event_type, e->match_event_id,
+                              (uint32_t)(uintptr_t)Animator_DispatchEventCallback,
                               (uint32_t)(uintptr_t)obj);
                 }
             }
 
-            for (int32_t k = 0; k < obj->field_0x038[i].event_type; k++) {
-                struct EventAction *act = &obj->field_0x038[i].actions[k];
+            for (int32_t k = 0; k < obj->states[i].action_count; k++) {
+                struct FrameAction *act = &obj->states[i].actions[k];
 
-                if (act->action_kind == 3 && act->frame_offset_y > 0) {
-                    for (int32_t m = 0; m < act->frame_offset_y; m++) {
-                        struct EventSwitchNode *sw = &act->switch_nodes[m];
+                if (act->action_type == 3 && act->action_operand > 0) {
+                    for (int32_t m = 0; m < act->action_operand; m++) {
+                        struct SwitchCase *sw = &act->switch_nodes[m];
 
                         if (sw->event_type != 0x10) {
-                            Event_Bucket_AddEntry_44ede0(sw->event_type, sw->wildcard,
-                                      (uint32_t)(uintptr_t)EventSwitchNode_Callback_458af0,
+                            Event_RegisterCallback(sw->event_type, sw->event_id,
+                                      (uint32_t)(uintptr_t)SwitchCase_MarkMatched,
                                       (uint32_t)(uintptr_t)sw);
                         }
                     }
@@ -4464,44 +4464,44 @@ uint32_t List69a53c_AddEventBucketEntries(void)
 }
 
 /* 0x45a3f0 */
-uint32_t ObjUntyped::fn_45a3f0(void)
+uint32_t ObjUntyped::Animator_GetLastDamageTriggerCount(void)
 {
     uint32_t arg_1 = (uint32_t)this;
     (void)arg_1;
 
-    uint8_t gate = g_4fe148;
-    if (gate == 0) {
-        return gate;
+    uint8_t trace_enabled = g_targetTraceToggle;
+    if (trace_enabled == 0) {
+        return trace_enabled;
     }
 
-    uint32_t result = gate;
-    const struct StateAnimator *node = (const struct StateAnimator *)(uintptr_t)g_generatedEventListHead;
-    for (; node != NULL; node = node->next) {
-        for (int32_t count = node->state_count; count > 0; --count) {
+    uint32_t result = trace_enabled;
+    const struct ScriptAnimator *animator = (const struct ScriptAnimator *)(uintptr_t)g_animatorHead;
+    for (; animator != NULL; animator = animator->next) {
+        for (int32_t count = animator->state_count; count > 0; --count) {
         }
-        result = (uint32_t)node->damage_trigger_count;
+        result = (uint32_t)animator->damage_trigger_count;
     }
     return result;
 }
 
 /* 0x45a430 */
-void List69a53c_FreeAll(void)
+void Animator_FreeAll(void)
 {
 
-    struct StateAnimator *obj = (struct StateAnimator *)g_generatedEventListHead;
+    struct ScriptAnimator *obj = (struct ScriptAnimator *)g_animatorHead;
     if (obj != NULL) {
         do {
-            struct StateAnimator *next = obj->next;
+            struct ScriptAnimator *next = obj->next;
 
             if (obj->damage_triggers != NULL) {
                 lib_free(obj->damage_triggers);
             }
 
             for (int32_t i = 0; i < obj->state_count; i++) {
-                struct AnimState *st = &obj->field_0x038[i];
+                struct AnimatorState *st = &obj->states[i];
 
                 if (st->actions != NULL) {
-                    for (int32_t j = 0; j < st->event_type; j++) {
+                    for (int32_t j = 0; j < st->action_count; j++) {
                         if (st->actions[j].switch_nodes != NULL) {
                             lib_free(st->actions[j].switch_nodes);
                         }
@@ -4509,24 +4509,24 @@ void List69a53c_FreeAll(void)
                     lib_free(st->actions);
                 }
 
-                if (st->target_state_index != NULL) {
-                    lib_free(st->target_state_index);
+                if (st->action_anchors != NULL) {
+                    lib_free(st->action_anchors);
                 }
 
-                if (st->event_entries != NULL) {
-                    lib_free(st->event_entries);
+                if (st->events != NULL) {
+                    lib_free(st->events);
                 }
             }
 
-            if (obj->field_0x038 != NULL) {
-                lib_free(obj->field_0x038);
+            if (obj->states != NULL) {
+                lib_free(obj->states);
             }
 
-            if (obj->frame_delay_array != NULL) {
-                lib_free(obj->frame_delay_array);
+            if (obj->frames != NULL) {
+                lib_free(obj->frames);
             }
 
-            obj->field_0x000->object = 0;
+            obj->object->object = 0;
 
             lib_free(obj);
 
@@ -4534,59 +4534,59 @@ void List69a53c_FreeAll(void)
         } while (obj != NULL);
     }
 
-    g_generatedEventListHead = 0;
+    g_animatorHead = 0;
 }
 
 /* 0x45a550 */
-uint32_t ObjUntyped::Script_ParseSOBJList(void)
+uint32_t ObjUntyped::Script_ParseObjectDefinitions(void)
 {
-    uint32_t src = (uint32_t)this;
+    uint32_t script_text = (uint32_t)this;
   struct ScriptToken *toks;
-  int32_t tokens_read;
-  int32_t edi = 0;
+  int32_t token_count;
+  int32_t token_index = 0;
 
   toks = (struct ScriptToken *)(uintptr_t)lib_malloc(0x100000);
-  tokens_read = ParseTokens((const char *)(uintptr_t)src, (char *)toks, 0x8000);
-  if (tokens_read <= 0) {
+  token_count = Script_TokenizeLines((const char *)(uintptr_t)script_text, (char *)toks, 0x8000);
+  if (token_count <= 0) {
     lib_free(toks);
     return 0;
   }
 
   for (;;) {
-    const unsigned char *a = (const unsigned char *)toks[edi].text;
-    const unsigned char *b = (const unsigned char *)s_4c44a4;
-    int32_t i = 0;
-    int32_t cmp = 0;
-    int32_t result;
+    const unsigned char *token_text = (const unsigned char *)toks[token_index].text;
+    const unsigned char *object_keyword = (const unsigned char *)s_4c44a4;
+    int32_t char_index = 0;
+    int32_t comparison = 0;
+    int32_t consumed_tokens;
 
     for (;;) {
-      if (a[i] != b[i]) {
-        cmp = (a[i] < b[i]) ? -1 : 1;
+      if (token_text[char_index] != object_keyword[char_index]) {
+        comparison = (token_text[char_index] < object_keyword[char_index]) ? -1 : 1;
         break;
       }
-      if (a[i] == 0) {
-        cmp = 0;
+      if (token_text[char_index] == 0) {
+        comparison = 0;
         break;
       }
-      i++;
+      char_index++;
     }
 
-    if (cmp != 0) {
-      ShowError(s_4c5d80, toks[edi].text);
-      EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)toks, edi);
+    if (comparison != 0) {
+      Dialog_ShowError(s_4c5d80, toks[token_index].text);
+      Token_ComputeContextStart((uint32_t)(uintptr_t)toks, token_index);
       lib_free(toks);
       return (uint32_t)-1;
     }
 
-    result = SOBJ_GenerateFromTokensInternal(toks[edi].text, tokens_read - edi);
-    if (result < 0) {
-      ShowError(s_4c5da0);
-      EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)toks, edi);
+    consumed_tokens = Script_ParseObjectDefinition(toks[token_index].text, token_count - token_index);
+    if (consumed_tokens < 0) {
+      Dialog_ShowError(s_4c5da0);
+      Token_ComputeContextStart((uint32_t)(uintptr_t)toks, token_index);
       lib_free(toks);
       return (uint32_t)-1;
     }
-    edi += result;
-    if (edi >= tokens_read) {
+    token_index += consumed_tokens;
+    if (token_index >= token_count) {
       lib_free(toks);
       return 0;
     }
@@ -4594,36 +4594,36 @@ uint32_t ObjUntyped::Script_ParseSOBJList(void)
 }
 
 /* 0x45a640 */
-int32_t AM_FASTCALL Script_ParsePadsAndEvents(char *text)
+int32_t AM_FASTCALL Script_ParsePadsAndEvents(char *script_text)
 {
     char tokens[0x1000][32];
-    int32_t count;
-    count = Script_Tokenize(text, tokens, 0x1000);
-    if (count <= 0) {
+    int32_t token_count;
+    token_count = Script_TokenizeMessages(script_text, tokens, 0x1000);
+    if (token_count <= 0) {
         return 0;
     }
 
-    int32_t i;
-    i = 0;
-    while (i < count) {
-        if (strcmp(tokens[i], (const char *)a_4c4508) == 0) {
-            int32_t consumed;
-            consumed = Script_ParsePad(tokens[i], count - i);
-            if (consumed < 0) {
-                ShowError(s_4c5df8);
+    int32_t token_index;
+    token_index = 0;
+    while (token_index < token_count) {
+        if (strcmp(tokens[token_index], (const char *)a_4c4508) == 0) {
+            int32_t consumed_tokens;
+            consumed_tokens = Pad_Parse(tokens[token_index], token_count - token_index);
+            if (consumed_tokens < 0) {
+                Dialog_ShowError(s_4c5df8);
                 goto	parse_error;
             }
-            i += consumed;
-        } else if (strcmp(tokens[i], (const char *)a_4c4618) == 0) {
-            int32_t consumed;
-            consumed = Script_ParseCompoundEvent(tokens[i], count - i);
-            if (consumed < 0) {
-                ShowError(s_4c5dc8);
+            token_index += consumed_tokens;
+        } else if (strcmp(tokens[token_index], (const char *)a_4c4618) == 0) {
+            int32_t consumed_tokens;
+            consumed_tokens = CompoundEvent_Parse(tokens[token_index], token_count - token_index);
+            if (consumed_tokens < 0) {
+                Dialog_ShowError(s_4c5dc8);
                 goto	parse_error;
             }
-            i += consumed;
+            token_index += consumed_tokens;
         } else {
-            ShowError(s_4c5d80, tokens[i]);
+            Dialog_ShowError(s_4c5d80, tokens[token_index]);
             goto	parse_error;
         }
     }
@@ -4631,7 +4631,7 @@ int32_t AM_FASTCALL Script_ParsePadsAndEvents(char *text)
     return 0;
 
 parse_error:
-    EdxMinus15FloorZeroPlus1_453110((uint32_t)(uintptr_t)tokens, i);
+    Token_ComputeContextStart((uint32_t)(uintptr_t)tokens, token_index);
     return -1;
 }
 
@@ -4648,100 +4648,100 @@ uint32_t AM_STDCALL Nop_Ret8_45a780(uint32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x45a790 */
-uint32_t ObjUntyped::Game_InitScriptEvents_45a790(void)
+uint32_t ObjUntyped::Script_Init(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    int32_t section;
-    int32_t result;
+    uint32_t script_source = (uint32_t)this;
+    int32_t section_text;
+    int32_t section_result;
 
-    State69dbcc_FreeAllListsAndBuffers();
-    Block699a40_Clear();
-    Table699278_InitSequentialIds();
-    Array6a45d0_ResetAllTables();
+    Script_Free();
+    Event_ResetCallbackBuckets();
+    Timer_InitSlotPool();
+    Pad_ResetTables();
 
     memset(a_69a540, 0, 0x5a0 * 4);
     memset(a_69a3f8, 0, 0x50 * 4);
     memset(a_699ff8, 0, 0x100 * 4);
 
-    g_69dbc0 = 0;
-    g_tokenCount = 0;
-    g_69dbc8 = 0;
-    g_generatedEventListHead = 0;
+    g_controlEventCount = 0;
+    g_scriptMessageCount = 0;
+    g_compoundEventHead = 0;
+    g_animatorHead = 0;
 
-    section = ((struct ObjUntyped *)(arg_1))->JoinTextFiles_FreePrevious_40dab0();
-    if (section != 0) {
-        result = (int32_t)Script_ParsePadsAndEvents((char *)section);
-        if (result < 0)
-            return (uint32_t)result;
+    section_text = ((struct ObjUntyped *)(script_source))->Map_ReplaceScriptText();
+    if (section_text != 0) {
+        section_result = (int32_t)Script_ParsePadsAndEvents((char *)section_text);
+        if (section_result < 0)
+            return (uint32_t)section_result;
     }
 
-    if (g_game->net_role == 0) {
-        section = ((struct ObjUntyped *)(arg_1))->ObjHeader_LoadAndFreeReplaced();
-        if (section != 0) {
-            result = (int32_t)((struct ObjUntyped *)((uint32_t)section))->Script_ParseSOBJList();
-            if (result < 0)
-                return (uint32_t)result;
+    if (g_game->network_role == 0) {
+        section_text = ((struct ObjUntyped *)(script_source))->Map_ReplaceObjectScriptText();
+        if (section_text != 0) {
+            section_result = (int32_t)((struct ObjUntyped *)((uint32_t)section_text))->Script_ParseObjectDefinitions();
+            if (section_result < 0)
+                return (uint32_t)section_result;
         }
     }
 
-    if (g_4fe148 != 0) {
+    if (g_targetTraceToggle != 0) {
         Nop_45ba70();
         Nop_458410();
     }
 
-    Event_Bucket_AddEntry_44ede0(1, -1, (uint32_t)Nop_Ret8_45a770, 0);
-    Event_Bucket_AddEntry_44ede0(2, -1, (uint32_t)Nop_Ret8_45a780, 0);
-    Event_Bucket_AddEntry_44ede0(8, (int32_t)((struct ObjUntyped *)((void *)s_4b4178))->ValidateEventName(), (uint32_t)Game_SetField7cFromObj4b4188_4520d0, 0);
-    Event_Bucket_AddEntry_44ede0(8, (int32_t)((struct ObjUntyped *)((void *)s_4b4170))->ValidateEventName(), (uint32_t)Game_SetArray218Index_452130, 0);
-    Event_Bucket_AddEntry_44ede0(8, (int32_t)((struct ObjUntyped *)((void *)s_4b4164))->ValidateEventName(), (uint32_t)Game_SetField7cToArray218Index2_4521a0, 0);
-    Event_Bucket_AddEntry_44ede0(8, (int32_t)((struct ObjUntyped *)((void *)s_4b4158))->ValidateEventName(), (uint32_t)Game_SetField7cToArray218Index3_4521f0, 0);
+    Event_RegisterCallback(1, -1, (uint32_t)Nop_Ret8_45a770, 0);
+    Event_RegisterCallback(2, -1, (uint32_t)Nop_Ret8_45a780, 0);
+    Event_RegisterCallback(8, (int32_t)((struct ObjUntyped *)((void *)s_4b4178))->Event_RegisterControlName(), (uint32_t)Game_SelectGreenWinner, 0);
+    Event_RegisterCallback(8, (int32_t)((struct ObjUntyped *)((void *)s_4b4170))->Event_RegisterControlName(), (uint32_t)Game_SelectTanWinner, 0);
+    Event_RegisterCallback(8, (int32_t)((struct ObjUntyped *)((void *)s_4b4164))->Event_RegisterControlName(), (uint32_t)Game_SelectBlueWinner, 0);
+    Event_RegisterCallback(8, (int32_t)((struct ObjUntyped *)((void *)s_4b4158))->Event_RegisterControlName(), (uint32_t)Game_SelectGrayWinner, 0);
 
     g_scriptEventsInitialized = 1;
 
-    Clear_g_699a3c_g_699a8c_44ecf0();
-    RegisterParticipants_AddEntries_44f120();
-    ((struct ObjUntyped *)(0))->Array697528_ClearEntryForItem();
-    ((struct ObjUntyped *)(1))->Array697528_ClearEntryForItem();
-    ((struct ObjUntyped *)(2))->Array697528_ClearEntryForItem();
-    ((struct ObjUntyped *)(3))->Array697528_ClearEntryForItem();
-    result = (int32_t)Army_ClearHeadDwordsAt4f9194();
+    Timer_ResetClock();
+    Script_RegisterEventCallbacks();
+    ((struct ObjUntyped *)(0))->Army_ClearSlotFlag();
+    ((struct ObjUntyped *)(1))->Army_ClearSlotFlag();
+    ((struct ObjUntyped *)(2))->Army_ClearSlotFlag();
+    ((struct ObjUntyped *)(3))->Army_ClearSlotFlag();
+    section_result = (int32_t)Armies_ClearAffiliations();
 
     g_cheatParalysis = 0;
-    g_4f73d0 = 0;
-    g_invulnerable = 0;
-    g_6975d0 = 0;
-    g_flipAllahMode = 0;
-    g_4e2e80 = 0;
-    g_6101a8 = 0;
-    g_4e3abc = 0;
-    g_4e2e74 = 0;
+    g_movementOverride = 0;
+    g_invulnerability = 0;
+    g_suppressPrimarySargeSighting = 0;
+    g_allahMode = 0;
+    g_cheatPairMode = 0;
+    g_unused_6101a8 = 0;
+    g_cheatFlag = 0;
+    g_waypointMode = 0;
 
-    return (uint32_t)result;
+    return (uint32_t)section_result;
 }
 
 /* 0x45a950 */
-uint32_t State69dbcc_FreeAllListsAndBuffers(void)
+uint32_t Script_Free(void)
 {
 
     if (g_scriptEventsInitialized == 0) {
         return 0;
     }
 
-    Lists699a40_FreeAll();
+    Event_FreeQueuesAndCallbacks();
     Nop_44ed00();
-    Buf6a45d0_FreeAllAndClear();
-    List69dbc8_FreeAll();
-    List69a53c_FreeAll();
+    Pad_FreeNames();
+    CompoundEvent_FreeAll();
+    Animator_FreeAll();
 
-    uint32_t *slot = (uint32_t *)a_699ff8;
-    int32_t i = 0;
-    while (i < (int32_t)g_tokenCount) {
-        if (*slot != 0) {
-            lib_free((void *)(uintptr_t)*slot);
-            *slot = 0;
+    uint32_t *message_slot = (uint32_t *)a_699ff8;
+    int32_t message_index = 0;
+    while (message_index < (int32_t)g_scriptMessageCount) {
+        if (*message_slot != 0) {
+            lib_free((void *)(uintptr_t)*message_slot);
+            *message_slot = 0;
         }
-        i++;
-        slot++;
+        message_index++;
+        message_slot++;
     }
 
     g_scriptEventsInitialized = 0;
@@ -4749,70 +4749,70 @@ uint32_t State69dbcc_FreeAllListsAndBuffers(void)
 }
 
 /* 0x45a9c0 */
-uint32_t ObjUntyped::Obj4b4188_GetSlotStatusById(void)
+uint32_t ObjUntyped::Net_GetArmySlotStatus(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t result = ((struct NetConnection *)(g_obj_4b4188))->Obj4b4188_FindIndexInArray218(arg_1);
-    if (result != 0) {
-        result = ((struct NetConnection *)(g_obj_4b4188))->NetConnection_GetSlotStatus_427410(result);
+    uint32_t army_color = (uint32_t)this;
+    uint32_t slot_status = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(army_color);
+    if (slot_status != 0) {
+        slot_status = ((struct NetConnection *)(g_netConnection))->Net_GetSlotOccupancy(slot_status);
     } else {
-        result = 1;
+        slot_status = 1;
     }
-    return result;
+    return slot_status;
 }
 
 /* 0x45a9f0 */
-uint32_t Obj4b4188_DispatchNotPlayingAndLeftEarlyEvents(void)
+uint32_t Net_PostArmyStatusEvents(void)
 {
     {
-        uint32_t esi = ((struct ObjUntyped *)(0))->Obj4b4188_GetSlotStatusById();
-        if (!esi) {
-            if (((struct ObjUntyped *)((void *)s_4abdfc))->ValidateEventName() > 0) {
-                Event_DispatchOrQueue(0, esi, esi, 8, 1);
+        uint32_t slot_status = ((struct ObjUntyped *)(0))->Net_GetArmySlotStatus();
+        if (!slot_status) {
+            if (((struct ObjUntyped *)((void *)g_greenNotPlayingEvent))->Event_RegisterControlName() > 0) {
+                Event_Post(0, slot_status, slot_status, 8, 1);
             }
         }
-        if ((int32_t)esi < 0) {
-            if (((struct ObjUntyped *)((void *)s_4c5e50))->ValidateEventName() > 0) {
-                Event_DispatchOrQueue(0, 0, 0, 8, 1);
-            }
-        }
-    }
-    {
-        uint32_t esi = ((struct ObjUntyped *)(1))->Obj4b4188_GetSlotStatusById();
-        if (!esi) {
-            if (((struct ObjUntyped *)((void *)s_4abdec))->ValidateEventName() > 0) {
-                Event_DispatchOrQueue(0, esi, esi, 8, 1);
-            }
-        }
-        if ((int32_t)esi < 0) {
-            if (((struct ObjUntyped *)((void *)s_4c5e40))->ValidateEventName() > 0) {
-                Event_DispatchOrQueue(0, 0, 0, 8, 1);
+        if ((int32_t)slot_status < 0) {
+            if (((struct ObjUntyped *)((void *)s_4c5e50))->Event_RegisterControlName() > 0) {
+                Event_Post(0, 0, 0, 8, 1);
             }
         }
     }
     {
-        uint32_t esi = ((struct ObjUntyped *)(2))->Obj4b4188_GetSlotStatusById();
-        if (!esi) {
-            if (((struct ObjUntyped *)((void *)s_4abddc))->ValidateEventName() > 0) {
-                Event_DispatchOrQueue(0, esi, esi, 8, 1);
+        uint32_t slot_status = ((struct ObjUntyped *)(1))->Net_GetArmySlotStatus();
+        if (!slot_status) {
+            if (((struct ObjUntyped *)((void *)g_tanNotPlayingEvent))->Event_RegisterControlName() > 0) {
+                Event_Post(0, slot_status, slot_status, 8, 1);
             }
         }
-        if ((int32_t)esi < 0) {
-            if (((struct ObjUntyped *)((void *)s_4c5e30))->ValidateEventName() > 0) {
-                Event_DispatchOrQueue(0, 0, 0, 8, 1);
+        if ((int32_t)slot_status < 0) {
+            if (((struct ObjUntyped *)((void *)s_4c5e40))->Event_RegisterControlName() > 0) {
+                Event_Post(0, 0, 0, 8, 1);
             }
         }
     }
     {
-        uint32_t esi = ((struct ObjUntyped *)(3))->Obj4b4188_GetSlotStatusById();
-        if (!esi) {
-            if (((struct ObjUntyped *)((void *)s_4abdcc))->ValidateEventName() > 0) {
-                Event_DispatchOrQueue(0, esi, esi, 8, 1);
+        uint32_t slot_status = ((struct ObjUntyped *)(2))->Net_GetArmySlotStatus();
+        if (!slot_status) {
+            if (((struct ObjUntyped *)((void *)g_blueNotPlayingEvent))->Event_RegisterControlName() > 0) {
+                Event_Post(0, slot_status, slot_status, 8, 1);
             }
         }
-        if ((int32_t)esi < 0) {
-            if (((struct ObjUntyped *)((void *)s_4c5e20))->ValidateEventName() > 0) {
-                Event_DispatchOrQueue(0, 0, 0, 8, 1);
+        if ((int32_t)slot_status < 0) {
+            if (((struct ObjUntyped *)((void *)s_4c5e30))->Event_RegisterControlName() > 0) {
+                Event_Post(0, 0, 0, 8, 1);
+            }
+        }
+    }
+    {
+        uint32_t slot_status = ((struct ObjUntyped *)(3))->Net_GetArmySlotStatus();
+        if (!slot_status) {
+            if (((struct ObjUntyped *)((void *)g_grayNotPlayingEvent))->Event_RegisterControlName() > 0) {
+                Event_Post(0, slot_status, slot_status, 8, 1);
+            }
+        }
+        if ((int32_t)slot_status < 0) {
+            if (((struct ObjUntyped *)((void *)s_4c5e20))->Event_RegisterControlName() > 0) {
+                Event_Post(0, 0, 0, 8, 1);
             }
         }
     }
@@ -4820,217 +4820,217 @@ uint32_t Obj4b4188_DispatchNotPlayingAndLeftEarlyEvents(void)
 }
 
 /* 0x45ab40 */
-uint32_t Event_DispatchStartupEvent(void)
+uint32_t Event_PostStartup(void)
 {
-    if (g_game->net_role != 0) {
-        Obj4b4188_DispatchNotPlayingAndLeftEarlyEvents();
+    if (g_game->network_role != 0) {
+        Net_PostArmyStatusEvents();
     }
 
-    uint32_t startup = ((struct ObjUntyped *)((void *)s_4c5e60))->ValidateEventName();
-    if ((int32_t)startup > 0) {
-        Event_DispatchOrQueue(8, startup, 0, 0, 1);
+    uint32_t startup_event_id = ((struct ObjUntyped *)((void *)s_4c5e60))->Event_RegisterControlName();
+    if ((int32_t)startup_event_id > 0) {
+        Event_Post(8, startup_event_id, 0, 0, 1);
     }
 
-    return Obj_DispatchType3ForAllArmyItemsAndRecs();
+    return Armies_DispatchInactiveObjectEvents();
 }
 
 /* 0x45ab80 */
-static uint32_t kind_45ab80(const struct Obj4490d0 *obj)      { return ((obj->field_0x000 >> 22) & 0xf) - 1; }
-static uint32_t subkind_45ab80(const struct Obj4490d0 *obj)   { return ((obj->field_0x000 >> 16) & 0x3f) - 1; }
-static uint16_t entry_45ab80(const struct Obj4490d0 *obj)
+static uint32_t type_45ab80(const struct Sarge *obj)      { return ((obj->field_0x000 >> 22) & 0xf) - 1; }
+static uint32_t subtype_45ab80(const struct Sarge *obj)   { return ((obj->field_0x000 >> 16) & 0x3f) - 1; }
+static uint16_t entry_45ab80(const struct Sarge *obj)
 {
     return (uint16_t)((struct ObjUntyped *)(((obj->field_0x000 >> 26) & 7) - 1))->Obj4b4188_GetArray218Entry_418bb0();
 }
 
 /* 0x45ab80 */
-uint32_t AM_FASTCALL ScriptPad_Test_45ab80(uint32_t arg_1, void *arg_2)
+uint32_t AM_FASTCALL Pad_MatchesFilter(uint32_t pad_filter, void *occupant)
 {
-    const struct Obj4490d0 *obj = (const struct Obj4490d0 *)arg_2;
-    uint32_t k;
+    const struct Sarge *object = (const struct Sarge *)occupant;
+    uint32_t kind;
 
-    if (arg_1 & 0x80000000)
-        return ((uint32_t)obj->field_0x058 | 0x80000000u) == arg_1;
-    if ((arg_1 & 0x1) && kind_45ab80(obj) != 5) return 0;
-    if ((arg_1 & 0x2) && kind_45ab80(obj) != 1) return 0;
-    if (arg_1 & 0x4) {
-        k = kind_45ab80(obj);
-        if (k != 5 && k != 1) return 0;
+    if (pad_filter & 0x80000000)
+        return ((uint32_t)object->event_id | 0x80000000u) == pad_filter;
+    if ((pad_filter & 0x1) && type_45ab80(object) != 5) return 0;
+    if ((pad_filter & 0x2) && type_45ab80(object) != 1) return 0;
+    if (pad_filter & 0x4) {
+        kind = type_45ab80(object);
+        if (kind != 5 && kind != 1) return 0;
     }
-    if (arg_1 & 0x8) {
-        if (kind_45ab80(obj) != 2) return 0;
-        if (subkind_45ab80(obj) != 1) return 0;
+    if (pad_filter & 0x8) {
+        if (type_45ab80(object) != 2) return 0;
+        if (subtype_45ab80(object) != 1) return 0;
     }
-    if (arg_1 & 0x10) {
-        if (kind_45ab80(obj) != 2) return 0;
-        if (subkind_45ab80(obj) != 2) return 0;
+    if (pad_filter & 0x10) {
+        if (type_45ab80(object) != 2) return 0;
+        if (subtype_45ab80(object) != 2) return 0;
     }
-    if (arg_1 & 0x20) {
-        if (kind_45ab80(obj) != 2) return 0;
-        if (subkind_45ab80(obj) != 3) return 0;
+    if (pad_filter & 0x20) {
+        if (type_45ab80(object) != 2) return 0;
+        if (subtype_45ab80(object) != 3) return 0;
     }
-    if (arg_1 & 0x40) {
-        if (kind_45ab80(obj) != 2) return 0;
-        if (subkind_45ab80(obj) != 4) return 0;
+    if (pad_filter & 0x40) {
+        if (type_45ab80(object) != 2) return 0;
+        if (subtype_45ab80(object) != 4) return 0;
     }
-    if ((arg_1 & 0x80) && kind_45ab80(obj) != 2) return 0;
-    if (arg_1 & 0x100) {
-        if (kind_45ab80(obj) != 2) return 0;
-        k = subkind_45ab80(obj);
-        if (k != 1 && k != 2 && k != 3) return 0;
+    if ((pad_filter & 0x80) && type_45ab80(object) != 2) return 0;
+    if (pad_filter & 0x100) {
+        if (type_45ab80(object) != 2) return 0;
+        kind = subtype_45ab80(object);
+        if (kind != 1 && kind != 2 && kind != 3) return 0;
     }
-    if (arg_1 & 0x200) {
-        k = kind_45ab80(obj);
-        if (k != 2 && k != 5) return 0;
+    if (pad_filter & 0x200) {
+        kind = type_45ab80(object);
+        if (kind != 2 && kind != 5) return 0;
     }
-    if ((arg_1 & 0x400) && entry_45ab80(obj) != 0) return 0;
-    if ((arg_1 & 0x800) && entry_45ab80(obj) != 1) return 0;
-    if ((arg_1 & 0x1000) && entry_45ab80(obj) != 3) return 0;
-    if ((arg_1 & 0x2000) && entry_45ab80(obj) != 2) return 0;
-    if (arg_1 & 0x4000) {
-        k = kind_45ab80(obj);
-        if (k == 1) return (uint32_t)(int32_t)(int8_t)obj->heading;
-        if (k == 5) return (uint32_t)(int32_t)(int8_t)obj->field_0x26c;
+    if ((pad_filter & 0x400) && entry_45ab80(object) != 0) return 0;
+    if ((pad_filter & 0x800) && entry_45ab80(object) != 1) return 0;
+    if ((pad_filter & 0x1000) && entry_45ab80(object) != 3) return 0;
+    if ((pad_filter & 0x2000) && entry_45ab80(object) != 2) return 0;
+    if (pad_filter & 0x4000) {
+        kind = type_45ab80(object);
+        if (kind == 1) return (uint32_t)(int32_t)(int8_t)object->heading;
+        if (kind == 5) return (uint32_t)(int32_t)(int8_t)object->alternate_action_mode;
         return 0;
     }
     return 1;
 }
 
 /* 0x45adc0 */
-uint32_t AM_FASTCALL Compare_EvalRelationByCode(int32_t arg_1, int32_t arg_2, int32_t arg_3)
+uint32_t AM_FASTCALL Relation_Test(int32_t required_count, int32_t relation, int32_t occupant_count)
 {
-    switch (arg_2) {
-    case 0: return (uint32_t)(arg_1 == arg_3);
-    case 1: return (uint32_t)(arg_3 < arg_1);
-    case 2: return (uint32_t)(arg_3 > arg_1);
+    switch (relation) {
+    case 0: return (uint32_t)(required_count == occupant_count);
+    case 1: return (uint32_t)(occupant_count < required_count);
+    case 2: return (uint32_t)(occupant_count > required_count);
     default: return 0;
     }
 }
 
 /* 0x45ae00 */
-uint32_t AM_FASTCALL Event_DispatchType2_IfRecordField18Matches(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, int32_t arg_4)
+uint32_t AM_FASTCALL Pad_DispatchPendingExit(uint32_t delay_ticks, int32_t event_id, uint32_t event_type, int32_t pad)
 {
-    if (((struct NetConnection *)arg_4)->field_0x018 == arg_2) {
-        Event_DispatchOrQueue(arg_3, 0, 0, arg_1, 0);
+    if (((struct NetConnection *)pad)->receive_ring_index == event_id) {
+        Event_Post(event_type, 0, 0, delay_ticks, 0);
     }
     return 0;
 }
 
 /* 0x45ae30 */
-uint32_t AM_FASTCALL Event_DispatchType1_IfRecordField14Matches(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, int32_t arg_4)
+uint32_t AM_FASTCALL Pad_DispatchPendingEnter(uint32_t arg_1, int32_t event_id, uint32_t event_type, int32_t pad)
 {
-    if (((struct NetConnection *)arg_4)->field_0x014 == arg_2) {
-        Event_DispatchOrQueue(arg_3, 0, 0, 0, 0);
+    if (((struct NetConnection *)pad)->send_ring_index == event_id) {
+        Event_Post(event_type, 0, 0, 0, 0);
     }
     return 0;
 }
 
 /* 0x45ae60 */
-uint32_t AM_FASTCALL ScriptPad_45ae60(struct ScriptPad *pad, void *source)
+uint32_t AM_FASTCALL Pad_UpdateCondition(struct ScriptPad *pad, void *occupant)
 {
 
-    const volatile uint32_t *source_id = (volatile const unsigned int *)(source);
-    uint32_t id = source_id != NULL ? *source_id : 0;
-    uint32_t condition = Compare_EvalRelationByCode(pad->required_count, (int8_t)pad->relation_code,
+    const volatile uint32_t *source_id_pointer = (volatile const unsigned int *)(occupant);
+    uint32_t object_id = source_id_pointer != NULL ? *source_id_pointer : 0;
+    uint32_t condition = Relation_Test(pad->required_count, (int8_t)pad->relation_code,
                                    pad->occupant_count);
-    uint8_t previous = pad->condition_met;
-    uint32_t result = (condition & 0xffffff00u) | previous;
+    uint8_t was_met = pad->condition_met;
+    uint32_t result = (condition & 0xffffff00u) | was_met;
 
     if (condition != 0) {
-        if (previous != 0) {
+        if (was_met != 0) {
             return result;
         }
 
         pad->condition_met = 1;
-        pad->dispatch_arg = 0;
-        if (pad->enter_delay_x10 != 0) {
-            if (g_699a94 != 2) {
+        pad->pending_exit_id = 0;
+        if (pad->enter_delay != 0) {
+            if (g_eventHostState != 2) {
                 return result;
             }
 
-            int32_t event = Counter4be610_Next();
-            pad->enter_event_id = event;
-            Event_Bucket_AddEntry_44ede0(8, event, (uint32_t)(uintptr_t)Event_DispatchType1_IfRecordField14Matches, (uint32_t)(uintptr_t)pad);
-            return Event_DispatchOrQueue(8, pad->enter_event_id, id, pad->enter_delay_x10, 1);
+            int32_t pending_event_id = Event_AllocateId();
+            pad->pending_enter_id = pending_event_id;
+            Event_RegisterCallback(8, pending_event_id, (uint32_t)(uintptr_t)Pad_DispatchPendingEnter, (uint32_t)(uintptr_t)pad);
+            return Event_Post(8, pad->pending_enter_id, object_id, pad->enter_delay, 1);
         }
 
-        result = g_game->net_role;
-        if (result == 0 || ((*source_id >> 22) & 0xf) == 6) {
-            return Event_DispatchOrQueue(1, pad->record_index, id, 0, 0);
+        result = g_game->network_role;
+        if (result == 0 || ((*source_id_pointer >> 22) & 0xf) == 6) {
+            return Event_Post(1, pad->pad_index, object_id, 0, 0);
         }
         return result;
     }
 
-    if (previous == 0) {
+    if (was_met == 0) {
         return result;
     }
 
     pad->condition_met = 0;
-    pad->enter_event_id = 0;
-    if (pad->event_number != 0) {
-        if (g_699a94 != 2) {
+    pad->pending_enter_id = 0;
+    if (pad->exit_delay != 0) {
+        if (g_eventHostState != 2) {
             return result;
         }
 
-        int32_t event = Counter4be610_Next();
-        pad->dispatch_arg = event;
-        Event_Bucket_AddEntry_44ede0(8, event, (uint32_t)(uintptr_t)Event_DispatchType2_IfRecordField18Matches, (uint32_t)(uintptr_t)pad);
-        return Event_DispatchOrQueue(8, pad->dispatch_arg, id, pad->event_number, 1);
+        int32_t pending_event_id = Event_AllocateId();
+        pad->pending_exit_id = pending_event_id;
+        Event_RegisterCallback(8, pending_event_id, (uint32_t)(uintptr_t)Pad_DispatchPendingExit, (uint32_t)(uintptr_t)pad);
+        return Event_Post(8, pad->pending_exit_id, object_id, pad->exit_delay, 1);
     }
 
-    result = g_game->net_role;
-    if (result == 0 || ((*source_id >> 22) & 0xf) == 6) {
-        return Event_DispatchOrQueue(2, pad->record_index, id, 0, 0);
+    result = g_game->network_role;
+    if (result == 0 || ((*source_id_pointer >> 22) & 0xf) == 6) {
+        return Event_Post(2, pad->pad_index, object_id, 0, 0);
     }
     return result;
 }
 
 /* 0x45afb0 */
-void AM_FASTCALL ScriptPadList_DispatchEnterEvents_45afb0(void *source, struct ScriptPadList *pad_list)
+void AM_FASTCALL PadList_HandleEnter(void *occupant, struct PadList *pad_list)
 {
 
-    if (pad_list->count <= 0) {
+    if (pad_list->pad_count <= 0) {
         return;
     }
 
-    int32_t i = 0;
+    int32_t list_index = 0;
     do {
-        int16_t idx = pad_list->indices[i];
-        struct ScriptPad *pad = &g_script_pads[idx];
+        int16_t idx = pad_list->pad_indices[list_index];
+        struct ScriptPad *pad = &g_scriptPads[idx];
 
         if (pad->has_count_condition == 0) {
-            if (ScriptPad_Test_45ab80(pad->filter_flag, source) != 0) {
-                Event_DispatchOrQueue(1, (uint32_t)(int32_t)pad->record_index, *(uint32_t *)source, 0, 0);
+            if (Pad_MatchesFilter(pad->filter_flag, occupant) != 0) {
+                Event_Post(1, (uint32_t)(int32_t)pad->pad_index, *(uint32_t *)occupant, 0, 0);
             }
         } else if (pad->has_count_condition == 1) {
-            if (ScriptPad_Test_45ab80(pad->filter_flag, source) != 0) {
+            if (Pad_MatchesFilter(pad->filter_flag, occupant) != 0) {
                 pad->occupant_count++;
-                ScriptPad_45ae60(pad, source);
+                Pad_UpdateCondition(pad, occupant);
             }
         }
 
-        i++;
-    } while (i < (int32_t)pad_list->count);
+        list_index++;
+    } while (list_index < (int32_t)pad_list->pad_count);
 }
 
 /* 0x45b040 */
-uint32_t AM_FASTCALL ScriptPadList_Decrement_45b040(uint32_t arg_1, void *arg_2)
+uint32_t AM_FASTCALL PadList_HandleExit(uint32_t occupant, void *pad_list)
 {
-    struct ScriptPadList *list;
-    int32_t i;
+    struct PadList *list;
+    int32_t list_index;
     struct ScriptPad *rec;
-    int32_t left;
+    int32_t remaining_occupants;
 
-    list = (struct ScriptPadList *)arg_2;
-    if (list->count <= 0) {
+    list = (struct PadList *)pad_list;
+    if (list->pad_count <= 0) {
         return 0;
     }
-    for (i = 0; i < (int32_t)list->count; i++) {
-        rec = &g_script_pads[list->indices[i]];
-        if (rec->has_count_condition == 1 && ScriptPad_Test_45ab80(rec->filter_flag, (void *)arg_1) != 0) {
-            left = (int32_t)(rec->occupant_count - 1);
-            rec->occupant_count = (uint32_t)left;
-            if (left >= 0) {
-                ScriptPad_45ae60(rec, (void *)arg_1);
+    for (list_index = 0; list_index < (int32_t)list->pad_count; list_index++) {
+        rec = &g_scriptPads[list->pad_indices[list_index]];
+        if (rec->has_count_condition == 1 && Pad_MatchesFilter(rec->filter_flag, (void *)occupant) != 0) {
+            remaining_occupants = (int32_t)(rec->occupant_count - 1);
+            rec->occupant_count = (uint32_t)remaining_occupants;
+            if (remaining_occupants >= 0) {
+                Pad_UpdateCondition(rec, (void *)occupant);
             } else {
                 rec->occupant_count = 0;
             }
@@ -5040,66 +5040,66 @@ uint32_t AM_FASTCALL ScriptPadList_Decrement_45b040(uint32_t arg_1, void *arg_2)
 }
 
 /* 0x45b0b0 */
-uint32_t ObjUntyped::Obj_UpdateScriptPadsOnCellChange_45b0b0(void)
+uint32_t ObjUntyped::Pad_UpdateObjectMembership(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Obj4490d0 *obj = (struct Obj4490d0 *)(uintptr_t)arg_1;
-    struct ScriptPadMapEntry *entries = (struct ScriptPadMapEntry *)(a_6a23d0);
-    int32_t cell_a = obj->field_0x00c;
-    int32_t cell_b = obj->field_0x018;
-    uint8_t value_a = 0;
-    uint8_t value_b = 0;
-    uint32_t result = 0;
+    int32_t object = (int32_t)this;
+    struct Sarge *obj = (struct Sarge *)(uintptr_t)object;
+    struct MapPadList *entries = (struct MapPadList *)(a_6a23d0);
+    int32_t current_cell = obj->cell;
+    int32_t cell_b = obj->previous_cell;
+    uint8_t current_pad = 0;
+    uint8_t previous_pad = 0;
+    uint32_t membership_changed = 0;
 
-    if (cell_a == cell_b)
+    if (current_cell == cell_b)
         return 0;
 
-    if (g_4e354c != 0) {
-        const uint8_t *layer = (const uint8_t *)g_4e354c;
-        uint8_t mask_a = cell_a != 0 ? layer[cell_a] : 0;
-        uint8_t mask_b = cell_b != 0 ? layer[cell_b] : 0;
+    if (g_cellPadMasks != 0) {
+        const uint8_t *pad_layer = (const uint8_t *)g_cellPadMasks;
+        uint8_t current_pad_mask = current_cell != 0 ? pad_layer[current_cell] : 0;
+        uint8_t previous_pad_mask = cell_b != 0 ? pad_layer[cell_b] : 0;
 
-        if (mask_a != mask_b) {
-            uint8_t only_a = (uint8_t)(mask_a & ~mask_b);
-            uint8_t only_b = (uint8_t)(mask_b & ~mask_a);
-            int32_t i;
+        if (current_pad_mask != previous_pad_mask) {
+            uint8_t entered_pad_mask = (uint8_t)(current_pad_mask & ~previous_pad_mask);
+            uint8_t exited_pad_mask = (uint8_t)(previous_pad_mask & ~current_pad_mask);
+            int32_t pad_bit_index;
 
-            for (i = 0; i < 8; i++) {
-                if (only_a & (1 << i))
-                    ScriptPadList_DispatchEnterEvents_45afb0(obj, (struct ScriptPadList *)(&entries[i]));
-                else if (only_b & (1 << i))
-                    ScriptPadList_Decrement_45b040((uint32_t)(uintptr_t)obj, &entries[i]);
+            for (pad_bit_index = 0; pad_bit_index < 8; pad_bit_index++) {
+                if (entered_pad_mask & (1 << pad_bit_index))
+                    PadList_HandleEnter(obj, (struct PadList *)(&entries[pad_bit_index]));
+                else if (exited_pad_mask & (1 << pad_bit_index))
+                    PadList_HandleExit((uint32_t)(uintptr_t)obj, &entries[pad_bit_index]);
             }
-            result = 1;
+            membership_changed = 1;
         }
     }
 
-    if (g_4e3550 != 0) {
-        const uint8_t *layer = (const uint8_t *)g_4e3550;
+    if (g_cellPadNumbers != 0) {
+        const uint8_t *pad_layer = (const uint8_t *)g_cellPadNumbers;
 
-        if (obj->field_0x00c != 0)
-            value_a = layer[obj->field_0x00c];
-        if (obj->field_0x018 != 0)
-            value_b = layer[obj->field_0x018];
+        if (obj->cell != 0)
+            current_pad = pad_layer[obj->cell];
+        if (obj->previous_cell != 0)
+            previous_pad = pad_layer[obj->previous_cell];
 
-        if (value_a != value_b) {
-            if (value_a != 0)
-                ScriptPadList_DispatchEnterEvents_45afb0(obj, (struct ScriptPadList *)(&entries[value_a]));
-            if (value_b != 0)
-                ScriptPadList_Decrement_45b040((uint32_t)(uintptr_t)obj, &entries[value_b]);
-            result = 1;
+        if (current_pad != previous_pad) {
+            if (current_pad != 0)
+                PadList_HandleEnter(obj, (struct PadList *)(&entries[current_pad]));
+            if (previous_pad != 0)
+                PadList_HandleExit((uint32_t)(uintptr_t)obj, &entries[previous_pad]);
+            membership_changed = 1;
         }
     }
 
-    return result;
+    return membership_changed;
 }
 
 /* 0x45b1f0 */
-uint32_t ObjUntyped::Array6a45d0_GetByIndex(void)
+uint32_t ObjUntyped::Pad_GetName(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    if (arg_1 >= 0 && arg_1 < (int32_t)g_scriptPadCount) {
-        return ((uint32_t *)a_6a45d0)[arg_1];
+    int32_t pad_index = (int32_t)this;
+    if (pad_index >= 0 && pad_index < (int32_t)g_scriptPadCount) {
+        return ((uint32_t *)a_6a45d0)[pad_index];
     }
     return 0;
 }
@@ -5121,114 +5121,114 @@ static __inline int pad_token_equals(const char *token, const char *keyword)
 }
 
 /* 0x45b210 */
-int32_t AM_FASTCALL Script_ParsePad(void *tokens, int32_t count)
+int32_t AM_FASTCALL Pad_Parse(void *token_buffer, int32_t token_count)
 {
-    char (*token)[0x20] = (char (*)[0x20])tokens;
+    char (*token)[0x20] = (char (*)[0x20])token_buffer;
     char **pad_names = (char ** )(a_6a45d0);
-    struct ScriptPadMapEntry *map_entries = (struct ScriptPadMapEntry *)(a_6a23d0);
+    struct MapPadList *map_entries = (struct MapPadList *)(a_6a23d0);
     struct ScriptPad *pad;
-    struct ScriptPadMapEntry *entry;
+    struct MapPadList *entry;
     uint32_t pad_index;
     const char *name_end;
     uint32_t name_capacity;
-    char *name;
+    char *pad_name;
     int32_t map_number;
-    int32_t i;
+    int32_t token_index;
 
-    if (count < 4 || !pad_token_equals(token[0], (const char *)a_4c4508))
+    if (token_count < 4 || !pad_token_equals(token[0], (const char *)a_4c4508))
         return -1;
-    if (((struct ObjUntyped *)(token[1]))->Script_ClassifyToken() != 3)
+    if (((struct ObjUntyped *)(token[1]))->Token_Classify() != 3)
         return -1;
 
-    g_script_pads[g_scriptPadCount].record_index = (int16_t)g_scriptPadCount;
+    g_scriptPads[g_scriptPadCount].pad_index = (int16_t)g_scriptPadCount;
     name_end = token[1];
     while (*name_end != '\0')
         ++name_end;
     name_capacity = (uint32_t)(name_end - token[1]) + 2;
-    name = (char *)(uintptr_t)lib_malloc(name_capacity);
-    pad_names[g_scriptPadCount] = name;
-    lib_sprintf(name, s_4b2840, token[1]);
-    g_script_pads[g_scriptPadCount].has_count_condition = 0;
+    pad_name = (char *)(uintptr_t)lib_malloc(name_capacity);
+    pad_names[g_scriptPadCount] = pad_name;
+    lib_sprintf(pad_name, g_stringFormat, token[1]);
+    g_scriptPads[g_scriptPadCount].has_count_condition = 0;
 
-    if (((struct ObjUntyped *)(token[2]))->Script_ClassifyToken() != 4)
+    if (((struct ObjUntyped *)(token[2]))->Token_Classify() != 4)
         return -1;
-    map_number = ((struct ObjUntyped *)((uint32_t)(uintptr_t)token[2]))->Str_AtoiNonNegative();
+    map_number = ((struct ObjUntyped *)((uint32_t)(uintptr_t)token[2]))->Number_ParseNonnegativeInteger();
     if (map_number < 0 || map_number > 0x100)
         return -1;
 
     pad_index = g_scriptPadCount;
     entry = &map_entries[map_number];
-    entry->script_pad_indices[entry->entries] = (int16_t)pad_index;
-    entry->entries = (int8_t)(entry->entries + 1);
-    g_script_pads[pad_index].pad_indices = (int16_t)map_number;
+    entry->pad_indices[entry->pad_count] = (int16_t)pad_index;
+    entry->pad_count = (int8_t)(entry->pad_count + 1);
+    g_scriptPads[pad_index].map_pad_number = (int16_t)map_number;
 
-    for (i = 3; i < count; ++i) {
-        uint32_t flags;
-        uint32_t filter;
+    for (token_index = 3; token_index < token_count; ++token_index) {
+        uint32_t existing_filter;
+        uint32_t filter_bit;
 
-        if (((struct ObjUntyped *)(token[i]))->Script_ClassifyToken() != 3)
+        if (((struct ObjUntyped *)(token[token_index]))->Token_Classify() != 3)
             break;
-        pad = &g_script_pads[g_scriptPadCount];
-        flags = pad->filter_flag;
-        if (flags & 0x80000000u)
+        pad = &g_scriptPads[g_scriptPadCount];
+        existing_filter = pad->filter_flag;
+        if (existing_filter & 0x80000000u)
             break;
 
-        if (pad_token_equals(token[i], s_4c5eac))
+        if (pad_token_equals(token[token_index], s_4c5eac))
             continue;
 
-        if (pad_token_equals(token[i], s_4b3c80))
-            filter = 0x0001;
-        else if (pad_token_equals(token[i], s_4b391c))
-            filter = 0x0002;
-        else if (pad_token_equals(token[i], s_4c5ea4))
-            filter = 0x0004;
-        else if (pad_token_equals(token[i], s_4b3ca4))
-            filter = 0x0008;
-        else if (pad_token_equals(token[i], s_4b3c9c))
-            filter = 0x0010;
-        else if (pad_token_equals(token[i], s_4c5e98))
-            filter = 0x0020;
-        else if (pad_token_equals(token[i], s_4b3c88))
-            filter = 0x0040;
-        else if (pad_token_equals(token[i], s_4c5e90))
-            filter = 0x0080;
-        else if (pad_token_equals(token[i], s_4c5e80))
-            filter = 0x0100;
-        else if (pad_token_equals(token[i], s_4c5e74))
-            filter = 0x0200;
-        else if (pad_token_equals(token[i], s_4c4a40))
-            filter = 0x0400;
-        else if (pad_token_equals(token[i], (const char *)a_4c4a3c))
-            filter = 0x0800;
-        else if (pad_token_equals(token[i], s_4c4a2c) ||
-                 pad_token_equals(token[i], s_4c4a24))
-            filter = 0x1000;
-        else if (pad_token_equals(token[i], s_4c4a34))
-            filter = 0x2000;
-        else if (pad_token_equals(token[i], (const char *)a_4c5e70))
-            filter = 0x4000;
+        if (pad_token_equals(token[token_index], s_4b3c80))
+            filter_bit = 0x0001;
+        else if (pad_token_equals(token[token_index], s_4b391c))
+            filter_bit = 0x0002;
+        else if (pad_token_equals(token[token_index], s_4c5ea4))
+            filter_bit = 0x0004;
+        else if (pad_token_equals(token[token_index], s_4b3ca4))
+            filter_bit = 0x0008;
+        else if (pad_token_equals(token[token_index], s_4b3c9c))
+            filter_bit = 0x0010;
+        else if (pad_token_equals(token[token_index], s_4c5e98))
+            filter_bit = 0x0020;
+        else if (pad_token_equals(token[token_index], s_4b3c88))
+            filter_bit = 0x0040;
+        else if (pad_token_equals(token[token_index], s_4c5e90))
+            filter_bit = 0x0080;
+        else if (pad_token_equals(token[token_index], s_4c5e80))
+            filter_bit = 0x0100;
+        else if (pad_token_equals(token[token_index], s_4c5e74))
+            filter_bit = 0x0200;
+        else if (pad_token_equals(token[token_index], s_4c4a40))
+            filter_bit = 0x0400;
+        else if (pad_token_equals(token[token_index], (const char *)a_4c4a3c))
+            filter_bit = 0x0800;
+        else if (pad_token_equals(token[token_index], s_4c4a2c) ||
+                 pad_token_equals(token[token_index], s_4c4a24))
+            filter_bit = 0x1000;
+        else if (pad_token_equals(token[token_index], s_4c4a34))
+            filter_bit = 0x2000;
+        else if (pad_token_equals(token[token_index], (const char *)a_4c5e70))
+            filter_bit = 0x4000;
         else {
-            uint32_t event = (uint32_t)((struct ObjUntyped *)(token[i]))->Event_ParseName();
-            g_script_pads[g_scriptPadCount].filter_flag = event | 0x80000000u;
+            uint32_t item_number = (uint32_t)((struct ObjUntyped *)(token[token_index]))->Script_FindItemNumber();
+            g_scriptPads[g_scriptPadCount].filter_flag = item_number | 0x80000000u;
             continue;
         }
-        pad->filter_flag = flags | filter;
+        pad->filter_flag = existing_filter | filter_bit;
     }
 
-    if (i == count || ((struct ObjUntyped *)(token[i]))->Script_ClassifyToken() != 2) {
+    if (token_index == token_count || ((struct ObjUntyped *)(token[token_index]))->Token_Classify() != 2) {
         ++g_scriptPadCount;
-        return i;
+        return token_index;
     }
 
-    if (token[i][0] != '<' && token[i][0] != '=' && token[i][0] != '>')
+    if (token[token_index][0] != '<' && token[token_index][0] != '=' && token[token_index][0] != '>')
         return -1;
-    if (i == count - 1 || ((struct ObjUntyped *)(token[i + 1]))->Script_ClassifyToken() != 4)
+    if (token_index == token_count - 1 || ((struct ObjUntyped *)(token[token_index + 1]))->Token_Classify() != 4)
         return -1;
 
-    pad = &g_script_pads[g_scriptPadCount];
+    pad = &g_scriptPads[g_scriptPadCount];
     pad->has_count_condition = 1;
-    pad->required_count = (int16_t)((struct ObjUntyped *)((uint32_t)(uintptr_t)token[i + 1]))->Str_AtoiNonNegative();
-    switch (token[i][0]) {
+    pad->required_count = (int16_t)((struct ObjUntyped *)((uint32_t)(uintptr_t)token[token_index + 1]))->Number_ParseNonnegativeInteger();
+    switch (token[token_index][0]) {
     case '<':
         pad->relation_code = 1;
         break;
@@ -5240,37 +5240,37 @@ int32_t AM_FASTCALL Script_ParsePad(void *tokens, int32_t count)
         break;
     }
 
-    i += 2;
-    if (i != count) {
-        if (((struct ObjUntyped *)(token[i]))->Script_ClassifyToken() == 3 &&
-            pad_token_equals(token[i], s_4c5e68)) {
-            int16_t delay;
+    token_index += 2;
+    if (token_index != token_count) {
+        if (((struct ObjUntyped *)(token[token_index]))->Token_Classify() == 3 &&
+            pad_token_equals(token[token_index], s_4c5e68)) {
+            int16_t delay_ticks;
 
-            if (count <= i + 2)
+            if (token_count <= token_index + 2)
                 return -1;
-            if (((struct ObjUntyped *)(token[i + 1]))->Script_ClassifyToken() != 4 &&
-                ((struct ObjUntyped *)(token[i + 1]))->Script_ClassifyToken() != 7)
+            if (((struct ObjUntyped *)(token[token_index + 1]))->Token_Classify() != 4 &&
+                ((struct ObjUntyped *)(token[token_index + 1]))->Token_Classify() != 7)
                 return -1;
-            delay = (int16_t)((struct ObjUntyped *)(token[i + 1]))->Str_ParseDecimalTimes10_451a00();
-            g_script_pads[g_scriptPadCount].enter_delay_x10 = delay;
-            if (delay < 0)
+            delay_ticks = (int16_t)((struct ObjUntyped *)(token[token_index + 1]))->Number_ParseTenths();
+            g_scriptPads[g_scriptPadCount].enter_delay = delay_ticks;
+            if (delay_ticks < 0)
                 return -1;
 
-            if (((struct ObjUntyped *)(token[i + 2]))->Script_ClassifyToken() != 4 &&
-                ((struct ObjUntyped *)(token[i + 2]))->Script_ClassifyToken() != 7)
+            if (((struct ObjUntyped *)(token[token_index + 2]))->Token_Classify() != 4 &&
+                ((struct ObjUntyped *)(token[token_index + 2]))->Token_Classify() != 7)
                 return -1;
-            delay = (int16_t)((struct ObjUntyped *)(token[i + 2]))->Str_ParseDecimalTimes10_451a00();
-            g_script_pads[g_scriptPadCount].event_number = delay;
-            if (delay < 0)
+            delay_ticks = (int16_t)((struct ObjUntyped *)(token[token_index + 2]))->Number_ParseTenths();
+            g_scriptPads[g_scriptPadCount].exit_delay = delay_ticks;
+            if (delay_ticks < 0)
                 return -1;
-            i += 3;
+            token_index += 3;
         }
-        pad = &g_script_pads[g_scriptPadCount];
+        pad = &g_scriptPads[g_scriptPadCount];
     }
 
-    ScriptPad_45ae60(pad, NULL);
+    Pad_UpdateCondition(pad, NULL);
     ++g_scriptPadCount;
-    return i;
+    return token_index;
 }
 
 /* 0x45ba70 */
@@ -5280,10 +5280,10 @@ uint32_t Nop_45ba70(void)
 }
 
 /* 0x45ba80 */
-uint32_t Array6a45d0_ResetAllTables(void)
+uint32_t Pad_ResetTables(void)
 {
 
-    memset(g_script_pads, 0, 0x4800);
+    memset(g_scriptPads, 0, 0x4800);
 
     memset(a_6a23d0, 0, 0x2200);
 
@@ -5295,17 +5295,17 @@ uint32_t Array6a45d0_ResetAllTables(void)
 }
 
 /* 0x45bab0 */
-uint32_t Buf6a45d0_FreeAllAndClear(void)
+uint32_t Pad_FreeNames(void)
 {
 
-    int32_t count = (int32_t)g_scriptPadCount;
-    uint32_t *slots = (uint32_t *)a_6a45d0;
+    int32_t pad_count = (int32_t)g_scriptPadCount;
+    uint32_t *pad_names = (uint32_t *)a_6a45d0;
 
-    for (int32_t i = 0; i < count; i++) {
-        uint32_t value = slots[i];
-        if (value != 0) {
-            lib_free((void *)(uintptr_t)value);
-            slots[i] = 0;
+    for (int32_t i = 0; i < pad_count; i++) {
+        uint32_t pad_name = pad_names[i];
+        if (pad_name != 0) {
+            lib_free((void *)(uintptr_t)pad_name);
+            pad_names[i] = 0;
         }
     }
 
@@ -5315,16 +5315,16 @@ uint32_t Buf6a45d0_FreeAllAndClear(void)
 }
 
 /* 0x45bb00 */
-int32_t ObjUntyped::Table6a45d0_FindIndexByString(void)
+int32_t ObjUntyped::Pad_FindByName(void)
 {
-    const char * arg_1 = (const char *)this;
+    const char * pad_name = (const char *)this;
 
     const char *const *pad_names = (const char *const *)a_6a45d0;
     int32_t i;
 
     for (i = 0; i < (int32_t)g_scriptPadCount; ++i) {
-        if (strcmp(arg_1, pad_names[i]) == 0) {
-            return g_script_pads[i].record_index;
+        if (strcmp(pad_name, pad_names[i]) == 0) {
+            return g_scriptPads[i].pad_index;
         }
     }
 
@@ -5332,23 +5332,23 @@ int32_t ObjUntyped::Table6a45d0_FindIndexByString(void)
 }
 
 /* 0x45bb80 */
-int32_t ObjUntyped::Pad_GetValueById(void)
+int32_t ObjUntyped::Pad_GetMapNumber(void)
 {
     int32_t arg_1 = (int32_t)this;
 
-    int32_t index = 0;
-    int32_t count = (int32_t)g_scriptPadCount;
+    int32_t list_index = 0;
+    int32_t pad_count = (int32_t)g_scriptPadCount;
 
-    if (count <= 0) {
+    if (pad_count <= 0) {
         return -1;
     }
 
-    while (g_script_pads[index].record_index != arg_1) {
-        ++index;
-        if (index >= count) {
+    while (g_scriptPads[list_index].pad_index != arg_1) {
+        ++list_index;
+        if (list_index >= pad_count) {
             return -1;
         }
     }
 
-    return g_script_pads[index].pad_indices;
+    return g_scriptPads[list_index].map_pad_number;
 }

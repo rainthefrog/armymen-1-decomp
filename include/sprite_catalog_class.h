@@ -29,12 +29,12 @@ struct CSpriteCatalog : public CObjectBase {
     virtual ~CSpriteCatalog();
     virtual void Serialize(struct CArchive *ar);
 
-    void CSpriteCatalog_428150();
-    uint32_t Obj_DeleteAllInObArray1c();
+    void CSpriteCatalog_Destroy();
+    uint32_t SpriteCatalog_ClearSequences();
     uint32_t SpriteCatalog_SetFlags(uint32_t new_flags);
-    uint32_t CSpriteCatalog_428360(struct CArchive *ar);
-    uint32_t CSpriteCatalog_SetupSlotsFromTable_428580(struct CatalogSlotTable *table);
-    void CSpriteCatalog_428900();
+    uint32_t CSpriteCatalog_ReadImages(struct CArchive *ar);
+    uint32_t CSpriteCatalog_BuildSlots(struct CatalogSlotTable *table);
+    void CSpriteCatalog_ReleaseSlots();
     void SpriteCatalog_Release();
 };
 
@@ -65,7 +65,7 @@ struct CSpriteSequence : public CObjectBase {
     virtual ~CSpriteSequence();
     virtual void Serialize(struct CArchive *archive);
 
-    void CSpriteSequence_428b20();
+    void CSpriteSequence_Destroy();
 };
 
 }

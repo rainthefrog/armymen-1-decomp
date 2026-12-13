@@ -14,51 +14,51 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CLOSE()
     ON_WM_KEYUP()
     ON_WM_TIMER()
-    ON_COMMAND(0x8003, Cmd8003)
-    ON_UPDATE_COMMAND_UI(0x8003, Upd8003)
-    ON_UPDATE_COMMAND_UI(0x8006, Upd8006)
-    ON_UPDATE_COMMAND_UI(0x800a, Upd800a)
-    ON_COMMAND(0x800b, Cmd800b)
-    ON_UPDATE_COMMAND_UI(0x800b, Upd800b)
-    ON_COMMAND(0x800e, Cmd800e)
-    ON_UPDATE_COMMAND_UI(0x800e, Upd800e)
-    ON_COMMAND(0x8010, Cmd8010)
-    ON_UPDATE_COMMAND_UI(0x8010, Upd8010)
+    ON_COMMAND(0x8003, Command8003)
+    ON_UPDATE_COMMAND_UI(0x8003, Update8003)
+    ON_UPDATE_COMMAND_UI(0x8006, Update8006)
+    ON_UPDATE_COMMAND_UI(0x800a, Update800a)
+    ON_COMMAND(0x800b, Command800b)
+    ON_UPDATE_COMMAND_UI(0x800b, Update800b)
+    ON_COMMAND(0x800e, Command800e)
+    ON_UPDATE_COMMAND_UI(0x800e, Update800e)
+    ON_COMMAND(0x8010, Command8010)
+    ON_UPDATE_COMMAND_UI(0x8010, Update8010)
     ON_WM_CHAR()
-    ON_COMMAND(0x801b, Cmd801b)
-    ON_UPDATE_COMMAND_UI(0x801b, Upd801b)
-    ON_COMMAND(0x801d, Cmd801d)
-    ON_UPDATE_COMMAND_UI(0x801d, Upd801d)
-    ON_COMMAND(0x801e, Cmd801e)
-    ON_UPDATE_COMMAND_UI(0x801e, Upd801e)
-    ON_COMMAND(0x801f, Cmd801f)
-    ON_UPDATE_COMMAND_UI(0x801f, Upd801f)
-    ON_COMMAND(0x8020, Cmd8020)
-    ON_UPDATE_COMMAND_UI(0x8020, Upd8020)
-    ON_UPDATE_COMMAND_UI(0x9c4c, Upd9c4c)
-    ON_COMMAND(0x9c4e, Cmd9c4e)
-    ON_UPDATE_COMMAND_UI(0x9c4e, Upd9c4e)
-    ON_UPDATE_COMMAND_UI(0x9c51, Upd9c51)
-    ON_COMMAND(0x9c5d, Cmd9c5d)
-    ON_COMMAND(0x9c5e, Cmd9c5e)
-    ON_COMMAND(0x9c5f, Cmd9c5f)
-    ON_UPDATE_COMMAND_UI(0x9c5f, Upd9c5f)
-    ON_COMMAND(0x9c60, Cmd9c60)
-    ON_UPDATE_COMMAND_UI(0x9c60, Upd9c60)
-    ON_COMMAND(0x9c61, Cmd9c61)
-    ON_UPDATE_COMMAND_UI(0x9c61, Upd9c61)
-    ON_COMMAND(0x9c62, Cmd9c62)
-    ON_UPDATE_COMMAND_UI(0x9c62, Upd9c62)
-    ON_COMMAND(0x9c63, Cmd9c63)
-    ON_UPDATE_COMMAND_UI(0x9c63, Upd9c63)
-    ON_COMMAND(0x9c64, Cmd9c64)
-    ON_UPDATE_COMMAND_UI(0x9c64, Upd9c64)
-    ON_COMMAND(0x9c65, Cmd9c65)
-    ON_UPDATE_COMMAND_UI(0x9c65, Upd9c65)
-    ON_COMMAND(0x8006, Cmd8006)
-    ON_COMMAND(0x800a, Cmd800a)
-    ON_COMMAND(0x9c4c, Cmd9c4c)
-    ON_COMMAND(0x9c51, Cmd9c51)
+    ON_COMMAND(0x801b, Command801b)
+    ON_UPDATE_COMMAND_UI(0x801b, Update801b)
+    ON_COMMAND(0x801d, Command801d)
+    ON_UPDATE_COMMAND_UI(0x801d, Update801d)
+    ON_COMMAND(0x801e, Command801e)
+    ON_UPDATE_COMMAND_UI(0x801e, Update801e)
+    ON_COMMAND(0x801f, Command801f)
+    ON_UPDATE_COMMAND_UI(0x801f, Update801f)
+    ON_COMMAND(0x8020, Command8020)
+    ON_UPDATE_COMMAND_UI(0x8020, Update8020)
+    ON_UPDATE_COMMAND_UI(0x9c4c, Update9c4c)
+    ON_COMMAND(0x9c4e, Command9c4e)
+    ON_UPDATE_COMMAND_UI(0x9c4e, Update9c4e)
+    ON_UPDATE_COMMAND_UI(0x9c51, Update9c51)
+    ON_COMMAND(0x9c5d, Command9c5d)
+    ON_COMMAND(0x9c5e, Command9c5e)
+    ON_COMMAND(0x9c5f, Command9c5f)
+    ON_UPDATE_COMMAND_UI(0x9c5f, Update9c5f)
+    ON_COMMAND(0x9c60, Command9c60)
+    ON_UPDATE_COMMAND_UI(0x9c60, Update9c60)
+    ON_COMMAND(0x9c61, Command9c61)
+    ON_UPDATE_COMMAND_UI(0x9c61, Update9c61)
+    ON_COMMAND(0x9c62, Command9c62)
+    ON_UPDATE_COMMAND_UI(0x9c62, Update9c62)
+    ON_COMMAND(0x9c63, Command9c63)
+    ON_UPDATE_COMMAND_UI(0x9c63, Update9c63)
+    ON_COMMAND(0x9c64, Command9c64)
+    ON_UPDATE_COMMAND_UI(0x9c64, Update9c64)
+    ON_COMMAND(0x9c65, Command9c65)
+    ON_UPDATE_COMMAND_UI(0x9c65, Update9c65)
+    ON_COMMAND(0x8006, Command8006)
+    ON_COMMAND(0x800a, Command800a)
+    ON_COMMAND(0x9c4c, Command9c4c)
+    ON_COMMAND(0x9c51, Command9c51)
     ON_WM_CREATE()
     ON_WM_DESTROY()
 END_MESSAGE_MAP()
@@ -100,7 +100,7 @@ CMainFrame::~CMainFrame()
     CoUninitialize();
 }
 
-uint32_t CMainFrame::CMainFrame_CMainFrame(void)
+uint32_t CMainFrame::CMainFrame_Construct(void)
 {
     ::new (MFC_THIS) CMainFrame;
     return (uint32_t)(uintptr_t)MFC_THIS;
@@ -181,228 +181,228 @@ void CMainFrame::OnMouseMove(UINT nFlags, CPoint point)
     MfcGlue_OnMouseMove(MFC_THIS, nFlags, point.x, point.y);
 }
 
-void CMainFrame::Cmd8003()
+void CMainFrame::Command8003()
 {
-    MfcGlue_Cmd_409430();
+    MfcGlue_Command_409430();
 }
 
-void CMainFrame::Upd8003(CCmdUI *pCmdUI)
+void CMainFrame::Update8003(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409440(pCmdUI);
+    MfcGlue_Update_409440(pCmdUI);
 }
 
-void CMainFrame::Upd8006(CCmdUI *pCmdUI)
+void CMainFrame::Update8006(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_4094a0(pCmdUI);
+    MfcGlue_Update_4094a0(pCmdUI);
 }
 
-void CMainFrame::Upd800a(CCmdUI *pCmdUI)
+void CMainFrame::Update800a(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_4098c0(pCmdUI);
+    MfcGlue_Update_4098c0(pCmdUI);
 }
 
-void CMainFrame::Cmd800b()
+void CMainFrame::Command800b()
 {
-    MfcGlue_Cmd_4098d0();
+    MfcGlue_Command_4098d0();
 }
 
-void CMainFrame::Upd800b(CCmdUI *pCmdUI)
+void CMainFrame::Update800b(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_4098e0(pCmdUI);
+    MfcGlue_Update_4098e0(pCmdUI);
 }
 
-void CMainFrame::Cmd800e()
+void CMainFrame::Command800e()
 {
-    MfcGlue_Cmd_4098f0();
+    MfcGlue_Command_4098f0();
 }
 
-void CMainFrame::Upd800e(CCmdUI *pCmdUI)
+void CMainFrame::Update800e(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409900(pCmdUI);
+    MfcGlue_Update_409900(pCmdUI);
 }
 
-void CMainFrame::Cmd8010()
+void CMainFrame::Command8010()
 {
-    MfcGlue_Cmd_409910();
+    MfcGlue_Command_409910();
 }
 
-void CMainFrame::Upd8010(CCmdUI *pCmdUI)
+void CMainFrame::Update8010(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409920(pCmdUI);
+    MfcGlue_Update_409920(pCmdUI);
 }
 
-void CMainFrame::Cmd801b()
+void CMainFrame::Command801b()
 {
-    MfcGlue_Cmd_409460();
+    MfcGlue_Command_409460();
 }
 
-void CMainFrame::Upd801b(CCmdUI *pCmdUI)
+void CMainFrame::Update801b(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409470(pCmdUI);
+    MfcGlue_Update_409470(pCmdUI);
 }
 
-void CMainFrame::Cmd801d()
+void CMainFrame::Command801d()
 {
-    MfcGlue_Cmd_409960();
+    MfcGlue_Command_409960();
 }
 
-void CMainFrame::Upd801d(CCmdUI *pCmdUI)
+void CMainFrame::Update801d(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409970(pCmdUI);
+    MfcGlue_Update_409970(pCmdUI);
 }
 
-void CMainFrame::Cmd801e()
+void CMainFrame::Command801e()
 {
-    MfcGlue_Cmd_409980();
+    MfcGlue_Command_409980();
 }
 
-void CMainFrame::Upd801e(CCmdUI *pCmdUI)
+void CMainFrame::Update801e(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_4099a0(pCmdUI);
+    MfcGlue_Update_4099a0(pCmdUI);
 }
 
-void CMainFrame::Cmd801f()
+void CMainFrame::Command801f()
 {
-    MfcGlue_Cmd_4099c0();
+    MfcGlue_Command_4099c0();
 }
 
-void CMainFrame::Upd801f(CCmdUI *pCmdUI)
+void CMainFrame::Update801f(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_4099d0(pCmdUI);
+    MfcGlue_Update_4099d0(pCmdUI);
 }
 
-void CMainFrame::Cmd8020()
+void CMainFrame::Command8020()
 {
-    MfcGlue_Cmd_4099e0();
+    MfcGlue_Command_4099e0();
 }
 
-void CMainFrame::Upd8020(CCmdUI *pCmdUI)
+void CMainFrame::Update8020(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409a00(pCmdUI);
+    MfcGlue_Update_409a00(pCmdUI);
 }
 
-void CMainFrame::Upd9c4c(CCmdUI *pCmdUI)
+void CMainFrame::Update9c4c(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409a60(pCmdUI);
+    MfcGlue_Update_409a60(pCmdUI);
 }
 
-void CMainFrame::Cmd9c4e()
+void CMainFrame::Command9c4e()
 {
-    MfcGlue_Cmd_409a90();
+    MfcGlue_Command_409a90();
 }
 
-void CMainFrame::Upd9c4e(CCmdUI *pCmdUI)
+void CMainFrame::Update9c4e(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409aa0(pCmdUI);
+    MfcGlue_Update_409aa0(pCmdUI);
 }
 
-void CMainFrame::Upd9c51(CCmdUI *pCmdUI)
+void CMainFrame::Update9c51(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409a80(pCmdUI);
+    MfcGlue_Update_409a80(pCmdUI);
 }
 
-void CMainFrame::Cmd9c5d()
+void CMainFrame::Command9c5d()
 {
-    MfcGlue_Cmd_409ab0();
+    MfcGlue_Command_409ab0();
 }
 
-void CMainFrame::Cmd9c5e()
+void CMainFrame::Command9c5e()
 {
-    MfcGlue_Cmd_409ac0();
+    MfcGlue_Command_409ac0();
 }
 
-void CMainFrame::Cmd9c5f()
+void CMainFrame::Command9c5f()
 {
-    MfcGlue_Cmd_409ad0();
+    MfcGlue_Command_409ad0();
 }
 
-void CMainFrame::Upd9c5f(CCmdUI *pCmdUI)
+void CMainFrame::Update9c5f(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409af0(pCmdUI);
+    MfcGlue_Update_409af0(pCmdUI);
 }
 
-void CMainFrame::Cmd9c60()
+void CMainFrame::Command9c60()
 {
-    MfcGlue_Cmd_409b40();
+    MfcGlue_Command_409b40();
 }
 
-void CMainFrame::Upd9c60(CCmdUI *pCmdUI)
+void CMainFrame::Update9c60(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409b60(pCmdUI);
+    MfcGlue_Update_409b60(pCmdUI);
 }
 
-void CMainFrame::Cmd9c61()
+void CMainFrame::Command9c61()
 {
-    MfcGlue_Cmd_409b80();
+    MfcGlue_Command_409b80();
 }
 
-void CMainFrame::Upd9c61(CCmdUI *pCmdUI)
+void CMainFrame::Update9c61(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409be0(pCmdUI);
+    MfcGlue_Update_409be0(pCmdUI);
 }
 
-void CMainFrame::Cmd9c62()
+void CMainFrame::Command9c62()
 {
-    MfcGlue_Cmd_409c00();
+    MfcGlue_Command_409c00();
 }
 
-void CMainFrame::Upd9c62(CCmdUI *pCmdUI)
+void CMainFrame::Update9c62(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409c20(pCmdUI);
+    MfcGlue_Update_409c20(pCmdUI);
 }
 
-void CMainFrame::Cmd9c63()
+void CMainFrame::Command9c63()
 {
-    MfcGlue_Cmd_409c40();
+    MfcGlue_Command_409c40();
 }
 
-void CMainFrame::Upd9c63(CCmdUI *pCmdUI)
+void CMainFrame::Update9c63(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409c60(pCmdUI);
+    MfcGlue_Update_409c60(pCmdUI);
 }
 
-void CMainFrame::Cmd9c64()
+void CMainFrame::Command9c64()
 {
-    MfcGlue_Cmd_409c80();
+    MfcGlue_Command_409c80();
 }
 
-void CMainFrame::Upd9c64(CCmdUI *pCmdUI)
+void CMainFrame::Update9c64(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409ca0(pCmdUI);
+    MfcGlue_Update_409ca0(pCmdUI);
 }
 
-void CMainFrame::Cmd9c65()
+void CMainFrame::Command9c65()
 {
-    MfcGlue_Cmd_409cc0();
+    MfcGlue_Command_409cc0();
 }
 
-void CMainFrame::Upd9c65(CCmdUI *pCmdUI)
+void CMainFrame::Update9c65(CCmdUI *pCmdUI)
 {
-    MfcGlue_Upd_409cd0(pCmdUI);
+    MfcGlue_Update_409cd0(pCmdUI);
 }
 
-void CMainFrame::Cmd8006()
+void CMainFrame::Command8006()
 {
-    MfcGlue_Cmd_409490();
+    MfcGlue_Command_409490();
 }
 
-void CMainFrame::Cmd800a()
+void CMainFrame::Command800a()
 {
-    MfcGlue_Cmd_4098b0();
+    MfcGlue_Command_4098b0();
 }
 
-void CMainFrame::Cmd9c4c()
+void CMainFrame::Command9c4c()
 {
-    MfcGlue_Cmd_409a50();
+    MfcGlue_Command_409a50();
 }
 
-void CMainFrame::Cmd9c51()
+void CMainFrame::Command9c51()
 {
-    MfcGlue_Cmd_409a70();
+    MfcGlue_Command_409a70();
 }
 
 BEGIN_MESSAGE_MAP(App, CWinApp)
-    ON_COMMAND(0x9c4d, OnCmd9c4d)
+    ON_COMMAND(0x9c4d, OnCommand9c4d)
     ON_COMMAND(0xe101, OnCmde101)
 END_MESSAGE_MAP()
 
@@ -417,13 +417,13 @@ App::~App()
     MfcGlue_AppDestructing();
 }
 
-uint32_t App::App_Constructor(void)
+uint32_t App::App_Construct(void)
 {
     ::new (MFC_THIS) App;
     return (uint32_t)(uintptr_t)MFC_THIS;
 }
 
-uint32_t App::App_Destructor(void)
+uint32_t App::App_Destroy(void)
 {
     MFC_THIS->~App();
     return 0;
@@ -439,12 +439,12 @@ int App::Run()
     return MfcGlue_AppRun(MFC_THIS);
 }
 
-void App::OnCmd9c4d()
+void App::OnCommand9c4d()
 {
-    MfcGlue_AppCmd_401690();
+    MfcGlue_AppCommand_401690();
 }
 
 void App::OnCmde101()
 {
-    MfcGlue_AppCmd_401530();
+    MfcGlue_AppCommand_401530();
 }

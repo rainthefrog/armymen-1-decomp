@@ -5,25 +5,25 @@
 #include "lifted_decls.h"
 
 /* 0x4025a0 */
-void Table4d8108_StopAndReleaseEntriesByCategory(void)
+void Audio_StopAndFreeAll(void)
 {
     if (g_audioOpen == 0)
         return;
-    for (uint32_t i = 0; i < g_4e2140; i++) {
-        struct AudioEntry *r = &g_4d8108_table[i];
-        if (r->field_0x004 == -1)
+    for (uint32_t i = 0; i < g_activeSoundCount; i++) {
+        struct ActiveSound *r = &g_activeSounds[i];
+        if (r->handle == -1)
             continue;
-        uint8_t flags = (uint8_t)r->field_0x008;
+        uint8_t flags = (uint8_t)r->play_flags;
         if ((flags & 4) == 4) {
-            ((struct ObjUntyped *)(r->field_0x004))->Timer_KillEvent_469320();
-            ((struct ObjUntyped *)(r->field_0x004))->Timer_KillEventByIdAndCall402b40();
+            ((struct ObjUntyped *)(r->handle))->Voice_Stop();
+            ((struct ObjUntyped *)(r->handle))->Voice_FreeAndRemove();
         } else if ((flags & 8) == 8) {
-            ((struct ObjUntyped *)(r->field_0x004))->Timer_KillEntryTimerById_411530();
-            ((struct ObjUntyped *)(r->field_0x004))->Audio_FreeTimerAndClearEntryById();
+            ((struct ObjUntyped *)(r->handle))->Music_Stop();
+            ((struct ObjUntyped *)(r->handle))->Music_FreeAndRemove();
         } else if ((flags & 1) == 1) {
-            ((struct ObjUntyped *)(r->field_0x004))->Audio_StopEntryByKey_40f7f0();
-            ((struct ObjUntyped *)(r->field_0x004))->Table4e3ac8_ReleaseEntry();
-            ((struct ObjUntyped *)(r->field_0x004))->Table4d8108_ClearEntryById();
+            ((struct ObjUntyped *)(r->handle))->Sfx_Stop();
+            ((struct ObjUntyped *)(r->handle))->Sfx_Free();
+            ((struct ObjUntyped *)(r->handle))->Audio_RemoveActiveSound();
         }
     }
 }

@@ -3,9 +3,9 @@
 
 #include <stdint.h>
 
-struct EventControlEntry {
+struct ControlEventName {
     char name[0x20];
-    int32_t event_number;
+    int32_t event_id;
 };
 
 #endif

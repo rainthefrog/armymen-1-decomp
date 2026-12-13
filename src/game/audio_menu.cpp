@@ -7,23 +7,61 @@
 #include "globals_auto.h"
 #include "imports_auto.h"
 
+/* 0x464bd0 */
+uint32_t ObjUntyped::Obj_SetG2cAndRestoreFlag1EntriesVolume(void)
+{
+    void * control = (void *)this;
+    struct Widget *group;
+    struct Control *object;
+    struct Control *self = (struct Control *)control;
+
+    g_game->sfx_enabled = 1;
+    Audio_UnmuteSfx();
+    group = g_screen->groups[1];
+    object = (struct Control *)group->children[1];
+    group->needs_redraw = 1;
+    Control_SetState(object, 0);
+    object->needs_redraw = 1;
+    self->flags |= 0x800;
+    self->needs_redraw = 1;
+    return 1;
+}
+
+/* 0x464c20 */
+uint32_t Control::Audio_DisableSfx(void)
+{
+    struct Control * control = this;
+    g_game->sfx_enabled = 0;
+    Audio_MuteSfx();
+
+    struct Widget *group = g_screen->groups[1];
+    struct Control *obj = (struct Control *)group->children[0];
+    group->needs_redraw = 1;
+    Control_SetState(obj, 0);
+    obj->needs_redraw = 1;
+
+    control->flags |= 0x800;
+    control->needs_redraw = 1;
+    return 1;
+}
+
 /* 0x464c80 */
-uint32_t ObjUntyped::Audio_EnableCategory8Setting_464c80(void)
+uint32_t ObjUntyped::AudioMenu_MusicOn(void)
 {
     void * self = (void *)this;
 
-    struct Obj6a5050 *caller = (struct Obj6a5050 *)self;
-    struct Obj45cc50 *group;
-    struct Obj6a5050 *object;
+    struct Control *caller = (struct Control *)self;
+    struct Widget *group;
+    struct Control *object;
     uint32_t flags;
 
     g_game->music_enabled = 1;
-    Table4d8108_RestoreFlag8EntriesVolume();
+    Audio_UnmuteMusic();
 
-    group = g_lobby->children[4];
-    object = (struct Obj6a5050 *)group->children[1];
+    group = g_screen->groups[4];
+    object = (struct Control *)group->children[1];
     group->needs_redraw = 1;
-    Obj6a5050_SetState(object, 0);
+    Control_SetState(object, 0);
     object->needs_redraw = 1;
 
     flags = *(volatile uint32_t *)&caller->flags | 0x800;
@@ -40,21 +78,21 @@ struct Fn464cd0This {
 };
 
 /* 0x464cd0 */
-uint32_t ObjUntyped::Audio_DisableCategory8Setting(void)
+uint32_t ObjUntyped::AudioMenu_MusicOff(void)
 {
     void * self_ = (void *)this;
 
     struct Fn464cd0This *self = (struct Fn464cd0This *)self_;
-    struct Obj45cc50 *group;
-    struct Obj6a5050 *object;
+    struct Widget *group;
+    struct Control *object;
 
     g_game->music_enabled = 0;
-    Table4d8108_MuteFlag8Entries();
+    Audio_MuteMusic();
 
-    group = g_lobby->children[4];
-    object = (struct Obj6a5050 *)group->children[0];
+    group = g_screen->groups[4];
+    object = (struct Control *)group->children[0];
     group->needs_redraw = 1;
-    Obj6a5050_SetState(object, 0);
+    Control_SetState(object, 0);
     object->needs_redraw = 1;
 
     self->flags |= 0x800;
@@ -64,18 +102,18 @@ uint32_t ObjUntyped::Audio_DisableCategory8Setting(void)
 }
 
 /* 0x464d30 */
-uint32_t Obj6a5050::Obj6a5050_SetPanelChildState_464d30(void)
+uint32_t Control::Obj6a5050_SetPanelChildState_464d30(void)
 {
-    struct Obj6a5050 * self = this;
+    struct Control * self = this;
 
     g_game->voice_enabled = 1;
-    Audio_ReapplyVolumeToFlaggedEntries();
+    Audio_UnmuteVoice();
 
-    struct Obj45cc50 *panel = g_lobby->children[7];
-    struct Obj6a5050 *child = (struct Obj6a5050 *)panel->children[1];
+    struct Widget *panel = g_screen->groups[7];
+    struct Control *child = (struct Control *)panel->children[1];
     panel->needs_redraw = 1;
 
-    Obj6a5050_SetState(child, 0);
+    Control_SetState(child, 0);
     child->needs_redraw = 1;
 
     self->flags |= 0x800u;
@@ -91,21 +129,21 @@ struct Fn464d80This {
 };
 
 /* 0x464d80 */
-uint32_t ObjUntyped::AudioMenu_DisableCategory4(void)
+uint32_t ObjUntyped::AudioMenu_VoiceOff(void)
 {
     void * self_ = (void *)this;
 
     struct Fn464d80This *self = (struct Fn464d80This *)self_;
-    struct Obj45cc50 *group;
-    struct Obj6a5050 *object;
+    struct Widget *group;
+    struct Control *object;
 
     g_game->voice_enabled = 0;
-    Table4d8108_MuteFlag4Entries();
+    Audio_MuteVoice();
 
-    group = g_lobby->children[7];
-    object = (struct Obj6a5050 *)group->children[0];
+    group = g_screen->groups[7];
+    object = (struct Control *)group->children[0];
     group->needs_redraw = 1;
-    Obj6a5050_SetState(object, 0);
+    Control_SetState(object, 0);
     object->needs_redraw = 1;
 
     self->flags |= 0x800;
@@ -115,12 +153,12 @@ uint32_t ObjUntyped::AudioMenu_DisableCategory4(void)
 }
 
 /* 0x464de0 */
-uint32_t Obj6a5050::AudioMenu_DecreaseCategory1Setting(void)
+uint32_t Control::AudioMenu_SfxVolumeDown(void)
 {
-    struct Obj6a5050 * self = this;
+    struct Control * self = this;
 
-    struct Obj45cc50 *panel = g_lobby->children[2];
-    struct Obj6a5050 *audio = (struct Obj6a5050 *)panel->children[1];
+    struct Widget *panel = g_screen->groups[2];
+    struct Control *audio = (struct Control *)panel->children[1];
     uint32_t step = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
     uint16_t *volume = (uint16_t *)(uintptr_t)(uint32_t)
         ((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Obj6a5050_GetAddrOfField0x40_45e9f0();
@@ -135,21 +173,21 @@ uint32_t Obj6a5050::AudioMenu_DecreaseCategory1Setting(void)
     }
 
     Audio_SetCategoryVolume(1, (uint32_t)(int32_t)(int16_t)step);
-    Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)(uintptr_t)audio, volume);
-    ((struct Obj45cc50 *)(panel))->Obj_SetField3cOfChildrenAndField9c_45df70();
-    Obj6a5050_SetState(self, 0);
+    Control_SetOffset((int32_t)(uintptr_t)audio, volume);
+    ((struct Widget *)(panel))->Widget_RequestRedraw();
+    Control_SetState(self, 0);
     self->needs_redraw = 1;
     return 1;
 }
 
 /* 0x464e60 */
-uint32_t Obj6a5050::AudioMenu_IncreaseCategory1Setting(void)
+uint32_t Control::AudioMenu_SfxVolumeUp(void)
 {
-    struct Obj6a5050 * self_ = this;
+    struct Control * self_ = this;
 
-    struct Obj6a5944 *ctx = g_lobby;
-    struct Obj45cc50 *ebx = ctx->children[2];
-    struct Obj6a5050 *obj = (struct Obj6a5050 *)(ebx->children[1]);
+    struct Screen *ctx = g_screen;
+    struct Widget *ebx = ctx->groups[2];
+    struct Control *obj = (struct Control *)(ebx->children[1]);
 
     uint32_t esi = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
     uint16_t *pos = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
@@ -164,19 +202,19 @@ uint32_t Obj6a5050::AudioMenu_IncreaseCategory1Setting(void)
     }
 
     Audio_SetCategoryVolume(1, (uint32_t)(int32_t)(int16_t)esi);
-    Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)(uintptr_t)obj, pos);
-    ((struct Obj45cc50 *)((int32_t)(uintptr_t)ebx))->Obj_SetField3cOfChildrenAndField9c_45df70();
-    Obj6a5050_SetState(self_, 0);
+    Control_SetOffset((int32_t)(uintptr_t)obj, pos);
+    ((struct Widget *)((int32_t)(uintptr_t)ebx))->Widget_RequestRedraw();
+    Control_SetState(self_, 0);
     self_->needs_redraw = 1;
     return 1;
 }
 
 /* 0x464ef0 */
-uint32_t Obj6a5050::AudioMenu_DecreaseCategory8Setting(void)
+uint32_t Control::AudioMenu_MusicVolumeDown(void)
 {
-    struct Obj6a5050 * self = this;
-    struct Obj45cc50 *panel = g_lobby->children[5];
-    struct Obj6a5050 *audio = (struct Obj6a5050 *)panel->children[1];
+    struct Control * self = this;
+    struct Widget *panel = g_screen->groups[5];
+    struct Control *audio = (struct Control *)panel->children[1];
     int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
 
     int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Obj6a5050_GetAddrOfField0x40_45e9f0();
@@ -188,19 +226,19 @@ uint32_t Obj6a5050::AudioMenu_DecreaseCategory8Setting(void)
         step = 0;
     }
     Audio_SetCategoryVolume(8, (uint32_t)(int32_t)step);
-    Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)(uintptr_t)audio, volume);
-    ((struct Obj45cc50 *)(panel))->Obj_SetField3cOfChildrenAndField9c_45df70();
-    Obj6a5050_SetState(self, 0);
+    Control_SetOffset((int32_t)(uintptr_t)audio, volume);
+    ((struct Widget *)(panel))->Widget_RequestRedraw();
+    Control_SetState(self, 0);
     self->needs_redraw = 1;
     return 1;
 }
 
 /* 0x464f70 */
-uint32_t Obj6a5050::AudioMenu_IncreaseCategory8Setting(void)
+uint32_t Control::AudioMenu_MusicVolumeUp(void)
 {
-    struct Obj6a5050 * self = this;
-    struct Obj45cc50 *panel = g_lobby->children[5];
-    struct Obj6a5050 *audio = (struct Obj6a5050 *)panel->children[1];
+    struct Control * self = this;
+    struct Widget *panel = g_screen->groups[5];
+    struct Control *audio = (struct Control *)panel->children[1];
     int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
     int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Obj6a5050_GetAddrOfField0x40_45e9f0();
     int32_t next = (int32_t)step + 10;
@@ -213,19 +251,19 @@ uint32_t Obj6a5050::AudioMenu_IncreaseCategory8Setting(void)
         step = 100;
     }
     Audio_SetCategoryVolume(8, (uint32_t)(int32_t)step);
-    Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)(uintptr_t)audio, volume);
-    ((struct Obj45cc50 *)(panel))->Obj_SetField3cOfChildrenAndField9c_45df70();
-    Obj6a5050_SetState(self, 0);
+    Control_SetOffset((int32_t)(uintptr_t)audio, volume);
+    ((struct Widget *)(panel))->Widget_RequestRedraw();
+    Control_SetState(self, 0);
     self->needs_redraw = 1;
     return 1;
 }
 
 /* 0x465000 */
-uint32_t Obj6a5050::AudioMenu_DecreaseCategory4Setting(void)
+uint32_t Control::AudioMenu_VoiceVolumeDown(void)
 {
-    struct Obj6a5050 * self_ = this;
-    struct Obj45cc50 *panel = g_lobby->children[8];
-    struct Obj6a5050 *audio = (struct Obj6a5050 *)panel->children[1];
+    struct Control * self_ = this;
+    struct Widget *panel = g_screen->groups[8];
+    struct Control *audio = (struct Control *)panel->children[1];
     int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(4))->Audio_GetCategoryVolume();
 
     int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Obj6a5050_GetAddrOfField0x40_45e9f0();
@@ -237,20 +275,20 @@ uint32_t Obj6a5050::AudioMenu_DecreaseCategory4Setting(void)
         step = 0;
     }
     Audio_SetCategoryVolume(4, (uint32_t)(int32_t)step);
-    Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)(uintptr_t)audio, volume);
-    ((struct Obj45cc50 *)(panel))->Obj_SetField3cOfChildrenAndField9c_45df70();
-    Obj6a5050_SetState(self_, 0);
+    Control_SetOffset((int32_t)(uintptr_t)audio, volume);
+    ((struct Widget *)(panel))->Widget_RequestRedraw();
+    Control_SetState(self_, 0);
     self_->needs_redraw = 1;
     return 1;
 }
 
 /* 0x465080 */
-uint32_t Obj6a5050::AudioMenu_IncreaseCategory4Setting(void)
+uint32_t Control::AudioMenu_VoiceVolumeUp(void)
 {
-    struct Obj6a5050 * self_ = this;
+    struct Control * self_ = this;
 
-    struct Obj45cc50 *group = g_lobby->children[8];
-    struct Obj6a5050 *obj = (struct Obj6a5050 *)(group->children[1]);
+    struct Widget *group = g_screen->groups[8];
+    struct Control *obj = (struct Control *)(group->children[1]);
 
     uint32_t esi = ((struct ObjUntyped *)(4))->Audio_GetCategoryVolume();
     uint16_t *pos = (uint16_t *)((struct ObjUntyped *)((int32_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
@@ -264,98 +302,98 @@ uint32_t Obj6a5050::AudioMenu_IncreaseCategory4Setting(void)
     }
 
     Audio_SetCategoryVolume(4, (uint32_t)(int32_t)(int16_t)esi);
-    Obj6a5050_SetFieldsFromRecord_45e9d0((int32_t)obj, pos);
-    ((struct Obj45cc50 *)((int32_t)group))->Obj_SetField3cOfChildrenAndField9c_45df70();
+    Control_SetOffset((int32_t)obj, pos);
+    ((struct Widget *)((int32_t)group))->Widget_RequestRedraw();
 
-    Obj6a5050_SetState(self_, 0);
+    Control_SetState(self_, 0);
 
     self_->needs_redraw = 1;
     return 1;
 }
 
 /* 0x465110 */
-uint32_t Obj6a5050::Table4e3ac8_ToggleEntryPlayback_465110(void)
+uint32_t Control::AudioMenu_ToggleSfxTest(void)
 {
-    struct Obj6a5050 * self_ = this;
+    struct Control * self_ = this;
 
-    if (g_audioEntryId != 0xffffffffU) {
-        if (g_audioEntryPlaying == 0) {
-            ((struct ObjUntyped *)((int32_t)g_audioEntryId))->Audio_StopEntryByKey_40f7f0();
-            ((struct ObjUntyped *)((int32_t)g_audioEntryId))->Table4e3ac8_RestartEntryPlayback();
-            g_audioEntryPlaying = 1;
-            if (g_audioStreamId != 0xffffffffU) {
-                ((struct ObjUntyped *)((int32_t)g_audioStreamId))->Timer_KillEntryTimerById_411530();
-                g_audioStreamPlaying = 0;
+    if (g_sfxTestHandle != 0xffffffffU) {
+        if (g_sfxTestPlaying == 0) {
+            ((struct ObjUntyped *)((int32_t)g_sfxTestHandle))->Sfx_Stop();
+            ((struct ObjUntyped *)((int32_t)g_sfxTestHandle))->Sfx_Play();
+            g_sfxTestPlaying = 1;
+            if (g_musicTestHandle != 0xffffffffU) {
+                ((struct ObjUntyped *)((int32_t)g_musicTestHandle))->Music_Stop();
+                g_musicTestPlaying = 0;
             }
-            if (g_voiceBufferId != 0xffffffffU) {
-                ((struct ObjUntyped *)((int32_t)g_voiceBufferId))->Timer_KillEvent_469320();
-                g_voicePlaying = 0;
+            if (g_voiceTestHandle != 0xffffffffU) {
+                ((struct ObjUntyped *)((int32_t)g_voiceTestHandle))->Voice_Stop();
+                g_voiceTestPlaying = 0;
             }
         } else {
-            ((struct ObjUntyped *)((int32_t)g_audioEntryId))->Audio_StopEntryByKey_40f7f0();
-            g_audioEntryPlaying = 0;
+            ((struct ObjUntyped *)((int32_t)g_sfxTestHandle))->Sfx_Stop();
+            g_sfxTestPlaying = 0;
         }
-        Obj6a5050_SetState(self_, 0);
+        Control_SetState(self_, 0);
         self_->needs_redraw = 1;
     }
     return 1;
 }
 
 /* 0x4651a0 */
-uint32_t ObjUntyped::Audio_ToggleStreamPlayback_4651a0(void)
+uint32_t ObjUntyped::AudioMenu_ToggleMusicTest(void)
 {
     int32_t arg_1 = (int32_t)this;
-    struct Obj6a5050 *self = (struct Obj6a5050 *)(intptr_t)arg_1;
+    struct Control *self = (struct Control *)(intptr_t)arg_1;
 
-    if (g_audioStreamId != 0xffffffffU) {
-        if (g_audioStreamPlaying == 0) {
-            ((struct ObjUntyped *)(g_audioStreamId))->Timer_KillEntryTimerById_411530();
-            ((struct ObjUntyped *)(g_audioStreamId))->Audio_ResetStreamAndFillBuffer();
-            ((struct ObjUntyped *)(g_audioStreamId))->Audio_StartStreamingBuffer();
-            g_audioStreamPlaying = 1;
-            if (g_audioEntryId != 0xffffffffU) {
-                ((struct ObjUntyped *)(g_audioEntryId))->Audio_StopEntryByKey_40f7f0();
-                g_audioEntryPlaying = 0;
+    if (g_musicTestHandle != 0xffffffffU) {
+        if (g_musicTestPlaying == 0) {
+            ((struct ObjUntyped *)(g_musicTestHandle))->Music_Stop();
+            ((struct ObjUntyped *)(g_musicTestHandle))->Music_Prime();
+            ((struct ObjUntyped *)(g_musicTestHandle))->Music_Start();
+            g_musicTestPlaying = 1;
+            if (g_sfxTestHandle != 0xffffffffU) {
+                ((struct ObjUntyped *)(g_sfxTestHandle))->Sfx_Stop();
+                g_sfxTestPlaying = 0;
             }
-            if (g_voiceBufferId != 0xffffffffU) {
-                ((struct ObjUntyped *)(g_voiceBufferId))->Timer_KillEvent_469320();
-                g_voicePlaying = 0;
+            if (g_voiceTestHandle != 0xffffffffU) {
+                ((struct ObjUntyped *)(g_voiceTestHandle))->Voice_Stop();
+                g_voiceTestPlaying = 0;
             }
         } else {
-            ((struct ObjUntyped *)(g_audioStreamId))->Timer_KillEntryTimerById_411530();
-            g_audioStreamPlaying = 0;
+            ((struct ObjUntyped *)(g_musicTestHandle))->Music_Stop();
+            g_musicTestPlaying = 0;
         }
-        Obj6a5050_SetState(self, 0);
+        Control_SetState(self, 0);
         self->needs_redraw = 1;
     }
     return 1;
 }
 
 /* 0x465240 */
-uint32_t ObjUntyped::EventTimer_ToggleRunning(void)
+uint32_t ObjUntyped::AudioMenu_ToggleVoiceTest(void)
 {
     int32_t arg_1 = (int32_t)this;
-    struct Obj6a5050 *self = (struct Obj6a5050 *)(intptr_t)arg_1;
+    struct Control *self = (struct Control *)(intptr_t)arg_1;
 
-    if (g_voiceBufferId != 0xffffffffU) {
-        if (g_voicePlaying == 0) {
-            ((struct ObjUntyped *)((int32_t)g_voiceBufferId))->Timer_KillEvent_469320();
-            ((struct ObjUntyped *)((int32_t)g_voiceBufferId))->Voice_FillBufferFromStream();
-            ((struct ObjUntyped *)((int32_t)g_voiceBufferId))->Timer_StartEventTimeSetEvent();
-            g_voicePlaying = 1;
-            if (g_audioEntryId != 0xffffffffU) {
-                ((struct ObjUntyped *)((int32_t)g_audioEntryId))->Audio_StopEntryByKey_40f7f0();
-                g_audioEntryPlaying = 0;
+    if (g_voiceTestHandle != 0xffffffffU) {
+        if (g_voiceTestPlaying == 0) {
+            ((struct ObjUntyped *)((int32_t)g_voiceTestHandle))->Voice_Stop();
+            ((struct ObjUntyped *)((int32_t)g_voiceTestHandle))->Voice_Prime();
+            ((struct ObjUntyped *)((int32_t)g_voiceTestHandle))->Voice_Start();
+            g_voiceTestPlaying = 1;
+            if (g_sfxTestHandle != 0xffffffffU) {
+                ((struct ObjUntyped *)((int32_t)g_sfxTestHandle))->Sfx_Stop();
+                g_sfxTestPlaying = 0;
             }
-            if (g_audioStreamId != 0xffffffffU) {
-                ((struct ObjUntyped *)((int32_t)g_audioStreamId))->Timer_KillEntryTimerById_411530();
-                g_audioStreamPlaying = 0;
+            if (g_musicTestHandle != 0xffffffffU) {
+                ((struct ObjUntyped *)((int32_t)g_musicTestHandle))->Music_Stop();
+                g_musicTestPlaying = 0;
             }
         } else {
-            ((struct ObjUntyped *)((int32_t)g_voiceBufferId))->Timer_KillEvent_469320();
-            g_voicePlaying = 0;
+            ((struct ObjUntyped *)((int32_t)g_voiceTestHandle))->Voice_Stop();
+            g_voiceTestPlaying = 0;
         }
-        Obj6a5050_SetState(self, 0);
+        Control_SetState(self, 0);
         self->needs_redraw = 1;
     }
 

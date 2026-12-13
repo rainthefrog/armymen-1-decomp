@@ -19,7 +19,7 @@ typedef void (ObjUntyped::*am_fn_this_arg)(intptr_t arg);
 #define CDialog_OnCancel     fn_48d6d3_this
 #define CFrameWnd_Destruct   fn_498c2b
 
-struct Display;
+struct DisplayMode;
 #define GameWnd                        CMainFrame
 #define GameWnd_GetWindowHandle        CMainFrame_GetWindowHandle
 #define GameWnd_OnKeyUp                CMainFrame_OnKeyUp
@@ -51,7 +51,7 @@ struct CArchive;
 #define fn_423710_log ((void (*)(const char *fmt, ...))Nop_423710)
 
 #define Bitmap_EncodeRowRuns_Offsets16_original \
-    ((uint32_t (AM_FASTCALL *)(const uint8_t *, struct DibImage *, int32_t, int32_t, \
+    ((uint32_t (AM_FASTCALL *)(const uint8_t *, struct ConvertedBitmap *, int32_t, int32_t, \
                                uint32_t, const uint8_t *))am_fn_0x404880)
 
 #define Bitmap_EncodeRowRuns_Offsets32_original \

@@ -3,9 +3,9 @@
 
 #include <stdint.h>
 
-struct Obj403fd0 {
-    uint16_t x_bound;
-    uint16_t y_bound;
+struct LongOffsetSprite {
+    uint16_t right;
+    uint16_t bottom;
     uint32_t row_offsets[];
 };
 

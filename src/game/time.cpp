@@ -10,7 +10,7 @@
 #include "globals_auto.h"
 
 /* 0x409d70 */
-uint32_t Time_StoreCurrentTime_409d70(void)
+uint32_t Time_InitStoredTime(void)
 {
     return Time_StoreCurrentTime();
 }
@@ -18,6 +18,6 @@ uint32_t Time_StoreCurrentTime_409d70(void)
 /* 0x409d80 */
 uint32_t Time_StoreCurrentTime(void)
 {
-    g_storedTimeSeconds = lib_time((void *)0);
-    return g_storedTimeSeconds;
+    g_sessionStartTime = lib_time((void *)0);
+    return g_sessionStartTime;
 }

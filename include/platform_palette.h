@@ -2,7 +2,7 @@
 #define AM_PLATFORM_PALETTE_H
 #include <string.h>
 
-static inline void platform_palette_zero_unloaded(struct BitmapInfo256 *bmi)
+static inline void platform_palette_zero_unloaded(struct IndexedBitmapHeader *bmi)
 {
     unsigned long n = bmi->header.biClrUsed;
     if (n < 256)

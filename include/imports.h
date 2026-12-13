@@ -5,7 +5,7 @@
 #include "am.h"
 #include "am_smack.h"
 
-struct Smack;
+struct SmackerHandle;
 
 #define imp_GetFocus ((HWND (WINAPI *)(void))GetFocus)
 #define imp_GetTickCount ((DWORD (WINAPI *)(void))GetTickCount)
