@@ -25,11 +25,11 @@ uint32_t AM_FASTCALL Object_HasArmySighting(int32_t army_index, struct Sarge *ob
     int32_t sighting_time = object->sighting_times[army_index];
     if (sighting_time == -1)
         return 0;
-    int32_t object_id = (int32_t)object->field_0x000;
-    if (((object_id >> 26) & 7) - 1 == army_index)
+    int32_t object_id = (int32_t)object->object_id;
+    if (OBJID_ARMY_PLUS1(object_id) - 1 == army_index)
         return 1;
-    switch (((object_id >> 22) & 15) - 1) {
-    case 1: case 2: case 5:
+    switch (OBJID_TYPE(object_id) - 1) {
+    case OBJ_TYPE_UNIT - 1: case OBJ_TYPE_VEHICLE - 1: case OBJ_TYPE_SARGE - 1:
         return (uint32_t)(g_game->simulation_time_ms - (uint32_t)sighting_time) < g_sightingTimeoutMs;
     default:
         return 1;
@@ -46,7 +46,7 @@ uint32_t AM_FASTCALL Object_IsVisibleToArmy(uint32_t army_index, void *target)
     if (visibility_mode == 1 || g_sightingCountdownMs != 0)
         return 1;
 
-    owner_index = ((uint32_t)((int32_t)obj->field_0x000 >> 26) & 7u) - 1u;
+    owner_index = ((uint32_t)((int32_t)obj->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1u;
     if (owner_index == army_index) {
         if (visibility_mode == 0)
             return 1;
@@ -60,16 +60,16 @@ uint32_t AM_FASTCALL Object_IsVisibleToArmy(uint32_t army_index, void *target)
     if (sighting_time == -1)
         return 0;
 
-    uint32_t kind_index = ((uint32_t)((int32_t)obj->field_0x000 >> 22) & 0xfu) - 1u;
-    if (kind_index == 1 || kind_index == 5 || kind_index == 2)
+    uint32_t type_index = ((uint32_t)((int32_t)obj->object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK_U) - 1u;
+    if (type_index == OBJ_TYPE_UNIT - 1 || type_index == OBJ_TYPE_SARGE - 1 || type_index == OBJ_TYPE_VEHICLE - 1)
         return (uint32_t)(g_game->simulation_time_ms - (uint32_t)sighting_time) < g_sightingTimeoutMs;
     return 1;
 }
 
 /* 0x449bd0 */
-uint32_t AM_FASTCALL Object_SetPackedId(void *object, uint32_t army_index, uint32_t object_kind, uint32_t type_index, uint32_t object_index)
+uint32_t AM_FASTCALL Object_SetPackedId(void *object, uint32_t army_index, uint32_t object_type, uint32_t type_index, uint32_t object_index)
 {
-    uint32_t packed_id = ObjectId_Pack(army_index, object_kind, type_index, object_index);
+    uint32_t packed_id = ObjectId_Pack(army_index, object_type, type_index, object_index);
     *(uint32_t *)object = packed_id;
     return packed_id;
 }
@@ -95,15 +95,15 @@ uint32_t AM_FASTCALL Object_SetPositionAndCell(struct ObjectHeader *object, int1
         return 0;
     }
 
-    int32_t object_id = (int32_t)object->field_0x000;
-    int32_t object_kind = (object_id >> 22) & 0xf;
-    int32_t kind_index = object_kind - 1;
-    if (kind_index == 1 || kind_index == 4 || kind_index == 2) {
-        int32_t army_index = ((object_id >> 26) & 7) - 1;
+    int32_t object_id = (int32_t)object->object_id;
+    int32_t object_type = (object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+    int32_t type_index = object_type - 1;
+    if (type_index == OBJ_TYPE_UNIT - 1 || type_index == OBJ_TYPE_TROOPER - 1 || type_index == OBJ_TYPE_VEHICLE - 1) {
+        int32_t army_index = OBJID_ARMY_PLUS1(object_id) - 1;
         return ((struct ObjUntyped *)(army_index))->Army_IsLocallyControlled();
     }
 
-    return (uint32_t)kind_index;
+    return (uint32_t)type_index;
 }
 
 /* 0x449c80 */
@@ -122,8 +122,8 @@ uint32_t ObjectHeader::Object_SavePositionAndCell(void)
         uint32_t is_blocked = ((struct ObjUntyped *)(current_cell))->Map_IsCellBlocked();
         if (is_blocked != 0) {
             uint32_t val = object->cell_index;
-            uint32_t shifted = val >> 0x16;
-            uint32_t masked = (shifted & 0xf) - 1;
+            uint32_t shifted = val >> OBJID_TYPE_SHIFT;
+            uint32_t masked = (shifted & OBJID_TYPE_MASK) - 1;
 
             if (masked == 1 || masked == 4) {
             } else if (masked == 2) {
@@ -132,8 +132,8 @@ uint32_t ObjectHeader::Object_SavePositionAndCell(void)
             }
 
             uint32_t val2 = object->cell_index;
-            uint32_t shifted2 = val2 >> 0x1a;
-            uint32_t masked2 = (shifted2 & 0x7) - 1;
+            uint32_t shifted2 = val2 >> OBJID_ARMY_SHIFT;
+            uint32_t masked2 = (shifted2 & OBJID_ARMY_MASK) - 1;
             ((struct ObjUntyped *)(masked2))->Army_IsLocallyControlled();
         }
     }
@@ -165,17 +165,17 @@ int32_t ObjectHeader::Object_GetSpriteCenter(void)
 {
     struct ObjectHeader * object = this;
     struct Sprite *s = NULL;
-    switch (OBJID_KIND(object->field_0x000)) {
-    case 3:
+    switch (OBJID_TYPE(object->object_id)) {
+    case OBJ_TYPE_VEHICLE:
         s = ((struct ArmyItem *)object)->sprite;
         break;
-    case 5:
+    case OBJ_TYPE_TROOPER:
         s = ((struct Trooper *)object)->action_state->sprite;
         break;
-    case 6:
+    case OBJ_TYPE_SARGE:
         s = ((struct Sarge *)object)->action_state->sprite;
         break;
-    case 7: case 8: case 9: {
+    case OBJ_TYPE_7: case OBJ_TYPE_8: case OBJ_TYPE_9: {
         struct MapObject *r = (struct MapObject *)object;
         return (int32_t)rect_center(r->rect_left, r->rect_top, r->rect_right, r->rect_bottom);
     }
@@ -194,22 +194,22 @@ uint32_t ObjectHeader::Object_GetTerrainHeight(void)
 {
     struct ObjectHeader * object = this;
     uint32_t terrain_height = 0;
-    switch (OBJID_KIND((int32_t)object->field_0x000)) {
-    case 3:
+    switch (OBJID_TYPE((int32_t)object->object_id)) {
+    case OBJ_TYPE_VEHICLE:
         if (((struct ArmyItem *)object)->sprite != NULL) {
             struct Sprite *s = ((struct ArmyItem *)object)->sprite;
             return (g_cellTerrainBytes[(int16_t)(s->y >> 4) * g_mapCellWidth + (int16_t)(s->x >> 4)] & 0xf0) >> 2;
         }
         return (g_cellTerrainBytes[object->cell_index] & 0xf0) >> 2;
-    case 5:
+    case OBJ_TYPE_TROOPER:
         if (((struct Trooper *)object)->action_state != NULL)
             return (g_cellTerrainBytes[object->cell_index] & 0xf0) >> 2;
         break;
-    case 6:
+    case OBJ_TYPE_SARGE:
         if (((struct Sarge *)object)->action_state != NULL)
             return (g_cellTerrainBytes[object->cell_index] & 0xf0) >> 2;
         break;
-    case 7: case 8: case 9: case 10:
+    case OBJ_TYPE_7: case OBJ_TYPE_8: case OBJ_TYPE_9: case OBJ_TYPE_10:
         terrain_height = (g_cellTerrainBytes[object->cell_index] & 0xf0) >> 2;
     }
     return terrain_height;
@@ -220,18 +220,18 @@ uint32_t ObjectHeader::Object_GetRelativeHeight(void)
 {
     struct ObjectHeader * object = this;
     int32_t object_id;
-    int32_t object_kind;
+    int32_t object_type;
     const struct ActionState *sub;
 
     if (object == NULL) {
         return 0U;
     }
-    object_id = object->field_0x000;
-    object_kind = (object_id >> 22) & 0xf;
-    switch (object_kind) {
-    case 3:
-        return (uint32_t)(int32_t)g_4b2c1e_by_type[(object_id >> 16) & 0x3f];
-    case 5:
+    object_id = object->object_id;
+    object_type = (object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+    switch (object_type) {
+    case OBJ_TYPE_VEHICLE:
+        return (uint32_t)(int32_t)g_unitTypeCellAddend[(object_id >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK];
+    case OBJ_TYPE_TROOPER:
         sub = ((const struct Trooper *)object)->action_state;
         if (sub == NULL) {
             return 0U;
@@ -240,7 +240,7 @@ uint32_t ObjectHeader::Object_GetRelativeHeight(void)
             int32_t action_code = ((struct ObjUntyped *)(sub))->ActionState_GetSequenceAction();
             return ((struct ObjUntyped *)(action_code))->Action_GetHeight();
         }
-    case 6:
+    case OBJ_TYPE_SARGE:
         sub = ((const struct Sarge *)object)->action_state;
         if (sub == NULL) {
             return 0U;
@@ -249,11 +249,11 @@ uint32_t ObjectHeader::Object_GetRelativeHeight(void)
             int32_t action_code = ((struct ObjUntyped *)(sub))->ActionState_GetSequenceAction();
             return ((struct ObjUntyped *)(action_code))->Action_GetHeight();
         }
-    case 7:
-    case 8:
-    case 9:
+    case OBJ_TYPE_7:
+    case OBJ_TYPE_8:
+    case OBJ_TYPE_9:
         return (uint32_t)((const struct MapObject *)object)->relative_height;
-    case 10:
+    case OBJ_TYPE_10:
         return (uint32_t)((const struct DamageableObject *)object)->relative_height;
     default:
         return 0U;
@@ -267,12 +267,12 @@ int32_t ObjectHeader::Object_GetHeight(void)
     int32_t object_height = 0;
     if (object == NULL)
         return object_height;
-    switch (OBJID_KIND((int32_t)object->field_0x000)) {
-    case 3: {
+    switch (OBJID_TYPE((int32_t)object->object_id)) {
+    case OBJ_TYPE_VEHICLE: {
         struct Sprite *s = ((struct ArmyItem *)object)->sprite;
         int32_t cell = s == NULL ? object->cell_index
                                  : (int16_t)(s->y >> 4) * g_mapCellWidth + (int16_t)(s->x >> 4);
-        return ((g_cellTerrainBytes[cell] & 0xf0) >> 2) + g_4b2c1e_by_type[((int32_t)object->field_0x000 >> 16) & 0x3f];
+        return ((g_cellTerrainBytes[cell] & 0xf0) >> 2) + g_unitTypeCellAddend[((int32_t)object->object_id >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK];
     }
     case 5:
         if (((struct Trooper *)object)->action_state != NULL) {
@@ -313,7 +313,7 @@ uint32_t ArmyItem::Object_FormatDescription(void)
         return (uint32_t)(uintptr_t)description;
     }
 
-    army_index = (int32_t)((army_item->object_id >> 26) & 7) - 1;
+    army_index = (int32_t)OBJID_ARMY_PLUS1(army_item->object_id) - 1;
     if (army_item->unit_name != NULL)
         lib_sprintf(name_buffer, g_stringFormat, army_item->unit_name);
     else
@@ -321,22 +321,22 @@ uint32_t ArmyItem::Object_FormatDescription(void)
 
     packed_id = army_item->object_id;
     object_index = (int32_t)(packed_id & 0xffff) - 1;
-    switch ((packed_id >> 22) & 0xf) {
-    case 2:
+    switch (OBJID_TYPE(packed_id)) {
+    case OBJ_TYPE_UNIT:
         lib_sprintf(description, g_unitDescriptionFormat, g_gameTimeSeconds, g_gameTimeMillisPart, object_index, army_index, name_buffer);
         break;
-    case 3:
-        switch ((packed_id >> 16) & 0x3f) {
-        case 2:
+    case OBJ_TYPE_VEHICLE:
+        switch (OBJID_SUBTYPE(packed_id)) {
+        case VEHICLE_JEEP:
             lib_sprintf(description, g_jeepDescriptionFormat, g_gameTimeSeconds, g_gameTimeMillisPart, object_index, army_index, name_buffer);
             break;
-        case 3:
+        case VEHICLE_TANK:
             lib_sprintf(description, g_tankDescriptionFormat, g_gameTimeSeconds, g_gameTimeMillisPart, object_index, army_index, name_buffer);
             break;
-        case 4:
+        case VEHICLE_HALFTRACK:
             lib_sprintf(description, g_halftrackDescriptionFormat, g_gameTimeSeconds, g_gameTimeMillisPart, object_index, army_index, name_buffer);
             break;
-        case 5:
+        case VEHICLE_CONVOY:
             lib_sprintf(description, g_convoyDescriptionFormat, g_gameTimeSeconds, g_gameTimeMillisPart, object_index, army_index, name_buffer);
             break;
         default:
@@ -344,7 +344,7 @@ uint32_t ArmyItem::Object_FormatDescription(void)
             break;
         }
         break;
-    case 5: {
+    case OBJ_TYPE_TROOPER: {
         const char *parent_name = army_item->parent_unit->unit_name;
         if (parent_name != NULL)
             lib_sprintf(name_buffer, g_stringFormat, parent_name);
@@ -356,7 +356,7 @@ uint32_t ArmyItem::Object_FormatDescription(void)
                     (int32_t)((packed_id - 1) & 0xf), object_index >> 4, army_index, name_buffer);
         break;
     }
-    case 6:
+    case OBJ_TYPE_SARGE:
         lib_sprintf(description, g_sargeDescriptionFormat, g_gameTimeSeconds, g_gameTimeMillisPart, army_index, name_buffer);
         break;
     default:
@@ -381,34 +381,34 @@ uint32_t Sarge::Object_UpdateCellList(void)
 {
     struct Sarge * object = this;
 
-    uint32_t field_0x2c = (uint32_t)(uintptr_t)object->cell_node;
-    if (field_0x2c == 0) {
-        return field_0x2c;
+    uint32_t cell_node_address = (uint32_t)(uintptr_t)object->cell_node;
+    if (cell_node_address == 0) {
+        return cell_node_address;
     }
 
     uint32_t current_cell = object->cell;
     uint32_t stored_cell = object->previous_cell;
     if (current_cell == stored_cell) {
-        return field_0x2c;
+        return cell_node_address;
     }
 
     uint32_t current_position = object->position;
     uint32_t stored_position = object->update_position;
 
-    uint32_t object_id = object->field_0x000;
-    uint32_t kind_index = ((int32_t)object_id >> 22) & 0xf;
-    kind_index--;
+    uint32_t object_id = object->object_id;
+    uint32_t type_index = ((int32_t)object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+    type_index--;
 
-    return TargetGrid_MoveCellNode(kind_index, (int32_t)(uintptr_t)object, (struct Sarge *)(stored_position), current_position);
+    return TargetGrid_MoveCellNode(type_index, (int32_t)(uintptr_t)object, (struct Sarge *)(stored_position), current_position);
 }
 
 /* 0x44a360 */
 void AM_FASTCALL Object_RecordSighting(struct Sarge *observer, struct SightedObject *target)
 {
     int32_t army_index;
-    army_index = (int32_t)OBJID_ARMY_PLUS1(observer->field_0x000) - 1;
-    if (g_suppressPrimarySargeSighting != 0 && OBJID_ARMY_PLUS1(target->header.field_0x000) == 1
-        && OBJID_KIND(target->header.field_0x000) == 6)
+    army_index = (int32_t)OBJID_ARMY_PLUS1(observer->object_id) - 1;
+    if (g_suppressPrimarySargeSighting != 0 && OBJID_ARMY_PLUS1(target->header.object_id) == 1
+        && OBJID_TYPE(target->header.object_id) == OBJ_TYPE_SARGE)
         return;
     if (target->sighting_times[army_index + 1] == g_game->simulation_time_ms)
         return;
@@ -416,8 +416,8 @@ void AM_FASTCALL Object_RecordSighting(struct Sarge *observer, struct SightedObj
     uint32_t already_seen;
     already_seen = Object_HasArmySighting(army_index, (struct Sarge *)target);
     uint32_t observer_id;
-    observer_id = observer->field_0x000;
-    if (OBJID_KIND(observer_id) == 6) {
+    observer_id = observer->object_id;
+    if (OBJID_TYPE(observer_id) == OBJ_TYPE_SARGE) {
         struct Weapon * entry;
         entry = observer->current_weapon;
         if (OBJID_ARMY_PLUS1(observer_id) == 1 && (g_controlInputBits & 1) != 0 && entry->type == 5) {
@@ -430,9 +430,9 @@ void AM_FASTCALL Object_RecordSighting(struct Sarge *observer, struct SightedObj
         }
         if (Rect_ContainsPointByExtent(observer->view_rect, &target->header.position) == 0)
             return;
-    } else if (((observer_id >> 16) & 0x3f) == 11) {
+    } else if (OBJID_SUBTYPE(observer_id) == 11) {
         if (observer->subtype == 201) {
-            if (OBJID_KIND(target->header.field_0x000) == 5) {
+            if (OBJID_TYPE(target->header.object_id) == OBJ_TYPE_TROOPER) {
                 struct Trooper * unit;
                 unit = (struct Trooper *)target;
                 if (unit->action_state->sprite->flags & 0x40000000u)
@@ -449,9 +449,9 @@ void AM_FASTCALL Object_RecordSighting(struct Sarge *observer, struct SightedObj
 
 seen:
     Object_StoreArmySighting(army_index, (struct Sarge *)((intptr_t)target));
-    if (already_seen == 0 && OBJID_ARMY_PLUS1(observer->field_0x000) != OBJID_ARMY_PLUS1(target->header.field_0x000)
+    if (already_seen == 0 && OBJID_ARMY_PLUS1(observer->object_id) != OBJID_ARMY_PLUS1(target->header.object_id)
         && target->hit_points != 0)
-        Event_Post(5, target->event_id, observer->field_0x000, 0, 0);
+        Event_Post(5, target->event_id, observer->object_id, 0, 0);
 }
 
 /* 0x44a4e0 */
@@ -496,12 +496,12 @@ uint32_t AM_FASTCALL Object_SetPositionAndNotifyCellChange(uint32_t object, uint
 #define CALL_CELL_CB(fn, cell_idx) ((((struct ObjUntyped *)(uintptr_t)(cell_idx))->*(fn))())
 
 /* 0x44a5e0 */
-uint32_t AM_FASTCALL Map_FindCellInSquareRings(uint32_t arg_1, uint32_t center_cell, int32_t ring_count, CellCallback44a5e0 cell_callback)
+uint32_t AM_FASTCALL Map_FindCellInSquareRings(uint32_t search_context, uint32_t center_cell, int32_t ring_count, CellCallback44a5e0 cell_callback)
 {
     uint32_t x, y, flag, res;
     int32_t r, xl, xr, yt, yb, cxl, cxr, cyt, cyb, i;
 
-    g_cellSearchContext = arg_1;
+    g_cellSearchContext = search_context;
     x = center_cell % g_mapCellWidth;
     y = center_cell / g_mapCellWidth;
     g_useWideEdgeMargin = 1;
@@ -573,7 +573,7 @@ uint32_t AM_FASTCALL Map_FindCellInSquareRings(uint32_t arg_1, uint32_t center_c
 #pragma optimize("g", off)
 
 /* 0x44a8c0 */
-uint32_t AM_FASTCALL Map_FindCellInInsetRings(uint32_t arg_1, uint32_t center_cell, int32_t ring_count, CellCallback44aca0 cell_callback)
+uint32_t AM_FASTCALL Map_FindCellInInsetRings(uint32_t search_context, uint32_t center_cell, int32_t ring_count, CellCallback44aca0 cell_callback)
 {
     uint16_t map_width;
     uint32_t center_x;
@@ -586,7 +586,7 @@ uint32_t AM_FASTCALL Map_FindCellInInsetRings(uint32_t arg_1, uint32_t center_ce
 
     map_width = g_mapCellWidth;
     center_x = center_cell % (uint32_t)map_width;
-    g_cellSearchContext = arg_1;
+    g_cellSearchContext = search_context;
     g_ringSearchResetWord = 0U;
     g_ringSearchResetFlag = 0U;
     center_y = center_cell / (uint32_t)map_width;
@@ -683,7 +683,7 @@ uint32_t AM_FASTCALL Map_FindCellInInsetRings(uint32_t arg_1, uint32_t center_ce
 #pragma optimize("", on)
 
 /* 0x44aab0 */
-uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, AM_THISCALL uint32_t (*arg_4)(uint32_t), int32_t arg_5, int32_t arg_6)
+uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t search_context, uint32_t center_cell, int32_t radius, uint32_t (*cell_callback)(uint32_t), int32_t horizontal_side, int32_t vertical_side)
 {
     uint32_t map_width;
     uint32_t map_height;
@@ -699,14 +699,14 @@ uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t
     int32_t bottom_y;
 
     map_width = (uint32_t)g_mapCellWidth;
-    g_cellSearchContext = arg_1;
-    center_x = arg_2 % map_width;
-    center_y = arg_2 / map_width;
+    g_cellSearchContext = search_context;
+    center_x = center_cell % map_width;
+    center_y = center_cell / map_width;
 
-    min_x = (int32_t)(center_x - (uint32_t)arg_3);
-    max_x = (int32_t)(center_x + (uint32_t)arg_3);
-    min_y = (int32_t)(center_y - (uint32_t)arg_3);
-    max_y = (int32_t)(center_y + (uint32_t)arg_3);
+    min_x = (int32_t)(center_x - (uint32_t)radius);
+    max_x = (int32_t)(center_x + (uint32_t)radius);
+    min_y = (int32_t)(center_y - (uint32_t)radius);
+    max_y = (int32_t)(center_y + (uint32_t)radius);
 
     left_x = min_x;
     if (min_x < 14 || min_x >= (int32_t)map_width - 14) {
@@ -727,14 +727,14 @@ uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t
         bottom_y = 0;
     }
 
-    if (arg_6 < 0 && top_y != 0) {
+    if (vertical_side < 0 && top_y != 0) {
         if (min_x <= max_x) {
             int32_t column = min_x;
             do {
                 if (column >= 14) {
                     uint32_t cur_w = (uint32_t)g_mapCellWidth;
                     if (column < (int32_t)cur_w - 14) {
-                        uint32_t callback_result = (((struct ObjUntyped *)((uint32_t)top_y * cur_w + (uint32_t)column))->*am_pmf_at((const void *)(arg_4), (uint32_t (ObjUntyped::**)(void))0))();
+                        uint32_t callback_result = (((struct ObjUntyped *)((uint32_t)top_y * cur_w + (uint32_t)column))->*am_pmf_at((const void *)(cell_callback), (int32_t (ObjUntyped::**)(void))0))();
                         if (callback_result != 0U) {
                             return callback_result;
                         }
@@ -745,14 +745,14 @@ uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t
         }
     }
 
-    if (arg_6 > 0 && bottom_y != 0) {
+    if (vertical_side > 0 && bottom_y != 0) {
         if (min_x <= max_x) {
             int32_t column = min_x;
             do {
                 if (column >= 14) {
                     uint32_t cur_w = (uint32_t)g_mapCellWidth;
                     if (column < (int32_t)cur_w - 14) {
-                        uint32_t callback_result = (((struct ObjUntyped *)((uint32_t)bottom_y * cur_w + (uint32_t)column))->*am_pmf_at((const void *)(arg_4), (uint32_t (ObjUntyped::**)(void))0))();
+                        uint32_t callback_result = (((struct ObjUntyped *)((uint32_t)bottom_y * cur_w + (uint32_t)column))->*am_pmf_at((const void *)(cell_callback), (int32_t (ObjUntyped::**)(void))0))();
                         if (callback_result != 0U) {
                             return callback_result;
                         }
@@ -763,7 +763,7 @@ uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t
         }
     }
 
-    if (arg_5 < 0 && left_x != 0) {
+    if (horizontal_side < 0 && left_x != 0) {
         if (min_y <= max_y) {
             int32_t row = min_y;
             do {
@@ -771,7 +771,7 @@ uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t
                     uint32_t cur_h = (uint32_t)g_mapCellHeight;
                     if (row < (int32_t)cur_h - 14) {
                         uint32_t cur_w = (uint32_t)g_mapCellWidth;
-                        uint32_t callback_result = (((struct ObjUntyped *)(cur_w * (uint32_t)row + (uint32_t)left_x))->*am_pmf_at((const void *)(arg_4), (uint32_t (ObjUntyped::**)(void))0))();
+                        uint32_t callback_result = (((struct ObjUntyped *)(cur_w * (uint32_t)row + (uint32_t)left_x))->*am_pmf_at((const void *)(cell_callback), (int32_t (ObjUntyped::**)(void))0))();
                         if (callback_result != 0U) {
                             return callback_result;
                         }
@@ -782,7 +782,7 @@ uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t
         }
     }
 
-    if (arg_5 > 0 && right_x != 0) {
+    if (horizontal_side > 0 && right_x != 0) {
         if (min_y <= max_y) {
             int32_t row = min_y;
             do {
@@ -790,7 +790,7 @@ uint32_t AM_FASTCALL Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t
                     uint32_t cur_h = (uint32_t)g_mapCellHeight;
                     if (row < (int32_t)cur_h - 14) {
                         uint32_t cur_w = (uint32_t)g_mapCellWidth;
-                        uint32_t callback_result = (((struct ObjUntyped *)(cur_w * (uint32_t)row + (uint32_t)right_x))->*am_pmf_at((const void *)(arg_4), (uint32_t (ObjUntyped::**)(void))0))();
+                        uint32_t callback_result = (((struct ObjUntyped *)(cur_w * (uint32_t)row + (uint32_t)right_x))->*am_pmf_at((const void *)(cell_callback), (int32_t (ObjUntyped::**)(void))0))();
                         if (callback_result != 0U) {
                             return callback_result;
                         }
@@ -962,12 +962,12 @@ uint32_t AM_FASTCALL Object_IsCellWithinDistance(struct ObjectHeader *object, ui
     return (Map_VisitLineSteps(source_cell, target_cell, (void *)(uintptr_t)am_fnaddr_of(&ObjUntyped::Map_IsCellWeightAtLeast)) == 0) ? 1U : 0U;
 }
 
-typedef AM_THISCALL int32_t (*fn_44af90_callback)(uint32_t);
+typedef int32_t (*Map_VisitLineSteps_callback)(uint32_t);
 
 /* 0x44af90 */
 int32_t AM_FASTCALL Map_VisitLineSteps(uint32_t start_cell, uint32_t end_cell, void *cell_callback_ptr)
 {
-    fn_44af90_callback cell_callback = (fn_44af90_callback)cell_callback_ptr;
+    Map_VisitLineSteps_callback cell_callback = (Map_VisitLineSteps_callback)cell_callback_ptr;
 
     uint32_t first_cell = start_cell;
     uint32_t last_cell = end_cell;
@@ -1011,26 +1011,26 @@ int32_t AM_FASTCALL Map_VisitLineSteps(uint32_t start_cell, uint32_t end_cell, v
 /* 0x44b020 */
 int32_t ObjUntyped::Object_GetAssociatedVehicle(void)
 {
-    void * arg_1 = (void *)this;
-    struct ObjectHeader *object = (struct ObjectHeader *)(arg_1);
-    uint32_t object_kind = OBJID_KIND(object->field_0x000);
+    void * object_pointer = (void *)this;
+    struct ObjectHeader *object = (struct ObjectHeader *)(object_pointer);
+    uint32_t object_type = OBJID_TYPE(object->object_id);
 
-    if (object_kind == 6) {
-        return (int32_t)(uintptr_t)((struct Sarge *)arg_1)->vehicle;
+    if (object_type == OBJ_TYPE_SARGE) {
+        return (int32_t)(uintptr_t)((struct Sarge *)object_pointer)->vehicle;
     }
-    if (object_kind == 2) {
-        return (int32_t)((struct ArmyItem *)arg_1)->follow_target;
+    if (object_type == OBJ_TYPE_UNIT) {
+        return (int32_t)((struct ArmyItem *)object_pointer)->follow_target;
     }
 
     int32_t army_index = 0;
     do {
         struct Sarge *army_object = ((struct ObjUntyped *)(army_index))->Army_GetSarge();
-        if (army_object && (army_object->first_slot_item == arg_1 ||
-                            army_object->position_link == arg_1)) {
+        if (army_object && (army_object->first_slot_item == object_pointer ||
+                            army_object->position_link == object_pointer)) {
             return (int32_t)(uintptr_t)army_object;
         }
         army_index = ((struct ObjUntyped *)(army_index))->Army_FindNextActive();
-    } while (army_index < 4);
+    } while (army_index < ARMY_COUNT);
 
     return 0;
 }
@@ -1051,7 +1051,7 @@ int32_t ObjectHeader::Object_GetPosition(void)
 {
     struct ObjectHeader * object = this;
     int32_t packed_position;
-    switch ((int32_t)OBJID_KIND(object->field_0x000) - 1) {
+    switch ((int32_t)OBJID_TYPE(object->object_id) - 1) {
     case 1:
         memcpy(&packed_position, ((struct ArmyItem *)object)->stored_position, sizeof packed_position);
         return packed_position;

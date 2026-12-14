@@ -25,30 +25,30 @@ uint32_t ObjUntyped::Army_InitSarge(void)
     memset(obj, 0, 0xc2 * sizeof(uint32_t));
     Object_SetPackedId(obj, (uint32_t)army_index, 5, 0, 0);
 
-    army_type = ((struct ObjUntyped *)((uint32_t)army_index))->Obj4b4188_GetArray218Entry_418bb0();
+    army_type = ((struct ObjUntyped *)((uint32_t)army_index))->Army_GetSlotMapping();
     if ((army_type & 0xffff) == 0) {
-        Object_SetName((int32_t)(uintptr_t)obj, (char *)s_4bdf10);
+        Object_SetName((int32_t)(uintptr_t)obj, (char *)g_greenSargeName);
         obj->idle_action = 0xc;
         return 0;
     }
 
-    army_type = ((struct ObjUntyped *)((uint32_t)army_index))->Obj4b4188_GetArray218Entry_418bb0();
+    army_type = ((struct ObjUntyped *)((uint32_t)army_index))->Army_GetSlotMapping();
     if ((army_type & 0xffff) == 1) {
-        Object_SetName((int32_t)(uintptr_t)obj, (char *)s_4bdf04);
+        Object_SetName((int32_t)(uintptr_t)obj, (char *)g_tanSargeName);
         obj->idle_action = 0xc;
         return 0;
     }
 
-    army_type = ((struct ObjUntyped *)((uint32_t)army_index))->Obj4b4188_GetArray218Entry_418bb0();
+    army_type = ((struct ObjUntyped *)((uint32_t)army_index))->Army_GetSlotMapping();
     if ((army_type & 0xffff) == 2) {
-        Object_SetName((int32_t)(uintptr_t)obj, (char *)s_4bdef8);
+        Object_SetName((int32_t)(uintptr_t)obj, (char *)g_blueSargeName);
         obj->idle_action = 0xc;
         return 0;
     }
 
-    army_type = ((struct ObjUntyped *)((uint32_t)army_index))->Obj4b4188_GetArray218Entry_418bb0();
+    army_type = ((struct ObjUntyped *)((uint32_t)army_index))->Army_GetSlotMapping();
     if ((army_type & 0xffff) == 3) {
-        Object_SetName((int32_t)(uintptr_t)obj, (char *)s_4bdeec);
+        Object_SetName((int32_t)(uintptr_t)obj, (char *)g_graySargeName);
     }
     obj->idle_action = 0xc;
     return 0;
@@ -121,7 +121,7 @@ uint32_t AM_FASTCALL Map_IsPointBlockedForUnit(struct Sarge *unit, struct Sarge 
     int16_t *point_coords = (int16_t *)&packed_point;
     int32_t cell_index;
     int32_t cell_weight;
-    int32_t object_kind;
+    int32_t object_type;
     uint8_t cell_flags;
 
     if (Rect_ContainsPoint(&g_movementBounds, &packed_point) == 0) {
@@ -142,15 +142,15 @@ uint32_t AM_FASTCALL Map_IsPointBlockedForUnit(struct Sarge *unit, struct Sarge 
     }
 
     while (ignored_object != NULL) {
-        object_kind = (int32_t)(((uint32_t)ignored_object->field_0x000 >> 0x16) & 0xf);
-        switch (object_kind) {
-        case 3:
-        case 10:
+        object_type = (int32_t)OBJID_TYPE((uint32_t)ignored_object->object_id);
+        switch (object_type) {
+        case OBJ_TYPE_VEHICLE:
+        case OBJ_TYPE_10:
             cell_weight += 0x10;
             break;
-        case 7:
-        case 8:
-        case 9:
+        case OBJ_TYPE_7:
+        case OBJ_TYPE_8:
+        case OBJ_TYPE_9:
             cell_weight += ignored_object->hit_weight;
             break;
         default:
@@ -242,7 +242,7 @@ uint32_t AM_FASTCALL Sarge_UpdateMovement(struct Sarge *sarge, uint32_t unused_e
     }
 
     if (busy) {
-        if (((struct ObjUntyped *)((((int32_t)sarge->field_0x000 >> 26) & 7) - 1))->Army_IsLocallyControlled() == 0)
+        if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1((int32_t)sarge->object_id) - 1))->Army_IsLocallyControlled() == 0)
             return r;
         return ((struct Sarge *)(sarge))->Object_ReleaseKilledUnit();
     }
@@ -251,7 +251,7 @@ uint32_t AM_FASTCALL Sarge_UpdateMovement(struct Sarge *sarge, uint32_t unused_e
     if (state == 22) {
         if (sarge->vehicle != NULL) {
             Object_SetPositionAndNotifyCellChange((uint32_t)(uintptr_t)sarge, (uint32_t)(uintptr_t)&sarge->vehicle->packed_point);
-            ((struct ActionState *)(sarge->action_state))->ActionState_SetSpritePosition(sarge->position);
+            ((struct ActionState *)(sarge->action_state))->SetSpritePosition(sarge->position);
             Sarge_UpdateVehicleAudio();
         } else {
             Object_SetPositionAndNotifyCellChange((uint32_t)(uintptr_t)sarge, (uint32_t)(uintptr_t)&sarge->position);
@@ -284,7 +284,7 @@ uint32_t AM_FASTCALL Sarge_UpdateMovement(struct Sarge *sarge, uint32_t unused_e
         int done;
         done = 0;
         move = 1;
-        if (((struct ObjUntyped *)((((int32_t)sarge->field_0x000 >> 26) & 7) - 1))->Army_IsLocallyControlled() != 0 &&
+        if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1((int32_t)sarge->object_id) - 1))->Army_IsLocallyControlled() != 0 &&
             sarge->heading != sarge->move_heading) {
             p = ActionState_ProjectPosition(sarge->action, sarge->idle_action, sarge->heading, 1, obj);
             if (Map_IsPointBlockedForUnit((struct Sarge *)((int32_t)(intptr_t)sarge), (struct Sarge *)((void *)-1), p) == 0) {
@@ -367,14 +367,14 @@ uint32_t AM_FASTCALL Sarge_UpdateMovement(struct Sarge *sarge, uint32_t unused_e
 tail:
     sarge->previous_movement_flags = sarge->placement_word;
     sarge->prior_action = sarge->last_action;
-    local = ((struct ActionState *)(obj))->ActionState_GetSpritePosition();
+    local = ((struct ActionState *)(obj))->GetSpritePosition();
     Object_SetPositionAndNotifyCellChange((uint32_t)(uintptr_t)sarge, (uint32_t)(uintptr_t)&local);
     sarge->last_action = sarge->action;
     sarge->placement_word = sarge->move_heading;
     sarge->direction = (uint16_t)obj->last_direction;
     if (sarge->position_link != NULL) {
-        const int32_t *kind = (const int32_t *)sarge->weapon_slots[2];
-        if (*kind >= 15 && *kind <= 19)
+        const int32_t *type = (const int32_t *)sarge->weapon_slots[2];
+        if (*type >= 15 && *type <= 19)
             Object_SetPositionAndNotifyCellChange((uint32_t)(uintptr_t)sarge->position_link, (uint32_t)(uintptr_t)&sarge->position);
     }
     if (((struct ObjUntyped *)(sarge->cell))->Map_IsCellBlocked() == 0)
@@ -383,11 +383,11 @@ tail:
         sarge->visibility_flags |= 4;
     else
         sarge->visibility_flags &= 0xfb;
-    if (((struct ObjUntyped *)((((int32_t)sarge->field_0x000 >> 26) & 7) - 1))->Army_IsLocallyControlled() != 0)
+    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1((int32_t)sarge->object_id) - 1))->Army_IsLocallyControlled() != 0)
         Net_QueueArmyObjectUpdate(sarge, 0);
     if (sarge->heading_changed != 0)
         sarge->aim_angle = (int16_t)sarge->direction;
-    ((struct Weapon *)(sarge->current_weapon))->Weapon_AdvanceReload();
+    ((struct Weapon *)(sarge->current_weapon))->AdvanceReload();
     if (sarge->alternate_action_mode != 0)
         ((struct Sarge *)((int32_t)(intptr_t)sarge))->Unit_SetPaddedViewRect();
     return r;
@@ -450,7 +450,7 @@ int32_t AM_FASTCALL Sarge_TurnFromInput(struct Sarge *sarge, int32_t turn_mode)
 }
 
 /* 0x447290 */
-uint32_t Sarge::Sarge_SelectActionFromInput(void)
+uint32_t Sarge::SelectActionFromInput(void)
 {
     struct Sarge * sarge = this;
 
@@ -460,7 +460,7 @@ uint32_t Sarge::Sarge_SelectActionFromInput(void)
     if (action_code == 0xc) {
         if ((input_bits & 0x200U) != 0) {
             if ((input_bits & 0x4U) != 0) {
-                ArmySub124_UpdateFields6c70ByTable4b83b0Entry8_4473a0();
+                Sarge_SwapIdleActionBySequenceAction();
             }
             return 0;
         }
@@ -519,7 +519,7 @@ uint32_t Sarge::Sarge_SelectActionFromInput(void)
 }
 
 /* 0x4473a0 */
-uint32_t ArmySub124_UpdateFields6c70ByTable4b83b0Entry8_4473a0(void)
+uint32_t Sarge_SwapIdleActionBySequenceAction(void)
 {
     uint32_t eax = g_armies[0].active;
     struct Sarge *obj = NULL;
@@ -588,7 +588,7 @@ uint32_t ArmySub124_Init6c70IfField2d0Zero(void)
 }
 
 /* 0x447480 */
-uint32_t Sarge::Sarge_SelectAlternateAction(void)
+uint32_t Sarge::SelectAlternateAction(void)
 {
     struct Sarge * sarge = this;
     struct ActionState *obj_268 = sarge->action_state;
@@ -633,7 +633,7 @@ uint32_t Sarge_ApplyInput(void)
             g_sargeInputObject = &Army_Get(0)->sarge;
         }
     }
-    if (g_game->substate != 1) {
+    if (g_game->substate != PLAY_SUB_STATE) {
         g_mouseDeltaX = 0;
         g_mouseDeltaY = 0;
         g_mouseFireDown = 0;
@@ -672,11 +672,11 @@ uint32_t Sarge_ApplyInput(void)
     switch ((uint32_t)sel <= 0x13u ? sel : -1) {
     case 0: case 1: case 2: case 3:
         Range_ResetSweep();
-        r = ((struct Sarge *)(g_sargeInputObject))->Sarge_SelectActionFromInput();
+        r = ((struct Sarge *)(g_sargeInputObject))->SelectActionFromInput();
         if (r != 0) {
             return r;
         }
-        ((struct Sarge *)(g_sargeInputObject))->Sarge_SelectAlternateAction();
+        ((struct Sarge *)(g_sargeInputObject))->SelectAlternateAction();
         if (g_controlInputBits & 1) {
             obj = g_sargeInputObject;
             switch (type_of(obj)->type) {
@@ -699,11 +699,11 @@ uint32_t Sarge_ApplyInput(void)
         }
         break;
     case 11: case 12: case 13: case 14: case 19:
-        r = ((struct Sarge *)(obj))->Sarge_SelectActionFromInput();
+        r = ((struct Sarge *)(obj))->SelectActionFromInput();
         if (r != 0) {
             return r;
         }
-        ((struct Sarge *)(g_sargeInputObject))->Sarge_SelectAlternateAction();
+        ((struct Sarge *)(g_sargeInputObject))->SelectAlternateAction();
         if (g_controlInputBits & 1) {
             obj = g_sargeInputObject;
             if (type_of(obj)->requires_aim != 0) {
@@ -718,7 +718,7 @@ uint32_t Sarge_ApplyInput(void)
                 } else if (type_of(obj)->type == 5) {
                     ((struct ObjUntyped *)(1))->Range_BeginSweep();
                 }
-            } else if (((struct Weapon *)((int32_t)(uintptr_t)obj->current_weapon))->Weapon_IsReloaded() != 0) {
+            } else if (((struct Weapon *)((int32_t)(uintptr_t)obj->current_weapon))->IsReloaded() != 0) {
                 ((struct Sarge *)(g_sargeInputObject))->Object_UseWeapon();
                 ((struct Sprite *)((struct Sprite *)g_sargeInputObject->current_weapon))->Weapon_ResetReload();
                 obj = g_sargeInputObject;
@@ -729,11 +729,11 @@ uint32_t Sarge_ApplyInput(void)
         }
         break;
     case 4:
-        r = ((struct Sarge *)(obj))->Sarge_SelectActionFromInput();
+        r = ((struct Sarge *)(obj))->SelectActionFromInput();
         if (r != 0) {
             return r;
         }
-        ((struct Sarge *)(g_sargeInputObject))->Sarge_SelectAlternateAction();
+        ((struct Sarge *)(g_sargeInputObject))->SelectAlternateAction();
         if (g_controlInputBits & 1) {
             g_fireLatch = 1;
             obj = g_sargeInputObject;
@@ -762,13 +762,13 @@ uint32_t Sarge_ApplyInput(void)
         } else {
             Range_StopSweep();
             g_sargeInputObject->action = g_sargeInputObject->pending_action;
-            ((struct Sarge *)(g_sargeInputObject))->Sarge_SelectActionFromInput();
-            ((struct Sarge *)(g_sargeInputObject))->Sarge_SelectAlternateAction();
+            ((struct Sarge *)(g_sargeInputObject))->SelectActionFromInput();
+            ((struct Sarge *)(g_sargeInputObject))->SelectAlternateAction();
         }
         break;
     case 8: case 9: case 10:
         obj->action = obj->idle_action;
-        ((struct Sarge *)(g_sargeInputObject))->Sarge_SelectAlternateAction();
+        ((struct Sarge *)(g_sargeInputObject))->SelectAlternateAction();
         break;
     default:
         break;
@@ -854,7 +854,7 @@ uint32_t Sarge_UpdateFrame(void)
     }
     obj = (struct Sarge *)(uintptr_t)g_sargeFrameObject;
     if (obj->vehicle != NULL) {
-        return ((struct Vehicle *)(obj->vehicle))->Vehicle_ApplyDrivingInput();
+        return ((struct Vehicle *)(obj->vehicle))->ApplyDrivingInput();
     }
     return Sarge_ApplyInput();
 }
@@ -928,8 +928,8 @@ uint32_t AM_FASTCALL Object_ComputeFirePoint(struct Sarge *obj, struct tagPOINTS
 /* 0x447bb0 */
 uint32_t ObjUntyped::Object_ClearFireLatch(void)
 {
-    const uint32_t * arg_1 = (const uint32_t *)this;
-    int32_t idx = (int32_t)((*arg_1 >> 26) & 7u) - 1;
+    const uint32_t * object_id_ptr = (const uint32_t *)this;
+    int32_t idx = (int32_t)((*object_id_ptr >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
     uint32_t ret = ((struct ObjUntyped *)(idx))->Army_IsLocallyControlled();
     if (ret != 0) {
         g_fireLatch = 0;
@@ -938,7 +938,7 @@ uint32_t ObjUntyped::Object_ClearFireLatch(void)
 }
 
 /* 0x447bd0 */
-int32_t AM_FASTCALL Point_ComputeDirection(struct tagPOINTS *arg_1, struct tagPOINTS *arg_2, int32_t arg_3)
+int32_t AM_FASTCALL Point_ComputeDirection(struct tagPOINTS *first_point, struct tagPOINTS *second_point, int32_t distance)
 {
     int32_t diff_y;
     double scaled;
@@ -947,11 +947,11 @@ int32_t AM_FASTCALL Point_ComputeDirection(struct tagPOINTS *arg_1, struct tagPO
     int32_t value;
     int32_t diff_x;
 
-    POINTS *first = arg_1;
-    POINTS *second = arg_2;
+    POINTS *first = first_point;
+    POINTS *second = second_point;
 
     diff_y = (int32_t)second->y - (int32_t)first->y;
-    scaled = ((double)diff_y / (double)arg_3) * g_directionLookupScale;
+    scaled = ((double)diff_y / (double)distance) * g_directionLookupScale;
     converted = (int64_t)scaled;
 
     table_addr = (uint32_t)(uintptr_t)g_shotDirectionTable - ((uint32_t)converted << 2);
@@ -965,56 +965,56 @@ int32_t AM_FASTCALL Point_ComputeDirection(struct tagPOINTS *arg_1, struct tagPO
 /* 0x447c30 */
 void Sarge::Object_UseWeapon(void)
 {
-    struct Sarge * arg_1 = this;
-    uint32_t local_pos;
+    struct Sarge * sarge = this;
+    uint32_t fire_point;
     struct Weapon *weapon;
 
-    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(arg_1->field_0x000) - 1))->Army_IsLocallyControlled() != 0U) {
+    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(sarge->object_id) - 1))->Army_IsLocallyControlled() != 0U) {
         g_fireLatch = 0U;
     }
-    ((struct ObjUntyped *)((uint32_t)(uintptr_t)arg_1))->Object_StoreAllArmySightings();
-    Object_ComputeFirePoint(arg_1, (struct tagPOINTS *)&local_pos);
+    ((struct ObjUntyped *)((uint32_t)(uintptr_t)sarge))->Object_StoreAllArmySightings();
+    Object_ComputeFirePoint(sarge, (struct tagPOINTS *)&fire_point);
 
-    weapon = arg_1->current_weapon;
+    weapon = sarge->current_weapon;
     if (weapon->type == 0x17) {
         int16_t max_hp;
-        if ((int16_t)arg_1->hit_points >= (int16_t)arg_1->max_hit_points) {
+        if ((int16_t)sarge->hit_points >= (int16_t)sarge->max_hit_points) {
             return;
         }
-        if (OBJID_ARMY_PLUS1(arg_1->field_0x000) == 1) {
+        if (OBJID_ARMY_PLUS1(sarge->object_id) == 1) {
             Audio_StartSoundAtPercent(0x1394, 100);
         }
-        weapon = arg_1->current_weapon;
-        max_hp = (int16_t)arg_1->max_hit_points;
-        arg_1->hit_points = (uint16_t)((int16_t)arg_1->hit_points +
+        weapon = sarge->current_weapon;
+        max_hp = (int16_t)sarge->max_hit_points;
+        sarge->hit_points = (uint16_t)((int16_t)sarge->hit_points +
             (int16_t)(((int32_t)weapon->effect_percent * (int32_t)max_hp) / 100));
-        if ((int16_t)arg_1->hit_points > max_hp) {
-            arg_1->hit_points = (uint16_t)max_hp;
+        if ((int16_t)sarge->hit_points > max_hp) {
+            sarge->hit_points = (uint16_t)max_hp;
         }
     } else {
-        uint32_t id = (uint32_t)arg_1->field_0x000;
+        uint32_t id = (uint32_t)sarge->object_id;
         if (weapon->type == 3) {
-            uint32_t b2e8 = (uint32_t)arg_1->fire_height;
-            int32_t ac = (int32_t)arg_1->action_state->sprite->speed;
-            int32_t c6 = (int32_t)arg_1->aim_angle;
+            uint32_t b2e8 = (uint32_t)sarge->fire_height;
+            int32_t ac = (int32_t)sarge->action_state->sprite->speed;
+            int32_t c6 = (int32_t)sarge->aim_angle;
             Weapon_DispatchFire(
                 (uint32_t)(OBJID_ARMY_PLUS1(id) - 1),
                 weapon,
-                (const struct tagPOINTS *)&local_pos,
+                (const struct tagPOINTS *)&fire_point,
                 0,
                 (uint32_t)c6,
                 (uint32_t)ac,
                 b2e8,
                 id);
         } else {
-            int32_t w28 = (int32_t)(int16_t)arg_1->aim_range;
-            uint32_t b2e8 = (uint32_t)arg_1->fire_height;
-            uint32_t b25 = (uint32_t)arg_1->fire_angle;
-            int32_t elev = ((struct ObjectHeader *)((struct ObjectHeader *)arg_1))->Object_GetHeight() + 1;
+            int32_t w28 = (int32_t)(int16_t)sarge->aim_range;
+            uint32_t b2e8 = (uint32_t)sarge->fire_height;
+            uint32_t b25 = (uint32_t)sarge->fire_angle;
+            int32_t elev = ((struct ObjectHeader *)((struct ObjectHeader *)sarge))->Object_GetHeight() + 1;
             Weapon_DispatchFire(
-                (uint32_t)(OBJID_ARMY_PLUS1(arg_1->field_0x000) - 1),
-                arg_1->current_weapon,
-                (const struct tagPOINTS *)&local_pos,
+                (uint32_t)(OBJID_ARMY_PLUS1(sarge->object_id) - 1),
+                sarge->current_weapon,
+                (const struct tagPOINTS *)&fire_point,
                 elev,
                 b25,
                 (uint32_t)w28,
@@ -1023,15 +1023,15 @@ void Sarge::Object_UseWeapon(void)
         }
     }
 
-    arg_1->weapon_type = 0U;
-    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(arg_1->field_0x000) - 1))->Army_IsLocallyControlled() != 0U) {
-        weapon = arg_1->current_weapon;
+    sarge->weapon_type = 0U;
+    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(sarge->object_id) - 1))->Army_IsLocallyControlled() != 0U) {
+        weapon = sarge->current_weapon;
         if (weapon->use_count > 0) {
             weapon->use_count = (int16_t)(weapon->use_count - 1);
-            weapon = arg_1->current_weapon;
+            weapon = sarge->current_weapon;
             if (weapon->use_count <= 0) {
-                int32_t next_w = ((struct ObjUntyped *)(OBJID_ARMY_PLUS1(arg_1->field_0x000) - 1))->Army_GetSargeWeaponIndex();
-                Sarge_SendSlotItemMessage(arg_1, next_w, arg_1->position);
+                int32_t next_w = ((struct ObjUntyped *)(OBJID_ARMY_PLUS1(sarge->object_id) - 1))->Army_GetSargeWeaponIndex();
+                Sarge_SendSlotItemMessage(sarge, next_w, sarge->position);
             }
         }
     }
@@ -1109,12 +1109,12 @@ int32_t AM_FASTCALL Object_TraceFireHeight(uint32_t unit_address, uint32_t unuse
 
         for (struct GridObject *hit = Grid_CollectCellPointHits(&center, &g_spriteGrids[1], NULL);
              hit != NULL; hit = hit->next_hit) {
-            uint32_t id = hit->first_hit.field_0x000;
-            uint32_t kind = OBJID_KIND(id);
-            if (kind != 3 && (kind < 5 || kind > 7))
+            uint32_t id = hit->first_hit.object_id;
+            uint32_t type = OBJID_TYPE(id);
+            if (type != OBJ_TYPE_VEHICLE && (type < OBJ_TYPE_TROOPER || type > OBJ_TYPE_7))
                 continue;
 
-            int32_t army = (int32_t)((id >> 26) & 7) - 1;
+            int32_t army = (int32_t)OBJID_ARMY_PLUS1(id) - 1;
             if (army != 0 && Army_GetAffiliation(0, army) == 0) {
                 int32_t height = (int32_t)(((struct ObjectHeader *)(&hit->first_hit))->Object_GetTerrainHeight() + 1u);
                 int32_t limit = (int32_t)((uint32_t)((struct ObjectHeader *)((struct ObjectHeader *)unit))->Object_GetHeight() + 4u);
@@ -1130,7 +1130,7 @@ int32_t AM_FASTCALL Object_TraceFireHeight(uint32_t unit_address, uint32_t unuse
 /* 0x447fc0 */
 uint32_t AM_FASTCALL DamageableObject_ApplyDamage(struct DamageableObject *obj, int32_t amount, uint32_t cause, const int16_t *from, uint32_t source_id)
 {
-    int32_t kind;
+    int32_t type;
     int32_t old_hp;
     int32_t state;
     int32_t dir;
@@ -1157,13 +1157,13 @@ uint32_t AM_FASTCALL DamageableObject_ApplyDamage(struct DamageableObject *obj, 
         break;
     }
 
-    if (((struct ObjUntyped *)(((int32_t)obj->object_id >> 26 & 7) - 1))->Army_IsLocallyControlled() == 0)
+    if (((struct ObjUntyped *)(((int32_t)obj->object_id >> OBJID_ARMY_SHIFT & OBJID_ARMY_MASK) - 1))->Army_IsLocallyControlled() == 0)
         return Net_QueueArmyObjectDamage(obj, (uint32_t)amount, cause, (const struct PositionPair *)((void *)from), source_id);
 
-    kind = (int32_t)obj->object_id >> 26 & 7;
-    if (((const uint8_t *)a_697527)[kind] != 0)
-        return (uint32_t)kind;
-    if (kind == 1 && g_invulnerability != 0)
+    type = (int32_t)obj->object_id >> OBJID_ARMY_SHIFT & OBJID_ARMY_MASK;
+    if (((const uint8_t *)g_armySlotFlagsByArmyPlusOne)[type] != 0)
+        return (uint32_t)type;
+    if (type == 1 && g_invulnerability != 0)
         return g_invulnerability;
 
     if (obj->action_state != NULL) {
@@ -1192,7 +1192,7 @@ uint32_t AM_FASTCALL DamageableObject_ApplyDamage(struct DamageableObject *obj, 
 
     if (obj->hit_points != 0) {
         int32_t new_pct, old_pct;
-        if ((((int32_t)obj->object_id >> 26) & 7) != 1)
+        if (OBJID_ARMY_PLUS1((int32_t)obj->object_id) != 1)
             return (r & 0xffff0000u) | (uint16_t)obj->hit_points;
         new_pct = obj->hit_points * 100 / obj->max_hit_points;
         old_pct = old_hp * 100 / obj->max_hit_points;
@@ -1254,36 +1254,36 @@ uint32_t AM_FASTCALL DamageableObject_ApplyDamage(struct DamageableObject *obj, 
         dir = obj->direction;
     obj->death_action = state;
     obj->death_direction = dir;
-    Object_RecordKill((struct Sarge *)(obj), ((int32_t)source_id >> 26 & 7) - 1);
-    kind = (((int32_t)obj->object_id >> 26) & 7) - 1;
-    if (kind == 0)
+    Object_RecordKill((struct Sarge *)(obj), ((int32_t)source_id >> OBJID_ARMY_SHIFT & OBJID_ARMY_MASK) - 1);
+    type = OBJID_ARMY_PLUS1((int32_t)obj->object_id) - 1;
+    if (type == 0)
         return Audio_SetChannelVolumePercent(obj->low_health_sfx, 0, 0);
-    return (uint32_t)kind;
+    return (uint32_t)type;
 }
 
-#define OBJ_KIND(o) (((int32_t)(o)->field_0x000 >> 26) & 7)
+#define OBJ_ARMY_OF(id) (((int32_t)(id) >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK)
 
 /* 0x448440 */
 uint32_t AM_FASTCALL Object_RecordKill(struct Sarge *obj, int32_t arg)
 {
     uint32_t result;
-    int32_t kind;
+    int32_t type;
 
-    kind = OBJ_KIND(obj);
+    type = OBJ_ARMY_OF((obj)->object_id);
     obj->hit_points = 0;
     obj->map_object_index = 0;
-    if (((struct ObjUntyped *)(kind - 1))->Army_IsLocallyControlled() != 0) {
+    if (((struct ObjUntyped *)(type - 1))->Army_IsLocallyControlled() != 0) {
         Net_QueueArmyObjectKill((struct Sarge *)((uint32_t)(uintptr_t)obj), (uint32_t)arg);
-        if (OBJ_KIND(obj) == 1)
+        if (OBJ_ARMY_OF((obj)->object_id) == 1)
             g_sargeControlMode = 0;
     }
     if (arg >= 0) {
-        g_armies[arg].kills_by_victim[OBJ_KIND(obj) - 1]++;
-        g_armies[OBJ_KIND(obj) - 1].kills_by_attacker[arg]++;
+        g_armies[arg].kills_by_victim[OBJ_ARMY_OF((obj)->object_id) - 1]++;
+        g_armies[OBJ_ARMY_OF((obj)->object_id) - 1].kills_by_attacker[arg]++;
         obj->killer_army = arg;
     } else {
-        g_armies[OBJ_KIND(obj) - 1].kills_by_attacker[OBJ_KIND(obj) - 1]++;
-        obj->killer_army = OBJ_KIND(obj) - 1;
+        g_armies[OBJ_ARMY_OF((obj)->object_id) - 1].kills_by_attacker[OBJ_ARMY_OF((obj)->object_id) - 1]++;
+        obj->killer_army = OBJ_ARMY_OF((obj)->object_id) - 1;
     }
     obj->vehicle = NULL;
     if (obj->action == 0x10 && ((struct ObjUntyped *)(obj->action_state))->ActionState_GetSequenceAction() == 0xc)
@@ -1291,10 +1291,10 @@ uint32_t AM_FASTCALL Object_RecordKill(struct Sarge *obj, int32_t arg)
     Sarge_SendSlotItemMessage(obj, 2, obj->position);
     result = Sarge_SendSlotItemMessage(obj, 1, obj->position);
     if (obj->cell_node != NULL) {
-        Nop_41d340();
+        Armies_NopBracket();
         ((struct ObjUntyped *)(obj->cell_node))->NodeList_UnlinkOwner();
         obj->cell_node = NULL;
-        result = Nop_41d340();
+        result = Armies_NopBracket();
     }
     return result;
 }
@@ -1302,74 +1302,74 @@ uint32_t AM_FASTCALL Object_RecordKill(struct Sarge *obj, int32_t arg)
 /* 0x448590 */
 uint32_t Sarge::Object_ReleaseKilledUnit(void)
 {
-    struct Sarge * arg_1 = this;
+    struct Sarge * sarge = this;
 
     int32_t type_idx;
     uint32_t result;
-    int32_t field_0x068;
-    struct ActionState *field_0x268;
+    int32_t action;
+    struct ActionState *action_state;
 
-    type_idx = (int32_t)((uint32_t)arg_1->field_0x000 >> 0x1a);
-    type_idx &= 0x7;
+    type_idx = (int32_t)((uint32_t)sarge->object_id >> OBJID_ARMY_SHIFT);
+    type_idx &= OBJID_ARMY_MASK;
     type_idx--;
 
     result = ((struct ObjUntyped *)(type_idx))->Army_IsLocallyControlled();
     if (result != 0) {
-        ((struct ObjUntyped *)(arg_1))->Net_QueueArmyObjectRelease();
+        ((struct ObjUntyped *)(sarge))->Net_QueueArmyObjectRelease();
     }
 
-    field_0x068 = arg_1->action;
-    field_0x268 = arg_1->action_state;
+    action = sarge->action;
+    action_state = sarge->action_state;
 
-    arg_1->vehicle = 0;
+    sarge->vehicle = 0;
 
-    if ((int32_t)field_0x068 < 15 || (int32_t)field_0x068 > 17 ||
-        ActionState_HasCompletedSequence(field_0x068, field_0x268) == 0) {
-        ((struct ObjUntyped *)((uint32_t)field_0x268))->Effect_SpawnDebrisBurst();
+    if ((int32_t)action < 15 || (int32_t)action > 17 ||
+        ActionState_HasCompletedSequence(action, action_state) == 0) {
+        ((struct ObjUntyped *)((uint32_t)action_state))->Effect_SpawnDebrisBurst();
     } else {
-        ((struct ObjUntyped *)((int32_t)field_0x268->sprite))->RemainsPool_CopySprite();
+        ((struct ObjUntyped *)((int32_t)action_state->sprite))->RemainsPool_CopySprite();
     }
 
-    arg_1->stored_position = arg_1->position;
-    Object_SetPositionAndNotifyScripts((uint32_t)arg_1, (uint32_t)&g_emptyPosition);
+    sarge->stored_position = sarge->position;
+    Object_SetPositionAndNotifyScripts((uint32_t)sarge, (uint32_t)&g_emptyPosition);
 
-    ((struct Sarge *)(arg_1))->Sarge_FreeActionState();
+    ((struct Sarge *)(sarge))->FreeActionState();
 
-    type_idx = (int32_t)((uint32_t)arg_1->field_0x000 >> 0x1a);
-    type_idx &= 0x7;
-    arg_1->last_clear_position = g_emptyPosition;
+    type_idx = (int32_t)((uint32_t)sarge->object_id >> OBJID_ARMY_SHIFT);
+    type_idx &= OBJID_ARMY_MASK;
+    sarge->last_clear_position = g_emptyPosition;
 
     type_idx--;
     if (type_idx == 0) {
         g_sargeControlMode = 0;
     }
 
-    ((struct SightedObject *)((struct SightedObject *)arg_1))->Event_DispatchObjectRemoval();
+    ((struct SightedObject *)((struct SightedObject *)sarge))->Event_DispatchObjectRemoval();
 
-    if (arg_1->event_id != 0) {
-        uint32_t loc_10 = arg_1->field_0x000;
+    if (sarge->event_id != 0) {
+        uint32_t released_object_id = sarge->object_id;
         int32_t var4;
         var4 = Event_PackItemAndArmy(
-            (int32_t)arg_1->event_id, (int32_t)arg_1->killer_army);
-        return Event_Post(17, (uint32_t)var4, loc_10, 0, 0);
+            (int32_t)sarge->event_id, (int32_t)sarge->killer_army);
+        return Event_Post(17, (uint32_t)var4, released_object_id, 0, 0);
     }
 
     return 0;
 }
 
 /* 0x448650 */
-void Sarge::Sarge_FreeActionState(void)
+void Sarge::FreeActionState(void)
 {
     struct Sarge * sarge = this;
     if (sarge->action_state != NULL) {
-        ((struct ActionState *)(sarge->action_state))->ActionState_Free();
+        ((struct ActionState *)(sarge->action_state))->Free();
         sarge->action_state = NULL;
     }
     if (sarge->cell_node != NULL) {
-        Nop_41d340();
+        Armies_NopBracket();
         ((struct ObjUntyped *)(sarge->cell_node))->NodeList_UnlinkOwner();
         sarge->cell_node = NULL;
-        Nop_41d340();
+        Armies_NopBracket();
     }
     sarge->hit_points = 0;
 }
@@ -1383,7 +1383,7 @@ uint32_t ObjUntyped::Army_DetachSargeAndFreeName(void)
         obj = &Army_Get(army_index)->sarge;
     }
 
-    int32_t owner_index = (int32_t)(((uint32_t)obj->field_0x000 >> 26) & 7) - 1;
+    int32_t owner_index = (int32_t)OBJID_ARMY_PLUS1((uint32_t)obj->object_id) - 1;
     if (((struct ObjUntyped *)(owner_index))->Army_IsLocallyControlled() != 0) {
         Net_QueueArmyObjectAction(obj, NULL, 3);
     }
@@ -1391,7 +1391,7 @@ uint32_t ObjUntyped::Army_DetachSargeAndFreeName(void)
     obj->vehicle = NULL;
     Object_SetPositionAndNotifyScripts((uint32_t)(uintptr_t)obj, (uint32_t)(uintptr_t)&g_emptyPosition);
     ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Object_FreeName();
-    ((struct Sarge *)(obj))->Sarge_FreeActionState();
+    ((struct Sarge *)(obj))->FreeActionState();
     return 0;
 }
 
@@ -1404,7 +1404,7 @@ static int32_t div2_trunc(int32_t x)
 /* 0x448720 */
 void AM_FASTCALL Sarge_ScaleHealth(struct Sarge *sarge, int32_t scale_mode)
 {
-    uint8_t mission_index = (uint8_t)List4fe4c0_ReadCurrentEntry_419120();
+    uint8_t mission_index = (uint8_t)Progress_GetCurrentCampaignId();
 
     if (mission_index > 9) {
         if (scale_mode == 0)
@@ -1437,7 +1437,7 @@ uint32_t AM_FASTCALL Sarge_Deploy(void *sarge, void *deploy_point, int16_t deplo
 {
   struct Sarge *obj = (struct Sarge *)sarge;
   int16_t *point_coords = (int16_t *)deploy_point;
-  int32_t army_index = (int32_t)((obj->field_0x000 >> 26) & 7) - 1;
+  int32_t army_index = (int32_t)OBJID_ARMY_PLUS1(obj->object_id) - 1;
   uint32_t packed_point;
   uint32_t cell_index;
   uint32_t cell_row;
@@ -1450,7 +1450,7 @@ uint32_t AM_FASTCALL Sarge_Deploy(void *sarge, void *deploy_point, int16_t deplo
        + (uint32_t)(int32_t)(int16_t)(point_coords[0] >> 4);
   memcpy(&packed_point, point_coords, sizeof packed_point);
   if (Map_IsPointBlockedForUnit(obj, (struct Sarge *)-1, packed_point) != 0 && named == 0) {
-    fn_423710_log(g_illegalDeploymentFormat, (const char *)(uintptr_t)((struct ArmyItem *)((struct ArmyItem *)obj))->Object_FormatDescription(),
+    Indicator_Nop_log(g_illegalDeploymentFormat, (const char *)(uintptr_t)((struct ArmyItem *)((struct ArmyItem *)obj))->Object_FormatDescription(),
                   (int32_t)point_coords[0], (int32_t)point_coords[1]);
     cell_index = Map_FindCellInSquareRings((uintptr_t)obj, cell_index, 10, &ObjUntyped::Map_AcceptCellWithoutVehicle);
     point_coords[0] = (int16_t)(((cell_index % g_mapCellWidth) << 4) + 8);
@@ -1461,7 +1461,7 @@ uint32_t AM_FASTCALL Sarge_Deploy(void *sarge, void *deploy_point, int16_t deplo
   }
 
   obj->countdown_ms = 0x1388;
-  ((struct Sarge *)(obj))->Sarge_InitWeapons();
+  ((struct Sarge *)(obj))->InitWeapons();
   obj->first_sighting_slot = -1;
   obj->second_sighting_slot = -1;
   obj->third_sighting_slot = -1;
@@ -1470,11 +1470,11 @@ uint32_t AM_FASTCALL Sarge_Deploy(void *sarge, void *deploy_point, int16_t deplo
   obj->max_hit_points = stamp;
   obj->hit_points = stamp;
   Sarge_ScaleHealth(obj, 0);
-  made = (struct ActionState *)(uintptr_t)((struct ObjUntyped *)((int32_t)obj->field_0x000))->ActionState_Create();
+  made = (struct ActionState *)(uintptr_t)((struct ObjUntyped *)((int32_t)obj->object_id))->ActionState_Create();
   obj->action_state = made;
   Sprite_SetLookupId(made->sprite, (int32_t)(uintptr_t)obj);
   memcpy(&packed_point, point_coords, sizeof packed_point);
-  ((struct ActionState *)(made))->ActionState_SetSpritePosition(packed_point);
+  ((struct ActionState *)(made))->SetSpritePosition(packed_point);
   Object_SetPositionAndNotifyCellChange((uintptr_t)obj, (uintptr_t)point_coords);
   obj->move_heading = deploy_angle;
   obj->direction = (int16_t)obj->move_heading;
@@ -1487,9 +1487,9 @@ uint32_t AM_FASTCALL Sarge_Deploy(void *sarge, void *deploy_point, int16_t deplo
   obj->heading_changed = 1;
   obj->last_clear_position = obj->position;
   NodeList_LinkOwner((uint32_t)army_index, 5, (struct TargetOwner *)obj, 0);
-  Object_StoreArmySighting((int32_t)((obj->field_0x000 >> 26) & 7) - 1, obj);
+  Object_StoreArmySighting((int32_t)OBJID_ARMY_PLUS1(obj->object_id) - 1, obj);
   Object_RecordSighting(obj, (struct SightedObject *)obj);
-  obj->deploy_object_id = obj->field_0x000;
+  obj->deploy_object_id = obj->object_id;
   obj->deployed_flag = 1;
   obj->deploy_reset_word = -1;
   obj->sound_handle = -1;
@@ -1501,7 +1501,7 @@ uint32_t AM_FASTCALL Sarge_Deploy(void *sarge, void *deploy_point, int16_t deplo
 }
 
 /* 0x4489c0 */
-void Sarge::Sarge_InitWeapons(void)
+void Sarge::InitWeapons(void)
 {
     struct Sarge * sarge = this;
     struct Weapon *record;
@@ -1528,13 +1528,13 @@ uint32_t AM_FASTCALL Sarge_DeployAndCenterViewport(struct Sarge *sarge, uint32_t
     int32_t army_state;
 
     deploy_result = Sarge_Deploy(sarge, (void *)(uintptr_t)deploy_point, deploy_angle, 0);
-    army_state = (int32_t)((sarge->field_0x000 >> 26) & 7u) - 1;
+    army_state = (int32_t)((sarge->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
     deploy_result = ((struct ObjUntyped *)(army_state))->Army_IsLocallyControlled();
     if (deploy_result == 0)
         return deploy_result;
 
     Net_QueueArmyObjectAction(sarge, NULL, 2);
-    army_state = (int32_t)((sarge->field_0x000 >> 26) & 7u) - 1;
+    army_state = (int32_t)((sarge->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
     if (army_state != 0)
         return deploy_result;
 
@@ -1564,7 +1564,7 @@ uint32_t AM_FASTCALL Sarge_TeleportAndCenterViewport(struct Sarge *sarge, uint32
     sub = sarge->action_state;
     Object_SetPositionAndNotifyScripts((uint32_t)sarge, (uint32_t)target_point);
     Viewport_SetClampedCenter((int16_t)sarge->position, (int16_t)(sarge->position >> 16));
-    return ((struct ActionState *)(sub))->ActionState_SetSpritePosition((uint16_t)target_point[0] | ((uint32_t)(uint16_t)target_point[1] << 16));
+    return ((struct ActionState *)(sub))->SetSpritePosition((uint16_t)target_point[0] | ((uint32_t)(uint16_t)target_point[1] << 16));
 }
 
 /* 0x448ae0 */
@@ -1577,13 +1577,13 @@ uint32_t AM_FASTCALL Sarge_EnterVehicle(struct Sarge *sarge, struct Vehicle *oth
         sarge->action = 0x16;
 
         if (sarge->cell_node != NULL) {
-            Nop_41d340();
+            Armies_NopBracket();
             ((struct ObjUntyped *)(sarge->cell_node))->NodeList_UnlinkOwner();
             sarge->cell_node = NULL;
-            Nop_41d340();
+            Armies_NopBracket();
         }
 
-        if (((struct ObjUntyped *)((((int32_t)sarge->field_0x000) >> 26 & 7) - 1))->Army_IsLocallyControlled() != 0) {
+        if (((struct ObjUntyped *)((((int32_t)sarge->object_id) >> OBJID_ARMY_SHIFT & OBJID_ARMY_MASK) - 1))->Army_IsLocallyControlled() != 0) {
             Sarge_SelectWeapon(sarge, 0);
             Net_QueueArmyObjectAction(sarge, other, 1);
         }
@@ -1593,20 +1593,20 @@ uint32_t AM_FASTCALL Sarge_EnterVehicle(struct Sarge *sarge, struct Vehicle *oth
 }
 
 /* 0x448b50 */
-void Sarge::Sarge_ExitVehicle(void)
+void Sarge::ExitVehicle(void)
 {
     struct Sarge * sarge = this;
     struct Vehicle *linked = sarge->vehicle;
     if (linked == NULL)
         return;
 
-    ((struct Vehicle *)((intptr_t)linked))->Vehicle_ClearRegisteredFootprint();
+    ((struct Vehicle *)((intptr_t)linked))->ClearRegisteredFootprint();
     Vehicle_RegisterFootprint((struct Vehicle *)((intptr_t)linked), 1);
     uint32_t exit_cell = Map_FindCellInSquareRings((uintptr_t)sarge, sarge->cell, 8, am_fnaddr_of(&ObjUntyped::Map_GetClearVehicleExitCell));
     uint32_t map_width = g_mapCellWidth;
     uint32_t position = (uint16_t)((exit_cell % map_width) << 4)
         | ((uint32_t)(uint16_t)((exit_cell / map_width) << 4) << 16);
-    ((struct ActionState *)(sarge->action_state))->ActionState_SetSpritePosition(position);
+    ((struct ActionState *)(sarge->action_state))->SetSpritePosition(position);
     Object_SetPositionAndNotifyCellChange((uintptr_t)sarge, (uintptr_t)&position);
 
     sarge->last_clear_position = sarge->position;
@@ -1619,11 +1619,11 @@ void Sarge::Sarge_ExitVehicle(void)
         image->flags = (image->flags & ~0x40000000u) | 0x01000001u;
     }
 
-    NodeList_LinkOwner(OBJID_ARMY_PLUS1(sarge->field_0x000) - 1, 5, (struct TargetOwner *)((intptr_t)sarge), 0);
-    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(sarge->field_0x000) - 1))->Army_IsLocallyControlled() == 0)
+    NodeList_LinkOwner(OBJID_ARMY_PLUS1(sarge->object_id) - 1, 5, (struct TargetOwner *)((intptr_t)sarge), 0);
+    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(sarge->object_id) - 1))->Army_IsLocallyControlled() == 0)
         return;
 
-    struct Army *army = Army_Get(OBJID_ARMY_PLUS1(sarge->field_0x000) - 1);
+    struct Army *army = Army_Get(OBJID_ARMY_PLUS1(sarge->object_id) - 1);
     Net_QueueArmyObjectAction(sarge, NULL, 0);
     for (struct ArmyItem *item = army->items_begin; item < army->items_end; ++item) {
         if (item->vehicle == linked)
@@ -1635,26 +1635,26 @@ void Sarge::Sarge_ExitVehicle(void)
 uint32_t ObjUntyped::Map_GetClearVehicleExitCell(void)
 {
     uint32_t cell_index = (uint32_t)this;
-    uint32_t candidate_cell = cell_index;
+    uint32_t potential_target_cell = cell_index;
     uint32_t eax;
     uint16_t map_width;
     uint16_t point_coord;
     struct Army *eax_army;
     uint32_t sarge_ptr;
 
-    eax = ((struct ObjUntyped *)(candidate_cell))->Map_IsCellBlocked();
+    eax = ((struct ObjUntyped *)(potential_target_cell))->Map_IsCellBlocked();
     if (eax != 0) {
         return 0;
     }
 
     map_width = g_mapCellWidth;
-    eax = candidate_cell;
+    eax = potential_target_cell;
     {
         uint32_t edx = 0;
         eax = eax / map_width;
         point_coord = (uint16_t)(edx << 4);
     }
-    eax = candidate_cell;
+    eax = potential_target_cell;
     {
         uint32_t edx = 0;
         eax = eax / map_width;
@@ -1671,7 +1671,7 @@ uint32_t ObjUntyped::Map_GetClearVehicleExitCell(void)
 
     uint32_t exit_cell = Map_IsPointBlockedForUnit((struct Sarge *)(sarge_ptr), (struct Sarge *)((uint32_t)-1), (uint32_t)point_coord | ((uint32_t)point_coord << 16));
 
-    exit_cell = ~-(0 < exit_cell) & candidate_cell;
+    exit_cell = ~-(0 < exit_cell) & potential_target_cell;
     return exit_cell;
 }
 
@@ -1748,7 +1748,7 @@ uint32_t Army_GetPrimary(void)
 }
 
 /* 0x448dc0 */
-uint32_t Sarge::Sarge_CycleWeapon(void)
+uint32_t Sarge::CycleWeapon(void)
 {
     struct Sarge * sarge = this;
 
@@ -1780,11 +1780,11 @@ uint32_t AM_FASTCALL Sarge_SelectWeapon(struct Sarge *sarge, int32_t index)
         return 0;
     sarge->weapon_slot = (int8_t)index;
     sarge->current_weapon = (struct Weapon *)(weapon);
-    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(sarge->field_0x000) - 1))->Army_IsLocallyControlled() != 0 && sarge->hit_points != 0) {
+    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(sarge->object_id) - 1))->Army_IsLocallyControlled() != 0 && sarge->hit_points != 0) {
         Net_QueueArmyObjectUpdate(sarge, 1);
         Audio_PlaySfxAtObject(0x410, (int32_t)sarge);
     }
-    ((struct Trooper *)((int32_t)sarge))->Trooper_UpdateWeaponAnimationIndex();
+    ((struct Trooper *)((int32_t)sarge))->UpdateWeaponAnimationIndex();
     return 1;
 }
 
@@ -1816,7 +1816,7 @@ uint32_t Sarge_IsWeaponReady(void)
     else
         weapon = obj->current_weapon;
 
-    return ((struct Weapon *)(weapon))->Weapon_IsReloaded();
+    return ((struct Weapon *)(weapon))->IsReloaded();
 }
 
 /* 0x448ee0 */
@@ -1930,7 +1930,7 @@ int32_t Sarge_GetVehicleType(void)
         return 0;
     }
 
-    return (int32_t)((linked->object_id >> 16) & 0x3f) - 1;
+    return (int32_t)OBJID_SUBTYPE(linked->object_id) - 1;
 }
 
 /* 0x449040 */
@@ -1990,7 +1990,7 @@ struct Sarge * ObjUntyped::Army_GetSargeByObjectId(void)
     if (g_armies[army_index].active == 0)
         return NULL;
     struct Army *a = Army_Get(army_index);
-    return a->sarge.field_0x000 == object_id ? &a->sarge : NULL;
+    return a->sarge.object_id == object_id ? &a->sarge : NULL;
 }
 
 /* 0x449150 */
@@ -2031,11 +2031,11 @@ void AM_FASTCALL Sarge_DropSlotItem(struct Sarge *sarge, int32_t item_slot, uint
     event_id = sarge->event_id;
     sarge->linked_item = (int32_t)(intptr_t)item;
     if (event_id != 0) {
-        uint32_t obj_id = sarge->field_0x000;
+        uint32_t obj_id = sarge->object_id;
         int32_t arg2 = Event_PackItemAndWeapon(event_id, item->weapon->type);
         Event_Post(10, (uint32_t)arg2, obj_id, 1, 0);
         if (item->script_item_number != 0) {
-            uint32_t obj_id2 = sarge->field_0x000;
+            uint32_t obj_id2 = sarge->object_id;
             int32_t arg2_b = Event_PackItemPair(sarge->event_id, (int32_t)item->script_item_number);
             Event_Post(10, (uint32_t)arg2_b, obj_id2, 1, 0);
         }
@@ -2044,7 +2044,7 @@ void AM_FASTCALL Sarge_DropSlotItem(struct Sarge *sarge, int32_t item_slot, uint
     item->carry_flags &= (uint8_t)~0x40;
     if (item->weapon->use_count == 0) {
         item->pickup_flags |= 0x24;
-        Object_SetPositionAndCell((struct ObjectHeader *)item, (short *)(a_4e3aa4));
+        Object_SetPositionAndCell((struct ObjectHeader *)item, (short *)(g_emptyPositionAddress));
         return;
     }
 
@@ -2073,10 +2073,10 @@ uint32_t ObjUntyped::Item_GetSlotCategory(void)
 }
 
 /* 0x449330 */
-void AM_FASTCALL Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_object, int32_t arg_3)
+void AM_FASTCALL Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_object, int32_t suppress_sound)
 {
     uint32_t item_slot;
-    int32_t weapon_kind;
+    int32_t weapon_type;
     struct Weapon *item;
     struct Army *army;
     int16_t max_count;
@@ -2084,24 +2084,24 @@ void AM_FASTCALL Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_
 
     item_slot = ((struct ObjUntyped *)((int32_t)(intptr_t)pickup_object))->Item_GetSlotCategory();
     item = pickup_object->weapon;
-    weapon_kind = item->type;
-    if (weapon_kind >= 27 && weapon_kind <= 56) {
-        sarge->special_item_index = weapon_kind - 26;
+    weapon_type = item->type;
+    if (weapon_type >= 27 && weapon_type <= 56) {
+        sarge->special_item_index = weapon_type - 26;
         pickup_object->pickup_flags |= 0x04;
         if (sarge->event_id == 0)
             goto	done;
         Event_Post(9, (uint32_t)Event_PackItemAndWeapon(sarge->event_id, pickup_object->weapon->type),
-                  sarge->field_0x000, 1, 0);
+                  sarge->object_id, 1, 0);
         if (pickup_object->script_item_number == 0)
             goto	done;
         goto	second;
     }
-    switch (weapon_kind) {
+    switch (weapon_type) {
     case 14:
         pickup_object->pickup_flags |= 0x04;
         break;
-    case 22:
-        if (OBJID_ARMY_PLUS1(sarge->field_0x000) == 1)
+    case WEAPON_TOWER_RIFLE:
+        if (OBJID_ARMY_PLUS1(sarge->object_id) == 1)
             Audio_StartSoundAtPercent(0x1394, 100);
         max_count = (int16_t)sarge->max_hit_points;
         sarge->hit_points += (uint16_t)(int16_t)((int32_t)pickup_object->weapon->effect_percent * max_count / 100);
@@ -2111,7 +2111,7 @@ void AM_FASTCALL Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_
         pickup_object->pickup_flags |= 0x04;
         break;
     case 24:
-        army = Army_Get((int32_t)OBJID_ARMY_PLUS1(sarge->field_0x000) - 1);
+        army = Army_Get((int32_t)OBJID_ARMY_PLUS1(sarge->object_id) - 1);
         v = (uint8_t)(army->strike_count + (uint8_t)pickup_object->weapon->use_count);
         army->strike_count = v;
         if ((int8_t)v > 3)
@@ -2119,7 +2119,7 @@ void AM_FASTCALL Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_
         pickup_object->pickup_flags |= 0x04;
         break;
     case 25:
-        army = Army_Get((int32_t)OBJID_ARMY_PLUS1(sarge->field_0x000) - 1);
+        army = Army_Get((int32_t)OBJID_ARMY_PLUS1(sarge->object_id) - 1);
         v = (uint8_t)(army->paradrop_count + (uint8_t)pickup_object->weapon->use_count);
         army->paradrop_count = v;
         if ((int8_t)v > 3)
@@ -2127,7 +2127,7 @@ void AM_FASTCALL Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_
         pickup_object->pickup_flags |= 0x04;
         break;
     case 26:
-        army = Army_Get((int32_t)OBJID_ARMY_PLUS1(sarge->field_0x000) - 1);
+        army = Army_Get((int32_t)OBJID_ARMY_PLUS1(sarge->object_id) - 1);
         v = (uint8_t)(army->recon_count + (uint8_t)pickup_object->weapon->use_count);
         army->recon_count = v;
         if ((int8_t)v > 3)
@@ -2143,17 +2143,17 @@ void AM_FASTCALL Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_
         Sprite_SetCurrentImage((int32_t)(intptr_t)pickup_object->weapon, (uint32_t)(uintptr_t)sarge);
         break;
     }
-    if (arg_3 == 0 && OBJID_ARMY_PLUS1(sarge->field_0x000) == 1)
-        Obj696eac_AddWrappedTextForKey(g_4bde08_by_type[pickup_object->weapon->type], 100);
+    if (suppress_sound == 0 && OBJID_ARMY_PLUS1(sarge->object_id) == 1)
+        Audio_StartSoundWithText(g_weaponPickupSoundIds[pickup_object->weapon->type], 100);
     if (sarge->event_id == 0)
         goto	done;
     Event_Post(9, (uint32_t)Event_PackItemAndWeapon(sarge->event_id, pickup_object->weapon->type),
-              sarge->field_0x000, 1, 0);
+              sarge->object_id, 1, 0);
     if (pickup_object->script_item_number == 0)
         goto	done;
 second:
     Event_Post(9, (uint32_t)Event_PackItemPair(sarge->event_id, (int32_t)pickup_object->script_item_number),
-              sarge->field_0x000, 1, 0);
+              sarge->object_id, 1, 0);
 done:
     Sprite_DeactivateChain((struct Sprite *)&pickup_object->embedded_sprite, 0);
     pickup_object->pickup_flags |= 0x60;
@@ -2162,39 +2162,39 @@ done:
 }
 
 /* 0x4495c0 */
-void AM_FASTCALL Sarge_PickUpItemAndNotify(struct Sarge *sarge, struct MapObject *pickup_object, int32_t arg_3)
+void AM_FASTCALL Sarge_PickUpItemAndNotify(struct Sarge *sarge, struct MapObject *pickup_object, int32_t suppress_sound)
 {
     uint32_t item_slot;
-    int32_t weapon_kind;
+    int32_t weapon_type;
 
     item_slot = ((struct ObjUntyped *)((int32_t)(intptr_t)pickup_object))->Item_GetSlotCategory();
     if (item_slot == 2U && sarge->alternate_action_mode != 0U) {
-        if (OBJID_ARMY_PLUS1(pickup_object->object_id) == OBJID_ARMY_PLUS1(sarge->field_0x000)) {
+        if (OBJID_ARMY_PLUS1(pickup_object->object_id) == OBJID_ARMY_PLUS1(sarge->object_id)) {
             return;
         }
-        weapon_kind = pickup_object->weapon->type;
-        if (weapon_kind != 0x10 && weapon_kind != 0x11 && weapon_kind != 0x12 && weapon_kind != 0x13) {
+        weapon_type = pickup_object->weapon->type;
+        if (weapon_type != 0x10 && weapon_type != 0x11 && weapon_type != 0x12 && weapon_type != 0x13) {
             return;
         }
     }
     if ((item_slot != 0U || pickup_object->weapon->type == 10) &&
         sarge->slot_items[item_slot] != NULL) {
-        if (arg_3 == 0 && OBJID_ARMY_PLUS1(sarge->field_0x000) == 1 &&
+        if (suppress_sound == 0 && OBJID_ARMY_PLUS1(sarge->object_id) == 1 &&
             ((struct ObjUntyped *)(sarge->sound_handle))->Sfx_IsPlaying() == 0U) {
             sarge->sound_handle = (uint32_t)Audio_PlaySfxAtObject(0x41f, (int32_t)(intptr_t)sarge);
         }
         return;
     }
     if (g_game->network_role == 0) {
-        Sarge_PickUpItem(sarge, (struct MapObject *)((int32_t)(intptr_t)pickup_object), arg_3);
+        Sarge_PickUpItem(sarge, (struct MapObject *)((int32_t)(intptr_t)pickup_object), suppress_sound);
     } else if (g_game->network_role == 1) {
-        Sarge_PickUpItem(sarge, (struct MapObject *)((int32_t)(intptr_t)pickup_object), arg_3);
+        Sarge_PickUpItem(sarge, (struct MapObject *)((int32_t)(intptr_t)pickup_object), suppress_sound);
         Net_QueueArmyObjectRecord((uint32_t)(uintptr_t)sarge, pickup_object, 2U, item_slot);
     }
 }
 
 /* 0x4496b0 */
-uint32_t AM_FASTCALL Sarge_SendSlotItemMessage(struct Sarge *sarge, int32_t item_slot, uint32_t arg_3)
+uint32_t AM_FASTCALL Sarge_SendSlotItemMessage(struct Sarge *sarge, int32_t item_slot, uint32_t drop_position)
 {
     struct ObjectHeader *item;
     int32_t message_action;
@@ -2207,16 +2207,16 @@ uint32_t AM_FASTCALL Sarge_SendSlotItemMessage(struct Sarge *sarge, int32_t item
     message_action = g_game->network_role;
 
     if (message_action == 0) {
-        Sarge_DropSlotItem(sarge, item_slot, arg_3);
+        Sarge_DropSlotItem(sarge, item_slot, drop_position);
     } else if (message_action == 1) {
-        army_index = (((int32_t)sarge->field_0x000 >> 26) & 7) - 1;
+        army_index = OBJID_ARMY_PLUS1((int32_t)sarge->object_id) - 1;
         if (((struct ObjUntyped *)(army_index))->Army_IsLocallyControlled() != 0 && item != NULL) {
             Object_SetPositionAndCell(item, (short *)(&sarge->position));
             Net_QueueArmyObjectRecord((uint32_t)sarge, item, 3, (uint32_t)item_slot);
-            Sarge_DropSlotItem(sarge, item_slot, arg_3);
+            Sarge_DropSlotItem(sarge, item_slot, drop_position);
         }
     } else if (message_action == 2) {
-        army_index = (((int32_t)sarge->field_0x000 >> 26) & 7) - 1;
+        army_index = OBJID_ARMY_PLUS1((int32_t)sarge->object_id) - 1;
         if (((struct ObjUntyped *)(army_index))->Army_IsLocallyControlled() != 0 && item != NULL) {
             Object_SetPositionAndCell(item, (short *)(&sarge->position));
             Net_QueueArmyObjectRecord((uint32_t)sarge, item, 1, (uint32_t)item_slot);
@@ -2230,18 +2230,18 @@ uint32_t ObjUntyped::Sarge_Free(void)
 {
     uint32_t sarge = (uint32_t)this;
     uint32_t sarge_ptr = sarge;
-    ((struct Sarge *)((struct Sarge *)sarge_ptr))->Sarge_FreeActionState();
+    ((struct Sarge *)((struct Sarge *)sarge_ptr))->FreeActionState();
     uint32_t name_owner = sarge_ptr;
     uint32_t free_result = ((struct ObjUntyped *)(name_owner))->Object_FreeName();
     return free_result;
 }
 
 /* 0x449790 */
-uint32_t AM_FASTCALL Table4b83b0Entry8OfField268_Code_Map0B0C0DAtLeastEdx_449790(const struct Trooper *trooper, uint16_t arg_2)
+uint32_t AM_FASTCALL Trooper_MapWeaponActionCode(const struct Trooper *trooper, uint16_t height)
 {
-    uint32_t edx = ((uint32_t)trooper & 0xffff0000u) | arg_2;
+    uint32_t edx = ((uint32_t)trooper & 0xffff0000u) | height;
     int32_t action_code = ((struct ObjUntyped *)(trooper->weapon_action_state))->ActionState_GetSequenceAction();
-    return fn_43a270_edx((uint32_t)action_code, edx);
+    return Action_TestHeightThreshold_edx((uint32_t)action_code, edx);
 }
 
 /* 0x4497b0 */
@@ -2287,7 +2287,7 @@ uint32_t Sarge_DrawClippedImage(void)
 }
 
 /* 0x4498f0 */
-uint32_t Sarge::Sarge_StoreViewportRect(void)
+uint32_t Sarge::StoreViewportRect(void)
 {
     struct Sarge * sarge = this;
     uint64_t viewport_rect;
@@ -2304,7 +2304,7 @@ uint32_t Sarge::Sarge_StoreViewportRect(void)
 }
 
 /* 0x449940 */
-uint32_t g_697540_IsNonZero(void)
+uint32_t IsNonZero_g_fireLatch(void)
 {
     uint32_t control_flag = g_fireLatch;
     uint32_t is_enabled = 0;
@@ -2315,7 +2315,7 @@ uint32_t g_697540_IsNonZero(void)
 }
 
 /* 0x449950 */
-uint32_t Trooper::Trooper_UpdateWeaponAnimationIndex(void)
+uint32_t Trooper::UpdateWeaponAnimationIndex(void)
 {
     struct Trooper * trooper = this;
   uint32_t animation_index = (uint32_t)(uintptr_t)trooper->weapon;
@@ -2329,21 +2329,21 @@ uint32_t Trooper::Trooper_UpdateWeaponAnimationIndex(void)
 /* 0x449980 */
 uint32_t ObjUntyped::Weapon_GetAnimationIndex(void)
 {
-    uint32_t weapon_kind = (uint32_t)this;
-    switch (weapon_kind) {
-    case 2:
+    uint32_t weapon_type = (uint32_t)this;
+    switch (weapon_type) {
+    case WEAPON_GRENADE:
         return 1;
-    case 3:
+    case WEAPON_FLAME_THROWER:
         return 2;
-    case 4:
+    case WEAPON_BAZOOKA:
         return 3;
-    case 5:
+    case WEAPON_MORTAR:
         return 5;
-    case 9:
-    case 10:
+    case WEAPON_RIFLE:
+    case WEAPON_AUTO_RIFLE:
         return 0;
-    case 11:
-    case 12:
+    case WEAPON_MINE:
+    case WEAPON_EXPLOSIVE:
         return 6;
     case 20:
         return 4;

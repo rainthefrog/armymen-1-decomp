@@ -24,7 +24,7 @@ uint32_t AM_FASTCALL PathFollower_SetTargetAndGetWaypoint(struct PathFollower *f
         uint32_t frame_number = g_frameNumber;
         if ((uint32_t)follower->last_update_frame != frame_number) {
             follower->last_update_frame = frame_number;
-            return ((struct PathFollower *)(follower))->PathFollower_UpdateWaypoint(current_position);
+            return ((struct PathFollower *)(follower))->UpdateWaypoint(current_position);
         }
 
         int32_t map_cell_width = g_mapCellWidth;
@@ -47,7 +47,7 @@ uint32_t AM_FASTCALL PathFollower_SetTargetAndGetWaypoint(struct PathFollower *f
     follower->route_failed = 0;
     follower->waypoint_skip_delay = 0;
     if ((uint16_t)current_position != 0 && (uint16_t)target != 0) {
-        ((struct PathFollower *)(follower))->PathFollower_UpdateWaypoint(current_position);
+        ((struct PathFollower *)(follower))->UpdateWaypoint(current_position);
     }
     return follower->current_waypoint;
 }
@@ -60,7 +60,7 @@ static int32_t cell_of(uint32_t point)
 }
 
 /* 0x4378f0 */
-uint32_t PathFollower::PathFollower_UpdateWaypoint(uint32_t current_position)
+uint32_t PathFollower::UpdateWaypoint(uint32_t current_position)
 {
     struct PathFollower * follower = this;
     uint32_t route_points[2000];
@@ -88,7 +88,7 @@ uint32_t PathFollower::PathFollower_UpdateWaypoint(uint32_t current_position)
     current_waypoint_cell = cell_of(follower->current_waypoint);
     if (current_waypoint_cell == current_cell) {
         follower->current_waypoint = g_emptyPosition;
-    } else if (((struct PathFollower *)((int32_t)(uintptr_t)follower))->PathFollower_HasPassedWaypoint(current_position) != 0) {
+    } else if (((struct PathFollower *)((int32_t)(uintptr_t)follower))->HasPassedWaypoint(current_position) != 0) {
         if (Map_ApproximateCellDistance((uint32_t)current_waypoint_cell, (uint32_t)current_cell) >= 2) {
             follower->queued_waypoint_count = 0;
         }
@@ -131,7 +131,7 @@ uint32_t PathFollower::PathFollower_UpdateWaypoint(uint32_t current_position)
 finish:
     follower->last_position = (int32_t)current_position;
     if (follower->waypoint_skip_delay == 0) {
-        ((struct PathFollower *)(follower))->PathFollower_SkipVisibleWaypoints();
+        ((struct PathFollower *)(follower))->SkipVisibleWaypoints();
     }
     if (follower->waypoint_x != 0) {
         follower->waypoint_x = (int16_t)((follower->waypoint_x & 0xfff0) + 8);
@@ -141,7 +141,7 @@ finish:
 }
 
 /* 0x437b20 */
-uint32_t ObjUntyped::PathFollower_PopWaypoint(uint32_t arg_2)
+uint32_t ObjUntyped::PathFollower_PopWaypoint(uint32_t unknown_unused_argument)
 {
     int32_t follower = (int32_t)this;
     struct NetConnection *self_ = (struct NetConnection *)follower;
@@ -189,7 +189,7 @@ uint32_t AM_FASTCALL PathFollower_DrawClippedPath(int32_t device_context, void *
 
         segment_start = segment_end;
         segment_end = path->target_point;
-        if ((((uint32_t)path->unit_id >> 22) & 0xf) == 2) {
+        if (OBJID_TYPE((uint32_t)path->unit_id) == OBJ_TYPE_UNIT) {
             Map_DrawMarkerAtPackedPoint(path->target_point);
         }
         if (Viewport_ClipLine(
@@ -201,16 +201,16 @@ uint32_t AM_FASTCALL PathFollower_DrawClippedPath(int32_t device_context, void *
 }
 
 /* 0x437c80 */
-uint32_t ObjUntyped::PathFollower_ReplaceTarget(uint32_t arg_2)
+uint32_t ObjUntyped::PathFollower_ReplaceTarget(uint32_t target_point)
 {
     void * follower = (void *)this;
     uint32_t target_is_equal;
     struct PathFollower *path = (struct PathFollower *)follower;
-    target_is_equal = Point_AreEqual(*(uint32_t *)follower, arg_2);
+    target_is_equal = Point_AreEqual(*(uint32_t *)follower, target_point);
     if (target_is_equal != 0) {
         goto	end;
     }
-    path->target_point = (int32_t)arg_2;
+    path->target_point = (int32_t)target_point;
     path->current_waypoint = g_emptyPosition;
     path->queued_waypoint_count = 0;
     path->arrived = 1;
@@ -219,7 +219,7 @@ end:
 }
 
 /* 0x437cb0 */
-uint32_t PathFollower::PathFollower_HasPassedWaypoint(uint32_t current_position)
+uint32_t PathFollower::HasPassedWaypoint(uint32_t current_position)
 {
     struct PathFollower * follower = this;
 
@@ -262,7 +262,7 @@ uint32_t AM_STDCALL Point_AreEqual(uint32_t first_point, uint32_t second_point)
 }
 
 /* 0x437fd0 */
-static int fn_437e00_visible(int32_t a, int32_t b, int32_t either)
+static int Path_CellsMutuallyVisible(int32_t a, int32_t b, int32_t either)
 {
     if (either) {
         return Grid_IsCellLineClear((uint32_t)a, (uint32_t)b, either) != 0 ||
@@ -273,7 +273,7 @@ static int fn_437e00_visible(int32_t a, int32_t b, int32_t either)
 }
 
 /* 0x437e00 */
-void PathFollower::PathFollower_SkipVisibleWaypoints(void)
+void PathFollower::SkipVisibleWaypoints(void)
 {
     struct PathFollower * follower = this;
 
@@ -283,21 +283,21 @@ void PathFollower::PathFollower_SkipVisibleWaypoints(void)
     int32_t waypoint_index;
 
     current_cell = (follower->last_position_y >> 4) * (int32_t)g_mapCellWidth + (follower->last_position_x >> 4);
-    allow_either_direction = ((follower->unit_id >> 16) & 0x3f) == 3;
+    allow_either_direction = OBJID_SUBTYPE(follower->unit_id) == 3;
     waypoint_count = follower->queued_waypoint_count;
     Path_ConfigureCellTest(follower->flags, follower->unit_id);
 
     for (waypoint_index = 0; waypoint_index < waypoint_count; waypoint_index++) {
         int32_t wp = (follower->waypoint_coordinates[waypoint_index].high >> 4) * (int32_t)g_mapCellWidth +
                      (follower->waypoint_coordinates[waypoint_index].low >> 4);
-        if (!fn_437e00_visible(current_cell, wp, allow_either_direction))
+        if (!Path_CellsMutuallyVisible(current_cell, wp, allow_either_direction))
             break;
     }
 
     if (waypoint_index == waypoint_count && waypoint_count < 99) {
         int32_t target = (follower->target_y >> 4) * (int32_t)g_mapCellWidth +
                          (follower->target_x >> 4);
-        if (fn_437e00_visible(current_cell, target, allow_either_direction) && target != 0) {
+        if (Path_CellsMutuallyVisible(current_cell, target, allow_either_direction) && target != 0) {
             follower->queued_waypoint_count = 0;
             follower->current_waypoint = follower->target_point;
             return;
@@ -311,7 +311,7 @@ void PathFollower::PathFollower_SkipVisibleWaypoints(void)
     }
 }
 
-typedef AM_THISCALL uint32_t (*CellTestFn437fd0)(uint32_t cell);
+typedef uint32_t (*CellTestFn437fd0)(uint32_t cell);
 
 /* 0x437fd0 */
 uint32_t AM_FASTCALL Grid_IsCellLineClear(uint32_t start_cell, uint32_t end_cell, int32_t allow_vehicle_cells)
@@ -357,7 +357,7 @@ uint32_t AM_FASTCALL Grid_IsCellLineClear(uint32_t start_cell, uint32_t end_cell
         cell_coordinates[0] = (int16_t)(cell_index % g_mapCellWidth);
         cell_coordinates[1] = (int16_t)(cell_index / g_mapCellWidth);
         for (obj = (struct GridObject *)(uintptr_t)((struct ObjUntyped *)(cell_coordinates))->Grid_CollectPointHits(); obj != NULL; obj = obj->next_hit) {
-            if (OBJID_KIND(obj->first_hit.field_0x000) == 3) {
+            if (OBJID_TYPE(obj->first_hit.object_id) == OBJ_TYPE_VEHICLE) {
                 cell_coordinates[0] = 0;
                 break;
             }

@@ -12,10 +12,10 @@
 #include "globals_auto.h"
 
 /* 0x444030 */
-uint32_t AM_FASTCALL File_ReadExact(uint32_t destination, uint32_t item_size, uint32_t item_count, uint32_t file_handle, uint32_t arg_5, uint32_t arg_6)
+uint32_t AM_FASTCALL File_ReadExact(uint32_t destination, uint32_t item_size, uint32_t item_count, uint32_t file_handle, uint32_t unused_arg_5, uint32_t unused_arg_6)
 {
-    (void)arg_5;
-    (void)arg_6;
+    (void)unused_arg_5;
+    (void)unused_arg_6;
     if (item_count == 0U || item_size == 0U) {
         return 0U;
     }
@@ -486,11 +486,11 @@ uint32_t AM_FASTCALL File_ReadHeader(uint32_t file_path, uint32_t header_output)
 
     read_destination = (int32_t)header_output;
     open_path = (int32_t)file_path;
-    file_handle = lib_fopen((unsigned int)(s_rb), (unsigned int)(g_bitmapReadSourcePath));
+    file_handle = lib_fopen((uint32_t)open_path, (uint32_t)(uintptr_t)s_rb);
     if (file_handle == 0) {
         open_result = 0;
     } else {
-        File_ReadExact(0x10, file_handle, (unsigned int)(g_bitmapReadSourcePath), 0x28d, read_destination, open_path);
+        File_ReadExact((uint32_t)read_destination, 1, 0x10, file_handle, (uint32_t)(uintptr_t)g_bitmapReadSourcePath, 0x28d);
         lib_fclose(file_handle);
         open_result = 1;
     }
@@ -588,7 +588,7 @@ uint32_t ObjUntyped::LoadObjects(void)
         return (uint32_t)g_mapObjectCount;
 
     for (object_index = 0; object_index < g_mapObjectCount; object_index++) {
-        int32_t object_kind = g_mapObjects[object_index].type;
+        int32_t object_type = g_mapObjects[object_index].type;
         struct ObjectSpriteImage *image;
         struct MapObject *rec;
 
@@ -596,14 +596,14 @@ uint32_t ObjUntyped::LoadObjects(void)
         int32_t load_progress = (int32_t)(int64_t)(scale * object_index - g_loadProgressOffset);
         Progress_DrawBar(load_progress, 0x4e20);
         if (g_useImageCache != 0) {
-            struct Image *dat_image = ObjectArchive_AcquireImage(object_kind, g_mapObjects[object_index].subtype, 0);
+            struct Image *dat_image = ObjectArchive_AcquireImage(object_type, g_mapObjects[object_index].subtype, 0);
             g_mapObjects[object_index].image = (struct ObjectSpriteImage *)dat_image;
             if (dat_image != NULL) {
                 origin_delta_x = dat_image->hotspot_x - (int16_t)dat_image->base_hotspot_words[0];
                 origin_dy = dat_image->hotspot_y - (int16_t)dat_image->base_hotspot_words[1];
             }
         } else {
-            struct ObjectAnimation *group = g_objectAnimationGroups[object_kind];
+            struct ObjectAnimation *group = g_objectAnimationGroups[object_type];
             int32_t index = g_mapObjects[object_index].animation_index;
 
             if (group != 0) {
@@ -611,7 +611,7 @@ uint32_t ObjUntyped::LoadObjects(void)
 
                 if (entry->images == 0)
                     ObjectAnimation_LoadImages((uint32_t)object_index, entry, (uint32_t)(int32_t)g_mapObjects[object_index].subtype,
-                                        object_kind, sprite_directory, load_stats);
+                                        object_type, sprite_directory, load_stats);
                 if (entry->images != 0) {
                     if (g_mapObjects[object_index].pickup_flags & 4) {
                         g_mapObjects[object_index].image = &entry->images[entry->base_image_count - 1];
@@ -657,9 +657,9 @@ uint32_t ObjUntyped::LoadObjects(void)
         g_mapObjects[object_index].cell_index =
             (uint32_t)((int16_t)(g_mapObjects[object_index].position_y >> 4) * (int32_t)g_mapCellWidth
                        + (int16_t)(g_mapObjects[object_index].position_x >> 4));
-        g_mapObjects[object_index].field_0x0b8 = (int16_t)(object_index + 1);
+        g_mapObjects[object_index].record_key = (int16_t)(object_index + 1);
         if (g_mapObjects[object_index].type == 25)
-            g_mapObjects[object_index].field_0x0b8 += 5000;
+            g_mapObjects[object_index].record_key += 5000;
 
         rec = &g_mapObjects[object_index];
         Sprite_AllocateCellLinks((int32_t)((uint32_t)rec->image->width + 0x20),
@@ -671,7 +671,7 @@ uint32_t ObjUntyped::LoadObjects(void)
 }
 
 /* 0x444db0 */
-uint32_t AM_FASTCALL ObjectAnimation_LoadImages(uint32_t index, struct ObjectAnimation *animation, uint32_t object_subtype, int32_t object_kind, uint32_t sprite_directory, int32_t *load_stats)
+uint32_t AM_FASTCALL ObjectAnimation_LoadImages(uint32_t index, struct ObjectAnimation *animation, uint32_t object_subtype, int32_t object_type, uint32_t sprite_directory, int32_t *load_stats)
 {
     int32_t image_count;
     int32_t search_done = 0;
@@ -692,7 +692,7 @@ uint32_t AM_FASTCALL ObjectAnimation_LoadImages(uint32_t index, struct ObjectAni
     load_stats[3] = 0;
     load_stats[4] = 0;
 
-    lib_sprintf(object_directory, g_objectDirectoryFormat, sprite_directory, ((const char *const *)g_objectTypeDirectories)[object_kind]);
+    lib_sprintf(object_directory, g_objectDirectoryFormat, sprite_directory, ((const char *const *)g_objectTypeDirectories)[object_type]);
     ((struct ObjUntyped *)((int32_t)(uintptr_t)object_directory))->DriveManager_ChdirDotThenPath();
     lib_sprintf(search_pattern, g_bitmapSearchFormat, object_subtype);
     find_handle = imp_FindFirstFileA(search_pattern, &find_record);
@@ -760,11 +760,11 @@ uint32_t ObjUntyped::File_Exists(void)
     char * file_path = (char *)this;
     struct {
         uint8_t find_record[0x140];
-    } loc_140;
+    } find_data;
     HANDLE find_handle;
     int file_exists;
 
-    find_handle = imp_FindFirstFileA(file_path, (struct _WIN32_FIND_DATAA *)((void *)&loc_140));
+    find_handle = imp_FindFirstFileA(file_path, (struct _WIN32_FIND_DATAA *)((void *)&find_data));
     imp_FindClose(find_handle);
     file_exists = 1;
     if (find_handle == (HANDLE)0xffffffff) {
@@ -845,7 +845,7 @@ uint32_t ObjectArchive_Close(void)
                 struct ObjectArchiveSlot *entries = (struct ObjectArchiveSlot *)(uintptr_t)g_objectArchiveSlots;
                 struct Image *obj = entries[slot_index].image;
                 if (obj != NULL) {
-                    ((struct Image *)(obj))->Image_Release();
+                    ((struct Image *)(obj))->Release();
                     entries = (struct ObjectArchiveSlot *)(uintptr_t)g_objectArchiveSlots;
                     lib_free(entries[slot_index].image);
                 }
@@ -864,9 +864,9 @@ uint32_t ObjectArchive_Close(void)
 }
 
 /* 0x4452a0 */
-int32_t AM_FASTCALL ObjectArchive_PackKey(int32_t object_kind, int32_t object_subtype, int32_t frame_index)
+int32_t AM_FASTCALL ObjectArchive_PackKey(int32_t object_type, int32_t object_subtype, int32_t frame_index)
 {
-    int32_t packed_key = object_kind;
+    int32_t packed_key = object_type;
     packed_key = packed_key << 10;
     packed_key = packed_key + object_subtype;
     packed_key = packed_key << 5;
@@ -1081,14 +1081,14 @@ fail:
 }
 
 /* 0x445790 */
-struct Image * AM_FASTCALL ObjectArchive_AcquireImage(int32_t object_kind, int32_t object_subtype, int32_t frame_index)
+struct Image * AM_FASTCALL ObjectArchive_AcquireImage(int32_t object_type, int32_t object_subtype, int32_t frame_index)
 {
 
     if (g_objectArchiveFile == 0) {
         return NULL;
     }
 
-    int32_t packed_key = ObjectArchive_PackKey(object_kind, object_subtype, frame_index);
+    int32_t packed_key = ObjectArchive_PackKey(object_type, object_subtype, frame_index);
     int32_t slot_index = ((struct ObjUntyped *)(packed_key))->ObjectArchive_FindSlot();
     if (slot_index < 0) {
         return NULL;
@@ -1128,7 +1128,7 @@ void Image::ObjectArchive_ReleaseImage(void)
 #define ENTRY (((struct ObjectArchiveSlot *)(uintptr_t)g_objectArchiveSlots)[slot_index])
     ENTRY.reference_count = (int32_t)((uint32_t)ENTRY.reference_count - 1U);
     if (ENTRY.reference_count <= 0) {
-        ((struct Image *)(ENTRY.image))->Image_Release();
+        ((struct Image *)(ENTRY.image))->Release();
         lib_free(ENTRY.image);
         ENTRY.image = NULL;
     }

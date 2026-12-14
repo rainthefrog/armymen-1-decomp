@@ -48,13 +48,13 @@ int32_t AM_FASTCALL ActionState_SetAction(int32_t action_id, int32_t alternate_a
     adjusted_direction = (int16_t)Sprite_AdjustSequenceDirection(image, frame, requested_direction);
 
     if (action_id >= 5 && action_id <= 7) {
-        if (((struct Weapon *)(unit->weapon))->Weapon_IsReloaded()) {
+        if (((struct Weapon *)(unit->weapon))->IsReloaded()) {
             Unit_StoreFireAimOnce(unit, (uint32_t)adjusted_direction);
             if (frame == -1) {
                 ((struct Sprite *)((struct Sprite *)unit->weapon))->Weapon_ResetReload();
                 ((struct ObjUntyped *)(unit))->Unit_DispatchWeaponFire();
             } else {
-                Sprite_SetFrameCallback(image, (AM_THISCALL void (*)(struct Sprite *))(void *)am_fnaddr_of(&Sprite::Sprite_FireWeaponAndClearCallback), 0xffffffffu,
+                Sprite_SetFrameCallback(image, (void (*)(struct Sprite *))(void *)am_fnaddr_of(&Sprite::FireWeaponAndClearCallback), 0xffffffffu,
                           (uint16_t)action_step->callback_sequence_id);
             }
         } else {
@@ -96,9 +96,9 @@ int32_t AM_FASTCALL ActionState_SetAction(int32_t action_id, int32_t alternate_a
         Sprite_SetNextSequenceAndAngle(image, frame, adjusted_direction);
     }
 
-    ((struct Sprite *)(image))->Sprite_AdvanceChainFrames();
+    ((struct Sprite *)(image))->AdvanceChainFrames();
     Sprite_AdvancePosition(image, 0, 0);
-    ((struct ActionState *)(action_state))->ActionState_ProcessSpriteOverlaps();
+    ((struct ActionState *)(action_state))->ProcessSpriteOverlaps();
     image->flags &= 0xbfffffffu;
     if (unit->flags_0x4_image_bit30_0x8_seq63_64 & 4)
         image->flags |= 0x40000000u;
@@ -149,7 +149,7 @@ uint32_t AM_FASTCALL ActionState_ProjectPosition(int32_t action_id, int32_t alte
     const volatile struct Sprite *linked_sprite = action_state->sprite;
     const struct Trooper *trooper = linked_sprite->unit;
     if (action_id >= 15 && action_id <= 20)
-        return ((struct ActionState *)((int32_t)(intptr_t)action_state))->ActionState_GetSpritePosition();
+        return ((struct ActionState *)((int32_t)(intptr_t)action_state))->GetSpritePosition();
 
     if (action_id >= 5 && action_id <= 7) {
         switch (trooper->weapon->type) {
@@ -175,7 +175,7 @@ uint32_t AM_FASTCALL ActionState_ProjectPosition(int32_t action_id, int32_t alte
         requested_direction = trooper->aim_direction;
 
     int32_t adjusted_direction = (int16_t)Sprite_AdjustSequenceDirection((struct Sprite *)((int32_t)(intptr_t)action_state->sprite), sequence_id, requested_direction);
-    if (action_id >= 5 && action_id <= 7 && !((struct Weapon *)((int32_t)(intptr_t)trooper->weapon))->Weapon_IsReloaded()) {
+    if (action_id >= 5 && action_id <= 7 && !((struct Weapon *)((int32_t)(intptr_t)trooper->weapon))->IsReloaded()) {
         sequence_id = -1;
         if (action_id == 6 && action_state->action != 4) {
             action_step = (const volatile int16_t *)(intptr_t)ActionState_ResolveStep(action_state, 4);
@@ -233,28 +233,28 @@ uint32_t ObjUntyped::Object_ResolveUnitId(void)
 {
     int32_t object_id = (int32_t)this;
 
-    uint32_t object_kind_index = (uint32_t)object_id;
-    object_kind_index = object_kind_index >> 0x16;
-    object_kind_index = object_kind_index & 0xf;
-    object_kind_index = object_kind_index - 1;
+    uint32_t object_type_index = (uint32_t)object_id;
+    object_type_index = object_type_index >> OBJID_TYPE_SHIFT;
+    object_type_index = object_type_index & OBJID_TYPE_MASK;
+    object_type_index = object_type_index - 1;
 
-    if (object_kind_index == 4) {
+    if (object_type_index == OBJ_TYPE_TROOPER - 1) {
         return (uint32_t)((struct ObjUntyped *)(object_id))->ArmyItem_FindTrooperById();
     }
-    if (object_kind_index == 5) {
+    if (object_type_index == OBJ_TYPE_SARGE - 1) {
         return (uint32_t)((struct ObjUntyped *)(object_id))->Army_GetSargeByObjectId();
     }
     return 0;
 }
 
 /* 0x43a190 */
-uint32_t Sprite::Sprite_FireWeaponAndClearCallback(void)
+uint32_t Sprite::FireWeaponAndClearCallback(void)
 {
     struct Sprite * sprite = this;
     struct Sarge *target = sprite->linked_unit;
     ((struct Sprite *)((struct Sprite *)target->current_weapon))->Weapon_ResetReload();
     ((struct ObjUntyped *)(target))->Unit_DispatchWeaponFire();
-    return ((struct Sprite *)(sprite))->Sprite_ClearFrameCallback();
+    return ((struct Sprite *)(sprite))->ClearFrameCallback();
 }
 
 /* 0x43a1b0 */
@@ -262,8 +262,8 @@ uint32_t ObjUntyped::Unit_DispatchWeaponFire(void)
 {
     void * unit = (void *)this;
     ((struct Sarge *)unit)->fire_pending = 0x0;
-    if ((((uint32_t)*(int **)unit) >> 0x16 & 0xf) == 5) {
-        ((struct Trooper *)(unit))->Trooper_FireWeapon();
+    if ((((uint32_t)*(int **)unit) >> OBJID_TYPE_SHIFT & OBJID_TYPE_MASK) == OBJ_TYPE_TROOPER) {
+        ((struct Trooper *)(unit))->FireWeapon();
         return 0;
     }
     ((struct Sarge *)(unit))->Object_UseWeapon();
@@ -276,24 +276,24 @@ uint32_t AM_FASTCALL Unit_StoreFireAimOnce(void *unit, uint32_t aim_direction)
     int32_t object_id;
     object_id = *(int32_t *)unit;
     int32_t army_index;
-    army_index = object_id >> 0x1a;
-    army_index &= 0x7;
+    army_index = object_id >> OBJID_ARMY_SHIFT;
+    army_index &= OBJID_ARMY_MASK;
     army_index--;
     if (((struct ObjUntyped *)(army_index))->Army_IsLocallyControlled() == 0) {
         goto	end;
     }
     object_id = *(int32_t *)unit;
-    int32_t object_kind_index;
-    object_kind_index = object_id >> 0x16;
-    object_kind_index &= 0xf;
-    object_kind_index--;
-    if (object_kind_index == 5) {
+    int32_t object_type_index;
+    object_type_index = object_id >> OBJID_TYPE_SHIFT;
+    object_type_index &= OBJID_TYPE_MASK;
+    object_type_index--;
+    if (object_type_index == OBJ_TYPE_SARGE - 1) {
         ((struct Sarge *)(unit))->Object_StoreFireParameters();
         goto	end;
     }
     if (((char *)unit)[0x26] == 0) {
         ((char *)unit)[0x26] = 1;
-        if (object_kind_index == 4) {
+        if (object_type_index == OBJ_TYPE_TROOPER - 1) {
             Trooper_CalculateAim((struct Trooper *)(unit), aim_direction);
         }
     }
@@ -310,15 +310,15 @@ uint32_t AM_FASTCALL Unit_RefreshFireAim(void *unit, uint32_t aim_direction)
     direction_argument = aim_direction;
     int32_t decoded_id_index;
     decoded_id_index = *(int32_t *)unit_address;
-    decoded_id_index >>= 0x1a;
-    decoded_id_index &= 0x7;
+    decoded_id_index >>= OBJID_ARMY_SHIFT;
+    decoded_id_index &= OBJID_ARMY_MASK;
     decoded_id_index--;
     if (((struct ObjUntyped *)(decoded_id_index))->Army_IsLocallyControlled() == 0) {
         goto	end;
     }
     decoded_id_index = *(int32_t *)unit_address;
-    decoded_id_index >>= 0x16;
-    decoded_id_index &= 0xf;
+    decoded_id_index >>= OBJID_TYPE_SHIFT;
+    decoded_id_index &= OBJID_TYPE_MASK;
     decoded_id_index--;
     if (decoded_id_index == 5) {
         ((struct Sarge *)(unit_address))->Object_StoreFireParameters();
@@ -374,7 +374,7 @@ uint32_t ObjUntyped::Action_GetHeight(void)
 }
 
 /* 0x43a2e0 */
-uint32_t ActionState::ActionState_GetSpritePosition(void)
+uint32_t ActionState::GetSpritePosition(void)
 {
     struct ActionState * action_state = this;
     return action_state->sprite->packed_point;

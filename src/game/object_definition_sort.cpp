@@ -13,7 +13,7 @@
 /* 0x421440 */
 uint32_t Keywords_ClearDefinitions(void)
 {
-    uint32_t *clear_cursor = (uint32_t *)a_4fe730;
+    uint32_t *clear_cursor = (uint32_t *)g_keywordStorageFirstWordAddress;
     uint32_t words_remaining = 0x1b05;
     while (words_remaining != 0) {
         *clear_cursor = 0;
@@ -33,8 +33,8 @@ uint32_t ObjUntyped::ObjectDefinition_FindNextStage(void)
     uintptr_t last_pair_address;
     struct AiKeyEntry *entry;
 
-    if (definition_address > (uintptr_t)a_4ff2c4) {
-        last_pair_address = (uintptr_t)a_4ff2b0 + (uintptr_t)g_variantDefinitionCount * 20U;
+    if (definition_address > (uintptr_t)g_variantDefinitionsAddress) {
+        last_pair_address = (uintptr_t)g_variantDefinitionsBeforeFirst + (uintptr_t)g_variantDefinitionCount * 20U;
         if (definition_address <= last_pair_address) {
             entry = (struct AiKeyEntry *)definition;
             if (entry->category_key == entry[1].category_key &&
@@ -43,8 +43,8 @@ uint32_t ObjUntyped::ObjectDefinition_FindNextStage(void)
         }
     }
 
-    if (definition_address > (uintptr_t)a_4feaf4) {
-        last_pair_address = (uintptr_t)a_4feae0 + (uintptr_t)g_defaultDefinitionCount * 20U;
+    if (definition_address > (uintptr_t)g_defaultDefinitions) {
+        last_pair_address = (uintptr_t)g_defaultDefinitionsBeforeFirst + (uintptr_t)g_defaultDefinitionCount * 20U;
         if (definition_address <= last_pair_address) {
             entry = (struct AiKeyEntry *)definition;
             if (entry->category_key == entry[1].category_key &&
@@ -66,7 +66,7 @@ struct AiKeyEntry * AM_FASTCALL ObjectDefinition_FindByKey(int32_t key_part1, in
 
     variant_search_key = (((key_part1 << 10) + key_part2) << 5) + key_part3;
     if (key_part2 != 0) {
-        struct AiKeyEntry *tbl1 = (struct AiKeyEntry *)a_4ff2c4;
+        struct AiKeyEntry *tbl1 = (struct AiKeyEntry *)g_variantDefinitionsAddress;
         lower_bound = 0;
         upper_bound = (int32_t)g_variantDefinitionCount;
         while (lower_bound < upper_bound) {
@@ -87,7 +87,7 @@ struct AiKeyEntry * AM_FASTCALL ObjectDefinition_FindByKey(int32_t key_part1, in
 
     default_search_key = (key_part1 << 15) + key_part3;
     {
-        struct AiKeyEntry *tbl2 = (struct AiKeyEntry *)a_4feaf4;
+        struct AiKeyEntry *tbl2 = (struct AiKeyEntry *)g_defaultDefinitions;
         lower_bound = 0;
         upper_bound = (int32_t)g_defaultDefinitionCount;
         while (lower_bound < upper_bound) {
@@ -145,12 +145,12 @@ uint32_t ObjectDefinition_SortVariants(void)
         int32_t target_key = (((int32_t)(int16_t)g_variantDefinitions << 10) +
                               (int32_t)(int16_t)g_firstVariantKey) << 5;
         target_key += (int32_t)(int16_t)g_firstVariantStage;
-        struct AiKeyEntry *target = (struct AiKeyEntry *)a_4ff2c4;
+        struct AiKeyEntry *target = (struct AiKeyEntry *)g_variantDefinitionsAddress;
         uint32_t swapped = 0;
 
         int32_t pair_count = (int32_t)(definition_count - 1);
         if (pair_count > 0) {
-            struct AiKeyEntry *entry = (struct AiKeyEntry *)a_4ff2d8;
+            struct AiKeyEntry *entry = (struct AiKeyEntry *)g_secondVariantDefinition;
             for (int32_t i = 0; i < pair_count; i++, entry++) {
                 int32_t entry_key = (((int32_t)entry->category_key << 10) +
                                      (int32_t)entry->variant_key) << 5;
@@ -188,14 +188,14 @@ void ObjectDefinition_SortDefaults(void)
         return;
 
     for (;;) {
-        best = (struct AiKeyEntry *)a_4feaf4;
+        best = (struct AiKeyEntry *)g_defaultDefinitions;
         reference_key = ((((int32_t)best->category_key * 1024) + (int32_t)best->variant_key) * 32)
                   + (int32_t)best->stage_index;
         swapped = 0;
 
         if ((int32_t)(definition_count - 1u) > 0) {
             pair_index = 0;
-            entry = (struct AiKeyEntry *)a_4feb08;
+            entry = (struct AiKeyEntry *)g_secondDefaultDefinition;
             do {
                 entry_key = ((((int32_t)entry->category_key * 1024) + (int32_t)entry->variant_key) * 32)
                             + (int32_t)entry->stage_index;
@@ -227,7 +227,7 @@ uint32_t ObjectDefinition_SortAndProbeStages(void)
     ObjectDefinition_SortVariants();
     ObjectDefinition_SortDefaults();
 
-    rec = (struct AiKeyEntry *)a_4ff2c4;
+    rec = (struct AiKeyEntry *)g_variantDefinitionsAddress;
     definition_index = 0;
     if ((int32_t)(g_variantDefinitionCount - 1) > 0) {
         do {
@@ -241,7 +241,7 @@ uint32_t ObjectDefinition_SortAndProbeStages(void)
         } while (definition_index < (int32_t)(g_variantDefinitionCount - 1));
     }
 
-    rec = (struct AiKeyEntry *)a_4feaf4;
+    rec = (struct AiKeyEntry *)g_defaultDefinitions;
     definition_index = 0;
     probe_result = g_defaultDefinitionCount - 1;
     if ((int32_t)probe_result > 0) {
@@ -272,7 +272,7 @@ uint32_t ObjUntyped::Keywords_LoadDefault(void)
     uint32_t input_result;
 
     g_lineIndex = 0xffffffff;
-    filename_source = s_4b3e40;
+    filename_source = g_defaultFilename;
     filename_length = 0;
     do {
         filename_length++;
@@ -285,9 +285,9 @@ uint32_t ObjUntyped::Keywords_LoadDefault(void)
     }
 
     g_inputFile = 0;
-    g_unused_4fe608 = 0;
+    g_lineBufferFirstByte = 0;
     g_inputResource = 0;
-    resource_handle = (uint32_t)(uintptr_t)imp_FindResourceA(NULL, g_aiFilename, (const char *)(10));
+    resource_handle = (uint32_t)(uintptr_t)imp_FindResourceA(NULL, g_aiFilename, RT_RCDATA);
     g_inputResource = resource_handle;
     if (resource_handle != 0) {
         loaded_resource = (uint32_t)(uintptr_t)imp_LoadResource(NULL, (HRSRC)(uintptr_t)resource_handle);
@@ -301,7 +301,7 @@ uint32_t ObjUntyped::Keywords_LoadDefault(void)
     } else {
         ((struct ObjUntyped *)((int32_t)drive_context))->DriveManager_ChdirDotThenPath();
         input_result = (uint32_t)(uintptr_t)lib_fopen((uint32_t)(uintptr_t)g_aiFilename,
-                                                (uint32_t)(uintptr_t)s_4b03d0);
+                                                (uint32_t)(uintptr_t)g_textReadModeRt);
         g_inputFile = input_result;
         if (input_result != 0) {
             Keywords_DispatchLines();
@@ -318,7 +318,7 @@ cleanup:
     if (g_inputResource != 0) {
         g_inputResource = 0;
     }
-    return Nop_422f70();
+    return Keywords_Nop();
 }
 
 /* 0x4218a0 */
@@ -334,11 +334,11 @@ void ObjUntyped::Keywords_LoadInput(void)
     strcpy(saved_filename, g_aiFilename);
     g_inputFile = 0;
     strcpy(g_aiFilename, input_filename);
-    g_unused_4fe608 = 0;
+    g_lineBufferFirstByte = 0;
     g_inputResource = 0;
     g_campaignCount = 0;
     g_activeScenarioCount = 0;
-    HRSRC resource_handle = imp_FindResourceA(NULL, input_filename, MAKEINTRESOURCEA(10));
+    HRSRC resource_handle = imp_FindResourceA(NULL, input_filename, RT_RCDATA);
     g_inputResource = (uint32_t)resource_handle;
     int input_ready = 0;
     if (resource_handle != NULL) {
@@ -349,7 +349,7 @@ void ObjUntyped::Keywords_LoadInput(void)
             input_ready = 1;
         }
     } else {
-        g_inputFile = lib_fopen((uint32_t)input_filename, (uint32_t)s_4b03d0);
+        g_inputFile = lib_fopen((uint32_t)input_filename, (uint32_t)g_textReadModeRt);
         input_ready = g_inputFile != 0;
     }
     if (input_ready) {
@@ -366,7 +366,7 @@ void ObjUntyped::Keywords_LoadInput(void)
     }
     if (g_inputResource != 0)
         g_inputResource = 0;
-    Nop_422f70();
+    Keywords_Nop();
 }
 
 /* 0x421a00 */
@@ -405,8 +405,8 @@ uint32_t Keywords_DispatchLines(void)
         } else {
             struct KeywordEntry *rec = (struct KeywordEntry *)(uintptr_t)Keywords_FindEntry();
 
-            if (rec != NULL && rec->field_0x008 != NULL) {
-                rec->field_0x008(rec->argument);
+            if (rec != NULL && rec->callback != NULL) {
+                rec->callback(rec->argument);
             }
         }
     } while (end_of_input == 0);

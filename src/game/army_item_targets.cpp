@@ -17,12 +17,12 @@ uint32_t ObjectDefinition_GetDefaultCount(void)
 }
 
 /* 0x4232f0 */
-uint32_t AM_FASTCALL Obj_CallFn43b020OnField0x10IfNonNull_4232f0(struct Game *receiver)
+uint32_t AM_FASTCALL Game_GetFrameHandlerRange(struct Game *receiver)
 {
     uint32_t dispatch_result = 0;
     void (*frame_handler)(void) = receiver->frame_handler;
     if (frame_handler != 0) {
-        dispatch_result = ((struct ObjUntyped *)((int32_t)(uintptr_t)frame_handler))->Obj43b480_JumpTableOnField0x4_43b020();
+        dispatch_result = ((struct ObjUntyped *)((int32_t)(uintptr_t)frame_handler))->Object_GetRangeByField0x04();
     }
     return dispatch_result;
 }
@@ -41,8 +41,8 @@ void AM_FASTCALL ArmyItem_ChooseDefenderTarget(struct ArmyItem *attacker, struct
         return;
     }
 
-    int32_t attacker_army = (((int32_t)attacker->object_id >> 26) & 7) - 1;
-    int32_t defender_army = (((int32_t)defender->object_id >> 26) & 7) - 1;
+    int32_t attacker_army = OBJID_ARMY_PLUS1((int32_t)attacker->object_id) - 1;
+    int32_t defender_army = OBJID_ARMY_PLUS1((int32_t)defender->object_id) - 1;
     if (attacker_army == defender_army) {
         return;
     }
@@ -72,7 +72,7 @@ void AM_FASTCALL ArmyItem_ChooseDefenderTarget(struct ArmyItem *attacker, struct
 }
 
 /* 0x4233e0 */
-uint32_t NodeReference::NodeReference_MoveNode(void)
+uint32_t NodeReference::MoveNode(void)
 {
     struct NodeReference * node_reference = this;
     struct Sarge *node;
@@ -89,36 +89,36 @@ uint32_t ObjUntyped::ArmyItem_RefreshTargets(void)
     int32_t army_item = (int32_t)this;
     struct ArmyItem *item = (struct ArmyItem *)(uintptr_t)army_item;
     int32_t target_mode = item->position;
-    struct Trooper *candidate = (struct Trooper *)(uintptr_t)((struct ObjUntyped *)(army_item))->Obj_GetField0cOfPtr10_OrZero();
+    struct Trooper *potential_target = (struct Trooper *)(uintptr_t)((struct ObjUntyped *)(army_item))->Obj_GetField0cOfPtr10_OrZero();
 
-    if (candidate == NULL)
+    if (potential_target == NULL)
         return 0;
 
-    int32_t candidate_kind = (int32_t)(((uint32_t)((int32_t)candidate->object_id >> 22)) & 0xf) - 1;
+    int32_t potential_target_type = (int32_t)(((uint32_t)((int32_t)potential_target->object_id >> OBJID_TYPE_SHIFT)) & OBJID_TYPE_MASK) - 1;
 
     if (target_mode == 1) {
         struct ArmyItem *group = (struct ArmyItem *)(uintptr_t)item->cell;
         int32_t last_slot_index = group->last_trooper_index;
 
         if (last_slot_index >= 0) {
-            struct Trooper *first = candidate;
+            struct Trooper *first = potential_target;
             for (int32_t i = 0; i <= group->last_trooper_index; i++) {
                 struct Trooper *entry = group->troopers[i];
-                if (candidate_kind == 1)
-                    candidate = ArmyItem_FindNearestLivingTrooper((struct ArmyItem *)first,
+                if (potential_target_type == OBJ_TYPE_UNIT - 1)
+                    potential_target = ArmyItem_FindNearestLivingTrooper((struct ArmyItem *)first,
                                           &entry->position);
-                entry->target = candidate;
+                entry->target = potential_target;
             }
             return (uint32_t)(uintptr_t)group;
         }
         return item->cell;
     }
 
-    if (candidate_kind == 1) {
+    if (potential_target_type == OBJ_TYPE_UNIT - 1) {
         uint32_t item_position = ((struct Trooper *)(army_item))->TargetNode_GetPackedOwnerPosition();
-        candidate = ArmyItem_FindNearestLivingTrooper((struct ArmyItem *)candidate, &item_position);
+        potential_target = ArmyItem_FindNearestLivingTrooper((struct ArmyItem *)potential_target, &item_position);
     }
-    ((struct Trooper *)(uintptr_t)item->cell)->target = candidate;
+    ((struct Trooper *)(uintptr_t)item->cell)->target = potential_target;
     return item->cell;
 }
 
@@ -131,7 +131,7 @@ uint32_t ObjUntyped::NodeList_RefreshFlaggedNodes(void)
         while (node_address != 0) {
             uint32_t flag_match = TargetNode_HasFlags((struct CObArray *)(node_address), 0x8000000);
             if (flag_match != 0) {
-                ((struct TargetNode *)(node_address))->TargetNode_ValidateCandidate();
+                ((struct TargetNode *)(node_address))->ValidatePotentialTarget();
             }
             node_address = *(int32_t *)node_address;
         }
@@ -140,10 +140,10 @@ uint32_t ObjUntyped::NodeList_RefreshFlaggedNodes(void)
 }
 
 /* 0x423500 */
-uint32_t AM_FASTCALL NodeList_LinkOwner(uint32_t arg_1, uint32_t arg_2, struct TargetOwner *node_owner, uint32_t arg_4)
+uint32_t AM_FASTCALL NodeList_LinkOwner(uint32_t army_idx, uint32_t type, struct TargetOwner *node_owner, uint32_t flags)
 {
 
-    if (TargetGrid_RegisterObject(arg_1, arg_2, node_owner, arg_4) != 0) {
+    if (TargetGrid_RegisterObject(army_idx, type, node_owner, flags) != 0) {
         node_owner->node = NULL;
         return 1;
     }
@@ -162,7 +162,7 @@ uint32_t ObjUntyped::NodeList_UnlinkOwner(void)
 }
 
 /* 0x423550 */
-uint32_t Nop_423550(void)
+uint32_t ArmyItem_Nop(void)
 {
     return 0;
 }

@@ -140,8 +140,8 @@ int32_t AM_FASTCALL Sprite_CompareDrawOrder(struct Sprite *a1, struct Sprite *a2
         return -1;
     }
 
-    int16_t field_0x010 = a1->x;
-    int32_t result = ((field_0x010 <= ax) - 1) & 2;
+    int16_t a1_x = a1->x;
+    int32_t result = ((a1_x <= ax) - 1) & 2;
     result = result - 1;
     return result;
 }
@@ -314,30 +314,30 @@ void AM_FASTCALL Sprite_ReorderDrawLink(struct SpriteSortNode *node, struct Spri
 }
 
 /* 0x42cf60 */
-uint32_t AM_FASTCALL List_UnlinkNode(int32_t arg_1, void *arg_2)
+uint32_t AM_FASTCALL List_UnlinkNode(int32_t node, void *list_head)
 {
     int esi = 0;
-    int *ecx = (int *)arg_1;
-    int **edx = (int **)arg_2;
-    int *field_0x004 = ecx + 1;
-    int *field_0x008 = ecx + 2;
+    int *ecx = (int *)node;
+    int **edx = (int **)list_head;
+    int *prev_link_slot = ecx + 1;
+    int *next_link_slot = ecx + 2;
 
-    if (*field_0x004 == esi) {
-        *edx = (int *)(*field_0x008);
-        if (*field_0x008 != esi) {
-            ((int *)*field_0x008)[1] = esi;
-            *field_0x008 = esi;
-            *field_0x004 = esi;
+    if (*prev_link_slot == esi) {
+        *edx = (int *)(*next_link_slot);
+        if (*next_link_slot != esi) {
+            ((int *)*next_link_slot)[1] = esi;
+            *next_link_slot = esi;
+            *prev_link_slot = esi;
             return 0;
         }
     } else {
-        ((int *)*field_0x004)[2] = *field_0x008;
-        if (*field_0x008 != esi) {
-            ((int *)*field_0x008)[1] = *field_0x004;
+        ((int *)*prev_link_slot)[2] = *next_link_slot;
+        if (*next_link_slot != esi) {
+            ((int *)*next_link_slot)[1] = *prev_link_slot;
         }
     }
-    *field_0x008 = esi;
-    *field_0x004 = esi;
+    *next_link_slot = esi;
+    *prev_link_slot = esi;
     return 0;
 }
 
@@ -462,15 +462,15 @@ uint32_t AM_FASTCALL Sprite_RelinkMovedCells(void *p, int32_t force)
 }
 
 /* 0x42d2e0 */
-int32_t AM_FASTCALL Sprite_AllocateCellLinks(int32_t arg_1, int32_t arg_2, struct Sprite *obj, uint32_t grid_type)
+int32_t AM_FASTCALL Sprite_AllocateCellLinks(int32_t width, int32_t height, struct Sprite *obj, uint32_t grid_type)
 {
 
     struct CellGrid *grid = (grid_type <= 3U) ? (g_spriteGrids + grid_type) : NULL;
 
     int32_t shift = grid->shift & 0x1F;
 
-    int32_t x = arg_1;
-    int32_t y = arg_2;
+    int32_t x = width;
+    int32_t y = height;
     if (x > 2)
         x -= 2;
     if (y > 2)
@@ -524,7 +524,7 @@ int32_t AM_FASTCALL Sprite_AllocateCellLinks(int32_t arg_1, int32_t arg_2, struc
 }
 
 /* 0x42d420 */
-uint32_t Sprite::Sprite_FreeCellLinks(void)
+uint32_t Sprite::FreeCellLinks(void)
 {
     struct Sprite * obj = this;
     struct CellGrid *grid;
@@ -618,7 +618,7 @@ void AM_FASTCALL Sprite_UpdateGridImage(struct Sprite *obj, int32_t grid_type, s
 
     Sprite_DeactivateChain(obj, 0);
     Sprite_ForceRelinkCells(obj, 0);
-    ((struct Sprite *)(obj))->Sprite_FreeCellLinks();
+    ((struct Sprite *)(obj))->FreeCellLinks();
     obj->grid_type = grid_type;
     obj->current_image = img;
     Sprite_ActivateChain(obj, 0);
@@ -632,7 +632,7 @@ void AM_FASTCALL Sprite_UpdateGridImage(struct Sprite *obj, int32_t grid_type, s
 }
 
 /* 0x42d610 */
-void Viewport_Update_42d610(void)
+void Viewport_Update(void)
 {
 
     Viewport_ApplyShake();
@@ -651,7 +651,7 @@ void Viewport_Update_42d610(void)
 
     IDirectDrawSurface_BltFast(g_backSurface, 0, 0, g_mapDrawSurface, &src_rect, DDBLTFAST_WAIT);
 
-    g_4e2fe4_viewport = g_viewportBounds;
+    g_previousViewportRect = g_viewportBounds;
     g_viewportRedrawState = 2U;
 
     DamageRect_ResetList();
@@ -660,7 +660,7 @@ void Viewport_Update_42d610(void)
     Sarge_DrawClippedImage();
 
     struct ArmyItem *selected = (struct ArmyItem *)(uintptr_t)g_selectedItem;
-    if (selected != NULL && (((selected->object_id >> 22) & 0xfU) == 2U)) {
+    if (selected != NULL && (((selected->object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK_U) == 2U)) {
         for (int32_t i = 0; i <= selected->last_trooper_index; i++) {
             ((struct Trooper *)(selected->troopers[i]))->Sprite_RemapOverlay();
         }
@@ -846,7 +846,7 @@ uint32_t ObjUntyped::Viewport_RedrawIntersectingDamage(void)
 }
 
 /* 0x42e3d0 */
-uint32_t Nop_42e3d0(void)
+uint32_t Tile_Nop(void)
 {
     return 0;
 }
@@ -875,7 +875,7 @@ uint32_t ObjUntyped::Viewport_RedrawRect(void)
     g_useSpriteSortPriority = 1;
     Grid_DrawSortedSprites((struct DrawBounds *)(rect), &g_spriteGrids[2]);
 
-    return Nop_42e3d0();
+    return Tile_Nop();
 }
 
 /* 0x42e460 */
@@ -893,7 +893,7 @@ uint32_t Surface_WithLockedMapPixels(void)
 void Viewport_ScrollRedraw(void)
 {
     RECT *const view = &g_viewportBounds;
-    RECT *const cached = &g_4e2fe4_viewport;
+    RECT *const cached = &g_previousViewportRect;
     if (view->top == view->bottom || view->left == view->right) {
         Surface_ClearBack();
         return;
@@ -1127,8 +1127,8 @@ uint32_t AM_FASTCALL Grid_DrawSortedSprites(struct DrawBounds *area, struct Cell
 /* 0x42ea80 */
 void ObjUntyped::DrawList_DrawSprites(void)
 {
-    void * arg_1 = (void *)this;
-    const RECT *rect = (const struct tagRECT *)(arg_1);
+    void * draw_rect = (void *)this;
+    const RECT *rect = (const struct tagRECT *)(draw_rect);
     const struct CellGrid *grid = &g_spriteGrids[3];
     unsigned shift = (unsigned)grid->shift & 31;
 
@@ -1400,15 +1400,15 @@ void AM_FASTCALL Sprite_DrawClipped(struct SpriteDrawEntry *obj, const struct ta
 }
 
 /* 0x42f1d0 */
-uint32_t AM_FASTCALL Grid_Resize(void *arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4)
+uint32_t AM_FASTCALL Grid_Resize(void *cell_grid, int32_t width, int32_t height, int32_t shift)
 {
 
-    int32_t *grid = (int32_t *)arg_1;
+    int32_t *grid = (int32_t *)cell_grid;
 
-    int32_t row_width = (arg_2 << 4) >> arg_4;
-    int32_t col_count = (arg_3 << 4) >> arg_4;
+    int32_t row_width = (width << 4) >> shift;
+    int32_t col_count = (height << 4) >> shift;
 
-    grid[2] = arg_4;
+    grid[2] = shift;
 
     grid[0] = row_width;
     grid[1] = col_count;
@@ -1442,8 +1442,8 @@ uint32_t AM_FASTCALL Grid_Resize(void *arg_1, int32_t arg_2, int32_t arg_3, int3
 /* 0x42f250 */
 uint32_t ObjUntyped::Grid_FreeCells(void)
 {
-    void * arg_1 = (void *)this;
-    uint32_t *esi = (uint32_t *)arg_1;
+    void * grid = (void *)this;
+    uint32_t *esi = (uint32_t *)grid;
     if (esi[4] != 0) {
         uint32_t ecx = esi[0];
         uint32_t eax = 0;
@@ -1499,7 +1499,7 @@ uint32_t AM_FASTCALL DamageRect_Append(uint32_t a1, uint32_t a2, uint32_t a3, ui
 }
 
 /* 0x42f350 */
-static void unlink_42f350(const struct DamageRectNode *n)
+static void DamageRect_UnlinkNode(const struct DamageRectNode *n)
 {
     g_damageRectNodes[n->previous_index].next_index = n->next_index;
     if (n->next_index == 0)
@@ -1517,7 +1517,7 @@ uint32_t ObjUntyped::DamageRect_QueueUncoveredArea(void)
     uint32_t result;
     uint32_t index;
 
-    result = Rect_Intersect(rect, &g_4e2fe4_viewport, &r);
+    result = Rect_Intersect(rect, &g_previousViewportRect, &r);
     if (result == 0)
         return result;
     if (g_damageRectTailIndex + 1 >= 500) {
@@ -1551,11 +1551,11 @@ uint32_t ObjUntyped::DamageRect_QueueUncoveredArea(void)
             case 4: case 5: case 7: case 8: case 13: case 14: case 16: case 17:
             case 31: case 32: case 34: case 35: case 43: case 44:
             case 41:
-                unlink_42f350(n);
+                DamageRect_UnlinkNode(n);
                 break;
             case 30:
                 r.bottom = n->rect.bottom;
-                unlink_42f350(n);
+                DamageRect_UnlinkNode(n);
                 break;
             case 9:
                 r.right = n->rect.right;
@@ -1566,7 +1566,7 @@ uint32_t ObjUntyped::DamageRect_QueueUncoveredArea(void)
                 break;
             case 10:
                 r.right = n->rect.right;
-                unlink_42f350(n);
+                DamageRect_UnlinkNode(n);
                 break;
             case 18:
                 DamageRect_Append(n->rect.left, r.bottom, n->rect.right, n->rect.bottom);
@@ -1596,7 +1596,7 @@ uint32_t ObjUntyped::DamageRect_QueueUncoveredArea(void)
                 break;
             case 50:
                 r.top = n->rect.top;
-                unlink_42f350(n);
+                DamageRect_UnlinkNode(n);
                 break;
             case 56:
                 DamageRect_Append(r.right, n->rect.top, n->rect.right, n->rect.bottom);
@@ -1615,7 +1615,7 @@ uint32_t ObjUntyped::DamageRect_QueueUncoveredArea(void)
                 break;
             case 70:
                 r.left = n->rect.left;
-                unlink_42f350(n);
+                DamageRect_UnlinkNode(n);
                 break;
             case 78: case 79:
                 r.left = n->rect.right;
@@ -1895,9 +1895,9 @@ int32_t ObjUntyped::Grid_CollectPointHits(void)
 /* 0x42fce0 */
 uint32_t ObjUntyped::Grid_HasPointHit(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t point = (uint32_t)this;
     uint32_t eax;
-    uint32_t esi = arg_1;
+    uint32_t esi = point;
 
     g_stopAtFirstPointHit = 1;
 
@@ -1995,8 +1995,8 @@ struct GridObject * AM_FASTCALL Grid_CollectRectOverlaps(const struct tagRECT *r
 /* 0x42ff20 */
 uint32_t ObjUntyped::Grid_CollectAllRectOverlaps(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    int32_t r1 = (int)(Grid_CollectRectOverlaps((const struct tagRECT *)(arg_1), (struct CellGrid *)(g_thirdSpriteGrid), 0));
-    int32_t r2 = (int)(Grid_CollectRectOverlaps((const struct tagRECT *)(arg_1), (struct CellGrid *)(g_secondSpriteGrid), (struct GridObject *)(r1)));
-    return (uint32_t)Grid_CollectRectOverlaps((const struct tagRECT *)(arg_1), (struct CellGrid *)(g_firstSpriteGrid), (struct GridObject *)(r2));
+    uint32_t rect = (uint32_t)this;
+    int32_t r1 = (int)(Grid_CollectRectOverlaps((const struct tagRECT *)(rect), (struct CellGrid *)(g_thirdSpriteGrid), 0));
+    int32_t r2 = (int)(Grid_CollectRectOverlaps((const struct tagRECT *)(rect), (struct CellGrid *)(g_secondSpriteGrid), (struct GridObject *)(r1)));
+    return (uint32_t)Grid_CollectRectOverlaps((const struct tagRECT *)(rect), (struct CellGrid *)(g_firstSpriteGrid), (struct GridObject *)(r2));
 }

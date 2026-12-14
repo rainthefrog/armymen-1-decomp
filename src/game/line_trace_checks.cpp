@@ -15,15 +15,15 @@ uint32_t ObjUntyped::Grid_IsCellAtTraceThreshold(void)
 {
     int32_t cell_index = (int32_t)this;
     uint8_t cell_trace_value = *(uint8_t *)(cell_index + g_cellMaxObjectWeights);
-    uint32_t trace_threshold = g_cellTraceThreshold;
-    uint32_t cell_blocks_trace = (cell_trace_value >= trace_threshold);
+    int32_t trace_threshold = (int32_t)g_cellTraceThreshold;
+    uint32_t cell_blocks_trace = ((int32_t)cell_trace_value >= trace_threshold);
     return cell_blocks_trace;
 }
 
 /* 0x43b2e0 */
 int32_t AM_FASTCALL Weapon_CheckRangeAndLine(struct Weapon *active_weapon, struct ObjectHeader *firing_object, uint32_t aim_cell)
 {
-    int32_t weapon_kind;
+    int32_t weapon_type;
     int32_t maximum_range;
     int32_t minimum_range;
     int32_t target_distance;
@@ -32,9 +32,9 @@ int32_t AM_FASTCALL Weapon_CheckRangeAndLine(struct Weapon *active_weapon, struc
     uint32_t line_cell_count;
     int32_t line_cell_index;
 
-    weapon_kind = active_weapon->type;
+    weapon_type = active_weapon->type;
     maximum_range = (int32_t)((struct ObjUntyped *)(firing_object))->Object_GetWeaponRange();
-    minimum_range = ((struct ObjUntyped *)(weapon_kind))->Weapon_GetMinRange();
+    minimum_range = ((struct ObjUntyped *)(weapon_type))->Weapon_GetMinRange();
     target_distance = (int32_t)((uint32_t)Map_ApproximateCellDistance((uint32_t)firing_object->cell_index, aim_cell) << 4);
 
     if (target_distance > maximum_range) {
@@ -43,7 +43,7 @@ int32_t AM_FASTCALL Weapon_CheckRangeAndLine(struct Weapon *active_weapon, struc
     if (target_distance < minimum_range) {
         return -2;
     }
-    if (weapon_kind == 2 || weapon_kind == 5) {
+    if (weapon_type == WEAPON_GRENADE || weapon_type == WEAPON_MORTAR) {
         return 1;
     }
 

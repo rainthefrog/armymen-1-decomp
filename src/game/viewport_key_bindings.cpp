@@ -56,7 +56,7 @@ uint32_t ObjUntyped::Viewport_CenterOverrideOnSprite(void)
 }
 
 /* 0x46bb60 */
-uint32_t AM_FASTCALL Viewport_ApplyOverrideCenterDelta(uint32_t arg_1, uint32_t point_y, uint32_t arg_3)
+uint32_t AM_FASTCALL Viewport_ApplyOverrideCenterDelta(uint32_t point_x, uint32_t point_y, uint32_t unknown_unused_argument)
 {
     uint32_t incoming_eax = 0;
 
@@ -64,38 +64,38 @@ uint32_t AM_FASTCALL Viewport_ApplyOverrideCenterDelta(uint32_t arg_1, uint32_t 
     {
         uint32_t (AM_FASTCALL *forward)(uint32_t, uint32_t) =
             (uint32_t (AM_FASTCALL *)(uint32_t, uint32_t))Viewport_ApplyCenterAndVerticalDelta;
-        return forward(arg_1, point_y);
+        return forward(point_x, point_y);
     }
 
     return (incoming_eax & 0xffffff00u) | g_bindingOverrideActive;
 }
 
 /* 0x46bb80 */
-uint32_t AM_STDCALL Event_ReturnFour(uint32_t arg_1)
+uint32_t AM_STDCALL Event_ReturnFour(uint32_t unknown_unused_argument)
 {
     return 0x4;
 }
 
 /* 0x46bb90 */
-uint32_t Nop_46bb90(void)
+uint32_t ViewportKeyBindings_Nop1(void)
 {
     return 0;
 }
 
 /* 0x46bba0 */
-uint32_t Nop_46bba0(void)
+uint32_t ViewportKeyBindings_Nop2(void)
 {
     return 0;
 }
 
 /* 0x46bbb0 */
-uint32_t Nop_46bbb0(void)
+uint32_t ViewportKeyBindings_Nop3(void)
 {
     return 0;
 }
 
 /* 0x46bbc0 */
-uint32_t Nop_46bbc0(void)
+uint32_t ViewportKeyBindings_Nop4(void)
 {
     return 0;
 }

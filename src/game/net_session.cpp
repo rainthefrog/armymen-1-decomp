@@ -18,14 +18,14 @@ uint32_t Net_InitPacketHeaders(void)
 {
     g_rosterPacketType = 8;
     g_startPlayPacketLength = 8;
-    g_unused_507388 = 1;
-    g_unused_50738c = 0x404;
-    g_unused_6771d0 = 2;
-    g_unused_6771d4 = 0x10;
+    g_unknownPacketType1 = 1;
+    g_unknownPacketLength1 = 0x404;
+    g_unknownPacketType2 = 2;
+    g_unknownPacketLength2 = 0x10;
     g_textPacketType = 3;
     g_textPacketLength = 0x108;
-    g_unused_506f80 = 4;
-    g_unused_506f84 = 0x10;
+    g_unknownPacketType4 = 4;
+    g_unknownPacketLength4 = 0x10;
     g_sessionStartPacketType = 5;
     g_sessionStartPacketLength = 0xd4;
     g_rosterPacketLength = 0x128;
@@ -38,25 +38,25 @@ uint32_t Net_InitPacketHeaders(void)
     g_slotRequestPacketType = 9;
     g_slotRequestPacketLength = 0xc;
     g_startPlayPacketType = 10;
-    g_unused_5079a8 = 0xd;
-    g_unused_5079ac = 0x10c;
+    g_unknownPacketType13 = 0xd;
+    g_unknownPacketLength13 = 0x10c;
     g_pendingBatchType = 0xb;
     g_pendingBatchLength = 0x400;
     g_batchPacketType = 0xb;
     g_batchPacketLength = 0x14;
-    g_unused_506668 = 0xb;
-    g_unused_50666c = 0x14;
+    g_unknownPacketType11 = 0xb;
+    g_unknownPacketLength11 = 0x14;
     g_immediateResendPacket = 0xb;
-    g_unused_506b84 = 0x400;
+    g_immediateResendPacketLength = 0x400;
     g_resendRequestPacket = 0xc;
     g_replyPacketLength = 0x10;
-    g_unused_505e38 = 0x10;
-    g_unused_505e3c = 0x14;
+    g_unknownReplyPacketWord1 = 0x10;
+    g_unknownReplyPacketWord2 = 0x14;
     return 0;
 }
 
 /* 0x424e20 */
-uint32_t ReturnConst_0_424e20(void)
+uint32_t NetSession_ReturnZero(void)
 {
     return 0;
 }
@@ -66,11 +66,11 @@ uint32_t ObjUntyped::Net_DispatchPacket(uint32_t lookup_player_id, uint32_t send
 {
     void * packet = (void *)this;
     struct Action {
-        uint32_t field_0x000;
-        uint32_t field_0x004;
-        uint32_t field_0x008;
+        uint32_t message_type;
+        uint32_t padding_0x004;
+        uint32_t payload;
     } *action = (struct Action *)packet;
-    uint32_t type_index = action->field_0x000 - 1U;
+    uint32_t type_index = action->message_type - 1U;
 
     if (type_index > 0xeU) {
         return type_index;
@@ -78,7 +78,7 @@ uint32_t ObjUntyped::Net_DispatchPacket(uint32_t lookup_player_id, uint32_t send
 
     switch (type_index) {
     case 0:
-        g_unused_6771d8 = action->field_0x008;
+        g_unknownPacketPayloadWord = action->payload;
         g_receivedPacketChecksum = ((struct ObjUntyped *)(packet))->Net_ComputePacketChecksum();
         return g_receivedPacketChecksum;
     case 1:
@@ -87,10 +87,10 @@ uint32_t ObjUntyped::Net_DispatchPacket(uint32_t lookup_player_id, uint32_t send
     case 12:
         return type_index;
     case 2:
-        if (((struct Game *)(g_game))->Game_GetState() != 3) {
-            return Dashboard_AppendText((char *)((uint32_t)(uintptr_t)&action->field_0x008));
+        if (((struct Game *)(g_game))->GetState() != 3) {
+            return Dashboard_AppendText((char *)((uint32_t)(uintptr_t)&action->payload));
         }
-        return ((struct ObjUntyped *)((char *)&action->field_0x008))->Lobby_AppendChatLine();
+        return ((struct ObjUntyped *)((char *)&action->payload))->Lobby_AppendChatLine();
     case 4:
         return ((struct ObjUntyped *)((int32_t)(uintptr_t)packet))->Lobby_HandleSessionStart();
     case 5:
@@ -111,7 +111,7 @@ uint32_t ObjUntyped::Net_DispatchPacket(uint32_t lookup_player_id, uint32_t send
 
         Net_DispatchBatchMessages((struct NetConnection *)((int32_t)(uintptr_t)packet), sender_player_id);
         player_record = ((struct ObjUntyped *)((int32_t)lookup_player_id))->Net_FindPlayerRecord();
-        return Net_ClearReceiveSequenceMark((struct NetPlayerRecord *)(player_record), action->field_0x008);
+        return Net_ClearReceiveSequenceMark((struct NetPlayerRecord *)(player_record), action->payload);
     }
     case 13:
         return ((struct ObjUntyped *)((int32_t)(uintptr_t)packet))->Net_ApplySendSettings();
@@ -253,7 +253,7 @@ uint32_t ObjUntyped::Net_BroadcastBatch(void)
     obj = g_netConnection;
     obj->last_broadcast_tick = (int32_t)current_tick;
     g_batchPacketLength = 0x14U;
-    ((struct NetQueue *)(&g_packetQueue))->NetQueue_GetCount();
+    ((struct NetQueue *)(&g_packetQueue))->GetCount();
     return 1U;
 }
 
@@ -267,10 +267,10 @@ void Message425330::Net_AppendBatchMessage(void)
         struct NetConnection *o = g_netConnection;
         if (o->session_active == 0 || (uint32_t)o->slot_count < 2)
             return;
-        Nop_434890();
+        NetPacketQueue_Nop5();
         int32_t mapped_army = (int32_t)((struct NetConnection *)(g_netConnection))->Net_GetSlotArmy((int32_t)OBJID_ARMY_PLUS1(object_message->object_id) - 1);
         if (object_message->object_id != 0 && mapped_army >= 0 && mapped_army <= 3)
-            object_message->object_id = (object_message->object_id & ~0x1c000000u) | ((uint32_t)(mapped_army + 1) << 26);
+            object_message->object_id = (object_message->object_id & ~OBJID_ARMY_BITS_U) | ((uint32_t)(mapped_army + 1) << OBJID_ARMY_SHIFT);
         uint32_t message_length = object_message->length;
         if (message_length + g_batchPacketLength < (uint32_t)g_netConnection->packet_size_limit) {
             memcpy(g_batchPacketBytes + g_batchPacketLength, object_message, message_length);
@@ -340,16 +340,16 @@ uint32_t AM_FASTCALL Net_BroadcastGameFlags(uint32_t flag_state, uint32_t flag_m
 {
     struct Game * game;
     game = g_game;
-    int32_t field_0x068;
-    field_0x068 = game->network_role;
-    if (field_0x068 == 0) {
+    int32_t network_role;
+    network_role = game->network_role;
+    if (network_role == 0) {
         goto	end;
     }
     struct NetConnection * obj;
     obj = g_netConnection;
-    int32_t field_0x284;
-    field_0x284 = obj->session_active;
-    if (field_0x284 == 0) {
+    int32_t session_active;
+    session_active = obj->session_active;
+    if (session_active == 0) {
         goto	end;
     }
     g_gameFlagsPacketState = flag_state;
@@ -370,66 +370,66 @@ uint32_t AM_FASTCALL Net_ApplyPeerGameFlags(int32_t flag_message, uint32_t sende
     low_mask = (uint8_t)edi->map_object_cell_alias;
 
     if ((low_mask & 0x8) == 0) {
-        goto	loc_42558e;
+        goto	check_cell_alias_flags;
     }
 
     uint32_t flag_state;
     flag_state = edi->header_height_word;
     if (flag_state != 0) {
         if (sender_slot == 1) {
-            ((struct Game *)(g_game))->Game_SetFlags(0x10);
+            ((struct Game *)(g_game))->SetFlags(0x10);
         }
         if (sender_slot == 2) {
-            ((struct Game *)(g_game))->Game_SetFlags(0x20);
+            ((struct Game *)(g_game))->SetFlags(0x20);
         }
         if (sender_slot == 3) {
-            ((struct Game *)(g_game))->Game_SetFlags(0x40);
+            ((struct Game *)(g_game))->SetFlags(0x40);
         }
-        goto	loc_42558e;
+        goto	check_cell_alias_flags;
     }
 
     if (sender_slot == 1) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x10);
+        ((struct Game *)(g_game))->ClearFlags(0x10);
     }
     if (sender_slot == 2) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x20);
+        ((struct Game *)(g_game))->ClearFlags(0x20);
     }
     if (sender_slot == 3) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x40);
+        ((struct Game *)(g_game))->ClearFlags(0x40);
     }
 
-loc_42558e:
+check_cell_alias_flags:
     uint32_t high_mask;
     high_mask = (uint32_t)(edi->map_object_cell_alias >> 8);
     if ((high_mask & 0x40) == 0) {
-        goto	loc_425622;
+        goto	done;
     }
 
     flag_state = edi->header_height_word;
     if (flag_state == 0) {
         if (sender_slot == 1) {
-            ((struct Game *)(g_game))->Game_ClearFlags(0x8000);
+            ((struct Game *)(g_game))->ClearFlags(0x8000);
         }
         if (sender_slot == 2) {
-            ((struct Game *)(g_game))->Game_ClearFlags(0x10000);
+            ((struct Game *)(g_game))->ClearFlags(0x10000);
         }
         if (sender_slot == 3) {
-            ((struct Game *)(g_game))->Game_ClearFlags(0x20000);
+            ((struct Game *)(g_game))->ClearFlags(0x20000);
         }
-        goto	loc_425622;
+        goto	done;
     }
 
     if (sender_slot == 1) {
-        ((struct Game *)(g_game))->Game_SetFlags(0x8000);
+        ((struct Game *)(g_game))->SetFlags(0x8000);
     }
     if (sender_slot == 2) {
-        ((struct Game *)(g_game))->Game_SetFlags(0x10000);
+        ((struct Game *)(g_game))->SetFlags(0x10000);
     }
     if (sender_slot == 3) {
-        ((struct Game *)(g_game))->Game_SetFlags(0x20000);
+        ((struct Game *)(g_game))->SetFlags(0x20000);
     }
 
-loc_425622:
+done:
     return 0;
 }
 
@@ -437,11 +437,11 @@ loc_425622:
 void ObjUntyped::Net_BroadcastReadyState(void)
 {
     uint32_t ready_state = (uint32_t)this;
-    int32_t local_slot;
+    int32_t own_slot;
     int32_t slot_index;
 
-    local_slot = Net_FindRemotePlayerSlot(g_netConnection->local_player_id);
-    g_netConnection->player_ready[local_slot] = ready_state;
+    own_slot = Net_FindRemotePlayerSlot(g_netConnection->local_player_id);
+    g_netConnection->player_ready[own_slot] = ready_state;
     g_readyPacketState = ready_state;
     Net_SendPacket(g_readyPacket, 0, 1U);
     if (g_netConnection->is_host != 0) {
@@ -452,14 +452,14 @@ void ObjUntyped::Net_BroadcastReadyState(void)
             }
         }
         Net_SendPacket(g_startPlayPacket, 0, 1U);
-        ((struct Game *)(g_game))->Game_SetSubstate(1);
+        ((struct Game *)(g_game))->SetSubstate(PLAY_SUB_STATE);
     }
 }
 
 /* 0x4256c0 */
 uint32_t Game_EnterPlaySubstate(void)
 {
-    ((struct Game *)(g_game))->Game_SetSubstate(1);
+    ((struct Game *)(g_game))->SetSubstate(PLAY_SUB_STATE);
     return 0;
 }
 
@@ -479,7 +479,7 @@ uint32_t AM_FASTCALL Net_ApplyPeerReadyState(struct PlayerControlMessage *ready_
         return (uint32_t)(uintptr_t)obj;
     }
     if (ready_message->player_flag == 0) {
-        if (((struct Game *)(g_game))->Game_GetState() == 3) {
+        if (((struct Game *)(g_game))->GetState() == 3) {
             ((struct ObjUntyped *)(1))->Net_BroadcastPlayerRoster();
         }
         obj = g_netConnection;
@@ -500,7 +500,7 @@ uint32_t AM_FASTCALL Net_ApplyPeerReadyState(struct PlayerControlMessage *ready_
         } while (slot_index < count);
     }
     Net_SendPacket(g_startPlayPacket, 0, 1U);
-    ((struct Game *)(g_game))->Game_SetSubstate(1);
+    ((struct Game *)(g_game))->SetSubstate(PLAY_SUB_STATE);
     return 0;
 }
 
@@ -521,12 +521,12 @@ uint32_t Net_StartPlayWhenReady(void)
     }
 
     Net_SendPacket(g_startPlayPacket, 0, 1U);
-    ((struct Game *)(g_game))->Game_SetSubstate(1);
+    ((struct Game *)(g_game))->SetSubstate(PLAY_SUB_STATE);
     return 0;
 }
 
 /* 0x4257e0 */
-uint32_t AM_STDCALL Net_CountEnumeratedPlayer(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_STDCALL Net_CountEnumeratedPlayer(uint32_t player_id, uint32_t player_type, uint32_t player_name, uint32_t enum_flags, uint32_t context)
 {
     g_enumeratedPlayerCount = g_enumeratedPlayerCount + 1;
     return 1;
@@ -621,7 +621,7 @@ uint32_t Net_BroadcastSessionStart(void)
 /* 0x425a10 */
 uint32_t ObjUntyped::Net_BroadcastPlayerRoster(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t clear_rule_acks = (int32_t)this;
     struct PlayerRosterMessage *msg = (struct PlayerRosterMessage *)g_rosterPacket;
     uint32_t count;
     int slot_index;
@@ -629,8 +629,8 @@ uint32_t ObjUntyped::Net_BroadcastPlayerRoster(void)
     if (g_netConnection->is_host == 0) {
         return 0;
     }
-    msg->clear_rule_acks = arg_1;
-    if (arg_1 != 0) {
+    msg->clear_rule_acks = clear_rule_acks;
+    if (clear_rule_acks != 0) {
         for (slot_index = 1; slot_index < g_netConnection->slot_count; slot_index++) {
             g_netConnection->rule_ack_flags[slot_index] = 0;
         }
@@ -745,7 +745,7 @@ uint32_t ObjUntyped::Net_ApplyPlayerRoster(void)
         g_netConnection->local_slot_player_id = g_netConnection->local_player_id;
     }
 
-    game_state = ((struct Game *)(g_game))->Game_GetState();
+    game_state = ((struct Game *)(g_game))->GetState();
     if (game_state != 3) {
         return (uint32_t)game_state;
     }
@@ -761,10 +761,10 @@ uint32_t ObjUntyped::Net_SendRuleResponse(void)
     if (edx->is_host != 0) {
         return 0;
     }
-    g_unused_506b78 = g_4d80e8;
-    g_unused_506b7c = g_4d80ec;
+    g_ruleResponsePacketSource0 = g_ruleResponseSource0;
+    g_ruleResponsePacketSource1 = g_ruleResponseSource1;
     if (edx->host_player_token != 0) {
-        return Net_SendPacket(a_506b68, 1, 0);
+        return Net_SendPacket(g_ruleResponsePacketTypeAddress, 1, 0);
     }
     return response_code;
 }
@@ -774,9 +774,9 @@ uint32_t AM_FASTCALL Net_ApplyRuleResponse(int32_t response_packet, uint32_t sen
 {
     uint32_t sender_slot;
     struct Message {
-        int32_t field_0x000;
-        int32_t field_0x004;
-        uint32_t field_0x008;
+        int32_t padding_0x000;
+        int32_t padding_0x004;
+        uint32_t response_code;
     } *param;
 
     if (g_netConnection->is_host == 0) {
@@ -785,8 +785,8 @@ uint32_t AM_FASTCALL Net_ApplyRuleResponse(int32_t response_packet, uint32_t sen
 
     sender_slot = Net_FindRemotePlayerSlot((int32_t)sender_player_id);
     param = (struct Message *)(uintptr_t)(uint32_t)response_packet;
-    if (param->field_0x008 <= 5U) {
-        switch (param->field_0x008) {
+    if (param->response_code <= 5U) {
+        switch (param->response_code) {
         case 0:
             g_netConnection->rule_ack_flags[sender_slot] = 1U;
             break;
@@ -802,7 +802,7 @@ uint32_t AM_FASTCALL Net_ApplyRuleResponse(int32_t response_packet, uint32_t sen
 }
 
 /* 0x425ec0 */
-uint32_t ObjUntyped::g_507ac0_SetAndSendPacketIfNet_425ec0(void)
+uint32_t ObjUntyped::Net_RequestArmySlot(void)
 {
     uint32_t slot_request = (uint32_t)this;
     g_requestedArmySlot = slot_request;
@@ -859,7 +859,7 @@ void Net_PostPeerTimeouts(void)
     uint32_t timeout_mask;
     BOOL (WINAPI *post_message)(HWND, UINT, WPARAM, LPARAM);
 
-    game_flags = ((struct Game *)(g_game))->Game_GetFlags();
+    game_flags = ((struct Game *)(g_game))->GetFlags();
     if (game_flags == 0 || (game_flags & 0x38000U) != 0 ||
         (game_flags & 0x70U) != 0 || (game_flags & 0x1c00U) == 0) {
         return;
@@ -959,7 +959,7 @@ int32_t ObjUntyped::Net_InitConnection(void)
         obj->checksum_failure_counts[slot_index] = 0;
         obj->player_ids[slot_index] = 0;
         obj->unanswered_send_count_by_army[slot_index] = 0;
-        obj->field_0x270_by_army[slot_index] = 0;
+        obj->army_value[slot_index] = 0;
         obj->last_receive_ticks[slot_index] = initial_tick;
         obj->player_names[slot_index] = (char *)lib_malloc(0x20);
         memset(obj->player_names[slot_index], 0, 0x20);
@@ -992,16 +992,16 @@ int32_t ObjUntyped::Net_InitConnection(void)
     obj->max_send_interval_ms = 0x3e8;
     obj->send_payload_limit = 0x3e4;
 
-    Nop_434870();
+    NetPacketQueue_Nop3();
 
     return (int32_t)obj;
 }
 
-typedef uint32_t (AM_STDCALL *fn_426290_method_t)(void *object);
+typedef uint32_t (AM_STDCALL *Net_CloseDirectPlay_method_t)(void *object);
 
-struct fn_426290_vtable {
+struct Net_CloseDirectPlay_vtable {
     void *slot_0[4];
-    fn_426290_method_t method_4;
+    Net_CloseDirectPlay_method_t method_4;
 };
 
 /* 0x426290 */
@@ -1011,15 +1011,15 @@ uint32_t Net_CloseDirectPlay(void)
 
     object = g_netConnection->direct_play;
     if (object == NULL)
-        return 0x80004005u;
+        return E_FAIL;
 
-    return (*(struct fn_426290_vtable **)object)->method_4(object);
+    return (*(struct Net_CloseDirectPlay_vtable **)object)->method_4(object);
 }
 
-typedef uint32_t (AM_STDCALL *fn_4262b0_query_t)(void *, void *, void *);
-struct fn_4262b0_vtable {
+typedef uint32_t (AM_STDCALL *Net_CreateDirectPlay_query_t)(void *, void *, void *);
+struct Net_CreateDirectPlay_vtable {
     void *slot_0[38];
-    fn_4262b0_query_t query;
+    Net_CreateDirectPlay_query_t query;
 };
 
 /* 0x4262b0 */
@@ -1035,9 +1035,9 @@ void * NetConnection::Net_CreateDirectPlay(int32_t provider_address)
         *(const CLSID *)g_directPlayClassId, NULL, 1, *(const IID *)g_directPlayInterfaceId,
         &connection->direct_play);
     if (create_status == 0 && provider_address != 0) {
-        struct fn_4262b0_vtable *vtable;
+        struct Net_CreateDirectPlay_vtable *vtable;
 
-        vtable = *(struct fn_4262b0_vtable **)connection->direct_play;
+        vtable = *(struct Net_CreateDirectPlay_vtable **)connection->direct_play;
         create_status = vtable->query(connection->direct_play,
                                (void *)(uintptr_t)(uint32_t)provider_address, NULL);
         if (create_status == 0)
@@ -1058,39 +1058,39 @@ uint32_t ObjUntyped::Net_CreateDirectPlayLobby(void *lobby_interface_out)
 }
 
 /* 0x426340 */
-int32_t NetConnection::Net_CreatePlayerAndRegister(uint32_t arg_2, int32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+int32_t NetConnection::Net_CreatePlayerAndRegister(uint32_t player_name, int32_t event_handle, uint32_t player_data, uint32_t player_data_size)
 {
-    struct NetConnection * arg_1 = this;
+    struct NetConnection * connection = this;
 
     uint32_t var1;
     int32_t  result;
     uint32_t dpname[4];
 
-    var1 = (arg_3 == 0) ? g_playerReceiveEvent : (uint32_t)arg_3;
+    var1 = (event_handle == 0) ? g_playerReceiveEvent : (uint32_t)event_handle;
 
-    result = 0x80004005;
+    result = E_FAIL;
     dpname[0] = 0x10;
     dpname[1] = 0;
-    dpname[2] = arg_2;
+    dpname[2] = player_name;
     dpname[3] = 0;
 
     if (g_netConnection->direct_play != NULL) {
         void **vtbl = *(void ***)g_netConnection->direct_play;
         typedef int32_t (WINAPI *CreatePlayerFn)(void *, int32_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t);
-        result = ((CreatePlayerFn)vtbl[6])(g_netConnection->direct_play, &arg_1->local_player_id,
-                                           dpname, var1, arg_4, arg_5, 0);
+        result = ((CreatePlayerFn)vtbl[6])(g_netConnection->direct_play, &connection->local_player_id,
+                                           dpname, var1, player_data, player_data_size, 0);
     }
 
     if (result == 0) {
-        if (arg_1->is_host != 0) {
-            arg_1->host_player_token = 1;
+        if (connection->is_host != 0) {
+            connection->host_player_token = 1;
         }
-        if (arg_1->is_host == 0) {
+        if (connection->is_host == 0) {
             g_netConnection->slot_count += 1;
         }
     }
 
-    g_netConnection->local_slot_player_id = arg_1->local_player_id;
+    g_netConnection->local_slot_player_id = connection->local_player_id;
     g_netConnection->local_player_created = 1;
     g_netConnection->session_active = 1;
 
@@ -1106,7 +1106,7 @@ uint32_t AM_STDCALL Net_CreateSession(char *session_name)
 {
     struct DirectPlaySessionDescriptor desc;
     struct NetConnection *obj;
-    uint32_t open_status = 0x80004005U;
+    uint32_t open_status = E_FAIL;
 
     memset(&desc, 0, sizeof(desc));
 
@@ -1149,7 +1149,7 @@ typedef uint32_t (AM_STDCALL *DP_DestroyPlayerFn)(void *, uint32_t);
 uint32_t NetConnection::Net_DestroyLocalPlayer(void)
 {
     struct NetConnection * connection = this;
-    uint32_t destroy_status = 0x80004005U;
+    uint32_t destroy_status = E_FAIL;
     void *dp;
 
     dp = connection->direct_play;
@@ -1173,7 +1173,7 @@ uint32_t AM_STDCALL Net_EnumeratePlayers(uint32_t instance_guid, uint32_t player
 
     dp = g_netConnection->direct_play;
     if (dp == NULL) {
-        return 0x80004005U;
+        return E_FAIL;
     }
 
     return ((DP_EnumPlayersFn)(*(void ***)dp)[12])(dp, instance_guid, player_callback, callback_context, enum_flags);
@@ -1190,7 +1190,7 @@ uint32_t NetConnection::Net_EnumerateSessions(uint32_t enum_timeout, uint32_t se
         session_filter[word_index] = 0;
     }
 
-    uint32_t enum_status = 0x80004005;
+    uint32_t enum_status = E_FAIL;
     void **field_23c = (void **)connection->application_guid;
     if (field_23c != NULL) {
         session_filter[0] = 0x50;
@@ -1210,7 +1210,7 @@ uint32_t NetConnection::Net_EnumerateSessions(uint32_t enum_timeout, uint32_t se
 }
 
 /* 0x4265e0 */
-uint32_t NetConnection::Net_EnumerateConnections(uint32_t arg_2, uint32_t connection_callback, uint32_t callback_context, uint32_t enum_flags)
+uint32_t NetConnection::Net_EnumerateConnections(uint32_t unused_arg_2, uint32_t connection_callback, uint32_t callback_context, uint32_t enum_flags)
 {
     struct NetConnection * connection = this;
     uint32_t enum_status;
@@ -1229,10 +1229,10 @@ uint32_t NetConnection::Net_EnumerateConnections(uint32_t arg_2, uint32_t connec
     return enum_status;
 }
 
-typedef int32_t (AM_STDCALL *fn_426630_get_t)(void *, uint32_t, void **);
-struct fn_426630_vtable {
+typedef int32_t (AM_STDCALL *Net_RefreshSessionDescriptor_get_t)(void *, uint32_t, void **);
+struct Net_RefreshSessionDescriptor_vtable {
     void *slot_0[22];
-    fn_426630_get_t get;
+    Net_RefreshSessionDescriptor_get_t get;
 };
 
 /* 0x426630 */
@@ -1241,8 +1241,8 @@ int32_t NetConnection::Net_RefreshSessionDescriptor(void)
     struct NetConnection * connection = this;
     void *descriptor_size = connection;
     void *session;
-    struct fn_426630_vtable *vtable;
-    int32_t query_status = (int32_t)0x80004005U;
+    struct Net_RefreshSessionDescriptor_vtable *vtable;
+    int32_t query_status = (int32_t)E_FAIL;
 
     if (connection->session_descriptor_buffer != NULL) {
         lib_free(connection->session_descriptor_buffer);
@@ -1251,14 +1251,14 @@ int32_t NetConnection::Net_RefreshSessionDescriptor(void)
 
     session = connection->direct_play;
     if (session != NULL) {
-        vtable = *(struct fn_426630_vtable **)session;
+        vtable = *(struct Net_RefreshSessionDescriptor_vtable **)session;
         query_status = vtable->get(session, 0, &descriptor_size);
-        if (query_status == (int32_t)0x8877001eU) {
+        if (query_status == (int32_t)DPERR_BUFFERTOOSMALL) {
             connection->session_descriptor_buffer = (void *)(uintptr_t)lib_malloc((uint32_t)(uintptr_t)descriptor_size);
             if (connection->session_descriptor_buffer == NULL)
                 return (int32_t)0x8007000eU;
 
-            vtable = *(struct fn_426630_vtable **)session;
+            vtable = *(struct Net_RefreshSessionDescriptor_vtable **)session;
             return vtable->get(
                 session, (uint32_t)(uintptr_t)connection->session_descriptor_buffer, &descriptor_size);
         }
@@ -1275,7 +1275,7 @@ uint32_t NetConnection::Net_SetSessionDescriptor(uint32_t session_descriptor, ui
 
     target = connection->direct_play;
     if (target == NULL)
-        return 0x80004005u;
+        return E_FAIL;
 
     method_table = *(void ***)target;
     return ((uint32_t (AM_STDCALL *)(void *, uint32_t, uint32_t))method_table[31])(target, session_descriptor, a3);
@@ -1372,14 +1372,14 @@ int32_t NetConnection::Net_ReceiveTrackedPacket(void *sender_id_out, uint32_t re
     for (int32_t i = 1; i < g_netConnection->slot_count; i++) {
         if (g_netConnection->player_ids[i] != -1) {
             if (connection->unanswered_send_count_by_army[i] < 15U) {
-                ((struct Game *)(g_game))->Game_ClearFlags(peer_flag);
+                ((struct Game *)(g_game))->ClearFlags(peer_flag);
             }
             peer_flag <<= 1;
         }
     }
 
-    if (((struct NetQueue *)(&g_packetQueue))->NetQueue_GetCount() > 300 && (((struct Game *)(g_game))->Game_GetFlags() & 0x2000U)) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x2000);
+    if (((struct NetQueue *)(&g_packetQueue))->GetCount() > 300 && (((struct Game *)(g_game))->GetFlags() & 0x2000U)) {
+        ((struct Game *)(g_game))->ClearFlags(0x2000);
     }
     return result;
 }
@@ -1389,7 +1389,7 @@ uint32_t ObjUntyped::Net_ResetSession(void)
 {
     struct Obj4b4188 * connection_arg = (struct Obj4b4188 *)this;
     struct NetConnection *this_ = (struct NetConnection *)connection_arg;
-    uint32_t release_status = 0x80004005;
+    uint32_t release_status = E_FAIL;
 
     if (this_->direct_play != NULL) {
         if (this_->session_descriptor_buffer != NULL) {
@@ -1415,7 +1415,7 @@ uint32_t ObjUntyped::Net_ResetSession(void)
                 ((struct ObjUntyped *)(this_->player_ids[i]))->Net_RemovePlayer();
             this_->player_ids[i] = 0;
             this_->unanswered_send_count_by_army[i] = 0;
-            this_->field_0x270_by_army[i] = 0;
+            this_->army_value[i] = 0;
             this_->last_receive_ticks[i] = imp_GetTickCount();
 
             const char *default_army_name = g_defaultArmyName;
@@ -1437,7 +1437,7 @@ uint32_t ObjUntyped::Net_ResetSession(void)
         this_->direct_play_lobby = NULL;
     }
 
-    ((struct Game *)(g_game))->Game_ClearFlags(0x39c70);
+    ((struct Game *)(g_game))->ClearFlags(0x39c70);
     g_queueErrorReported = 0;
 
     return release_status;
@@ -1449,7 +1449,7 @@ typedef uint32_t (WINAPI *DP_SendFn)(void *, uint32_t, uint32_t, uint32_t, uint3
 uint32_t NetConnection::Net_SendTrackedPacket(uint32_t recipient_id, uint32_t send_flags, uint32_t packet_address, uint32_t packet_size)
 {
     struct NetConnection * connection = this;
-    uint32_t send_status = 0x80004005U;
+    uint32_t send_status = E_FAIL;
 
     if (connection->direct_play != NULL) {
         uint32_t send_tick;
@@ -1484,8 +1484,8 @@ uint32_t NetConnection::Net_SendTrackedPacket(uint32_t recipient_id, uint32_t se
                 uint32_t unanswered_count = connection->unanswered_send_count_by_army[slot_index] + 1U;
                 connection->unanswered_send_count_by_army[slot_index] = unanswered_count;
                 if (unanswered_count > 30U) {
-                    if ((((struct Game *)(g_game))->Game_GetFlags() & peer_flag) == 0U) {
-                        ((struct Game *)(g_game))->Game_SetFlags(peer_flag);
+                    if ((((struct Game *)(g_game))->GetFlags() & peer_flag) == 0U) {
+                        ((struct Game *)(g_game))->SetFlags(peer_flag);
                     }
                 }
                 peer_flag <<= 1;
@@ -1496,7 +1496,7 @@ uint32_t NetConnection::Net_SendTrackedPacket(uint32_t recipient_id, uint32_t se
 }
 
 /* 0x426be0 */
-uint32_t NetConnection::fn_426be0(uint32_t slot_index, uint32_t a3, uint32_t a4)
+uint32_t NetConnection::Net_GetSlotPlayerName(uint32_t slot_index, uint32_t a3, uint32_t a4)
 {
     struct NetConnection * connection = this;
     void *session;
@@ -1505,7 +1505,7 @@ uint32_t NetConnection::fn_426be0(uint32_t slot_index, uint32_t a3, uint32_t a4)
 
     session = connection->direct_play;
     if (session == NULL)
-        return 0x80004005u;
+        return E_FAIL;
 
     player_id = (void *)(uintptr_t)connection->player_ids[slot_index];
     method_table = *(void ***)session;
@@ -1525,7 +1525,7 @@ typedef uint32_t (AM_STDCALL *ComReleaseFn)(void *);
 uint32_t NetConnection::Net_ReleaseLobbyConnection(void)
 {
     struct NetConnection * connection = this;
-    uint32_t release_status = 0x80004005U;
+    uint32_t release_status = E_FAIL;
     void *settings_buffer;
     void *lobby_interface;
 

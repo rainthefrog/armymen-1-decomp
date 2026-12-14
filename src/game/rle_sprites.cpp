@@ -145,7 +145,7 @@ void AM_FASTCALL Rle_BlitRemappedShortOffsets(int32_t x, int32_t y, const uint8_
 }
 
 /* 0x404380 */
-uint32_t AM_STDCALL Nop_Ret20_404380(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_STDCALL RleSprites_NopRet20(uint32_t unused_arg1, uint32_t unused_arg2, uint32_t unused_arg3, uint32_t unused_arg4, uint32_t unused_arg5)
 {
     return 0x14;
 }
@@ -225,7 +225,7 @@ void AM_FASTCALL Rle_RemapMaskedPixels(int32_t x, int32_t y, const uint8_t *mask
 }
 
 /* 0x404610 */
-uint32_t AM_FASTCALL Rle_FillTerminatedMask(int32_t mask, int32_t x_and_color, int32_t y, uint8_t arg_4)
+uint32_t AM_FASTCALL Rle_FillTerminatedMask(int32_t mask, int32_t x_and_color, int32_t y, uint8_t unused_arg)
 {
     int32_t source_run = mask;
     int32_t pitch = g_backPitchWord;
@@ -466,7 +466,7 @@ uint32_t AM_FASTCALL Rle_CopyOffsetRowsWithRemap(uint8_t *destination, const uin
 }
 
 /* 0x404ae0 */
-int32_t AM_FASTCALL Rle_CopyTerminatedRows(char *destination, char *source, int32_t row_count, uint32_t remap, uint32_t arg_5)
+int32_t AM_FASTCALL Rle_CopyTerminatedRows(char *destination, char *source, int32_t row_count, uint32_t remap, uint32_t unused_arg)
 {
     char * destination_run;
     destination_run = destination;

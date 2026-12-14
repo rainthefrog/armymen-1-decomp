@@ -33,7 +33,19 @@ def coff_symbols(path):
         i += 1 + aux
     return out
 
+QUALIFIED = set()
+SORTNAME = {}
+
+def sortkey(s):
+    q = re.match(r"\?(\w+?)@(\w+)@@(.*)$", s)
+    if q and q.group(2) + "::" + q.group(1) in SORTNAME:
+        return "?" + SORTNAME[q.group(2) + "::" + q.group(1)] + "@" + q.group(2) + "@@" + q.group(3)
+    return s
+
 def ident(sym):
+    q = re.match(r"\?(\w+?)@(\w+)@@", sym)
+    if q and q.group(2) + "::" + q.group(1) in QUALIFIED:
+        return q.group(2) + "::" + q.group(1)
     m = re.match(r"\?(\w+?)@", sym) or re.match(r"[_@](\w+?)(?:@\d+)?$", sym)
     return m.group(1) if m else sym
 
@@ -98,6 +110,8 @@ def narrow(cands, kbname):
 def make(a):
     m = json.load(open(a.map))
     sp, lib_lo = m["symbol_prefix"], m["lib_lo"]
+    QUALIFIED.update(k for k in m["addr_of"] if "::" in k)
+    SORTNAME.update(m.get("sortname", {}))
     defined, defined_full = {}, set()
     for f in sorted(os.listdir(a.obj)):
         if f.lower().endswith(".obj") and f != os.path.basename(a.out):
@@ -114,7 +128,13 @@ def make(a):
                 mq = re.search(r"\((\?[^)]*)\)\s*$", s)
                 unres.add(mq.group(1) if mq else s)
     thunks, unclear = [], []
-    for s in sorted(unres):
+    def order_key(s):
+        mf0 = re.match(r"_" + re.escape(sp) + r"fn_0x([0-9a-f]+)$", s)
+        if mf0:
+            return (int(mf0.group(1), 16), s)
+        ad = m["addr_of"].get(ident(s))
+        return (int(ad, 16) if ad else 1 << 40, s)
+    for s in sorted(unres, key=lambda s: (order_key(s)[0], sortkey(s))):
         mf = re.match(r"_" + re.escape(sp) + r"fn_0x([0-9a-f]+)$", s)
         if mf:
             addr = "0x" + mf.group(1)

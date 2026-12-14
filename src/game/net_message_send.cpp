@@ -94,7 +94,7 @@ struct Message425330Length18 {
     uint32_t target_id;
     uint32_t argument;
     uint32_t position;
-    uint8_t field_0x008;
+    uint8_t direction;
     uint8_t unknown_0x15[3];
 };
 
@@ -106,11 +106,11 @@ uint32_t AM_FASTCALL Net_QueueArmyItemLink(struct ArmyItem *item, uint32_t targe
     msg.hdr.message_code = 0xd;
     msg.hdr.object_id = item->object_id;
     if (target_id_ptr != 0) {
-        msg.target_id = *(uint32_t *)(uintptr_t)target_id_ptr & 0xe3ffffff;
+        msg.target_id = *(uint32_t *)(uintptr_t)target_id_ptr & OBJID_ARMY_CLEAR;
     }
     msg.argument = link_argument;
     msg.position = (uint32_t)item->position;
-    msg.field_0x008 = (uint8_t)item->direction_storage;
+    msg.direction = (uint8_t)item->direction_storage;
     ((struct Message425330 *)((struct Message425330 *)&msg))->Net_AppendBatchMessage();
     return 0;
 }
@@ -180,13 +180,13 @@ uint32_t ObjectMessage::Net_DispatchTrooperMessage(void)
 
     switch ((uint16_t)message->message_code) {
     case 1:
-        if (((struct ObjUntyped *)((((int32_t)message->object_id >> 26) & 7) - 1))->Army_IsLocallyControlled() != 0) {
+        if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1((int32_t)message->object_id) - 1))->Army_IsLocallyControlled() != 0) {
             union {
                 uint16_t position_words[2];
                 uint32_t impact_position;
             } point;
             point.position_words[0] = message->payload.unit.position_x;
-            point.position_words[1] = message->payload.unit.field_0x00e;
+            point.position_words[1] = message->payload.unit.position_y;
             uint32_t source_id = Net_MapObjectIdToLocal(message->payload.unit.attacker_id);
             obj = ((struct ObjUntyped *)(message->object_id))->ArmyItem_FindTrooperById();
             if (obj != NULL) {
@@ -198,13 +198,13 @@ uint32_t ObjectMessage::Net_DispatchTrooperMessage(void)
     case 0xf:
         obj = ((struct ObjUntyped *)(message->object_id))->ArmyItem_FindTrooperById();
         if (obj != NULL) {
-            return ((struct Trooper *)(obj))->Trooper_PlayActionSound();
+            return ((struct Trooper *)(obj))->PlayActionSound();
         }
         return 0;
     case 0x10:
         obj = ((struct ObjUntyped *)(message->object_id))->ArmyItem_FindTrooperById();
         if (obj != NULL) {
-            ((struct Trooper *)(obj))->Trooper_Remove();
+            ((struct Trooper *)(obj))->Remove();
         }
         return 0;
     }
@@ -257,7 +257,7 @@ uint32_t ObjectMessage::Net_ApplyArmyItemLink(void)
     }
 
     eax = ebx->object_id;
-    eax = eax & 0x1c000000;
+    eax = eax & OBJID_ARMY_BITS;
     length_word = message->length;
     length_word = length_word | eax;
     message->length = length_word;
@@ -352,9 +352,9 @@ uint32_t AM_FASTCALL Net_DecodeTrooperDelta(void *delta_entry, struct ArmyItem *
 
     if (item->last_trooper_index >= 0) {
         for (unit_index = 0; unit_index <= item->last_trooper_index; ++unit_index) {
-            struct Trooper *candidate = item->troopers[unit_index];
-            if ((candidate->object_id & 7) == (delta_flags & 7)) {
-                found = candidate;
+            struct Trooper *potential_target = item->troopers[unit_index];
+            if ((potential_target->object_id & 7) == (delta_flags & 7)) {
+                found = potential_target;
                 break;
             }
         }
@@ -371,7 +371,7 @@ uint32_t AM_FASTCALL Net_DecodeTrooperDelta(void *delta_entry, struct ArmyItem *
         ++read_cursor;
 
         if (found != NULL)
-            ((struct ActionState *)(found->action_state))->ActionState_SetSpritePosition(((uint32_t)position_y << 16) | (uint32_t)position_x);
+            ((struct ActionState *)(found->action_state))->SetSpritePosition(((uint32_t)position_y << 16) | (uint32_t)position_x);
     }
 
     if ((delta_flags & 0x40) != 0) {
@@ -418,7 +418,7 @@ uint32_t AM_FASTCALL Net_DecodeTrooperDelta(void *delta_entry, struct ArmyItem *
 }
 
 /* 0x4375a0 */
-uint32_t AM_FASTCALL Net_QueueMapObjectDamage(void *object_id_ptr, uint32_t arg_2, uint32_t copied_word, uint32_t arg_4, int32_t attacker_id)
+uint32_t AM_FASTCALL Net_QueueMapObjectDamage(void *object_id_ptr, uint32_t damage_amount, uint32_t copied_word, uint32_t impact_point, int32_t attacker_id)
 {
     struct Message425330 msg;
     uint32_t eax = *(uint32_t *)object_id_ptr;
@@ -512,7 +512,7 @@ uint32_t ObjectMessage::Net_DispatchMapObjectMessage(void)
         return 0;
     }
     if (ax == 7) {
-        ((struct MapObject *)(0))->MapObject_ClearPosition();
+        ((struct MapObject *)(0))->ClearPosition();
         return 0;
     }
     if (ax == 0x1c) {
@@ -522,7 +522,7 @@ uint32_t ObjectMessage::Net_DispatchMapObjectMessage(void)
 }
 
 /* 0x437720 */
-uint32_t MapObject::MapObject_ClearPosition(void)
+uint32_t MapObject::ClearPosition(void)
 {
     struct MapObject * object = this;
     if (object->type == 9 && object->subtype == 11)
@@ -536,7 +536,7 @@ uint32_t AM_FASTCALL Net_ApplyMapObjectPosition(struct MapObject *object, struct
 
     if (object->type != 9 || object->subtype != 11) {
         if (object != NULL && object->cell_index != 0) {
-            ((struct MapObject *)(object))->MapObject_ClearPositionAndGrid();
+            ((struct MapObject *)(object))->ClearPositionAndGrid();
             return MapObject_SetPosition(object, (short *)(&message->payload.obj_c6.position));
         }
         return 0;

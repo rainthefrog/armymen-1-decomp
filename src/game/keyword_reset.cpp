@@ -46,6 +46,6 @@ uint32_t Keywords_ClearStorageAndLoadDefault(void)
 /* 0x4235b0 */
 uint32_t Keywords_FreeCampaigns(void)
 {
-    Nop_43a3c0();
+    ObjectCellGrid_Nop1();
     return Campaign_FreeRecords();
 }

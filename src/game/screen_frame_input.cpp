@@ -33,7 +33,7 @@ uint32_t Input_LoadControlConfig(void)
     else
         config_index = 0;
 
-    Input_ReadJoystickState_4fe178();
+    Joystick_SampleBaseline();
     ((struct ObjUntyped *)(3))->Input_LoadBindingConfig();
     ((struct ObjUntyped *)(0))->Input_LoadBindingConfig();
     ((struct ObjUntyped *)(1))->Input_LoadBindingConfig();
@@ -41,7 +41,7 @@ uint32_t Input_LoadControlConfig(void)
     ((struct ObjUntyped *)((char *)(uintptr_t)config_index))->Input_InstallKeyboardConfig();
     Keyboard_SyncBindingKeys();
 
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)((struct GameWnd *)g_mainFrame))->CMainFrame_SetKeyCallback((uint32_t)(uintptr_t)Screen_HandleKeyPress);
     ((struct CMainFrame *)(g_mainFrame))->CMainFrame_ShowGdiSurface();
     Surface_ClearPrimary();
@@ -56,13 +56,13 @@ uint32_t Input_LoadControlConfig(void)
 uint32_t Screen_Shutdown(void)
 {
     ((struct ObjUntyped *)(0))->Screen_CallExitHandler();
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(0);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(0);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback(0);
     if (g_screenImageLoaded != 0) {
-        ((struct Image *)(a_6a4df0))->Image_Release();
+        ((struct Image *)(g_screenImage))->Release();
     }
     if (g_screen != 0) {
-        ((struct ObjUntyped *)(g_screen))->Obj462740_ReleaseEntriesAndFree();
+        ((struct ObjUntyped *)(g_screen))->Screen_DestroyChildrenAndFree();
         g_screen = 0;
     }
     ((struct ObjUntyped *)(0xffffffff))->Screen_ChangeState();
@@ -106,7 +106,7 @@ uint32_t AM_FASTCALL Screen_HandleKeyPress(int32_t virtual_key, int32_t key_pres
     screen_state = eax;
 
     if (pressed != 0) {
-        eax = Obj6a5944_ForEachChildUntilNonzero();
+        eax = Screen_FindChildInputMode();
         if (eax == 0) {
             if (screen_state == 0xa || screen_state == 0xe) {
                 Movie_StopActivePlayback();
@@ -120,7 +120,7 @@ uint32_t AM_FASTCALL Screen_HandleKeyPress(int32_t virtual_key, int32_t key_pres
                     Game_ToggleTargetTrace();
                     return 0;
                 }
-                eax = ((struct Game *)(g_game))->Game_GetState();
+                eax = ((struct Game *)(g_game))->GetState();
                 if (eax == 2) {
                     Movie_StopActivePlayback();
                     return 0;
@@ -130,7 +130,7 @@ uint32_t AM_FASTCALL Screen_HandleKeyPress(int32_t virtual_key, int32_t key_pres
                         ((struct ObjUntyped *)(1))->Screen_ChangeState();
                         return 1;
                     }
-                    ((struct Game *)(g_game))->Game_SetSubstate(0);
+                    ((struct Game *)(g_game))->SetSubstate(NULL_SUB_STATE);
                     if (g_netConnection->is_host != 0) {
                         g_game->network_role = 1;
                         ((struct ObjUntyped *)(1))->Screen_ChangeState();
@@ -143,13 +143,13 @@ uint32_t AM_FASTCALL Screen_HandleKeyPress(int32_t virtual_key, int32_t key_pres
                 if (key_code == 0x1b) {
                     eax = Screen_UsesScreenInput();
                     if (eax == 0) {
-                        eax = ((struct Game *)(g_game))->Game_GetState();
+                        eax = ((struct Game *)(g_game))->GetState();
                         if (eax != 5) {
                             ((struct ObjUntyped *)(1))->Screen_ChangeState();
-                            ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_fn_4088e0(g_restoredHandlers);
+                            ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
                             ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback((uint32_t)Screen_HandleKeyPress);
                             ((struct CMainFrame *)(g_mainFrame))->CMainFrame_ShowGdiSurface();
-                            ((struct Game *)(g_game))->Game_SetFlags(8);
+                            ((struct Game *)(g_game))->SetFlags(8);
                             if (g_game->network_role != 0) {
                                 Net_BroadcastGameFlags(8, 1);
                             }
@@ -169,10 +169,10 @@ uint32_t AM_FASTCALL Screen_HandleKeyPress(int32_t virtual_key, int32_t key_pres
 uint32_t Cheat_ClearBuffer(void)
 {
     g_cheatBufferHead = 0;
-    g_unused_6a4ddc = 0;
-    g_unused_6a4de0 = 0;
-    g_unused_6a4de4 = 0;
-    g_unused_6a4de6 = 0;
+    g_cheatBufferSecondWord = 0;
+    g_cheatBufferThirdWord = 0;
+    g_cheatBufferTailShort = 0;
+    g_cheatBufferTailByte = 0;
     g_cheatBufferLength = 0;
     return 0;
 }
@@ -185,14 +185,14 @@ struct CheatEntry4c5f10 {
 /* 0x45c020 */
 uint32_t AM_FASTCALL Cheat_ProcessKey(uint32_t key_code, int32_t key_pressed)
 {
-    if (key_pressed != 0 && fn_472b20((int)key_code) != 0) {
+    if (key_pressed != 0 && lib_crt_isalnum((int)key_code) != 0) {
         if (g_cheatGate == 0U || g_game->network_role == 0 || g_game->draw_unoccupied_slot_icons != 0) {
-            char *cheat_buf = (char *)a_6a4dd8;
+            char *cheat_buf = (char *)g_cheatBuffer;
             char encoded_text[200];
             int8_t buffer_index = (int8_t)g_cheatBufferLength;
             int8_t next_length = (int8_t)(buffer_index + 1);
             int32_t cheat_index;
-            const struct CheatEntry4c5f10 *cheat_entries = (const struct CheatEntry4c5f10 *)a_4c5f10;
+            const struct CheatEntry4c5f10 *cheat_entries = (const struct CheatEntry4c5f10 *)g_cheatEntries;
 
             cheat_buf[buffer_index] = (char)key_code;
             g_cheatBufferLength = (uint8_t)next_length;
@@ -213,7 +213,7 @@ uint32_t AM_FASTCALL Cheat_ProcessKey(uint32_t key_code, int32_t key_pressed)
             }
             for (cheat_index = 0; cheat_index < 11; cheat_index++) {
                 if (lib_stricmp(cheat_entries[cheat_index].name, encoded_text) == 0) {
-                    lib_sprintf(encoded_text, s_4c60ec, cheat_buf);
+                    lib_sprintf(encoded_text, g_cheatMessageFormat, cheat_buf);
                     Dashboard_AppendWrappedText(encoded_text, 0U);
                     cheat_entries[cheat_index].fn(0U, 0U);
                     Cheat_ClearBuffer();
@@ -232,13 +232,13 @@ uint32_t AM_STDCALL Game_RestoreInputOnClick(uint32_t click_x, uint32_t click_y)
 }
 
 /* 0x45c130 */
-uint32_t AM_STDCALL HandlerTable4c5f98_LButtonUp_Empty_45c130(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL InputHandlers_NopLButtonUp2(uint32_t unused_arg_1, uint32_t unused_arg_2)
 {
 	return 0;
 }
 
 /* 0x45c140 */
-uint32_t AM_FASTCALL Game_RestoreInputOnKeyPress(uint32_t arg_1, int32_t key_pressed)
+uint32_t AM_FASTCALL Game_RestoreInputOnKeyPress(uint32_t virtual_key, int32_t key_pressed)
 {
     if (key_pressed != 0) {
         Overlay_Close(0, 0);
@@ -267,35 +267,35 @@ uint32_t AM_FASTCALL Game_RestoreInputOrToggleFlag(int32_t virtual_key, int32_t 
 /* 0x45c190 */
 uint32_t CMainFrame_ClearHandlers(void)
 {
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(0x0);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(0x0);
     return 0;
 }
 
 /* 0x45c1a0 */
-uint32_t Nop_45c1a0(void)
+uint32_t ScreenFrameInput_Nop1(void)
 {
     return 0;
 }
 
 /* 0x45c1b0 */
-uint32_t ReturnConst_1_45c1b0(void)
+uint32_t ScreenFrameInput_ReturnOne(void)
 {
     return 1;
 }
 
 /* 0x45c1c0 */
-uint32_t Nop_45c1c0(void)
+uint32_t ScreenFrameInput_Nop2(void)
 {
     return 0;
 }
 
 /* 0x45c1d0 */
-uint32_t Nop_45c1d0(void)
+uint32_t ScreenFrameInput_Nop3(void)
 {
     return 0;
 }
 
-static const uint8_t k_vk_ignore_45c238[0x5c] = {
+static const uint8_t k_ignored_virtual_keys[0x5c] = {
     1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -311,12 +311,12 @@ uint32_t AM_FASTCALL Screen_FilterVirtualKey(uint32_t virtual_key, int32_t key_p
     if (key_pressed == 0) {
         return 0;
     }
-    if (Obj6a5944_ForEachChildUntilNonzero() != 0) {
+    if (Screen_FindChildInputMode() != 0) {
         return 0;
     }
 
     uint32_t filter_index = virtual_key - VK_RETURN;
-    if (filter_index <= 0x5b && k_vk_ignore_45c238[filter_index] != 0) {
+    if (filter_index <= 0x5b && k_ignored_virtual_keys[filter_index] != 0) {
         return 0;
     }
 
@@ -328,7 +328,7 @@ uint32_t AM_FASTCALL Screen_FilterVirtualKey(uint32_t virtual_key, int32_t key_p
 uint32_t Screen_EnterWithGdiSurface(void)
 {
 
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback(0);
     IDirectDraw_FlipToGDISurface(g_directDraw);
     Surface_ClearPrimary();
@@ -367,24 +367,24 @@ uint32_t Screen_DispatchInput(void)
 }
 
 /* 0x45c330 */
-uint32_t ObjUntyped::Game_EnterStateWithPaletteAndAudio(uint32_t arg_2, uint32_t arg_3)
+uint32_t ObjUntyped::Game_EnterStateWithPaletteAndAudio(uint32_t unused_arg_2, uint32_t unused_arg_3)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unused_ecx = (uint32_t)this;
     ((struct ObjUntyped *)(0xffffffff))->Screen_ChangeState();
     if (g_game->network_role == 0) {
-        ((struct Game *)(g_game))->Game_SetSubstate(1);
+        ((struct Game *)(g_game))->SetSubstate(PLAY_SUB_STATE);
     } else {
-        ((struct Game *)(g_game))->Game_SetSubstate(2);
+        ((struct Game *)(g_game))->SetSubstate(PLAY_SETUP_SUB_STATE);
     }
-    if (((struct Game *)(g_game))->Game_GetState() != 5) {
-        ((struct Game *)(g_game))->Game_SetState(5);
+    if (((struct Game *)(g_game))->GetState() != 5) {
+        ((struct Game *)(g_game))->SetState(GAME_PLAY_STATE);
     }
     ((struct ObjUntyped *)((uint32_t)g_explosionCatalogDirectory))->Palette_LoadFinal();
     return (uint32_t)Audio_OpenAndRestoreCategories();
 }
 
 /* 0x45c380 */
-uint32_t ReturnConst_0_45c380(void)
+uint32_t ScreenFrameInput_ReturnZero(void)
 {
     return 0;
 }
@@ -420,12 +420,12 @@ uint32_t AM_FASTCALL Screen_AcceptStatsOnReturn(int32_t virtual_key, int32_t key
     uint32_t ecx;
     ecx = g_game->network_role;
     if (ecx != 0) {
-        goto	call_465750;
+        goto	continue_from_outcome;
     }
 
     ecx = g_game->state_context;
     if (ecx != 0) {
-        goto	call_465750;
+        goto	continue_from_outcome;
     }
 
     Mission_Retry();
@@ -433,7 +433,7 @@ uint32_t AM_FASTCALL Screen_AcceptStatsOnReturn(int32_t virtual_key, int32_t key
     eax = handled;
     goto	end;
 
-call_465750:
+continue_from_outcome:
     Mission_ContinueFromOutcome();
     handled = 1;
 
@@ -455,28 +455,28 @@ uint32_t AM_FASTCALL Screen_LoadAndBlitImage(char *image_name, int32_t rebuild_p
             Palette_LoadSystemPalette(image_name, (struct PalettePair *)(void *)&g_mainFrame->palette_objects);
         }
 
-        Image_LoadBitmap((struct Image *)a_6a4df0, (const char *)((uint32_t)(uintptr_t)image_name), 0x41);
-        Image_BlitToPrimary((struct Image *)a_6a4df0, 0, 0);
+        Image_LoadBitmap((struct Image *)g_screenImage, (const char *)((uint32_t)(uintptr_t)image_name), 0x41);
+        Image_BlitToPrimary((struct Image *)g_screenImage, 0, 0);
         g_screenImageLoaded = 1;
     }
 
-    return (uint32_t)(uintptr_t)a_6a4df0;
+    return (uint32_t)(uintptr_t)g_screenImage;
 }
 
 /* 0x45c450 */
 uint32_t ObjUntyped::Screen_GetImageBounds(void)
 {
     uint32_t image_bounds = (uint32_t)this;
-    uint32_t result = Image_GetBounds((const struct Image *)a_6a4df0,
+    uint32_t result = Image_GetBounds((const struct Image *)g_screenImage,
                                 (struct Bounds *)(uintptr_t)image_bounds);
     uint32_t success_mask = (uint32_t)(result == 0);
-    return (uint32_t)(-(int32_t)success_mask) & (uint32_t)(uintptr_t)a_6a4df0;
+    return (uint32_t)(-(int32_t)success_mask) & (uint32_t)(uintptr_t)g_screenImage;
 }
 
 /* 0x45c470 */
 void Screen_ReleaseImage(void)
 {
-    ((struct Image *)((struct Image *)a_6a4df0))->Image_Release();
+    ((struct Image *)((struct Image *)g_screenImage))->Release();
     g_screenImageLoaded = 0x0;
 }
 
@@ -492,7 +492,7 @@ uint32_t AM_STDCALL Screen_ActivateControlAtPoint(uint16_t click_x, uint16_t cli
         return Control_SetState((struct Control *)(uintptr_t)obj, 2);
     }
 
-    int32_t child_result = Obj6a5944_ForEachChildUntilNonzero();
+    int32_t child_result = Screen_FindChildInputMode();
     if (child_result != 0) {
         return (uint32_t)((struct Control *)(NULL))->Player_ValidateEnteredName();
     }
@@ -500,31 +500,31 @@ uint32_t AM_STDCALL Screen_ActivateControlAtPoint(uint16_t click_x, uint16_t cli
 }
 
 /* 0x45c4e0 */
-uint32_t AM_STDCALL HandlerTable4c5ee8_LButtonUp_Empty_45c4e0(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL InputHandlers_NopLButtonUp1(uint32_t unused_arg_1, uint32_t unused_arg_2)
 {
     return 0x8;
 }
 
 /* 0x45c4f0 */
-uint32_t ObjUntyped::Screen_UpdateHover(uint32_t arg_2, uint32_t arg_3)
+uint32_t ObjUntyped::Screen_UpdateHover(uint32_t x, uint32_t y)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unused_ecx = (uint32_t)this;
     POINTS point;
     struct Control *obj;
     uint32_t dispatch_result;
-    (void)arg_1;
+    (void)unused_ecx;
 
-    dispatch_result = (uint32_t)Obj6a5944_ForEachChildUntilNonzero();
+    dispatch_result = (uint32_t)Screen_FindChildInputMode();
     if (dispatch_result != 0) {
         return dispatch_result;
     }
-    point.x = (SHORT)arg_2;
-    point.y = (SHORT)arg_3;
+    point.x = (SHORT)x;
+    point.y = (SHORT)y;
     obj = ((struct ObjUntyped *)(&point))->Control_FindAtPoint();
     if (obj == NULL) {
         return ((struct ObjUntyped *)((uint32_t)(uintptr_t)&point))->Screen_ClearHoverOutsideControl();
     }
-    dispatch_result = ((struct Control *)(obj))->Control_GetState();
+    dispatch_result = ((struct Control *)(obj))->GetState();
     if (dispatch_result != 0) {
         return dispatch_result;
     }

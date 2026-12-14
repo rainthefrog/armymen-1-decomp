@@ -97,7 +97,7 @@ uint32_t AM_FASTCALL Vehicle_TurnTurret(struct Vehicle *vehicle, int32_t turn_co
         if ((int32_t)g_turretTurnElapsedMs > 120)
             g_turretTurnElapsedMs = 1;
 
-        if (((vehicle->object_id >> 16) & 0x3f) == 4) {
+        if (OBJID_SUBTYPE(vehicle->object_id) == VEHICLE_HALFTRACK) {
             int32_t angle_gap = angle - reference_angle;
             if (angle_gap < 0)
                 angle_gap = (int32_t)(0u - (uint32_t)angle_gap);
@@ -301,7 +301,7 @@ uint32_t AM_FASTCALL Vehicle_ApplySpeedMode(struct Vehicle *vehicle, int32_t mov
 }
 
 /* 0x415dc0 */
-uint32_t Nop_415dc0(void)
+uint32_t Vehicle_Nop1(void)
 {
     return 0;
 }
@@ -323,7 +323,7 @@ uint32_t Table_CopyColumnsToRows(void)
 }
 
 /* 0x415e70 */
-uint32_t Nop_415e70(void)
+uint32_t Vehicle_Nop2(void)
 {
     return 0;
 }

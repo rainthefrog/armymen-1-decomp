@@ -19,7 +19,7 @@ uint32_t Cheat_Succumb(void)
 /* 0x46b850 */
 uint32_t Game_FireArmyWinsEventIfSubstateOne(void)
 {
-    if (((struct Game *)(g_game))->Game_GetSubstate() != 1) {
+    if (((struct Game *)(g_game))->GetSubstate() != 1) {
         return 0;
     }
     return ((struct ObjUntyped *)(0))->Script_DispatchArmyVictory();
@@ -143,7 +143,7 @@ uint32_t Cheat_Telekinetic(void)
 }
 
 /* 0x46b9e0 */
-uint32_t Obj4490d0_SetField0x280Shorts0xc0xeToFFFF_46b9e0(void)
+uint32_t Cheat_Plethora(void)
 {
     struct Sarge *obj = ((struct ObjUntyped *)(0))->Army_GetSarge();
     struct Weapon *ptr = (struct Weapon *)obj->weapon_slots[1];

@@ -22,7 +22,7 @@ struct ScriptAction {
     int32_t action_code;
     int32_t item_id;
     int32_t behavior;
-    int32_t field_0x18;
+    int32_t atmode_behavior;
     int32_t target_item_id;
     uint16_t position_x;
     uint16_t position_y;
@@ -133,24 +133,24 @@ struct Dialog129 {
 };
 AM_STATIC_ASSERT(sizeof(struct Dialog129) == 0x60, "Dlg129 stack object size");
 
-struct ListBoxDialog {
+struct AudioPreviewDialog {
     void *vtable;
     uint8_t unknown_0x004[0x58];
     uint32_t sound_category;
     uint32_t selected_index;
-    uint32_t field_0x064;
-    AM_METHODS(ListBoxDialog)
+    uint32_t previous_selected_index;
+    AM_METHODS(AudioPreviewDialog)
 };
-AM_FIELD_AT(struct ListBoxDialog, sound_category, 0x5c);
-AM_FIELD_AT(struct ListBoxDialog, selected_index, 0x60);
-AM_FIELD_AT(struct ListBoxDialog, field_0x064, 0x64);
+AM_FIELD_AT(struct AudioPreviewDialog, sound_category, 0x5c);
+AM_FIELD_AT(struct AudioPreviewDialog, selected_index, 0x60);
+AM_FIELD_AT(struct AudioPreviewDialog, previous_selected_index, 0x64);
 
-struct ConnectionDlg {
+struct ProviderDialog {
     uint8_t unknown_0x000[0x5c];
     uint32_t selected_index;
-    AM_METHODS(ConnectionDlg)
+    AM_METHODS(ProviderDialog)
 };
-AM_FIELD_AT(struct ConnectionDlg, selected_index, 0x5c);
+AM_FIELD_AT(struct ProviderDialog, selected_index, 0x5c);
 
 struct ConnectionListItem {
     uint32_t guid_dword_0;
@@ -216,6 +216,10 @@ struct Control;
 struct ArmyItem; struct Sarge;
 
 struct tagRECT;
+
+#define AUDIO_CATEGORY_SFX   1
+#define AUDIO_CATEGORY_VOICE 4
+#define AUDIO_CATEGORY_MUSIC 8
 
 struct HDC__;
 
@@ -334,7 +338,7 @@ struct Control;
 struct Sprite;
 struct MusicChannel;
 
-struct Fn43a950Object;
+struct PotentialTargetScoreObject;
 struct DamageableObject;
 struct Screen;
 struct PositionPair;
@@ -377,7 +381,7 @@ struct ObjectMessage;
 struct Vehicle;
 struct PathFollower;
 struct Sarge;
-struct ListBoxDialog;
+struct AudioPreviewDialog;
 struct ScriptAnimator;
 struct ScreenTransition;
 struct NetConnection;
@@ -402,7 +406,7 @@ struct ObjectMessage;
 struct Trooper;
 struct Sarge;
 struct EffectPool;
-struct ConnectionDlg;
+struct ProviderDialog;
 struct Widget;
 struct MoviePlayer;
 struct MoviePaletteProvider;
@@ -458,12 +462,12 @@ struct Weapon;
 struct Sarge;
 struct SightedObject;
 struct EffectPool;
-struct ListBoxDialog;
+struct AudioPreviewDialog;
 struct DialogRes206;
 struct CompoundEvent;
 struct ScriptAnimator;
 struct Widget;
-struct Obj4634f0;
+struct ScreenReturnContext;
 struct ScenarioProgressRecord;
 struct MissionProgressRecord;
 struct MoviePlayer;

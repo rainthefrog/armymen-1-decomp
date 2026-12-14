@@ -27,7 +27,7 @@ void AM_FASTCALL Net_QueueArmyObjectUpdate(struct Sarge *object, int32_t force_u
 
     msg.length = 0x14;
     msg.message_code = 0x16;
-    msg.object_id = object->field_0x000;
+    msg.object_id = object->object_id;
     msg.payload.k6_16.position = (uint32_t)object->update_position;
     msg.payload.k6_16.fire_angle_div16 = (uint8_t)((object->aim_range_low + 15u) >> 4);
     msg.payload.k6_16.fire_range = object->fire_angle;
@@ -45,8 +45,8 @@ uint32_t AM_FASTCALL Net_QueueArmyObjectDamage(struct DamageableObject *object, 
     struct {
         struct Message425330 hdr;
         uint32_t attacker_id_word;
-        uint16_t field_0x00c;
-        uint16_t field_0x00e;
+        uint16_t position_x;
+        uint16_t position_y;
         uint16_t damage_word;
         uint8_t damage_type_byte;
     } msg;
@@ -55,8 +55,8 @@ uint32_t AM_FASTCALL Net_QueueArmyObjectDamage(struct DamageableObject *object, 
     msg.hdr.length = 0x14;
     msg.hdr.message_code = 1;
     msg.hdr.object_id = object->object_id;
-    msg.field_0x00c = position->position_x;
-    msg.field_0x00e = position->position_y;
+    msg.position_x = position->position_x;
+    msg.position_y = position->position_y;
     msg.damage_word = (uint16_t)damage;
     msg.damage_type_byte = (uint8_t)damage_type;
     mapped_attacker_id = Net_MapObjectIdToSession(attacker_id);
@@ -69,15 +69,15 @@ uint32_t AM_FASTCALL Net_QueueArmyObjectDamage(struct DamageableObject *object, 
 void AM_FASTCALL Net_QueueArmyObjectAction(struct Sarge *object, struct Vehicle *vehicle, uint32_t action)
 {
     struct ObjectMessage msg;
-    uint32_t linked_id = (vehicle != NULL) ? (vehicle->object_id & 0xe3ffffffu) : action;
+    uint32_t linked_id = (vehicle != NULL) ? (vehicle->object_id & OBJID_ARMY_CLEAR) : action;
 
     msg.length = 0x18;
     msg.message_code = 0x17;
-    msg.object_id = object->field_0x000;
+    msg.object_id = object->object_id;
     msg.payload.k6_c17.linked_object_id = linked_id;
     msg.payload.k6_c17.action = action;
     msg.payload.k6_c17.position = object->position;
-    msg.payload.k6_c17.direction = object->field_0x008_b0;
+    msg.payload.k6_c17.direction = object->direction_byte;
 
     ((struct Message425330 *)((struct Message425330 *)&msg))->Net_AppendBatchMessage();
 }
@@ -92,14 +92,14 @@ struct Message425330Length1c {
 };
 
 /* 0x44b250 */
-uint32_t AM_FASTCALL Net_QueueArmyObjectRecord(uint32_t target, void *arg_2, uint32_t mode, uint32_t category)
+uint32_t AM_FASTCALL Net_QueueArmyObjectRecord(uint32_t target, void *map_object, uint32_t mode, uint32_t category)
 {
     struct Message425330Length1c msg;
     struct Sarge *obj = (struct Sarge *)(uintptr_t)target;
-    struct MapObject *item = (struct MapObject *)arg_2;
+    struct MapObject *item = (struct MapObject *)map_object;
 
     msg.hdr.length = 0x1c;
-    msg.hdr.object_id = obj->field_0x000;
+    msg.hdr.object_id = obj->object_id;
     msg.hdr.message_code = 0x19;
     msg.owner_id = Net_MapObjectIdToSession(item->object_id);
     msg.object_field_0x004 = item->packed_position;
@@ -118,10 +118,10 @@ void AM_FASTCALL Net_QueueArmyObjectKill(struct Sarge *object, uint32_t killer_s
     struct ObjectMessagePointPayload msg;
     int32_t killer_army;
 
-    killer_army = (int32_t)(int16_t)((struct ObjUntyped *)(killer_slot))->Obj4b4188_GetArray218Entry_418bb0();
+    killer_army = (int32_t)(int16_t)((struct ObjUntyped *)(killer_slot))->Army_GetSlotMapping();
     msg.header.length = 0x14;
     msg.header.message_code = 0x14;
-    msg.header.object_id = object->field_0x000;
+    msg.header.object_id = object->object_id;
     msg.override_point = killer_army;
     msg.position_x_word = object->position;
     msg.speed_word = object->action;
@@ -141,17 +141,17 @@ uint32_t ObjUntyped::Net_QueueArmyObjectRelease(void)
 }
 
 /* 0x44b330 */
-uint32_t AM_FASTCALL Net_QueueArmyCounterEvent(void *object_id_ptr, uint32_t counter_kind, uint32_t arg_3)
+uint32_t AM_FASTCALL Net_QueueArmyCounterEvent(void *object_id_ptr, uint32_t counter_type, uint32_t target_point)
 {
     struct Message425330 msg;
     uint32_t eax = *(uint32_t *)object_id_ptr;
-    uint8_t counter_kind_byte = (uint8_t)counter_kind;
+    uint8_t counter_type_byte = (uint8_t)counter_type;
 
     msg.length = 0x10;
     msg.object_id = eax;
     msg.length = 0x1a;
     msg.object_id = eax;
-    msg.length = counter_kind_byte;
+    msg.length = counter_type_byte;
 
     ((struct Message425330 *)(&msg))->Net_AppendBatchMessage();
 
@@ -162,7 +162,7 @@ uint32_t AM_FASTCALL Net_QueueArmyCounterEvent(void *object_id_ptr, uint32_t cou
 uint32_t ObjectMessage::Net_ApplyArmyCounterEvent(void)
 {
     struct ObjectMessage * message = this;
-    uint32_t army_index = ((message->object_id >> 26) & 7u) - 1u;
+    uint32_t army_index = ((message->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1u;
     int32_t arg1 = (int32_t)message->payload.k6_1a.counter_type;
     uint32_t arg3 = message->payload.k6_1a.event_argument;
     return AirSupport_RequestEvent(arg1, army_index, arg3);
@@ -206,7 +206,7 @@ uint32_t ObjectMessage::Net_ApplyArmyObjectUpdate(void)
 
     update_result = (uint32_t)(uintptr_t)obj;
     if (obj->action_state != NULL)
-        ((struct ActionState *)(obj->action_state))->ActionState_SetSpritePosition(payload->position);
+        ((struct ActionState *)(obj->action_state))->SetSpritePosition(payload->position);
 
     obj->move_heading = payload->direction;
     obj->heading = payload->direction;
@@ -216,9 +216,9 @@ uint32_t ObjectMessage::Net_ApplyArmyObjectUpdate(void)
     obj->fire_angle = payload->fire_range;
 
     if (obj->weapon_type != 0) {
-        uint32_t active_weapon_kind = (uint32_t)obj->weapon_type;
+        uint32_t active_weapon_type = (uint32_t)obj->weapon_type;
         if (obj->current_weapon != NULL &&
-            (uint32_t)obj->current_weapon->type != active_weapon_kind)
+            (uint32_t)obj->current_weapon->type != active_weapon_type)
             obj->weapon_type = 0;
     }
 
@@ -233,7 +233,7 @@ uint32_t ObjectMessage::Net_ApplyArmyObjectUpdate(void)
         if (next != NULL && obj->action_state != NULL) {
             obj->weapon_slot = (int8_t)payload->weapon_index;
             obj->current_weapon = next;
-            update_result = ((struct Trooper *)(obj))->Trooper_UpdateWeaponAnimationIndex();
+            update_result = ((struct Trooper *)(obj))->UpdateWeaponAnimationIndex();
         }
     }
     return update_result;
@@ -273,7 +273,7 @@ uint32_t ObjUntyped::Net_ApplyArmyObjectAction(void)
     uint32_t action_code = payload->action;
     switch (action_code) {
     case 1: {
-        uint32_t vehicle_id = payload->linked_object_id | (obj->field_0x000 & 0x1c000000);
+        uint32_t vehicle_id = payload->linked_object_id | (obj->object_id & OBJID_ARMY_BITS);
         payload->linked_object_id = vehicle_id;
         struct ArmyItem *item = ((struct ObjUntyped *)(vehicle_id))->Army_GetItemById();
         if (item == NULL) {
@@ -290,9 +290,9 @@ uint32_t ObjUntyped::Net_ApplyArmyObjectAction(void)
     case 2:
         return Sarge_Deploy(obj, &payload->position, 0, 0);
     case 3:
-        return ((struct ObjUntyped *)((int32_t)((obj->field_0x000 >> 26) & 7) - 1))->Army_DetachSargeAndFreeName();
+        return ((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(obj->object_id) - 1))->Army_DetachSargeAndFreeName();
     case 0:
-        ((struct Sarge *)(obj))->Sarge_ExitVehicle();
+        ((struct Sarge *)(obj))->ExitVehicle();
         return 0;
     default:
         return action_code;
@@ -346,7 +346,7 @@ uint32_t ObjectMessage::Net_ApplyArmyObjectKill(void)
 
     uint32_t killer_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(message->payload.k6_14.killer_army);
     if (target->action_state != NULL)
-        ((struct ActionState *)(target->action_state))->ActionState_SetSpritePosition(message->payload.k6_14.position);
+        ((struct ActionState *)(target->action_state))->SetSpritePosition(message->payload.k6_14.position);
 
     target->action = (int32_t)message->payload.k6_14.action;
     return Object_RecordKill(target, (int32_t)killer_slot);

@@ -74,13 +74,13 @@ reset:
 }
 
 /* 0x431740 */
-uint32_t Nop_431740(void)
+uint32_t Hit_Nop(void)
 {
     return 0;
 }
 
 /* 0x431750 */
-uint32_t AM_FASTCALL MapObject_ApplyDamageAndNotify(int32_t map_object, int32_t damage_amount, uint32_t damage_kind, uint32_t impact_point, int32_t enable_area_damage, uint32_t source_id)
+uint32_t AM_FASTCALL MapObject_ApplyDamageAndNotify(int32_t map_object, int32_t damage_amount, uint32_t damage_type, uint32_t impact_point, int32_t enable_area_damage, uint32_t source_id)
 {
     struct Sarge *self = (struct Sarge *)(uintptr_t)(uint32_t)map_object;
     int32_t count = (int16_t)self->hit_points;
@@ -96,7 +96,7 @@ uint32_t AM_FASTCALL MapObject_ApplyDamageAndNotify(int32_t map_object, int32_t 
         if (self->subtype == 11) {
             self->hit_points = (uint16_t)(damage_event_result - (uint32_t)damage_amount);
         } else {
-            MapObject_UpdateDamageFrame(self, damage_amount, damage_kind, impact_point, (uint32_t)enable_area_damage);
+            MapObject_UpdateDamageFrame(self, damage_amount, damage_type, impact_point, (uint32_t)enable_area_damage);
         }
         return 0;
     }
@@ -107,7 +107,7 @@ uint32_t AM_FASTCALL MapObject_ApplyDamageAndNotify(int32_t map_object, int32_t 
         if ((int8_t)self->army_index >= 0) {
             struct Sarge *entry = ((struct ObjUntyped *)((int32_t)self->hit_points))->Army_GetSarge();
             if (entry != NULL) {
-                effect_source_id = entry->field_0x000;
+                effect_source_id = entry->object_id;
                 ((struct ObjUntyped *)((uint32_t)(uintptr_t)self))->MapObject_NotifyRemoval();
                 Explosion_StartAtShortPoint(((uint32_t)map_object & 0xffff0000U) | self->effect_x,
                            (uint32_t)self->effect_y, 0x8b, 0, 0x45,
@@ -119,7 +119,7 @@ uint32_t AM_FASTCALL MapObject_ApplyDamageAndNotify(int32_t map_object, int32_t 
         ((struct ObjUntyped *)((uint32_t)(uintptr_t)self))->MapObject_NotifyRemoval();
         effect_source_id = source_id;
     } else {
-        MapObject_UpdateDamageFrame(self, damage_amount, damage_kind, impact_point, (uint32_t)enable_area_damage);
+        MapObject_UpdateDamageFrame(self, damage_amount, damage_type, impact_point, (uint32_t)enable_area_damage);
         effect_source_id = source_id;
     }
 
@@ -131,7 +131,7 @@ uint32_t AM_FASTCALL MapObject_ApplyDamageAndNotify(int32_t map_object, int32_t 
 }
 
 /* 0x431850 */
-uint32_t AM_STDCALL Nop_Ret16(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
+uint32_t AM_STDCALL Nop_Ret16(uint32_t unknown_unused_argument_1, uint32_t unknown_unused_argument_2, uint32_t unknown_unused_argument_3, uint32_t unknown_unused_argument_4)
 {
     return 0x10;
 }
@@ -165,7 +165,7 @@ uint32_t AM_FASTCALL SightedObject_ApplyDamageAndNotify(struct SightedObject *si
 }
 
 /* 0x4318d0 */
-uint32_t AM_FASTCALL MapObject_ApplyDamageAndSetFrame(struct MapObject *map_object, int32_t damage_amount, int32_t damage_kind, uint32_t *impact_point, int32_t arg3, int32_t arg4)
+uint32_t AM_FASTCALL MapObject_ApplyDamageAndSetFrame(struct MapObject *map_object, int32_t damage_amount, int32_t damage_type, uint32_t *impact_point, int32_t arg3, int32_t arg4)
 {
     int32_t old_hit_points;
     int32_t new_hit_points;
@@ -184,22 +184,22 @@ uint32_t AM_FASTCALL MapObject_ApplyDamageAndSetFrame(struct MapObject *map_obje
     if (new_hit_points < 0)
         new_hit_points = 0;
 
-    if (damage_kind >= 3 && damage_kind <= 4) {
+    if (damage_type >= 3 && damage_type <= 4) {
         if (impact_point != NULL && (uint16_t)*impact_point != 0) {
             random_roll = (int32_t)lib_rand();
             impact_sequence = ((const uint32_t *)g_impactSequences)[random_roll % 3];
             Explosion_StartAtShortPoint((uint16_t)*impact_point, (impact_sequence & 0xffff0000u) | (*impact_point >> 16), impact_sequence,
                       0, 0x40, 0, (uint32_t)(uintptr_t)map_object, 0, 0, 0x3f2);
-        } else if (damage_kind == 6) {
+        } else if (damage_type == 6) {
             random_roll = (int32_t)lib_rand();
-            impact_sequence = ((const uint32_t *)a_4b4560)[random_roll % 3];
+            impact_sequence = ((const uint32_t *)g_impactSequencesDamageType6)[random_roll % 3];
             Explosion_StartAtShortPoint((uint16_t)*impact_point, (impact_sequence & 0xffff0000u) | (*impact_point >> 16), impact_sequence,
                       0, 0, 0, 0, 0, 0, 0x3f0);
         }
     }
 
     if (new_hit_points == old_hit_points)
-        return MapObject_PlayDamageSfx((int32_t)(intptr_t)map_object, damage_kind, 2);
+        return MapObject_PlayDamageSfx((int32_t)(intptr_t)map_object, damage_type, 2);
 
     Event_DispatchDamageChange(map_object, map_object->hit_points, new_hit_points, old_hit_points);
     index = (uint8_t)map_object->animation_frame + 1;
@@ -222,22 +222,22 @@ uint32_t AM_FASTCALL MapObject_ApplyDamageAndSetFrame(struct MapObject *map_obje
 
     if (cur == NULL || new_hit_points > cur->hit_points) {
         if (new_hit_points != 0)
-            return MapObject_PlayDamageSfx((int32_t)(intptr_t)map_object, damage_kind, 1);
+            return MapObject_PlayDamageSfx((int32_t)(intptr_t)map_object, damage_type, 1);
     } else if (new_hit_points != 0) {
         return MapObject_SetAnimationFrame((struct MapObject *)((int32_t)(intptr_t)map_object), (struct AiKeyEntry *)((int32_t)(intptr_t)cur), (uint32_t)index);
     }
     ((struct SightedObject *)((struct SightedObject *)map_object))->Event_DispatchObjectRemoval();
-    ((struct MapObject *)(map_object))->MapObject_DamageSelectorGroup();
-    MapObject_PlayDamageSfx((int32_t)(intptr_t)map_object, damage_kind, 0);
+    ((struct MapObject *)(map_object))->DamageSelectorGroup();
+    MapObject_PlayDamageSfx((int32_t)(intptr_t)map_object, damage_type, 0);
     return MapObject_SetAnimationFrame((struct MapObject *)((int32_t)(intptr_t)map_object), (struct AiKeyEntry *)((int32_t)(intptr_t)cur), (uint32_t)index);
 }
 
 /* 0x431aa0 */
-uint32_t AM_FASTCALL MapObject_UpdateDamageFrame(struct Sarge *map_object, int32_t damage_amount, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_FASTCALL MapObject_UpdateDamageFrame(struct Sarge *map_object, int32_t damage_amount, uint32_t unknown_unused_argument_3, uint32_t unknown_unused_argument_4, uint32_t unknown_unused_argument_5)
 {
-    (void)arg_3;
-    (void)arg_4;
-    (void)arg_5;
+    (void)unknown_unused_argument_3;
+    (void)unknown_unused_argument_4;
+    (void)unknown_unused_argument_5;
 
     int32_t old_hit_points = (int16_t)map_object->hit_points;
     int32_t unclamped_hit_points = (int32_t)((uint32_t)old_hit_points - (uint32_t)damage_amount);
@@ -298,10 +298,10 @@ uint32_t ObjUntyped::Grid_ProcessCellDamageEffects(void)
 
     do {
         uint32_t object_id;
-        object_id = esi->field_0x000;
-        uint32_t object_kind;
-        object_kind = (object_id >> 0x16) & 0xf;
-        if (object_kind != 9) {
+        object_id = esi->object_id;
+        uint32_t object_type;
+        object_type = (object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+        if (object_type != OBJ_TYPE_9) {
             goto	next_node;
         }
 
@@ -387,16 +387,16 @@ uint32_t AM_FASTCALL Grid_SearchNearbyDamageEffects(struct Sarge *map_object, ui
 }
 
 /* 0x431c80 */
-uint32_t AM_FASTCALL MapObject_DispatchAdjustedDamage(int32_t map_object, void *raw_damage, int32_t damage_kind, uint32_t impact_point, int32_t send_damage_message, int32_t source_id)
+uint32_t AM_FASTCALL MapObject_DispatchAdjustedDamage(int32_t map_object, void *raw_damage, int32_t damage_type, uint32_t impact_point, int32_t send_damage_message, int32_t source_id)
 {
     struct MapObject *rec;
     struct MapObject *peer;
-    Rec4e30ecHandler4b44d8 damage_handler;
+    MapObjectDamageHandler damage_handler;
     int32_t damage_amount;
     int32_t adjusted_damage;
     int32_t has_no_health;
     int32_t random_roll;
-    int16_t object_kind;
+    int16_t object_type;
     union {
         uint32_t packed_effect_point;
         int16_t effect_coordinates[2];
@@ -410,7 +410,7 @@ uint32_t AM_FASTCALL MapObject_DispatchAdjustedDamage(int32_t map_object, void *
 
     adjusted_damage = damage_amount;
     if ((int8_t)rec->damage_reduction < 0) {
-        if (damage_kind != 7) {
+        if (damage_type != 7) {
             damage_result = (uint32_t)(int32_t)(int8_t)rec->damage_reduction;
             adjusted_damage += (int8_t)rec->damage_reduction;
         } else {
@@ -424,13 +424,13 @@ uint32_t AM_FASTCALL MapObject_DispatchAdjustedDamage(int32_t map_object, void *
         return damage_result;
 
     if (has_no_health)
-        return damage_handler(rec, adjusted_damage, damage_kind, &impact_point, send_damage_message, source_id);
+        return damage_handler(rec, adjusted_damage, damage_type, &impact_point, send_damage_message, source_id);
 
     if (rec->object != 0) {
         damage_result = SightedObject_ApplyDamageAndNotify((struct SightedObject *)rec, adjusted_damage);
     } else {
-        damage_result = damage_handler(rec, adjusted_damage, damage_kind, &impact_point, send_damage_message, source_id);
-        if (damage_kind != 8 && send_damage_message != 0) {
+        damage_result = damage_handler(rec, adjusted_damage, damage_type, &impact_point, send_damage_message, source_id);
+        if (damage_type != 8 && send_damage_message != 0) {
             peer = rec->next_peer;
             if (peer != NULL && peer != rec) {
                 do {
@@ -442,8 +442,8 @@ uint32_t AM_FASTCALL MapObject_DispatchAdjustedDamage(int32_t map_object, void *
         }
     }
 
-    object_kind = rec->type;
-    if (object_kind == 9) {
+    object_type = rec->type;
+    if (object_type == 9) {
         if (rec->subtype == 10) {
             damage_result = (uint32_t)(uintptr_t)g_game;
             if (g_game->network_role == 0 && rec->hit_points == 0) {
@@ -457,7 +457,7 @@ uint32_t AM_FASTCALL MapObject_DispatchAdjustedDamage(int32_t map_object, void *
                 }
             }
         }
-    } else if (object_kind == 2 && damage_kind == 7 && source_id != 0 && rec->hit_points > 0) {
+    } else if (object_type == 2 && damage_type == 7 && source_id != 0 && rec->hit_points > 0) {
         damage_result = (damage_result & 0xffffff00u) | rec->hit_count;
         if (rec->hit_count <= 3) {
             rec->hit_count++;
@@ -483,12 +483,12 @@ uint32_t AM_FASTCALL MapObject_DispatchAdjustedDamage(int32_t map_object, void *
     }
 
     if (send_damage_message != 0)
-        damage_result = Net_QueueMapObjectDamage(rec, (uint32_t)damage_amount, (uint32_t)damage_kind, impact_point, source_id);
+        damage_result = Net_QueueMapObjectDamage(rec, (uint32_t)damage_amount, (uint32_t)damage_type, impact_point, source_id);
     return damage_result;
 }
 
 /* 0x431e70 */
-uint32_t AM_FASTCALL ThresholdObject_ApplyDamage(struct ThresholdObject *threshold_object, int32_t damage_amount, int32_t damage_kind, uint32_t *impact_point, uint32_t source_id)
+uint32_t AM_FASTCALL ThresholdObject_ApplyDamage(struct ThresholdObject *threshold_object, int32_t damage_amount, int32_t damage_type, uint32_t *impact_point, uint32_t source_id)
 {
     int32_t old_hit_points = threshold_object->hit_points;
     int32_t adjusted_damage;
@@ -507,46 +507,46 @@ uint32_t AM_FASTCALL ThresholdObject_ApplyDamage(struct ThresholdObject *thresho
     new_hit_points = (int16_t)(old_hit_points - adjusted_damage);
     threshold_object->hit_points = new_hit_points;
     if (new_hit_points <= 0) {
-        if (((struct ObjUntyped *)((int32_t)(((int32_t)source_id >> 26) & 7) - 1))->Army_IsLocallyControlled() != 0) {
-            Net_QueueDamageMessage(threshold_object, threshold_object->max_hit_points + threshold_object->damage_threshold, (uint32_t)damage_kind, impact_point);
+        if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1((int32_t)source_id) - 1))->Army_IsLocallyControlled() != 0) {
+            Net_QueueDamageMessage(threshold_object, threshold_object->max_hit_points + threshold_object->damage_threshold, (uint32_t)damage_type, impact_point);
         }
         Explosion_StartAtShortPoint(threshold_object->position_x, threshold_object->position_y, 0x88, (uint32_t)g_impactAreaBounds, 0x45, 0, 0, 0, 0, 0x3f2);
         return ((struct Sarge *)((int32_t)threshold_object))->Object_RefreshGridFootprint();
     }
-    if (damage_kind == 4 || damage_kind == 6) {
+    if (damage_type == 4 || damage_type == 6) {
         Effect_SpawnRandomDebris((uint32_t)impact_point, threshold_object->hit_effect_argument, 0);
     }
-    if (((struct ObjUntyped *)((int32_t)(((int32_t)source_id >> 26) & 7) - 1))->Army_IsLocallyControlled() != 0) {
-        return Net_QueueDamageMessage(threshold_object, (uint32_t)damage_amount, (uint32_t)damage_kind, impact_point);
+    if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1((int32_t)source_id) - 1))->Army_IsLocallyControlled() != 0) {
+        return Net_QueueDamageMessage(threshold_object, (uint32_t)damage_amount, (uint32_t)damage_type, impact_point);
     }
     return 0;
 }
 
 /* 0x431f60 */
-uint32_t AM_FASTCALL Object_DispatchDamageByType(struct ObjectHeader *object_head, int32_t damage_amount, int32_t damage_kind, uint32_t *impact_point, uint32_t source_id)
+uint32_t AM_FASTCALL Object_DispatchDamageByType(struct ObjectHeader *object_head, int32_t damage_amount, int32_t damage_type, uint32_t *impact_point, uint32_t source_id)
 {
-    uint32_t dispatch_index = OBJID_KIND(object_head->field_0x000) - 3;
+    uint32_t dispatch_index = OBJID_TYPE(object_head->object_id) - 3;
     switch (dispatch_index + 3) {
     case 3:
-        return (uint32_t)Vehicle_ApplyDamage(object_head, damage_amount, damage_kind, (uint32_t)impact_point, (int32_t)source_id);
+        return (uint32_t)Vehicle_ApplyDamage(object_head, damage_amount, damage_type, (uint32_t)impact_point, (int32_t)source_id);
     case 4:
         return 1;
     case 5:
-        Trooper_HandleDamage((struct Trooper *)object_head, damage_amount, damage_kind, impact_point, source_id);
+        Trooper_HandleDamage((struct Trooper *)object_head, damage_amount, damage_type, impact_point, source_id);
         return 0;
     case 6:
-        return DamageableObject_ApplyDamage((struct DamageableObject *)(object_head), damage_amount, (uint32_t)damage_kind, (const short *)((int32_t)impact_point), source_id);
+        return DamageableObject_ApplyDamage((struct DamageableObject *)(object_head), damage_amount, (uint32_t)damage_type, (const short *)((int32_t)impact_point), source_id);
     case 7: case 8: case 9:
-        return MapObject_DispatchAdjustedDamage((int32_t)object_head, (void *)damage_amount, damage_kind, *impact_point, 1, (int32_t)source_id);
+        return MapObject_DispatchAdjustedDamage((int32_t)object_head, (void *)damage_amount, damage_type, *impact_point, 1, (int32_t)source_id);
     case 10:
-        return ThresholdObject_ApplyDamage((struct ThresholdObject *)((int32_t)object_head), damage_amount, damage_kind, (unsigned int *)((uint32_t)impact_point), source_id);
+        return ThresholdObject_ApplyDamage((struct ThresholdObject *)((int32_t)object_head), damage_amount, damage_type, (unsigned int *)((uint32_t)impact_point), source_id);
     default:
         return dispatch_index;
     }
 }
 
 /* 0x432010 */
-uint32_t AM_FASTCALL LinkedRing_CheckFlags70(int32_t ring_head, uint32_t arg_2)
+uint32_t AM_FASTCALL LinkedRing_CheckFlags70(int32_t ring_head, uint32_t unknown_unused_argument)
 {
 
     struct NetConnection *obj = (struct NetConnection *)ring_head;
@@ -582,8 +582,8 @@ uint32_t AM_FASTCALL LinkedRing_CheckFlags70(int32_t ring_head, uint32_t arg_2)
 int32_t AM_FASTCALL Damage_DoubleWithinDirectionBounds(int32_t damage_amount, int32_t impact_direction, struct Sprite *grid_object)
 {
 
-    int32_t object_kind_index = (int32_t)((grid_object->flags >> 0x16) & 0xfU) - 1;
-    if (object_kind_index < 6)
+    int32_t object_type_index = (int32_t)((grid_object->flags >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK_U) - 1;
+    if (object_type_index < 6)
     {
         int32_t object_direction = (int16_t)grid_object->draw_or_sound_word;
         int32_t wrap_sign;
@@ -619,11 +619,11 @@ uint32_t AM_FASTCALL Event_DispatchDamageChange(void *event_object, int32_t old_
 uint32_t SightedObject::Event_DispatchObjectRemoval(void)
 {
     struct SightedObject * sighted_object = this;
-    return Event_Post(3, sighted_object->event_id, sighted_object->header.field_0x000, 0, 0);
+    return Event_Post(3, sighted_object->event_id, sighted_object->header.object_id, 0, 0);
 }
 
 /* 0x432100 */
-void MapObject::MapObject_DamageSelectorGroup(void)
+void MapObject::DamageSelectorGroup(void)
 {
     struct MapObject * map_object = this;
     uint8_t selector;
@@ -658,7 +658,7 @@ void MapObject::MapObject_DamageSelectorGroup(void)
 }
 
 /* 0x432180 */
-uint32_t AM_FASTCALL MapObject_PlayDamageSfx(int32_t map_object, int32_t damage_kind, int32_t damage_event)
+uint32_t AM_FASTCALL MapObject_PlayDamageSfx(int32_t map_object, int32_t damage_type, int32_t damage_event)
 {
     struct MapObject *r = (struct MapObject *)map_object;
     const struct ObjectDamageSounds *damage_sounds = (const struct ObjectDamageSounds *)g_objectDamageSounds;
@@ -677,14 +677,14 @@ uint32_t AM_FASTCALL MapObject_PlayDamageSfx(int32_t map_object, int32_t damage_
             return (uint32_t)(int32_t)r->type;
         return Audio_PlaySfxAtObject(sound_id, map_object);
     case 1:
-        if (damage_kind != 6)
+        if (damage_type != 6)
             return 0;
         sound_id = damage_sounds[r->type].sound_id_event_1;
         if (sound_id == 0)
             return (uint32_t)(r->type * 3);
         return Audio_PlaySfxAtObject(sound_id, map_object);
     case 2:
-        if (damage_kind != 6 || r->type != 0)
+        if (damage_type != 6 || r->type != 0)
             return 0;
         return Audio_PlaySfxAtObject(0x3ee, map_object);
     default:

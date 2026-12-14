@@ -182,14 +182,14 @@ int16_t AM_FASTCALL Short_ClampRange(int16_t input, int16_t minimum, int16_t max
 }
 
 struct Record404e70Rect {
-    int16_t field_0x000;
-    int16_t field_0x002;
-    int16_t field_0x004;
-    int16_t field_0x006;
-    int16_t field_0x008;
-    int16_t field_0x00a;
-    int16_t field_0x00c;
-    int16_t field_0x00e;
+    int16_t min_x;
+    int16_t padding_0x002;
+    int16_t min_y;
+    int16_t padding_0x006;
+    int16_t max_x_exclusive;
+    int16_t padding_0x00a;
+    int16_t max_y_exclusive;
+    int16_t padding_0x00e;
 };
 
 /* 0x404e70 */
@@ -197,17 +197,17 @@ uint32_t AM_FASTCALL Point_ClampToRect(struct SignedPoint *point, struct Record4
 {
 
     int16_t x = point->x;
-    if (x < rect->field_0x000) {
-        point->x = rect->field_0x000;
-    } else if (x >= rect->field_0x008) {
-        point->x = (int16_t)(rect->field_0x008 - 1);
+    if (x < rect->min_x) {
+        point->x = rect->min_x;
+    } else if (x >= rect->max_x_exclusive) {
+        point->x = (int16_t)(rect->max_x_exclusive - 1);
     }
 
     int16_t old_y = point->y;
-    if (old_y < rect->field_0x004) {
-        point->y = rect->field_0x004;
-    } else if (old_y >= rect->field_0x00c) {
-        point->y = (int16_t)(rect->field_0x00c - 1);
+    if (old_y < rect->min_y) {
+        point->y = rect->min_y;
+    } else if (old_y >= rect->max_y_exclusive) {
+        point->y = (int16_t)(rect->max_y_exclusive - 1);
     }
 
     return (uint32_t)old_y;
@@ -390,37 +390,37 @@ uint32_t AM_FASTCALL Rect_CombineOverlappingExtents(void *first_rect, void *seco
     ax = first_bounds[0];
     si = second_bounds[0];
     if (ax >= si) {
-        goto	label_405121;
+        goto	x_first_starts_later;
     }
     edi_val = (int)first_bounds[2];
     eax = (int)ax;
     eax = edi_val + eax - 1;
     edi_val = (int)si;
     if (eax >= edi_val) {
-        goto	label_405118;
+        goto	x_start_second;
     }
     eax = 0;
     return (uint32_t)eax;
 
-label_405118:
+x_start_second:
     combined_bounds[0] = si;
-    goto	label_405142;
+    goto	x_extent;
 
-label_405121:
+x_first_starts_later:
     edi_val = (int)second_bounds[2];
     eax = (int)si;
     eax = edi_val + eax - 1;
     edi_val = (int)ax;
     if (eax >= edi_val) {
-        goto	label_40513b;
+        goto	x_start_first;
     }
     eax = 0;
     return (uint32_t)eax;
 
-label_40513b:
+x_start_first:
     combined_bounds[0] = ax;
 
-label_405142:
+x_extent:
     eax = (int)first_bounds[2];
     eax += (int)first_bounds[0];
     edi_val = (int)second_bounds[2];
@@ -434,37 +434,37 @@ label_405142:
     ax = first_bounds[1];
     si = second_bounds[1];
     if (ax >= si) {
-        goto	label_40518e;
+        goto	y_first_starts_later;
     }
     edi_val = (int)first_bounds[3];
     eax = (int)ax;
     eax = edi_val + eax - 1;
     edi_val = (int)si;
     if (eax >= edi_val) {
-        goto	label_405188;
+        goto	y_start_second;
     }
     eax = 0;
     return (uint32_t)eax;
 
-label_405188:
+y_start_second:
     combined_bounds[1] = si;
-    goto	label_4051ac;
+    goto	y_extent;
 
-label_40518e:
+y_first_starts_later:
     edi_val = (int)second_bounds[3];
     eax = (int)si;
     eax = edi_val + eax - 1;
     edi_val = (int)ax;
     if (eax >= edi_val) {
-        goto	label_4051a8;
+        goto	y_start_first;
     }
     eax = 0;
     return (uint32_t)eax;
 
-label_4051a8:
+y_start_first:
     combined_bounds[1] = ax;
 
-label_4051ac:
+y_extent:
     eax = (int)first_bounds[3];
     eax += (int)first_bounds[1];
     edi_val = (int)second_bounds[3];
@@ -840,7 +840,7 @@ uint32_t AM_FASTCALL Surface_DrawBackLine(struct Point16 *start_point, struct Po
         return (uint32_t)dc_status;
     }
 
-    stock = imp_GetStockObject(5);
+    stock = imp_GetStockObject(NULL_BRUSH);
     if (stock != NULL) {
         pen = imp_CreatePen(PS_SOLID, 0, color);
         if (pen != NULL) {
@@ -879,7 +879,7 @@ uint32_t AM_FASTCALL Gdi_DrawLine(void *dc, void *start_point, void *end_point, 
         Line_SubtractViewportOrigin(&start, &end);
     }
 
-    stock_brush = imp_GetStockObject(5);
+    stock_brush = imp_GetStockObject(NULL_BRUSH);
     if (stock_brush == NULL) {
         return 0;
     }
@@ -1027,7 +1027,7 @@ uint32_t AM_FASTCALL Surface_PlotPrimaryColorGdi(uint32_t *viewport_point, uint3
 
     dc_status = (uint32_t)IDirectDrawSurface_GetDC(g_primarySurface, &dc);
     if (dc_status == 0) {
-        brush = imp_GetStockObject(5);
+        brush = imp_GetStockObject(NULL_BRUSH);
         if (brush != NULL) {
             previous_brush = imp_SelectObject(dc, brush);
             imp_SetPixel(dc, (int16_t)point.x, (int16_t)point.y,
@@ -1530,22 +1530,22 @@ uint32_t AM_FASTCALL Rle_BlitTerminatedRows(void *destination, int32_t pitch, vo
 }
 
 /* 0x406cb0 */
-uint32_t AM_FASTCALL Rle_WalkClippedTerminatedRows(char *arg_1, int32_t arg_2, char *arg_3, void *arg_4)
+uint32_t AM_FASTCALL Rle_WalkClippedTerminatedRows(char *row_data, int32_t clip_bounds, char *row_stride, void *unused_arg)
 {
-    int32_t *ecx_ptr = (int32_t *)arg_2;
-    int32_t edx_val = (int32_t)arg_3;
+    int32_t *ecx_ptr = (int32_t *)clip_bounds;
+    int32_t edx_val = (int32_t)row_stride;
     int32_t rows_to_skip = ecx_ptr[3];
     int32_t left = ecx_ptr[1];
     int32_t row_count = ecx_ptr[2] - rows_to_skip;
     int32_t right = ecx_ptr[0];
     int32_t column = 0;
-    char *source_run = arg_1;
-    char *destination_row = arg_1;
+    char *source_run = row_data;
+    char *destination_row = row_data;
     char *destination_pixel = (char *)edx_val;
 
     while (rows_to_skip > 0) {
-        char c_v2 = source_run[1];
-        int32_t run_bytes = (int32_t)(uint8_t)c_v2 + 2;
+        char skipped_literal_count = source_run[1];
+        int32_t run_bytes = (int32_t)(uint8_t)skipped_literal_count + 2;
         source_run += run_bytes;
         if (source_run[-1] == -1) {
             source_run++;
@@ -1555,11 +1555,11 @@ uint32_t AM_FASTCALL Rle_WalkClippedTerminatedRows(char *arg_1, int32_t arg_2, c
 
     while (1) {
         do {
-            char c_v2 = *source_run;
+            char skip_count = *source_run;
             char *length_byte = source_run + 1;
             source_run += 2;
-            uint8_t skip_minus_one = (uint8_t)(c_v2 - 1);
-            if (c_v2 != 0) {
+            uint8_t skip_minus_one = (uint8_t)(skip_count - 1);
+            if (skip_count != 0) {
                 int32_t run_remaining = skip_minus_one + 1;
                 do {
                     if (left <= column && column <= right - 1) {

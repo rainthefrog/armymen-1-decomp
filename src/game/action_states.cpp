@@ -59,8 +59,8 @@ int32_t ObjUntyped::ActionState_Create(void)
     Sprite_SetLookupId((void *)(int32_t)esi->sprite, linked_unit);
 
     int32_t army_index = input_object_id;
-    army_index >>= 0x1a;
-    army_index &= 0x7;
+    army_index >>= OBJID_ARMY_SHIFT;
+    army_index &= OBJID_ARMY_MASK;
     army_index--;
     int32_t render_attribute = ((struct ObjUntyped *)(army_index))->Army_GetSlotRemap();
 
@@ -74,11 +74,11 @@ int32_t ObjUntyped::ActionState_Create(void)
 uint32_t AM_FASTCALL ActionState_SetSpriteRow(struct ActionState *action_state, int32_t row)
 {
     action_state->sprite_row = row;
-    return ObjE4_SetField80_4143b0((int32_t)action_state->sprite, (uint32_t)g_trooperAnimationTables[row]);
+    return Sprite_SetAnimationTable((int32_t)action_state->sprite, (uint32_t)g_trooperAnimationTables[row]);
 }
 
 /* 0x439680 */
-void ActionState::ActionState_Free(void)
+void ActionState::Free(void)
 {
     struct ActionState * action_state = this;
     if (action_state == NULL)
@@ -92,7 +92,7 @@ void ActionState::ActionState_Free(void)
 }
 
 /* 0x4396c0 */
-uint32_t ActionState::ActionState_SetSpritePosition(uint32_t packed_point)
+uint32_t ActionState::SetSpritePosition(uint32_t packed_point)
 {
     struct ActionState * action_state = this;
     return Sprite_SetPositionAndAngle((struct Sprite *)((int32_t)action_state->sprite), packed_point, (uint16_t)(packed_point >> 16), 0xffffffffu);

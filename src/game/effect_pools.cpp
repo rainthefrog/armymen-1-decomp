@@ -11,57 +11,57 @@
 #include "globals_auto.h"
 
 /* 0x44bf10 */
-uint32_t AM_FASTCALL Image_LoadBitmapByName(void *arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6)
+uint32_t AM_FASTCALL Image_LoadBitmapByName(void *image_slot, uint32_t object_type, uint32_t object_subtype, uint32_t frame_index, uint32_t file_name, uint32_t remap_table)
 {
     uint32_t result;
-    char local_buf[20];
+    char buf[20];
 
     if (g_useImageCache != 0) {
-        result = (unsigned int)(ObjectArchive_AcquireImage(arg_2, arg_3, arg_4));
-        *(uint32_t *)arg_1 = result;
+        result = (unsigned int)(ObjectArchive_AcquireImage(object_type, object_subtype, frame_index));
+        *(uint32_t *)image_slot = result;
         return result;
     }
 
     void *mem = (void *)lib_malloc(0x48);
-    *(void **)arg_1 = mem;
+    *(void **)image_slot = mem;
 
     for (int i = 0; i < 0x12; i++) {
         ((uint32_t *)mem)[i] = 0;
     }
 
-    lib_sprintf(local_buf, g_bitmapFilenameFormat, arg_3, arg_2, arg_1);
-    Image_LoadBitmap((struct Image *)(arg_4), (const char *)(arg_5), arg_6);
+    lib_sprintf(buf, g_bitmapFilenameFormat, object_subtype, object_type, image_slot);
+    Image_LoadBitmap((struct Image *)(frame_index), (const char *)(file_name), remap_table);
 
     return 0;
 }
 
 /* 0x44bf90 */
-uint32_t AM_FASTCALL Image_LoadMaskByName(void *arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6)
+uint32_t AM_FASTCALL Image_LoadMaskByName(void *image_slot, uint32_t object_type, uint32_t object_subtype, uint32_t frame_index, uint32_t name_text, uint32_t remap_table)
 {
-    struct Image **slot = (struct Image **)arg_1;
+    struct Image **slot = (struct Image **)image_slot;
     struct Image *obj;
     char name[0x14];
 
     if (g_useImageCache != 0) {
-        obj = (struct Image *)(uintptr_t)ObjectArchive_AcquireImage(arg_2, arg_3, arg_4);
+        obj = (struct Image *)(uintptr_t)ObjectArchive_AcquireImage(object_type, object_subtype, frame_index);
         *slot = obj;
         if (obj == NULL)
             return 0;
-        obj->remap_table = (const uint8_t *)(uintptr_t)arg_6;
+        obj->remap_table = (const uint8_t *)(uintptr_t)remap_table;
         return (uint32_t)(uintptr_t)obj;
     }
     obj = (struct Image *)(uintptr_t)lib_malloc(sizeof(struct Image));
     *slot = obj;
     memset(obj, 0, sizeof(struct Image));
-    lib_sprintf(name, g_maskFilenameFormat, (const char *)(uintptr_t)arg_5, arg_3, arg_4);
-    return Image_InitFromShadow(*slot, name, (const uint8_t *)(uintptr_t)arg_6);
+    lib_sprintf(name, g_maskFilenameFormat, (const char *)(uintptr_t)name_text, object_subtype, frame_index);
+    return Image_InitFromShadow(*slot, name, (const uint8_t *)(uintptr_t)remap_table);
 }
 
 /* 0x44c020 */
 uint32_t ObjUntyped::Image_ReleaseSlot(void)
 {
-    void * arg_1 = (void *)this;
-    void *esi = arg_1;
+    void * image_slot = (void *)this;
+    void *esi = image_slot;
     uint32_t *ecx = (uint32_t *)esi;
 
     if (*ecx != 0) {
@@ -70,7 +70,7 @@ uint32_t ObjUntyped::Image_ReleaseSlot(void)
             *ecx = 0;
             return 0;
         }
-        ((struct Image *)(esi))->Image_Release();
+        ((struct Image *)(esi))->Release();
         lib_free((void *)*ecx);
         *ecx = 0;
     }
@@ -82,7 +82,7 @@ uint32_t SpritePool_Init(void)
 {
     uint32_t ebx = 0;
     uint32_t ebp = 0xffffffff;
-    uint32_t esi = (uint32_t)a_697608;
+    uint32_t esi = (uint32_t)g_spritePoolHeadIndexAddress;
     uint32_t edi;
 
     g_spritePoolTailIndex = 0;
@@ -112,7 +112,7 @@ uint32_t SpritePool_Init(void)
 
         esi += 12;
         ebx++;
-    } while (esi < (uint32_t)a_698d78);
+    } while (esi < (uint32_t)g_spritePoolHeadIndexLimit);
 
     return 0;
 }
@@ -228,7 +228,7 @@ int32_t SpritePool_Compact(void)
     }
 
     {
-        struct tagRECT loc_0c;
+        struct tagRECT clip_rect;
         int32_t remaining = 0x32;
         int32_t index = (int16_t)g_spritePoolHeadIndex;
         int32_t result;
@@ -240,7 +240,7 @@ int32_t SpritePool_Compact(void)
             result = (int32_t)Rect_Intersect(
                 &g_viewportBounds,
                 (const struct tagRECT *)&obj->rect_left,
-                &loc_0c);
+                &clip_rect);
             if (result != 0) {
                 index = rec->next_index;
                 if (index <= 0) {
@@ -308,7 +308,7 @@ uint32_t RemainsPool_Free(void)
 {
 
     struct RemainsSlot *entries = (struct RemainsSlot *)(uintptr_t)g_remainsSlots;
-    size_t count = ((uintptr_t)a_699240 - (uintptr_t)g_remainsSlots) / sizeof(struct RemainsSlot);
+    size_t count = REMAINS_SLOT_COUNT;
     uint32_t result = 0;
 
     for (size_t i = 0; i < count; i++) {
@@ -388,7 +388,7 @@ int32_t RemainsSlot::RemainsPool_Remove(void)
 
         slot->sprite = last->sprite;
         slot->index_pair = last->index_pair;
-        slot->field_0x008_word = last->field_0x008_word;
+        slot->next_index_dword = last->next_index_dword;
         last->sprite = object;
         slot->slot_index = index;
 
@@ -446,17 +446,17 @@ int32_t RemainsPool_Compact(void)
 }
 
 /* 0x44c5e0 */
-uint32_t AM_FASTCALL EffectPool_Init(void *arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6)
+uint32_t AM_FASTCALL EffectPool_Init(void *pool, int32_t slot_count, uint32_t active_limit, uint32_t sprite_width, uint32_t sprite_height, uint32_t grid_type)
 {
 
-    void *ebx = arg_1;
-    int32_t esi = arg_2;
+    void *ebx = pool;
+    int32_t esi = slot_count;
     uint32_t malloc_result;
     int32_t ebp = 0;
     void *edi;
 
     ((int32_t *)ebx)[2] = esi;
-    ((int32_t *)ebx)[3] = (int32_t)arg_3;
+    ((int32_t *)ebx)[3] = (int32_t)active_limit;
     ((int32_t *)ebx)[1] = 0;
     ((int32_t *)ebx)[0] = 0;
 
@@ -484,7 +484,7 @@ uint32_t AM_FASTCALL EffectPool_Init(void *arg_1, int32_t arg_2, uint32_t arg_3,
 
             ((uint32_t *)edi)[0] = 0xfffffffe;
 
-            Sprite_AllocateCellLinks((int32_t)arg_4, (int32_t)arg_5, (struct Sprite *)edi, arg_6);
+            Sprite_AllocateCellLinks((int32_t)sprite_width, (int32_t)sprite_height, (struct Sprite *)edi, grid_type);
 
             ebp++;
             i += 0x34;
@@ -495,7 +495,7 @@ uint32_t AM_FASTCALL EffectPool_Init(void *arg_1, int32_t arg_2, uint32_t arg_3,
 }
 
 /* 0x44c690 */
-void EffectPool::EffectPool_Free(void)
+void EffectPool::Free(void)
 {
     struct EffectPool * pool = this;
     int32_t i;
@@ -523,13 +523,13 @@ void EffectPool::EffectPool_Free(void)
 }
 
 /* 0x44c710 */
-struct EffectSlot * EffectPool::EffectPool_Append(void)
+struct EffectSlot * EffectPool::Append(void)
 {
     struct EffectPool * pool = this;
     int32_t idx;
 
     if (pool->last_slot_index > (int32_t)((uint32_t)pool->capacity - (uint32_t)pool->compaction_headroom)) {
-        ((struct EffectPool *)(pool))->EffectPool_Compact();
+        ((struct EffectPool *)(pool))->Compact();
     }
 
     idx = (int32_t)((uint32_t)pool->last_slot_index + 1U);
@@ -602,7 +602,7 @@ int32_t AM_FASTCALL EffectPool_Remove(struct EffectPool *pool, struct EffectSlot
 }
 
 /* 0x44c890 */
-void EffectPool::EffectPool_Compact(void)
+void EffectPool::Compact(void)
 {
     struct EffectPool * pool = this;
     int32_t count;
@@ -753,30 +753,30 @@ int32_t AM_FASTCALL RecordType0_Update(uint32_t index, struct EffectSlot *effect
         }
         effect->elapsed_ms = 0;
     }
-    ((struct Sprite *)(sprite))->Sprite_ClampPosition();
+    ((struct Sprite *)(sprite))->ClampPosition();
     Sprite_ForceRelinkCells(sprite, 0U);
     return effect->next_index;
 }
 
 struct Record44cba0Direction {
-    uint32_t *field_0x000;
-    uint16_t field_0x004;
+    uint32_t *image_pointer;
+    uint16_t x_offset;
     uint8_t unknown_0x006[2];
-    uint16_t field_0x008;
+    uint16_t y_offset;
     uint8_t unknown_0x00a[2];
-    uint16_t field_0x00c;
+    uint16_t height;
     uint8_t unknown_0x00e[0x12];
 };
 
 struct Point44cba0 {
-    uint16_t field_0x000;
-    uint16_t field_0x002;
+    uint16_t x;
+    uint16_t y;
 };
 
 /* 0x44cba0 */
-uint32_t AM_FASTCALL Effect_SpawnDebris(void *arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4, int32_t arg_5)
+uint32_t AM_FASTCALL Effect_SpawnDebris(void *position, uint32_t draw_or_sound_word, int32_t image_set, int32_t spread, int32_t angle)
 {
-    const struct Point44cba0 *point = (const struct Point44cba0 *)arg_1;
+    const struct Point44cba0 *point = (const struct Point44cba0 *)position;
     const struct Record44cba0Direction *direction =
         (const struct Record44cba0Direction *)g_debrisSequenceImages;
     struct EffectSlot *record;
@@ -785,26 +785,26 @@ uint32_t AM_FASTCALL Effect_SpawnDebris(void *arg_1, uint32_t arg_2, int32_t arg
     int32_t random_value;
     uint32_t result;
 
-    if (Rect_ContainsPoint((void *)&g_effectBounds, arg_1) == 0)
+    if (Rect_ContainsPoint((void *)&g_effectBounds, position) == 0)
         return 0;
 
-    record = ((struct EffectPool *)((struct EffectPool *)g_debrisEffectPool))->EffectPool_Append();
+    record = ((struct EffectPool *)((struct EffectPool *)g_debrisEffectPool))->Append();
     record->type = 0;
-    record->image_set = (uint32_t)arg_3;
+    record->image_set = (uint32_t)image_set;
     record->frame_index = 0;
     record->elapsed_ms = 0;
 
-    half = arg_4 >> 1;
-    if (arg_5 < 0) {
+    half = spread >> 1;
+    if (angle < 0) {
         random_value = (int32_t)lib_rand();
-        record->x_step_word = random_value % arg_4 - half;
+        record->x_step_word = random_value % spread - half;
         random_value = (int32_t)lib_rand();
-        record->y_step_word = random_value % arg_4 - half;
+        record->y_step_word = random_value % spread - half;
     } else {
         record->x_step_word =
-            (int32_t)(int64_t)(g_directionX[arg_5] * (double)arg_4);
+            (int32_t)(int64_t)(g_directionX[angle] * (double)spread);
         record->y_step_word =
-            (int32_t)(int64_t)(g_directionY[arg_5] * (double)arg_4);
+            (int32_t)(int64_t)(g_directionY[angle] * (double)spread);
     }
 
     random_value = (int32_t)lib_rand();
@@ -816,25 +816,25 @@ uint32_t AM_FASTCALL Effect_SpawnDebris(void *arg_1, uint32_t arg_2, int32_t arg
     sprite = record->sprite;
     sprite->flags = 0x80000001U;
     sprite->current_image = (struct ObjectSpriteImage *)(uintptr_t)
-        *direction[arg_3].field_0x000;
-    sprite->x = (int16_t)(direction[arg_3].field_0x004 +
-                                    point->field_0x000);
-    sprite->y = (int16_t)(direction[arg_3].field_0x008 +
-                                    point->field_0x002);
+        *direction[image_set].image_pointer;
+    sprite->x = (int16_t)(direction[image_set].x_offset +
+                                    point->x);
+    sprite->y = (int16_t)(direction[image_set].y_offset +
+                                    point->y);
     sprite->draw_order = 0;
-    sprite->height = (int16_t)direction[arg_3].field_0x00c;
-    sprite->draw_or_sound_word = arg_2;
+    sprite->height = (int16_t)direction[image_set].height;
+    sprite->draw_or_sound_word = draw_or_sound_word;
 
-    result = (uint32_t)arg_3 << 5;
-    result = (result & 0xffff0000U) | direction[arg_3].field_0x00c;
+    result = (uint32_t)image_set << 5;
+    result = (result & 0xffff0000U) | direction[image_set].height;
     return result;
 }
 
 /* 0x44ccb0 */
 int32_t ObjUntyped::Effect_SpawnDebrisBurst(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    struct ActionState *obj = (struct ActionState *)(uintptr_t)arg_1;
+    uint32_t action_state = (uint32_t)this;
+    struct ActionState *obj = (struct ActionState *)(uintptr_t)action_state;
     struct Sprite *sprite = obj->sprite;
     int32_t result;
     int32_t i;
@@ -972,28 +972,28 @@ int32_t AM_FASTCALL RecordType1_Update(uint32_t index, struct EffectSlot *effect
         }
         effect->elapsed_ms = 0;
     }
-    ((struct Sprite *)(sprite))->Sprite_ClampPosition();
+    ((struct Sprite *)(sprite))->ClampPosition();
     Sprite_ForceRelinkCells(sprite, 0U);
     return effect->next_index;
 }
 
 struct Point44cfa0 {
-    uint16_t field_0x000;
-    uint16_t field_0x002;
+    uint16_t x;
+    uint16_t y;
 };
 
 struct Data44cfa0 {
-    uint32_t field_0x000;
-    uint16_t field_0x004;
+    uint32_t image_pointer;
+    uint16_t x_offset;
     uint8_t unknown_0x006[2];
-    uint16_t field_0x008;
+    uint16_t y_offset;
     uint8_t unknown_0x00a[2];
-    uint16_t field_0x00c;
+    uint16_t height;
     uint8_t unknown_0x00e[0x12];
 };
 
 /* 0x44cfa0 */
-uint32_t AM_FASTCALL Effect_SpawnWreckDebris(void *arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4)
+uint32_t AM_FASTCALL Effect_SpawnWreckDebris(void *position, uint32_t draw_or_sound_word, int32_t image_set, int32_t spread)
 {
     struct EffectSlot *record;
     struct Sprite *sprite;
@@ -1003,61 +1003,61 @@ uint32_t AM_FASTCALL Effect_SpawnWreckDebris(void *arg_1, uint32_t arg_2, int32_
     uint32_t index_offset;
     uint32_t result;
 
-    if (Rect_ContainsPoint((void *)g_effectBoundsAddress, arg_1) == 0)
+    if (Rect_ContainsPoint((void *)g_effectBoundsAddress, position) == 0)
         return 0;
 
-    record = (struct EffectSlot *)(uintptr_t)((struct EffectPool *)((struct EffectPool *)g_debrisEffectPool))->EffectPool_Append();
+    record = (struct EffectSlot *)(uintptr_t)((struct EffectPool *)((struct EffectPool *)g_debrisEffectPool))->Append();
     record->type = 1;
-    record->image_set = (uint32_t)arg_3;
+    record->image_set = (uint32_t)image_set;
     record->frame_index = 0;
     record->elapsed_ms = 0;
 
-    half_bound = arg_4 >> 1;
-    record->x_step_word = (uint32_t)(lib_rand() % arg_4 - half_bound);
-    record->y_step_word = (uint32_t)(lib_rand() % arg_4 - half_bound);
+    half_bound = spread >> 1;
+    record->x_step_word = (uint32_t)(lib_rand() % spread - half_bound);
+    record->y_step_word = (uint32_t)(lib_rand() % spread - half_bound);
     record->expiry_threshold = (uint32_t)(lib_rand() % half_bound + half_bound);
     record->step_counter = lib_rand() % 75 + 25;
     record->owner_id = 0;
 
     sprite = record->sprite;
-    point = (struct Point44cfa0 *)arg_1;
+    point = (struct Point44cfa0 *)position;
     data = (struct Data44cfa0 *)g_wreckSequenceImages;
     sprite->flags = 0x80000001U;
-    index_offset = (uint32_t)arg_3 << 5;
-    sprite->current_image = (struct ObjectSpriteImage *)(uintptr_t)*(uint32_t *)(uintptr_t)data[arg_3].field_0x000;
-    sprite->x = (int16_t)(data[arg_3].field_0x004 + point->field_0x000);
-    sprite->y = (int16_t)(data[arg_3].field_0x008 + point->field_0x002);
-    sprite->height = data[arg_3].field_0x00c;
+    index_offset = (uint32_t)image_set << 5;
+    sprite->current_image = (struct ObjectSpriteImage *)(uintptr_t)*(uint32_t *)(uintptr_t)data[image_set].image_pointer;
+    sprite->x = (int16_t)(data[image_set].x_offset + point->x);
+    sprite->y = (int16_t)(data[image_set].y_offset + point->y);
+    sprite->height = data[image_set].height;
     sprite->draw_order = 0;
-    sprite->draw_or_sound_word = arg_2;
+    sprite->draw_or_sound_word = draw_or_sound_word;
 
     result = index_offset;
-    result = (result & 0xffff0000U) | data[arg_3].field_0x00c;
+    result = (result & 0xffff0000U) | data[image_set].height;
     return result;
 }
 
 /* 0x44d090 */
-uint32_t AM_FASTCALL Effect_SpawnWreck(int32_t arg_1, void *arg_2, uint32_t arg_3, int32_t arg_4)
+uint32_t AM_FASTCALL Effect_SpawnWreck(int32_t wreck_type, void *origin_point, uint32_t draw_or_sound_word, int32_t angle)
 {
     struct Data44d090 {
-        uint32_t field_0x000[8];
+        uint32_t variant_tables[8];
     };
     struct Sarge *obj;
-    const POINTS *point = (const POINTS *)arg_2;
+    const POINTS *point = (const POINTS *)origin_point;
     struct Data44d090 *data = (struct Data44d090 *)g_wreckSequenceImages;
     int32_t group;
     int32_t variant;
     int32_t i;
 
-    if (arg_1 == 1) {
+    if (wreck_type == 1) {
         group = 1;
-    } else if (arg_1 == 2) {
+    } else if (wreck_type == 2) {
         group = 2;
     } else {
         group = 0;
     }
 
-    i = arg_4 >> 3;
+    i = angle >> 3;
     if ((uint32_t)i > 0x1fU)
         variant = 3;
     else if (i == 0 || i == 16 || i == 31)
@@ -1070,13 +1070,13 @@ uint32_t AM_FASTCALL Effect_SpawnWreck(int32_t arg_1, void *arg_2, uint32_t arg_
         variant = 3;
 
     obj = *(struct Sarge **)(uintptr_t)RemainsPool_Append();
-    obj->field_0x000 = 0x80000001U;
-    obj->position = ((uint32_t *)(uintptr_t)data[group].field_0x000[0])[variant];
+    obj->object_id = 0x80000001U;
+    obj->position = ((uint32_t *)(uintptr_t)data[group].variant_tables[0])[variant];
     obj->stored_position_x = (uint16_t)point->x;
     obj->stored_position_y = (uint16_t)point->y;
-    obj->next_node = (int32_t)arg_3;
-    obj->field_0x03c_low = 0xdac;
-    Sprite_ForceRelinkCells(obj, (uint32_t)(uintptr_t)arg_2);
+    obj->next_node = (int32_t)draw_or_sound_word;
+    obj->third_sighting_slot_low = 0xdac;
+    Sprite_ForceRelinkCells(obj, (uint32_t)(uintptr_t)origin_point);
 
     for (i = 3; i < 13; ++i) {
         int32_t count;
@@ -1097,7 +1097,7 @@ uint32_t AM_FASTCALL Effect_SpawnWreck(int32_t arg_1, void *arg_2, uint32_t arg_
         }
 
         while (count > 0) {
-            Effect_SpawnWreckDebris(arg_2, arg_3, i, 0xb);
+            Effect_SpawnWreckDebris(origin_point, draw_or_sound_word, i, 0xb);
             --count;
         }
     }
@@ -1106,32 +1106,32 @@ uint32_t AM_FASTCALL Effect_SpawnWreck(int32_t arg_1, void *arg_2, uint32_t arg_
 }
 
 /* 0x44d1c0 */
-uint32_t AM_FASTCALL Effect_SpawnWreckDebrisPair(int32_t arg_1, uint32_t arg_2, uint32_t arg_3)
+uint32_t AM_FASTCALL Effect_SpawnWreckDebrisPair(int32_t wreck_type, uint32_t position, uint32_t draw_or_sound_word)
 {
 
-    if (arg_1 - 1 != 0)
+    if (wreck_type - 1 != 0)
         goto	done;
 
-    Effect_SpawnWreckDebris((void *)arg_2, arg_3, 9, 11);
-    Effect_SpawnWreckDebris((void *)arg_2, arg_3, 9, 9);
+    Effect_SpawnWreckDebris((void *)position, draw_or_sound_word, 9, 11);
+    Effect_SpawnWreckDebris((void *)position, draw_or_sound_word, 9, 9);
 
 done:
     return 0;
 }
 
 /* 0x44d1f0 */
-int32_t AM_FASTCALL Effect_SpawnRandomDebris(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3)
+int32_t AM_FASTCALL Effect_SpawnRandomDebris(uint32_t origin_point, uint32_t draw_or_sound_word, uint32_t unknown_unused_argument)
 {
     static const int32_t counts[10] = {1, 1, 1, 1, 1, 1, 2, 2, 2, 3};
     int32_t random_value = (int32_t)lib_rand();
     int32_t count = counts[random_value % 10];
     int32_t result = random_value;
-    void *context = (void *)(uintptr_t)arg_1;
+    void *context = (void *)(uintptr_t)origin_point;
 
-    (void)arg_3;
+    (void)unknown_unused_argument;
     while (count > 0) {
         random_value = (int32_t)lib_rand();
-        result = (int32_t)Effect_SpawnDebris(context, arg_2,
+        result = (int32_t)Effect_SpawnDebris(context, draw_or_sound_word,
                                     random_value % 3 + 7, 11, -1);
         --count;
     }
@@ -1139,7 +1139,7 @@ int32_t AM_FASTCALL Effect_SpawnRandomDebris(uint32_t arg_1, uint32_t arg_2, uin
 }
 
 /* 0x44d280 */
-void AM_FASTCALL Effect_SpawnDirectionalDebris(void *arg_1, int32_t arg_2, uint32_t arg_3)
+void AM_FASTCALL Effect_SpawnDirectionalDebris(void *position, int32_t direction_angle, uint32_t draw_or_sound_word)
 {
     static const int32_t offsets[7] = {
         64, -64, -1, 0, -100, -154, -1
@@ -1157,7 +1157,7 @@ void AM_FASTCALL Effect_SpawnDirectionalDebris(void *arg_1, int32_t arg_2, uint3
     int32_t octant;
     int32_t i;
 
-    octant = (arg_2 + 16) >> 5;
+    octant = (direction_angle + 16) >> 5;
     if (octant >= 0 && octant < 8) {
         for (i = 0; i < 7; i++) {
             if (mask[octant][i] != 0) {
@@ -1172,7 +1172,7 @@ void AM_FASTCALL Effect_SpawnDirectionalDebris(void *arg_1, int32_t arg_2, uint3
                         angle -= 256;
                     }
                 }
-                Effect_SpawnDebris(arg_1, arg_3, i, 7, angle);
+                Effect_SpawnDebris(position, draw_or_sound_word, i, 7, angle);
             }
         }
     }
@@ -1181,8 +1181,8 @@ void AM_FASTCALL Effect_SpawnDirectionalDebris(void *arg_1, int32_t arg_2, uint3
 /* 0x44d4c0 */
 uint32_t ObjUntyped::SpritePool_CopySprite(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct ArmyItem *src = (struct ArmyItem *)(intptr_t)arg_1;
+    int32_t source_item = (int32_t)this;
+    struct ArmyItem *src = (struct ArmyItem *)(intptr_t)source_item;
     struct Sprite *obj = (struct Sprite *)(SpritePool_Append()->sprite);
     obj->flags = 0x80000001;
     obj->current_image = (struct ObjectSpriteImage *)(intptr_t)src->position;
@@ -1195,8 +1195,8 @@ uint32_t ObjUntyped::SpritePool_CopySprite(void)
 /* 0x44d500 */
 uint32_t ObjUntyped::RemainsPool_CopySprite(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Sprite *src = (struct Sprite *)(intptr_t)arg_1;
+    int32_t source_sprite = (int32_t)this;
+    struct Sprite *src = (struct Sprite *)(intptr_t)source_sprite;
     uint32_t alloc_ret = RemainsPool_Append();
     struct Sprite *obj = *(struct Sprite **)alloc_ret;
     obj->flags = 0x80000001;
@@ -1243,7 +1243,7 @@ uint32_t Image_LoadFlashDirections(void)
 uint32_t Image_FreeFlashDirections(void)
 {
     int *ptr = (int *)g_flashDirectionImages;
-    int *end = (int *)a_4be3a8;
+    int *end = (int *)g_flashDirectionImagesEnd;
 
     do {
         if (*ptr != 0) {
@@ -1265,7 +1265,7 @@ uint32_t Image_FreeFlashDirections(void)
 }
 
 /* 0x44d620 */
-void AM_FASTCALL Effect_SpawnFlash(uint32_t x, uint32_t y, int32_t direction, int32_t slot_kind, uint32_t arg5)
+void AM_FASTCALL Effect_SpawnFlash(uint32_t x, uint32_t y, int32_t direction, int32_t slot_type, uint32_t arg5)
 {
     volatile struct FlashSlot *slot;
     const volatile struct DirectionalBitmapSet *row;
@@ -1273,8 +1273,8 @@ void AM_FASTCALL Effect_SpawnFlash(uint32_t x, uint32_t y, int32_t direction, in
     struct ObjectSpriteImage *image;
     int32_t count, step, index;
 
-    slot = (struct FlashSlot *)(uintptr_t)((struct EffectPool *)(g_flashEffectPool))->EffectPool_Append();
-    slot->image_set = (uint8_t)slot_kind;
+    slot = (struct FlashSlot *)(uintptr_t)((struct EffectPool *)(g_flashEffectPool))->Append();
+    slot->image_set = (uint8_t)slot_type;
     slot->owner_id = arg5;
     slot->type = 2;
     slot->frame_index = 0;
@@ -1282,7 +1282,7 @@ void AM_FASTCALL Effect_SpawnFlash(uint32_t x, uint32_t y, int32_t direction, in
     slot->x_step_word = 0;
     slot->y_step_word = 0;
 
-    row = &g_flashBitmapSets[slot_kind];
+    row = &g_flashBitmapSets[slot_type];
     count = row->direction_count;
     step = 0x100 / count;
     index = (int32_t)((uint32_t)direction + (step >> 1)) / step;
@@ -1305,13 +1305,13 @@ void AM_FASTCALL Effect_SpawnFlash(uint32_t x, uint32_t y, int32_t direction, in
 /* 0x44d6d0 */
 int32_t ObjUntyped::Object_FindSprite(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    void *eax = ((struct ObjUntyped *)(arg_1))->ObjectId_Find();
+    uint32_t object_id = (uint32_t)this;
+    void *eax = ((struct ObjUntyped *)(object_id))->ObjectId_Find();
     if (eax == NULL) {
         return 0;
     }
     int32_t ecx = *(int32_t *)eax;
-    ecx = (ecx >> 0x16) & 0xf;
+    ecx = (ecx >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
     ecx--;
     ecx -= 2;
     if (ecx == 0) {
@@ -1347,30 +1347,30 @@ int32_t ObjUntyped::Object_FindSprite(void)
 }
 
 /* 0x44d720 */
-int32_t AM_FASTCALL RecordType2_Update(uint32_t arg_1, struct EffectSlot *arg_2, void *arg_3)
+int32_t AM_FASTCALL RecordType2_Update(uint32_t slot_index, struct EffectSlot *entry, void *pool)
 {
     struct Sprite *sprite;
     struct Sprite *owner;
     uint32_t elapsed;
     uint32_t duration;
 
-    (void)arg_1;
-    sprite = arg_2->sprite;
-    owner = (struct Sprite *)(uintptr_t)((struct ObjUntyped *)(arg_2->owner_id))->Object_FindSprite();
+    (void)slot_index;
+    sprite = entry->sprite;
+    owner = (struct Sprite *)(uintptr_t)((struct ObjUntyped *)(entry->owner_id))->Object_FindSprite();
     if (owner != NULL && (owner->flags & 1U) != 0U && owner->frames != NULL) {
         sprite->x = (int16_t)(owner->frames[owner->frame_index].x_offset +
                                         owner->x);
     }
 
-    elapsed = arg_2->elapsed_ms + g_game->frame_delta_ms;
-    duration = arg_2->step_counter;
-    arg_2->elapsed_ms = elapsed;
+    elapsed = entry->elapsed_ms + g_game->frame_delta_ms;
+    duration = entry->step_counter;
+    entry->elapsed_ms = elapsed;
     if (elapsed <= duration) {
         Sprite_ForceRelinkCells(sprite, 0U);
-        return (int32_t)arg_2->next_index;
+        return (int32_t)entry->next_index;
     }
 
-    if (arg_2->image_set == 1U) {
+    if (entry->image_set == 1U) {
         Explosion_StartAtShortPoint(
             (uint32_t)(uint16_t)sprite->x,
             (uint32_t)(uint16_t)sprite->y,
@@ -1383,7 +1383,7 @@ int32_t AM_FASTCALL RecordType2_Update(uint32_t arg_1, struct EffectSlot *arg_2,
             0U,
             0xffffffffU);
     }
-    return EffectPool_Remove((struct EffectPool *)(arg_3), arg_2);
+    return EffectPool_Remove((struct EffectPool *)(pool), entry);
 }
 
 /* 0x44d7c0 */
@@ -1444,28 +1444,28 @@ uint32_t Image_FreeFlameGrid(void)
 }
 
 /* 0x44d8f0 */
-uint32_t AM_FASTCALL Effect_SpawnFlame(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4)
+uint32_t AM_FASTCALL Effect_SpawnFlame(uint32_t x, uint32_t y, int32_t image_row, int32_t frame_index)
 {
-    struct EffectSlot *rec = ((struct EffectPool *)((struct EffectPool *)g_flashEffectPool))->EffectPool_Append();
+    struct EffectSlot *rec = ((struct EffectPool *)((struct EffectPool *)g_flashEffectPool))->Append();
     uint32_t *durations = (uint32_t *)g_flameFrameDurationMs;
     struct ObjectSpriteImage **images = (struct ObjectSpriteImage **)(uintptr_t)g_flameImageGrid;
     struct Sprite *sprite;
 
     rec->type = 3;
     rec->image_set_byte = 0;
-    rec->frame_index = (uint32_t)arg_4;
+    rec->frame_index = (uint32_t)frame_index;
     rec->elapsed_ms = 0;
     rec->x_step_word = 0;
     rec->y_step_word = 0;
     rec->owner_id = 0;
-    rec->expiry_threshold = (uint32_t)arg_4;
-    rec->step_counter = durations[arg_4];
+    rec->expiry_threshold = (uint32_t)frame_index;
+    rec->step_counter = durations[frame_index];
 
     sprite = rec->sprite;
     sprite->flags = 0x80000001u;
-    sprite->x = (int16_t)arg_1;
-    sprite->current_image = images[(uint32_t)arg_3 * g_flameGridColumns + (uint32_t)arg_4];
-    sprite->y = (int16_t)arg_2;
+    sprite->x = (int16_t)x;
+    sprite->current_image = images[(uint32_t)image_row * g_flameGridColumns + (uint32_t)frame_index];
+    sprite->y = (int16_t)y;
     sprite->height = 0;
     sprite->draw_or_sound_word = 0;
     sprite->draw_order = (uint16_t)(g_game->simulation_time_ms & 0x7fffu);
@@ -1474,17 +1474,17 @@ uint32_t AM_FASTCALL Effect_SpawnFlame(uint32_t arg_1, uint32_t arg_2, int32_t a
 }
 
 /* 0x44d980 */
-int32_t AM_FASTCALL RecordType3_Update(uint32_t arg_1, struct Sarge *arg_2, void *arg_3)
+int32_t AM_FASTCALL RecordType3_Update(uint32_t slot_index, struct Sarge *entry, void *pool)
 {
-    (void)arg_1;
+    (void)slot_index;
 
-    if ((uint32_t)arg_2->cell != 0) {
-        return EffectPool_Remove((struct EffectPool *)(arg_3), (struct EffectSlot *)(arg_2));
+    if ((uint32_t)entry->cell != 0) {
+        return EffectPool_Remove((struct EffectPool *)(pool), (struct EffectSlot *)(entry));
     }
 
-    Sprite_ForceRelinkCells(arg_2->current_weapon, 0);
-    arg_2->cell += (int32_t)g_game->frame_delta_ms;
-    return (int32_t)(int16_t)arg_2->next_index;
+    Sprite_ForceRelinkCells(entry->current_weapon, 0);
+    entry->cell += (int32_t)g_game->frame_delta_ms;
+    return (int32_t)(int16_t)entry->next_index;
 }
 
 /* 0x44d9c0 */
@@ -1676,10 +1676,10 @@ void Image_LoadFireGrid(void)
     uint32_t column;
 
     if (g_useImageCache == 0) {
-        char local_buf[20];
+        char buf[20];
 
-        lib_sprintf(local_buf, g_miscAssetPathFormat, g_objectArchiveDirectory);
-        ((struct ObjUntyped *)((int32_t)(uintptr_t)local_buf))->DriveManager_ChdirDotThenPath();
+        lib_sprintf(buf, g_miscAssetPathFormat, g_objectArchiveDirectory);
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)buf))->DriveManager_ChdirDotThenPath();
     }
 
     total_size = (g_fireGridRows * g_fireGridColumns) << 2;
@@ -1740,22 +1740,22 @@ uint32_t Image_FreeFireGrid(void)
 }
 
 struct Point44dec0 {
-    int16_t field_0x000;
-    int16_t field_0x002;
+    int16_t x;
+    int16_t y;
 };
 
 /* 0x44dec0 */
-void AM_FASTCALL Effect_SpawnSmoke(void *arg_1, uint32_t arg_2)
+void AM_FASTCALL Effect_SpawnSmoke(void *position, uint32_t height)
 {
     struct EffectSlot *rec;
     struct Sprite *sprite;
-    const struct Point44dec0 *point = (const struct Point44dec0 *)arg_1;
+    const struct Point44dec0 *point = (const struct Point44dec0 *)position;
 
-    if (Rect_ContainsPoint(g_effectBoundsAddress, arg_1) == 0) {
+    if (Rect_ContainsPoint(g_effectBoundsAddress, position) == 0) {
         return;
     }
 
-    rec = ((struct EffectPool *)((struct EffectPool *)g_flashEffectPool))->EffectPool_Append();
+    rec = ((struct EffectPool *)((struct EffectPool *)g_flashEffectPool))->Append();
     rec->type = 4;
     rec->image_set_byte = 0;
     rec->frame_index = 0;
@@ -1769,9 +1769,9 @@ void AM_FASTCALL Effect_SpawnSmoke(void *arg_1, uint32_t arg_2)
     sprite = rec->sprite;
     sprite->flags = 0x80000001u;
     sprite->current_image = g_smokeMaskImages[0];
-    sprite->x = point->field_0x000;
-    sprite->y = point->field_0x002;
-    sprite->height = (int16_t)arg_2;
+    sprite->x = point->x;
+    sprite->y = point->y;
+    sprite->height = (int16_t)height;
     sprite->draw_order = 0x7ff0;
     sprite->draw_or_sound_word = (uint32_t)(uintptr_t)g_shadeRemaps[0];
 }
@@ -1814,36 +1814,36 @@ int32_t AM_FASTCALL RecordType4_Update(uint32_t index, struct EffectSlot *effect
 }
 
 struct Point44e020 {
-    uint16_t field_0x000;
-    uint16_t field_0x002;
+    uint16_t x;
+    uint16_t y;
 };
 
 /* 0x44e020 */
-uint32_t AM_FASTCALL Effect_SpawnSmokeEmitter(void *arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Effect_SpawnSmokeEmitter(void *position, uint32_t owner_id)
 {
     struct EffectSlot *rec;
     struct Sprite *sprite;
-    const struct Point44e020 *point = (const struct Point44e020 *)arg_1;
+    const struct Point44e020 *point = (const struct Point44e020 *)position;
 
-    if (Rect_ContainsPoint((void *)&g_effectBounds, arg_1) == 0)
+    if (Rect_ContainsPoint((void *)&g_effectBounds, position) == 0)
         return 0;
 
-    rec = ((struct EffectPool *)(g_debrisEffectPool))->EffectPool_Append();
+    rec = ((struct EffectPool *)(g_debrisEffectPool))->Append();
     rec->type = 5;
-    rec->image_set = 0;
+    rec->image_set_byte = 0;
     rec->frame_index = 0;
     rec->elapsed_ms = 0;
-    rec->x_step = 0;
-    rec->y_step = 0;
-    rec->owner_id = arg_2;
+    rec->x_step_word = 0;
+    rec->y_step_word = 0;
+    rec->owner_id = owner_id;
     rec->expiry_threshold = 0x251c;
     rec->step_counter = 1;
 
     sprite = rec->sprite;
     sprite->flags = 0x80000000u;
     sprite->current_image = ((struct ObjectSpriteImage **)(uintptr_t)g_smokeImages)[0];
-    sprite->x = point->field_0x000;
-    sprite->y = point->field_0x002;
+    sprite->x = point->x;
+    sprite->y = point->y;
     sprite->height = 0;
     sprite->draw_or_sound_word = 0;
     sprite->draw_order = 0;
@@ -1857,10 +1857,10 @@ struct Point44e0a0 {
 };
 
 /* 0x44e0a0 */
-int32_t AM_FASTCALL RecordType5_Update(uint32_t arg_1, struct EffectSlot *rec, void *pool)
+int32_t AM_FASTCALL RecordType5_Update(uint32_t slot_index, struct EffectSlot *rec, void *pool)
 {
     struct Sprite *sprite;
-    (void)arg_1;
+    (void)slot_index;
 
     sprite = rec->sprite;
     if (rec->elapsed_ms > rec->expiry_threshold) {
@@ -1885,12 +1885,12 @@ int32_t AM_FASTCALL RecordType5_Update(uint32_t arg_1, struct EffectSlot *rec, v
 }
 
 struct Point44e130 {
-    uint16_t field_0x000;
-    uint16_t field_0x002;
+    uint16_t x;
+    uint16_t y;
 };
 
 /* 0x44e130 */
-uint32_t AM_FASTCALL Effect_SpawnFire(void *point, int32_t slot_kind)
+uint32_t AM_FASTCALL Effect_SpawnFire(void *point, int32_t slot_type)
 {
     const struct Point44e130 *coords = (const struct Point44e130 *)point;
     struct EffectSlot *record;
@@ -1900,9 +1900,9 @@ uint32_t AM_FASTCALL Effect_SpawnFire(void *point, int32_t slot_kind)
         return 0;
     }
 
-    record = ((struct EffectPool *)((struct EffectPool *)g_debrisEffectPool))->EffectPool_Append();
+    record = ((struct EffectPool *)((struct EffectPool *)g_debrisEffectPool))->Append();
     record->type = 6;
-    record->image_set_byte = (uint8_t)slot_kind;
+    record->image_set_byte = (uint8_t)slot_type;
     record->frame_index = 0;
     record->elapsed_ms = 0;
     record->x_step_word = 0;
@@ -1914,9 +1914,9 @@ uint32_t AM_FASTCALL Effect_SpawnFire(void *point, int32_t slot_kind)
     sprite = record->sprite;
     sprite->flags = 0x80000001u;
     sprite->current_image = (struct ObjectSpriteImage *)((uint32_t *)(uintptr_t)g_fireImageGrid)[
-        (uint32_t)slot_kind * g_fireGridColumns];
-    sprite->x = (int16_t)coords->field_0x000;
-    sprite->y = (int16_t)coords->field_0x002;
+        (uint32_t)slot_type * g_fireGridColumns];
+    sprite->x = (int16_t)coords->x;
+    sprite->y = (int16_t)coords->y;
     sprite->height = 0;
     sprite->draw_or_sound_word = 0;
     sprite->draw_order = 0;
@@ -1924,83 +1924,83 @@ uint32_t AM_FASTCALL Effect_SpawnFire(void *point, int32_t slot_kind)
 }
 
 /* 0x44e1c0 */
-int32_t AM_FASTCALL RecordType6_Update(uint32_t arg_1, struct EffectSlot *arg_2, void *arg_3)
+int32_t AM_FASTCALL RecordType6_Update(uint32_t slot_index, struct EffectSlot *entry, void *pool)
 {
     uint32_t frame_index;
     struct Sprite *sprite;
 
-    (void)arg_1;
-    sprite = arg_2->sprite;
+    (void)slot_index;
+    sprite = entry->sprite;
 
-    if (arg_2->elapsed_ms > arg_2->expiry_threshold) {
-        return EffectPool_Remove((struct EffectPool *)(arg_3), arg_2);
+    if (entry->elapsed_ms > entry->expiry_threshold) {
+        return EffectPool_Remove((struct EffectPool *)(pool), entry);
     }
 
-    if (arg_2->step_counter > g_fireFrameIntervalMs) {
-        if ((int32_t)arg_2->elapsed_ms <= (int32_t)(arg_2->expiry_threshold - 100U)) {
-            arg_2->frame_index++;
-            frame_index = (uint32_t)(uint8_t)arg_2->image_set * g_fireGridColumns;
-            if ((int32_t)arg_2->frame_index >= (int32_t)(g_fireGridColumns - g_fireExitFrameCount)) {
-                arg_2->frame_index = 0;
+    if (entry->step_counter > g_fireFrameIntervalMs) {
+        if ((int32_t)entry->elapsed_ms <= (int32_t)(entry->expiry_threshold - 100U)) {
+            entry->frame_index++;
+            frame_index = (uint32_t)(uint8_t)entry->image_set * g_fireGridColumns;
+            if ((int32_t)entry->frame_index >= (int32_t)(g_fireGridColumns - g_fireExitFrameCount)) {
+                entry->frame_index = 0;
             }
-            frame_index += arg_2->frame_index;
+            frame_index += entry->frame_index;
         } else {
-            int32_t remaining = (int32_t)arg_2->elapsed_ms -
-                                (int32_t)arg_2->expiry_threshold + 100;
+            int32_t remaining = (int32_t)entry->elapsed_ms -
+                                (int32_t)entry->expiry_threshold + 100;
             frame_index = (uint32_t)(remaining / (100 / (int32_t)g_fireExitFrameCount));
             if ((int32_t)frame_index >= (int32_t)(g_fireExitFrameCount - 1U)) {
                 frame_index = g_fireExitFrameCount - 1U;
             }
-            frame_index += (uint32_t)(uint8_t)arg_2->image_set * g_fireGridColumns +
+            frame_index += (uint32_t)(uint8_t)entry->image_set * g_fireGridColumns +
                            g_fireGridColumns - g_fireExitFrameCount;
         }
 
         sprite->current_image = (struct ObjectSpriteImage *)(((uint32_t *)(uintptr_t)g_fireImageGrid)[frame_index]);
         Sprite_ForceRelinkCells(sprite, 0U);
-        arg_2->step_counter -= g_fireFrameIntervalMs;
+        entry->step_counter -= g_fireFrameIntervalMs;
     }
 
-    arg_2->elapsed_ms += g_game->frame_delta_ms;
-    arg_2->step_counter += g_game->frame_delta_ms;
-    return (int32_t)arg_2->next_index;
+    entry->elapsed_ms += g_game->frame_delta_ms;
+    entry->step_counter += g_game->frame_delta_ms;
+    return (int32_t)entry->next_index;
 }
 
 struct Point44e2c0 {
-    uint16_t field_0x000;
-    uint16_t field_0x002;
+    uint16_t x;
+    uint16_t y;
 };
 
 /* 0x44e2c0 */
-uint32_t AM_FASTCALL Effect_SpawnFireEmitter(void *arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4)
+uint32_t AM_FASTCALL Effect_SpawnFireEmitter(void *origin_point, uint32_t owner_id, int32_t x_step, int32_t y_step)
 {
-    const struct Point44e2c0 *point = (const struct Point44e2c0 *)arg_1;
+    const struct Point44e2c0 *point = (const struct Point44e2c0 *)origin_point;
     struct EffectSlot *record;
     struct Sprite *sprite;
 
-    if (Rect_ContainsPoint((void *)&g_effectBounds, arg_1) == 0)
+    if (Rect_ContainsPoint((void *)&g_effectBounds, origin_point) == 0)
         return 0;
 
-    record = ((struct EffectPool *)((struct EffectPool *)g_debrisEffectPool))->EffectPool_Append();
+    record = ((struct EffectPool *)((struct EffectPool *)g_debrisEffectPool))->Append();
     record->type = 7;
     record->image_set = 0;
     record->frame_index = 0;
     record->elapsed_ms = 0;
-    record->x_step = (arg_3 < 0x20) ? 0x20 : (uint32_t)arg_3;
-    record->y_step = (arg_4 < 0x20) ? 0x20 : (uint32_t)arg_4;
-    record->owner_id = arg_2;
+    record->x_step = (x_step < 0x20) ? 0x20 : (uint32_t)x_step;
+    record->y_step = (y_step < 0x20) ? 0x20 : (uint32_t)y_step;
+    record->owner_id = owner_id;
     record->expiry_threshold = 0x2710;
     record->step_counter = 1;
 
     sprite = record->sprite;
     sprite->flags = 0x80000000u;
     sprite->current_image = *(struct ObjectSpriteImage **)(uintptr_t)g_fireImageGrid;
-    sprite->x = point->field_0x000;
-    sprite->y = point->field_0x002;
+    sprite->x = point->x;
+    sprite->y = point->y;
     sprite->height = 0;
     sprite->draw_or_sound_word = 0;
     sprite->draw_order = 0;
 
-    return Effect_SpawnFire(arg_1, (int32_t)lib_rand() % 3);
+    return Effect_SpawnFire(origin_point, (int32_t)lib_rand() % 3);
 }
 
 /* 0x44e370 */
@@ -2022,7 +2022,7 @@ int32_t AM_FASTCALL Effect_UpdateFireEmitter(uint32_t index, struct EffectSlot *
         point.x = (int16_t)(point.x + variant * offset_x);
         Effect_SpawnFire(&point, variant);
 
-        int32_t army = (int32_t)((effect->owner_id >> 26) & 7U) - 1;
+        int32_t army = (int32_t)((effect->owner_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
         if (((struct ObjUntyped *)(army))->Army_IsLocallyControlled() != 0) {
             int32_t x = sprite->x;
             int32_t y = sprite->y;
@@ -2050,7 +2050,7 @@ int32_t AM_FASTCALL Effect_UpdateFireEmitter(uint32_t index, struct EffectSlot *
 /* 0x44e4a0 */
 uint32_t Image_LoadParachutes(void)
 {
-    char local_buf[20];
+    char buf[20];
 
     if (g_parachuteImagesLoaded == 0) {
         uint32_t count = g_parachuteFrameCount;
@@ -2061,8 +2061,8 @@ uint32_t Image_LoadParachutes(void)
         }
 
         if (g_useImageCache == 0) {
-            lib_sprintf(local_buf + 4, g_miscAssetPathFormat, g_objectArchiveDirectory);
-            ((struct ObjUntyped *)((int32_t)(uintptr_t)local_buf))->DriveManager_ChdirDotThenPath();
+            lib_sprintf(buf + 4, g_miscAssetPathFormat, g_objectArchiveDirectory);
+            ((struct ObjUntyped *)((int32_t)(uintptr_t)buf))->DriveManager_ChdirDotThenPath();
         }
 
         for (uint32_t i = 0; i < count; ++i) {
@@ -2080,7 +2080,7 @@ uint32_t Image_FreeParachutes(void)
         uint32_t esi = 0;
         if ((int32_t)g_parachuteFrameCount > 0) {
             do {
-                ((struct ObjUntyped *)((void *)g_parachuteImages))->Image_ReleaseSlot();
+                ((struct ObjUntyped *)((void *)(uintptr_t)(g_parachuteImages + esi * 4)))->Image_ReleaseSlot();
                 ++esi;
             } while (esi < g_parachuteFrameCount);
         }
@@ -2108,20 +2108,20 @@ uint32_t Army_DrawSlotIcons(void)
         if (g_armies[i].active == 0)
             continue;
         if (g_netConnection->player_ids[i] == 0 || g_netConnection->player_ids[i] == -1) {
-            if (((struct Game *)(g_game))->Game_GetSubstate() == 2)
+            if (((struct Game *)(g_game))->GetSubstate() == 2)
                 continue;
             if (g_game->draw_unoccupied_slot_icons == 0)
                 continue;
         }
 
         state = 0;
-        if (g_4be570_masks[i] & ((struct Game *)(g_game))->Game_GetFlags())
+        if (g_gameFlagMasksState1[i] & ((struct Game *)(g_game))->GetFlags())
             state = 1;
-        else if (g_4be560_masks[i] & ((struct Game *)(g_game))->Game_GetFlags())
+        else if (g_gameFlagMasks[i] & ((struct Game *)(g_game))->GetFlags())
             state = 2;
-        else if (g_4be580_masks[i] & ((struct Game *)(g_game))->Game_GetFlags())
+        else if (g_gameFlagMasksState4[i] & ((struct Game *)(g_game))->GetFlags())
             state = 4;
-        else if (g_netConnection->player_ready[i] == 0 && ((struct Game *)(g_game))->Game_GetSubstate() == 2)
+        else if (g_netConnection->player_ready[i] == 0 && ((struct Game *)(g_game))->GetSubstate() == 2)
             state = 3;
 
         if (g_mainFrame->gdi_active != 0) {
@@ -2195,41 +2195,41 @@ uint32_t Image_FreeEffectAssets(void)
 }
 
 /* 0x44e900 */
-void EffectPool::EffectPool_Update(void)
+void EffectPool::Update(void)
 {
-    struct EffectPool * arg_1 = this;
+    struct EffectPool * pool = this;
     int32_t idx;
 
-    idx = (int32_t)arg_1->slots[0].next_index;
+    idx = (int32_t)pool->slots[0].next_index;
     while (idx > 0) {
-        struct EffectSlot *entry = &arg_1->slots[idx];
+        struct EffectSlot *entry = &pool->slots[idx];
         if (entry->step_counter == 0U || entry->type > 7U) {
             idx = (int32_t)entry->next_index;
         } else {
             switch (entry->type) {
             case 0:
-                idx = RecordType0_Update((uint32_t)idx, entry, arg_1);
+                idx = RecordType0_Update((uint32_t)idx, entry, pool);
                 break;
             case 1:
-                idx = RecordType1_Update((uint32_t)idx, entry, arg_1);
+                idx = RecordType1_Update((uint32_t)idx, entry, pool);
                 break;
             case 2:
-                idx = RecordType2_Update((uint32_t)idx, entry, arg_1);
+                idx = RecordType2_Update((uint32_t)idx, entry, pool);
                 break;
             case 3:
-                idx = RecordType3_Update((uint32_t)idx, (struct Sarge *)entry, arg_1);
+                idx = RecordType3_Update((uint32_t)idx, (struct Sarge *)entry, pool);
                 break;
             case 4:
-                idx = RecordType4_Update((uint32_t)idx, entry, arg_1);
+                idx = RecordType4_Update((uint32_t)idx, entry, pool);
                 break;
             case 5:
-                idx = RecordType5_Update((uint32_t)idx, entry, arg_1);
+                idx = RecordType5_Update((uint32_t)idx, entry, pool);
                 break;
             case 6:
-                idx = RecordType6_Update((uint32_t)idx, entry, arg_1);
+                idx = RecordType6_Update((uint32_t)idx, entry, pool);
                 break;
             case 7:
-                idx = Effect_UpdateFireEmitter((uint32_t)idx, entry, arg_1);
+                idx = Effect_UpdateFireEmitter((uint32_t)idx, entry, pool);
                 break;
             }
         }
@@ -2250,8 +2250,8 @@ uint32_t EffectPools_Init(void)
 void EffectPools_Free(void)
 {
     MaskedObjects_FreeAll();
-    ((struct EffectPool *)(g_flashEffectPool))->EffectPool_Free();
-    ((struct EffectPool *)(g_debrisEffectPool))->EffectPool_Free();
+    ((struct EffectPool *)(g_flashEffectPool))->Free();
+    ((struct EffectPool *)(g_debrisEffectPool))->Free();
     RemainsPool_Free();
     SpritePool_Free();
 }
@@ -2259,8 +2259,8 @@ void EffectPools_Free(void)
 /* 0x44ea20 */
 uint32_t EffectPools_Update(void)
 {
-    ((struct EffectPool *)((int32_t)g_debrisEffectPool))->EffectPool_Update();
-    ((struct EffectPool *)((int32_t)g_flashEffectPool))->EffectPool_Update();
+    ((struct EffectPool *)((int32_t)g_debrisEffectPool))->Update();
+    ((struct EffectPool *)((int32_t)g_flashEffectPool))->Update();
     return MaskedObjects_PruneUnmarked();
 }
 

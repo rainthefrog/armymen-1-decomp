@@ -68,7 +68,7 @@ void Geometry_BuildFootprintSpans(void)
     for (i = 0; i < 0x3000; i++)
         span_storage[i] = 0;
 
-    for (rec = 0; rec < G_4B2B28_REC_COUNT; rec++) {
+    for (rec = 0; rec < G_FOOTPRINT_EXTENT_COUNT; rec++) {
         const struct FootprintExtents *footprint = &g_footprintExtents[rec];
         for (step = 0; step < 32; step++) {
             int side_angle_index = 64 + step * 8;
@@ -81,7 +81,7 @@ void Geometry_BuildFootprintSpans(void)
                     union { POINTS pt; uint32_t packed; } p0, p1, p2, p3, cell;
                     uint8_t hit[16][16];
                     float fa = (float)footprint->forward_extent;
-                    float fb = (float)footprint->field_0x4;
+                    float fb = (float)footprint->side_extent;
                     float fd = (float)footprint->back_vector_extent;
                     float forward_x_component = (float)g_directionX[step * 8];
                     float forward_y_component = (float)g_directionY[step * 8];

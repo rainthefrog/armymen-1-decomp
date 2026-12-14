@@ -43,13 +43,13 @@ void Widget_FreeRegistry(void)
         return;
     }
 
-    slot = (struct Widget **)a_6a4e40;
+    slot = (struct Widget **)g_controlGroupsAddress;
     group_index = 0;
     do {
         group = slot[group_index];
         if (group != NULL) {
             if ((group->flags & 1U) != 0U) {
-                ((struct Image *)(&group->image))->Image_Release();
+                ((struct Image *)(&group->image))->Release();
             }
             lib_free(group);
             slot[group_index] = NULL;
@@ -59,13 +59,13 @@ void Widget_FreeRegistry(void)
 }
 
 /* 0x45cc30 */
-uint32_t ReturnConst_0_45cc30(void)
+uint32_t WidgetRegistry_ReturnZero(void)
 {
     return 0;
 }
 
 /* 0x45cc40 */
-uint32_t Nop_45cc40(void)
+uint32_t WidgetRegistry_Nop(void)
 {
     return 0;
 }
@@ -77,16 +77,16 @@ struct Widget * AM_FASTCALL Widget_Create(uint32_t origin, uint32_t group_flags,
     uint32_t screen_state;
     int32_t resource_path_index;
 
-    ((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
+    ((struct ObjUntyped *)(0U))->Army_GetSlotMapping();
     screen_state = Screen_GetStateIndex();
     if ((int32_t)screen_state < 5) {
-        resource_path_index = (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
-        ((struct ObjUntyped *)((int32_t)((uint32_t *)a_4c8348)[resource_path_index]))->DriveManager_ChdirDotThenPath();
+        resource_path_index = (int16_t)((struct ObjUntyped *)(0U))->Army_GetSlotMapping();
+        ((struct ObjUntyped *)((int32_t)((uint32_t *)g_resourcePaths)[resource_path_index]))->DriveManager_ChdirDotThenPath();
     } else if ((int32_t)screen_state <= 6) {
         ((struct ObjUntyped *)((int32_t)g_alternateResourcePath))->DriveManager_ChdirDotThenPath();
     } else if (screen_state != 0x10U) {
-        resource_path_index = (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
-        ((struct ObjUntyped *)((int32_t)((uint32_t *)a_4c8348)[resource_path_index]))->DriveManager_ChdirDotThenPath();
+        resource_path_index = (int16_t)((struct ObjUntyped *)(0U))->Army_GetSlotMapping();
+        ((struct ObjUntyped *)((int32_t)((uint32_t *)g_resourcePaths)[resource_path_index]))->DriveManager_ChdirDotThenPath();
     }
 
     result = (struct Widget *)(uintptr_t)lib_malloc(0x10cU);
@@ -107,18 +107,18 @@ struct Widget * AM_FASTCALL Widget_Create(uint32_t origin, uint32_t group_flags,
 }
 
 /* 0x45cd10 */
-uint32_t Widget::Widget_Destroy(void)
+uint32_t Widget::Destroy(void)
 {
     struct Widget * group = this;
     uint32_t release_status = 0;
     int32_t child_index;
 
     if (group != NULL && (group->flags & 1u) == 1u && group->image_name[0] != '\0') {
-        ((struct Image *)(&group->image))->Image_Release();
+        ((struct Image *)(&group->image))->Release();
     }
 
     for (child_index = 0; child_index < group->child_count; child_index++) {
-        release_status = ((struct Control *)((struct Control *)group->children[child_index]))->Control_ReleaseChild();
+        release_status = ((struct Control *)((struct Control *)group->children[child_index]))->ReleaseChild();
         if (release_status != 0) {
             return release_status;
         }
@@ -137,7 +137,7 @@ uint32_t Widget_DestroyAll(void)
     while (g_controlGroupCount != 0) {
         int32_t first_group = g_controlGroups;
         if (first_group != 0) {
-            ((struct Widget *)(first_group))->Widget_Destroy();
+            ((struct Widget *)(first_group))->Destroy();
             first_group = g_controlGroups;
         }
     }

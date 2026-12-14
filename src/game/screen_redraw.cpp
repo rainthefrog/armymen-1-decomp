@@ -11,7 +11,7 @@
 #include "input.h"
 
 /* 0x4687f0 */
-uint32_t AM_FASTCALL Obj6a5944_CallOn45dfb0ForEachChild(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Screen_CallOnChildrenOfGroups(uint32_t unused_ecx, uint32_t unused_edx)
 {
     struct Screen *ctx = g_screen;
     if (ctx != NULL) {
@@ -19,7 +19,7 @@ uint32_t AM_FASTCALL Obj6a5944_CallOn45dfb0ForEachChild(uint32_t arg_1, uint32_t
         for (int32_t i = 0; i < count; ++i) {
             struct Widget *child = ctx->groups[i];
             if (child != NULL) {
-                ((struct ObjUntyped *)(child))->Obj45cc50_CallOnChildren_45dfb0();
+                ((struct ObjUntyped *)(child))->Widget_CallOnChildren();
                 ctx = g_screen;
             }
         }
@@ -51,14 +51,14 @@ uint32_t Screen_PropagateRedrawFlag(void)
 
             struct Widget *group = *group_ptr;
             uint32_t group_redraw = group->needs_redraw;
-            uint32_t field_0x0e4 = group->child_count;
+            uint32_t child_count = group->child_count;
 
             if (group_redraw == 0) {
                 void **child_cursor = group->children;
                 uint32_t child_index = 0;
 
                 while (1) {
-                    if (field_0x0e4 <= child_index) {
+                    if (child_count <= child_index) {
                         break;
                     }
 

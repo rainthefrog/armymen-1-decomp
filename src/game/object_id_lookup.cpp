@@ -17,9 +17,9 @@ uint32_t AM_FASTCALL ObjectId_Pack(int32_t army_index, int32_t kind_index, int32
     uint32_t packed_id;
 
     packed_id = ((uint32_t)object_index + 1) & 0xffff;
-    packed_id |= (((uint32_t)army_index + 1) << 0x1a) & 0x1c000000;
-    packed_id |= (((uint32_t)kind_index + 1) << 0x16) & 0x3c00000;
-    packed_id |= (((uint32_t)type_index + 1) << 0x10) & 0x3f0000;
+    packed_id |= (((uint32_t)army_index + 1) << OBJID_ARMY_SHIFT) & OBJID_ARMY_BITS;
+    packed_id |= (((uint32_t)kind_index + 1) << OBJID_TYPE_SHIFT) & OBJID_TYPE_BITS;
+    packed_id |= (((uint32_t)type_index + 1) << OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_BITS;
 
     return packed_id;
 }
@@ -27,9 +27,9 @@ uint32_t AM_FASTCALL ObjectId_Pack(int32_t army_index, int32_t kind_index, int32
 /* 0x427af0 */
 uint32_t AM_FASTCALL ObjectId_Unpack(uint32_t object_id, uint32_t *army_index_out, uint32_t *kind_index_out, uint32_t *type_index_out, uint32_t *object_index_out)
 {
-    *army_index_out = (((int32_t)object_id >> 26) & 7) - 1;
-    *kind_index_out = (((int32_t)object_id >> 22) & 0xf) - 1;
-    *type_index_out = (((int32_t)object_id >> 16) & 0x3f) - 1;
+    *army_index_out = OBJID_ARMY_PLUS1((int32_t)object_id) - 1;
+    *kind_index_out = OBJID_TYPE((int32_t)object_id) - 1;
+    *type_index_out = OBJID_SUBTYPE((int32_t)object_id) - 1;
     *object_index_out = (object_id & 0xffff) - 1;
     return (uint32_t)type_index_out;
 }
@@ -38,11 +38,11 @@ uint32_t AM_FASTCALL ObjectId_Unpack(uint32_t object_id, uint32_t *army_index_ou
 int32_t ObjUntyped::ObjectId_GetTypeIndex(void)
 {
     int32_t object_id = (int32_t)this;
-    return (object_id >> 0x16 & 0xfU) - 1;
+    return (object_id >> OBJID_TYPE_SHIFT & OBJID_TYPE_MASK_U) - 1;
 }
 
 /* 0x427b40 */
-uint32_t ObjUntyped::Obj_GetField0cOfPtr10_OrZero_427b40(void)
+uint32_t ObjUntyped::Object_GetCellNodeLinkedRecord(void)
 {
     int32_t object_address = (int32_t)this;
     return ((struct ObjUntyped *)(*(int32_t **)(object_address + 0x2c)))->Obj_GetField0cOfPtr10_OrZero();
@@ -53,18 +53,18 @@ uint32_t ObjUntyped::Object_GetWeaponRange(void)
 {
     void * object = (void *)this;
     int32_t object_id = *(int32_t *)object;
-    int32_t v1 = object_id >> 0x16;
-    int32_t object_kind = v1 & 0xf;
-    if (object_kind == 2) {
-        return ((struct ArmyItem *)((struct ArmyItem *)object))->ArmyItem_GetMaxWeaponRange();
+    int32_t v1 = object_id >> OBJID_TYPE_SHIFT;
+    int32_t object_type = v1 & OBJID_TYPE_MASK;
+    if (object_type == OBJ_TYPE_UNIT) {
+        return ((struct ArmyItem *)((struct ArmyItem *)object))->GetMaxWeaponRange();
     }
     struct Game *g = (struct Game *)object;
     int32_t weapon_address = g->state_context;
     if (weapon_address == 0) {
         return 0;
     }
-    int32_t weapon_kind = *(int32_t *)weapon_address;
-    return ((struct ObjUntyped *)(weapon_kind))->Weapon_GetMaxRange();
+    int32_t weapon_type = *(int32_t *)weapon_address;
+    return ((struct ObjUntyped *)(weapon_type))->Weapon_GetMaxRange();
 }
 
 /* 0x427b80 */
@@ -74,13 +74,13 @@ void * ObjUntyped::ObjectId_Find(void)
     int army_index = (int)OBJID_ARMY_PLUS1(object_id) - 1;
     if (army_index != -1 && g_armies[army_index].active == 0)
         return 0;
-    switch (OBJID_KIND(object_id)) {
-    case 2: return (void *)((struct ObjUntyped *)(object_id))->Army_FindItemById();
-    case 3: return ((struct ObjUntyped *)(object_id))->Army_GetItemById();
-    case 5: return (void *)((struct ObjUntyped *)(object_id))->ArmyItem_FindTrooperById();
-    case 6: return ((struct ObjUntyped *)(object_id))->Army_GetSargeByObjectId();
-    case 7: case 8: case 9: return (void *)((struct ObjUntyped *)(object_id))->Map_FindObjectById();
-    case 10: return (void *)((struct ObjUntyped *)(object_id))->MaskedObjects_FindById();
+    switch (OBJID_TYPE(object_id)) {
+    case OBJ_TYPE_UNIT: return (void *)((struct ObjUntyped *)(object_id))->Army_FindItemById();
+    case OBJ_TYPE_VEHICLE: return ((struct ObjUntyped *)(object_id))->Army_GetItemById();
+    case OBJ_TYPE_TROOPER: return (void *)((struct ObjUntyped *)(object_id))->ArmyItem_FindTrooperById();
+    case OBJ_TYPE_SARGE: return ((struct ObjUntyped *)(object_id))->Army_GetSargeByObjectId();
+    case OBJ_TYPE_7: case OBJ_TYPE_8: case OBJ_TYPE_9: return (void *)((struct ObjUntyped *)(object_id))->Map_FindObjectById();
+    case OBJ_TYPE_10: return (void *)((struct ObjUntyped *)(object_id))->MaskedObjects_FindById();
     default: return NULL;
     }
 }
@@ -96,21 +96,21 @@ int32_t AM_FASTCALL ObjectId_GetPositionAddress(uint32_t object_id, int32_t posi
     position_address = 0;
     object = ((struct ObjUntyped *)(object_id))->ObjectId_Find();
     if (object == 0) {
-        goto	loc_427c39;
+        goto	use_missing_object_offset;
     }
     if (edi == 0) {
-        goto	loc_427c39;
+        goto	use_missing_object_offset;
     }
     position_address = (int32_t)object + 0x10;
-    goto	loc_427c3b;
-loc_427c39:
+    goto	done;
+use_missing_object_offset:
     position_address = (int32_t)object + 4;
-loc_427c3b:
+done:
     return position_address;
 }
 
 /* 0x427c40 */
-int32_t AM_FASTCALL fn_427c40(uint32_t object_id, int32_t position_selector)
+int32_t AM_FASTCALL ObjectId_GetLinkedPositionAddress(uint32_t object_id, int32_t position_selector)
 {
 
     struct Sarge *obj = (struct Sarge *)((struct ObjUntyped *)((int32_t)object_id))->ObjectId_Find();
@@ -145,7 +145,7 @@ int32_t AM_FASTCALL ObjectId_ComparePositionDistances(uint32_t first_object_id, 
 }
 
 /* 0x427ce0 */
-uint32_t ReturnConst_0_427ce0(void)
+uint32_t ObjectId_ReturnZero(void)
 {
     return 0;
 }
@@ -155,8 +155,8 @@ int32_t ObjUntyped::ObjectId_CountArmyItemsAndVehicles(void)
 {
     uint32_t object_id = (uint32_t)this;
     int32_t army_index = (int32_t)object_id;
-    army_index >>= 0x1a;
-    army_index &= 0x7;
+    army_index >>= OBJID_ARMY_SHIFT;
+    army_index &= OBJID_ARMY_MASK;
     army_index--;
     struct Army *army = Army_Get(army_index);
     int32_t roster_count = (int32_t)(uint8_t)army->vehicle_count + army->item_count;
@@ -168,15 +168,15 @@ int32_t ObjUntyped::ObjectId_GetFirstVehicleNumber(void)
 {
     uint32_t object_id = (uint32_t)this;
     int32_t army_index = (int32_t)object_id;
-    army_index >>= 0x1a;
-    army_index &= 0x7;
+    army_index >>= OBJID_ARMY_SHIFT;
+    army_index &= OBJID_ARMY_MASK;
     army_index--;
     struct Army *army = Army_Get(army_index);
     return army->item_count + 1;
 }
 
 /* 0x427d20 */
-int32_t Sprite::Sprite_GetSignedSpriteWord(void)
+int32_t Sprite::GetSignedSpriteWord(void)
 {
     struct Sprite * sprite = this;
     return sprite->signed_sprite_word;

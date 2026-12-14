@@ -12,7 +12,7 @@
 #include "globals_auto.h"
 
 /* 0x40e730 */
-void AM_FASTCALL StringSlots_Set_40e730(const char *text, int32_t slot_index)
+void AM_FASTCALL StringSlots_StoreString(const char *text, int32_t slot_index)
 {
     if (g_stringSlots[slot_index] == NULL)
         g_stringSlots[slot_index] = (char *)lib_malloc(0x40);

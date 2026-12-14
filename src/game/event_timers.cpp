@@ -45,7 +45,7 @@ uint32_t ObjUntyped::Timer_InsertSlotByTick(void)
 /* 0x44eae0 */
 int32_t AM_FASTCALL Timer_ScheduleEvent(int32_t requested_tick, int32_t is_absolute, int32_t repeat_interval, int32_t repeat_count, int32_t requested_event_id)
 {
-    uint32_t free_slot = g_next_slot_699a88;
+    uint32_t free_slot = g_freeSlotHead;
     if (free_slot == 0xffffffffu)
         return -100;
 
@@ -73,13 +73,13 @@ int32_t AM_FASTCALL Timer_ScheduleEvent(int32_t requested_tick, int32_t is_absol
     int32_t handle = requested_event_id;
     if (handle == -2)
         handle = Event_AllocateId();
-    free_slot = g_next_slot_699a88;
+    free_slot = g_freeSlotHead;
 
     g_timedEventSlots[free_slot].due_tick = (int32_t)first_tick;
     g_timedEventSlots[free_slot].interval_ticks = (int32_t)stride;
     g_timedEventSlots[free_slot].remaining_count = (int32_t)count;
     g_timedEventSlots[free_slot].event_id = handle;
-    g_next_slot_699a88 = g_timedEventSlots[free_slot].next_slot;
+    g_freeSlotHead = g_timedEventSlots[free_slot].next_slot;
     ((struct ObjUntyped *)(free_slot))->Timer_InsertSlotByTick();
     return handle;
 }
@@ -93,9 +93,9 @@ uint32_t Timer_GetTick(void)
 /* 0x44ebc0 */
 void TimedEventList699268_Update(void)
 {
-    if (((struct Game *)(g_game))->Game_GetFlags() != 0)
+    if (((struct Game *)(g_game))->GetFlags() != 0)
         return;
-    if (((struct Game *)(g_game))->Game_GetSubstate() != 1)
+    if (((struct Game *)(g_game))->GetSubstate() != 1)
         return;
     g_timerElapsedMs += g_game->frame_delta_ms;
     if ((int32_t)g_timerElapsedMs <= 100)
@@ -110,8 +110,8 @@ void TimedEventList699268_Update(void)
         slot = &g_timedEventSlots[slot_index];
         g_next_slot = slot->next_slot;
         if (slot->remaining_count == 1) {
-            slot->next_slot = g_next_slot_699a88;
-            g_next_slot_699a88 = slot_index;
+            slot->next_slot = g_freeSlotHead;
+            g_freeSlotHead = slot_index;
         } else {
             if (slot->remaining_count > 1)
                 slot->remaining_count--;
@@ -131,7 +131,7 @@ uint32_t Timer_ResetClock(void)
 }
 
 /* 0x44ed00 */
-uint32_t Nop_44ed00(void)
+uint32_t EventTimers_Nop(void)
 {
     return 0;
 }
@@ -139,33 +139,33 @@ uint32_t Nop_44ed00(void)
 /* 0x44ed10 */
 uint32_t Timer_InitSlotPool(void)
 {
-    int *slot_link = (int *)a_699278;
+    int *slot_link = (int *)g_firstFreeSlotLink;
     int slot_index = 0;
     while (1) {
         slot_index++;
         *slot_link = slot_index;
         slot_link += 5;
-        if (slot_link >= (int *)a_699a48) break;
+        if (slot_link >= (int *)g_freeSlotLinkLimit) break;
     }
-    g_next_slot_699a88 = 0;
-    g_unused_699a34 = 0xffffffff;
+    g_freeSlotHead = 0;
+    g_timerResetSentinel = 0xffffffff;
     g_next_slot = 0xffffffff;
     g_timedEventTick = 0;
     return 0xffffffff;
 }
 
 /* 0x44ed40 */
-uint32_t AM_FASTCALL Net_SendEvent(uint32_t event_type, uint32_t event_id, uint32_t arg_3, uint32_t event_flags)
+uint32_t AM_FASTCALL Net_SendEvent(uint32_t event_type, uint32_t event_id, uint32_t object_id, uint32_t event_flags)
 {
 
     uint32_t remapped_object_id;
     struct Message425330 msg;
 
-    remapped_object_id = Net_MapObjectIdToSession(arg_3);
+    remapped_object_id = Net_MapObjectIdToSession(object_id);
 
     msg.length = 0x18;
     msg.object_id = 0x0;
-    msg.object_id = arg_3;
+    msg.object_id = object_id;
 
     msg.length = 0x1b;
     msg.object_id = event_id;
@@ -200,36 +200,36 @@ uint32_t Event_WalkCallbackBuckets(void)
             }
 
             pi_v3++;
-        } while ((uint32_t)pi_v3 != g_next_slot_699a88);
+        } while ((uint32_t)pi_v3 != g_freeSlotHead);
     }
 
     return 0;
 }
 
 /* 0x44ede0 */
-void AM_FASTCALL Event_RegisterCallback(int32_t event_type, int32_t arg_2, uint32_t arg_3, uint32_t arg_4)
+void AM_FASTCALL Event_RegisterCallback(int32_t event_type, int32_t event_id, uint32_t callback, uint32_t callback_argument)
 {
-    struct EventRegistrationBucket **heads = (struct EventRegistrationBucket **)a_699a40;
+    struct EventRegistrationBucket **heads = (struct EventRegistrationBucket **)g_eventCallbackBucketsAddress;
     struct EventRegistrationBucket *bucket;
     struct EventRegistration *entry;
 
-    if (arg_2 == -2) {
+    if (event_id == -2) {
         return;
     }
     bucket = heads[event_type];
-    while (bucket != NULL && bucket->event_id != arg_2) {
+    while (bucket != NULL && bucket->event_id != event_id) {
         bucket = bucket->next;
     }
     if (bucket == NULL) {
         bucket = (struct EventRegistrationBucket *)lib_malloc(sizeof(struct EventRegistrationBucket));
-        bucket->event_id = arg_2;
+        bucket->event_id = event_id;
         bucket->callbacks = NULL;
         bucket->next = heads[event_type];
         heads[event_type] = bucket;
     }
     entry = (struct EventRegistration *)lib_malloc(sizeof(struct EventRegistration));
-    entry->callback = arg_3;
-    entry->callback_argument = arg_4;
+    entry->callback = callback;
+    entry->callback_argument = callback_argument;
     entry->next = bucket->callbacks;
     bucket->callbacks = entry;
 }
@@ -274,7 +274,7 @@ uint32_t NetConnection::Net_DispatchReceivedEvent(void)
 }
 
 /* 0x44ef80 */
-uint32_t AM_STDCALL Event_DispatchAndFreeQueuedEvent(uint32_t arg_1, struct DelayedEventNode *queued_event)
+uint32_t AM_STDCALL Event_DispatchAndFreeQueuedEvent(uint32_t unknown_unused_argument, struct DelayedEventNode *queued_event)
 {
     struct DelayedEventNode *prev;
 
@@ -301,28 +301,28 @@ uint32_t AM_STDCALL Event_DispatchAndFreeQueuedEvent(uint32_t arg_1, struct Dela
 }
 
 /* 0x44efe0 */
-uint32_t AM_FASTCALL Event_QueueDelayedEvent(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t delay_ticks, uint32_t arg_5)
+uint32_t AM_FASTCALL Event_QueueDelayedEvent(uint32_t event_type, uint32_t event_id, uint32_t object_id, uint32_t delay_ticks, uint32_t event_flags)
 {
     uint8_t event_description[256];
     struct DelayedEventNode *node;
     int32_t timer_event_id;
 
     if (g_targetTraceToggle) {
-        Event_FormatDescription(arg_1, (int32_t)arg_2, event_description);
+        Event_FormatDescription(event_type, (int32_t)event_id, event_description);
     }
 
     node = (struct DelayedEventNode *)lib_malloc(sizeof(struct DelayedEventNode));
-    node->event_type = arg_1;
-    node->event_id = arg_2;
-    node->object_id = arg_3;
-    node->event_flags = arg_5;
+    node->event_type = event_type;
+    node->event_id = event_id;
+    node->object_id = object_id;
+    node->event_flags = event_flags;
     node->next = (struct DelayedEventNode *)g_queuedEventHead;
     g_queuedEventHead = (uint32_t)node;
 
     timer_event_id = Timer_ScheduleEvent((int32_t)delay_ticks, 0, 0, 1, -2);
 
     if (timer_event_id == -100) {
-        Event_FormatDescription(arg_1, (int32_t)arg_2, event_description);
+        Event_FormatDescription(event_type, (int32_t)event_id, event_description);
     }
 
     Event_RegisterCallback(7, timer_event_id, (uint32_t)Event_DispatchAndFreeQueuedEvent, (uint32_t)node);
@@ -362,7 +362,7 @@ L_ret:
 }
 
 /* 0x44f0e0 */
-uint32_t AM_STDCALL Timer_ScheduleCounterEvent(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Timer_ScheduleCounterEvent(uint32_t unknown_unused_argument_1, uint32_t unknown_unused_argument_2)
 {
     uint32_t sequence = g_timerScheduleCounter;
     int32_t timer_event_id = Timer_ScheduleEvent(3, 0, 3, (int32_t)sequence, (int32_t)sequence);
@@ -376,7 +376,7 @@ uint32_t Event_ResetCallbackBuckets(void)
     {
         int remaining_buckets;
         for (remaining_buckets = 0x12; remaining_buckets != 0; --remaining_buckets) {
-            ((uint32_t *)a_699a40)[0x12 - remaining_buckets] = 0;
+            ((uint32_t *)g_eventCallbackBucketsAddress)[0x12 - remaining_buckets] = 0;
         }
     }
     g_eventHostState = 0;
@@ -428,7 +428,7 @@ uint32_t Event_FreeQueuesAndCallbacks(void)
             cat = cat_next;
         }
         head++;
-    } while ((uintptr_t)head != (uintptr_t)&g_next_slot_699a88);
+    } while ((uintptr_t)head != (uintptr_t)&g_freeSlotHead);
 
     g_nextEventId = 0x186a0;
     return (uint32_t)(uintptr_t)head;
@@ -440,10 +440,10 @@ uint32_t Dialog_InitControlsAndFont(void)
     g_providerListBox = 0;
     g_sessionTreeView = 0;
     g_soundListBox = 0;
-    g_unused_699b08 = 0;
+    g_previousFocusWindow = 0;
     g_insertedSessionItem = 0;
     g_treeBranchItem = 0;
-    g_unused_699b18 = 0;
+    g_dialogResetField = 0;
     g_treeInsertAfter = 0xffff0001;
     {
         void *device_context = imp_GetDC((void *)(g_mainFrameWindow));

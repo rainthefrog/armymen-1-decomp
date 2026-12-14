@@ -228,7 +228,7 @@ void MoviePlayer::Movie_DrawFrame(uint32_t target_surface)
     if (imp_GetFocus() != window_handle)
         return;
 
-    if (player->smacker_handle->field_0x068 != 0 && player->surface_type == 0) {
+    if (player->smacker_handle->palette_changed != 0 && player->surface_type == 0) {
         memset(&surface_descriptor, 0, sizeof(surface_descriptor));
         ((struct MoviePlayer *)(player))->Movie_UploadPalette((struct MoviePaletteProvider *)(blit_target));
         if (IDirectDrawSurface_Lock(player->frame_surface, NULL, &surface_descriptor, DDLOCK_WAIT, NULL)
@@ -300,7 +300,7 @@ void MoviePlayer::Movie_BlitCenteredFrame(struct IDirectDrawSurface *target_surf
 }
 
 /* 0x46c200 */
-uint32_t AM_STDCALL Movie_MarkFramePending(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_STDCALL Movie_MarkFramePending(uint32_t unused_arg1, uint32_t unused_arg2, uint32_t unused_arg3, uint32_t unused_arg4, uint32_t unused_arg5)
 {
     uint32_t *active_player = (uint32_t *)g_activeMoviePlayerAlias;
     if (active_player) {
@@ -312,7 +312,7 @@ uint32_t AM_STDCALL Movie_MarkFramePending(uint32_t arg_1, uint32_t arg_2, uint3
 /* 0x46c220 */
 uint32_t Movie_PostPlaybackEnd(void)
 {
-    return (uint32_t)imp_PostMessageA(g_mainFrame->hwnd, 0x400, 0, 0);
+    return (uint32_t)imp_PostMessageA(g_mainFrame->hwnd, WM_USER, 0, 0);
 }
 
 /* 0x46c240 */

@@ -54,8 +54,8 @@ struct FileStream {
 #define CRT_IOERR 0x20
 
 struct AfxModuleState {
-    void *field_0x000;
-    void *field_0x004;
+    void *vtable;
+    void *current_app;
     void *instance_handle;
     void *resource_handle;
 };

@@ -13,13 +13,13 @@
 typedef void (AM_FASTCALL *Callback462680)(struct Screen **);
 
 struct Record4d355c {
-    Callback462680 field_0x00;
+    Callback462680 enter_handler;
     uint8_t unknown_0x04[8];
-    Callback462680 field_0x0c;
+    Callback462680 exit_handler;
     uint8_t unknown_0x10[4];
 };
 
-AM_FIELD_AT(struct Record4d355c, field_0x0c, 0xc);
+AM_FIELD_AT(struct Record4d355c, exit_handler, 0xc);
 AM_STATIC_ASSERT(sizeof(struct Record4d355c) == 0x14, "ScreenHandlerRecord stride");
 
 /* 0x462680 */
@@ -32,8 +32,8 @@ uint32_t ObjUntyped::Screen_ChangeState(void)
 
     if (ctx != NULL) {
         int32_t prior_state = ctx->state_index;
-        uint32_t handler_address = (uint32_t)(uintptr_t)a_4d355c + (uint32_t)prior_state * 0x14u;
-        state_handler = AM_AT(struct Record4d355c, handler_address).field_0x0c;
+        uint32_t handler_address = (uint32_t)(uintptr_t)g_screenEnterHandlers + (uint32_t)prior_state * 0x14u;
+        state_handler = AM_AT(struct Record4d355c, handler_address).exit_handler;
         if (state_handler != NULL) {
             state_handler(&g_screen);
             ctx = *slot;
@@ -45,8 +45,8 @@ uint32_t ObjUntyped::Screen_ChangeState(void)
     }
 
     if (next_state != -1) {
-        uint32_t handler_address = (uint32_t)(uintptr_t)a_4d355c + (uint32_t)next_state * 0x14u;
-        state_handler = AM_AT(struct Record4d355c, handler_address).field_0x00;
+        uint32_t handler_address = (uint32_t)(uintptr_t)g_screenEnterHandlers + (uint32_t)next_state * 0x14u;
+        state_handler = AM_AT(struct Record4d355c, handler_address).enter_handler;
         if (state_handler != NULL) {
             state_handler(&g_screen);
             ctx = *slot;
@@ -88,7 +88,7 @@ struct Screen * AM_FASTCALL Screen_Create(uint32_t position, uint32_t screen_fla
 }
 
 /* 0x462740 */
-int32_t ObjUntyped::Obj462740_ReleaseEntriesAndFree(void)
+int32_t ObjUntyped::Screen_DestroyChildrenAndFree(void)
 {
     int32_t screen_address = (int32_t)this;
     int32_t *screen = (int *)(screen_address);
@@ -102,7 +102,7 @@ int32_t ObjUntyped::Obj462740_ReleaseEntriesAndFree(void)
         int32_t child_index = 0;
         do {
             int32_t child = *child_slot;
-            int32_t release_status = ((struct Widget *)((void *)child))->Widget_Destroy();
+            int32_t release_status = ((struct Widget *)((void *)child))->Destroy();
             if (release_status != 0) {
                 return release_status;
             }
@@ -130,7 +130,7 @@ uint32_t AM_FASTCALL Flags_AddMaskOrClear(void *flags, uint16_t mask)
 }
 
 /* 0x4627a0 */
-uint16_t Screen::Screen_GetFlags(void)
+uint16_t Screen::GetFlags(void)
 {
     struct Screen * screen = this;
     if (screen == NULL)
@@ -163,7 +163,7 @@ uint32_t AM_FASTCALL Flags_MatchMask(void *flags, uint16_t mask)
 }
 
 /* 0x4627f0 */
-uint32_t AM_FASTCALL fn_4627f0(int32_t connection_address, uint32_t stored_word)
+uint32_t AM_FASTCALL Widget_SetImage(int32_t connection_address, uint32_t stored_word)
 {
     if (connection_address != 0) {
         struct NetConnection *obj = (struct NetConnection *)connection_address;
@@ -174,7 +174,7 @@ uint32_t AM_FASTCALL fn_4627f0(int32_t connection_address, uint32_t stored_word)
 }
 
 /* 0x462800 */
-uint32_t NodeReference::NodeReference_GetNode(void)
+uint32_t NodeReference::GetNode(void)
 {
     struct NodeReference * record = this;
     if (record == 0) {
@@ -319,7 +319,7 @@ uint32_t Screen_RedrawActive(void)
     uint32_t redraw_text;
     redraw_text = 0;
 
-    ((struct Screen *)(ctx))->Obj6a5944_BltImageOrFillRect_462d90();
+    ((struct Screen *)(ctx))->BlitImageOrFillRect();
 
     uint32_t state_index;
     state_index = Screen_GetStateIndex();
@@ -348,7 +348,7 @@ uint32_t Screen_RedrawActive(void)
     ptr = ctx->groups;
     while (child_index < count) {
         if (*ptr != NULL) {
-            ((struct Widget *)(*ptr))->Widget_RedrawWithChildren();
+            ((struct Widget *)(*ptr))->RedrawWithChildren();
         }
         child_index++;
         ptr++;
@@ -389,7 +389,7 @@ L_post_state:
 }
 
 /* 0x4629a0 */
-uint32_t Screen::Screen_Redraw(void)
+uint32_t Screen::Redraw(void)
 {
     struct Screen * screen = this;
 
@@ -397,7 +397,7 @@ uint32_t Screen::Screen_Redraw(void)
         return 0;
     }
 
-    ((struct Screen *)(screen))->Obj6a5944_BltImageOrFillRect_462d90();
+    ((struct Screen *)(screen))->BlitImageOrFillRect();
 
     int redraw_text = 0;
     if (Screen_GetStateIndex() == 5 || Screen_GetStateIndex() == 6) {
@@ -407,7 +407,7 @@ uint32_t Screen::Screen_Redraw(void)
     for (int32_t i = 0; i < screen->child_count; ++i) {
         struct Widget *entry = screen->groups[i];
         if (entry) {
-            ((struct Widget *)(entry))->Widget_RedrawWithChildren();
+            ((struct Widget *)(entry))->RedrawWithChildren();
         }
     }
 
@@ -432,7 +432,7 @@ uint32_t Screen::Screen_Redraw(void)
 }
 
 /* 0x462a70 */
-uint32_t Screen::Screen_UpdateChildren(void)
+uint32_t Screen::UpdateChildren(void)
 {
     struct Screen * screen = this;
     uint32_t child_status = 0;
@@ -448,7 +448,7 @@ uint32_t Screen::Screen_UpdateChildren(void)
     while (child_index < screen->child_count) {
         struct Widget *child = screen->groups[child_index];
         if (child != 0)
-            child_status = ((struct Widget *)((int32_t)(intptr_t)child))->Widget_DispatchChildren();
+            child_status = ((struct Widget *)((int32_t)(intptr_t)child))->DispatchChildren();
         child_index++;
         if (child_status != 0)
             break;
@@ -458,7 +458,7 @@ uint32_t Screen::Screen_UpdateChildren(void)
 }
 
 /* 0x462ac0 */
-int32_t Obj6a5944_ForEachChildUntilNonzero(void)
+int32_t Screen_FindChildInputMode(void)
 {
     int32_t *screen = (int32_t *)g_screen;
     if (screen != 0) {
@@ -494,7 +494,7 @@ int32_t Control::Player_ValidateEnteredName(void)
 
     switch (state_index) {
     case 3:
-        if (Obj6a5944_ForEachChildUntilNonzero() != 0) {
+        if (Screen_FindChildInputMode() != 0) {
             char *entered_name = obj->text;
             size_t name_length = 0;
             while (entered_name[name_length] != '\0')
@@ -509,17 +509,17 @@ int32_t Control::Player_ValidateEnteredName(void)
             }
             if (name_length == 0) {
                 size_t copy_length = 0;
-                while (s_4bd368[copy_length] != '\0')
+                while (g_defaultPlayerName[copy_length] != '\0')
                     copy_length++;
                 for (size_t j = 0; j <= copy_length; j++)
-                    entered_name[j] = s_4bd368[j];
+                    entered_name[j] = g_defaultPlayerName[j];
                 ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Player_EndNameEntry();
                 if (g_activeControl != NULL)
                     g_activeControl->state = 1;
                 g_activeControl = NULL;
                 return 1;
             }
-            if (crt_strncmp(entered_name, s_4bd368, g_defaultPlayerNameLength) == 0) {
+            if (crt_strncmp(entered_name, g_defaultPlayerName, g_defaultPlayerNameLength) == 0) {
                 ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Player_EndNameEntry();
                 if (g_activeControl != NULL)
                     Control_SetState(g_activeControl, 1);
@@ -528,10 +528,10 @@ int32_t Control::Player_ValidateEnteredName(void)
             }
             if (((struct ObjUntyped *)((uint32_t)(uintptr_t)entered_name))->Player_HasName() != 0) {
                 size_t copy_length = 0;
-                while (s_4cff80[copy_length] != '\0')
+                while (g_duplicateNameText[copy_length] != '\0')
                     copy_length++;
                 for (size_t j = 0; j <= copy_length; j++)
-                    entered_name[j] = s_4cff80[j];
+                    entered_name[j] = g_duplicateNameText[j];
                 obj->needs_redraw = 1;
             } else {
                 entry_status = 1;
@@ -541,8 +541,8 @@ int32_t Control::Player_ValidateEnteredName(void)
             entry_status = 1;
         }
         if (next_control != NULL &&
-            (next_control->activate_handler == a_code_464280 || next_control->activate_handler == a_code_463aa0 ||
-             next_control->activate_handler == a_code_4634b0))
+            (next_control->activate_handler == Screen_IgnoreControlAction_address || next_control->activate_handler == Player_CancelNameEntry_address ||
+             next_control->activate_handler == Screen_ReturnToSubstate_address))
             entry_status = 0;
         if (entry_status == 0 && next_control != NULL)
             return 0;
@@ -571,7 +571,7 @@ int32_t Control::Player_ValidateEnteredName(void)
         break;
     case 5:
     case 6:
-        if (Obj6a5944_ForEachChildUntilNonzero() != 0) {
+        if (Screen_FindChildInputMode() != 0) {
             ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Chat_EndTextEntry();
             Screen_Invalidate();
             entry_status = 1;
@@ -579,7 +579,7 @@ int32_t Control::Player_ValidateEnteredName(void)
         break;
     case 19:
     case 20:
-        if (Obj6a5944_ForEachChildUntilNonzero() != 0) {
+        if (Screen_FindChildInputMode() != 0) {
             ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Input_EndBindingCapture();
             Screen_Invalidate();
             entry_status = 1;
@@ -590,7 +590,7 @@ int32_t Control::Player_ValidateEnteredName(void)
 }
 
 /* 0x462d90 */
-int16_t * Screen::Obj6a5944_BltImageOrFillRect_462d90(void)
+int16_t * Screen::BlitImageOrFillRect(void)
 {
     struct Screen * screen = this;
 
@@ -622,7 +622,7 @@ int16_t * Screen::Obj6a5944_BltImageOrFillRect_462d90(void)
         draw_rect.bottom = (int32_t)(int16_t)screen->height + draw_rect.top;
         uint32_t color_idx = screen->fill_color_index;
         ((struct ObjUntyped *)((uint32_t)(uintptr_t)&draw_rect))->Cursor_RestoreOverlappingBackground();
-        uint32_t fill_color = ((const uint32_t *)a_4cf8e0)[color_idx];
+        uint32_t fill_color = ((const uint32_t *)g_fillColors)[color_idx];
         Surface_FillPrimaryRect(&draw_rect, fill_color);
     }
 
@@ -630,7 +630,7 @@ int16_t * Screen::Obj6a5944_BltImageOrFillRect_462d90(void)
 }
 
 /* 0x462e60 */
-uint32_t Screen::Screen_NeedsRedraw(void)
+uint32_t Screen::NeedsRedraw(void)
 {
     struct Screen * screen = this;
     if (screen == NULL)

@@ -44,7 +44,7 @@ int32_t AM_FASTCALL Scenario_ParseGroups(char *scenario_input, uint32_t cursor_a
 
         header = *(const struct ScenarioHeader *)(const void *)input_cursor;
         input_cursor += sizeof(header);
-        crt_strncmp((const char *)&header, s_4b31fc, 8);
+        crt_strncmp((const char *)&header, g_scenarioTag, 8);
 
         if ((uint8_t)header.group_digit != 0)
             group_index = (int32_t)(int8_t)(uint8_t)header.group_digit - 0x31;
@@ -57,7 +57,7 @@ int32_t AM_FASTCALL Scenario_ParseGroups(char *scenario_input, uint32_t cursor_a
         record->group_digit = header.group_digit;
         record->reserved = header.reserved;
 
-        for (army_index = 0; army_index < 4; ++army_index) {
+        for (army_index = 0; army_index < ARMY_COUNT; ++army_index) {
             uint32_t army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot((int32_t)army_index);
             int32_t bytes_consumed = Scenario_ParseArmyDeployments(&record->armies[army_slot], input_cursor);
             input_cursor += bytes_consumed;
@@ -170,7 +170,7 @@ uint32_t Scenario_FreeGroups(void)
     if (records != NULL) {
         if (group_count > 0) {
             for (uint16_t group = 0; group < group_count; ++group) {
-                for (uint32_t army = 0; army < 4; ++army) {
+                for (uint32_t army = 0; army < ARMY_COUNT; ++army) {
                     ((struct ObjUntyped *)(&records[group].armies[army]))->Scenario_FreeArmyDeployments();
                 }
             }
@@ -193,10 +193,10 @@ uint32_t ObjUntyped::Scenario_FreeArmyDeployments(void)
     uint32_t deployments;
     deployments = obj->send_ring_index;
     if (deployments == 0) {
-        goto	loc_421433;
+        goto	clear_session_fields;
     }
     lib_free((void *)deployments);
-loc_421433:
+clear_session_fields:
     uint32_t * clear_cursor;
     clear_cursor = (uint32_t *)obj;
     uint32_t words_left;

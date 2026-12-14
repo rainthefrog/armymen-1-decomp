@@ -273,7 +273,7 @@ uint32_t AM_FASTCALL Viewport_ApproachPoint(uint32_t point_x, uint32_t point_y)
 }
 
 /* 0x40e2b0 */
-uint32_t AM_FASTCALL Viewport_ApplyCenterAndVerticalDelta(int16_t arg_1, int16_t point_y)
+uint32_t AM_FASTCALL Viewport_ApplyCenterAndVerticalDelta(int16_t point_x, int16_t point_y)
 {
     int32_t committed_center = g_committedViewportCenter;
     int16_t delta_y = point_y - g_committedViewportCenterY;

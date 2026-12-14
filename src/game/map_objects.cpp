@@ -18,7 +18,7 @@ int32_t AM_FASTCALL File_ReadAllWithChecksum(uint32_t filename, void *size_outpu
     uint32_t *size_pointer = (uint32_t *)size_output;
     int32_t *checksum_pointer = (int32_t *)checksum_output;
 
-    uint32_t stream = lib_fopen(filename, (uint32_t)(uintptr_t)s_4b03d0);
+    uint32_t stream = lib_fopen(filename, (uint32_t)(uintptr_t)g_textReadModeRt);
     struct LibFile *file = (struct LibFile *)(uintptr_t)stream;
     *size_pointer = 0;
     if (!stream)
@@ -103,14 +103,14 @@ uint32_t ObjUntyped::Map_LoadObjectScript(void)
     char *map_text = NULL;
     char *text;
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
-    lib_sprintf(path, s_4b03f8);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
+    lib_sprintf(path, g_objectHeaderFilename);
     header_text = (char *)(uintptr_t)File_ReadAllWithChecksum(
         (uint32_t)(uintptr_t)path, &header_size, &checksum);
 
-    if (strlen((const char *)a_4e35fc) != 0) {
+    if (strlen((const char *)g_objectScriptBasename) != 0) {
         ++file_index;
-        lib_sprintf(path, s_4b03d4, a_4e35fc, file_index);
+        lib_sprintf(path, g_numberedScriptFormat, g_objectScriptBasename, file_index);
         map_text = (char *)(uintptr_t)File_ReadAllWithChecksum(
             (uint32_t)(uintptr_t)path, &map_size, &checksum);
     }
@@ -138,15 +138,15 @@ uint32_t ObjUntyped::Map_LoadObjectScript(void)
 }
 
 /* 0x40a120 */
-int32_t AM_FASTCALL Record4214d0_GetField6_40a120(uint32_t kind, uint32_t subtype)
+int32_t AM_FASTCALL ObjectDefinition_GetCopyCount(uint32_t type, uint32_t subtype)
 {
     struct AiKeyEntry *rec;
 
-    rec = ObjectDefinition_FindByKey(kind, subtype, 0);
+    rec = ObjectDefinition_FindByKey(type, subtype, 0);
     if (rec == NULL) {
         return 1;
     }
-    return (int32_t)rec->field_0x006;
+    return (int32_t)rec->defined_flag;
 }
 
 /* 0x40a140 */
@@ -164,7 +164,7 @@ uint32_t Map_RebuildObjectGroups(void)
         if (group_counts[record->type] == 0)
             continue;
 
-        int32_t copy_count = Record4214d0_GetField6_40a120(record->type, record->subtype);
+        int32_t copy_count = ObjectDefinition_GetCopyCount(record->type, record->subtype);
         extra_objects += (uint32_t)copy_count - 1;
         record = &g_mapObjects[object_index];
         int32_t group = record->type;
@@ -188,7 +188,7 @@ uint32_t Map_RebuildObjectGroups(void)
             if (source->type != group)
                 continue;
 
-            int32_t copy_count = Record4214d0_GetField6_40a120(group, source->subtype);
+            int32_t copy_count = ObjectDefinition_GetCopyCount(group, source->subtype);
             if (copy_count <= 1) {
                 records[objects_used++] = g_mapObjects[object_index];
                 continue;
@@ -294,11 +294,11 @@ uint32_t Map_LoadGraphicsOnce(void)
     if (g_enablePositionClear != 0) {
         return 1;
     }
-    ((struct ObjUntyped *)((int32_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
-    if (((struct ObjUntyped *)((uint32_t)a_4e2f7a))->Map_LoadTileSurface() == 0) {
+    ((struct ObjUntyped *)((int32_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
+    if (((struct ObjUntyped *)((uint32_t)g_tileFilenameAddress))->Map_LoadTileSurface() == 0) {
         return 0;
     }
-    ((struct ObjUntyped *)((uint32_t)a_4e2f7a))->LoadObjects();
+    ((struct ObjUntyped *)((uint32_t)g_tileFilenameAddress))->LoadObjects();
     g_viewportRedrawState = 1;
     g_enablePositionClear = 1;
     return 1;
@@ -356,7 +356,7 @@ void Map_AppendObjectSlots(void)
         rec->carry_flags = 0;
         rec->army_index = -1;
         rec->peer_selector = 0;
-        rec->field_0x0b8 = 0x834;
+        rec->record_key = 0x834;
         if ((int16_t)g_syntheticSubtypeLimit <= 0xb)
             g_syntheticSubtypeLimit = 0xc;
         g_syntheticObjectCount++;
@@ -374,18 +374,18 @@ uint32_t ObjUntyped::Map_ReadFormChecksum(void)
     uint32_t form_size;
     uint32_t file;
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
     file = lib_fopen((uint32_t)(uintptr_t)filename, (uint32_t)(uintptr_t)s_rb);
     if (file != 0) {
-        File_ReadExact((uint32_t)(uintptr_t)&chunk_tag, 1, 4, file, (uint32_t)(uintptr_t)s_4b0408, 0x431);
+        File_ReadExact((uint32_t)(uintptr_t)&chunk_tag, 1, 4, file, (uint32_t)(uintptr_t)g_mapSourcePath, 0x431);
         if (chunk_tag == 0x4d524f46) {
-            File_ReadExact((uint32_t)(uintptr_t)&form_size, 1, 4, file, (uint32_t)(uintptr_t)s_4b0408, 0x434);
-            File_ReadExact((uint32_t)(uintptr_t)&chunk_tag, 1, 4, file, (uint32_t)(uintptr_t)s_4b0408, 0x437);
+            File_ReadExact((uint32_t)(uintptr_t)&form_size, 1, 4, file, (uint32_t)(uintptr_t)g_mapSourcePath, 0x434);
+            File_ReadExact((uint32_t)(uintptr_t)&chunk_tag, 1, 4, file, (uint32_t)(uintptr_t)g_mapSourcePath, 0x437);
             if (chunk_tag == 0x2050414d) {
-                File_ReadExact((uint32_t)(uintptr_t)&chunk_tag, 1, 4, file, (uint32_t)(uintptr_t)s_4b0408, 0x43a);
-                File_ReadExact((uint32_t)(uintptr_t)&chunk_size, 1, 4, file, (uint32_t)(uintptr_t)s_4b0408, 0x43b);
+                File_ReadExact((uint32_t)(uintptr_t)&chunk_tag, 1, 4, file, (uint32_t)(uintptr_t)g_mapSourcePath, 0x43a);
+                File_ReadExact((uint32_t)(uintptr_t)&chunk_size, 1, 4, file, (uint32_t)(uintptr_t)g_mapSourcePath, 0x43b);
                 if (chunk_tag == 0x4d555343 && chunk_size == 4) {
-                    File_ReadExact((uint32_t)(uintptr_t)&checksum, 1, 4, file, (uint32_t)(uintptr_t)s_4b0408, 0x43e);
+                    File_ReadExact((uint32_t)(uintptr_t)&checksum, 1, 4, file, (uint32_t)(uintptr_t)g_mapSourcePath, 0x43e);
                 }
             }
         }
@@ -395,10 +395,10 @@ uint32_t ObjUntyped::Map_ReadFormChecksum(void)
 }
 
 struct MapTileLayer {
-    uint16_t field_0x0;
-    uint16_t field_0x2;
-    uint16_t field_0x4;
-    uint16_t field_0x6;
+    uint16_t unknown_header_word_3;
+    uint16_t unknown_header_word_4;
+    uint16_t width;
+    uint16_t height;
     uint16_t *tiles;
 };
 AM_STATIC_ASSERT(sizeof(struct MapTileLayer) == 12, "MapTileLayer stride");
@@ -411,7 +411,7 @@ struct MapObjectProperty {
 #define MAP_TAG(a, b, c, d) ((a) | ((b) << 8) | ((c) << 16) | ((d) << 24))
 #define MAP_READ(dst, count, line) \
     File_ReadExact((uint32_t)(uintptr_t)(dst), 1, (count), file, \
-                     (uint32_t)(uintptr_t)s_4b0408, (line))
+                     (uint32_t)(uintptr_t)g_mapSourcePath, (line))
 #define MAP_SEEK(count) lib_fseek(file, (count), 1)
 
 /* 0x40a9a0 */
@@ -421,7 +421,7 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
     if (g_mapBuffersLoaded)
         return 1;
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
     uint32_t file;
     file = lib_fopen((uint32_t)(uintptr_t)filename, (uint32_t)(uintptr_t)s_rb);
     uint32_t success;
@@ -513,7 +513,7 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
             source_line = 0x659;
             goto	read_cells;
         case MAP_TAG('E', 'L', 'O', 'W'):
-            storage = &g_4e355c;
+            storage = &g_elowCells;
             source_line = 0x647;
         read_cells: {
             uint32_t cell_count;
@@ -541,8 +541,8 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
                 MAP_SEEK(chunk_size - 64);
             }
             if (g_game->network_role == 0) {
-                StringSlots_Set_40e730(s_4b03e8, 0);
-                StringSlots_Set_40e730(header, 1);
+                StringSlots_StoreString(g_headerBasename, 0);
+                StringSlots_StoreString(header, 1);
             }
             StringSlots_CopyToNames();
             break;
@@ -550,9 +550,9 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
         case MAP_TAG('O', 'F', 'I', 'L'):
         case MAP_TAG('P', 'F', 'I', 'L'):
             if (chunk_size < 64)
-                MAP_READ(a_4e35fc, chunk_size, 0x4bb);
+                MAP_READ(g_objectScriptBasename, chunk_size, 0x4bb);
             else {
-                MAP_READ(a_4e35fc, 64, 0x4bf);
+                MAP_READ(g_objectScriptBasename, 64, 0x4bf);
                 MAP_SEEK(chunk_size - 64);
             }
             break;
@@ -617,8 +617,8 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
             pixel_width = (uint16_t)((uint32_t)g_footprintGridStride << 4);
             uint16_t pixel_height;
             pixel_height = (uint16_t)(g_cellListStride << 4);
-            g_viewportTileX = g_viewportTileY = g_viewportX = g_viewportY = g_unused_4e2fbc = g_unused_4e2fbe = 0;
-            g_unused_4e2fc4 = g_unused_4e2fc8 = 0;
+            g_viewportTileX = g_viewportTileY = g_viewportX = g_viewportY = g_targetGridBoundsLeft = g_targetGridBoundsTop = 0;
+            g_overlapSearchBoundsLeft = g_overlapSearchBoundsTop = 0;
             g_mapRightBound = pixel_width;
             g_mapBottomBound = pixel_height;
             g_mapWidth = (int16_t)pixel_width;
@@ -648,11 +648,11 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
                 break;
             }
             struct MapTileLayer * layer;
-            layer = &((struct MapTileLayer *)a_4e306c)[g_mapTileLayerCount];
-            layer->field_0x4 = (uint16_t)layer_words[1];
-            layer->field_0x6 = (uint16_t)layer_words[2];
-            layer->field_0x0 = (uint16_t)layer_words[3];
-            layer->field_0x2 = (uint16_t)layer_words[4];
+            layer = &((struct MapTileLayer *)g_mapTileLayers)[g_mapTileLayerCount];
+            layer->width = (uint16_t)layer_words[1];
+            layer->height = (uint16_t)layer_words[2];
+            layer->unknown_header_word_3 = (uint16_t)layer_words[3];
+            layer->unknown_header_word_4 = (uint16_t)layer_words[4];
             layer->tiles = (uint16_t *)(uintptr_t)lib_malloc(layer_bytes);
             MAP_READ(layer->tiles, layer_bytes, 0x558);
             ++g_mapTileLayerCount;
@@ -683,13 +683,13 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
                 MAP_READ(object_words, 16, 0x59a);
                 struct MapObject * record;
                 record = &g_mapObjects[i];
-                uint32_t kind;
-                kind = object_words[0];
+                uint32_t type;
+                type = object_words[0];
                 uint32_t subtype;
                 subtype = object_words[1];
-                record->type = (int16_t)kind;
+                record->type = (int16_t)type;
                 record->subtype = (int16_t)subtype;
-                if (kind == 9 && subtype == 11) {
+                if (type == 9 && subtype == 11) {
                     object_words[2] = (object_words[2] & ~15u) + 8;
                     object_words[3] = (object_words[3] & ~15u) + 8;
                 }
@@ -698,9 +698,9 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
                 record->layer = object_layer;
                 record->army_index = -1;
                 record->peer_selector = 0;
-                if ((int32_t)subtype >= g_objectSubtypeCounts[kind])
-                    g_objectSubtypeCounts[kind] = (int16_t)(subtype + 1);
-                ++g_objectGroupCounts[kind];
+                if ((int32_t)subtype >= g_objectSubtypeCounts[type])
+                    g_objectSubtypeCounts[type] = (int16_t)(subtype + 1);
+                ++g_objectGroupCounts[type];
             }
 
             if (has_property_table) {
@@ -768,7 +768,7 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
     } while ((int32_t)form_position < (int32_t)form_size);
 
     Map_AppendObjectSlots();
-    orig_fn_403ef0((intptr_t)g_objectArchiveDirectory);
+    Palette_LoadFinalIfFrameSlotClear_ecx((intptr_t)g_objectArchiveDirectory);
 
     g_hitBoundsLeft = g_hitBoundsTop = 14;
     g_viewportLeftBound = g_viewportTopBound = 224;
@@ -776,14 +776,14 @@ uint32_t ObjUntyped::Map_LoadChunks(void)
     g_hitBoundsRight = (uint32_t)g_footprintGridStride - 14;
     g_viewportRightBound = g_mapWidth - 224;
     g_viewportBottomBound = g_mapHeight - 224;
-    g_unused_4e301c = g_mapWidth - 240;
-    g_unused_4e302c = g_mapWidth - 64;
-    g_unused_4e3020 = g_mapHeight - 240;
+    g_movementBoundsRight = g_mapWidth - 240;
+    g_effectBoundsRight = g_mapWidth - 64;
+    g_movementBoundsBottom = g_mapHeight - 240;
     g_viewportRedrawState = 1;
     g_movementBounds = 240;
-    g_unused_4e3018 = 256;
+    g_movementBoundsTop = 256;
     g_effectBounds = g_projectileTopBound = 64;
-    g_unused_4e3030 = g_mapHeight - 64;
+    g_effectBoundsBottom = g_mapHeight - 64;
   g_shakeRemainingDuration = g_shakeOffsetX = g_shakeVelocityX = g_shakeOffsetY = g_shakeVelocityY = 0;
     }
 map_load_finish:
@@ -833,7 +833,7 @@ uint32_t Army_BuildObjectLists(void)
         if (record->army_list_class != 6)
             continue;
 
-        int32_t army_index = (int32_t)((record->object_id >> 26) & 7u) - 1;
+        int32_t army_index = (int32_t)((record->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
         Object_PlaceAndRegister((uint32_t)army_index, (int32_t)(uintptr_t)record,
                   &record->x);
 
@@ -859,7 +859,7 @@ uint32_t Army_BuildObjectLists(void)
     for (int32_t i = 0; i < object_count; object_count = g_mapObjectCount) {
         struct MapObject *record = &g_mapObjects[i];
         if (record->army_list_class == 6) {
-            int32_t army_index = (int32_t)((record->object_id >> 26) & 7u) - 1;
+            int32_t army_index = (int32_t)((record->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
             struct Army *army = Army_Get(army_index);
             struct MapObject **list = (struct MapObject **)(uintptr_t)army->map_objects;
             list[army_slots[army_index]] = record;
@@ -886,13 +886,13 @@ uint32_t ObjUntyped::Army_FreeObjectList(void)
             struct ArmyItem *item = (struct ArmyItem *)objects[object_index];
             ((struct ObjUntyped *)(item))->Object_FreeWeapon();
             if (item->link_object != 0) {
-                Nop_41d340();
+                Armies_NopBracket();
                 ((struct ObjUntyped *)(item->link_object))->NodeList_UnlinkOwner();
                 item->link_object = 0;
-                Nop_41d340();
+                Armies_NopBracket();
             }
             if ((item->target_mode_at_cell | 1) != 0) {
-                ((struct MapObject *)(item))->MapObject_ClearPositionAndGrid();
+                ((struct MapObject *)(item))->ClearPositionAndGrid();
                 item->deployment_state |= 0x24;
             }
             object_index++;
@@ -932,20 +932,20 @@ uint32_t ObjUntyped::Map_LoadTileSurface(void)
     file = lib_fopen(filename, (uint32_t)s_rb);
 
     if (file == 0) {
-        Dialog_ShowError(s_4b043c, filename, s_4b0408, 0x73c);
+        Dialog_ShowError(g_tileOpenError, filename, g_mapSourcePath, 0x73c);
         goto	fail;
     }
-    File_ReadExact((uint32_t)&chunk_tag, 1, 4, file, (uint32_t)s_4b0408, 0x741);
+    File_ReadExact((uint32_t)&chunk_tag, 1, 4, file, (uint32_t)g_mapSourcePath, 0x741);
     if (chunk_tag != 0x4d524f46)
         goto	fail;
-    File_ReadExact((uint32_t)&form_size, 1, 4, file, (uint32_t)s_4b0408, 0x74b);
-    File_ReadExact((uint32_t)&chunk_tag, 1, 4, file, (uint32_t)s_4b0408, 0x74e);
+    File_ReadExact((uint32_t)&form_size, 1, 4, file, (uint32_t)g_mapSourcePath, 0x74b);
+    File_ReadExact((uint32_t)&chunk_tag, 1, 4, file, (uint32_t)g_mapSourcePath, 0x74e);
     form_position = 0xc;
     if (chunk_tag != 0x454c4954)
         goto	fail;
     do {
-        File_ReadExact((uint32_t)&chunk_tag, 1, 4, file, (uint32_t)s_4b0408, 0x759);
-        File_ReadExact((uint32_t)&chunk_size, 1, 4, file, (uint32_t)s_4b0408, 0x75a);
+        File_ReadExact((uint32_t)&chunk_tag, 1, 4, file, (uint32_t)g_mapSourcePath, 0x759);
+        File_ReadExact((uint32_t)&chunk_size, 1, 4, file, (uint32_t)g_mapSourcePath, 0x75a);
         if (chunk_tag == 0x20424944) {
             uint32_t color_key;
 
@@ -963,19 +963,19 @@ uint32_t ObjUntyped::Map_LoadTileSurface(void)
                 lib_fseek(file, chunk_size, SEEK_CUR);
                 goto	fail;
             }
-            File_ReadExact((uint32_t)&header, 1, 0x14, file, (uint32_t)s_4b0408, 0x777);
+            File_ReadExact((uint32_t)&header, 1, 0x14, file, (uint32_t)g_mapSourcePath, 0x777);
             if (chunk_size > 0x14)
                 lib_fseek(file, chunk_size - 0x14, SEEK_CUR);
             g_tileCount = header.tile_count;
-            g_width_4e2e98 = header.width;
-            g_height_4e2e9c = header.height;
+            g_tileWidth = header.width;
+            g_tileHeight = header.height;
             if (header.width != 0x10 || header.height != header.width || header.tile_format != 0x20)
-                Dialog_ShowError(s_4b0420);
+                Dialog_ShowError(g_tileSizeError);
         } else if (chunk_tag == 0x53524556) {
             if (chunk_size < 8) {
                 lib_fseek(file, chunk_size, SEEK_CUR);
             } else {
-                File_ReadExact((uint32_t)version, 1, 8, file, (uint32_t)s_4b0408, 0x765);
+                File_ReadExact((uint32_t)version, 1, 8, file, (uint32_t)g_mapSourcePath, 0x765);
                 if (chunk_size > 8)
                     lib_fseek(file, chunk_size - 8, SEEK_CUR);
             }
@@ -1013,14 +1013,14 @@ int32_t ObjectHeader::Object_ClassifyActionState(void)
         return 3;
 
     const struct ActionState *sprite;
-    switch (OBJID_KIND(object->field_0x000)) {
-    case 5:
+    switch (OBJID_TYPE(object->object_id)) {
+    case OBJ_TYPE_TROOPER:
         sprite = ((struct Trooper *)object)->action_state;
         break;
-    case 6:
+    case OBJ_TYPE_SARGE:
         sprite = ((struct Sarge *)object)->action_state;
         break;
-    case 7:
+    case OBJ_TYPE_7:
         return 4;
     default:
         return 3;
@@ -1078,21 +1078,21 @@ uint32_t AM_FASTCALL Map_WalkCellOffsetTable(void *start_cell, void *end_cell, v
         return 1;
     }
 
-    int32_t offset_address = (column_delta + row_delta * 0x29) * 4 + (int32_t)a_4af4c0;
+    int32_t offset_address = (column_delta + row_delta * 0x29) * 4 + (int32_t)g_cellOffsetEntries;
     int16_t entry_index = *(int16_t *)offset_address;
 
     if (entry_index < 0) {
         return 0;
     }
 
-    int object_kind = (object_words[0] >> 0x16) & 0xf;
-    int16_t threshold = (object_kind == 2 || object_kind == 5) ? 0x442 : 0x532;
+    int object_type = (object_words[0] >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+    int16_t threshold = (object_type == OBJ_TYPE_UNIT || object_type == OBJ_TYPE_TROOPER) ? 0x442 : 0x532;
 
     if (entry_index >= threshold) {
         return 0;
     }
 
-    int32_t action_code = ((struct ObjectHeader *)(a_4af4c0))->Object_ClassifyActionState();
+    int32_t action_code = ((struct ObjectHeader *)(g_cellOffsetEntries))->Object_ClassifyActionState();
     int32_t stack_count = 0;
     int16_t stack[500];
     stack[0] = entry_index;
@@ -1102,12 +1102,12 @@ uint32_t AM_FASTCALL Map_WalkCellOffsetTable(void *start_cell, void *end_cell, v
         int16_t current_entry = stack[stack_index];
         int32_t entry_offset = (int32_t)current_entry * 8;
 
-        int16_t first_link = *(int16_t *)((char *)a_4abe14 + entry_offset);
+        int16_t first_link = *(int16_t *)((char *)g_firstOffsetLinks + entry_offset);
         if (first_link == 0) {
             return 1;
         }
 
-        int16_t second_link = *(int16_t *)((char *)a_4abe16 + entry_offset);
+        int16_t second_link = *(int16_t *)((char *)g_secondOffsetLinks + entry_offset);
         if (second_link <= 0) {
             if (first_link > 0) {
                 int32_t comparison = ((struct ObjUntyped *)(action_code))->Map_IsCellObjectByteBelow(action_code);
@@ -1148,12 +1148,12 @@ uint32_t AM_FASTCALL Map_WalkBetweenCellIndices(uint32_t start_index, uint32_t e
 
     uint32_t row_shift = g_mapCellWidthShift & 0x1f;
 
-    uint32_t loc_a = (start_index & g_mapCoordinateMask)
+    uint32_t start_point = (start_index & g_mapCoordinateMask)
                      | (((uint32_t)((int32_t)start_index >> row_shift)) << 16);
-    uint32_t loc_b = (end_index & g_mapCoordinateMask)
+    uint32_t end_point = (end_index & g_mapCoordinateMask)
                      | (((uint32_t)((int32_t)end_index >> row_shift)) << 16);
 
-    return Map_WalkCellOffsetTable(&loc_a, &loc_b, (void *)(intptr_t)object);
+    return Map_WalkCellOffsetTable(&start_point, &end_point, (void *)(intptr_t)object);
 }
 
 /* 0x40c0f0 */
@@ -1278,15 +1278,15 @@ void Map_FreeGraphics(void)
     g_tileSurface = NULL;
 
     if (g_useImageCache == 0) {
-        int32_t kind;
-        for (kind = 0; kind < 26; kind++) {
-            struct ObjectAnimation *desc = g_objectAnimationGroups[kind];
+        int32_t type;
+        for (type = 0; type < 26; type++) {
+            struct ObjectAnimation *desc = g_objectAnimationGroups[type];
             if (desc != NULL) {
                 int32_t animation_index;
-                for (animation_index = 0; animation_index < (int32_t)g_objectSubtypeCounts[kind]; animation_index++, desc++) {
+                for (animation_index = 0; animation_index < (int32_t)g_objectSubtypeCounts[type]; animation_index++, desc++) {
                     int32_t image_index;
                     for (image_index = 0; image_index < (int32_t)desc->base_image_count; image_index++) {
-                        ((struct Image *)((struct Image *)&desc->images[image_index]))->Image_Release();
+                        ((struct Image *)((struct Image *)&desc->images[image_index]))->Release();
                     }
                     lib_free(desc->images);
                 }
@@ -1308,15 +1308,15 @@ uint32_t Map_FreeBuffers(void)
 
     struct MapTileLayer {
         uint8_t unknown_0x000[8];
-        uint16_t *field_0x008;
+        uint16_t *tiles;
     };
     AM_STATIC_ASSERT(sizeof(struct MapTileLayer) == 12, "MapTileLayer stride");
-    struct MapTileLayer *layers = (struct MapTileLayer *)a_4e306c;
+    struct MapTileLayer *layers = (struct MapTileLayer *)g_mapTileLayers;
     for (int32_t object_index = 0; object_index < (int32_t)g_mapTileLayerCount; ++object_index) {
-        if (layers[object_index].field_0x008 != NULL) {
-            lib_free(layers[object_index].field_0x008);
+        if (layers[object_index].tiles != NULL) {
+            lib_free(layers[object_index].tiles);
         }
-        layers[object_index].field_0x008 = NULL;
+        layers[object_index].tiles = NULL;
     }
     g_mapTileLayerCount = 0;
 
@@ -1405,9 +1405,9 @@ uint32_t Map_RequestInitAndSyncViewport(void)
 uint32_t DisplayClip_UseMapViewport(void)
 {
     g_displayClipRectLeft = g_mapViewportLeft;
-    g_unused_4e2e04 = g_mapViewportTop;
-    g_unused_4e2e08 = g_mapViewportRight;
-    g_unused_4e2e0c = g_mapViewportBottom;
+    g_displayClipRectTop = g_mapViewportTop;
+    g_displayClipRectRight = g_mapViewportRight;
+    g_displayClipRectBottom = g_mapViewportBottom;
     return 0;
 }
 
@@ -1415,9 +1415,9 @@ uint32_t DisplayClip_UseMapViewport(void)
 uint32_t DisplayClip_UseBackSurface(void)
 {
     g_displayClipRectLeft = g_backSurfaceRectLeft;
-    g_unused_4e2e04 = g_backSurfaceRectTop;
-    g_unused_4e2e08 = g_backSurfaceRectRight;
-    g_unused_4e2e0c = g_backSurfaceRectBottom;
+    g_displayClipRectTop = g_backSurfaceRectTop;
+    g_displayClipRectRight = g_backSurfaceRectRight;
+    g_displayClipRectBottom = g_backSurfaceRectBottom;
     return 0;
 }
 
@@ -1449,30 +1449,30 @@ uint32_t Map_SyncViewport(void)
     viewport_width = (uint32_t)((int32_t)viewport_width >> 4);
     settings_word = settings_word + 0x10;
 
-    g_unused_4e2fb0 = (uint16_t)viewport_width;
+    g_initialViewportWidth = (uint16_t)viewport_width;
 
     viewport_width = (uint32_t)g_viewportWidth | ((uint32_t)g_viewportHeight << 16);
 
     g_drawViewOrigin = packed_origin;
 
     settings_word = (uint32_t)((int32_t)settings_word >> 4);
-    g_unused_4e2fb2 = (uint16_t)settings_word;
+    g_initialViewportHeight = (uint16_t)settings_word;
 
     g_drawViewWidth = viewport_width;
     return viewport_width;
 }
 
 /* 0x40c6b0 */
-struct MapObject * AM_FASTCALL Map_FindObjectAtCoordinates(int16_t x, int16_t y, int32_t kind)
+struct MapObject * AM_FASTCALL Map_FindObjectAtCoordinates(int16_t x, int16_t y, int32_t type)
 {
 
-    struct MapObject *records = g_objectGroups[kind];
+    struct MapObject *records = g_objectGroups[type];
     int32_t object_index;
 
-    if (g_objectGroupCounts[kind] <= 0)
+    if (g_objectGroupCounts[type] <= 0)
         return NULL;
 
-    for (object_index = 0; object_index < g_objectGroupCounts[kind]; object_index++) {
+    for (object_index = 0; object_index < g_objectGroupCounts[type]; object_index++) {
         struct MapObject *rec = &records[object_index];
         struct ObjectSpriteImage *img = rec->image;
         int16_t point[2];
@@ -1525,10 +1525,10 @@ struct MapObject * AM_FASTCALL Map_FindObjectAtCoordinates(int16_t x, int16_t y,
 }
 
 /* 0x40c870 */
-struct MapObject * AM_FASTCALL Map_FindObjectAtPoint(const int16_t *point, int32_t kind)
+struct MapObject * AM_FASTCALL Map_FindObjectAtPoint(const int16_t *point, int32_t type)
 {
 
-    struct MapObject *group = g_objectGroups[kind];
+    struct MapObject *group = g_objectGroups[type];
     uint32_t point_bits;
     int32_t object_index;
 
@@ -1536,29 +1536,29 @@ struct MapObject * AM_FASTCALL Map_FindObjectAtPoint(const int16_t *point, int32
     volatile uint32_t initial_point = point_bits;
     (void)initial_point;
 
-    for (object_index = 0; object_index < g_objectGroupCounts[kind]; object_index++) {
+    for (object_index = 0; object_index < g_objectGroupCounts[type]; object_index++) {
         struct MapObject *rec = &group[object_index];
         struct ObjectSpriteImage *image;
-        int16_t local_point[2];
+        int16_t image_relative_point[2];
 
         if (rec->subtype == -1)
             continue;
         image = rec->image;
         if (image == 0)
             continue;
-        local_point[0] = (int16_t)(image->pivot_x - rec->position_x + point[0]);
-        local_point[1] = (int16_t)(point[1] + image->pivot_y - rec->position_y);
-        if (!Rect_ContainsPoint(&image->source_rect_left, local_point))
+        image_relative_point[0] = (int16_t)(image->pivot_x - rec->position_x + point[0]);
+        image_relative_point[1] = (int16_t)(point[1] + image->pivot_y - rec->position_y);
+        if (!Rect_ContainsPoint(&image->source_rect_left, image_relative_point))
             continue;
 
-        uint32_t packed_point = (uint16_t)local_point[0] | ((uint32_t)(uint16_t)local_point[1] << 16);
+        uint32_t packed_point = (uint16_t)image_relative_point[0] | ((uint32_t)(uint16_t)image_relative_point[1] << 16);
         if (image->flags & 4) {
-            if (Rle_TestPointLongOffsets(packed_point, (uint16_t)local_point[1], image->sprite_pixels))
+            if (Rle_TestPointLongOffsets(packed_point, (uint16_t)image_relative_point[1], image->sprite_pixels))
                 return rec;
             return 0;
         }
         if (image->flags & 0x18) {
-            if (Rle_TestPointShortOffsets(packed_point, (uint16_t)local_point[1], image->sprite_pixels))
+            if (Rle_TestPointShortOffsets(packed_point, (uint16_t)image_relative_point[1], image->sprite_pixels))
                 return rec;
             return 0;
         }
@@ -1571,7 +1571,7 @@ struct MapObject * AM_FASTCALL Map_FindObjectAtPoint(const int16_t *point, int32
             surface_desc.dwSize = sizeof(surface_desc);
             if (IDirectDrawSurface_Lock(surface, NULL, &surface_desc, DDLOCK_WAIT | DDLOCK_READONLY, NULL))
                 return rec;
-            pixel = ((const uint8_t *)surface_desc.lpSurface)[surface_desc.lPitch * local_point[1] + local_point[0]];
+            pixel = ((const uint8_t *)surface_desc.lpSurface)[surface_desc.lPitch * image_relative_point[1] + image_relative_point[0]];
             IDirectDrawSurface_Unlock(surface, surface_desc.lpSurface);
             if (pixel == image->transparent_index)
                 return 0;
@@ -1582,13 +1582,13 @@ struct MapObject * AM_FASTCALL Map_FindObjectAtPoint(const int16_t *point, int32
 }
 
 /* 0x40c9e0 */
-int32_t AM_FASTCALL Map_FindObjectBoundsAtPoint(uint32_t point, int32_t kind)
+int32_t AM_FASTCALL Map_FindObjectBoundsAtPoint(uint32_t point, int32_t type)
 {
-    int16_t object_count = g_objectGroupCounts[kind];
+    int16_t object_count = g_objectGroupCounts[type];
     if (object_count <= 0)
         return 0;
 
-    struct MapObject *group = g_objectGroups[kind];
+    struct MapObject *group = g_objectGroups[type];
     for (int32_t index = 0; index < object_count; ++index) {
         struct MapObject *entry = &group[index];
         if (entry->subtype != -1) {
@@ -1792,11 +1792,11 @@ uint32_t AM_FASTCALL MapObject_UpdateCellGrids(struct MapObject *object, void *p
                          o = o->next_hit) {
                         if ((const void *)o == (const void *)object)
                             continue;
-                        switch (((int32_t)o->first_hit.field_0x000 >> 22) & 0xf) {
-                        case 3:
-                        case 5:
-                        case 6:
-                        case 10:
+                        switch (OBJID_TYPE((int32_t)o->first_hit.object_id)) {
+                        case OBJ_TYPE_VEHICLE:
+                        case OBJ_TYPE_TROOPER:
+                        case OBJ_TYPE_SARGE:
+                        case OBJ_TYPE_10:
                             Object_DispatchDamageByType(&o->first_hit, (int32_t)value, 0, (uint32_t *)point, 0);
                             break;
                         }
@@ -1889,14 +1889,14 @@ uint32_t AM_FASTCALL Sprite_BuildCellMaskFromPixels(int32_t sprite, void *mask_o
         int32_t byte_index = (int32_t)(row_off - base_off);
         do {
             if (parity == byte_index % 2) {
-                if (((const uint8_t *)a_4b0228)[mask_idx] & mask[byte_index]) {
+                if (((const uint8_t *)g_highPixelMasks)[mask_idx] & mask[byte_index]) {
                     has_cells = 1;
                     out->cell_flags[((y >> 4) - (y0 >> 4)) * cols + column] = 1;
                 }
                 column++;
                 if (column == cols)
                     break;
-                if (((const uint8_t *)a_4b0230)[mask_idx] & mask[byte_index]) {
+                if (((const uint8_t *)g_lowPixelMasks)[mask_idx] & mask[byte_index]) {
                     has_cells = 1;
                     out->cell_flags[((y >> 4) - (y0 >> 4)) * cols + column] = 1;
                 }
@@ -2007,8 +2007,8 @@ uint32_t AM_STDCALL Cheat_StartExplosionAtScreenPoint(uint32_t viewport_x, int32
     if (sound_id == 0) {
         return 1;
     }
-    Explosion_StartAtShortPoint(packed_point, packed_argument, sound_id, 0, 0x45, g_cheatExplosions[sound_index].field_0x004, 0, 1,
-              g_4f7944, 0xffffffffu);
+    Explosion_StartAtShortPoint(packed_point, packed_argument, sound_id, 0, 0x45, g_cheatExplosions[sound_index].damage_scale, 0, 1,
+              g_cheatExplosionArg7, 0xffffffffu);
     return 1;
 }
 
@@ -2053,7 +2053,7 @@ uint32_t AM_FASTCALL Sprite_TestPointAgainstBoundsAndMask(struct Sprite *sprite,
 
         uint8_t contains_point = Rect_ContainsPoint(&left, (void *)(point));
         if (contains_point != 0) {
-            return ((struct Sprite *)(sprite))->Sprite_HasPixelsInCellSpan();
+            return ((struct Sprite *)(sprite))->HasPixelsInCellSpan();
         }
         return contains_point;
     }
@@ -2093,7 +2093,7 @@ uint32_t AM_FASTCALL Sprite_TestPointAgainstBounds(struct Sprite *sprite, const 
 }
 
 /* 0x40d710 */
-uint32_t Sprite::Sprite_HasPixelsInCellSpan(void)
+uint32_t Sprite::HasPixelsInCellSpan(void)
 {
     struct Sprite * sprite = this;
     struct ObjectSpriteImage *img;
@@ -2144,8 +2144,8 @@ uint32_t Sprite::Sprite_HasPixelsInCellSpan(void)
         return 0U;
     }
 
-    high_masks = (const uint8_t *)a_4b0228;
-    low_masks = (const uint8_t *)a_4b0230;
+    high_masks = (const uint8_t *)g_highPixelMasks;
+    low_masks = (const uint8_t *)g_lowPixelMasks;
     base_offset = (uint32_t)row_bytes * (uint32_t)top;
     row_offset = base_offset;
 
@@ -2227,16 +2227,16 @@ int32_t AM_FASTCALL Sprite_FindHighestCellByte(struct Sprite *sprite, struct Cel
 }
 
 /* 0x40d9d0 */
-uint32_t AM_FASTCALL fn_40d9d0(uint32_t arg_1, void *output)
+uint32_t AM_FASTCALL MapObjects_InitEmptyBuffer(uint32_t unknown_unused_argument, void *output)
 {
     uint32_t allocation = lib_malloc(0);
     struct S40d9d0 {
-        uint16_t field_0x000;
-        uint32_t field_0x004;
+        uint16_t entry_count;
+        uint32_t buffer;
     };
     struct S40d9d0 *ptr = (struct S40d9d0 *)output;
-    ptr->field_0x004 = allocation;
-    ptr->field_0x000 = 0;
+    ptr->buffer = allocation;
+    ptr->entry_count = 0;
     return 0;
 }
 
@@ -2244,7 +2244,7 @@ uint32_t AM_FASTCALL fn_40d9d0(uint32_t arg_1, void *output)
 void Map_AdvanceObjectAnimations(void)
 {
     struct ActiveAnimation *entries = (struct ActiveAnimation *)g_activeAnimations;
-    struct ObjectAnimation *const *groups = (struct ObjectAnimation *const *)a_4e3124;
+    struct ObjectAnimation *const *groups = (struct ObjectAnimation *const *)g_objectAnimationGroupsAddress;
     int32_t i;
 
     if (g_useImageCache != 0) {
@@ -2277,12 +2277,12 @@ void Map_AdvanceObjectAnimations(void)
 int32_t ObjUntyped::Map_ReplaceScriptText(void)
 {
     uint32_t file_index = (uint32_t)this;
-    int32_t previous_text = g_4e363c;
+    int32_t previous_text = (int32_t)(intptr_t)g_mapScriptText;
     ((struct ObjUntyped *)(file_index))->Map_JoinScriptFiles();
-    if (previous_text != g_4e363c) {
+    if (previous_text != (int32_t)(intptr_t)g_mapScriptText) {
         lib_free((void *)previous_text);
     }
-    return g_4e363c;
+    return (int32_t)(intptr_t)g_mapScriptText;
 }
 
 /* 0x40dae0 */

@@ -20,9 +20,9 @@ uint32_t ObjUntyped::Screen_ReportMissingFile(uint32_t filename_string)
     ((struct ObjUntyped *)(&error_message))->CString_Construct();
     Audio_MuteActiveCategories();
 
-    ((struct ObjUntyped *)(&error_message))->CString_AssignSz(s_4d3a30);
+    ((struct ObjUntyped *)(&error_message))->CString_AssignSz(g_errorPrefix);
     ((struct ObjUntyped *)(&error_message))->CString_AppendSz(filename->data);
-    ((struct ObjUntyped *)(&error_message))->CString_AppendSz(s_4d3a1c);
+    ((struct ObjUntyped *)(&error_message))->CString_AppendSz(g_missingFileSuffix);
 
     UI_RunModalDialog((uint32_t)(uintptr_t)error_message.data, 0);
 
@@ -42,7 +42,7 @@ uint32_t Control::Audio_MuteFindCdromOpen(void)
     (void)self;
 
     Audio_MuteActiveCategories();
-    ((struct DriveManager *)(&g_driveManager))->DriveManager_FindCdrom(NULL);
+    ((struct DriveManager *)(&g_driveManager))->FindCdrom(NULL);
     Audio_OpenAndRestoreCategories();
     return 1;
 }
@@ -58,7 +58,7 @@ uint32_t Control::BootCamp_StartMission(void)
 
     ((struct ObjUntyped *)(1))->Audio_ToggleFixedSound();
     ((struct ObjUntyped *)((int32_t)(uintptr_t)g_campaignsDirectory))->DriveManager_ChdirDotThenPath();
-    ((struct ObjUntyped *)(s_4d3a40))->Keywords_LoadInput();
+    ((struct ObjUntyped *)(g_bootCampCampaignFilename))->Keywords_LoadInput();
 
     g_game->network_role = 0;
     g_entryIndex = 0;
@@ -76,10 +76,10 @@ uint32_t Control::BootCamp_StartMission(void)
     g_game->boot_camp_active = 1;
 
     strcpy(name, leaf->map_basename);
-    strcpy(name + strlen(name), s_4d3a38);
+    strcpy(name + strlen(name), g_mapExtension);
     ((struct ObjUntyped *)(&g_game->map_filename))->CString_AssignSz(name);
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
     if (((struct ObjUntyped *)(g_game->map_filename.data))->File_Exists()) {
         ((struct ObjUntyped *)(-1))->Screen_ChangeState();
         Surface_ClearPrimary();
@@ -154,23 +154,23 @@ uint32_t Screen_OpenOptions(void)
 /* 0x463380 */
 uint32_t Game_HandleEscapeKey(void)
 {
-    if (((struct Game *)(g_game))->Game_GetSubstate() == 2 && g_sargeControlMode == 2U) {
+    if (((struct Game *)(g_game))->GetSubstate() == 2 && g_sargeControlMode == 2U) {
         return Deployment_ClearPendingUnit();
     }
     if (Screen_UsesScreenInput() != 0U) {
-        ((struct Game *)(g_game))->Game_ClearFlags(8U);
+        ((struct Game *)(g_game))->ClearFlags(8U);
         if (g_game->network_role != 0) {
             Net_BroadcastGameFlags(0U, 8U);
         }
         return ((struct ScreenTransition *)(0))->Game_ResumePlayInput();
     }
     ((struct ObjUntyped *)(11))->Screen_ChangeState();
-    ((struct ObjUntyped *)(g_mainWindowAddress))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)(g_mainWindowAddress))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback((uint32_t)(uintptr_t)Cheat_ProcessKey);
     ((struct CMainFrame *)(g_mainFrame))->CMainFrame_ShowGdiSurface();
     Cheat_ClearBuffer();
     Surface_BlitBackToPrimary();
-    ((struct Game *)(g_game))->Game_SetFlags(8U);
+    ((struct Game *)(g_game))->SetFlags(8U);
     if (g_game->network_role != 0) {
         Net_BroadcastGameFlags(1U, 8U);
     }
@@ -183,11 +183,11 @@ uint32_t CMainFrame_PostClose(void)
 {
     Audio_FreeTestAndStreamSounds();
     ((struct ObjUntyped *)(-1))->Screen_ChangeState();
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(0);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(0);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback(0);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_ResumePresentation();
     Display_ClearSurfaces();
-    imp_PostMessageA(g_mainFrame->hwnd, 0x10, 0, 0);
+    imp_PostMessageA(g_mainFrame->hwnd, WM_CLOSE, 0, 0);
     return 1;
 }
 
@@ -198,7 +198,7 @@ uint32_t Game::Screen_ReturnToSubstate(void)
 
     Audio_FreeTestSounds();
 
-    if (((struct Game *)(g_game))->Game_GetState() == 5) {
+    if (((struct Game *)(g_game))->GetState() == 5) {
         Surface_BlitBackToPrimary();
     }
 
@@ -208,23 +208,23 @@ uint32_t Game::Screen_ReturnToSubstate(void)
     return 1;
 }
 
-struct Obj4634f0 {
+struct ScreenReturnContext {
     uint8_t pad_0x00[0x38];
-    int32_t field_0x38;
+    int32_t substate;
 };
-AM_FIELD_AT(struct Obj4634f0, field_0x38, 0x38);
+AM_FIELD_AT(struct ScreenReturnContext, substate, 0x38);
 
 /* 0x4634f0 */
 uint32_t ObjUntyped::Screen_ReturnWithKeyboardReload(void)
 {
-    const struct Obj4634f0 * transition = (const struct Obj4634f0 *)this;
+    const struct ScreenReturnContext * transition = (const struct ScreenReturnContext *)this;
     if (Screen_GetStateIndex() == 0x13u) {
         ((struct ObjUntyped *)(2))->Input_LoadBindingConfig();
     }
-    if (((struct Game *)(g_game))->Game_GetState() == 5) {
+    if (((struct Game *)(g_game))->GetState() == 5) {
         Surface_BlitBackToPrimary();
     }
-    int32_t state_index = transition->field_0x38;
+    int32_t state_index = transition->substate;
     ((struct ObjUntyped *)(state_index))->Screen_ChangeState();
     ((struct ObjUntyped *)(state_index))->Audio_StartOrStopSwitch();
     return 1u;
@@ -235,7 +235,7 @@ uint32_t Trooper::Screen_ReturnWithJoystickReload(void)
 {
     struct Trooper * transition = this;
   ((struct ObjUntyped *)(3))->Input_LoadBindingConfig();
-  if (((struct Game *)(g_game))->Game_GetState() == 5) {
+  if (((struct Game *)(g_game))->GetState() == 5) {
     Surface_BlitBackToPrimary();
   }
   int32_t state_index = transition->input_handler_word;
@@ -250,15 +250,15 @@ uint32_t ScreenTransition::Game_ResumePlayInput(void)
     struct ScreenTransition * transition = this;
     ((struct ObjUntyped *)(0))->Cursor_SetSoftwareMode();
     Surface_BlitBackToPrimary();
-    ((struct Game *)(g_game))->Game_ClearFlags(8);
+    ((struct Game *)(g_game))->ClearFlags(8);
     if (g_game->network_role != 0)
         Net_BroadcastGameFlags(0, 8);
     if (transition != NULL)
         ((struct ObjUntyped *)(transition->state_index))->Screen_ChangeState();
-    if (((struct Game *)(g_game))->Game_GetSubstate() == 2)
-        ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_alternatePlayInputHandlers);
+    if (((struct Game *)(g_game))->GetSubstate() == 2)
+        ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_alternatePlayInputHandlers);
     else
-        ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_playInputHandlers);
+        ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_playInputHandlers);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback(0);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_ResumePresentation();
     ((struct ObjUntyped *)(0))->Audio_SetProgressSoundStopped();
@@ -277,38 +277,38 @@ uint32_t Input_ApplyControlConfig(void)
     config_or_state -= 0x11;
     if (config_or_state == 0) {
         config_or_state = 0;
-        goto	L_463666;
+        goto	install_keyboard_config;
     }
     config_or_state--;
     if (config_or_state == 0) {
         config_or_state = 1;
-        goto	L_463666;
+        goto	install_keyboard_config;
     }
     config_or_state--;
     if (config_or_state != 0) {
         config_or_state = 1;
-        goto	L_463694;
+        goto	done;
     }
     config_or_state = 2;
-L_463651:
+write_binding_config:
     ((struct ObjUntyped *)(config_or_state))->Input_WriteBindingConfig();
     config_or_state = 2;
-L_463666:
+install_keyboard_config:
     ((struct ObjUntyped *)((char *)config_or_state))->Input_InstallKeyboardConfig();
     Keyboard_SyncBindingKeys();
-    config_or_state = ((struct Game *)(g_game))->Game_GetState();
+    config_or_state = ((struct Game *)(g_game))->GetState();
     if (config_or_state != 5) {
         config_or_state = 7;
-        goto	L_463685;
+        goto	change_state;
     }
     config_or_state = 0xb;
-L_463685:
+change_state:
     ((struct ObjUntyped *)(config_or_state))->Screen_ChangeState();
     if (config_or_state == 0xb) {
         Audio_OpenAndRestoreCategories();
     }
     config_or_state = 1;
-L_463694:
+done:
     return config_or_state;
 }
 
@@ -361,9 +361,9 @@ uint32_t Control::Input_ToggleJoystick(void)
 
     const char *toggle_label;
     if (g_joystickEnabled == 0) {
-        toggle_label = s_4bd490;
+        toggle_label = g_enableJoystickLabel;
     } else {
-        toggle_label = s_4bd4a8;
+        toggle_label = g_disableJoystickLabel;
     }
 
     const char *label_end = toggle_label;
@@ -397,14 +397,14 @@ uint32_t Control::Input_ToggleJoystick(void)
 /* 0x4637a0 */
 uint32_t Screen_Cancel(void)
 {
-    if (((struct Game *)(g_game))->Game_GetState() == 5) {
+    if (((struct Game *)(g_game))->GetState() == 5) {
         Audio_OpenAndRestoreCategories();
         ((struct ObjUntyped *)(-1))->Screen_ChangeState();
         return 1;
     }
     ((struct ObjUntyped *)(0))->Screen_ChangeState();
-    ((struct Game *)(g_game))->Game_SetSubstate(0);
-    ((struct Game *)(g_game))->Game_SetState(3);
+    ((struct Game *)(g_game))->SetSubstate(NULL_SUB_STATE);
+    ((struct Game *)(g_game))->SetState(GAME_TITLE_SCREEN_STATE);
     return 1;
 }
 
@@ -413,7 +413,7 @@ uint32_t Input_SaveAndReloadJoystickConfig(void)
 {
     ((struct ObjUntyped *)(0x3))->Input_WriteBindingConfig();
     ((struct ObjUntyped *)(0x3))->Input_LoadBindingConfig();
-    int game_state = ((struct Game *)(g_game))->Game_GetState();
+    int game_state = ((struct Game *)(g_game))->GetState();
     if (game_state == 0x5) {
         ((struct ObjUntyped *)(0xb))->Screen_ChangeState();
         Audio_OpenAndRestoreCategories();
@@ -426,11 +426,11 @@ uint32_t Input_SaveAndReloadJoystickConfig(void)
 typedef uint32_t (AM_FASTCALL *Callback463840)(struct Screen *);
 
 struct Record4d3560 {
-  Callback463840 field_0x00;
+  Callback463840 redraw_handler;
   uint8_t unknown_0x04[0x10];
 };
 
-AM_FIELD_AT(struct Record4d3560, field_0x00, 0x0);
+AM_FIELD_AT(struct Record4d3560, redraw_handler, 0x0);
 AM_STATIC_ASSERT(sizeof(struct Record4d3560) == 0x14, "ScreenRedrawHandlerRecord stride");
 
 /* 0x463840 */
@@ -444,8 +444,8 @@ uint32_t Screen_RedrawAndRefresh(void)
     return 0;
   }
   redraw_handler = AM_AT(const struct Record4d3560,
-          (uint32_t)(uintptr_t)a_4d3560 + (uint32_t)ctx->state_index * 0x14u)
-         .field_0x00;
+          (uint32_t)(uintptr_t)g_screenRedrawHandlers + (uint32_t)ctx->state_index * 0x14u)
+         .redraw_handler;
   if (redraw_handler != NULL) {
     redraw_handler(ctx);
   }
@@ -455,11 +455,11 @@ uint32_t Screen_RedrawAndRefresh(void)
 typedef void (AM_FASTCALL *Callback463870)(struct Screen *);
 
 struct Record4d3564 {
-    Callback463870 field_0x00;
+    Callback463870 update_handler;
     uint8_t unknown_0x04[0x10];
 };
 
-AM_FIELD_AT(struct Record4d3564, field_0x00, 0x0);
+AM_FIELD_AT(struct Record4d3564, update_handler, 0x0);
 AM_STATIC_ASSERT(sizeof(struct Record4d3564) == 0x14, "ScreenUpdateHandlerRecord stride");
 
 /* 0x463870 */
@@ -474,20 +474,20 @@ void Screen_CallUpdateHandler(void)
     }
 
     update_handler = AM_AT(const struct Record4d3564,
-                     (uint32_t)(uintptr_t)a_4d3564 + (uint32_t)ctx->state_index * 0x14u)
-                   .field_0x00;
+                     (uint32_t)(uintptr_t)g_screenUpdateHandlers + (uint32_t)ctx->state_index * 0x14u)
+                   .update_handler;
     if (update_handler != NULL) {
         update_handler(ctx);
     }
 }
 
-typedef AM_THISCALL uint32_t (*Callback463890)(struct Screen **);
+typedef uint32_t (*Callback463890)(struct Screen **);
 
 struct Record4d3568 {
-    Callback463890 field_0x00;
+    Callback463890 exit_handler;
     uint8_t unknown_0x04[0x10];
 };
-AM_FIELD_AT(struct Record4d3568, field_0x00, 0x0);
+AM_FIELD_AT(struct Record4d3568, exit_handler, 0x0);
 AM_STATIC_ASSERT(sizeof(struct Record4d3568) == 0x14, "ScreenExitHandlerRecord stride");
 
 /* 0x463890 */
@@ -495,8 +495,8 @@ uint32_t ObjUntyped::Screen_CallExitHandler(void)
 {
     int32_t state_index = (int32_t)this;
     {
-        const struct Record4d3568 *exit_handlers = (const struct Record4d3568 *)a_4d3568;
-        Callback463890 exit_handler = exit_handlers[state_index].field_0x00;
+        const struct Record4d3568 *exit_handlers = (const struct Record4d3568 *)g_screenExitHandlers;
+        Callback463890 exit_handler = exit_handlers[state_index].exit_handler;
         if (exit_handler != NULL) {
             return (((struct ObjUntyped *)(&g_screen))->*am_pmf_at((const void *)(exit_handler), (uint32_t (ObjUntyped::**)(void))0))();
         }
@@ -528,7 +528,7 @@ uint32_t Screen_Invalidate(void)
     int32_t child_index;
     child_index = 0;
     do {
-        ((struct Widget *)((int32_t)edi[0]))->Widget_RequestRedraw();
+        ((struct Widget *)((int32_t)edi[0]))->RequestRedraw();
         child_index++;
         edi++;
         count = ebx->child_count;

@@ -22,7 +22,7 @@ struct CSpriteCatalog : public CObjectBase {
     struct CString name;
     int32_t objects_size;
     struct CObArray objects;
-    uint32_t field_0x030;
+    uint32_t unused_dword;
 
     CSpriteCatalog();
     virtual const void *GetRuntimeClass();
@@ -39,17 +39,17 @@ struct CSpriteCatalog : public CObjectBase {
 };
 
 struct CSpriteSequence : public CObjectBase {
-    struct CString field_0x004;
+    struct CString archived_string;
     uint32_t slot_key;
     uint32_t frame_index;
     uint32_t frames_per_second;
-    uint32_t field_0x014;
+    uint32_t slot_value;
     int32_t entry_count;
     int32_t entry_count_multiplier;
     uint32_t version;
     const struct CSpriteSequenceMemberVtable *member_vtable;
     union {
-        int32_t field_0x028;
+        int32_t element_buffer_address;
         uint32_t *element_buffer;
     };
     int32_t element_count;
@@ -57,8 +57,8 @@ struct CSpriteSequence : public CObjectBase {
     int32_t growth;
     struct CPtrArray pairs;
     struct CPtrArray points;
-    struct CPtrArray field_0x060;
-    uint32_t field_0x074;
+    struct CPtrArray delta_points;
+    uint32_t unused_dword;
 
     CSpriteSequence();
     virtual const void *GetRuntimeClass();

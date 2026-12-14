@@ -29,7 +29,7 @@ void Game_UpdateFrame(void)
     if (Game_UpdateInputDelay() != 0)
         return;
     ((struct ObjUntyped *)(g_displayMode))->Display_PageLockBackSurface();
-    ((struct Game *)(g_game))->Game_RunFocusedFrame();
+    ((struct Game *)(g_game))->RunFocusedFrame();
     ((struct DisplayMode *)(g_displayMode))->Display_Flip_Entry();
     if (g_fixedTimestep != 0) {
         if (g_fixedTickMs == 0)
@@ -43,7 +43,7 @@ void Game_UpdateFrame(void)
         g_game->last_tick_ms = g_fixedTickMs;
     } else {
         uint32_t tick_ms = imp_GetTickCount();
-        if (((struct Game *)(g_game))->Game_GetFlags() & 8) {
+        if (((struct Game *)(g_game))->GetFlags() & 8) {
             g_game->last_tick_ms = tick_ms;
         } else {
             g_game->frame_delta_ms = tick_ms - g_game->last_tick_ms;
@@ -55,16 +55,16 @@ void Game_UpdateFrame(void)
             g_gameTimeMillisPart = g_game->play_time_ms % 1000;
         }
     }
-    if (((struct Game *)(g_game))->Game_GetFlags() == 0 && g_netConnection->session_active != 0)
+    if (((struct Game *)(g_game))->GetFlags() == 0 && g_netConnection->session_active != 0)
         Net_DispatchReceivedPackets();
-    ((struct Game *)(g_game))->Game_RunInputHandler();
-    if (((struct Game *)(g_game))->Game_GetFlags() == 0 && g_netConnection->session_active != 0)
+    ((struct Game *)(g_game))->RunInputHandler();
+    if (((struct Game *)(g_game))->GetFlags() == 0 && g_netConnection->session_active != 0)
         ((struct ObjUntyped *)(0))->Net_BroadcastBatch();
     if (g_netConnection->session_active != 0) {
         Net_SendDuePackets();
         Net_ResendPendingPackets();
         Net_PostPeerTimeouts();
-        if ((int32_t)((struct NetQueue *)((int32_t)&g_packetQueue))->NetQueue_GetCount() < 10)
+        if ((int32_t)((struct NetQueue *)((int32_t)&g_packetQueue))->GetCount() < 10)
             Net_ReportQueueError();
     }
     g_frameResetWord = 0;
@@ -75,11 +75,11 @@ uint32_t CMainFrame::KeyBinding_DispatchKey(const struct KeyDispatchEntry *bindi
 {
     struct CMainFrame * frame = this;
     for (; binding->key_min <= binding->key_max; binding++) {
-        if (binding->field_0x008 == NULL)
+        if (binding->handler == NULL)
             return 0;
         if (key_code >= binding->key_min && key_code <= binding->key_max &&
             (binding->modifier_bits == frame->key_modifier_bits || binding->modifier_bits == 3)) {
-            binding->field_0x008(key_code, key_flags);
+            binding->handler(key_code, key_flags);
             return 1;
         }
     }
@@ -95,7 +95,7 @@ uint32_t CMainFrame_RequestClose(void)
         return reset_result;
     }
     uint32_t game_state;
-    game_state = ((struct Game *)(g_game))->Game_GetState();
+    game_state = ((struct Game *)(g_game))->GetState();
     if (game_state == 5) {
         return game_state;
     }
@@ -103,7 +103,7 @@ uint32_t CMainFrame_RequestClose(void)
     wnd = g_mainFrame;
     HWND window_handle;
     window_handle = wnd->hwnd;
-    return (uint32_t)imp_PostMessageA(window_handle, 0x10, 0, 0);
+    return (uint32_t)imp_PostMessageA(window_handle, WM_CLOSE, 0, 0);
 }
 
 /* 0x407740 */
@@ -159,8 +159,8 @@ uint32_t Map_DispatchClearDebugMode(void)
 /* 0x4077a0 */
 uint32_t ObjUntyped::CMainFrame_Allocate(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    (void)arg_1;
+    uint32_t unused_ecx = (uint32_t)this;
+    (void)unused_ecx;
 
     uint32_t exception_chain = __readfsdword(0);
     struct CMainFrame *frame = (struct CMainFrame *)(uintptr_t)lib_operator_new(0x118);
@@ -190,7 +190,7 @@ uint32_t CMainFrame::CMainFrame_CreateWindow(CString *frame_title)
 
     ((struct ObjUntyped *)(&class_name))->CString_Construct();
 
-    arrow_cursor = imp_LoadCursorA(NULL, (LPCSTR)0x7f00);
+    arrow_cursor = imp_LoadCursorA(NULL, IDC_ARROW);
     g_arrowCursor = (uint32_t)(uintptr_t)arrow_cursor;
 
     imp_GetIconInfo(arrow_cursor, &cursor_info);
@@ -210,7 +210,7 @@ uint32_t CMainFrame::CMainFrame_CreateWindow(CString *frame_title)
 
     module_state = (struct AfxModuleState *)(uintptr_t)lib_AfxGetModuleState();
     window_icon = imp_LoadIconA((HINSTANCE)module_state->instance_handle, (LPCSTR)0x87);
-    background_brush = imp_GetStockObject(4);
+    background_brush = imp_GetStockObject(BLACK_BRUSH);
     registered_class = lib_AfxRegisterWndClass(3, (void *)(uintptr_t)g_arrowCursor, background_brush, window_icon);
     ((struct ObjUntyped *)(&class_name))->CString_AssignSz(registered_class);
 
@@ -252,7 +252,7 @@ struct tagRECT * CMainFrame::CMainFrame_CenterWindowAndCursor(struct tagRECT *ou
 
         window_rect.right = (int32_t)((uint32_t)window_rect.right + 4U);
         window_rect.bottom = (int32_t)((uint32_t)window_rect.bottom + 4U);
-        imp_AdjustWindowRectEx(&window_rect, 0x00ce0000U, TRUE, 0U);
+        imp_AdjustWindowRectEx(&window_rect, (WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX), TRUE, 0U);
         imp_SystemParametersInfoA(SPI_GETWORKAREA, 0U, &work_area, 0U);
 
         horizontal_margin = (int32_t)((uint32_t)work_area.right - (uint32_t)window_rect.right
@@ -579,21 +579,21 @@ void CMainFrame::Display_ReleaseSurfaces(void)
     }
 }
 
-struct AfxModuleState_4084a0 {
-    uint32_t field_0x000;
-    uint32_t field_0x004;
+struct AfxModuleStateView {
+    uint32_t vtable;
+    uint32_t current_app;
     uint32_t hInstance;
 };
 
 /* 0x4084a0 */
-uint32_t ObjUntyped::Game_Init(uint32_t arg_2)
+uint32_t ObjUntyped::Game_Init(uint32_t unused_arg_2)
 {
     uint32_t frame_address = (uint32_t)this;
     struct CMainFrame *self = (struct CMainFrame *)(uintptr_t)frame_address;
     uint32_t init_result;
     uint32_t module_state;
 
-    (void)arg_2;
+    (void)unused_arg_2;
 
     if (g_netConnection->lobby_connect_started == 0) {
         ((struct NetConnection *)(g_netConnection))->Net_ConnectFromLobby();
@@ -618,13 +618,13 @@ uint32_t ObjUntyped::Game_Init(uint32_t arg_2)
     g_fixedTickMs = 0;
     g_mainFrameWindow = ((struct ObjUntyped *)((int32_t)(intptr_t)self))->CMainFrame_GetWindowHandle();
     module_state = lib_AfxGetModuleState();
-    g_moduleHandle = ((struct AfxModuleState_4084a0 *)(uintptr_t)module_state)->hInstance;
+    g_moduleHandle = ((struct AfxModuleStateView *)(uintptr_t)module_state)->hInstance;
 
     if (g_netConnection->lobby_connected == 0) {
         ((struct ObjUntyped *)(0))->Movie_SnapshotSelection();
-        ((struct Game *)(g_game))->Game_SetState(2);
+        ((struct Game *)(g_game))->SetState(GAME_MOVIE_STATE);
     } else {
-        ((struct Game *)(g_game))->Game_SetState(3);
+        ((struct Game *)(g_game))->SetState(GAME_TITLE_SCREEN_STATE);
     }
     g_gameInitialized = 1;
     return 0;
@@ -636,11 +636,11 @@ uint32_t ObjUntyped::Game_Shutdown(void)
     uint32_t frame = (uint32_t)this;
     g_gameInitialized = 0;
     ((struct ObjUntyped *)(0xffffffff))->Screen_ChangeState();
-    ((struct Game *)(g_game))->Game_SetState(0);
+    ((struct Game *)(g_game))->SetState(GAME_NULL_STATE);
     Stats_ShutdownStub();
     Screen_FreeResources();
     Keywords_FreeCampaigns();
-    thunk_Obj696ef4_DeleteAndClear_443960();
+    Movie_DeletePlayer_Thunk();
     Audio_Shutdown();
     Text_ReleaseFontsAndGlyphs();
     Input_ReleaseDirectInput();
@@ -654,7 +654,7 @@ uint32_t ObjUntyped::Game_Shutdown(void)
 uint32_t AM_STDCALL Key_MapNavigationToNumpad(uint32_t key_code, uint32_t key_flags)
 {
     if ((key_code > 0x20) && (key_code < 0x2f) && ((key_flags & 0x100) == 0)) {
-        key_code = *(uint32_t *)(a_4abae4 + key_code * 4);
+        key_code = *(uint32_t *)(g_numpadKeyByVirtualKey + key_code * 4);
     }
     return key_code;
 }
@@ -752,7 +752,7 @@ uint32_t CMainFrame::CMainFrame_OnKeyDown(uint32_t key_code, uint32_t repeat_cou
 uint32_t Display_EnterGdi(void)
 {
 
-    ((struct Game *)(g_game))->Game_SetFlags(4);
+    ((struct Game *)(g_game))->SetFlags(4);
     return IDirectDraw_FlipToGDISurface(g_directDraw);
 }
 
@@ -761,7 +761,7 @@ uint32_t CMainFrame::Display_LeaveGdi(void)
 {
     struct CMainFrame * frame = this;
     (void)frame;
-    ((struct Game *)(g_game))->Game_ClearFlags(4);
+    ((struct Game *)(g_game))->ClearFlags(4);
     return Display_RestoreLostSurfaces(0);
 }
 
@@ -807,19 +807,19 @@ uint32_t ObjUntyped::CMainFrame_ResumePresentation(void)
 }
 
 struct CMainFrameHandlerTable {
-    CMainFrameMouseFn field_0x00;
-    int32_t field_0x04;
-    int32_t field_0x08;
-    int32_t field_0x0c;
-    int32_t field_0x10;
-    const struct KeyDispatchEntry *const *field_0x14;
-    const struct KeyDispatchEntry *const *field_0x18;
-    CMainFrameKeyFn field_0x1c;
-    CMainFrameCharFn field_0x20;
+    CMainFrameMouseFn lbutton_down_callback;
+    int32_t lbutton_up_callback;
+    int32_t rbutton_down_callback;
+    int32_t rbutton_up_callback;
+    int32_t mouse_move_callback;
+    const struct KeyDispatchEntry *const *key_down_tables;
+    const struct KeyDispatchEntry *const *key_up_tables;
+    CMainFrameKeyFn key_callback;
+    CMainFrameCharFn char_callback;
 };
 
 /* 0x4088e0 */
-uint32_t ObjUntyped::CMainFrame_fn_4088e0(void *handler_address)
+uint32_t ObjUntyped::CMainFrame_InstallInputHandlers(void *handler_address)
 {
     int32_t frame_address = (int32_t)this;
     uint32_t previous_table = g_inputHandlerTable;
@@ -828,15 +828,15 @@ uint32_t ObjUntyped::CMainFrame_fn_4088e0(void *handler_address)
 
     if (frame != NULL) {
         if (handler_table != NULL) {
-            frame->lbutton_down_callback = handler_table->field_0x00;
-            frame->lbutton_up_callback = handler_table->field_0x04;
-            frame->rbutton_down_callback = handler_table->field_0x08;
-            frame->rbutton_up_callback = handler_table->field_0x0c;
-            frame->mouse_move_callback = handler_table->field_0x10;
-            frame->key_down_tables = handler_table->field_0x14;
-            frame->key_up_tables = handler_table->field_0x18;
-            frame->key_callback = handler_table->field_0x1c;
-            frame->char_callback = handler_table->field_0x20;
+            frame->lbutton_down_callback = handler_table->lbutton_down_callback;
+            frame->lbutton_up_callback = handler_table->lbutton_up_callback;
+            frame->rbutton_down_callback = handler_table->rbutton_down_callback;
+            frame->rbutton_up_callback = handler_table->rbutton_up_callback;
+            frame->mouse_move_callback = handler_table->mouse_move_callback;
+            frame->key_down_tables = handler_table->key_down_tables;
+            frame->key_up_tables = handler_table->key_up_tables;
+            frame->key_callback = handler_table->key_callback;
+            frame->char_callback = handler_table->char_callback;
         } else {
             frame->lbutton_down_callback = NULL;
             frame->lbutton_up_callback = 0;
@@ -855,34 +855,34 @@ uint32_t ObjUntyped::CMainFrame_fn_4088e0(void *handler_address)
 }
 
 /* 0x4089a0 */
-uint32_t ObjUntyped::NetConnection_SetStoredArgument(uint32_t a2)
+uint32_t ObjUntyped::CMainFrame_SetKeyDownTables(uint32_t a2)
 {
-    void * net_connection = (void *)this;
-    ((struct NetConnection *)net_connection)->stored_argument = a2;
+    void * main_frame = (void *)this;
+    ((struct CMainFrame *)main_frame)->key_down_tables = (const struct KeyDispatchEntry *const *)(uintptr_t)a2;
     return a2;
 }
 
 /* 0x4089b0 */
-uint32_t CMainFrame::CMainFrame_SetKeyUpTables(uint32_t arg_2)
+uint32_t CMainFrame::CMainFrame_SetKeyUpTables(uint32_t key_up_tables)
 {
     struct CMainFrame * frame = this;
-    frame->key_up_tables = (const struct KeyDispatchEntry *const *)(uintptr_t)arg_2;
-    return arg_2;
+    frame->key_up_tables = (const struct KeyDispatchEntry *const *)(uintptr_t)key_up_tables;
+    return key_up_tables;
 }
 
 /* 0x4089c0 */
-uint32_t CMainFrame::CMainFrame_SetCharCallback(uint32_t arg_2)
+uint32_t CMainFrame::CMainFrame_SetCharCallback(uint32_t char_callback)
 {
     struct CMainFrame * frame = this;
-    frame->char_callback = (void (__fastcall *)(unsigned int,int))(arg_2);
+    frame->char_callback = (void (__fastcall *)(unsigned int,int))(char_callback);
     return 0;
 }
 
 /* 0x4089d0 */
-uint32_t ObjUntyped::CMainFrame_SetKeyCallback(uint32_t arg_2)
+uint32_t ObjUntyped::CMainFrame_SetKeyCallback(uint32_t key_callback)
 {
     struct GameWnd * frame = (struct GameWnd *)this;
-    frame->key_callback = (int (__fastcall *)(unsigned int,int))(arg_2);
+    frame->key_callback = (int (__fastcall *)(unsigned int,int))(key_callback);
     return 0;
 }
 
@@ -984,7 +984,7 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
     case 0x1c:
         if (word_param != 0) {
             ((struct ObjUntyped *)(0))->Cursor_SetSystemVisibility();
-            ((struct Game *)(g_game))->Game_ClearFlags(1);
+            ((struct Game *)(g_game))->ClearFlags(1);
             if (g_game->network_role != 0) {
                 Net_BroadcastGameFlags(0, 8);
             }
@@ -993,7 +993,7 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
             }
             return 0;
         }
-        ((struct Game *)(g_game))->Game_SetFlags(1);
+        ((struct Game *)(g_game))->SetFlags(1);
         if (g_game->network_role != 0) {
             Net_BroadcastGameFlags(1, 8);
         }
@@ -1027,13 +1027,13 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
         goto	default_window_proc;
 
     case 0x211:
-        ((struct Game *)(g_game))->Game_SetFlags(2);
+        ((struct Game *)(g_game))->SetFlags(2);
         Display_EnterGdi();
         imp_DrawMenuBar(frame->hwnd);
         return 0;
 
     case 0x212:
-        ((struct Game *)(g_game))->Game_ClearFlags(2);
+        ((struct Game *)(g_game))->ClearFlags(2);
         ((struct CMainFrame *)(g_mainFrame))->Display_LeaveGdi();
         return 0;
 
@@ -1111,7 +1111,7 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
         if (((struct NetConnection *)(g_netConnection))->Net_FindArmyByPlayerId((int32_t)word_param) == 0xffffffffU) {
             return 1;
         }
-        if (((struct Game *)(g_game))->Game_GetState() == 3) {
+        if (((struct Game *)(g_game))->GetState() == 3) {
             uint32_t player_slot;
             player_slot = Net_LookupRemotePlayerSlot(word_param);
             uint32_t slot_removed;
@@ -1135,7 +1135,7 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
             }
             return 1;
         }
-        if (((struct Game *)(g_game))->Game_GetSubstate() == 1) {
+        if (((struct Game *)(g_game))->GetSubstate() == 1) {
             int32_t event_id;
             if (((struct NetConnection *)(g_netConnection))->Net_FindArmyByPlayerId((int32_t)word_param) == 0) {
                 event_id = (int32_t)((struct ObjUntyped *)((void *)g_greenNotPlayingEvent))->Event_RegisterControlName();
@@ -1163,7 +1163,7 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
             }
         }
         if (((struct NetConnection *)(g_netConnection))->Net_DisconnectPlayer((int32_t)word_param) != 0 &&
-            ((struct Game *)(g_game))->Game_GetSubstate() == 2 &&
+            ((struct Game *)(g_game))->GetSubstate() == 2 &&
             g_netConnection->is_host != 0) {
             Net_StartPlayWhenReady();
         }
@@ -1176,11 +1176,11 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
         if (g_eventHostState == 1) {
             g_eventHostState = 2;
         }
-        if (((struct Game *)(g_game))->Game_GetState() == 3) {
+        if (((struct Game *)(g_game))->GetState() == 3) {
             ((struct ObjUntyped *)(5))->Screen_ChangeState();
         }
         g_game->expected_rule_checksum = g_game->rule_checksum;
-        if (((struct Game *)(g_game))->Game_GetSubstate() == 1) {
+        if (((struct Game *)(g_game))->GetSubstate() == 1) {
             int32_t event_id;
             if (((struct ObjUntyped *)(0))->Net_GetArmySlotStatus() == 0) {
                 event_id = (int32_t)((struct ObjUntyped *)((void *)g_greenNotPlayingEvent))->Event_RegisterControlName();
@@ -1207,7 +1207,7 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
                 }
             }
         }
-        if (((struct Game *)(g_game))->Game_GetSubstate() == 2) {
+        if (((struct Game *)(g_game))->GetSubstate() == 2) {
             Net_StartPlayWhenReady();
         }
         return 1;
@@ -1223,8 +1223,8 @@ uint32_t CMainFrame::CMainFrame_DispatchWindowMessage(uint32_t message, uint32_t
 dispatch_state_handler: {
         struct StateHandlerEntry {
             uint32_t (*handler)(void);
-            uint32_t field_0x004;
-            uint32_t (*field_0x008)(void);
+            uint32_t unused_004;
+            uint32_t (*unused_008)(void);
         };
         const struct StateHandlerEntry *state_handlers = (const struct StateHandlerEntry *)g_stateHandlers;
         Surface_ClearPrimary();
@@ -1261,7 +1261,7 @@ uint32_t AM_STDCALL Display_RestoreLostSurfaces(uint32_t refresh_lobby)
     g_game->restore_on_activate = 0;
     g_viewportRedrawState = 1;
     g_surfaceRestorePending = 0;
-    if (refresh_lobby != 0 && ((struct Game *)(g_game))->Game_GetState() == 3) {
+    if (refresh_lobby != 0 && ((struct Game *)(g_game))->GetState() == 3) {
         if (g_game->network_role == 1)
             ((struct ObjUntyped *)(5))->Screen_ChangeState();
         if (g_game->network_role == 2)
@@ -1301,12 +1301,12 @@ uint32_t ObjUntyped::CMainFrame_OnClose(void)
     uint32_t frame_address = (uint32_t)this;
     uint32_t frame = frame_address;
     Audio_MuteActiveCategories();
-    ((struct Game *)(g_game))->Game_SetState(6);
+    ((struct Game *)(g_game))->SetState(GAME_EXIT_PLAY_STATE);
     ((struct ObjUntyped *)(-1))->Screen_ChangeState();
     Net_ShutdownSession();
     Campaign_FreeRecords();
     if (*(int *)g_displayModeAddress != 0) {
-        ((struct Game *)(g_game))->Game_Nop_423f20();
+        ((struct Game *)(g_game))->Nop1();
         ((struct CMainFrame *)(frame))->Display_ReleaseSurfaces();
         *(int *)g_displayModeAddress = 0;
         ((struct CMainFrame *)(frame))->Display_Init();
@@ -1323,17 +1323,17 @@ uint32_t Game_ToggleFixedTimestep(void)
 }
 
 /* 0x409440 */
-uint32_t AM_STDCALL CMainFrame_UpdateFixedTimestepCheck(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_UpdateFixedTimestepCheck(void *cmdui)
 {
     struct Fn409440Vtable {
         void *slot_0;
-        AM_THISCALL uint32_t (*slot_1)(void *, int32_t);
+        uint32_t (*slot_1)(void *, int32_t);
     } *vtable;
     int32_t value;
 
     value = (int32_t)(int8_t)g_fixedTimestep;
-    vtable = *(struct Fn409440Vtable **)arg_1;
-    return (((struct ObjUntyped *)(arg_1))->*am_pmf_at((const void *)(vtable->slot_1), (uint32_t (ObjUntyped::**)(int32_t))0))(value);
+    vtable = *(struct Fn409440Vtable **)cmdui;
+    return (((struct ObjUntyped *)(cmdui))->*am_pmf_at((const void *)(vtable->slot_1), (uint32_t (ObjUntyped::**)(int32_t))0))(value);
 }
 
 /* 0x409460 */
@@ -1344,9 +1344,9 @@ uint32_t Display_ToggleKeepWindowed(void)
 }
 
 /* 0x409470 */
-uint32_t AM_STDCALL CMainFrame_UpdateKeepWindowedCheck(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_UpdateKeepWindowedCheck(void *cmdui)
 {
-    struct CCmdUI * ui = (struct CCmdUI *)arg_1;
+    struct CCmdUI * ui = (struct CCmdUI *)cmdui;
     (((struct CCmdUI *)(ui))->*(ui->vtbl->SetCheck))((int32_t)g_keepWindowed);
     return 0;
 }
@@ -1355,13 +1355,13 @@ uint32_t AM_STDCALL CMainFrame_UpdateKeepWindowedCheck(void *arg_1)
 uint32_t Map_SelectDebugModeOne(void)
 {
 
-    return ((struct ObjUntyped *)(1))->Set_g_60c2e0_Clear_g_60c2e4_ThenForward_Map60c2e4_SetIfBuffersAllocated_WithEcx0_42b8f0();
+    return ((struct ObjUntyped *)(1))->Map_SetDebugModeAndEnableCellSearch();
 }
 
 /* 0x4094a0 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateUntrafficable(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateUntrafficable(void *cmdui)
 {
-    struct CCmdUI *ui = (struct CCmdUI *)(arg_1);
+    struct CCmdUI *ui = (struct CCmdUI *)(cmdui);
     (ui->*ui->vtbl->Enable)(1);
     return 0;
 }
@@ -1378,9 +1378,9 @@ void CMainFrame::Game_PreparePlay(void)
     g_playSetupFlag = 1;
     if (g_game->network_role == 0 && Mission_IsFirstEntry() == 0 && g_game->mission_selected == 0) {
         ((struct ObjUntyped *)((uint32_t)g_objectArchiveDirectory))->Palette_LoadFinal();
-        ((struct Game *)(g_game))->Game_SetState(5);
+        ((struct Game *)(g_game))->SetState(GAME_PLAY_STATE);
     } else {
-        ((struct Game *)(g_game))->Game_SetState(4);
+        ((struct Game *)(g_game))->SetState(GAME_INIT_PLAY_STATE);
     }
 }
 
@@ -1418,18 +1418,18 @@ int32_t Dialog_RunLobbySetupLoop(void)
 uint32_t ObjUntyped::Dialog_DestroyLobbySetup(void)
 {
     void * dialog = (void *)this;
-    return ((struct ObjUntyped *)(dialog))->fn_48cf14();
+    return ((struct ObjUntyped *)(dialog))->lib_CDialog_Destruct();
 }
 
 /* 0x4095d0 */
 int32_t ObjUntyped::Dialog_RunConnectionLoop(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unused_ecx = (uint32_t)this;
     struct Dialog129 dlg;
     int32_t modal_result;
     int32_t dialog_done = 0;
 
-    (void)arg_1;
+    (void)unused_ecx;
     ConnectionDlg_Create(&dlg);
     ((struct ObjUntyped *)(0))->Cursor_SetSoftwareMode();
     ((struct ObjUntyped *)(1))->Cursor_SetSystemVisibility();

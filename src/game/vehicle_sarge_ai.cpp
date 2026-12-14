@@ -11,13 +11,13 @@
 #include "globals_auto.h"
 
 /* 0x42ff50 */
-uint32_t AM_STDCALL Map_ApproximatePointDistance(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Map_ApproximatePointDistance(uint32_t first_packed_point, uint32_t second_packed_point)
 {
 
-    int16_t high_1 = (int16_t)(arg_1 >> 16);
-    int16_t low_1 = (int16_t)arg_1;
-    int16_t high_2 = (int16_t)(arg_2 >> 16);
-    int16_t low_2 = (int16_t)arg_2;
+    int16_t high_1 = (int16_t)(first_packed_point >> 16);
+    int16_t low_1 = (int16_t)first_packed_point;
+    int16_t high_2 = (int16_t)(second_packed_point >> 16);
+    int16_t low_2 = (int16_t)second_packed_point;
     int32_t coord_1;
     int32_t coord_2;
 
@@ -33,10 +33,10 @@ uint32_t AM_STDCALL Map_ApproximatePointDistance(uint32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x42ffa0 */
-uint32_t AM_STDCALL Point_SnapToCellCenter(uint32_t arg_1)
+uint32_t AM_STDCALL Point_SnapToCellCenter(uint32_t packed_point)
 {
-    uint16_t low = (uint16_t)((arg_1 & 0xfff0u) + 8u);
-    uint16_t high = (uint16_t)(((arg_1 >> 16) & 0xfff0u) + 8u);
+    uint16_t low = (uint16_t)((packed_point & 0xfff0u) + 8u);
+    uint16_t high = (uint16_t)(((packed_point >> 16) & 0xfff0u) + 8u);
     return ((uint32_t)high << 16) | (uint32_t)low;
 }
 
@@ -53,8 +53,8 @@ uint32_t ObjUntyped::Grid_GetCellCenter(void)
 /* 0x430010 */
 uint32_t ObjUntyped::Map_GetCellWithDirectionFlag(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t esi = arg_1;
+    uint32_t cell = (uint32_t)this;
+    uint32_t esi = cell;
     uint32_t eax = ((struct ObjUntyped *)(esi))->Map_IsCellBlocked();
     if (eax != 0) {
         return 0;
@@ -85,7 +85,7 @@ uint32_t ObjUntyped::Vehicle_AllocateRouter(void)
 
     uint32_t esi_val = this_u32[0];
 
-    uint32_t ecx = (esi_val >> 16) & 0x3f;
+    uint32_t ecx = (esi_val >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK;
     ecx--;
     if (ecx == 2) {
         ecx = 0x400;
@@ -102,12 +102,12 @@ uint32_t ObjUntyped::Vehicle_AllocateRouter(void)
 }
 
 /* 0x4300c0 */
-uint32_t Vehicle::Vehicle_UpdateAI(void)
+uint32_t Vehicle::UpdateAI(void)
 {
     struct Vehicle * self = this;
 
     if (g_cheatParalysis != 0) {
-        uint32_t type_minus_one = ((self->object_id >> 0x1a) & 7U) - 1U;
+        uint32_t type_minus_one = ((self->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1U;
         if (type_minus_one != 0)
             return type_minus_one;
     }
@@ -125,7 +125,7 @@ uint32_t Vehicle::Vehicle_UpdateAI(void)
         }
     }
 
-    ((struct Vehicle *)(self))->Vehicle_AimAtTarget();
+    ((struct Vehicle *)(self))->AimAtTarget();
     return ((struct ObjUntyped *)((int32_t)(intptr_t)self))->Vehicle_FollowPath();
 }
 
@@ -135,12 +135,12 @@ uint32_t Vehicle::Vehicle_UpdateAI(void)
 /* 0x430140 */
 uint32_t ObjUntyped::Vehicle_FollowPath(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Vehicle *self = (struct Vehicle *)arg_1;
+    int32_t vehicle = (int32_t)this;
+    struct Vehicle *self = (struct Vehicle *)vehicle;
     struct VehiclePathState *router = self->router;
     uint32_t pos = self->packed_point;
-    int32_t health = (int32_t)((struct ObjUntyped *)(arg_1))->Vehicle_GetRequestedSpeed();
-    int32_t maxhp = (int32_t)((struct Vehicle *)(self))->Vehicle_GetForwardSpeedLimit();
+    int32_t health = (int32_t)((struct ObjUntyped *)(vehicle))->Vehicle_GetRequestedSpeed();
+    int32_t maxhp = (int32_t)((struct Vehicle *)(self))->GetForwardSpeedLimit();
     int32_t manual = (int8_t)(uint8_t)router->base.arrived;
     uint32_t orig_target = 0, target, ret;
     struct ObjectHeader *obj = NULL;
@@ -152,15 +152,15 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
 
     if (self->retry_deadline != 0 && self->retry_deadline < g_game->last_tick_ms) {
         self->retry_deadline = 0;
-        return ((struct Vehicle *)(self))->Vehicle_DispatchPendingEvent();
+        return ((struct Vehicle *)(self))->DispatchPendingEvent();
     }
     orig_target = self->target_position;
     target = orig_target;
-    if (((struct ObjUntyped *)(arg_1))->Vehicle_IsTargetInRange() != 0) {
-        obj = (struct ObjectHeader *)((struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(arg_1))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull())->owner;
+    if (((struct ObjUntyped *)(vehicle))->Vehicle_IsTargetInRange() != 0) {
+        obj = (struct ObjectHeader *)((struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(vehicle))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull())->owner;
         if (self->aim_mode_with_target == 3) {
             target = Point_SnapToCellCenter(obj->position);
-            if ((((int32_t)obj->field_0x000 >> 22) & 0xf) - 1 == 2) {
+            if (OBJID_TYPE((int32_t)obj->object_id) - 1 == OBJ_TYPE_VEHICLE - 1) {
                 int16_t p1[2];
                 uint32_t p2;
                 p2 = (uint32_t)((struct ObjectHeader *)(obj))->Object_GetSpriteCenter();
@@ -185,7 +185,7 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
         return 0;
     }
 
-    if (obj != NULL && (((int32_t)obj->field_0x000 >> 22) & 0xf) - 1 == 2) {
+    if (obj != NULL && OBJID_TYPE((int32_t)obj->object_id) - 1 == OBJ_TYPE_VEHICLE - 1) {
         if ((int32_t)Map_ApproximateCellDistance(obj->cell_index, self->cell_index) < 8 && moved == 0) {
             if (self->collision_mode != 0 && health != 0) {
                 return Forward_Forward_Obj_UpdateSpeedWordB8ByMode_WithEdx0x51(self);
@@ -211,7 +211,7 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
         }
     }
 
-    steer = ((struct Vehicle *)(self))->Vehicle_ClearRegisteredFootprint();
+    steer = ((struct Vehicle *)(self))->ClearRegisteredFootprint();
     path = PathFollower_SetTargetAndGetWaypoint((struct PathFollower *)router, router->base.flags, target, pos, (uint32_t)(int32_t)self->direction);
     Vehicle_RegisterFootprint(self, steer);
     if (Math_ApproximatePointDistance(&target, &pos) < 0x30) {
@@ -227,11 +227,11 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
         }
         if (router->base.route_failed == -1) {
             if (router->base.waypoint_x == 0) {
-                return ((struct ObjUntyped *)(arg_1))->Vehicle_SelectSlowdownMode();
+                return ((struct ObjUntyped *)(vehicle))->Vehicle_SelectSlowdownMode();
             }
             router->base.route_failed = 0;
         }
-        flags = ((struct Vehicle *)(arg_1))->Vehicle_GetSteeringFlags(router->base.current_waypoint);
+        flags = ((struct Vehicle *)(vehicle))->GetSteeringFlags(router->base.current_waypoint);
         dist = (int32_t)Map_ApproximatePointDistance(pos, router->base.target_point);
         Map_ApproximatePointDistance(pos, router->base.current_waypoint);
         if (Point_AreEqual(router->last_waypoint, router->base.current_waypoint) == 0) {
@@ -244,17 +244,17 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
             return router->movement_flags;
         }
         if (router->stalled_ticks > 2 || router->recovery_state != 0) {
-            ret = ((struct Vehicle *)(self))->Vehicle_RecoverFromStall();
+            ret = ((struct Vehicle *)(self))->RecoverFromStall();
             if (ret != 0) {
                 return ret;
             }
         }
         moved = 0;
         if (flags & 2) {
-            Vehicle_ForwardAngleAdjustment(arg_1, (flags & 0x400) ? 6 : 2);
+            Vehicle_ForwardAngleAdjustment(vehicle, (flags & 0x400) ? 6 : 2);
             moved = 1;
         } else if (flags & 1) {
-            Vehicle_ForwardAngleAdjustment(arg_1, (flags & 0x400) ? 5 : 1);
+            Vehicle_ForwardAngleAdjustment(vehicle, (flags & 0x400) ? 5 : 1);
             moved = 1;
         }
         if (dist > 0 && health < 25) {
@@ -266,15 +266,15 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
         }
         if (router->movement_flags & 8) {
             if (self->health_threshold_mode == 0 && health > maxhp / 2 + 20) {
-                return ((struct ObjUntyped *)(arg_1))->Vehicle_SelectSlowdownMode();
+                return ((struct ObjUntyped *)(vehicle))->Vehicle_SelectSlowdownMode();
             }
             if (moved == 0 || health <= 0) {
                 if (self->health_threshold_mode == 0) {
                     if (health < maxhp / 2 - 10) {
-                        return Obj_Call427f60WithCode3_4306c0(self);
+                        return Vehicle_ForwardSpeedModeStop(self);
                     }
                 } else if (self->health_threshold_mode == 1 && health < maxhp) {
-                    return Obj_Call427f60WithCode3_4306c0(self);
+                    return Vehicle_ForwardSpeedModeStop(self);
                 }
             }
             if (self->health_threshold_mode != 0) {
@@ -283,7 +283,7 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
             return (uint32_t)(maxhp / 2 + (moved != 0 && health > 0 ? 20 : -10));
         }
         if (dist < 4 && health > 70) {
-            return ((struct ObjUntyped *)(arg_1))->Vehicle_SelectSlowdownMode();
+            return ((struct ObjUntyped *)(vehicle))->Vehicle_SelectSlowdownMode();
         }
         if (self->health_threshold_mode != 0) {
             return self->health_threshold_mode;
@@ -291,7 +291,7 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
         if (health <= maxhp / 2 + 20) {
             return (uint32_t)(maxhp / 2 + 20);
         }
-        return ((struct ObjUntyped *)(arg_1))->Vehicle_SelectSlowdownMode();
+        return ((struct ObjUntyped *)(vehicle))->Vehicle_SelectSlowdownMode();
     }
 
     if (health != 0) {
@@ -302,7 +302,7 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
     }
     if (manual == 0) {
         if ((uint8_t)router->base.arrived != 0) {
-            return ((struct Vehicle *)(self))->Vehicle_DispatchPendingEvent();
+            return ((struct Vehicle *)(self))->DispatchPendingEvent();
         }
         if (self->retry_deadline == 0) {
             self->retry_deadline = g_game->last_tick_ms + 0xbb8;
@@ -320,7 +320,7 @@ uint32_t AM_FASTCALL Forward_Forward_Obj_UpdateSpeedWordB8ByMode_WithEdx0x51(voi
 }
 
 /* 0x4306c0 */
-uint32_t AM_FASTCALL Obj_Call427f60WithCode3_4306c0(void *self)
+uint32_t AM_FASTCALL Vehicle_ForwardSpeedModeStop(void *self)
 {
 
     return Vehicle_ForwardSpeedMode((struct Vehicle *)((uint32_t)(uintptr_t)self), 0x3);
@@ -329,8 +329,8 @@ uint32_t AM_FASTCALL Obj_Call427f60WithCode3_4306c0(void *self)
 /* 0x4306d0 */
 uint32_t ObjUntyped::Vehicle_SelectSlowdownMode(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Vehicle *obj = (struct Vehicle *)arg_1;
+    int32_t vehicle = (int32_t)this;
+    struct Vehicle *obj = (struct Vehicle *)vehicle;
     uint32_t mode;
 
     if ((int32_t)obj->requested_speed <= obj->deceleration_divisor) {
@@ -339,15 +339,15 @@ uint32_t ObjUntyped::Vehicle_SelectSlowdownMode(void)
         mode = 0x51;
     }
 
-    return Vehicle_ForwardSpeedMode((struct Vehicle *)((uint32_t)arg_1), mode);
+    return Vehicle_ForwardSpeedMode((struct Vehicle *)((uint32_t)vehicle), mode);
 }
 
 /* 0x430700 */
 uint32_t ObjUntyped::Vehicle_IsTargetInRange(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Vehicle *self = (struct Vehicle *)arg_1;
-    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(arg_1))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
+    int32_t receiver = (int32_t)this;
+    struct Vehicle *self = (struct Vehicle *)receiver;
+    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(receiver))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
     struct ObjectHeader *target = NULL;
 
     if (node != NULL)
@@ -366,7 +366,7 @@ uint32_t ObjUntyped::Vehicle_IsTargetInRange(void)
 }
 
 /* 0x430780 */
-uint32_t Vehicle::Vehicle_RecoverFromStall(void)
+uint32_t Vehicle::RecoverFromStall(void)
 {
     struct Vehicle * self = this;
     struct VehiclePathState *router;
@@ -431,10 +431,10 @@ uint32_t Vehicle::Vehicle_RecoverFromStall(void)
 }
 
 /* 0x4308c0 */
-uint32_t AM_FASTCALL Vehicle_FindRetreatPoint(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL Vehicle_FindRetreatPoint(int32_t vehicle, int32_t threat_object)
 {
-    struct Vehicle *self = (struct Vehicle *)arg_1;
-    struct ObjectHeader *obj = (struct ObjectHeader *)arg_2;
+    struct Vehicle *self = (struct Vehicle *)vehicle;
+    struct ObjectHeader *obj = (struct ObjectHeader *)threat_object;
     uint32_t cell = self->cell_index;
     uint32_t other_cell;
     int32_t r42b910;
@@ -458,17 +458,17 @@ uint32_t AM_FASTCALL Vehicle_FindRetreatPoint(int32_t arg_1, int32_t arg_2)
 /* 0x430910 */
 uint32_t ObjUntyped::Map_ScoreRetreatCell(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t v1 = ((struct ObjUntyped *)(arg_1))->Map_GetCellWithDirectionFlag();
+    uint32_t cell = (uint32_t)this;
+    uint32_t v1 = ((struct ObjUntyped *)(cell))->Map_GetCellWithDirectionFlag();
     if (v1 != 0) {
-        int32_t v2 = Map_ApproximateCellDistance(arg_1, g_retreatThreatCell);
+        int32_t v2 = Map_ApproximateCellDistance(cell, g_retreatThreatCell);
         if (v2 > (int32_t)g_retreatStartDistance) {
-            int32_t v3 = Map_ApproximateCellDistance(arg_1, g_retreatStartCell);
+            int32_t v3 = Map_ApproximateCellDistance(cell, g_retreatStartCell);
             int32_t v4 = (int32_t)((uint32_t)(v2 + 1) * 100u - (uint32_t)v3);
             if (v4 > (int32_t)g_bestRetreatScore) {
                 g_bestRetreatScore = (uint32_t)v4;
                 g_retreatStartDistance = (uint32_t)v2;
-                g_bestRetreatCell = arg_1;
+                g_bestRetreatCell = cell;
             }
         }
     }
@@ -476,7 +476,7 @@ uint32_t ObjUntyped::Map_ScoreRetreatCell(void)
 }
 
 /* 0x430970 */
-uint32_t Vehicle::Vehicle_DispatchPendingEvent(void)
+uint32_t Vehicle::DispatchPendingEvent(void)
 {
     struct Vehicle * self = this;
     int32_t state = self->pending_event_id;
@@ -495,7 +495,7 @@ uint32_t Vehicle::Vehicle_DispatchPendingEvent(void)
 }
 
 /* 0x4309c0 */
-uint32_t Vehicle::Vehicle_AimAtTarget(void)
+uint32_t Vehicle::AimAtTarget(void)
 {
     struct Vehicle * self = this;
     if ((self->order_target != 0 ? self->aim_mode_with_target : self->aim_mode_without_target) == 0)
@@ -507,7 +507,7 @@ uint32_t Vehicle::Vehicle_AimAtTarget(void)
         return 0;
 
     struct ObjectHeader *target = (struct ObjectHeader *)node->owner;
-    if (OBJID_KIND(target->field_0x000) == 2) {
+    if (OBJID_TYPE(target->object_id) == OBJ_TYPE_UNIT) {
         target = (struct ObjectHeader *)ArmyItem_FindNearestLivingTrooper((struct ArmyItem *)target, self->position);
         if (target == NULL)
             return 0;
@@ -526,8 +526,8 @@ uint32_t Vehicle::Vehicle_AimAtTarget(void)
     int32_t weapon_distance = Math_ApproximatePointDistance(weapon_pos, self->position);
 
     if (target_distance < weapon_distance) {
-        uint32_t kind = OBJID_KIND(target->field_0x000);
-        if ((kind == 5 || kind == 6) && OBJID_KIND(self->object_id) == 3) {
+        uint32_t type = OBJID_TYPE(target->object_id);
+        if ((type == OBJ_TYPE_TROOPER || type == OBJ_TYPE_SARGE) && OBJID_TYPE(self->object_id) == OBJ_TYPE_VEHICLE) {
             weapon_distance = (int32_t)((uint32_t)weapon_distance - 5);
             if (target_distance < weapon_distance)
                 return Vehicle_ForwardAngleAdjustment(vehicle, 2);
@@ -535,8 +535,8 @@ uint32_t Vehicle::Vehicle_AimAtTarget(void)
         return (uint32_t)weapon_distance;
     }
 
-    AM_THISCALL uint32_t (*aim_action)(int32_t, uint32_t) =
-        (AM_THISCALL uint32_t (*)(int32_t, uint32_t))(uintptr_t)am_fnaddr_of(&Vehicle::Vehicle_GetTurretTurnCommand);
+    uint32_t (*aim_action)(int32_t, uint32_t) =
+        (uint32_t (*)(int32_t, uint32_t))(uintptr_t)am_fnaddr_of(&Vehicle::GetTurretTurnCommand);
     uint32_t action = (((struct ObjUntyped *)(vehicle))->*am_pmf_at((const void *)(aim_action), (uint32_t (ObjUntyped::**)(uint32_t))0))(target_pos.packed);
     if ((action == 7 && self->action == 8) ||
         (action == 8 && self->action == 7))
@@ -548,7 +548,7 @@ uint32_t Vehicle::Vehicle_AimAtTarget(void)
         return Vehicle_TurnTurretRelativeToBody((struct Vehicle *)(vehicle), action);
 
     struct Weapon *weapon = self->weapon;
-    if (weapon->use_count == 0 || ((struct Weapon *)((int32_t)(intptr_t)weapon))->Weapon_IsReloaded() == 0)
+    if (weapon->use_count == 0 || ((struct Weapon *)((int32_t)(intptr_t)weapon))->IsReloaded() == 0)
         return 0;
 
     self->action = 0;
@@ -562,16 +562,16 @@ uint32_t Vehicle::Vehicle_AimAtTarget(void)
         const char *name = (const char *)(uintptr_t)((struct ArmyItem *)(self))->Object_FormatDescription();
         lib_sprintf(buffer, g_stringFormat, name);
     }
-    return ((struct Vehicle *)(self))->Vehicle_FireWeapon();
+    return ((struct Vehicle *)(self))->FireWeapon();
 }
 
 /* 0x430b80 */
-uint32_t Sarge::Sarge_UpdateAI(void)
+uint32_t Sarge::UpdateAI(void)
 {
     struct Sarge * self = this;
-    if (g_cheatParalysis == 0 || (((int32_t)self->field_0x000 >> 0x1a) & 7) == 1) {
-        ((struct Sarge *)(self))->Sarge_ChooseMoveAction();
-        ((struct Sarge *)(self))->Sarge_AimWeapon();
+    if (g_cheatParalysis == 0 || OBJID_ARMY_PLUS1((int32_t)self->object_id) == 1) {
+        ((struct Sarge *)(self))->ChooseMoveAction();
+        ((struct Sarge *)(self))->AimWeapon();
         return ((struct Sarge *)(self))->Unit_CheckActionAndAvoidVehicles();
     }
     return 0;
@@ -587,7 +587,7 @@ union PackedXY430bb0 {
 };
 
 /* 0x430bb0 */
-void Sarge::Sarge_ChooseMoveAction(void)
+void Sarge::ChooseMoveAction(void)
 {
     struct Sarge * self = this;
 
@@ -596,7 +596,7 @@ void Sarge::Sarge_ChooseMoveAction(void)
     TargetNode_UpdateFlags((struct TargetNode *)(uintptr_t)(int32_t)node, 0x8000000U, 0);
     }
 
-    int32_t saved_a0 = (int32_t)self->field_0x0a0_b0;
+    int32_t saved_a0 = (int32_t)self->unknown_0x0a0;
     union PackedXY430bb0 target_pos;
     target_pos.packed = (uint32_t)self->target_position;
     int32_t using_rec = 0;
@@ -663,9 +663,9 @@ void Sarge::Sarge_ChooseMoveAction(void)
     union PackedXY430bb0 waypoint;
     waypoint.packed = PathFollower_SetTargetAndGetWaypoint(&self->path, 0x40U, target_pos.packed,
         self->position, (uint32_t)(int32_t)self->direction);
-    int32_t action = (int32_t)((struct Sarge *)((int32_t)(uintptr_t)self))->Sarge_ChooseActionForPoint(waypoint.packed);
+    int32_t action = (int32_t)((struct Sarge *)((int32_t)(uintptr_t)self))->ChooseActionForPoint(waypoint.packed);
 
-    if (self->field_0x0a0_b0 != 0 || waypoint.x == 0) {
+    if (self->unknown_0x0a0 != 0 || waypoint.x == 0) {
         int32_t prev_2d4 = self->pending_event_argument;
         self->action = 12;
         if (using_rec != 0) {
@@ -682,7 +682,7 @@ void Sarge::Sarge_ChooseMoveAction(void)
                 self->pending_event_argument = -2;
                 if (prev_2d4 != -2) {
                     Event_Post(self->pending_event_id, (uint32_t)prev_2d4,
-                        self->field_0x000, 0, 0U);
+                        self->object_id, 0, 0U);
                 }
             }
         }
@@ -755,7 +755,7 @@ void Sarge::Sarge_ChooseMoveAction(void)
 /* 0x431030 */
 uint32_t ObjUntyped::Sarge_IsTargetInRange(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t sarge = (int32_t)this;
     uint32_t eax;
     uint32_t edi;
     uint32_t ebx;
@@ -763,7 +763,7 @@ uint32_t ObjUntyped::Sarge_IsTargetInRange(void)
     uint32_t edx;
     uint8_t cl;
 
-    ecx = arg_1;
+    ecx = sarge;
     eax = ((struct ObjUntyped *)(ecx))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
     edi = 0;
     if (eax == 0) {
@@ -773,7 +773,7 @@ uint32_t ObjUntyped::Sarge_IsTargetInRange(void)
     if (edi == 0) {
         goto	ret_zero;
     }
-    if (((struct Sarge *)ecx)->field_0x25c_low != 0) {
+    if (((struct Sarge *)ecx)->target_x_word != 0) {
         if (((struct Sarge *)ecx)->travel_target_mode == 0) {
             goto	ret_zero;
         }
@@ -788,7 +788,7 @@ uint32_t ObjUntyped::Sarge_IsTargetInRange(void)
     ecx = edi;
     ebx = eax;
     eax = ((struct ObjUntyped *)((void *)ecx))->Object_GetWeaponRange();
-    ecx = arg_1;
+    ecx = sarge;
     edi = eax;
     eax = ((struct ObjUntyped *)((void *)ecx))->Object_GetWeaponRange();
     if ((int32_t)ebx <= (int32_t)edi) {
@@ -818,8 +818,8 @@ ret_end:
 /* 0x4310b0 */
 uint32_t ObjUntyped::Sarge_FindNearbyMapObject(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Sarge *obj = (struct Sarge *)arg_1;
+    int32_t sarge = (int32_t)this;
+    struct Sarge *obj = (struct Sarge *)sarge;
     int32_t count = g_mapObjectCountRaw;
     if (count <= 0) {
         return 0;
@@ -834,7 +834,7 @@ uint32_t ObjUntyped::Sarge_FindNearbyMapObject(void)
             Map_ApproximateCellDistance((uint32_t)obj->cell, rec->cell_index) <= 0x1e) {
             struct PathFollower path;
             path.target_point = (int32_t)g_emptyPosition;
-            path.unit_id = (int32_t)obj->field_0x000;
+            path.unit_id = (int32_t)obj->object_id;
             uint32_t rec_target = (uint32_t)((struct ObjectHeader *)((struct ObjectHeader *)rec))->Object_GetSpriteCenter();
             if ((uint16_t)PathFollower_SetTargetAndGetWaypoint(&path, (uint32_t)obj->retry_position, rec_target,
                                                               (uint32_t)obj->position,
@@ -848,7 +848,7 @@ uint32_t ObjUntyped::Sarge_FindNearbyMapObject(void)
 }
 
 /* 0x431170 */
-uint32_t Sarge::Sarge_ChooseActionForPoint(uint32_t target_xy)
+uint32_t Sarge::ChooseActionForPoint(uint32_t target_xy)
 {
     struct Sarge * self = this;
 
@@ -890,7 +890,7 @@ uint32_t Sarge::Sarge_ChooseActionForPoint(uint32_t target_xy)
 }
 
 /* 0x431220 */
-void Sarge::Sarge_AimWeapon(void)
+void Sarge::AimWeapon(void)
 {
     struct Sarge * self = this;
     struct TargetNode *node;
@@ -898,7 +898,7 @@ void Sarge::Sarge_AimWeapon(void)
     struct Weapon *weapon;
     int32_t dir;
 
-    if (self->field_0x25c_low != 0U) {
+    if (self->target_x_word != 0U) {
         if (self->travel_target_mode == 0) {
             return;
         }
@@ -912,7 +912,7 @@ void Sarge::Sarge_AimWeapon(void)
     }
 
     target = (struct ObjectHeader *)node->owner;
-    if (OBJID_KIND(target->field_0x000) == 2U) {
+    if (OBJID_TYPE(target->object_id) == 2U) {
         target = (struct ObjectHeader *)ArmyItem_FindNearestLivingTrooper((struct ArmyItem *)target, self->xy);
     }
     if (target == NULL) {
@@ -928,7 +928,7 @@ void Sarge::Sarge_AimWeapon(void)
     if (weapon->use_count == 0) {
         return;
     }
-    if (((struct Weapon *)((int32_t)(uintptr_t)weapon))->Weapon_IsReloaded() == 0U) {
+    if (((struct Weapon *)((int32_t)(uintptr_t)weapon))->IsReloaded() == 0U) {
         return;
     }
     if (Weapon_CheckRangeAndLine(self->current_weapon, (struct ObjectHeader *)self, (uint32_t)target->cell_index) <= 0) {

@@ -68,8 +68,8 @@ uint32_t ObjUntyped::MaskedObjects_AppendFromVehicle(void)
     uint32_t object_index;
 
     rec->type = 100;
-    rec->subtype = (int16_t)((((int32_t)obj->object_id >> 16) & 0x3f) - 1);
-    army = (int8_t)((((int32_t)obj->object_id >> 26) & 7) - 1);
+    rec->subtype = (int16_t)(OBJID_SUBTYPE((int32_t)obj->object_id) - 1);
+    army = (int8_t)(OBJID_ARMY_PLUS1((int32_t)obj->object_id) - 1);
     rec->army_list_class = 9;
     rec->army_index = (int8_t)army;
     rec->pickup_flags |= 2;
@@ -81,7 +81,7 @@ uint32_t ObjUntyped::MaskedObjects_AppendFromVehicle(void)
         rec->layer = 0;
         rec->sprite_word = value;
     }
-    rec->field_0x0b8 = 0xa28;
+    rec->record_key = 0xa28;
     {
         int16_t quarter_health = (int16_t)((int16_t)obj->max_hit_points >> 2);
         rec->relative_height = 4;
@@ -158,7 +158,7 @@ uint32_t MaskedObjects_PruneUnmarked(void)
             record_index += 1U;
             tail_adjustment += 0x3fffffffU;
         } else {
-            ((struct Sprite *)(obj))->Sprite_FreeCellLinks();
+            ((struct Sprite *)(obj))->FreeCellLinks();
             lib_free(record);
             if ((int32_t)record_index < (int32_t)(record_count - 1U)) {
                 lib_memmove(&records[record_index], &records[record_index + 1U],
@@ -189,11 +189,11 @@ uint32_t MaskedObjects_FreeAll(void)
     lib_free((void *)(uintptr_t)g_maskedObjects);
     g_maskedObjectArmyCounts = 0;
     g_maskedObjectCount = 0;
-    g_unused_6a99cc = 0;
+    g_unknownMaskedObjectWord1 = 0;
     g_maskedObjectCapacity = 0;
-    g_unused_6a99d0 = 0;
+    g_unknownMaskedObjectWord2 = 0;
     g_maskedObjects = 0;
-    g_unused_6a99d4 = 0;
+    g_unknownMaskedObjectWord3 = 0;
     return 0;
 }
 
@@ -219,28 +219,28 @@ uint32_t ObjectMessage::Net_ApplyDamageMessage(void)
 
 struct MessageType6 {
     struct Message425330 hdr;
-    uint32_t field_0x008;
-    uint16_t field_0x00c;
-    uint8_t field_0x00e;
+    uint32_t packed_position;
+    uint16_t damage;
+    uint8_t damage_type;
     uint8_t unknown_0x00f[5];
 };
-AM_FIELD_AT(struct MessageType6, field_0x008, 0x8);
-AM_FIELD_AT(struct MessageType6, field_0x00c, 0xc);
-AM_FIELD_AT(struct MessageType6, field_0x00e, 0xe);
+AM_FIELD_AT(struct MessageType6, packed_position, 0x8);
+AM_FIELD_AT(struct MessageType6, damage, 0xc);
+AM_FIELD_AT(struct MessageType6, damage_type, 0xe);
 AM_STATIC_ASSERT(sizeof(struct MessageType6) == 0x14, "type 6 message size");
 
 /* 0x46c690 */
-uint32_t AM_FASTCALL Net_QueueDamageMessage(void *damaged_object, uint32_t damage, uint32_t arg_3, void *position_ptr)
+uint32_t AM_FASTCALL Net_QueueDamageMessage(void *damaged_object, uint32_t damage, uint32_t damage_type, void *position_ptr)
 {
     const struct ThresholdObject *object_record = (const struct ThresholdObject *)(damaged_object);
     const uint32_t *packed_position = (const unsigned int *)(position_ptr);
     struct MessageType6 msg;
     msg.hdr.object_id = object_record->object_id;
-    msg.field_0x00c = (uint16_t)damage;
-    msg.field_0x00e = (uint8_t)arg_3;
+    msg.damage = (uint16_t)damage;
+    msg.damage_type = (uint8_t)damage_type;
     msg.hdr.length = sizeof(msg);
     msg.hdr.message_code = 6;
-    msg.field_0x008 = *packed_position;
+    msg.packed_position = *packed_position;
     ((struct Message425330 *)(&msg.hdr))->Net_AppendBatchMessage();
     return 0;
 }

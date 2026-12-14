@@ -14,9 +14,8 @@ typedef void (AM_FASTCALL *am_fn_ecx_edx)(intptr_t ecx, intptr_t edx);
 typedef void (ObjUntyped::*am_fn_this)(void);
 typedef void (ObjUntyped::*am_fn_this_arg)(intptr_t arg);
 
-#define CFileFind_Destruct   fn_46dd00
+#define CFileFind_Destruct   fn
 #define CPtrArray_Destruct   fn_48a0ad
-#define CDialog_OnCancel     fn_48d6d3_this
 #define CFrameWnd_Destruct   fn_498c2b
 
 struct DisplayMode;
@@ -27,28 +26,26 @@ struct DisplayMode;
 #define GameWnd_OnLButtonUp            CMainFrame_OnLButtonUp
 #define GameWnd_OnRButtonUp            CMainFrame_OnRButtonUp
 
-#define a_code_464280 ((void *)am_fn_0x464280)
-#define a_code_463aa0 ((void *)am_fn_0x463aa0)
-#define a_code_4634b0 ((void *)am_fn_0x4634b0)
+#define Screen_IgnoreControlAction_address ((void *)am_fn_0x464280)
+#define Player_CancelNameEntry_address ((void *)am_fn_0x463aa0)
+#define Screen_ReturnToSubstate_address ((void *)am_fn_0x4634b0)
 
 #include <commctrl.h>
 #define imp_ImageList_GetImageCount ((int (WINAPI *)(void *))ImageList_GetImageCount)
 #define imp_ImageList_Create ((void *(WINAPI *)(int, int, UINT, int, int))ImageList_Create)
 #define imp_ImageList_Add ((int (WINAPI *)(void *, HBITMAP, HBITMAP))ImageList_Add)
 
-#define fn_45a640 Script_ParsePadsAndEvents
-
 struct CArchive;
 #define fn_4941fd lib_CArchive_ReadCount
 
 #define fn_4941cf lib_CArchive_WriteCount
 
-#define a_46da50 ((const DIDATAFORMAT *)(&c_dfDIMouse))
-#define a_46d9c0 ((const DIDATAFORMAT *)(&c_dfDIKeyboard))
+#define g_mouseDataFormat ((const DIDATAFORMAT *)(&c_dfDIMouse))
+#define g_keyboardDataFormat ((const DIDATAFORMAT *)(&c_dfDIKeyboard))
 
-#define a_46c9a0 ((const DIDATAFORMAT *)(&c_dfDIJoystick))
+#define g_joystickDataFormat ((const DIDATAFORMAT *)(&c_dfDIJoystick))
 
-#define fn_423710_log ((void (*)(const char *fmt, ...))Nop_423710)
+#define Indicator_Nop_log ((void (*)(const char *fmt, ...))Indicator_Nop)
 
 #define Bitmap_EncodeRowRuns_Offsets16_original \
     ((uint32_t (AM_FASTCALL *)(const uint8_t *, struct ConvertedBitmap *, int32_t, int32_t, \

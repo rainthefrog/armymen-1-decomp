@@ -11,7 +11,7 @@
 #include "globals_auto.h"
 
 /* 0x45cfd0 */
-uint32_t Widget::Widget_GetBackgroundColorIndex(void)
+uint32_t Widget::GetBackgroundColorIndex(void)
 {
     struct Widget * widget = this;
     return widget->background_color_index;
@@ -25,7 +25,7 @@ uint32_t AM_FASTCALL Widget_SetTextColorIndex(struct Widget *widget, uint32_t va
 }
 
 /* 0x45cff0 */
-uint32_t Widget::Widget_GetTextColorIndex(void)
+uint32_t Widget::GetTextColorIndex(void)
 {
     struct Widget * widget = this;
     return widget->text_color_index;
@@ -83,7 +83,7 @@ uint32_t AM_FASTCALL Widget_CopyBoxRecord(struct Widget *widget, const struct Wi
 }
 
 /* 0x45d0a0 */
-struct Bounds * Widget::Widget_GetBox(void)
+struct Bounds * Widget::GetBox(void)
 {
     struct Widget * widget = this;
     uint32_t widget_flags;
@@ -96,10 +96,10 @@ struct Bounds * Widget::Widget_GetBox(void)
 }
 
 /* 0x45d0c0 */
-uint32_t AM_FASTCALL Widget_SetBoxPayload(int32_t widget, uint32_t arg_2)
+uint32_t AM_FASTCALL Widget_SetBoxPayload(int32_t widget, uint32_t payload)
 {
     struct Widget *obj = (struct Widget *)(uintptr_t)(uint32_t)widget;
-    obj->box_payload = arg_2;
+    obj->box_payload = payload;
     return 0;
 }
 
@@ -112,15 +112,15 @@ uint32_t ObjUntyped::Widget_GetBoxPayload(void)
 }
 
 /* 0x45d0e0 */
-uint32_t AM_FASTCALL Widget_SetExtraBoxPayload(int32_t widget, uint32_t arg_2)
+uint32_t AM_FASTCALL Widget_SetExtraBoxPayload(int32_t widget, uint32_t extra_payload)
 {
     struct Widget *obj = (struct Widget *)(intptr_t)widget;
-    obj->extra_box_payload = arg_2;
+    obj->extra_box_payload = extra_payload;
     return 0;
 }
 
 /* 0x45d0f0 */
-uint32_t Widget::Widget_GetExtraBoxPayload(void)
+uint32_t Widget::GetExtraBoxPayload(void)
 {
     struct Widget * widget = this;
     return widget->extra_box_payload;

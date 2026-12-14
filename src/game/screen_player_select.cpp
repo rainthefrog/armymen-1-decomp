@@ -14,7 +14,7 @@ uint32_t ObjUntyped::Screen_CreatePlayerSelect(void)
 
     ((struct ObjUntyped *)((int32_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
 
-    struct Screen *screen = Screen_Create((uint32_t)a_4d18dc, g_playerSelectDescriptor);
+    struct Screen *screen = Screen_Create((uint32_t)g_playerSelectPosition, g_playerSelectDescriptor);
     Screen_ApplyDescriptor(screen, (const struct ScreenDescriptor *)&g_playerSelectDescriptor);
 
     for (int32_t i = 0; i < 4; i++) {
@@ -35,7 +35,7 @@ uint32_t ObjUntyped::Screen_CreatePlayerSelect(void)
 }
 
 /* 0x463aa0 */
-uint32_t AM_FASTCALL Player_CancelNameEntry(int32_t control_address, uint32_t arg_2)
+uint32_t AM_FASTCALL Player_CancelNameEntry(int32_t control_address, uint32_t unused_edx)
 {
     struct Control *obj = (struct Control *)(uintptr_t)control_address;
     struct Control *entry = obj->linked_control;
@@ -45,11 +45,11 @@ uint32_t AM_FASTCALL Player_CancelNameEntry(int32_t control_address, uint32_t ar
             ((struct ObjUntyped *)((uint32_t)(uintptr_t)&entry->text))->Player_DeleteStatsFiles();
 
             uint32_t copy_size = 0;
-            while (s_4bd368[copy_size] != '\0')
+            while (g_defaultPlayerName[copy_size] != '\0')
                 copy_size++;
             copy_size++;
             for (uint32_t i = 0; i < copy_size; i++)
-                entry->text[i] = s_4bd368[i];
+                entry->text[i] = g_defaultPlayerName[i];
 
             copy_size = 0;
             while (entry->text[copy_size] != '\0')

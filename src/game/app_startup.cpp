@@ -53,7 +53,7 @@ uint32_t App::App_InitInstance(void)
     MEMORYSTATUS memory_status;
 
     lib_CWinApp_Enable3dControlsStatic();
-    g_appMutex = (uint32_t)(uintptr_t)imp_OpenMutexA(0x1f0001, FALSE, g_appMutexName);
+    g_appMutex = (uint32_t)(uintptr_t)imp_OpenMutexA(MUTEX_ALL_ACCESS, FALSE, g_appMutexName);
     if (g_appMutex != 0)
         return 0;
     if (((struct ObjUntyped *)((char *)g_cursorBitmapFilename))->File_Exists() == 0)
@@ -165,7 +165,7 @@ uint32_t Map_SelectFile(void)
     dlg.ofn.lStructSize = sizeof(dlg.ofn);
     dlg.ofn.hwndOwner = (HWND)((struct ObjUntyped *)((int32_t)(uintptr_t)g_mainFrame))->CMainFrame_GetWindowHandle();
     dlg.ofn.hInstance = NULL;
-    dlg.ofn.lpstrFilter = s_4ab1f4;
+    dlg.ofn.lpstrFilter = g_mapFileFilter;
     dlg.ofn.lpstrCustomFilter = NULL;
     dlg.ofn.nMaxCustFilter = 0;
     dlg.ofn.nFilterIndex = 0;
@@ -178,7 +178,7 @@ uint32_t Map_SelectFile(void)
     dlg.ofn.Flags = OFN_LONGNAMES;
     dlg.ofn.nFileOffset = 0;
     dlg.ofn.nFileExtension = 0;
-    dlg.ofn.lpstrDefExt = (LPCSTR)a_4ab1f0;
+    dlg.ofn.lpstrDefExt = (LPCSTR)g_mapFileDefaultExtension;
     dlg.ofn.lCustData = 0;
     dlg.ofn.lpfnHook = NULL;
     dlg.ofn.lpTemplateName = NULL;
@@ -205,7 +205,7 @@ uint32_t Cpu_DetectSpeed(void)
 
     cpu_export = imp_GetProcAddress(cpu_library, g_cpuSpeedExport);
     g_queryCpuSpeed = (uint32_t)(uintptr_t)cpu_export;
-    int32_t cpu_speed = ((AM_THISCALL int32_t (*)(void))(uintptr_t)g_queryCpuSpeed)();
+    int32_t cpu_speed = ((int32_t (*)(void))(uintptr_t)g_queryCpuSpeed)();
 
     if ((uint16_t)cpu_id < 5 || (cpu_speed < 0x82 && cpu_speed != 0))
         g_game->use_small_movie = 1;
@@ -217,7 +217,7 @@ uint32_t Cpu_DetectSpeed(void)
 uint32_t ObjUntyped::Dialog_DestroyBaseWindow(void)
 {
     void * dialog = (void *)this;
-    return ((struct ObjUntyped *)(dialog))->fn_48cf14();
+    return ((struct ObjUntyped *)(dialog))->lib_CDialog_Destruct();
 }
 
 /* Crash log helper (not part of the original): writes am_crash.txt next to the exe on an unhandled exception. */

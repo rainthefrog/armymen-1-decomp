@@ -15,7 +15,7 @@
 uint32_t ObjUntyped::Dialog_DestroyConnection(void)
 {
     void * dialog = (void *)this;
-    return ((struct ObjUntyped *)(dialog))->fn_48cf14();
+    return ((struct ObjUntyped *)(dialog))->lib_CDialog_Destruct();
 }
 
 /* 0x409670 */

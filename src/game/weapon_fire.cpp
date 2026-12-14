@@ -12,32 +12,32 @@
 #include "globals_auto.h"
 
 /* 0x445a50 */
-uint32_t AM_FASTCALL Audio_PlayImpactEffects(uint32_t ecx_arg, int32_t edx_arg, uint32_t kind, int16_t *pos, struct ImpactEffectSpec *rec, uint32_t arg4)
+uint32_t AM_FASTCALL Audio_PlayImpactEffects(uint32_t ecx_arg, int32_t edx_arg, uint32_t type, int16_t *pos, struct ImpactEffectSpec *rec, uint32_t arg4)
 {
     uint32_t result;
     uint32_t r;
     int32_t dx, dy, i;
 
-    switch (kind) {
+    switch (type) {
     case 3:
     case 4:
         if (rec == NULL)
-            rec = (struct ImpactEffectSpec *)a_4bd030;
+            rec = (struct ImpactEffectSpec *)g_defaultImpactEffectSpecs + 1;
         edx_arg >>= 1;
         break;
     case 6:
         if (rec == NULL) {
-            rec = (struct ImpactEffectSpec *)a_4bd020;
+            rec = (struct ImpactEffectSpec *)g_defaultImpactEffectSpecs + 0;
             edx_arg = 0;
         }
         break;
     case 0x41:
         if (rec == NULL)
-            rec = (struct ImpactEffectSpec *)a_4bd040;
+            rec = (struct ImpactEffectSpec *)g_defaultImpactEffectSpecs + 2;
         break;
     case 0x42:
         if (rec == NULL)
-            rec = (struct ImpactEffectSpec *)a_4bd050;
+            rec = (struct ImpactEffectSpec *)g_defaultImpactEffectSpecs + 3;
         break;
     case 0x45:
         edx_arg >>= 1;
@@ -46,8 +46,8 @@ uint32_t AM_FASTCALL Audio_PlayImpactEffects(uint32_t ecx_arg, int32_t edx_arg, 
     result = (uint32_t)rec;
     if (rec != NULL && rec->enabled != 0)
         result = Explosion_StartAtShortPoint((uint16_t)pos[0], (uint16_t)pos[1], rec->effect_selector, rec->effect_argument,
-                           kind | 0x40, (uint32_t)edx_arg, ecx_arg, 1, arg4, rec->entry_count);
-    if (kind != 0x42)
+                           type | 0x40, (uint32_t)edx_arg, ecx_arg, 1, arg4, rec->entry_count);
+    if (type != 0x42)
         return result;
 
     for (i = 4; i != 0; i--) {
@@ -71,51 +71,51 @@ uint32_t AM_FASTCALL Audio_PlayImpactEffects(uint32_t ecx_arg, int32_t edx_arg, 
 void AM_FASTCALL Weapon_DispatchFire(int32_t army, struct Weapon *obj, const struct tagPOINTS *point, int32_t arg4, uint32_t arg5, int32_t arg6, uint32_t arg7, uint32_t id)
 {
     uint32_t result = 0;
-    int32_t kind = obj->type;
+    int32_t type = obj->type;
 
-    if ((uint32_t)(kind - 1) <= 0x14u) {
-        switch (kind) {
-        case 1:
-        case 9:
-        case 10:
-        case 21:
+    if ((uint32_t)(type - 1) <= 0x14u) {
+        switch (type) {
+        case WEAPON_LIGHT_MACHINE_GUN:
+        case WEAPON_RIFLE:
+        case WEAPON_AUTO_RIFLE:
+        case WEAPON_MINE_SWEEPER:
             Effect_SpawnFlash(point->x, point->y, arg5, 0, id);
             result = Army_InitNextObjE4(army, obj, point->x, point->y, arg4, arg5, arg6, arg7, 0, id);
             break;
-        case 2:
+        case WEAPON_GRENADE:
             result = Army_InitNextObjE4(army, obj, point->x, point->y,
                                (int32_t)((uint32_t)arg4 + 4u),
                                arg5, arg6, arg7, 0, id);
             break;
-        case 3:
+        case WEAPON_FLAME_THROWER:
             Army_LaunchFlameProjectile(army, obj, point->x, point->y, arg5, arg6, arg7, id);
             break;
-        case 4:
+        case WEAPON_BAZOOKA:
             Explosion_StartAtShortPoint((uint16_t)point->x, (uint16_t)point->y, 0x79, (uintptr_t)g_impactAreaBounds,
                       0x45, 0, 0, 0, 0, -1);
             result = Army_InitNextObjE4(army, obj, point->x, point->y, arg4, arg5, arg6, arg7, 0, id);
             break;
-        case 5:
+        case WEAPON_MORTAR:
             Explosion_StartAtShortPoint((uint16_t)point->x, (uint16_t)point->y, 0x79, (uintptr_t)g_impactAreaBounds,
                       0x45, 0, 0, 0, 0, -1);
             result = Army_InitNextObjE4(army, obj, point->x, point->y,
                                (int32_t)((uint32_t)arg4 + 6u),
                                arg5, arg6, arg7, 0, id);
             break;
-        case 6:
+        case WEAPON_LARGE_CANNON:
             Effect_SpawnFlash(point->x, point->y, arg5, 1, id);
             result = Army_InitNextObjE4(army, obj, point->x, point->y, arg4, arg5, arg6, arg7, 0, id);
             break;
-        case 7:
+        case WEAPON_MEDIUM_MACHINE_GUN:
             Effect_SpawnFlash(point->x, point->y, arg5, 2, id);
             result = Army_InitNextObjE4(army, obj, point->x, point->y, arg4, arg5, arg6, arg7, 0, id);
             break;
-        case 8:
+        case WEAPON_HEAVY_MACHINE_GUN:
             Effect_SpawnFlash(point->x, point->y, arg5, 3, id);
             result = Army_InitNextObjE4(army, obj, point->x, point->y, arg4, arg5, arg6, arg7, 0, id);
             break;
         case 11:
-            if (((struct ObjUntyped *)((int32_t)((id >> 26) & 7) - 1))->Army_IsLocallyControlled() == 0)
+            if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(id) - 1))->Army_IsLocallyControlled() == 0)
                 return;
             Weapon_PlaceMapObjectAtCellCenter(obj, army,
                       (uint32_t)(uint16_t)point->x | ((uint32_t)(uint16_t)point->y << 16));
@@ -137,53 +137,53 @@ void AM_FASTCALL Weapon_DispatchFire(int32_t army, struct Weapon *obj, const str
 }
 
 /* 0x445fe0 */
-uint64_t AM_FASTCALL Weapon_ComputeFireAngleAndRange(struct Weapon *arg_1, void *arg_2, int32_t arg_3, struct ObjectHeader *arg_4)
+uint64_t AM_FASTCALL Weapon_ComputeFireAngleAndRange(struct Weapon *weapon, void *first_point, int32_t base_angle, struct ObjectHeader *target_object)
 {
-    int32_t kind;
+    int32_t type;
     int32_t range;
     int32_t angle;
     int32_t scaled;
 
-    kind = arg_1->type;
-    range = ((struct ObjUntyped *)(kind))->Weapon_GetMaxRange();
+    type = weapon->type;
+    range = ((struct ObjUntyped *)(type))->Weapon_GetMaxRange();
 
-    if (arg_4 != NULL) {
-        if (Math_ApproximatePointDistance(arg_2, &arg_4->position) < range)
-            range = Math_ApproximatePointDistance(arg_2, &arg_4->position);
+    if (target_object != NULL) {
+        if (Math_ApproximatePointDistance(first_point, &target_object->position) < range)
+            range = Math_ApproximatePointDistance(first_point, &target_object->position);
 
-        if (kind == 5 || kind == 2) {
-            if (range < ((struct ObjUntyped *)(kind))->Weapon_GetMinRange()) {
-                range = ((struct ObjUntyped *)(kind))->Weapon_GetMinRange();
-            } else if (range > ((struct ObjUntyped *)(kind))->Weapon_GetMaxRange()) {
-                range = ((struct ObjUntyped *)(kind))->Weapon_GetMaxRange();
+        if (type == WEAPON_MORTAR || type == WEAPON_GRENADE) {
+            if (range < ((struct ObjUntyped *)(type))->Weapon_GetMinRange()) {
+                range = ((struct ObjUntyped *)(type))->Weapon_GetMinRange();
+            } else if (range > ((struct ObjUntyped *)(type))->Weapon_GetMaxRange()) {
+                range = ((struct ObjUntyped *)(type))->Weapon_GetMaxRange();
             }
             {
-                float num = (float)(range - ((struct ObjUntyped *)(kind))->Weapon_GetMinRange());
-                int32_t max_r = ((struct ObjUntyped *)(kind))->Weapon_GetMaxRange();
-                int32_t min_r = ((struct ObjUntyped *)(kind))->Weapon_GetMinRange();
+                float num = (float)(range - ((struct ObjUntyped *)(type))->Weapon_GetMinRange());
+                int32_t max_r = ((struct ObjUntyped *)(type))->Weapon_GetMaxRange();
+                int32_t min_r = ((struct ObjUntyped *)(type))->Weapon_GetMinRange();
                 int32_t pct = (int32_t)(((double)num / (double)(max_r - min_r)) * 100.0);
-                arg_1->range_percent = (uint8_t)pct;
+                weapon->range_percent = (uint8_t)pct;
             }
-            range = ((struct ObjUntyped *)(kind))->Weapon_GetMaxRange();
+            range = ((struct ObjUntyped *)(type))->Weapon_GetMaxRange();
         }
-        angle = ((struct ObjUntyped *)(arg_3))->Math_WrapAngle();
+        angle = ((struct ObjUntyped *)(base_angle))->Math_WrapAngle();
     } else {
-        angle = arg_3;
+        angle = base_angle;
     }
 
-    scaled = ((int32_t)(int8_t)arg_1->range_percent * range) / 100;
+    scaled = ((int32_t)(int8_t)weapon->range_percent * range) / 100;
     return ((uint64_t)(uint32_t)scaled << 32) | (uint32_t)angle;
 }
 
 /* 0x4460e0 */
-uint32_t AM_FASTCALL Weapon_SetRangePercent(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Weapon_SetRangePercent(int32_t weapon, uint32_t range_percent)
 {
-    ((uint8_t *)arg_1)[0x19] = (uint8_t)arg_2;
+    ((uint8_t *)weapon)[0x19] = (uint8_t)range_percent;
     return 0;
 }
 
 /* 0x4460f0 */
-uint32_t Weapon::Weapon_AdvanceReload(void)
+uint32_t Weapon::AdvanceReload(void)
 {
     struct Weapon * obj = this;
     obj->reload_elapsed_ms += (int32_t)g_game->frame_delta_ms;
@@ -199,7 +199,7 @@ uint32_t Sprite::Weapon_ResetReload(void)
 }
 
 /* 0x446120 */
-uint32_t Weapon::Weapon_IsReloaded(void)
+uint32_t Weapon::IsReloaded(void)
 {
     struct Weapon * weapon = this;
     int32_t eax;
@@ -230,15 +230,15 @@ uint32_t Weapon::Value_IsNotOneOf_1_3_7_8_10(void)
 }
 
 /* 0x446190 */
-struct Weapon * AM_FASTCALL Weapon_Init(struct Weapon *obj, int32_t kind, int32_t count)
+struct Weapon * AM_FASTCALL Weapon_Init(struct Weapon *obj, int32_t type, int32_t count)
 {
     if (obj == NULL)
         obj = (struct Weapon *)lib_malloc(0x28);
-    const struct WeaponTypeRecord *rec = &g_weaponTypes[kind];
+    const struct WeaponTypeRecord *rec = &g_weaponTypes[type];
     if (count == 0)
         count = 3;
     obj->requires_aim = 0;
-    switch ((uint32_t)kind - 2u) {
+    switch ((uint32_t)type - 2u) {
     case 3 - 2:
         count = (int32_t)((uint32_t)count * 6u);
         obj->requires_aim = 1;
@@ -259,22 +259,22 @@ struct Weapon * AM_FASTCALL Weapon_Init(struct Weapon *obj, int32_t kind, int32_
     }
     if (count > 99)
         count = 99;
-    obj->type = kind;
+    obj->type = type;
     obj->use_count = (int16_t)count;
     obj->map_object_count = (int16_t)count;
     obj->reload_ms = rec->reload_ms;
     obj->effect_percent = rec->damage_amount;
     obj->speed = rec->speed;
     obj->height_velocity = rec->height_velocity;
-    obj->type_effect_byte = g_weaponDamageKinds[kind];
+    obj->type_effect_byte = g_weaponDamageTypes[type];
     obj->map_object_indices = NULL;
     obj->reload_elapsed_ms = obj->reload_ms;
     obj->range_percent = 100;
-    if (kind == 0x19) {
-        g_4b2d10_sum = (int32_t)((uint32_t)g_4b2d10_sum + (uint32_t)count);
+    if (type == 0x19) {
+        g_defaultParatrooperCount_typed = (int32_t)((uint32_t)g_defaultParatrooperCount_typed + (uint32_t)count);
         return obj;
     }
-    if (kind != 11 && kind != 12)
+    if (type != 11 && type != 12)
         return obj;
     if (obj->use_count == 0)
         return obj;
@@ -285,7 +285,7 @@ struct Weapon * AM_FASTCALL Weapon_Init(struct Weapon *obj, int32_t kind, int32_
     int32_t n = 0;
     for (int32_t i = 0; i < g_mapObjectCount; i++) {
         struct MapObject *r = &g_mapObjects[i];
-        if (r->type != 9 || r->subtype != kind || !(r->pickup_flags & 0x20) ||
+        if (r->type != 9 || r->subtype != type || !(r->pickup_flags & 0x20) ||
             r->weapon != NULL)
             continue;
         obj->map_object_indices[n++] = (int16_t)i;
@@ -299,10 +299,10 @@ struct Weapon * AM_FASTCALL Weapon_Init(struct Weapon *obj, int32_t kind, int32_
 /* 0x446350 */
 uint32_t ObjUntyped::Object_FreeWeapon(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    if (arg_1 != 0) {
-        struct Sarge *obj = (struct Sarge *)arg_1;
-        if (obj->type == 0x19 || obj->field_0x06c_b2 == 0x6) {
+    int32_t object = (int32_t)this;
+    if (object != 0) {
+        struct Sarge *obj = (struct Sarge *)object;
+        if (obj->type == 0x19 || obj->unknown_0x06e == 0x6) {
             struct Weapon *blk = obj->current_weapon;
             if (blk != NULL) {
                 if (blk->map_object_indices != NULL) {
@@ -319,8 +319,8 @@ uint32_t ObjUntyped::Object_FreeWeapon(void)
 /* 0x446390 */
 uint32_t ObjUntyped::MapObject_NotifyRemoval(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t esi = arg_1;
+    uint32_t map_object = (uint32_t)this;
+    uint32_t esi = map_object;
     uint32_t eax = ((struct ObjUntyped *)((void *)esi))->Net_QueueMapObjectClear();
     uint32_t result = ((struct ObjUntyped *)((int32_t)esi))->MapObject_RemoveFromGrid();
     return result;
@@ -329,27 +329,27 @@ uint32_t ObjUntyped::MapObject_NotifyRemoval(void)
 /* 0x4463b0 */
 uint32_t ObjUntyped::MapObject_RemoveFromGrid(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct MapObject *rec = (struct MapObject *)(uintptr_t)arg_1;
+    int32_t map_object = (int32_t)this;
+    struct MapObject *rec = (struct MapObject *)(uintptr_t)map_object;
     uint32_t edi = rec->cell_index;
 
     if (edi == 0) {
         return 0;
     }
 
-    ((struct MapObject *)(rec))->MapObject_ClearPositionAndGrid();
+    ((struct MapObject *)(rec))->ClearPositionAndGrid();
     rec->pickup_flags |= 0x64;
     return ((struct ObjUntyped *)(edi))->Map_RefreshNeighborSlotMasks();
 }
 
 /* 0x4463e0 */
-uint32_t AM_FASTCALL Weapon_PlaceMapObject(void *arg_1, int32_t arg_2, int32_t arg_3)
+uint32_t AM_FASTCALL Weapon_PlaceMapObject(void *weapon, int32_t position_x, int32_t position_y)
 {
 
-    struct Weapon *obj = (struct Weapon *)arg_1;
+    struct Weapon *obj = (struct Weapon *)weapon;
     struct MapObject *recs = g_mapObjects;
 
-    if (!obj || arg_2 <= 0 || arg_3 <= 0 || obj->type != 0xc) {
+    if (!obj || position_x <= 0 || position_y <= 0 || obj->type != 0xc) {
         return 0;
     }
 
@@ -374,14 +374,14 @@ uint32_t AM_FASTCALL Weapon_PlaceMapObject(void *arg_1, int32_t arg_2, int32_t a
     struct MapObject *rec = &recs[obj->map_object_indices[idx]];
 
     rec->embedded_sprite |= 1;
-    rec->position_x = (int16_t)arg_2;
-    rec->position_y = (int16_t)arg_3;
+    rec->position_x = (int16_t)position_x;
+    rec->position_y = (int16_t)position_y;
     rec->weapon = 0;
-    rec->x = (int16_t)arg_2;
-    rec->y = (int16_t)arg_3;
+    rec->x = (int16_t)position_x;
+    rec->y = (int16_t)position_y;
     rec->pickup_flags &= 0xdf;
 
-    rec->cell_index = (uint32_t)((arg_3 >> 4) * (int32_t)g_mapCellWidth + (arg_2 >> 4));
+    rec->cell_index = (uint32_t)((position_y >> 4) * (int32_t)g_mapCellWidth + (position_x >> 4));
 
     Sprite_ForceRelinkCells(&rec->embedded_sprite, 1);
 

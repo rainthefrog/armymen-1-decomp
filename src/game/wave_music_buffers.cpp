@@ -14,16 +14,16 @@
 #include "globals_auto.h"
 
 struct Audio_ChannelRecord {
-    int32_t field_0x00;
-    int32_t field_0x04;
-    int32_t field_0x08;
+    int32_t id;
+    int32_t file;
+    int32_t path;
 };
 
 struct Audio_SecondaryRecord {
-    int32_t field_0x00;
-    int32_t field_0x04;
-    uint16_t field_0x08;
-    uint16_t field_0x0a;
+    int32_t sound_id;
+    int32_t slot;
+    uint16_t flags;
+    uint16_t refcount;
     uint8_t padding[36];
 };
 
@@ -39,14 +39,14 @@ int32_t AM_FASTCALL Audio_InitDirectSound(uint32_t hwnd, uint32_t channels)
     g_archiveCount = 0;
 
     int32_t result = (int32_t)imp_DirectSoundCreate(
-        NULL, (LPDIRECTSOUND *)&g_4e3af4_dsound, NULL);
+        NULL, (LPDIRECTSOUND *)&g_directSound_typed, NULL);
     if (result != 0) {
         Audio_ReleaseDirectSound();
         return result;
     }
 
     result = (int32_t)IDirectSound_SetCooperativeLevel(
-        g_4e3af4_dsound, (HWND)(uintptr_t)hwnd, 1);
+        g_directSound_typed, (HWND)(uintptr_t)hwnd, 1);
     if (result != 0)
         return result;
 
@@ -59,9 +59,9 @@ int32_t AM_FASTCALL Audio_InitDirectSound(uint32_t hwnd, uint32_t channels)
     }
 
     for (uint32_t i = 0; i < g_archiveCapacity; ++i) {
-        channel_records[i].field_0x00 = -1;
-        channel_records[i].field_0x04 = 0;
-        channel_records[i].field_0x08 = 0;
+        channel_records[i].id = -1;
+        channel_records[i].file = 0;
+        channel_records[i].path = 0;
     }
 
     struct Audio_SecondaryRecord *secondary_records =
@@ -73,10 +73,10 @@ int32_t AM_FASTCALL Audio_InitDirectSound(uint32_t hwnd, uint32_t channels)
     }
 
     for (uint32_t i = 0; i < channels; ++i) {
-        secondary_records[i].field_0x00 = -1;
-        secondary_records[i].field_0x04 = -1;
-        secondary_records[i].field_0x08 = 0;
-        secondary_records[i].field_0x0a = 0;
+        secondary_records[i].sound_id = -1;
+        secondary_records[i].slot = -1;
+        secondary_records[i].flags = 0;
+        secondary_records[i].refcount = 0;
     }
 
     g_directSoundReady = 1;
@@ -134,19 +134,19 @@ uint32_t Audio_FreeWavesAndArchives(void)
 }
 
 /* 0x410190 */
-uint32_t AM_FASTCALL Wave_Load(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, void *arg_4)
+uint32_t AM_FASTCALL Wave_Load(uint32_t sound_id, uint32_t requested_flags, uint32_t archive_id, void *file_offset)
 {
     struct AudioWave *rec;
     uint32_t index;
     index = 0xffffffff;
     uint32_t * offset;
-    offset = (uint32_t *)arg_4;
+    offset = (uint32_t *)file_offset;
     struct _iobuf *fp;
     const char *text;
     uint16_t flags;
-    flags = (uint16_t)arg_2;
+    flags = (uint16_t)requested_flags;
 
-    if (Wave_FindBySoundId((int32_t)arg_1, &rec) == 1) {
+    if (Wave_FindBySoundId((int32_t)sound_id, &rec) == 1) {
         index = (uint32_t)rec->slot;
         rec->refcount++;
         return index;
@@ -155,20 +155,20 @@ uint32_t AM_FASTCALL Wave_Load(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, v
     if (rec == (struct AudioWave *)(intptr_t)-1) {
         return 0xffffffff;
     }
-    fp = (struct _iobuf *)(intptr_t)((struct ObjUntyped *)((int32_t)arg_3))->Archive_GetFile();
-    text = (const char *)(intptr_t)((struct ObjUntyped *)((int32_t)arg_3))->Archive_GetPath();
-    rec->sound_id = (int32_t)arg_1;
+    fp = (struct _iobuf *)(intptr_t)((struct ObjUntyped *)((int32_t)archive_id))->Archive_GetFile();
+    text = (const char *)(intptr_t)((struct ObjUntyped *)((int32_t)archive_id))->Archive_GetPath();
+    rec->sound_id = (int32_t)sound_id;
     rec->slot = (int32_t)index;
     rec->flags = flags;
 
     if ((flags & 0x10) == 0x10) {
         char * name;
-        name = (char *)(uintptr_t)(arg_1 & 0xffff);
+        name = (char *)(uintptr_t)(sound_id & 0xffff);
         uint32_t len;
         HRSRC res;
         void *data;
 
-        rec->archive_path = arg_1;
+        rec->archive_path = sound_id;
         len = (uint32_t)strlen(name);
         rec->file = (int32_t)lib_malloc(len + 1);
         if (rec->file == 0) {
@@ -224,14 +224,14 @@ fail:
 /* 0x4103f0 */
 uint32_t ObjUntyped::Wave_Release(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t wave_slot = (int32_t)this;
     if (g_waves == 0) {
         return 0;
     }
 
     struct AudioWave *rec;
     uint32_t index;
-    uint32_t status = Wave_FindBySlot(arg_1, &rec, &index);
+    uint32_t status = Wave_FindBySlot(wave_slot, &rec, &index);
     if (status == 2) {
         return 2;
     }
@@ -281,7 +281,7 @@ uint32_t Audio_ReleaseDirectSound(void)
 /* 0x4104d0 */
 uint32_t Audio_GetDirectSound(void)
 {
-    return *(uint32_t *)a_4e3af4;
+    return *(uint32_t *)g_directSoundAddress;
 }
 
 /* 0x4104e0 */
@@ -347,7 +347,7 @@ uint32_t FileStream::Wave_CheckRiffHeader(void)
                       (uint32_t)(uintptr_t)stream) != 1)
             return result;
 
-        if (crt_strncmp(s_4b281c, (const char *)&header, 4) == 0)
+        if (crt_strncmp(g_riffTag, (const char *)&header, 4) == 0)
             found = 1;
 
         if (lib_fseek((uint32_t)(uintptr_t)stream,
@@ -366,7 +366,7 @@ uint32_t FileStream::Wave_CheckRiffHeader(void)
                       (uint32_t)(uintptr_t)stream) != 1)
             return result;
 
-        if (crt_strncmp(s_4b2814, (const char *)&header, 4) == 0)
+        if (crt_strncmp(g_waveFormTag, (const char *)&header, 4) == 0)
             found = 1;
 
         if (lib_fseek((uint32_t)(uintptr_t)stream,
@@ -401,7 +401,7 @@ uint32_t AM_FASTCALL Wave_ReadFormat(FILE *fp, uint32_t offset, WAVEFORMATEX *ou
         if (lib_fread((uint32_t)(uintptr_t)&chunk, 8, 1, (uint32_t)(uintptr_t)fp) != 1) {
             return 1;
         }
-        if (crt_strncmp(s_4b2824, chunk.id, 4) == 0) {
+        if (crt_strncmp(g_fmtChunkTag, chunk.id, 4) == 0) {
             found = 1;
             break;
         }
@@ -448,7 +448,7 @@ uint32_t AM_FASTCALL Wave_FindData(int32_t stream_handle, uint32_t start_offset,
         if (lib_fread((uint32_t)(uintptr_t)chunk, 8, 1, (uint32_t)stream_handle) != 1) {
             return 1;
         }
-        if (crt_strncmp(s_4b282c, (const char *)chunk, 4) == 0) {
+        if (crt_strncmp(g_dataChunkTag, (const char *)chunk, 4) == 0) {
             found = 1;
         } else if (lib_fseek((uint32_t)stream_handle, chunk[1], 1) != 0) {
             return 1;
@@ -466,7 +466,7 @@ uint32_t AM_FASTCALL Wave_FindData(int32_t stream_handle, uint32_t start_offset,
 }
 
 /* 0x4107b0 */
-uint32_t AM_FASTCALL Wave_FindBySlot(int32_t arg_1, struct AudioWave **arg_2, uint32_t *arg_3)
+uint32_t AM_FASTCALL Wave_FindBySlot(int32_t wave_slot, struct AudioWave **wave_out, uint32_t *index_out)
 {
 
     uint32_t esi_val;
@@ -475,15 +475,15 @@ uint32_t AM_FASTCALL Wave_FindBySlot(int32_t arg_1, struct AudioWave **arg_2, ui
     struct AudioWave *entry;
     uint32_t *count = &g_waveCapacity;
 
-    if (arg_1 == -1) {
+    if (wave_slot == -1) {
         return 2;
     }
 
     esi_val = g_waves;
-    *arg_2 = (struct AudioWave *)esi_val;
+    *wave_out = (struct AudioWave *)esi_val;
 
     if (esi_val == 0 || esi_val == 0xFFFFFFFF) {
-        *arg_2 = (struct AudioWave *)0xFFFFFFFF;
+        *wave_out = (struct AudioWave *)0xFFFFFFFF;
         return 2;
     }
 
@@ -492,43 +492,43 @@ uint32_t AM_FASTCALL Wave_FindBySlot(int32_t arg_1, struct AudioWave **arg_2, ui
 
     if (ebx_val > 0) {
         do {
-            entry = *arg_2;
+            entry = *wave_out;
             esi_val = (uint32_t)entry;
-            if (entry->slot == arg_1) {
+            if (entry->slot == wave_slot) {
                 break;
             }
             esi_val += 0x30;
             edi_val++;
-            *arg_2 = (struct AudioWave *)esi_val;
+            *wave_out = (struct AudioWave *)esi_val;
             ebx_val = *count;
         } while (edi_val < ebx_val);
     }
 
     if (edi_val != ebx_val) {
-        entry = *arg_2;
-        uint32_t result = (entry->slot == arg_1) ? 1 : 0;
-        *arg_3 = edi_val;
+        entry = *wave_out;
+        uint32_t result = (entry->slot == wave_slot) ? 1 : 0;
+        *index_out = edi_val;
         return result;
     }
 
-    *arg_2 = (struct AudioWave *)0xFFFFFFFF;
-    *arg_3 = edi_val;
+    *wave_out = (struct AudioWave *)0xFFFFFFFF;
+    *index_out = edi_val;
     return 2;
 }
 
 /* 0x410840 */
 uint32_t ObjUntyped::Wave_SlotLoaded(void)
 {
-    uint32_t self_ = (uint32_t)this;
+    uint32_t wave_slot = (uint32_t)this;
 
     uint8_t buf[56];
-    uint32_t var1 = Wave_FindBySlot(self_, (struct AudioWave ** )(&buf[4]), (unsigned int *)(&buf[8]));
+    uint32_t var1 = Wave_FindBySlot(wave_slot, (struct AudioWave ** )(&buf[4]), (unsigned int *)(&buf[8]));
 
     return (var1 == 1);
 }
 
 /* 0x410870 */
-uint32_t AM_FASTCALL Wave_FindBySoundId(int32_t arg_1, void *arg_2)
+uint32_t AM_FASTCALL Wave_FindBySoundId(int32_t sound_id, void *wave_out)
 {
     uint32_t esi;
     esi = g_waves;
@@ -548,7 +548,7 @@ uint32_t AM_FASTCALL Wave_FindBySoundId(int32_t arg_1, void *arg_2)
     }
 
     do {
-        if (*(int32_t *)esi == arg_1) {
+        if (*(int32_t *)esi == sound_id) {
             goto	check_found;
         }
         edi++;
@@ -560,17 +560,17 @@ check_found:
         goto	skip_loop;
     }
 
-    if (*(int32_t *)esi == arg_1) {
+    if (*(int32_t *)esi == sound_id) {
         eax = 1;
     } else {
         eax = 0;
     }
 
-    *(void **)arg_2 = (void *)esi;
+    *(void **)wave_out = (void *)esi;
     return eax;
 
 skip_loop:
-    *(void **)arg_2 = (void *)0xffffffff;
+    *(void **)wave_out = (void *)0xffffffff;
     return 2;
 }
 
@@ -605,7 +605,7 @@ int32_t ObjUntyped::Wave_FindFree(void)
 }
 
 /* 0x410910 */
-uint32_t AM_FASTCALL Archive_FindOrAdd(uint32_t arg_1, void *arg_2)
+uint32_t AM_FASTCALL Archive_FindOrAdd(uint32_t file, void *path)
 {
     uint32_t * ebx;
     ebx = (uint32_t *)g_archives;
@@ -615,17 +615,17 @@ uint32_t AM_FASTCALL Archive_FindOrAdd(uint32_t arg_1, void *arg_2)
     edx = g_archiveCapacity;
     uint32_t eax;
     eax = 0;
-    uint32_t loc_14;
-    loc_14 = 0xffffffff;
+    uint32_t archive_id;
+    archive_id = 0xffffffff;
 
-    if (ebp != arg_1) {
+    if (ebp != file) {
         while (1) {
             if (eax >= edx) goto	LAB_0041099b;
             uint32_t esi;
             esi = ebx[4];
             ebx += 3;
             eax++;
-            if (esi == arg_1) break;
+            if (esi == file) break;
         }
     }
 
@@ -636,7 +636,7 @@ uint32_t AM_FASTCALL Archive_FindOrAdd(uint32_t arg_1, void *arg_2)
         esi = ebx[2];
         if (esi != 0) {
             uint8_t * in_edx;
-            in_edx = (uint8_t *)arg_2;
+            in_edx = (uint8_t *)path;
             uint8_t * esi_ptr;
             esi_ptr = (uint8_t *)esi;
             while (1) {
@@ -664,7 +664,7 @@ uint32_t AM_FASTCALL Archive_FindOrAdd(uint32_t arg_1, void *arg_2)
                 esi_ptr++;
             }
             if (eax == 0) {
-                loc_14 = *edi;
+                archive_id = *edi;
                 goto	RETURN;
             }
         }
@@ -676,7 +676,7 @@ LAB_0041099b:
     ebp = ebx[1];
     while (ebp != 0) {
         if (eax >= edx) {
-            loc_14 = 0xffffffff;
+            archive_id = 0xffffffff;
             goto	RETURN;
         }
         ebx += 3;
@@ -685,11 +685,11 @@ LAB_0041099b:
     }
 
     if (eax < edx) {
-        ebx[1] = arg_1;
+        ebx[1] = file;
         uint32_t ecx;
         ecx = 0xffffffff;
         uint8_t * edi;
-        edi = (uint8_t *)arg_2;
+        edi = (uint8_t *)path;
         while (1) {
             if (ecx == 0) break;
             ecx--;
@@ -704,7 +704,7 @@ LAB_0041099b:
         ebx[2] = (uint32_t)mem;
         if (mem != 0) {
             uint8_t * src;
-            src = (uint8_t *)arg_2;
+            src = (uint8_t *)path;
             uint8_t * dst;
             dst = (uint8_t *)mem;
             uint32_t count;
@@ -731,17 +731,17 @@ LAB_0041099b:
         idx = g_archiveNextId & 0xffff;
         ebx[0] = idx;
         g_archiveNextId = (idx + 1) | (g_archives & 0xffff0000);
-        loc_14 = idx;
+        archive_id = idx;
     }
 
 RETURN:
-    return loc_14;
+    return archive_id;
 }
 
 /* 0x410a30 */
 int32_t ObjUntyped::Archive_GetFile(void)
 {
-    int32_t self_ = (int32_t)this;
+    int32_t archive_id = (int32_t)this;
     uint32_t edx;
     uint32_t esi;
     uint32_t edi;
@@ -753,7 +753,7 @@ int32_t ObjUntyped::Archive_GetFile(void)
     edx = g_archives;
     esi = 0;
     edi = AM_AT(uint32_t, edx);
-    if (edi == (uint32_t)self_) {
+    if (edi == (uint32_t)archive_id) {
         if (esi < g_archiveCapacity) {
             return (int32_t)AM_AT(uint32_t, edx + 4);
         }
@@ -764,7 +764,7 @@ int32_t ObjUntyped::Archive_GetFile(void)
         edi = AM_AT(uint32_t, edx + 12);
         edx += 12;
         ++esi;
-        if (edi == (uint32_t)self_) {
+        if (edi == (uint32_t)archive_id) {
             if (esi < g_archiveCapacity) {
                 return (int32_t)AM_AT(uint32_t, edx + 4);
             }
@@ -778,7 +778,7 @@ int32_t ObjUntyped::Archive_GetFile(void)
 /* 0x410a70 */
 int32_t ObjUntyped::Archive_GetPath(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t archive_id = (int32_t)this;
     int32_t edx;
     edx = g_directSoundReady;
     int32_t eax;
@@ -794,7 +794,7 @@ int32_t ObjUntyped::Archive_GetPath(void)
     int32_t edi;
 
     edi = *ptr;
-    if (edi == arg_1) {
+    if (edi == archive_id) {
         if (esi < g_archiveCapacity) {
             eax = ptr[2];
         }
@@ -804,11 +804,11 @@ int32_t ObjUntyped::Archive_GetPath(void)
         ebx = ptr[3];
         ptr = ptr + 3;
         esi = esi + 1;
-        if (ebx == arg_1) {
-            goto	loc_410aa3;
+        if (ebx == archive_id) {
+            goto	found;
         }
     }
-loc_410aa3:
+found:
     if (esi < g_archiveCapacity) {
         eax = ptr[2];
     }
@@ -818,7 +818,7 @@ loc_410aa3:
 /* 0x410ab0 */
 uint32_t ObjUntyped::Archive_Close(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t archive_id = (int32_t)this;
     struct AudioArchive *rec;
     uint32_t i;
 
@@ -826,7 +826,7 @@ uint32_t ObjUntyped::Archive_Close(void)
         return 0;
     rec = (struct AudioArchive *)(uintptr_t)g_archives;
     i = 0;
-    while (rec->id != (uint32_t)arg_1) {
+    while (rec->id != (uint32_t)archive_id) {
         if (i >= g_archiveCapacity)
             return 0;
         rec++;
@@ -848,16 +848,16 @@ uint32_t ObjUntyped::Archive_Close(void)
 /* 0x410b20 */
 uint32_t ObjUntyped::Music_Init(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t channel_capacity = (uint32_t)this;
 
-    uint32_t size = arg_1 * sizeof(struct MusicChannel);
-    g_musicChannelCapacity = arg_1;
+    uint32_t size = channel_capacity * sizeof(struct MusicChannel);
+    g_musicChannelCapacity = channel_capacity;
     g_musicChannelPeak = 0;
     g_musicChannelCount = 0;
-    g_unused_4e3b14 = 0;
+    g_unusedMusicWord1 = 0;
     g_musicNextSerial = 0x1f4;
-    g_unused_4e3b20 = 0;
-    g_unused_4e3b34 = 0;
+    g_unusedMusicWord2 = 0;
+    g_unusedMusicWord3 = 0;
     g_musicReady = 1;
 
     struct MusicChannel *rec = (struct MusicChannel *)(uintptr_t)lib_malloc(size);
@@ -899,8 +899,8 @@ uint32_t Music_Shutdown(void)
     uint32_t i;
     uint32_t result = 0;
 
-    g_unused_4e3b20 = 0;
-    g_unused_4e3b34 = 0;
+    g_unusedMusicWord2 = 0;
+    g_unusedMusicWord3 = 0;
 
     if (g_musicChannels != 0xffffffffu) {
         rec = (struct MusicChannel *)(uintptr_t)g_musicChannels;
@@ -980,10 +980,10 @@ uint32_t Music_GetIndexCount(void)
 }
 
 typedef DSBUFFERDESC DSBUFFERDESC1;
-typedef char fn_410d50_descriptor_size[sizeof(DSBUFFERDESC1) == 0x14 ? 1 : -1];
+typedef char Music_CreateChannel_descriptor_size[sizeof(DSBUFFERDESC1) == 0x14 ? 1 : -1];
 
 /* 0x410d50 */
-int32_t AM_FASTCALL Music_CreateChannel(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4)
+int32_t AM_FASTCALL Music_CreateChannel(uint32_t archive_id, int32_t sound_id, uint32_t index_delta, uint32_t flags)
 {
     struct MusicChannel * rec;
     rec = NULL;
@@ -1000,17 +1000,17 @@ int32_t AM_FASTCALL Music_CreateChannel(uint32_t arg_1, int32_t arg_2, uint32_t 
     DWORD bytes2;
     uint32_t length;
 
-    if (g_musicReady == 0 || arg_2 == -1)
+    if (g_musicReady == 0 || sound_id == -1)
         return -1;
     if (g_musicChannelCount == g_musicChannelCapacity)
         goto	done;
     ds = (struct IDirectSound *)(uintptr_t)Audio_GetDirectSound();
     if (ds == NULL)
         goto	done;
-    found = Music_GetIndexOffset(arg_2, arg_3);
+    found = Music_GetIndexOffset(sound_id, index_delta);
     if (found == UINT32_MAX)
         goto	done;
-    id = (int32_t)Wave_Load((uint32_t)arg_2, arg_4, arg_1, &found);
+    id = (int32_t)Wave_Load((uint32_t)sound_id, flags, archive_id, &found);
     if (id == -1)
         goto	done;
     rec = (struct MusicChannel *)(uintptr_t)(uint32_t)Music_FindFree();
@@ -1019,11 +1019,11 @@ int32_t AM_FASTCALL Music_CreateChannel(uint32_t arg_1, int32_t arg_2, uint32_t 
     if (Wave_FindBySlot(id, &wave, &wave_index) == 2 || wave == (struct AudioWave *)(uintptr_t)UINT32_MAX)
         goto	fail;
 
-    rec->sound_id = arg_2;
+    rec->sound_id = sound_id;
     rec->serial = g_musicNextSerial;
     g_musicNextSerial = g_musicNextSerial + 1;
     rec->handle = id;
-    rec->flags = (uint16_t)arg_4;
+    rec->flags = (uint16_t)flags;
     rec->data_offset = wave->data_offset;
     rec->read_offset = wave->data_offset;
     rec->data_size = wave->data_size;
@@ -1081,13 +1081,13 @@ done:
 }
 
 /* 0x410fd0 */
-uint32_t ReturnConst_1_410fd0(void)
+uint32_t Music_ReturnOne1(void)
 {
     return 1;
 }
 
 /* 0x410fe0 */
-uint32_t ReturnConst_1_410fe0(void)
+uint32_t Music_ReturnOne2(void)
 {
     return 1;
 }
@@ -1095,7 +1095,7 @@ uint32_t ReturnConst_1_410fe0(void)
 /* 0x410ff0 */
 int32_t ObjUntyped::Music_PrimeBySoundId(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t sound_id = (int32_t)this;
     int32_t rec_addr;
     struct MusicChannel *rec;
     struct AudioWave *entry_addr;
@@ -1107,10 +1107,10 @@ int32_t ObjUntyped::Music_PrimeBySoundId(void)
     DWORD audio_bytes2;
     HRESULT hr;
 
-    if (g_musicReady == 0 || arg_1 == -1)
+    if (g_musicReady == 0 || sound_id == -1)
         return 0;
 
-    rec_addr = ((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    rec_addr = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
     if (rec_addr == -1)
         return 1;
     rec = (struct MusicChannel *)(uintptr_t)rec_addr;
@@ -1159,7 +1159,7 @@ int32_t ObjUntyped::Music_PrimeBySoundId(void)
 /* 0x411120 */
 int32_t ObjUntyped::Music_Prime(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t handle = (int32_t)this;
     int32_t rec_addr;
     struct MusicChannel *rec;
     struct AudioWave *entry_ptr;
@@ -1171,11 +1171,11 @@ int32_t ObjUntyped::Music_Prime(void)
     DWORD audio_bytes2;
     HRESULT hr;
 
-    if (g_musicReady == 0 || arg_1 == -1) {
+    if (g_musicReady == 0 || handle == -1) {
         return 0;
     }
 
-    rec_addr = ((struct ObjUntyped *)(arg_1))->Music_Find();
+    rec_addr = ((struct ObjUntyped *)(handle))->Music_Find();
     if (rec_addr == -1) {
         return 1;
     }
@@ -1185,7 +1185,7 @@ int32_t ObjUntyped::Music_Prime(void)
         return 0;
     }
 
-    if (Wave_FindBySlot(arg_1, &entry_ptr, &entry_idx) == 2u) {
+    if (Wave_FindBySlot(handle, &entry_ptr, &entry_idx) == 2u) {
         return 1;
     }
     if (entry_ptr == (struct AudioWave *)(intptr_t)-1) {
@@ -1230,7 +1230,7 @@ int32_t ObjUntyped::Music_Prime(void)
 /* 0x411250 */
 uint32_t ObjUntyped::Music_Start(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t handle = (int32_t)this;
     int32_t rec_addr;
     struct MusicChannel *rec;
     struct AudioWave *entry;
@@ -1239,15 +1239,15 @@ uint32_t ObjUntyped::Music_Start(void)
     uint32_t level;
     MMRESULT timer_id;
 
-    if (g_musicReady == 0 || arg_1 == -1)
+    if (g_musicReady == 0 || handle == -1)
         return 0;
 
-    rec_addr = ((struct ObjUntyped *)(arg_1))->Music_Find();
+    rec_addr = ((struct ObjUntyped *)(handle))->Music_Find();
     if (rec_addr == -1)
         return 1;
     rec = (struct MusicChannel *)(uintptr_t)rec_addr;
 
-    if (Wave_FindBySlot(arg_1, &entry, &idx) == 2 || entry == (struct AudioWave *)(intptr_t)-1)
+    if (Wave_FindBySlot(handle, &entry, &idx) == 2 || entry == (struct AudioWave *)(intptr_t)-1)
         return 1;
 
     if (entry->file == 0) {
@@ -1256,11 +1256,11 @@ uint32_t ObjUntyped::Music_Start(void)
     }
 
     if ((rec->flags & 0x100) == 0x100) {
-        if (((struct ObjUntyped *)(arg_1))->Music_Stop() != 0) {
+        if (((struct ObjUntyped *)(handle))->Music_Stop() != 0) {
             rec->flags = 0;
             return 1;
         }
-        if (((struct ObjUntyped *)(arg_1))->Music_Prime() != 0) {
+        if (((struct ObjUntyped *)(handle))->Music_Prime() != 0) {
             rec->flags = 0;
             return 1;
         }
@@ -1273,7 +1273,7 @@ uint32_t ObjUntyped::Music_Start(void)
     }
 
     IDirectSoundBuffer_SetCurrentPosition(buf, 0);
-    level = (g_musicStartAudible != 0) ? ((struct ObjUntyped *)(8))->Audio_GetCategoryVolume() : 0;
+    level = (g_musicStartAudible != 0) ? ((struct ObjUntyped *)(AUDIO_CATEGORY_MUSIC))->Audio_GetCategoryVolume() : 0;
     Audio_SetChannelVolumePercent(rec->handle, level, 0);
     IDirectSoundBuffer_Play(buf, 0, 0, DSBPLAY_LOOPING);
     timer_id = imp_timeSetEvent(0x32, 10, (LPTIMECALLBACK)(void *)Music_TimerCallback, 0, TIME_PERIODIC);
@@ -1285,22 +1285,22 @@ uint32_t ObjUntyped::Music_Start(void)
 }
 
 /* 0x4113c0 */
-uint32_t AM_FASTCALL Table4e3b0c_SetFlag200Or400Key4_4113c0(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL Music_SetFlagByKey0x04(int32_t sound_id, int32_t flag)
 {
 
     uint32_t obj_ptr = g_musicReady;
     uint32_t ret_val = 1;
-    uint32_t edi = arg_2;
+    uint32_t edi = flag;
 
     if (obj_ptr == 0) {
         return 0;
     }
 
-    if (arg_1 == -1) {
+    if (sound_id == -1) {
         return 0;
     }
 
-    struct Sprite *result = (struct Sprite *)(int32_t)((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    struct Sprite *result = (struct Sprite *)(int32_t)((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
     if ((int32_t)result == -1) {
         return ret_val;
     }
@@ -1328,7 +1328,7 @@ uint32_t AM_FASTCALL Table4e3b0c_SetFlag200Or400Key4_4113c0(int32_t arg_1, int32
 }
 
 /* 0x411430 */
-uint32_t AM_FASTCALL Table4e3b0c_SetFlag200Or400Key0xc_411430(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL Music_SetFlagByKey0x0c(int32_t handle, int32_t flag)
 {
 
     uint32_t esi;
@@ -1336,34 +1336,34 @@ uint32_t AM_FASTCALL Table4e3b0c_SetFlag200Or400Key0xc_411430(int32_t arg_1, int
     struct Sprite * obj;
     obj = (struct Sprite *)(uintptr_t)g_musicReady;
 
-    if (obj == NULL || arg_1 == -1) {
-        goto	label_41148a;
+    if (obj == NULL || handle == -1) {
+        goto	succeed;
     }
 
-    obj = (struct Sprite *)(uintptr_t)((struct ObjUntyped *)(arg_1))->Music_Find();
+    obj = (struct Sprite *)(uintptr_t)((struct ObjUntyped *)(handle))->Music_Find();
     if ((int32_t)obj == -1) {
-        goto	label_41148c;
+        goto	return_status;
     }
 
-    if (arg_2 == 0x200) {
+    if (flag == WM_MOUSEMOVE) {
         obj->x |= 0x0200;
         esi = 0;
-        goto	label_41146e;
+        goto	return_zero;
     }
 
-    if (arg_2 != 0x400) {
-        goto	label_41148c;
+    if (flag != WM_USER) {
+        goto	return_status;
     }
 
     obj->x |= 0x0400;
 
-label_41148a:
+succeed:
     esi = 0;
 
-label_41148c:
+return_status:
     return (uint32_t)esi;
 
-label_41146e:
+return_zero:
     return 0;
 }
 
@@ -1408,7 +1408,7 @@ uint32_t ObjUntyped::Music_StopBySoundId(void)
 /* 0x411530 */
 uint32_t ObjUntyped::Music_Stop(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t handle = (int32_t)this;
 
     uint32_t eax = g_musicReady;
 
@@ -1416,11 +1416,11 @@ uint32_t ObjUntyped::Music_Stop(void)
         return 0;
     }
 
-    if (arg_1 == -1) {
+    if (handle == -1) {
         return 0;
     }
 
-    int32_t esi = ((struct ObjUntyped *)(arg_1))->Music_Find();
+    int32_t esi = ((struct ObjUntyped *)(handle))->Music_Find();
 
     if (esi == -1) {
         return 0;
@@ -1464,7 +1464,7 @@ uint32_t ObjUntyped::Music_Stop(void)
 /* 0x4115c0 */
 uint32_t ObjUntyped::Music_StopAndClearLoopBySoundId(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t sound_id = (int32_t)this;
     uint32_t eax;
     eax = g_musicReady;
     uint32_t esi;
@@ -1476,11 +1476,11 @@ uint32_t ObjUntyped::Music_StopAndClearLoopBySoundId(void)
         goto	end;
     }
 
-    if (arg_1 == 0xffffffff) {
+    if (sound_id == 0xffffffff) {
         goto	end;
     }
 
-    esi = ((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    esi = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
 
     if (esi == 0xffffffff) {
         goto	return_one;
@@ -1533,17 +1533,17 @@ return_one:
 /* 0x411680 */
 int32_t ObjUntyped::Music_FreeBySoundId(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t sound_id = (int32_t)this;
 
     int32_t rec_addr;
     struct MusicChannel *rec;
     struct IDirectSoundBuffer *buffer;
     int32_t result;
 
-    if (g_musicReady == 0 || arg_1 == -1)
+    if (g_musicReady == 0 || sound_id == -1)
         return 0;
 
-    rec_addr = ((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    rec_addr = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
     if (rec_addr == -1)
         return 0;
 
@@ -1664,9 +1664,9 @@ done:
 /* 0x411820 */
 uint32_t ObjUntyped::Music_CloseArchive(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t archive_id = (uint32_t)this;
     if (g_musicReady != 0) {
-        ((struct ObjUntyped *)(arg_1))->Archive_Close();
+        ((struct ObjUntyped *)(archive_id))->Archive_Close();
         g_musicArchiveFile = 0;
     }
     return 0;
@@ -1675,45 +1675,45 @@ uint32_t ObjUntyped::Music_CloseArchive(void)
 /* 0x411840 */
 int32_t ObjUntyped::Music_GetFrequencyBySoundId(void)
 {
-    int32_t self_ = (int32_t)this;
-    int32_t loc_0;
+    int32_t sound_id = (int32_t)this;
+    int32_t frequency;
 
     if (g_musicReady == 0) {
         return 0;
     }
 
-    if (self_ == -1) {
+    if (sound_id == -1) {
         return 0;
     }
 
-    int32_t rec = ((struct ObjUntyped *)(self_))->Music_FindBySoundId();
+    int32_t rec = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
     if (rec == -1) {
         return 0;
     }
 
     struct MusicChannel *rec_ptr = (struct MusicChannel *)(uintptr_t)rec;
     struct IDirectSoundBuffer *buf = rec_ptr->buffer;
-    long ret = DSBuffer_GetFrequency(buf, (unsigned long *)(&loc_0));
+    long ret = DSBuffer_GetFrequency(buf, (unsigned long *)(&frequency));
 
     if (ret == 0) {
-        return loc_0;
+        return frequency;
     }
     return 0;
 }
 
 /* 0x411880 */
-uint32_t AM_FASTCALL Music_SetFrequencyBySoundId(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Music_SetFrequencyBySoundId(int32_t sound_id, uint32_t frequency)
 {
     int32_t found;
     struct MusicChannel *rec;
 
-    if (g_musicReady == 0 || arg_1 == -1)
+    if (g_musicReady == 0 || sound_id == -1)
         return 0;
-    found = ((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    found = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
     if (found == -1)
         return 1;
     rec = (struct MusicChannel *)(uintptr_t)found;
-    if (DSBuffer_SetFrequency(rec->buffer, arg_2) == 0)
+    if (DSBuffer_SetFrequency(rec->buffer, frequency) == 0)
         return 0;
     return 1;
 }
@@ -1740,22 +1740,22 @@ int32_t ObjUntyped::Music_GetVolumeBySoundId(void)
 }
 
 /* 0x411900 */
-uint32_t AM_FASTCALL Music_SetVolume(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Music_SetVolume(int32_t handle, uint32_t volume)
 {
     uint32_t esi = 1;
 
-    if (g_musicReady == 0 || arg_1 == -1) {
+    if (g_musicReady == 0 || handle == -1) {
         return 0;
     }
 
-    int32_t record_addr = ((struct ObjUntyped *)(arg_1))->Music_Find();
+    int32_t record_addr = ((struct ObjUntyped *)(handle))->Music_Find();
     if (record_addr == -1) {
         return esi;
     }
 
     struct NetConnection *record = (struct NetConnection *)(uintptr_t)record_addr;
     if (DSBuffer_SetVolume((struct IDirectSoundBuffer *)record->send_ring_index,
-                  (long)arg_2) == 0) {
+                  (long)volume) == 0) {
         return 0;
     }
 
@@ -1765,16 +1765,16 @@ uint32_t AM_FASTCALL Music_SetVolume(int32_t arg_1, uint32_t arg_2)
 /* 0x411940 */
 int32_t ObjUntyped::Music_GetPanBySoundId(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t sound_id = (int32_t)this;
     int32_t found;
     struct MusicChannel *rec;
     long pan;
 
     if (g_musicReady == 0)
         return 0;
-    if (arg_1 == -1)
+    if (sound_id == -1)
         return 0;
-    found = ((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    found = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
     if (found == -1)
         return 0;
     rec = (struct MusicChannel *)(uintptr_t)found;
@@ -1784,21 +1784,21 @@ int32_t ObjUntyped::Music_GetPanBySoundId(void)
 }
 
 /* 0x411980 */
-uint32_t AM_FASTCALL Music_SetPanBySoundId(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Music_SetPanBySoundId(int32_t sound_id, uint32_t pan)
 {
     uint32_t eax = g_musicReady;
     uint32_t esi = 1;
-    uint32_t edi = arg_2;
+    uint32_t edi = pan;
 
     if (eax == 0) {
         return 0;
     }
 
-    if (arg_1 == -1) {
+    if (sound_id == -1) {
         return 0;
     }
 
-    eax = ((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    eax = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
     if (eax == -1) {
         return 1;
     }
@@ -1813,11 +1813,11 @@ uint32_t AM_FASTCALL Music_SetPanBySoundId(int32_t arg_1, uint32_t arg_2)
 }
 
 /* 0x4119c0 */
-uint32_t AM_STDCALL Music_TimerCallback(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5)
+uint32_t AM_STDCALL Music_TimerCallback(int32_t timer_id, uint32_t message, uint32_t user_data, uint32_t reserved1, uint32_t reserved2)
 {
     uint32_t eax;
     struct NetConnection *obj;
-    struct Obj4b4188TimerFlags {
+    struct MusicTimerFlags {
         uint16_t word;
         uint8_t high_byte;
         uint8_t unused[2];
@@ -1829,15 +1829,15 @@ uint32_t AM_STDCALL Music_TimerCallback(int32_t arg_1, uint32_t arg_2, uint32_t 
         return eax;
 
     eax = g_musicChannelCount + g_voiceChannelCount;
-    if (eax == 0 || arg_1 == 0)
+    if (eax == 0 || timer_id == 0)
         return eax;
 
-    eax = (uint32_t)((struct ObjUntyped *)(arg_1))->Music_FindByTimer();
+    eax = (uint32_t)((struct ObjUntyped *)(timer_id))->Music_FindByTimer();
     if (eax == UINT32_MAX)
         return eax;
 
     obj = (struct NetConnection *)(uintptr_t)eax;
-    timer_flags = (struct Obj4b4188TimerFlags *)(void *)&obj->linked_record;
+    timer_flags = (struct MusicTimerFlags *)(void *)&obj->linked_record;
     flags = timer_flags->word;
     eax = (eax & 0xffff0000u) | (uint32_t)flags;
     if ((flags & 0x80u) != 0)
@@ -1873,9 +1873,9 @@ static void fill_silence(const struct MusicChannel *rec, void *ptr, DWORD bytes)
 /* 0x411a40 */
 uint32_t ObjUntyped::Music_Refill(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t channel = (int32_t)this;
     struct MusicChannel * rec;
-    rec = (struct MusicChannel *)(uintptr_t)arg_1;
+    rec = (struct MusicChannel *)(uintptr_t)channel;
     IDirectSoundBuffer *buf;
     DWORD play;
     DWORD write;
@@ -1946,13 +1946,13 @@ uint32_t ObjUntyped::Music_Refill(void)
             goto	done;
         if (bytes1 != 0) {
             if ((rec->flags & 0x8000) != 0x8000)
-                Music_ReadNext((struct MusicChannel *)(arg_1), ptr1, bytes1, play);
+                Music_ReadNext((struct MusicChannel *)(channel), ptr1, bytes1, play);
             else
                 fill_silence(rec, ptr1, bytes1);
         }
         if (bytes2 != 0) {
             if ((rec->flags & 0x8000) != 0x8000)
-                Music_ReadNext((struct MusicChannel *)(arg_1), ptr2, bytes2, play);
+                Music_ReadNext((struct MusicChannel *)(channel), ptr2, bytes2, play);
             else
                 fill_silence(rec, ptr2, bytes2);
         }
@@ -2097,14 +2097,14 @@ uint32_t AM_FASTCALL Music_ReadNext(struct MusicChannel *rec, void *dest, uint32
 /* 0x4121a0 */
 int32_t ObjUntyped::Music_FindBySoundId(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t sound_id = (int32_t)this;
     struct MusicChannel *rec;
     uint32_t index;
     uint32_t count;
 
     if (g_musicReady == 0)
         return -1;
-    if (arg_1 == -1)
+    if (sound_id == -1)
         return -1;
     if (g_musicChannels == 0xffffffffu)
         return -1;
@@ -2114,7 +2114,7 @@ int32_t ObjUntyped::Music_FindBySoundId(void)
     index = 0;
     if (count != 0) {
         do {
-            if (rec->sound_id == arg_1)
+            if (rec->sound_id == sound_id)
                 break;
             index++;
             rec++;
@@ -2129,7 +2129,7 @@ int32_t ObjUntyped::Music_FindBySoundId(void)
 /* 0x4121e0 */
 int32_t ObjUntyped::Music_Find(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t handle = (int32_t)this;
     int32_t eax;
     int32_t esi;
     uint32_t edx;
@@ -2139,7 +2139,7 @@ int32_t ObjUntyped::Music_Find(void)
     if (edx == 0) {
         goto	L_done;
     }
-    if (arg_1 == -1) {
+    if (handle == -1) {
         goto	L_done;
     }
     eax = g_musicChannels;
@@ -2152,7 +2152,7 @@ int32_t ObjUntyped::Music_Find(void)
         goto	L_check_done;
     }
     do {
-        if (((struct ArmyItem *)(eax))->cell == arg_1) {
+        if (((struct ArmyItem *)(eax))->cell == handle) {
             break;
         }
         edx++;
@@ -2193,14 +2193,14 @@ int32_t Music_FindFree(void)
 /* 0x412260 */
 int32_t ObjUntyped::Music_FindByTimer(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t timer_id = (int32_t)this;
     struct MusicChannel *rec;
     uint32_t index;
     uint32_t count;
 
     if (g_musicReady == 0)
         return -1;
-    if (arg_1 == 0)
+    if (timer_id == 0)
         return -1;
     if (g_musicChannels == 0xffffffffu)
         return -1;
@@ -2210,7 +2210,7 @@ int32_t ObjUntyped::Music_FindByTimer(void)
     index = 0;
     if (count != 0) {
         do {
-            if (rec->timer_id == arg_1)
+            if (rec->timer_id == timer_id)
                 break;
             index++;
             rec++;
@@ -2222,7 +2222,7 @@ int32_t ObjUntyped::Music_FindByTimer(void)
 }
 
 /* 0x4122a0 */
-uint32_t AM_FASTCALL Music_GetIndexOffset(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL Music_GetIndexOffset(int32_t sound_id, int32_t index_delta)
 {
     struct AsdIndex *table;
     struct AsdIndexEntry *entry;
@@ -2230,25 +2230,25 @@ uint32_t AM_FASTCALL Music_GetIndexOffset(int32_t arg_1, int32_t arg_2)
     uint32_t count;
     uint32_t target;
 
-    if (g_musicReady == 0 || arg_1 == -1)
+    if (g_musicReady == 0 || sound_id == -1)
         return UINT32_MAX;
 
     table = (struct AsdIndex *)(uintptr_t)g_musicIndex;
     index = 0;
     count = table->count;
     entry = table->entries;
-    if (entry->sound_id != (uint32_t)arg_1) {
+    if (entry->sound_id != (uint32_t)sound_id) {
         while (index < count) {
             ++index;
             ++entry;
-            if (entry->sound_id == (uint32_t)arg_1)
+            if (entry->sound_id == (uint32_t)sound_id)
                 break;
         }
     }
-    if (entry->sound_id != (uint32_t)arg_1)
+    if (entry->sound_id != (uint32_t)sound_id)
         return UINT32_MAX;
 
-    target = index + (uint32_t)arg_2;
+    target = index + (uint32_t)index_delta;
     if (target > count)
         return UINT32_MAX;
     return table->entries[target].offset;
@@ -2257,7 +2257,7 @@ uint32_t AM_FASTCALL Music_GetIndexOffset(int32_t arg_1, int32_t arg_2)
 /* 0x4122f0 */
 uint32_t ObjUntyped::Music_HasTimer(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t timer_id = (int32_t)this;
     uint32_t edx;
     edx = g_musicReady;
     uint32_t eax;
@@ -2269,7 +2269,7 @@ uint32_t ObjUntyped::Music_HasTimer(void)
         return eax;
     }
 
-    if (arg_1 == 0) {
+    if (timer_id == 0) {
         return eax;
     }
 
@@ -2283,7 +2283,7 @@ uint32_t ObjUntyped::Music_HasTimer(void)
 
     do {
         esi += 0x28;
-        if (*(int32_t *)esi == arg_1) {
+        if (*(int32_t *)esi == timer_id) {
             break;
         }
         edx++;
@@ -2300,13 +2300,13 @@ check_thresholds:
 }
 
 /* 0x412340 */
-uint32_t AM_FASTCALL Music_SetChainNextBySoundId(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Music_SetChainNextBySoundId(int32_t sound_id, uint32_t next_sound_id)
 {
-    if (g_musicReady != 0 && arg_1 != -1) {
-        int32_t result = ((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    if (g_musicReady != 0 && sound_id != -1) {
+        int32_t result = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
         if (result != -1) {
             struct NetConnection *obj = (struct NetConnection *)result;
-            obj->unused_044 = arg_2;
+            obj->unused_044 = next_sound_id;
         }
     }
     return 0;
@@ -2315,7 +2315,7 @@ uint32_t AM_FASTCALL Music_SetChainNextBySoundId(int32_t arg_1, uint32_t arg_2)
 /* 0x412370 */
 int32_t ObjUntyped::Music_GetChainNextBySoundId(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t sound_id = (int32_t)this;
     int32_t esi;
     esi = -1;
     int32_t eax;
@@ -2323,10 +2323,10 @@ int32_t ObjUntyped::Music_GetChainNextBySoundId(void)
     if (eax == 0) {
         goto	end;
     }
-    if (arg_1 == -1) {
+    if (sound_id == -1) {
         goto	end;
     }
-    eax = ((struct ObjUntyped *)(arg_1))->Music_FindBySoundId();
+    eax = ((struct ObjUntyped *)(sound_id))->Music_FindBySoundId();
     if (eax == -1) {
         goto	end;
     }
@@ -2342,14 +2342,14 @@ end:
 /* 0x4123a0 */
 uint32_t Get_g_4b2834_4123a0(void)
 {
-    return g_4b2834;
+    return g_musicSetting;
 }
 
 /* 0x4123b0 */
-uint32_t ObjUntyped::g_4b2834_Set_4123b0(void)
+uint32_t ObjUntyped::Music_SetSetting(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    g_4b2834 = arg_1;
+    uint32_t value = (uint32_t)this;
+    g_musicSetting = value;
     return 0;
 }
 
@@ -2362,14 +2362,14 @@ uint32_t Music_GetVolume(void)
 /* 0x4123d0 */
 uint32_t ObjUntyped::Music_SetCategoryVolume(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t level = (uint32_t)this;
     struct MusicChannel *rec;
     uint32_t eax;
     int32_t count;
     int32_t index;
 
     eax = g_musicReady;
-    g_musicVolume = arg_1;
+    g_musicVolume = level;
     if (eax == 0)
         return eax;
 
@@ -2385,7 +2385,7 @@ uint32_t ObjUntyped::Music_SetCategoryVolume(void)
     index = 0;
     do {
         if (rec->handle != -1)
-            Audio_SetChannelVolumePercent(rec->handle, (int32_t)arg_1, 0);
+            Audio_SetChannelVolumePercent(rec->handle, (int32_t)level, 0);
         rec++;
         index++;
         eax = g_musicChannelCapacity;
@@ -2395,16 +2395,16 @@ uint32_t ObjUntyped::Music_SetCategoryVolume(void)
 }
 
 /* 0x412420 */
-uint32_t AM_FASTCALL Music_CreateChannel_Thunk(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4)
+uint32_t AM_FASTCALL Music_CreateChannel_Thunk(uint32_t archive_id, uint32_t sound_id, uint32_t index_delta, uint32_t flags)
 {
-    return Music_CreateChannel(arg_1, arg_2, arg_3, arg_4);
+    return Music_CreateChannel(archive_id, sound_id, index_delta, flags);
 }
 
 /* 0x412440 */
 uint32_t ObjUntyped::Music_FreeAndRemove(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t esi = arg_1;
+    uint32_t handle = (uint32_t)this;
+    uint32_t esi = handle;
     ((struct ObjUntyped *)(esi))->Music_Free();
     return ((struct ObjUntyped *)(esi))->Audio_RemoveActiveSound();
 }
@@ -2412,14 +2412,14 @@ uint32_t ObjUntyped::Music_FreeAndRemove(void)
 /* 0x412460 */
 uint32_t ObjUntyped::Music_Service(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t handle = (int32_t)this;
     uint32_t edi;
-    edi = (uint32_t)arg_1;
+    edi = (uint32_t)handle;
     uint16_t ax;
     uint32_t esi;
 
     if (edi == 0xffffffff) {
-        goto	label_4124c9;
+        goto	done;
     }
 
     ax = (uint16_t)((struct ObjUntyped *)(edi))->Music_GetFlags();
@@ -2441,7 +2441,7 @@ uint32_t ObjUntyped::Music_Service(void)
         }
     }
 
-label_4124c9:
+done:
     return 0;
 }
 
@@ -2487,8 +2487,8 @@ uint32_t Music_ServiceAll(void)
 /* 0x412560 */
 uint32_t ObjUntyped::Music_GetFlags(void)
 {
-    uint32_t self_ = (uint32_t)this;
-    int32_t result = ((struct ObjUntyped *)(self_))->Music_Find();
+    uint32_t handle = (uint32_t)this;
+    int32_t result = ((struct ObjUntyped *)(handle))->Music_Find();
     if (result != -1) {
         return ((struct Sprite *)result)->x;
     }

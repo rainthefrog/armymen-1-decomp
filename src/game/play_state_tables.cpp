@@ -58,7 +58,7 @@ uint32_t ObjUntyped::Army_GetSlotRemap(void)
 }
 
 /* 0x418bb0 */
-uint32_t ObjUntyped::Obj4b4188_GetArray218Entry_418bb0(void)
+uint32_t ObjUntyped::Army_GetSlotMapping(void)
 {
     uint32_t army_index = (uint32_t)this;
     return ((struct NetConnection *)(g_netConnection))->Net_GetSlotArmy(army_index);
@@ -74,7 +74,7 @@ uint32_t Army_BuildSlotRemaps(void)
     int32_t army_index = 0;
     uint32_t remap = 0;
 
-    for (army_index = 0; army_index < 4; army_index++) {
+    for (army_index = 0; army_index < ARMY_COUNT; army_index++) {
         int32_t army_type = (int32_t)((struct NetConnection *)(g_netConnection))->Net_GetSlotArmy(army_index);
         if (army_type == -1) {
             army_type = next_army_type;

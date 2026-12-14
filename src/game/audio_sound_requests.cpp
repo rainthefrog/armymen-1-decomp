@@ -10,7 +10,7 @@
 #include "globals_auto.h"
 
 /* 0x420e70 */
-uint32_t Record4fe4c0_AddTextAndStartOrStopSound_420e70(void)
+uint32_t Progress_PlayMissionSound(void)
 {
     struct AiDefaultRecord *rec = g_campaignRecords[g_campaignIndex];
     int32_t sub_record_index = Progress_FindScenarioIndex(rec, (uint32_t)g_game->scenario_id);
@@ -18,7 +18,7 @@ uint32_t Record4fe4c0_AddTextAndStartOrStopSound_420e70(void)
     int32_t leaf_index = Progress_FindMissionIndex(sub, (uint32_t)g_game->mission_id);
     int32_t sound_id = sub->missions[leaf_index].sound_ids[0];
     if (sound_id != -1) {
-        Obj696eac_AddWrappedTextForKey((uint32_t)sound_id, 100);
+        Audio_StartSoundWithText((uint32_t)sound_id, 100);
     }
     if (g_playSetupFlag != 0) {
         ((struct ObjUntyped *)(0))->Audio_SetProgressSoundStopped();
@@ -47,16 +47,16 @@ int32_t AM_FASTCALL Voice_PresentSelectedLine(int32_t first_voice_column, int32_
         row = random % 3;
         if (row != 0 && row != 1)
             row = 2;
-        sound = g_4b31d0_table[row][index];
+        sound = g_defaultVoiceSoundIds[row][index];
     }
     if (sound == -1)
         return result;
 
-    return Obj696eac_AddWrappedTextForKey(sound, 100);
+    return Audio_StartSoundWithText(sound, 100);
 }
 
 /* 0x420fc0 */
-uint32_t AM_FASTCALL Obj696eac_AddWrappedTextForKey(uint32_t sound_key, uint32_t volume_percent)
+uint32_t AM_FASTCALL Audio_StartSoundWithText(uint32_t sound_key, uint32_t volume_percent)
 {
     uint32_t text_key = sound_key;
     uint32_t channel_handle = Audio_StartSoundAtPercent(sound_key, volume_percent);
@@ -72,7 +72,7 @@ int32_t AM_FASTCALL Audio_StartSoundAtPercent(int32_t sound_id, int32_t volume_p
 {
     if (g_voiceReady == 0 || sound_id == -1)
         return -1;
-    int32_t scaled_volume = (int32_t)(((struct ObjUntyped *)(4))->Audio_GetCategoryVolume() * (uint32_t)volume_percent) / 100;
+    int32_t scaled_volume = (int32_t)(((struct ObjUntyped *)(AUDIO_CATEGORY_VOICE))->Audio_GetCategoryVolume() * (uint32_t)volume_percent) / 100;
     if (scaled_volume == 0)
         return -1;
     int32_t channel_handle = Audio_CreateChannel(g_voiceArchiveId, sound_id, 0, 0x4006);

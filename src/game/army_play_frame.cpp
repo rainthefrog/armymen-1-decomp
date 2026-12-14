@@ -13,7 +13,7 @@
 #include "army.h"
 
 /* 0x419430 */
-uint32_t AM_FASTCALL Mission_RestoreAndPlaceArmies(uint32_t arg_1)
+uint32_t AM_FASTCALL Mission_RestoreAndPlaceArmies(uint32_t save_number)
 {
     struct Game *game = g_game;
     uint32_t group_index = g_entryIndex;
@@ -30,7 +30,7 @@ uint32_t AM_FASTCALL Mission_RestoreAndPlaceArmies(uint32_t arg_1)
         selected_save_number = entries[group_index].save_number;
         group_limit = sub->mission_count;
     } else {
-        selected_save_number = arg_1;
+        selected_save_number = save_number;
         group_limit = 1;
     }
 
@@ -45,11 +45,11 @@ uint32_t AM_FASTCALL Mission_RestoreAndPlaceArmies(uint32_t arg_1)
     if ((int32_t)group_index >= group_limit)
         return 0;
 
-    for (army_index = 0; army_index < 4; army_index++) {
+    for (army_index = 0; army_index < ARMY_COUNT; army_index++) {
         Army_ApplyScenarioDeployments(army_index, (int32_t)g_entryIndex);
         game = g_game;
         if (game->mission_selected != 0)
-            Nop_423550();
+            ArmyItem_Nop();
     }
     return 1;
 }
@@ -80,7 +80,7 @@ void AM_FASTCALL Army_ApplyScenarioDeployments(int32_t army_index, int32_t group
 }
 
 /* 0x4195d0 */
-void Armies_ClearObjHeadFields10To18_4195d0(void)
+void Armies_ClearStoredPositions(void)
 {
     int32_t army_index;
 
@@ -244,7 +244,7 @@ void ObjUntyped::Army_BindScenarioObjects(void)
         }
     }
 
-    if (((struct ObjUntyped *)(army_index))->Army_GetSarge()->field_0x000 == 0)
+    if (((struct ObjUntyped *)(army_index))->Army_GetSarge()->object_id == 0)
         ((struct ObjUntyped *)(army_index))->Army_InitSarge();
 }
 
@@ -298,7 +298,7 @@ uint32_t Armies_InitScenarioRoster(void)
                 const struct MapObject *map_object = &g_mapObjects[entry_index];
 
                 if (map_object->army_list_class == 6 &&
-                    (((int32_t)map_object->object_id >> 26) & 7) - 1 == army_index) {
+                    OBJID_ARMY_PLUS1((int32_t)map_object->object_id) - 1 == army_index) {
                     roster_total = 1;
                     break;
                 }
@@ -322,7 +322,7 @@ uint32_t Armies_InitScenarioRoster(void)
 /* 0x419ba0 */
 void PlayState_UpdateArmyFrame(void)
 {
-    Nop_40e680();
+    MapObjectPositions_Nop();
     if ((int32_t)g_sightingCountdownMs > 0) {
         int32_t countdown_remaining = (int32_t)g_sightingCountdownMs - (int32_t)g_game->frame_delta_ms;
         g_sightingCountdownMs = (uint32_t)countdown_remaining;
@@ -331,16 +331,16 @@ void PlayState_UpdateArmyFrame(void)
     }
     MapAI_UpdateArmies();
     Sarge_UpdateFrame();
-    Nop_40e680();
+    MapObjectPositions_Nop();
     Armies_UpdateOrdersAndSightings();
-    Nop_40e680();
+    MapObjectPositions_Nop();
     Armies_UpdateMovement();
     Explosion_UpdateActiveSprites();
     Map_AdvanceObjectAnimations();
     Animator_UpdateAll();
     Armies_UpdateScriptPads();
     Army_ForEachItemRunArmyItem4373c0();
-    Nop_40e680();
+    MapObjectPositions_Nop();
 }
 
 /* 0x419c10 */
@@ -368,7 +368,7 @@ uint32_t Armies_UpdateMovement(void)
         if (update_result != 0) {
             count = (int8_t)army->vehicle_count;
             for (vehicle_index = 0; vehicle_index < count; vehicle_index++) {
-                ((struct Vehicle *)(army->vehicles[vehicle_index]))->Vehicle_UpdateMovement();
+                ((struct Vehicle *)(army->vehicles[vehicle_index]))->UpdateMovement();
             }
             Sarge_UpdateMovement(((struct ObjUntyped *)(army_index))->Army_GetSarge(), 0);
             update_result = ((struct ObjUntyped *)(army_index))->Army_UpdateProjectiles();
@@ -395,7 +395,7 @@ uint32_t Army_ForEachItemRunArmyItem4373c0(void)
             }
         }
         army_index = ((struct ObjUntyped *)(army_index))->Army_FindNextControlled();
-    } while (army_index < 4);
+    } while (army_index < ARMY_COUNT);
     return (uint32_t)army_index;
 }
 
@@ -441,7 +441,7 @@ void AM_FASTCALL Army_ReleaseRoster(int32_t army_index, int32_t remove_player)
                     ((struct Sarge *)((struct Sarge *)it))->Explosion_StartAtObjectPoint();
                 }
             }
-            ((struct Army *)(army))->Army_ReleaseItems();
+            ((struct Army *)(army))->ReleaseItems();
             lib_free(army->items_begin);
         }
         for (entry_index = 0; entry_index < 20; entry_index++) {
@@ -460,7 +460,7 @@ uint32_t Armies_ReleaseRosters(void)
     do {
         Army_ReleaseRoster(army_index, 0);
         army_index++;
-    } while (army_index < 4);
+    } while (army_index < ARMY_COUNT);
     return 0;
 }
 
@@ -610,7 +610,7 @@ struct Army * AM_FASTCALL Army_Get(int32_t army_index)
 }
 
 /* 0x41a180 */
-uint32_t Nop_41a180(void)
+uint32_t Armies_Nop1(void)
 {
     return 0;
 }
@@ -731,7 +731,7 @@ int32_t ObjUntyped::Army_SumKillsByAttacker(void)
     v2 = v2 * 8;
     v2 = v2 - selected_army;
     struct Army *army = &g_armies[0];
-    int32_t *kill_cursor = (int *)(&army->kills_first_attacker + selected_army * 0x19e8 / 4);
+    int32_t *kill_cursor = (int *)(&army->kills_first_attacker + selected_army * ARMY_SIZE / 4);
     int32_t armies_remaining = 4;
     do {
         int32_t attacker_kills = *kill_cursor;
@@ -764,7 +764,7 @@ int32_t ObjUntyped::Army_SumKillsOfOtherArmies(void)
             kill_total += *(int32_t *)((char *)&g_armies[0].kills_first_victim + counter_index * 4);
         }
         victim_army++;
-    } while (victim_army < 4);
+    } while (victim_army < ARMY_COUNT);
 
     return kill_total;
 }
@@ -870,7 +870,7 @@ uint32_t ObjUntyped::Mission_WriteDeployments(void)
         for (struct ArmyItem *item = army->items_begin; item < army->items_end; ++item) {
             if (item->deployment_state == 1)
                 continue;
-            out->type_flags = ((item->object_id >> 16) & 0x3f) - 1;
+            out->type_flags = OBJID_SUBTYPE(item->object_id) - 1;
             out->position_x = item->position_x;
             out->position_y = item->position_y;
             out->angle = (uint8_t)item->direction_storage;
@@ -894,7 +894,7 @@ uint32_t ObjUntyped::Mission_WriteDeployments(void)
             struct Vehicle *vehicle = army->vehicles[j];
             if (vehicle->deployment_state == 0)
                 continue;
-            out->type_flags = (((vehicle->object_id >> 16) & 0x3f) - 1) | 0x8000;
+            out->type_flags = (OBJID_SUBTYPE(vehicle->object_id) - 1) | 0x8000;
             out->position_x = vehicle->position[0];
             out->position_y = vehicle->position[1];
             out->angle = (uint8_t)vehicle->direction;
@@ -915,7 +915,7 @@ uint32_t ObjUntyped::Mission_WriteDeployments(void)
         out->position_x = commander->point_x;
         out->position_y = commander->position_y;
         out->angle = (uint8_t)commander->next_node;
-        out->object_id = commander->field_0x000;
+        out->object_id = commander->object_id;
         out->object = NULL;
         out->hit_points = commander->hit_points;
         out->stored_position = ((struct ObjectHeader *)((struct ObjectHeader *)commander))->Object_GetPosition();
@@ -934,11 +934,11 @@ uint32_t ObjUntyped::Mission_WriteDeployments(void)
 }
 
 /* 0x41a970 */
-uint32_t AM_FASTCALL Mission_LoadSave(uint32_t arg_1, uint32_t save_number)
+uint32_t AM_FASTCALL Mission_LoadSave(uint32_t unknown_unused_ecx, uint32_t save_number)
 {
     char save_path[32];
     uint8_t mission_block[0x60];
-    uint8_t loc_1c[12];
+    uint8_t unused_01c[12];
     uint8_t limit_bytes[4];
     uint32_t read_size;
     uint32_t deployment_count = 0;
@@ -946,7 +946,7 @@ uint32_t AM_FASTCALL Mission_LoadSave(uint32_t arg_1, uint32_t save_number)
     uint32_t player_index;
     struct FileStream *file;
 
-    (void)arg_1;
+    (void)unknown_unused_ecx;
     player_index = Player_GetSelectedIndex();
     ((struct ObjUntyped *)((int32_t)(uintptr_t)g_saveDirectory))->DriveManager_ChdirDotThenPath();
     lib_sprintf(save_path, g_missionSaveFormat, g_playerNames[player_index], save_number);
@@ -961,7 +961,7 @@ uint32_t AM_FASTCALL Mission_LoadSave(uint32_t arg_1, uint32_t save_number)
         File_ReadClampedChunk((uint32_t)(uintptr_t)file, (uint32_t)(uintptr_t)mission_block, &read_size);
     }
 
-    for (army_index = 0; army_index < 4; army_index++) {
+    for (army_index = 0; army_index < ARMY_COUNT; army_index++) {
         struct MissionDeployment *records;
         uint32_t deployment_bytes;
 
@@ -989,7 +989,7 @@ uint32_t AM_FASTCALL Mission_LoadSave(uint32_t arg_1, uint32_t save_number)
         if (File_FindChunk(file, 0x594c5044  ) != 0)
             File_ReadClampedChunk((uint32_t)(uintptr_t)file, (uint32_t)(uintptr_t)records, &read_size);
         Deployment_PlaceRecords(records, (int32_t)deployment_count, 1);
-        Deployment_RestoreVehicleAmmo(records, (int32_t)deployment_count, army_index == 0 ? (uint32_t)(uintptr_t)loc_1c : 0);
+        Deployment_RestoreVehicleAmmo(records, (int32_t)deployment_count, army_index == 0 ? (uint32_t)(uintptr_t)unused_01c : 0);
         lib_free(records);
     }
 
@@ -998,13 +998,13 @@ uint32_t AM_FASTCALL Mission_LoadSave(uint32_t arg_1, uint32_t save_number)
 }
 
 /* 0x41ab30 */
-uint32_t AM_FASTCALL Deployment_RestoreVehicleAmmo(void *deployments, int32_t deployment_count, uint32_t arg_3)
+uint32_t AM_FASTCALL Deployment_RestoreVehicleAmmo(void *deployments, int32_t deployment_count, uint32_t unknown_unused_argument)
 {
     struct MissionDeployment *item;
     struct Vehicle *vehicle;
     int32_t records_remaining;
 
-    (void)arg_3;
+    (void)unknown_unused_argument;
     if (deployment_count > 0) {
         item = (struct MissionDeployment *)deployments;
         records_remaining = deployment_count;
@@ -1041,7 +1041,7 @@ int32_t ObjUntyped::Army_FindNextActive(void)
 {
     int32_t previous_army = (int32_t)this;
     int32_t army_index = previous_army + 1;
-    while (army_index < 4) {
+    while (army_index < ARMY_COUNT) {
         if (g_armies[army_index].active != 0) {
             return army_index;
         }
@@ -1123,11 +1123,11 @@ void AM_FASTCALL Army_InitItemSlot(int32_t army_index, uint32_t item_type, struc
 }
 
 /* 0x41ad90 */
-uint32_t AM_FASTCALL ArmyItem_SetDeployment(struct ArmyItem *item, uint32_t *arg_2, uint16_t arg_3)
+uint32_t AM_FASTCALL ArmyItem_SetDeployment(struct ArmyItem *item, uint32_t *packed_position_ptr, uint16_t deploy_angle)
 {
-    uint32_t packed_position = *arg_2;
+    uint32_t packed_position = *packed_position_ptr;
     item->deploy_position = packed_position;
-    item->deploy_angle = arg_3;
+    item->deploy_angle = deploy_angle;
     return packed_position;
 }
 
@@ -1135,23 +1135,23 @@ uint32_t AM_FASTCALL ArmyItem_SetDeployment(struct ArmyItem *item, uint32_t *arg
 uint32_t ObjUntyped::Map_AcceptCellWithoutHits(void)
 {
     uint32_t cell = (uint32_t)this;
-    uint32_t candidate_cell;
-    candidate_cell = cell;
+    uint32_t potential_target_cell;
+    potential_target_cell = cell;
     uint32_t eax;
     eax = ((struct ObjUntyped *)(cell))->Map_IsCellBlocked();
     if (eax == 0) {
-        goto	loc_41adc2;
+        goto	test_cell_center;
     }
     eax = 0;
-    goto	loc_41adc1;
+    goto	done;
 
-loc_41adc2:
+test_cell_center:
     uint32_t cell_center;
     cell_center = ((struct ObjUntyped *)(cell))->Grid_GetCellCenter();
     eax = ((struct ObjUntyped *)((uint32_t)(uintptr_t)&cell_center))->Grid_HasPointHit();
     eax = ~eax;
-    eax = eax & candidate_cell;
-loc_41adc1:
+    eax = eax & potential_target_cell;
+done:
     return eax;
 }
 
@@ -1176,8 +1176,8 @@ uint32_t ObjUntyped::Map_AcceptCellWithoutVehicle(void)
     }
 
     do {
-        uint32_t packed_kind = ((uint32_t)node->object_id >> 22) & 0xf;
-        if (packed_kind == 3) {
+        uint32_t packed_type = ((uint32_t)node->object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+        if (packed_type == 3) {
             return 0;
         }
         node = node->next;
@@ -1198,7 +1198,7 @@ uint32_t AM_FASTCALL ArmyItem_Deploy(struct ArmyItem *item, int16_t deploy_angle
 
     if (((struct ObjUntyped *)(cell))->Map_AcceptCellWithoutVehicle() == 0 && vehicle_address == 0) {
         ((struct ArmyItem *)(item))->Object_FormatDescription();
-        Nop_423710();
+        Indicator_Nop();
         cell = Map_FindCellInSquareRings((uintptr_t)item, cell, 100, am_fnaddr_of(&ObjUntyped::Map_AcceptCellWithoutVehicle));
         if (cell == 0)
             return 0;
@@ -1253,7 +1253,7 @@ uint32_t AM_FASTCALL ArmyItem_PlaceTroopers(struct ArmyItem *item, uint32_t depl
 
     do {
         uint32_t trooper_position;
-        trooper_position = ((struct ArmyItem *)(esi))->ArmyItem_FindTrooperPlacement(deploy_position);
+        trooper_position = ((struct ArmyItem *)(esi))->FindTrooperPlacement(deploy_position);
         Trooper_PlaceSprite(*ebx, deploy_angle, trooper_position);
 
         ebx++;
@@ -1336,14 +1336,14 @@ uint32_t Armies_ResetOrders(void)
 }
 
 /* 0x41b1a0 */
-uint32_t AM_FASTCALL Army_IssueItemOrders(struct ArmyItem *item, uint32_t order_kind, uint32_t target_position, uint32_t target_address, uint32_t a5)
+uint32_t AM_FASTCALL Army_IssueItemOrders(struct ArmyItem *item, uint32_t order_type, uint32_t target_position, uint32_t target_address, uint32_t a5)
 {
     uint32_t eax;
     uint32_t sound_code;
     struct Army *army;
     struct ArmyItem *cur;
 
-    army = Army_Get((int32_t)((item->object_id >> 0x1a) & 7) - 1);
+    army = Army_Get((int32_t)OBJID_ARMY_PLUS1(item->object_id) - 1);
 
     sound_code = 9;
     if ((uint16_t)target_position != 0 && Point_AreEqual(item->position, target_position) == 0) {
@@ -1352,7 +1352,7 @@ uint32_t AM_FASTCALL Army_IssueItemOrders(struct ArmyItem *item, uint32_t order_
     ((struct ObjUntyped *)((int32_t)sound_code))->Audio_StartSoundForCode();
 
     if (g_game->network_role != 0 || g_game->boot_camp_active != 0) {
-        return ArmyItem_IssueSelectedOrder((struct Sarge *)item, (int32_t)order_kind, target_position,
+        return ArmyItem_IssueSelectedOrder((struct Sarge *)item, (int32_t)order_type, target_position,
                          (struct Sarge *)(uintptr_t)target_address, a5);
     }
 
@@ -1367,7 +1367,7 @@ uint32_t AM_FASTCALL Army_IssueItemOrders(struct ArmyItem *item, uint32_t order_
         if (cur->pending_count == 0) {
             eax = cur->deployment_state;
             if (eax != 0 && eax != 6 && eax != 1) {
-                eax = ArmyItem_IssueSelectedOrder((struct Sarge *)cur, (int32_t)order_kind, target_position,
+                eax = ArmyItem_IssueSelectedOrder((struct Sarge *)cur, (int32_t)order_type, target_position,
                                 (struct Sarge *)(uintptr_t)target_address, a5);
             }
         }
@@ -1378,7 +1378,7 @@ uint32_t AM_FASTCALL Army_IssueItemOrders(struct ArmyItem *item, uint32_t order_
 }
 
 /* 0x41b270 */
-uint32_t AM_FASTCALL ArmyItem_IssueSelectedOrder(struct Sarge *item, int32_t order_kind, uint32_t target_position, struct Sarge *target_object, uint32_t a5)
+uint32_t AM_FASTCALL ArmyItem_IssueSelectedOrder(struct Sarge *item, int32_t order_type, uint32_t target_position, struct Sarge *target_object, uint32_t a5)
 {
     struct Sarge *esi;
     uint32_t order_position;
@@ -1392,21 +1392,21 @@ uint32_t AM_FASTCALL ArmyItem_IssueSelectedOrder(struct Sarge *item, int32_t ord
         return (uint32_t)item->action_pending;
     }
 
-    if (order_kind == 3) {
-        esi = ((struct ObjUntyped *)((int32_t)(((item->field_0x000 >> 0x1a) & 7) - 1)))->Army_GetSarge();
+    if (order_type == 3) {
+        esi = ((struct ObjUntyped *)((int32_t)(OBJID_ARMY_PLUS1(item->object_id) - 1)))->Army_GetSarge();
         order_position = g_emptyPosition;
     } else {
         esi = target_object;
         order_position = target_position;
     }
 
-    if (esi != NULL && ((struct ObjUntyped *)(esi->cell))->Map_IsCellBlocked() != 0 && ((esi->field_0x000 >> 0x16) & 0xf) != 6) {
+    if (esi != NULL && ((struct ObjUntyped *)(esi->cell))->Map_IsCellBlocked() != 0 && OBJID_TYPE(esi->object_id) != OBJ_TYPE_SARGE) {
         order_position = esi->position;
     }
 
-    target_mode = (order_kind == 2) ? 3 : 2;
+    target_mode = (order_type == 2) ? 3 : 2;
 
-    return ArmyItem_SetOrder((int32_t)(intptr_t)item, order_kind, order_position, (int32_t)(intptr_t)esi, 1, target_mode, target_mode,
+    return ArmyItem_SetOrder((int32_t)(intptr_t)item, order_type, order_position, (int32_t)(intptr_t)esi, 1, target_mode, target_mode,
                      0xfffffffeu, 0);
 }
 
@@ -1414,19 +1414,19 @@ uint32_t AM_FASTCALL ArmyItem_IssueSelectedOrder(struct Sarge *item, int32_t ord
 void Armies_UpdateOrdersAndSightings(void)
 {
     g_armyUpdateTimeMs = (uint32_t)g_game->simulation_time_ms;
-    if (g_game->substate != 2)
+    if (g_game->substate != PLAY_SETUP_SUB_STATE)
         Armies_RefreshTargets();
-    Nop_41d340();
+    Armies_NopBracket();
     Armies_UpdateItemDeploymentStates();
     Armies_UpdateWaypointDeadlines();
     Armies_UpdateTrooperTargets();
     Armies_CleanupTargetsAndUpdateTroopers();
     Armies_RecordSightings();
-    Nop_41d340();
+    Armies_NopBracket();
 }
 
 /* 0x41b350 */
-uint32_t ArmyItem::ArmyItem_Deactivate(void)
+uint32_t ArmyItem::Deactivate(void)
 {
     struct ArmyItem * item_to_deactivate = this;
 
@@ -1452,7 +1452,7 @@ uint32_t ArmyItem::ArmyItem_Deactivate(void)
 
     g_selectedItem = 0;
 
-    army = Army_Get((int32_t)(((uint32_t)item_to_deactivate->object_id >> 26) & 7) - 1);
+    army = Army_Get((int32_t)OBJID_ARMY_PLUS1((uint32_t)item_to_deactivate->object_id) - 1);
     items_begin = army->items_begin;
     items_end = army->items_end;
 
@@ -1474,7 +1474,7 @@ uint32_t ArmyItem::ArmyItem_Deactivate(void)
 }
 
 /* 0x41b3d0 */
-uint32_t ArmyItem::ArmyItem_ReturnToRoster(void)
+uint32_t ArmyItem::ReturnToRoster(void)
 {
     struct ArmyItem * item = this;
 
@@ -1483,10 +1483,10 @@ uint32_t ArmyItem::ArmyItem_ReturnToRoster(void)
     item->follow_target = 0;
 
     if (target_node != 0) {
-        Nop_41d340();
+        Armies_NopBracket();
         ((struct ObjUntyped *)((void *)item->link_object))->NodeList_UnlinkOwner();
         item->link_object = 0;
-        Nop_41d340();
+        Armies_NopBracket();
     }
 
     for (int32_t i = 0; i <= item->last_trooper_index; i++) {
@@ -1497,7 +1497,7 @@ uint32_t ArmyItem::ArmyItem_ReturnToRoster(void)
 }
 
 /* 0x41b440 */
-void Army::Army_ReleaseItems(void)
+void Army::ReleaseItems(void)
 {
     struct Army * army = this;
     if (army->cell_buffer != NULL) {
@@ -1505,7 +1505,7 @@ void Army::Army_ReleaseItems(void)
         army->cell_buffer = NULL;
     }
     for (struct ArmyItem *it = army->items_begin; it < army->items_end; it++)
-        ((struct ArmyItem *)(it))->ArmyItem_Release();
+        ((struct ArmyItem *)(it))->Release();
 }
 
 /* 0x41b480 */
@@ -1525,13 +1525,13 @@ void Sprites_ReleaseUnitCatalogs(void)
 }
 
 /* 0x41b4e0 */
-uint32_t Nop_41b4e0(void)
+uint32_t Armies_Nop2(void)
 {
     return 0;
 }
 
 /* 0x41b4f0 */
-uint32_t Nop_41b4f0(void)
+uint32_t Armies_Nop3(void)
 {
     return 0;
 }
@@ -1548,7 +1548,7 @@ uint32_t Army_FindNextWithFirstDwordSetLoop(void)
             items_begin += 0x2c4;
         }
         army_index = ((struct ObjUntyped *)(army_index))->Army_FindNextActive();
-    } while (army_index < 4);
+    } while (army_index < ARMY_COUNT);
     return (uint32_t)army_index;
 }
 
@@ -1561,7 +1561,7 @@ int32_t ObjUntyped::ArmyItem_GetTrooperSlotCount(void)
 }
 
 /* 0x41b540 */
-int32_t ArmyItem::ArmyItem_GetMaxWeaponRange(void)
+int32_t ArmyItem::GetMaxWeaponRange(void)
 {
     struct ArmyItem * item = this;
     int32_t max_range = 0;
@@ -1634,7 +1634,7 @@ struct ArmyItem * ObjUntyped::Army_FindItemById(void)
     struct ArmyItem *item;
     uint32_t item_number;
 
-    army_index = (int32_t)(((int32_t)id >> 0x1a) & 7) - 1;
+    army_index = (int32_t)OBJID_ARMY_PLUS1((int32_t)id) - 1;
     if (g_armies[army_index].active == 0) {
         return NULL;
     }
@@ -1789,7 +1789,7 @@ int32_t ObjUntyped::Army_FindNextObjectAtGameTime(void)
     for (;;) {
         resume_army = 1;
         if (this_ptr != NULL) {
-            resume_army = (((int32_t)this_ptr->object_id >> 26) & 7) - 1;
+            resume_army = OBJID_ARMY_PLUS1((int32_t)this_ptr->object_id) - 1;
         }
 
         for (;;) {

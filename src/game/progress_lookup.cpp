@@ -13,7 +13,7 @@
 /* 0x423040 */
 int32_t ObjUntyped::Campaign_HasId(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t campaign_id = (uint32_t)this;
 
     int32_t campaign_count = g_campaignCount;
     struct AiDefaultRecord **arr = g_campaignRecords;
@@ -24,7 +24,7 @@ int32_t ObjUntyped::Campaign_HasId(void)
         struct AiDefaultRecord *entry = arr[campaign_index];
         if (entry != NULL) {
             int16_t entry_id = (int16_t)entry->campaign_id;
-            if (entry_id == (int32_t)arg_1) {
+            if (entry_id == (int32_t)campaign_id) {
                 found = 1;
             }
         }
@@ -38,7 +38,7 @@ int32_t ObjUntyped::Campaign_HasId(void)
 }
 
 /* 0x423090 */
-int32_t AM_FASTCALL Campaign_FindScenario(int32_t campaign, uint32_t arg_2)
+int32_t AM_FASTCALL Campaign_FindScenario(int32_t campaign, uint32_t scenario_id)
 {
     struct AiDefaultRecord *record = (struct AiDefaultRecord *)campaign;
     int32_t count = record->scenario_count;
@@ -46,7 +46,7 @@ int32_t AM_FASTCALL Campaign_FindScenario(int32_t campaign, uint32_t arg_2)
 
     while (scenario_index < count) {
         struct AiDefaultSubRecord *sub = &record->scenarios[scenario_index];
-        if ((uint32_t)(uint16_t)sub->scenario_id == arg_2)
+        if ((uint32_t)(uint16_t)sub->scenario_id == scenario_id)
             return (int32_t)sub;
         scenario_index++;
     }
@@ -62,7 +62,7 @@ int32_t Terrain_FindNameIndex(void)
     int32_t terrain_index;
     terrain_index = 0;
     uint32_t * name_entry;
-    name_entry = (uint32_t *)a_4b3860;
+    name_entry = (uint32_t *)g_terrainNames;
 
     while (1) {
         uint8_t * table_name;
@@ -159,7 +159,7 @@ done:
 }
 
 /* 0x4232d0 */
-uint32_t g_4fe708_Get(void)
+uint32_t Get_g_variantDefinitionCount(void)
 {
     return g_variantDefinitionCount;
 }

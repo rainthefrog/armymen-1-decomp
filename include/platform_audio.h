@@ -10,13 +10,13 @@ static inline int platform_audio_sliders_on(void)
     return on;
 }
 
-static inline int platform_audio_scale(int level, unsigned int kind, int full)
+static inline int platform_audio_scale(int level, unsigned int type, int full)
 {
     unsigned int slider;
     int r;
     if (level <= 0 || !platform_audio_sliders_on())
         return level;
-    slider = kind == 1 ? g_sfxVolume : kind == 8 ? g_musicVolume : g_voiceVolume;
+    slider = type == 1 ? g_sfxVolume : type == 8 ? g_musicVolume : g_voiceVolume;
     if (slider >= 100)
         return level;
     r = (int)((unsigned int)level * slider / 100);
@@ -24,6 +24,6 @@ static inline int platform_audio_scale(int level, unsigned int kind, int full)
         r = 1;
     return r;
 }
-#define PLATFORM_AUDIO_SCALE(level, kind) platform_audio_scale((level), (kind), 100)
-#define PLATFORM_AUDIO_SCALE_FULL(level, kind) platform_audio_scale((level), (kind), 0)
+#define PLATFORM_AUDIO_SCALE(level, type) platform_audio_scale((level), (type), 100)
+#define PLATFORM_AUDIO_SCALE_FULL(level, type) platform_audio_scale((level), (type), 0)
 #endif

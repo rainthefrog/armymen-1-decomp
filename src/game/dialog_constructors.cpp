@@ -3,46 +3,46 @@
 
 #define DLG_ON_MOVE_PREFIX() Screen_RequestRedraw()
 
-class vt_4a1770 : public CDialog {
+class HostWaitingDialog : public CDialog {
 public:
-    vt_4a1770(CWnd *pParent = NULL);
-    virtual ~vt_4a1770();
+    HostWaitingDialog(CWnd *pParent = NULL);
+    virtual ~HostWaitingDialog();
 protected:
     virtual void DoDataExchange(CDataExchange *pDX);
     afx_msg void OnMove(int x, int y);
     DECLARE_MESSAGE_MAP()
 };
 
-vt_4a1770::vt_4a1770(CWnd *pParent) : CDialog(0xc3, pParent) {}
-vt_4a1770::~vt_4a1770() {}
-void vt_4a1770::DoDataExchange(CDataExchange *) {}
-BEGIN_MESSAGE_MAP(vt_4a1770, CDialog)
+HostWaitingDialog::HostWaitingDialog(CWnd *pParent) : CDialog(0xc3, pParent) {}
+HostWaitingDialog::~HostWaitingDialog() {}
+void HostWaitingDialog::DoDataExchange(CDataExchange *) {}
+BEGIN_MESSAGE_MAP(HostWaitingDialog, CDialog)
     ON_WM_MOVE()
 END_MESSAGE_MAP()
-void vt_4a1770::OnMove(int, int)
+void HostWaitingDialog::OnMove(int, int)
 {
     DLG_ON_MOVE_PREFIX();
     Default();
     ::RedrawWindow(m_hWnd, NULL, NULL, DLG_REDRAW_FLAGS);
 }
 
-class vt_4a1848 : public CDialog {
+class JoinWaitingDialog : public CDialog {
 public:
-    vt_4a1848(CWnd *pParent = NULL);
-    virtual ~vt_4a1848();
+    JoinWaitingDialog(CWnd *pParent = NULL);
+    virtual ~JoinWaitingDialog();
 protected:
     virtual void DoDataExchange(CDataExchange *pDX);
     afx_msg void OnMove(int x, int y);
     DECLARE_MESSAGE_MAP()
 };
 
-vt_4a1848::vt_4a1848(CWnd *pParent) : CDialog(0xc4, pParent) {}
-vt_4a1848::~vt_4a1848() {}
-void vt_4a1848::DoDataExchange(CDataExchange *) {}
-BEGIN_MESSAGE_MAP(vt_4a1848, CDialog)
+JoinWaitingDialog::JoinWaitingDialog(CWnd *pParent) : CDialog(0xc4, pParent) {}
+JoinWaitingDialog::~JoinWaitingDialog() {}
+void JoinWaitingDialog::DoDataExchange(CDataExchange *) {}
+BEGIN_MESSAGE_MAP(JoinWaitingDialog, CDialog)
     ON_WM_MOVE()
 END_MESSAGE_MAP()
-void vt_4a1848::OnMove(int, int)
+void JoinWaitingDialog::OnMove(int, int)
 {
     DLG_ON_MOVE_PREFIX();
     Default();
@@ -144,7 +144,7 @@ uint32_t DialogRes206_RunModal(const char *text, int32_t mode)
 
 }
 
-typedef char assert_size_vt_4a1770[sizeof(vt_4a1770) == 0x5c ? 1 : -1];
-typedef char assert_size_vt_4a1848[sizeof(vt_4a1848) == 0x5c ? 1 : -1];
+typedef char assert_size_HostWaitingDialog[sizeof(HostWaitingDialog) == 0x5c ? 1 : -1];
+typedef char assert_size_JoinWaitingDialog[sizeof(JoinWaitingDialog) == 0x5c ? 1 : -1];
 typedef char assert_size_Dialog205[sizeof(Dialog205) == 0x64 ? 1 : -1];
 typedef char assert_size_DialogRes206[sizeof(DialogRes206) == 0x64 ? 1 : -1];

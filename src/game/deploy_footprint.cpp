@@ -12,7 +12,7 @@
 #include "globals_auto.h"
 
 /* 0x4162d0 */
-uint32_t AM_FASTCALL Map_CanPlaceFootprint(uint32_t arg_1, int32_t footprint)
+uint32_t AM_FASTCALL Map_CanPlaceFootprint(uint32_t unknown_forwarded_argument, int32_t footprint)
 {
 
     struct FootprintMask *mask = (struct FootprintMask *)(uintptr_t)footprint;
@@ -28,7 +28,7 @@ uint32_t AM_FASTCALL Map_CanPlaceFootprint(uint32_t arg_1, int32_t footprint)
             if (*mask_row & cell_bit) {
                 if (!Map_IsCellClear((int32_t)column_index + mask->origin_x,
                                (int32_t)row_index + mask->origin_y,
-                               arg_1)) {
+                               unknown_forwarded_argument)) {
                     return 0;
                 }
             }
@@ -44,7 +44,7 @@ uint32_t AM_FASTCALL Map_CanPlaceFootprint(uint32_t arg_1, int32_t footprint)
 }
 
 /* 0x416350 */
-uint32_t AM_FASTCALL Map_IsCellClear(int32_t cell_x, int32_t cell_y, uint32_t arg_3)
+uint32_t AM_FASTCALL Map_IsCellClear(int32_t cell_x, int32_t cell_y, uint32_t unknown_unused_argument)
 {
     int32_t x;
     x = cell_x;
@@ -95,14 +95,14 @@ void ObjUntyped::Map_DecrementFootprintOccupancy(void)
 }
 
 /* 0x416430 */
-void Vehicle::Vehicle_RemoveFootprint(void)
+void Vehicle::RemoveFootprint(void)
 {
     struct Vehicle * vehicle = this;
     ((struct ObjUntyped *)(&vehicle->footprint_mask))->Map_DecrementFootprintOccupancy();
 }
 
 /* 0x416440 */
-void Vehicle::Vehicle_AddFootprint(void)
+void Vehicle::AddFootprint(void)
 {
     struct Vehicle * vehicle = this;
     const struct FootprintMask *footprint = &vehicle->footprint_mask;
@@ -121,14 +121,14 @@ void Vehicle::Vehicle_AddFootprint(void)
 }
 
 /* 0x4164e0 */
-uint32_t Vehicle::Vehicle_ClearRegisteredFootprint(void)
+uint32_t Vehicle::ClearRegisteredFootprint(void)
 {
     struct Vehicle * vehicle = this;
 
     if (vehicle->footprint_state != 2)
         return 0;
 
-    ((struct Vehicle *)(vehicle))->Vehicle_RemoveFootprint();
+    ((struct Vehicle *)(vehicle))->RemoveFootprint();
     vehicle->footprint_state = 0;
     return 2;
 }
@@ -138,13 +138,13 @@ void AM_FASTCALL Vehicle_RegisterFootprint(struct Vehicle *vehicle, int32_t regi
 {
 
     if (register_footprint != 0) {
-        ((struct Vehicle *)(vehicle))->Vehicle_AddFootprint();
+        ((struct Vehicle *)(vehicle))->AddFootprint();
         vehicle->footprint_state = 2;
     }
 }
 
 /* 0x416530 */
-uint32_t AM_FASTCALL Map_CountFootprintAndOccupiedCells(uint32_t arg_1, int32_t footprint, void *covered_count_out, void *blocked_count_out)
+uint32_t AM_FASTCALL Map_CountFootprintAndOccupiedCells(uint32_t unknown_forwarded_argument, int32_t footprint, void *covered_count_out, void *blocked_count_out)
 {
     struct FootprintMask *mask = (struct FootprintMask *)(uintptr_t)footprint;
     uint32_t *covered_count = (uint32_t *)covered_count_out;
@@ -163,7 +163,7 @@ uint32_t AM_FASTCALL Map_CountFootprintAndOccupiedCells(uint32_t arg_1, int32_t 
                 *covered_count += 1;
                 eax = Map_IsCellClear(mask_column + (int32_t)mask->origin_x,
                                 mask_row + (int32_t)mask->origin_y,
-                                arg_1);
+                                unknown_forwarded_argument);
                 if (eax == 0) {
                     *blocked_count += 1;
                     eax = (uint32_t)(uintptr_t)blocked_count_out;
@@ -193,7 +193,7 @@ void AM_FASTCALL Map_CountFootprintAndBlockedCells(uint32_t n, const struct Foot
 }
 
 /* 0x416670 */
-uint32_t AM_FASTCALL Map_IsCellBelowBlockThreshold(int32_t cell_x, int32_t cell_y, uint32_t arg_3)
+uint32_t AM_FASTCALL Map_IsCellBelowBlockThreshold(int32_t cell_x, int32_t cell_y, uint32_t unknown_unused_argument)
 {
     int32_t x;
     x = cell_x;
@@ -239,7 +239,7 @@ done:
 }
 
 /* 0x4166c0 */
-uint32_t Nop_4166c0(void)
+uint32_t Deploy_Nop(void)
 {
     return 0;
 }
@@ -301,7 +301,7 @@ uint32_t AM_FASTCALL FootprintMask_ContainsCell(int32_t cell_x, int32_t cell_y, 
 int32_t AM_FASTCALL Army_FindItemAtCell(uint32_t cell_x, uint32_t cell_y)
 {
 
-    for (int32_t army_index = 0; army_index < 4; army_index++) {
+    for (int32_t army_index = 0; army_index < ARMY_COUNT; army_index++) {
         struct Army *army = Army_Get(army_index);
 
         if ((int8_t)army->vehicle_count <= 0) {
@@ -361,52 +361,52 @@ uint32_t Vehicle_LoadSprites(void)
         loaded_count += 0xbe;
         for (army_index = 0; army_index < 2; army_index++) {
             SpriteCatalog_ResetByteCounts();
-            lib_sprintf(sprite_name, g_pathJoinFormat, (const char *)(uintptr_t)((struct ObjUntyped *)(index))->Vehicle_GetTypeName(), g_4b2b68_names[army_index]);
+            lib_sprintf(sprite_name, g_pathJoinFormat, (const char *)(uintptr_t)((struct ObjUntyped *)(index))->Vehicle_GetTypeName(), g_vehicleSpriteFileNames[army_index]);
             catalog = SpriteCatalog_LoadFile(sprite_name, 0x480);
             if (catalog != 0) {
-                CSpriteCatalog_ForwardSlotBuild((uint32_t)catalog, (uint32_t)(uintptr_t)g_4b2abc_tables[index - 1]);
-                g_4f72d8_objs[index][army_index] = catalog;
+                CSpriteCatalog_ForwardSlotBuild((uint32_t)catalog, (uint32_t)(uintptr_t)g_vehicleFirstSetSlotTables[index - 1]);
+                g_vehicleFirstSetCatalogs[index][army_index] = catalog;
             }
             Progress_DrawBar(progress, 0x4e20);
             progress += 0x5f;
         }
         ((struct ObjUntyped *)(index))->Vehicle_GetTypeName();
-        ((struct SlotTable *)(g_4b2abc_tables[index - 1]))->SlotTable_BorrowMissingPayloads(NULL);
+        ((struct SlotTable *)(g_vehicleFirstSetSlotTables[index - 1]))->BorrowMissingPayloads(NULL);
 
         progress = loaded_count;
         file_count += 2;
         loaded_count += 0xbe;
         for (army_index = 0; army_index < 2; army_index++) {
             SpriteCatalog_ResetByteCounts();
-            lib_sprintf(sprite_name, g_pathJoinFormat, (const char *)(uintptr_t)((struct ObjUntyped *)(index))->Vehicle_GetTypeName(), g_4b2b70_names[army_index]);
+            lib_sprintf(sprite_name, g_pathJoinFormat, (const char *)(uintptr_t)((struct ObjUntyped *)(index))->Vehicle_GetTypeName(), g_vehicleSecondSpriteFileNames[army_index]);
             catalog = SpriteCatalog_LoadFile(sprite_name, 0x480);
             if (catalog != 0) {
-                CSpriteCatalog_ForwardSlotBuild((uint32_t)catalog, (uint32_t)(uintptr_t)g_4b2ad4_tables[index - 1]);
-                g_4f72a8_objs[index][army_index] = catalog;
+                CSpriteCatalog_ForwardSlotBuild((uint32_t)catalog, (uint32_t)(uintptr_t)g_vehicleSecondSetSlotTables[index - 1]);
+                g_vehicleSecondSetCatalogs[index][army_index] = catalog;
             }
             Progress_DrawBar(progress, 0x4e20);
             progress += 0x5f;
         }
         ((struct ObjUntyped *)(index))->Vehicle_GetTypeName();
-        ((struct SlotTable *)(g_4b2ad4_tables[index - 1]))->SlotTable_BorrowMissingPayloads(NULL);
+        ((struct SlotTable *)(g_vehicleSecondSetSlotTables[index - 1]))->BorrowMissingPayloads(NULL);
     }
 
     loaded_count = file_count * 0x5f + 0x2ee0;
     for (file_index = 0; file_index < 2; file_index++) {
         uint32_t flags = 0x80;
 
-        if (crt_strncmp(crt_strupr(g_4b2b78_names[file_index]), g_shadowSpriteName, 4) == 0) {
+        if (crt_strncmp(crt_strupr(g_sharedVehicleSpriteFileNames[file_index]), g_shadowSpriteName, 4) == 0) {
             flags = 0;
         }
-        catalog = SpriteCatalog_LoadFile(g_4b2b78_names[file_index], flags);
+        catalog = SpriteCatalog_LoadFile(g_sharedVehicleSpriteFileNames[file_index], flags);
         if (catalog != 0) {
-            CSpriteCatalog_ForwardSlotBuild((uint32_t)catalog, (uint32_t)(uintptr_t)&g_4b2b18_table);
+            CSpriteCatalog_ForwardSlotBuild((uint32_t)catalog, (uint32_t)(uintptr_t)&g_vehicleTable);
             g_sharedVehicleSpriteCatalogs[file_index] = (void *)(uintptr_t)catalog;
         }
         Progress_DrawBar(loaded_count, 0x4e20);
         loaded_count += 0x5f;
     }
-    ((struct SlotTable *)(&g_4b2b18_table))->SlotTable_BorrowMissingPayloads(NULL);
+    ((struct SlotTable *)(&g_vehicleTable))->BorrowMissingPayloads(NULL);
     g_vehicleSpritesLoaded = 1;
     Geometry_BuildFootprintSpans();
     return g_vehicleSpritesLoaded;
@@ -451,7 +451,7 @@ uint32_t AM_FASTCALL Vehicle_GetWeaponOrigin(struct Vehicle *vehicle, int16_t *o
 }
 
 /* 0x416c60 */
-uint32_t Vehicle::Vehicle_FireWeapon(void)
+uint32_t Vehicle::FireWeapon(void)
 {
     struct Vehicle * vehicle = this;
 
@@ -460,8 +460,8 @@ uint32_t Vehicle::Vehicle_FireWeapon(void)
         return 0;
     }
 
-    if (((struct ObjUntyped *)((((int32_t)vehicle->object_id >> 26) & 7) - 1))->Army_IsLocallyControlled() != 0) {
-        if (((struct Weapon *)(weapon))->Weapon_IsReloaded() == 0 || weapon->use_count == 0) {
+    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1((int32_t)vehicle->object_id) - 1))->Army_IsLocallyControlled() != 0) {
+        if (((struct Weapon *)(weapon))->IsReloaded() == 0 || weapon->use_count == 0) {
             return 0;
         }
         if (weapon->use_count > 0) {
@@ -475,7 +475,7 @@ uint32_t Vehicle::Vehicle_FireWeapon(void)
 
     uint32_t fire_origin = (uint32_t)vehicle;
     Vehicle_GetWeaponOrigin(vehicle, (int16_t *)&fire_origin);
-    ((struct Vehicle *)(vehicle))->Vehicle_SetFireRangeAndAngle(fire_origin);
+    ((struct Vehicle *)(vehicle))->SetFireRangeAndAngle(fire_origin);
 
     uint32_t id = vehicle->object_id;
     uint32_t terrain_height = ((struct ObjectHeader *)((struct ObjectHeader *)vehicle))->Object_GetTerrainHeight();
@@ -483,14 +483,14 @@ uint32_t Vehicle::Vehicle_FireWeapon(void)
     uint32_t range = vehicle->fire_range;
     uint32_t fire_height = ((struct ObjectHeader *)((struct ObjectHeader *)vehicle))->Object_GetTerrainHeight() + 8;
 
-    Weapon_DispatchFire((((int32_t)vehicle->object_id >> 26) & 7) - 1, weapon,
+    Weapon_DispatchFire(OBJID_ARMY_PLUS1((int32_t)vehicle->object_id) - 1, weapon,
               (const struct tagPOINTS *)&fire_origin, fire_height, range, angle, terrain_height, id);
 
     return 0;
 }
 
 /* 0x416d10 */
-uint32_t Vehicle::Vehicle_SetFireRangeAndAngle(uint32_t fire_origin)
+uint32_t Vehicle::SetFireRangeAndAngle(uint32_t fire_origin)
 {
     struct Vehicle * vehicle = this;
     uint64_t range_and_angle = Weapon_ComputeFireAngleAndRange(vehicle->weapon, &fire_origin, (int32_t)vehicle->turret_angle, NULL);
@@ -514,7 +514,7 @@ uint32_t AM_FASTCALL Army_AllocateVehicle(uint32_t army_index, int32_t vehicle_t
         obj->deployment_state = 0;
         obj->sound_handle = -1;
         Object_SetPackedId(obj, army_index, 2, vehicle_type, (int8_t)army->vehicle_count);
-        ((struct Vehicle *)(obj))->Vehicle_InitFromType();
+        ((struct Vehicle *)(obj))->InitFromType();
         army->vehicles[(int8_t)army->vehicle_count] = obj;
         army->vehicle_count++;
 
@@ -529,9 +529,9 @@ uint32_t AM_FASTCALL Army_AllocateVehicle(uint32_t army_index, int32_t vehicle_t
                 obj->use_second_sprite = 1;
             }
             uint32_t body_remap = ((struct ObjUntyped *)(army_index))->Army_GetSlotRemap();
-            ObjE4_SetField8_4154b0(&obj->sprites[0], body_remap);
+            Sprite_SetDrawRemap(&obj->sprites[0], body_remap);
             uint32_t turret_remap = ((struct ObjUntyped *)(army_index))->Army_GetSlotRemap();
-            ObjE4_SetField8_4154b0(&obj->sprites[1], turret_remap);
+            Sprite_SetDrawRemap(&obj->sprites[1], turret_remap);
             Sprite_SetLookupId(&obj->sprites[0], (int32_t)(intptr_t)obj);
             allocation_failed = 0;
         }
@@ -543,17 +543,17 @@ uint32_t AM_FASTCALL Army_AllocateVehicle(uint32_t army_index, int32_t vehicle_t
 uint32_t ObjUntyped::Vehicle_Free(void)
 {
     int32_t vehicle = (int32_t)this;
-    ((struct Vehicle *)(vehicle))->Vehicle_ClearRegisteredFootprint();
+    ((struct Vehicle *)(vehicle))->ClearRegisteredFootprint();
     ((struct ObjUntyped *)(vehicle))->Object_FreeName();
     if (((struct Sarge *)vehicle)->owned_allocation != 0) {
         lib_free((void *)((struct Sarge *)vehicle)->owned_allocation);
         ((struct Sarge *)vehicle)->owned_allocation = 0;
     }
     if (((struct Sarge *)vehicle)->cell_node != 0) {
-        Nop_41d340();
+        Armies_NopBracket();
         ((struct ObjUntyped *)((void *)((struct Sarge *)vehicle)->cell_node))->NodeList_UnlinkOwner();
         ((struct Sarge *)vehicle)->cell_node = 0;
-        Nop_41d340();
+        Armies_NopBracket();
     }
     if (((struct Sarge *)vehicle)->sprite != 0) {
         if (((struct Sarge *)vehicle)->sprite + 0xe4 != 0) {
@@ -570,33 +570,33 @@ uint32_t ObjUntyped::Vehicle_Free(void)
 }
 
 /* 0x416f40 */
-void Vehicle::Vehicle_Deactivate(void)
+void Vehicle::Deactivate(void)
 {
     struct Vehicle * self = this;
     struct Sprite *sprite = self->sprites;
 
     self->deployment_state = 0;
     self->hit_points = 0;
-    ((struct Vehicle *)(self))->Vehicle_ClearRegisteredFootprint();
+    ((struct Vehicle *)(self))->ClearRegisteredFootprint();
 
-    int32_t army_index = (((int32_t)self->object_id >> 26) & 7) - 1;
+    int32_t army_index = OBJID_ARMY_PLUS1((int32_t)self->object_id) - 1;
     struct Sarge *obj = ((struct ObjUntyped *)(army_index))->Army_GetSarge();
     if (obj->vehicle == self) {
-        ((struct Sarge *)(obj))->Sarge_ExitVehicle();
+        ((struct Sarge *)(obj))->ExitVehicle();
     }
 
     self->requested_speed = 0;
     sprite->speed = 0;
     if (self->target_node != NULL) {
-        Nop_41d340();
+        Armies_NopBracket();
         ((struct ObjUntyped *)(self->target_node))->NodeList_UnlinkOwner();
         self->target_node = NULL;
-        Nop_41d340();
+        Armies_NopBracket();
     }
 
     Sprite_DeactivateChain(self->sprites, 1);
-    Object_SetPositionAndNotifyScripts((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a_4e3aa4);
-    ((struct Vehicle *)(self))->Vehicle_InitFromType();
+    Object_SetPositionAndNotifyScripts((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)g_emptyPositionAddress);
+    ((struct Vehicle *)(self))->InitFromType();
 }
 
 /* 0x416fd0 */
@@ -614,8 +614,8 @@ uint32_t AM_FASTCALL Army_ClaimAndDeployVehicle(uint32_t army_index, uint32_t ve
 uint32_t ObjUntyped::Map_GetCellWithRequiredFlag(void)
 {
     uint32_t point = (uint32_t)this;
-    uint32_t candidate_cell = ((struct ObjUntyped *)(point))->Map_AcceptCellWithoutVehicle();
-    if (candidate_cell != 0) {
+    uint32_t potential_target_cell = ((struct ObjUntyped *)(point))->Map_AcceptCellWithoutVehicle();
+    if (potential_target_cell != 0) {
         uint32_t flagged_cell = ((struct ObjUntyped *)(point))->Map_GetCellWithDirectionFlag();
         int32_t flag_mask = -(int32_t)(flagged_cell != 0);
         return (uint32_t)((int32_t)point & flag_mask);
@@ -626,16 +626,16 @@ uint32_t ObjUntyped::Map_GetCellWithRequiredFlag(void)
 /* 0x417010 */
 uint32_t AM_FASTCALL Vehicle_Deploy(struct Vehicle *vehicle, int16_t *deploy_point, int16_t deploy_angle)
 {
-    int32_t type_index = (int32_t)((vehicle->object_id >> 16) & 0x3f) - 1;
-    if (((vehicle->object_id >> 26) & 7) != 1 && g_game->network_role == 0)
+    int32_t type_index = (int32_t)OBJID_SUBTYPE(vehicle->object_id) - 1;
+    if (OBJID_ARMY_PLUS1(vehicle->object_id) != 1 && g_game->network_role == 0)
         vehicle->collision_mode = 1;
-    ((struct Vehicle *)(vehicle))->Vehicle_InitFromType();
+    ((struct Vehicle *)(vehicle))->InitFromType();
 
     uint32_t cell_index = (int16_t)(deploy_point[1] >> 4) * (int32_t)g_mapCellWidth + (int16_t)(deploy_point[0] >> 4);
     if (((struct ObjUntyped *)(cell_index))->Map_AcceptCellWithoutVehicle() == 0 || ((struct ObjUntyped *)(cell_index))->Map_GetCellWithDirectionFlag() == 0) {
         int32_t point_y = deploy_point[1];
         int32_t point_x = deploy_point[0];
-        fn_423710_log(g_illegalDeploymentFormat, ((struct ArmyItem *)((struct ArmyItem *)vehicle))->Object_FormatDescription(), point_x, point_y);
+        Indicator_Nop_log(g_illegalDeploymentFormat, ((struct ArmyItem *)((struct ArmyItem *)vehicle))->Object_FormatDescription(), point_x, point_y);
         cell_index = Map_FindCellInSquareRings((uintptr_t)vehicle, cell_index, 100, &ObjUntyped::Map_GetCellWithRequiredFlag);
         deploy_point[0] = (int16_t)((cell_index % g_mapCellWidth) << 4);
         uint32_t row = (cell_index / g_mapCellWidth) << 4;
@@ -650,13 +650,13 @@ uint32_t AM_FASTCALL Vehicle_Deploy(struct Vehicle *vehicle, int16_t *deploy_poi
     vehicle->angle_delta = 0;
     vehicle->deploy_reset_word = 0;
     Sprite_InitSequenceAndPosition(vehicle->sprites, (uint16_t)vehicle->position[0], (uint16_t)vehicle->position[1],
-              ((int16_t **)a_4b2ab8)[type_index], 0x51, deploy_angle, -128);
-    ((struct Sprite *)(vehicle->sprites))->Sprite_ComputePivotExtents();
+              ((int16_t **)g_vehicleSpriteSequences)[type_index], 0x51, deploy_angle, -128);
+    ((struct Sprite *)(vehicle->sprites))->ComputePivotExtents();
     Sprite_ActivateChain(vehicle->sprites, 0);
     if (vehicle->use_second_sprite != 0) {
         vehicle->turret_angle = vehicle->direction;
         Sprite_InitSequenceAndPosition(&vehicle->sprites[1], (uint16_t)vehicle->position[0], (uint16_t)vehicle->position[1],
-                  ((int16_t **)a_4b2ad0)[type_index], 0x51, vehicle->direction, -128);
+                  ((int16_t **)g_vehicleSecondSpriteSequences)[type_index], 0x51, vehicle->direction, -128);
         Sprite_ActivateChain(&vehicle->sprites[1], 0);
     }
     vehicle->requested_speed = 0;
@@ -664,20 +664,20 @@ uint32_t AM_FASTCALL Vehicle_Deploy(struct Vehicle *vehicle, int16_t *deploy_poi
     Sprite_AdvancePosition(vehicle->sprites, 0, 0);
     if (vehicle->position[0] != vehicle->sprites->x ||
         vehicle->position[1] != vehicle->sprites->y)
-        fn_423710_log(g_vehicleEdgeDeploymentFormat, ((struct ArmyItem *)((struct ArmyItem *)vehicle))->Object_FormatDescription());
+        Indicator_Nop_log(g_vehicleEdgeDeploymentFormat, ((struct ArmyItem *)((struct ArmyItem *)vehicle))->Object_FormatDescription());
     Vehicle_SetWeaponCount((int32_t)(uintptr_t)vehicle,
               (uint32_t)(int32_t)g_vehicleLoadouts[type_index].weapon_count);
-    NodeList_LinkOwner(((vehicle->object_id >> 26) & 7) - 1, 2, (struct TargetOwner *)vehicle, 0);
+    NodeList_LinkOwner(OBJID_ARMY_PLUS1(vehicle->object_id) - 1, 2, (struct TargetOwner *)vehicle, 0);
     int32_t facing = vehicle->direction;
-    int32_t kind = (int32_t)((vehicle->object_id >> 16) & 0x3f) - 1;
+    int32_t type = (int32_t)OBJID_SUBTYPE(vehicle->object_id) - 1;
     uint32_t position = vehicle->packed_point;
-    Vehicle_BuildFootprint(facing, kind, position, &vehicle->footprint_mask);
+    Vehicle_BuildFootprint(facing, type, position, &vehicle->footprint_mask);
     vehicle->pending_event_id = -2;
 
     int32_t direction = (((facing + 4) % 256) >> 3) & 0x1f;
     int32_t quarter_x = (position >> 2) & 3;
     int32_t quarter_y = (position >> 18) & 3;
-    uint8_t span = g_4eb2a8_spans[((kind * 32 + direction) * 4 + quarter_x) * 4 + quarter_y][15];
+    uint8_t span = g_footprintSpans_typed[((type * 32 + direction) * 4 + quarter_x) * 4 + quarter_y][15];
     uint32_t end = span & 0xf;
     if (span == 0x40)
         return span;
@@ -694,7 +694,7 @@ void AM_FASTCALL Vehicle_BuildFootprint(int32_t facing_angle, int32_t vehicle_ty
     footprint->origin_x = (int16_t)((point_x >> 4) - 8);
     footprint->origin_y = (int16_t)((y >> 4) - 8);
     memset(footprint->row_bits, 0, sizeof footprint->row_bits);
-    const uint8_t *footprint_record = g_4eb2a8_spans[((vehicle_type * 32 + direction_index) * 4 + quarter_x) * 4 + quarter_y];
+    const uint8_t *footprint_record = g_footprintSpans_typed[((vehicle_type * 32 + direction_index) * 4 + quarter_x) * 4 + quarter_y];
     for (int32_t r = 0; r < 16; r++) {
         int32_t row_index = footprint_record[r];
         if (row_index == 0x40)
@@ -737,7 +737,7 @@ int32_t AM_FASTCALL Army_ClaimVehicle(uint32_t army_index, int32_t vehicle_type)
     for (int32_t i = 0; i < count; i++) {
         struct ArmyItem *item = army->vehicle_items[i];
         if (item->trooper_count == 0) {
-            int32_t vehicle_id = (int32_t)((item->object_id >> 16) & 0x3f) - 1;
+            int32_t vehicle_id = (int32_t)OBJID_SUBTYPE(item->object_id) - 1;
             if (vehicle_id == vehicle_type) {
                 if (item->allocated == 0) {
                     item->allocated = 1;
@@ -750,11 +750,11 @@ int32_t AM_FASTCALL Army_ClaimVehicle(uint32_t army_index, int32_t vehicle_type)
 }
 
 /* 0x4173d0 */
-void Vehicle::Vehicle_InitFromType(void)
+void Vehicle::InitFromType(void)
 {
     struct Vehicle * vehicle = this;
 
-    int32_t type_index = (int32_t)(((vehicle->object_id >> 16) & 0x3fu) - 1u);
+    int32_t type_index = (int32_t)(((vehicle->object_id >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK_U) - 1u);
     const struct VehicleTypeRecord *vehicle_type = &g_vehicleTypeRecords[type_index];
 
     uint16_t val_08 = vehicle_type->hit_points;
@@ -769,10 +769,10 @@ void Vehicle::Vehicle_InitFromType(void)
     struct Weapon *sub = (struct Weapon *)vehicle->embedded_obj;
     vehicle->weapon = sub;
 
-    int32_t kind = vehicle_type->weapon_type;
+    int32_t type = vehicle_type->weapon_type;
     int32_t count = (int32_t)vehicle_type->weapon_count;
-    if (kind != 0) {
-        Weapon_Init(sub, kind, count);
+    if (type != 0) {
+        Weapon_Init(sub, type, count);
         Sprite_SetCurrentImage((int32_t)(uintptr_t)vehicle->weapon, (uint32_t)(uintptr_t)vehicle);
     }
 
@@ -794,7 +794,7 @@ uint32_t AM_FASTCALL Vehicle_IsFootprintClear(void *position, int32_t facing_ang
     int16_t cell_x = (int16_t)(point_x >> 4);
     int16_t cell_y = (int16_t)(point_y >> 4);
     int32_t owner = (int32_t)((struct NetConnection *)(g_netConnection))->Net_ReadSlotArmy(0);
-    const uint8_t *footprint_record = g_4eb2a8_spans[((vehicle_type * 32 + direction_index) * 4 + quarter_x) * 4 + quarter_y];
+    const uint8_t *footprint_record = g_footprintSpans_typed[((vehicle_type * 32 + direction_index) * 4 + quarter_x) * 4 + quarter_y];
 
     for (int32_t i = 0; i < 16; i++) {
         int32_t row_index = footprint_record[i];
@@ -833,7 +833,7 @@ uint32_t AM_FASTCALL Vehicle_HasArmyEntryInFootprint(void *deploy_point, int32_t
 
     uint32_t ebp = (vehicle_type << 5) + (uint32_t)t;
     uint32_t row = ((ebp * 4) + (uint32_t)quarter_x) * 4 + (uint32_t)quarter_y;
-    const uint8_t *cells = g_4eb2a8_spans[row];
+    const uint8_t *cells = g_footprintSpans_typed[row];
 
     for (int32_t r = 0; r < 16; r++) {
         uint8_t span = cells[r];
@@ -857,7 +857,7 @@ uint32_t AM_FASTCALL Vehicle_HasArmyEntryInFootprint(void *deploy_point, int32_t
 }
 
 /* 0x4176f0 */
-void Vehicle::Vehicle_UpdateMovement(void)
+void Vehicle::UpdateMovement(void)
 {
     struct Vehicle * vehicle = this;
 
@@ -908,7 +908,7 @@ void Vehicle::Vehicle_UpdateMovement(void)
         }
         Sprite_QueueTargetAngle(sprite, vehicle->sprite_angle);
         override = 1;
-    } else if (((struct ObjUntyped *)((int32_t)((vehicle->object_id >> 26) & 7) - 1))->Army_IsLocallyControlled() == 0) {
+    } else if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(vehicle->object_id) - 1))->Army_IsLocallyControlled() == 0) {
         speed = vehicle->current_speed;
         magnitude = speed < 0 ? -speed : speed;
         destination.packed = g_emptyPosition;
@@ -917,7 +917,7 @@ void Vehicle::Vehicle_UpdateMovement(void)
         if (speed < 0)
             angle |= 0xffff0000u;
         proposed.packed = Sprite_ProjectPosition(sprite, angle, limit);
-        if (Rect_ContainsPoint(a_4e3014, proposed.point_coords) == 0) {
+        if (Rect_ContainsPoint(g_movementBoundsAddress, proposed.point_coords) == 0) {
             speed = 0;
             vehicle->requested_speed = 0;
         }
@@ -945,8 +945,8 @@ void Vehicle::Vehicle_UpdateMovement(void)
                     speed = magnitude;
                 }
             }
-            uint32_t kind = (vehicle->object_id >> 16) & 63;
-            if (linked && (kind == 2 || kind == 5)) {
+            uint32_t type = (vehicle->object_id >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK;
+            if (linked && (type == 2 || type == 5)) {
                 turn = (int16_t)((2 * turn * magnitude) / vehicle->forward_speed_limit);
                 if (turn < -8)
                     turn = -8;
@@ -965,7 +965,7 @@ void Vehicle::Vehicle_UpdateMovement(void)
         limit = speed < 0 ? vehicle->reverse_speed_limit : vehicle->forward_speed_limit;
         if (linked) {
             proposed.packed = Sprite_ProjectPosition(sprite, destination.packed, limit);
-            if (Rect_ContainsPoint(a_4e3014, proposed.point_coords) == 0) {
+            if (Rect_ContainsPoint(g_movementBoundsAddress, proposed.point_coords) == 0) {
                 speed = 0;
                 vehicle->requested_speed = 0;
             }
@@ -974,7 +974,7 @@ void Vehicle::Vehicle_UpdateMovement(void)
         if (speed != 0 || turn != 0) {
             proposed.packed = Sprite_ProjectPosition(sprite, destination.packed, speed);
             Sprite_ProjectPosition(sprite, destination.packed, limit);
-            Vehicle_BuildFootprint(destination.packed, (int32_t)((vehicle->object_id >> 16) & 63) - 1,
+            Vehicle_BuildFootprint(destination.packed, (int32_t)OBJID_SUBTYPE(vehicle->object_id) - 1,
                       proposed.packed, &proposed_mask);
             FootprintMask_SubtractOverlap(&vehicle->footprint_mask, &proposed_mask, &difference_mask);
             collision = Vehicle_CollectFootprintHits(vehicle, &difference_mask, &overlap);
@@ -989,7 +989,7 @@ void Vehicle::Vehicle_UpdateMovement(void)
                 }
             } else {
                 int32_t count, blocked;
-                Map_CountFootprintAndBlockedCells(((vehicle->object_id >> 16) & 63) - 1, &proposed_mask,
+                Map_CountFootprintAndBlockedCells(OBJID_SUBTYPE(vehicle->object_id) - 1, &proposed_mask,
                           &count, &blocked);
 
                 int32_t next_collision = (int32_t)((uint32_t)collision + 1);
@@ -1039,30 +1039,30 @@ void Vehicle::Vehicle_UpdateMovement(void)
             sequence = magnitude >= 150 ? 83 : 80;
         Sprite_SetNextSequence(sprite, sequence);
     }
-    ((struct Sprite *)(sprite))->Sprite_AdvanceChainFrames();
+    ((struct Sprite *)(sprite))->AdvanceChainFrames();
 
     if (destination.point_coords[0] == 0) {
         Sprite_AdvancePosition(sprite, 1, 0);
     } else {
         sprite->packed_point = destination.packed;
-        ((struct Sprite *)(sprite))->Sprite_UpdateChainFromRoot();
+        ((struct Sprite *)(sprite))->UpdateChainFromRoot();
     }
 
     vehicle->direction = sprite->direction_index;
     if (override || speed != 0 || turn != 0) {
-        ((struct Vehicle *)(vehicle))->Vehicle_ClearRegisteredFootprint();
+        ((struct Vehicle *)(vehicle))->ClearRegisteredFootprint();
     } else if (vehicle->deployment_state == 1 && (int16_t)vehicle->footprint_state < 2) {
         if (++vehicle->footprint_state == 2)
-            ((struct Vehicle *)(vehicle))->Vehicle_AddFootprint();
+            ((struct Vehicle *)(vehicle))->AddFootprint();
     }
 
-    Vehicle_BuildFootprint(vehicle->direction, (int32_t)((vehicle->object_id >> 16) & 63) - 1,
+    Vehicle_BuildFootprint(vehicle->direction, (int32_t)OBJID_SUBTYPE(vehicle->object_id) - 1,
               vehicle->packed_point, &vehicle->footprint_mask);
-    if (((struct ObjUntyped *)((int32_t)((vehicle->object_id >> 26) & 7) - 1))->Army_IsLocallyControlled() != 0)
+    if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(vehicle->object_id) - 1))->Army_IsLocallyControlled() != 0)
         ((struct ObjUntyped *)(vehicle))->Net_QueueVehicleUpdate();
 
     vehicle->previous_turret_angle = vehicle->turret_angle;
-    ((struct Weapon *)(vehicle->weapon))->Weapon_AdvanceReload();
+    ((struct Weapon *)(vehicle->weapon))->AdvanceReload();
     if (Object_IsVisibleToArmy(0, vehicle) != 0)
         vehicle->visibility_flags &= (uint8_t)~4u;
     else
@@ -1100,7 +1100,7 @@ int32_t AM_FASTCALL Vehicle_CollectFootprintHits(struct Vehicle *vehicle, struct
     int32_t c4 = vehicle->collision_weight;
     int32_t hit_weight = 0;
     int32_t flagged_cells = 0;
-    uint32_t own_449db0 = ((struct ObjectHeader *)((struct ObjectHeader *)vehicle))->Object_GetTerrainHeight();
+    uint32_t own_terrain_height = ((struct ObjectHeader *)((struct ObjectHeader *)vehicle))->Object_GetTerrainHeight();
     int32_t speed;
     int32_t speed_limit;
     float speed_ratio;
@@ -1111,7 +1111,7 @@ int32_t AM_FASTCALL Vehicle_CollectFootprintHits(struct Vehicle *vehicle, struct
     } point;
 
     *cell_count_out = 0;
-    if (((vehicle->object_id >> 16) & 0x3f) == 3) {
+    if (OBJID_SUBTYPE(vehicle->object_id) == 3) {
         int16_t s = vehicle->current_speed;
         if (s >= 0) {
             int32_t half = vehicle->forward_speed_limit >> 1;
@@ -1145,10 +1145,10 @@ int32_t AM_FASTCALL Vehicle_CollectFootprintHits(struct Vehicle *vehicle, struct
             point.xy[1] = (int16_t)(((uint16_t)(footprint->origin_y + row) << 4) + 8);
             count = 0;
             for (o = (struct GridObject *)(uintptr_t)((struct ObjUntyped *)(point.xy))->Grid_CollectPointHits(); o != NULL; o = o->next_hit) {
-                uint32_t oid = o->first_hit.field_0x000;
+                uint32_t oid = o->first_hit.object_id;
                 int hit = 0;
-                switch (OBJID_KIND(oid)) {
-                case 3:
+                switch (OBJID_TYPE(oid)) {
+                case OBJ_TYPE_VEHICLE:
                     if (oid != vehicle_id) {
                         int32_t other = ((struct Vehicle *)o)->damage_reduction;
                         count += 3;
@@ -1164,9 +1164,9 @@ int32_t AM_FASTCALL Vehicle_CollectFootprintHits(struct Vehicle *vehicle, struct
                         }
                     }
                     break;
-                case 5:
-                case 6: {
-                    uint32_t d = own_449db0 - ((struct ObjectHeader *)(&o->first_hit))->Object_GetTerrainHeight();
+                case OBJ_TYPE_TROOPER:
+                case OBJ_TYPE_SARGE: {
+                    uint32_t d = own_terrain_height - ((struct ObjectHeader *)(&o->first_hit))->Object_GetTerrainHeight();
                     if ((int32_t)((int32_t)d < 0 ? 0u - d : d) <= 4)
                         hit = 1;
                     break;
@@ -1174,7 +1174,7 @@ int32_t AM_FASTCALL Vehicle_CollectFootprintHits(struct Vehicle *vehicle, struct
                 case 7:
                 case 8:
                 case 9: {
-                    uint32_t sub = (oid >> 16) & 0x3f;
+                    uint32_t sub = (oid >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK;
                     if (o->height_gate_signed > 0 && vehicle->collision_mode == 0)
                         count++;
                     if (sub == 2 || sub == 6 || sub == 10)
@@ -1216,15 +1216,15 @@ uint32_t AM_FASTCALL ArmyItem_AdvancePositionAndAnimation(struct ArmyItem *army_
     packed_point = (uint32_t)point_x | ((uint32_t)point_y << 16);
     sprite = army_item->sprite;
     Object_SetPositionAndNotifyScripts((uint32_t)army_item, (uint32_t)&packed_point);
-    ((struct Sprite *)(sprite))->Sprite_AdvanceChainFrames();
+    ((struct Sprite *)(sprite))->AdvanceChainFrames();
     Sprite_AdvancePosition(sprite, 0, 0);
     sprite->x = army_item->position_x;
     sprite->y = army_item->position_y;
-    return ((struct Sprite *)((int32_t)(uintptr_t)sprite))->Sprite_PositionChildren();
+    return ((struct Sprite *)((int32_t)(uintptr_t)sprite))->PositionChildren();
 }
 
 /* 0x4182e0 */
-uint32_t Vehicle::Vehicle_ApplyDrivingInput(void)
+uint32_t Vehicle::ApplyDrivingInput(void)
 {
     struct Vehicle * vehicle = this;
 
@@ -1259,11 +1259,11 @@ uint32_t Vehicle::Vehicle_ApplyDrivingInput(void)
         if (((struct Weapon *)(vehicle->weapon))->Value_IsNotOneOf_1_3_7_8_10() != 0) {
             g_fireLatch = 1;
         } else {
-            ((struct Vehicle *)(vehicle))->Vehicle_FireWeapon();
+            ((struct Vehicle *)(vehicle))->FireWeapon();
         }
     } else if (g_fireLatch != 0) {
         g_fireLatch = 0;
-        ((struct Vehicle *)(vehicle))->Vehicle_FireWeapon();
+        ((struct Vehicle *)(vehicle))->FireWeapon();
     }
 
     if ((g_controlInputBits & 0x40) || g_mouseDeltaX > 0 || g_mouseDeltaY > 0) {

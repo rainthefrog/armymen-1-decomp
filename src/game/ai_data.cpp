@@ -55,7 +55,7 @@ void ObjUntyped::Audio_SetProgressSoundStopped(void)
         struct AiDefaultRecord *rec = g_campaignRecords[table_index];
         struct AiDefaultSubRecord *sub = &rec->scenarios[Progress_FindScenarioIndex(rec, (uint32_t)g_game->scenario_id)];
         struct AiDefaultLeafRecord *leaf = &sub->missions[Progress_FindMissionIndex(sub, (uint32_t)g_game->mission_id)];
-        sound_id = leaf->sound_table[Global4e2118_Get_403700()];
+        sound_id = leaf->sound_table[Audio_GetSoundTableIndex()];
     } else {
         int32_t table_index = Terrain_FindNameIndex();
         if (table_index == -1 || g_campaignRecords[table_index] == NULL)

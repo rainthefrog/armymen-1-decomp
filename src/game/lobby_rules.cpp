@@ -24,7 +24,7 @@ uint32_t ObjUntyped::Lobby_ParseRuleFile(void)
 
     g_game->rule_checksum = 0;
     g_ruleDescriptionStart = 0;
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
     if (*rule_filename == '\0')
         return 2;
 
@@ -57,20 +57,20 @@ uint32_t ObjUntyped::Lobby_ParseRuleFile(void)
     rule_checksum_ptr = &g_game->rule_checksum;
     file_checksum = ((struct ObjUntyped *)((uint32_t)(uintptr_t)g_aiFilename))->File_ComputeXorChecksum();
     *rule_checksum_ptr ^= file_checksum;
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
 
     if (lib_fgets((char *)&g_ruleFourthLine, 0x20, file) == NULL)
         goto	done;
     ((struct ObjUntyped *)((char *)&g_ruleFourthLine))->String_StripTrailingNewline();
 
-    if (lib_fgets(a_4e3648, 0x40, file) == NULL)
+    if (lib_fgets(g_ruleBriefingImageName, 0x40, file) == NULL)
         goto	done;
-    ((struct ObjUntyped *)(a_4e3648))->String_StripTrailingNewline();
+    ((struct ObjUntyped *)(g_ruleBriefingImageName))->String_StripTrailingNewline();
 
     script_name[0] = '\0';
     for (int32_t slot = 0; lib_fgets(script_name, sizeof(script_name), file) != NULL; ++slot) {
         ((struct ObjUntyped *)(script_name))->String_StripTrailingNewline();
-        StringSlots_Set_40e730(script_name, slot);
+        StringSlots_StoreString(script_name, slot);
         rule_checksum_ptr = &g_game->rule_checksum;
         file_checksum = ((struct ObjUntyped *)(script_name))->File_ChecksumTextVariant();
         *rule_checksum_ptr ^= file_checksum;
@@ -85,19 +85,19 @@ done:
 }
 
 /* 0x468760 */
-uint32_t ReturnConst_0_468760(void)
+uint32_t LobbyRules_ReturnZero(void)
 {
     return 0;
 }
 
 /* 0x468770 */
-uint32_t Nop_468770(void)
+uint32_t LobbyRules_Nop1(void)
 {
     return 0;
 }
 
 /* 0x468780 */
-uint32_t Nop_468780(void)
+uint32_t LobbyRules_Nop2(void)
 {
     return 0;
 }

@@ -13,20 +13,35 @@
 
 #undef TreeView_InsertItem
 
+#ifndef TV_FIRST
+#define TV_FIRST                0x1100
+#endif
+#ifndef TVM_INSERTITEMA
+#define TVM_INSERTITEMA         (TV_FIRST + 0)
+#define TVM_SETIMAGELIST        (TV_FIRST + 9)
+#define TVM_GETNEXTITEM         (TV_FIRST + 10)
+#define TVM_SELECTITEM          (TV_FIRST + 11)
+#define TVM_GETITEMA            (TV_FIRST + 12)
+#define TVM_SETITEMA            (TV_FIRST + 13)
+#define TVGN_ROOT               0x0000
+#define TVGN_NEXT               0x0001
+#define TVGN_CARET              0x0009
+#endif
+
 /* 0x44f250 */
-uint32_t ObjUntyped::ProviderDialog_FilterScreenSaver(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
+uint32_t ObjUntyped::ProviderDialog_FilterScreenSaver(int32_t message, int32_t wparam, uint32_t lparam)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    if (arg_2 == 0x112 && arg_3 == 0xf140) {
+    uint32_t dialog = (uint32_t)this;
+    if (message == WM_SYSCOMMAND && wparam == SC_SCREENSAVE) {
         return 1;
     }
-    return ((struct ObjUntyped *)((void *)arg_1))->lib_CWnd_WindowProc((uint32_t)arg_2, (uint32_t)arg_3, arg_4);
+    return ((struct ObjUntyped *)((void *)dialog))->lib_CWnd_WindowProc((uint32_t)message, (uint32_t)wparam, lparam);
 }
 
 /* 0x44f300 */
-uint32_t ConnectionDlg::ProviderDialog_InitProviderList(void)
+uint32_t ProviderDialog::InitProviderList(void)
 {
-    struct ConnectionDlg * self = this;
+    struct ProviderDialog * self = this;
     uint32_t length = 0x27;
     char provider[0x28];
     WCHAR provider_wide[0x28];
@@ -40,9 +55,9 @@ uint32_t ConnectionDlg::ProviderDialog_InitProviderList(void)
         return 1;
 
     g_providerListBox = (uint32_t)(uintptr_t)list;
-    g_unused_699b08 = ((struct ObjUntyped *)(dialog))->lib_CWnd_SetFocus();
+    g_previousFocusWindow = ((struct ObjUntyped *)(dialog))->lib_CWnd_SetFocus();
     g_providerAddressBuffer = 0;
-    g_unused_699aec = 0;
+    g_providerInitResetWord = 0;
     uint32_t result = (uint32_t)(uintptr_t)((struct NetConnection *)(g_netConnection))->Net_CreateDirectPlay(0);
     if (result != 0) {
         ((struct ObjUntyped *)(result == 0x80040154u || result == 0x80040155u ? 0xef15 : 0x15))->Net_ShowResourceError();
@@ -52,17 +67,17 @@ uint32_t ConnectionDlg::ProviderDialog_InitProviderList(void)
     struct NetConnection *connection = g_netConnection;
     ((struct NetConnection *)(connection))->Net_EnumerateConnections((uint32_t)(uintptr_t)connection->application_guid, (uint32_t)(uintptr_t)ProviderListBox_AddProvider, (uint32_t)(uintptr_t)list, 0);
 
-    uint32_t found = ((struct NetConnection *)(g_netConnection))->Registry_ReadValue((uint32_t)(uintptr_t)s_4c3ef8, (uint32_t)(uintptr_t)provider, (uint32_t)(uintptr_t)&length);
+    uint32_t found = ((struct NetConnection *)(g_netConnection))->Registry_ReadValue((uint32_t)(uintptr_t)g_providerRegistryName, (uint32_t)(uintptr_t)provider, (uint32_t)(uintptr_t)&length);
     LRESULT (WINAPI *send_message)(HWND, UINT, WPARAM, LPARAM) = imp_SendMessageA;
     if (found != 0) {
         Text_ConvertMultibyteToWide(provider_wide, provider, 0x27);
-        Guid_ParseWideString((uint32_t)(uintptr_t)provider_wide, a_699ad8);
+        Guid_ParseWideString((uint32_t)(uintptr_t)provider_wide, g_providerGuid);
 
         int32_t index = 0;
         LRESULT count = send_message((HWND)list->window_handle, LB_GETCOUNT, 0, 0);
         while (index < count) {
             LRESULT item = send_message((HWND)list->window_handle, LB_GETITEMDATA, index, 0);
-            if (Guid_CompareEquality(a_699ad8, (void *)(uintptr_t)item) != 0) {
+            if (Guid_CompareEquality(g_providerGuid, (void *)(uintptr_t)item) != 0) {
                 self->selected_index = index;
                 break;
             }
@@ -80,12 +95,12 @@ uint32_t ConnectionDlg::ProviderDialog_InitProviderList(void)
 /* 0x44f480 */
 uint32_t ObjUntyped::ProviderDialog_CloseAfterListCleanup(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t dialog = (uint32_t)this;
     uint32_t esi;
     uint32_t eax;
     uint32_t result;
 
-    esi = arg_1;
+    esi = dialog;
     eax = ProviderListBox_FreeProviderItems();
     ((struct ObjUntyped *)((void *)esi))->lib_CDialog_EndDialog(0x3f8);
     result = eax;
@@ -93,9 +108,9 @@ uint32_t ObjUntyped::ProviderDialog_CloseAfterListCleanup(void)
 }
 
 /* 0x44f4a0 */
-uint32_t ConnectionDlg::ProviderDialog_ApplyProviderSelection(void)
+uint32_t ProviderDialog::ApplyProviderSelection(void)
 {
-    struct ConnectionDlg * dialog = this;
+    struct ProviderDialog * dialog = this;
     struct ConnectionListItem *item;
     struct ListBoxWindow *window;
     uint32_t result;
@@ -149,89 +164,89 @@ uint32_t ObjUntyped::ProviderDialog_CancelConnection(void)
         lib_free((void *)(uintptr_t)pending);
     }
     g_providerAddressBuffer = 0;
-    return ((struct ObjUntyped *)((void *)(uintptr_t)dialog))->fn_48d6d3_this();
+    return ((struct ObjUntyped *)((void *)(uintptr_t)dialog))->CDialog_OnCancel();
 }
 
 /* 0x44f5c0 */
-uint32_t ConnectionDlg::ProviderDialog_UpdateSelectedIndex(void)
+uint32_t ProviderDialog::UpdateSelectedIndex(void)
 {
-    struct ConnectionDlg * dialog = this;
+    struct ProviderDialog * dialog = this;
 
     struct ListBoxWindow *window = (struct ListBoxWindow *)(uintptr_t)g_providerListBox;
-    uint32_t result = (uint32_t)imp_SendMessageA((HWND)window->window_handle, 0x188, 0, 0);
+    uint32_t result = (uint32_t)imp_SendMessageA((HWND)window->window_handle, LB_GETCURSEL, 0, 0);
     dialog->selected_index = result;
     return result;
 }
 
 /* 0x44f5e0 */
-uint32_t ObjUntyped::ProviderDialog_RedrawMainWindowOnMove(uint32_t arg_2, uint32_t arg_3)
+uint32_t ObjUntyped::ProviderDialog_RedrawMainWindowOnMove(uint32_t x, uint32_t y)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t dialog_address = (int32_t)this;
     Screen_RequestRedraw();
     ((struct ObjUntyped *)(g_mainFrame))->lib_CWnd_Default();
-    return (uint32_t)imp_RedrawWindow(g_mainFrame->hwnd, 0, 0, 0x505);
+    return (uint32_t)imp_RedrawWindow(g_mainFrame->hwnd, 0, 0, (RDW_FRAME | RDW_UPDATENOW | RDW_ERASE | RDW_INVALIDATE));
 }
 
 /* 0x44f610 */
-uint32_t ObjUntyped::BaseInitDialog_FilterScreenSaver(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
+uint32_t ObjUntyped::BaseInitDialog_FilterScreenSaver(int32_t message, int32_t wparam, uint32_t lparam)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    if (arg_2 == 0x112 && arg_3 == 0xf140) {
+    uint32_t dialog = (uint32_t)this;
+    if (message == WM_SYSCOMMAND && wparam == SC_SCREENSAVE) {
         return 1;
     }
-    return ((struct ObjUntyped *)((void *)arg_1))->lib_CWnd_WindowProc((uint32_t)arg_2, (uint32_t)arg_3, arg_4);
+    return ((struct ObjUntyped *)((void *)dialog))->lib_CWnd_WindowProc((uint32_t)message, (uint32_t)wparam, lparam);
 }
 
 /* 0x44f690 */
 uint32_t ObjUntyped::BaseInitDialog_Destroy(void)
 {
     void * dialog = (void *)this;
-    return ((struct ObjUntyped *)(dialog))->fn_48cf14();
+    return ((struct ObjUntyped *)(dialog))->lib_CDialog_Destruct();
 }
 
 /* 0x44f6c0 */
 uint32_t ObjUntyped::BaseInitDialog_Init(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    ((struct ObjUntyped *)(arg_1))->lib_CDialog_OnInitDialog();
+    uint32_t dialog = (uint32_t)this;
+    ((struct ObjUntyped *)(dialog))->lib_CDialog_OnInitDialog();
     return 1;
 }
 
 /* 0x44f6d0 */
-uint32_t ObjUntyped::NetworkRoleDialog_FilterScreenSaver(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
+uint32_t ObjUntyped::NetworkRoleDialog_FilterScreenSaver(int32_t message, int32_t wparam, uint32_t lparam)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    if (arg_2 == 0x112 && arg_3 == 0xf140) {
+    uint32_t dialog = (uint32_t)this;
+    if (message == WM_SYSCOMMAND && wparam == SC_SCREENSAVE) {
         return 1;
     }
-    return ((struct ObjUntyped *)((void *)arg_1))->lib_CWnd_WindowProc((uint32_t)arg_2, (uint32_t)arg_3, arg_4);
+    return ((struct ObjUntyped *)((void *)dialog))->lib_CWnd_WindowProc((uint32_t)message, (uint32_t)wparam, lparam);
 }
 
 /* 0x44f770 */
 uint32_t ObjUntyped::NetworkRoleDialog_InitRoleChoice(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    ((struct ObjUntyped *)(arg_1))->lib_CDialog_OnInitDialog();
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x3ec, 0x30, g_italicDialogFont, (void *)(1));
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x404, 0x30, g_dialogFont, (void *)(1));
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x403, 0x30, g_dialogFont, (void *)(1));
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x403, 0xf1, 0, 0);
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x404, 0xf1, 1, 0);
-    *(uint32_t *)(arg_1 + 0x5c) = 0;
-    *(uint32_t *)(arg_1 + 0x60) = 0;
-    *(uint32_t *)(arg_1 + 0x64) = 1;
+    int32_t dialog = (int32_t)this;
+    ((struct ObjUntyped *)(dialog))->lib_CDialog_OnInitDialog();
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x3ec, 0x30, g_italicDialogFont, (void *)(1));
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x404, 0x30, g_dialogFont, (void *)(1));
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x403, 0x30, g_dialogFont, (void *)(1));
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x403, 0xf1, 0, 0);
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x404, 0xf1, 1, 0);
+    *(uint32_t *)(dialog + 0x5c) = 0;
+    *(uint32_t *)(dialog + 0x60) = 0;
+    *(uint32_t *)(dialog + 0x64) = 1;
     return 1;
 }
 
 /* 0x44f810 */
 uint32_t ObjUntyped::NetworkRoleDialog_Close(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    return ((struct ObjUntyped *)((void *)arg_1))->lib_CDialog_EndDialog(0x3f8);
+    uint32_t dialog = (uint32_t)this;
+    return ((struct ObjUntyped *)((void *)dialog))->lib_CDialog_EndDialog(0x3f8);
 }
 
 /* 0x44f820 */
-uint32_t NetworkRoleDialog::NetworkRoleDialog_ApplyRoleChoice(void)
+uint32_t NetworkRoleDialog::ApplyRoleChoice(void)
 {
     struct NetworkRoleDialog * dialog = this;
 
@@ -243,7 +258,7 @@ uint32_t NetworkRoleDialog::NetworkRoleDialog_ApplyRoleChoice(void)
         }
     } else if (dialog->network_role_choice == 1) {
         if (((struct ObjUntyped *)((int32_t)(uintptr_t)dialog))->lib_CWnd_SendDlgItemMessage(0x403, 0xf0, 1, NULL) == 1) {
-            ((struct DriveManager *)(&g_driveManager))->DriveManager_FindCdrom(NULL);
+            ((struct DriveManager *)(&g_driveManager))->FindCdrom(NULL);
             g_netConnection->is_host = 1;
             g_game->network_role = 1;
             g_game->entering_play = 1;
@@ -259,28 +274,28 @@ uint32_t ObjUntyped::NetworkRoleDialog_Cancel(void)
 {
     uint32_t this_ = (uint32_t)this;
     ((struct ObjUntyped *)(g_netConnection))->Net_ResetSession();
-    return ((struct ObjUntyped *)((void *)(uintptr_t)this_))->fn_48d6d3_this();
+    return ((struct ObjUntyped *)((void *)(uintptr_t)this_))->CDialog_OnCancel();
 }
 
 /* 0x44f950 */
 uint32_t ObjUntyped::NetworkRoleDialog_SelectHost(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    int32_t *esi = (int32_t *)arg_1;
+    int32_t dialog = (int32_t)this;
+    int32_t *esi = (int32_t *)dialog;
     int32_t eax = 1;
     esi[0x17] = eax;
     esi[0x18] = eax;
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x403, 0xf1, eax, (void *)0);
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x403, 0xf1, eax, (void *)0);
     esi[0x19] = 0;
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x404, 0xf1, 0, (void *)0);
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x404, 0xf1, 0, (void *)0);
     return 0;
 }
 
 /* 0x44f990 */
 uint32_t ObjUntyped::NetworkRoleDialog_SelectJoin(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct GameWnd *esi = (struct GameWnd *)arg_1;
+    int32_t dialog = (int32_t)this;
+    struct GameWnd *esi = (struct GameWnd *)dialog;
     esi->radio_clear_first = 0;
     esi->radio_clear_second = 0;
     ((struct ObjUntyped *)(esi))->lib_CWnd_SendDlgItemMessage(0x403, 0xf1, 0, 0);
@@ -292,8 +307,8 @@ uint32_t ObjUntyped::NetworkRoleDialog_SelectJoin(void)
 /* 0x44f9e0 */
 uint32_t ObjUntyped::NetworkRoleDialog_RunSessionDialog(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct NetworkRoleDialog *dialog = (struct NetworkRoleDialog *)(uintptr_t)arg_1;
+    int32_t dialog_address = (int32_t)this;
+    struct NetworkRoleDialog *dialog = (struct NetworkRoleDialog *)(uintptr_t)dialog_address;
 
     if (dialog->network_role_choice == 1)
         return Dialog131_RunModal();
@@ -304,14 +319,14 @@ uint32_t ObjUntyped::NetworkRoleDialog_RunSessionDialog(void)
 uint32_t ObjUntyped::HostDialog_Destroy(void)
 {
     void * dialog = (void *)this;
-    return ((struct ObjUntyped *)(dialog))->fn_48cf14();
+    return ((struct ObjUntyped *)(dialog))->lib_CDialog_Destruct();
 }
 
 /* 0x44fad0 */
 uint32_t ObjUntyped::JoinDialog_Destroy(void)
 {
     void * dialog = (void *)this;
-    return ((struct ObjUntyped *)(dialog))->fn_48cf14();
+    return ((struct ObjUntyped *)(dialog))->lib_CDialog_Destruct();
 }
 
 /* 0x44fae0 */
@@ -325,34 +340,34 @@ uint32_t DialogWindow::NetworkRoleDialog_RedrawOnMove(uint32_t move_x, uint32_t 
 }
 
 /* 0x44fb10 */
-uint32_t ObjUntyped::HostDialog_FilterScreenSaver(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
+uint32_t ObjUntyped::HostDialog_FilterScreenSaver(int32_t message, int32_t wparam, uint32_t lparam)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    if (arg_2 == 0x112 && arg_3 == 0xf140) {
+    uint32_t dialog = (uint32_t)this;
+    if (message == WM_SYSCOMMAND && wparam == SC_SCREENSAVE) {
         return 1;
     }
-    return ((struct ObjUntyped *)((void *)arg_1))->lib_CWnd_WindowProc((uint32_t)arg_2, (uint32_t)arg_3, arg_4);
+    return ((struct ObjUntyped *)((void *)dialog))->lib_CWnd_WindowProc((uint32_t)message, (uint32_t)wparam, lparam);
 }
 
 /* 0x44fbb0 */
 uint32_t ObjUntyped::HostDialog_LoadNames(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    ((struct ObjUntyped *)(arg_1))->lib_CDialog_OnInitDialog();
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x3ed, 0x30, g_italicDialogFont, (void *)1);
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x3ee, 0x30, g_dialogFont, (void *)1);
-    ((struct ObjUntyped *)(arg_1))->lib_CWnd_SendDlgItemMessage(0x3ef, 0x30, g_dialogFont, (void *)1);
+    uint32_t dialog = (uint32_t)this;
+    ((struct ObjUntyped *)(dialog))->lib_CDialog_OnInitDialog();
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x3ed, 0x30, g_italicDialogFont, (void *)1);
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x3ee, 0x30, g_dialogFont, (void *)1);
+    ((struct ObjUntyped *)(dialog))->lib_CWnd_SendDlgItemMessage(0x3ef, 0x30, g_dialogFont, (void *)1);
     uint32_t size1 = 0x21, size2 = 0x21;
     *(char *)&g_netPlayerName = 0;
     *(char *)&g_netSessionName = 0;
-    if (((struct NetConnection *)(g_netConnection))->Registry_ReadValue((uint32_t)s_4c3f14, (uint32_t)&g_netPlayerName, (uint32_t)&size1)) {
-        ((struct ObjUntyped *)(arg_1))->lib_CWnd_SetDlgItemText(0x3e9, (char *)&g_netPlayerName);
+    if (((struct NetConnection *)(g_netConnection))->Registry_ReadValue((uint32_t)g_playerRegistryName, (uint32_t)&g_netPlayerName, (uint32_t)&size1)) {
+        ((struct ObjUntyped *)(dialog))->lib_CWnd_SetDlgItemText(0x3e9, (char *)&g_netPlayerName);
         const char *src = (const char *)&g_netPlayerName;
         char *dst = (char *)g_netConnection->local_army_name;
         do { *dst++ = *src; } while (*src++ != '\0');
     }
-    if (((struct NetConnection *)(g_netConnection))->Registry_ReadValue((uint32_t)s_4c3f08, (uint32_t)&g_netSessionName, (uint32_t)&size2)) {
-        ((struct ObjUntyped *)(arg_1))->lib_CWnd_SetDlgItemText(0x401, (char *)&g_netSessionName);
+    if (((struct NetConnection *)(g_netConnection))->Registry_ReadValue((uint32_t)g_sessionRegistryName, (uint32_t)&g_netSessionName, (uint32_t)&size2)) {
+        ((struct ObjUntyped *)(dialog))->lib_CWnd_SetDlgItemText(0x401, (char *)&g_netSessionName);
     }
     return 1;
 }
@@ -360,8 +375,8 @@ uint32_t ObjUntyped::HostDialog_LoadNames(void)
 /* 0x44fcb0 */
 uint32_t ObjUntyped::HostDialog_Close(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    return ((struct ObjUntyped *)((void *)arg_1))->lib_CDialog_EndDialog(0x3f8);
+    uint32_t dialog = (uint32_t)this;
+    return ((struct ObjUntyped *)((void *)dialog))->lib_CDialog_EndDialog(0x3f8);
 }
 
 /* 0x44fcc0 */
@@ -371,22 +386,22 @@ uint32_t ObjUntyped::HostDialog_CreateSession(void)
     char text[40];
     uint16_t wide[40];
 
-    Guid_FormatWideString((int32_t)(uintptr_t)a_699ad8, wide);
+    Guid_FormatWideString((int32_t)(uintptr_t)g_providerGuid, wide);
     Text_ConvertWideToMultibyte(text, wide, 0x4e);
-    ((struct NetConnection *)(g_netConnection))->Registry_WriteRecord((uint32_t)(uintptr_t)s_4c3ef8, (uint32_t)(uintptr_t)text, 0x27);
-    strcpy((char *)g_netConnection->local_army_name, (const char *)a_699b28);
+    ((struct NetConnection *)(g_netConnection))->Registry_WriteRecord((uint32_t)(uintptr_t)g_providerRegistryName, (uint32_t)(uintptr_t)text, 0x27);
+    strcpy((char *)g_netConnection->local_army_name, (const char *)g_netPlayerNameAddress);
 
-    if (strlen((const char *)a_699bc8) == 0 || strlen((const char *)a_699b28) == 0)
+    if (strlen((const char *)g_sessionName) == 0 || strlen((const char *)g_netPlayerNameAddress) == 0)
         return 0;
 
-    ((struct NetConnection *)(g_netConnection))->Registry_WriteSetting((uint32_t)(uintptr_t)s_4c3f14, (uint32_t)(uintptr_t)a_699b28, 0x21);
-    ((struct NetConnection *)(g_netConnection))->Registry_WriteSetting((uint32_t)(uintptr_t)s_4c3f08, (uint32_t)(uintptr_t)a_699bc8, 0x21);
+    ((struct NetConnection *)(g_netConnection))->Registry_WriteSetting((uint32_t)(uintptr_t)g_playerRegistryName, (uint32_t)(uintptr_t)g_netPlayerNameAddress, 0x21);
+    ((struct NetConnection *)(g_netConnection))->Registry_WriteSetting((uint32_t)(uintptr_t)g_sessionRegistryName, (uint32_t)(uintptr_t)g_sessionName, 0x21);
 
-    if (Net_CreateSession((char *)a_699bc8) != 0) {
+    if (Net_CreateSession((char *)g_sessionName) != 0) {
         ((struct ObjUntyped *)(0x18))->Net_ShowResourceError();
         return ((struct ObjUntyped *)(dialog))->lib_CDialog_EndDialog(2);
     }
-    if (((struct NetConnection *)(g_netConnection))->Net_CreatePlayerAndRegister((uint32_t)(uintptr_t)a_699b28, 0, 0, 0) != 0) {
+    if (((struct NetConnection *)(g_netConnection))->Net_CreatePlayerAndRegister((uint32_t)(uintptr_t)g_netPlayerNameAddress, 0, 0, 0) != 0) {
         ((struct ObjUntyped *)(0x14))->Net_ShowResourceError();
         return ((struct ObjUntyped *)(dialog))->lib_CDialog_EndDialog(2);
     }
@@ -405,41 +420,41 @@ uint32_t ObjUntyped::HostDialog_Cancel(void)
         lib_free((void *)(uintptr_t)g_providerAddressBuffer);
     }
     g_providerAddressBuffer = 0;
-    return ((struct ObjUntyped *)(dialog))->fn_48d6d3_this();
+    return ((struct ObjUntyped *)(dialog))->CDialog_OnCancel();
 }
 
 /* 0x44fe60 */
 uint32_t ObjUntyped::HostDialog_ReadPlayerName(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    return ((struct ObjUntyped *)(arg_1))->lib_CWnd_GetDlgItemText(0x3e9, a_699b28, 0x20);
+    uint32_t dialog = (uint32_t)this;
+    return ((struct ObjUntyped *)(dialog))->lib_CWnd_GetDlgItemText(0x3e9, g_netPlayerNameAddress, 0x20);
 }
 
 /* 0x44fe80 */
 uint32_t ObjUntyped::HostDialog_ReadSessionName(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    return ((struct ObjUntyped *)(arg_1))->lib_CWnd_GetDlgItemText(0x401, a_699bc8, 0x20);
+    uint32_t dialog = (uint32_t)this;
+    return ((struct ObjUntyped *)(dialog))->lib_CWnd_GetDlgItemText(0x401, g_sessionName, 0x20);
 }
 
 /* 0x44fea0 */
-uint32_t ObjUntyped::HostDialog_RedrawOnMove(uint32_t arg_2, uint32_t arg_3)
+uint32_t ObjUntyped::HostDialog_RedrawOnMove(uint32_t x, uint32_t y)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct DialogWindow *dialog = (struct DialogWindow *)arg_1;
+    int32_t dialog_address = (int32_t)this;
+    struct DialogWindow *dialog = (struct DialogWindow *)dialog_address;
     Screen_RequestRedraw();
     ((struct ObjUntyped *)(dialog))->lib_CWnd_Default();
-    return (uint32_t)imp_RedrawWindow(dialog->hwnd, NULL, NULL, 0x505);
+    return (uint32_t)imp_RedrawWindow(dialog->hwnd, NULL, NULL, (RDW_FRAME | RDW_UPDATENOW | RDW_ERASE | RDW_INVALIDATE));
 }
 
 /* 0x44fed0 */
-uint32_t ObjUntyped::JoinDialog_FilterScreenSaver(int32_t arg_2, int32_t arg_3, uint32_t arg_4)
+uint32_t ObjUntyped::JoinDialog_FilterScreenSaver(int32_t message, int32_t wparam, uint32_t lparam)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    if (arg_2 == 0x112 && arg_3 == 0xf140) {
+    uint32_t dialog = (uint32_t)this;
+    if (message == WM_SYSCOMMAND && wparam == SC_SCREENSAVE) {
         return 1;
     }
-    return ((struct ObjUntyped *)((void *)arg_1))->lib_CWnd_WindowProc((uint32_t)arg_2, (uint32_t)arg_3, arg_4);
+    return ((struct ObjUntyped *)((void *)dialog))->lib_CWnd_WindowProc((uint32_t)message, (uint32_t)wparam, lparam);
 }
 
 /* 0x44ff70 */
@@ -458,9 +473,9 @@ uint32_t ObjUntyped::JoinDialog_InitSessionTree(void)
 
     uint32_t size = 0x21;
     g_netPlayerName = 0;
-    if (((struct NetConnection *)(g_netConnection))->Registry_ReadValue((uint32_t)(uintptr_t)s_4c3f14, (uint32_t)(uintptr_t)a_699b28, (uint32_t)(uintptr_t)&size)) {
-        ((struct ObjUntyped *)(dialog))->lib_CWnd_SetDlgItemText(0x402, (char *)a_699b28);
-        strcpy((char *)g_netConnection->local_army_name, (const char *)a_699b28);
+    if (((struct NetConnection *)(g_netConnection))->Registry_ReadValue((uint32_t)(uintptr_t)g_playerRegistryName, (uint32_t)(uintptr_t)g_netPlayerNameAddress, (uint32_t)(uintptr_t)&size)) {
+        ((struct ObjUntyped *)(dialog))->lib_CWnd_SetDlgItemText(0x402, (char *)g_netPlayerNameAddress);
+        strcpy((char *)g_netConnection->local_army_name, (const char *)g_netPlayerNameAddress);
     }
 
     if (tree) {
@@ -470,13 +485,13 @@ uint32_t ObjUntyped::JoinDialog_InitSessionTree(void)
         send_message(tree, 0x1101, 0, (LPARAM)0xffff0000);
 
         if (((struct NetConnection *)(g_netConnection))->Net_EnumerateSessions(0, (uint32_t)(uintptr_t)SessionTree_AddAndSelectSession, (uint32_t)(uintptr_t)tree, 0) == 0x88770118u)
-            ((struct JoinDialog *)(dialog))->JoinDialog_Cancel();
+            ((struct JoinDialog *)(dialog))->Cancel();
 
         g_sessionRefreshTimer = (uint32_t)imp_SetTimer(((struct TreeViewWnd *)(uintptr_t)dialog)->hwnd,
                                           3, 10000, NULL);
 
         if (((struct NetConnection *)(g_netConnection))->Net_EnumerateSessions(0, (uint32_t)(uintptr_t)SessionTree_AddAndSelectSession, (uint32_t)(uintptr_t)tree, g_sessionRefreshTimer ? 0x10 : 0) == 0x88770118u)
-            ((struct JoinDialog *)(dialog))->JoinDialog_Cancel();
+            ((struct JoinDialog *)(dialog))->Cancel();
 
         uint32_t item = (uint32_t)send_message(tree, 0x110a, 5, 0);
         g_enumeratedSessionItem = item;
@@ -489,10 +504,10 @@ uint32_t ObjUntyped::JoinDialog_InitSessionTree(void)
                 g_treeSelectedItem = child;
             }
 
-            g_unused_699aac = g_enumeratedSessionItem;
-            g_unused_699ab8 = (uint32_t)(uintptr_t)a_699bc8;
-            g_unused_699abc = 0x20;
-            send_message(tree, 0x110c, 0, (LPARAM)a_699aa8);
+            g_treeQueryItem = g_enumeratedSessionItem;
+            g_treeQueryText = (uint32_t)(uintptr_t)g_sessionName;
+            g_treeQueryTextCapacity = 0x20;
+            send_message(tree, 0x110c, 0, (LPARAM)g_treeItemQuery);
             Net_EnumeratePlayers(g_treeQueryPayload, (uint32_t)(uintptr_t)SessionTree_AddPlayer,
                       (uint32_t)(uintptr_t)tree, 0x80);
 
@@ -500,9 +515,9 @@ uint32_t ObjUntyped::JoinDialog_InitSessionTree(void)
             g_enumeratedSessionItem = item;
         }
 
-        ((struct ObjUntyped *)(dialog))->lib_CWnd_GetDlgItemText(0x402, (char *)a_699b28, 0x20);
+        ((struct ObjUntyped *)(dialog))->lib_CWnd_GetDlgItemText(0x402, (char *)g_netPlayerNameAddress, 0x20);
         g_treeSelectedItem = (uint32_t)send_message(tree, 0x110a, 9, 0);
-        g_unused_699b08 = ((struct ObjUntyped *)(dialog))->lib_CWnd_SetFocus();
+        g_previousFocusWindow = ((struct ObjUntyped *)(dialog))->lib_CWnd_SetFocus();
     }
 
     return 1;
@@ -512,7 +527,7 @@ uint32_t ObjUntyped::JoinDialog_InitSessionTree(void)
 uint32_t ObjUntyped::JoinDialog_HandleTreeNotification(void *record, void *result)
 {
     uint32_t dialog = (uint32_t)this;
-    memcpy(a_699b58, record, 0x68);
+    memcpy(g_treeNotification, record, 0x68);
 
     struct TreeViewWnd *control = (struct TreeViewWnd *)(uintptr_t)g_sessionTreeView;
     HWND tree = (HWND)control->hwnd;
@@ -521,8 +536,8 @@ uint32_t ObjUntyped::JoinDialog_HandleTreeNotification(void *record, void *resul
         return (uint32_t)(uintptr_t)result;
     }
 
-    ((struct ObjUntyped *)((int32_t)dialog))->lib_CWnd_GetDlgItemText(0x402, (char *)a_699b28, 0x20);
-    uint32_t selected = (uint32_t)imp_SendMessageA(tree, 0x110a, 9, 0);
+    ((struct ObjUntyped *)((int32_t)dialog))->lib_CWnd_GetDlgItemText(0x402, (char *)g_netPlayerNameAddress, 0x20);
+    uint32_t selected = (uint32_t)imp_SendMessageA(tree, TVM_GETNEXTITEM, TVGN_CARET, 0);
     g_treeSelectedItem = selected;
     *(uint32_t *)result = 0;
     return selected;
@@ -536,8 +551,8 @@ uint32_t ObjUntyped::JoinDialog_UpdateNameAndSelection(void)
   struct TreeViewWnd *control = (struct TreeViewWnd *)(uintptr_t)g_sessionTreeView;
   HWND tree = control->hwnd;
   if (tree != NULL) {
-    ((struct ObjUntyped *)((int32_t)dialog))->lib_CWnd_GetDlgItemText(0x402, (char *)a_699b28, 0x20);
-    result = (uint32_t)imp_SendMessageA(tree, 0x110a, 9, 0);
+    ((struct ObjUntyped *)((int32_t)dialog))->lib_CWnd_GetDlgItemText(0x402, (char *)g_netPlayerNameAddress, 0x20);
+    result = (uint32_t)imp_SendMessageA(tree, TVM_GETNEXTITEM, TVGN_CARET, 0);
     g_treeSelectedItem = result;
   }
   return result;
@@ -558,7 +573,7 @@ uint32_t ObjUntyped::JoinDialog_RefreshSessionTree(int32_t value)
     HWND window = tree->hwnd;
     SessionTree_ClearSessionMarks();
     if (((struct NetConnection *)(g_netConnection))->Net_EnumerateSessions(0, (uint32_t)(uintptr_t)SessionTree_AddAndSelectSession, (uint32_t)(uintptr_t)window, 0x10) == 0x88770118u)
-        ((struct JoinDialog *)((int32_t)dialog))->JoinDialog_Cancel();
+        ((struct JoinDialog *)((int32_t)dialog))->Cancel();
     SessionTree_RemoveUnmarkedSessions();
 
     LRESULT (WINAPI *send_message)(HWND, UINT, WPARAM, LPARAM) = imp_SendMessageA;
@@ -573,10 +588,10 @@ uint32_t ObjUntyped::JoinDialog_RefreshSessionTree(int32_t value)
             g_treeSelectedItem = child;
         }
 
-        g_unused_699aac = g_enumeratedSessionItem;
-        g_unused_699ab8 = (uint32_t)(uintptr_t)a_699bc8;
-        g_unused_699abc = 0x20;
-        send_message(window, 0x110c, 0, (LPARAM)a_699aa8);
+        g_treeQueryItem = g_enumeratedSessionItem;
+        g_treeQueryText = (uint32_t)(uintptr_t)g_sessionName;
+        g_treeQueryTextCapacity = 0x20;
+        send_message(window, 0x110c, 0, (LPARAM)g_treeItemQuery);
         Net_EnumeratePlayers(g_treeQueryPayload, (uint32_t)(uintptr_t)SessionTree_AddPlayer,
                   (uint32_t)(uintptr_t)window, 0x80);
 
@@ -584,7 +599,7 @@ uint32_t ObjUntyped::JoinDialog_RefreshSessionTree(int32_t value)
         g_enumeratedSessionItem = item;
     }
 
-    ((struct ObjUntyped *)((int32_t)dialog))->lib_CWnd_GetDlgItemText(0x402, a_699b28, 0x20);
+    ((struct ObjUntyped *)((int32_t)dialog))->lib_CWnd_GetDlgItemText(0x402, g_netPlayerNameAddress, 0x20);
     uint32_t selected = (uint32_t)send_message(window, 0x110a, 9, 0);
     g_treeSelectedItem = selected;
     return selected;
@@ -593,10 +608,10 @@ uint32_t ObjUntyped::JoinDialog_RefreshSessionTree(int32_t value)
 /* 0x4503b0 */
 uint32_t ObjUntyped::JoinDialog_ResetConnectionAndClose(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t dialog = (int32_t)this;
     SessionTree_FreeSessionPayloads();
     if (g_sessionRefreshTimer != 0) {
-        imp_KillTimer(*(HWND **)(arg_1 + 0x1c), g_sessionRefreshTimer);
+        imp_KillTimer(*(HWND **)(dialog + 0x1c), g_sessionRefreshTimer);
         g_sessionRefreshTimer = 0;
     }
     ((struct ObjUntyped *)(g_netConnection))->Net_ResetSession();
@@ -605,7 +620,7 @@ uint32_t ObjUntyped::JoinDialog_ResetConnectionAndClose(void)
     } else {
         ((struct ObjUntyped *)(0x15))->Net_ShowResourceError();
     }
-    ((struct ObjUntyped *)((void *)arg_1))->lib_CDialog_EndDialog(0x3f8);
+    ((struct ObjUntyped *)((void *)dialog))->lib_CDialog_EndDialog(0x3f8);
     return 0;
 }
 
@@ -616,11 +631,11 @@ uint32_t ObjUntyped::JoinDialog_JoinSession(void)
 
     uint32_t result = 2;
     struct TreeViewWnd *control = (struct TreeViewWnd *)(uintptr_t)((struct ObjUntyped *)(dialog))->lib_CWnd_GetDlgItem(0x400);
-    g_unused_699b20 = (uint32_t)(uintptr_t)control;
+    g_joinTreeControl = (uint32_t)(uintptr_t)control;
     HWND tree = control->hwnd;
 
     if (tree) {
-        if (strlen((const char *)a_699b28) == 0)
+        if (strlen((const char *)g_netPlayerNameAddress) == 0)
             return 0;
 
         uint32_t value = g_joinSessionPayload;
@@ -630,10 +645,10 @@ uint32_t ObjUntyped::JoinDialog_JoinSession(void)
             g_treeSelectedItem = parent;
             if (parent == 0)
                 return 0;
-            g_unused_699aac = parent;
-            g_unused_699ab8 = (uint32_t)(uintptr_t)a_699bc8;
-            g_unused_699abc = 0x20;
-            send_message(tree, 0x110c, 0, (LPARAM)a_699aa8);
+            g_treeQueryItem = parent;
+            g_treeQueryText = (uint32_t)(uintptr_t)g_sessionName;
+            g_treeQueryTextCapacity = 0x20;
+            send_message(tree, 0x110c, 0, (LPARAM)g_treeItemQuery);
             value = g_treeQueryPayload;
         }
 
@@ -644,16 +659,16 @@ uint32_t ObjUntyped::JoinDialog_JoinSession(void)
 
         if (((struct NetConnection *)(g_netConnection))->Net_JoinSession((void *)(uintptr_t)value) != 0) {
             ((struct ObjUntyped *)(0x17))->Net_ShowResourceError();
-        } else if (((struct NetConnection *)(g_netConnection))->Net_CreatePlayerAndRegister((uint32_t)(uintptr_t)a_699b28, 0, 0, 0) != 0) {
+        } else if (((struct NetConnection *)(g_netConnection))->Net_CreatePlayerAndRegister((uint32_t)(uintptr_t)g_netPlayerNameAddress, 0, 0, 0) != 0) {
             ((struct ObjUntyped *)(0x14))->Net_ShowResourceError();
         } else {
             uint16_t wide[40];
             char text[40];
-            Guid_FormatWideString((int32_t)(uintptr_t)a_699ad8, wide);
+            Guid_FormatWideString((int32_t)(uintptr_t)g_providerGuid, wide);
             Text_ConvertWideToMultibyte(text, wide, 0x4e);
-            ((struct NetConnection *)(g_netConnection))->Registry_WriteRecord((uint32_t)(uintptr_t)s_4c3ef8, (uint32_t)(uintptr_t)text, 0x27);
-            strcpy((char *)g_netConnection->local_army_name, (const char *)a_699b28);
-            ((struct NetConnection *)(g_netConnection))->Registry_WriteSetting((uint32_t)(uintptr_t)s_4c3f14, (uint32_t)(uintptr_t)a_699b28, 0x21);
+            ((struct NetConnection *)(g_netConnection))->Registry_WriteRecord((uint32_t)(uintptr_t)g_providerRegistryName, (uint32_t)(uintptr_t)text, 0x27);
+            strcpy((char *)g_netConnection->local_army_name, (const char *)g_netPlayerNameAddress);
+            ((struct NetConnection *)(g_netConnection))->Registry_WriteSetting((uint32_t)(uintptr_t)g_playerRegistryName, (uint32_t)(uintptr_t)g_netPlayerNameAddress, 0x21);
             result = 0x3f9;
             Net_RefreshPlayerRoster();
         }
@@ -667,7 +682,7 @@ uint32_t ObjUntyped::JoinDialog_JoinSession(void)
 }
 
 /* 0x4505d0 */
-uint32_t JoinDialog::JoinDialog_Cancel(void)
+uint32_t JoinDialog::Cancel(void)
 {
     struct JoinDialog * dialog = this;
     SessionTree_FreeSessionPayloads();
@@ -676,22 +691,22 @@ uint32_t JoinDialog::JoinDialog_Cancel(void)
         g_sessionRefreshTimer = 0;
     }
     ((struct ObjUntyped *)(g_netConnection))->Net_ResetSession();
-    return ((struct ObjUntyped *)((void *)dialog))->fn_48d6d3_this();
+    return ((struct ObjUntyped *)((void *)dialog))->CDialog_OnCancel();
 }
 
 /* 0x450610 */
-uint32_t ObjUntyped::Dialog_RedrawOnMove(uint32_t arg_2, uint32_t arg_3)
+uint32_t ObjUntyped::Dialog_RedrawOnMove(uint32_t x, uint32_t y)
 {
     int32_t dialog = (int32_t)this;
     Screen_RequestRedraw();
     ((struct ObjUntyped *)(dialog))->lib_CWnd_Default();
-    return (uint32_t)imp_RedrawWindow(*(HWND *)(dialog + 0x1c), 0, 0, 0x505);
+    return (uint32_t)imp_RedrawWindow(*(HWND *)(dialog + 0x1c), 0, 0, (RDW_FRAME | RDW_UPDATENOW | RDW_ERASE | RDW_INVALIDATE));
 }
 
 /* 0x4506e0 */
-uint32_t ListBoxDialog::AudioPreviewDialog_InitSoundList(void)
+uint32_t AudioPreviewDialog::InitSoundList(void)
 {
-    struct ListBoxDialog * dialog = this;
+    struct AudioPreviewDialog * dialog = this;
 
     ((struct ObjUntyped *)((int32_t)(uintptr_t)dialog))->lib_CDialog_OnInitDialog();
     ((struct ObjUntyped *)((uint32_t)(uintptr_t)g_mainFrame->hwnd))->Audio_Open();
@@ -762,8 +777,8 @@ uint32_t AudioListDialog::AudioPreviewDialog_ShowSfx(void)
     ((struct ObjUntyped *)(0))->SoundListBox_PopulateCategory();
     dialog->selected_index = 0;
     hwnd = g_soundListBox->hwnd;
-    imp_SendMessageA(hwnd, 0x186, 0, 0);
-    result = (uint32_t)imp_SendMessageA(g_soundListBox->hwnd, 0x188, 0, 0);
+    imp_SendMessageA(hwnd, LB_SETCURSEL, 0, 0);
+    result = (uint32_t)imp_SendMessageA(g_soundListBox->hwnd, LB_GETCURSEL, 0, 0);
     dialog->selected_index = result;
     return result;
 }
@@ -771,8 +786,8 @@ uint32_t AudioListDialog::AudioPreviewDialog_ShowSfx(void)
 /* 0x450900 */
 uint32_t ObjUntyped::AudioPreviewDialog_ShowMusic(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct DialogWindow *dialog = (struct DialogWindow *)(uintptr_t)(uint32_t)arg_1;
+    int32_t dialog_address = (int32_t)this;
+    struct DialogWindow *dialog = (struct DialogWindow *)(uintptr_t)(uint32_t)dialog_address;
     struct DialogWindow *control = g_soundListBox;
     uint32_t result;
 
@@ -788,8 +803,8 @@ uint32_t ObjUntyped::AudioPreviewDialog_ShowMusic(void)
 
     ((struct ObjUntyped *)(1))->SoundListBox_PopulateCategory();
     dialog->selected_index = 0;
-    imp_SendMessageA(control->hwnd, 0x186, 0, 0);
-    result = (uint32_t)imp_SendMessageA(control->hwnd, 0x188, 0, 0);
+    imp_SendMessageA(control->hwnd, LB_SETCURSEL, 0, 0);
+    result = (uint32_t)imp_SendMessageA(control->hwnd, LB_GETCURSEL, 0, 0);
     dialog->selected_index = result;
     return result;
 }
@@ -797,8 +812,8 @@ uint32_t ObjUntyped::AudioPreviewDialog_ShowMusic(void)
 /* 0x450980 */
 uint32_t ObjUntyped::AudioPreviewDialog_ShowVoice(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct DialogWindow *dialog = (struct DialogWindow *)(uintptr_t)(uint32_t)arg_1;
+    int32_t dialog_address = (int32_t)this;
+    struct DialogWindow *dialog = (struct DialogWindow *)(uintptr_t)(uint32_t)dialog_address;
     struct DialogWindow *control = g_soundListBox;
     uint32_t result;
 
@@ -814,8 +829,8 @@ uint32_t ObjUntyped::AudioPreviewDialog_ShowVoice(void)
 
     ((struct ObjUntyped *)(2))->SoundListBox_PopulateCategory();
     dialog->selected_index = 0;
-    imp_SendMessageA(control->hwnd, 0x186, 0, 0);
-    result = (uint32_t)imp_SendMessageA(control->hwnd, 0x188, 0, 0);
+    imp_SendMessageA(control->hwnd, LB_SETCURSEL, 0, 0);
+    result = (uint32_t)imp_SendMessageA(control->hwnd, LB_GETCURSEL, 0, 0);
     dialog->selected_index = result;
     return result;
 }
@@ -823,21 +838,21 @@ uint32_t ObjUntyped::AudioPreviewDialog_ShowVoice(void)
 /* 0x450a00 */
 uint32_t ObjUntyped::AudioPreviewDialog_PlaySelectedSound(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct DialogWindow *dialog = (struct DialogWindow *)(uintptr_t)(uint32_t)arg_1;
+    int32_t dialog_address = (int32_t)this;
+    struct DialogWindow *dialog = (struct DialogWindow *)(uintptr_t)(uint32_t)dialog_address;
     struct DialogWindow *wnd = g_soundListBox;
-    uint64_t loc_40;
+    uint64_t selected_items_buffer;
     LRESULT result;
 
     if (dialog->previous_selected_index != UINT32_MAX) {
-        imp_SendMessageA(wnd->hwnd, 0x189, dialog->previous_selected_index, (LPARAM)&loc_40);
+        imp_SendMessageA(wnd->hwnd, 0x189, dialog->previous_selected_index, (LPARAM)&selected_items_buffer);
         result = imp_SendMessageA(wnd->hwnd, 0x199, dialog->previous_selected_index, 0);
         if (result != (LRESULT)-1)
             ((struct ObjUntyped *)((int32_t)result))->Audio_StopSoundChain();
         dialog->previous_selected_index = UINT32_MAX;
     }
 
-    imp_SendMessageA(wnd->hwnd, 0x189, dialog->selected_index, (LPARAM)&loc_40);
+    imp_SendMessageA(wnd->hwnd, 0x189, dialog->selected_index, (LPARAM)&selected_items_buffer);
     result = imp_SendMessageA(wnd->hwnd, 0x199, dialog->selected_index, 0);
     if (result != (LRESULT)-1)
         return ((struct ObjUntyped *)((int32_t)result))->Audio_StartChannel();
@@ -847,8 +862,8 @@ uint32_t ObjUntyped::AudioPreviewDialog_PlaySelectedSound(void)
 /* 0x450aa0 */
 uint32_t ObjUntyped::AudioPreviewDialog_StopSelectedSound(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Obj450aa0 *dialog = (struct Obj450aa0 *)(uintptr_t)arg_1;
+    int32_t dialog_address = (int32_t)this;
+    struct ListBoxDialogSelection *dialog = (struct ListBoxDialogSelection *)(uintptr_t)dialog_address;
     char stack_buf[0x44];
     uint32_t result;
 
@@ -864,8 +879,8 @@ uint32_t ObjUntyped::AudioPreviewDialog_StopSelectedSound(void)
 /* 0x450b00 */
 uint32_t ObjUntyped::AudioPreviewDialog_RestoreAudioAndAccept(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t esi = arg_1;
+    uint32_t dialog_address = (uint32_t)this;
+    uint32_t esi = dialog_address;
     uint32_t edi = 0;
     uint8_t al;
 
@@ -911,22 +926,22 @@ uint32_t ObjUntyped::AudioPreviewDialog_RestoreAudioAndAccept(void)
 /* 0x450be0 */
 uint32_t ObjUntyped::AudioPreviewDialog_UpdateSelectedIndex(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    uint32_t *esi = (uint32_t *)arg_1;
+    int32_t dialog_address = (int32_t)this;
+    uint32_t *esi = (uint32_t *)dialog_address;
     uint32_t eax = esi[0x18];
     esi[0x18] = eax;
     esi[0x19] = eax;
 
     struct DialogWindow *ecx = g_soundListBox;
     HWND hwnd = (HWND)ecx->hwnd;
-    uint32_t result = imp_SendMessageA(hwnd, 0x188, 0, 0);
+    uint32_t result = imp_SendMessageA(hwnd, LB_GETCURSEL, 0, 0);
 
     esi[0x18] = result;
     return result;
 }
 
 /* 0x450c10 */
-uint32_t AM_STDCALL ProviderListBox_AddProvider(void *provider_guid, void *address_source, uint32_t address_size, int32_t provider_descriptor, uint32_t arg_5, int32_t list_box)
+uint32_t AM_STDCALL ProviderListBox_AddProvider(void *provider_guid, void *address_source, uint32_t address_size, int32_t provider_descriptor, uint32_t enum_flags, int32_t list_box)
 {
     void ** name_descriptor;
     name_descriptor = (void **)provider_descriptor;
@@ -952,14 +967,14 @@ uint32_t AM_STDCALL ProviderListBox_AddProvider(void *provider_guid, void *addre
     guid_fourth_word = ((void **)provider_guid)[3];
     void *item_index;
 
-    if (lib_strstr(provider_name, (char *)s_4c3f28) != 0) {
+    if (lib_strstr(provider_name, (char *)g_heatFilter) != 0) {
         goto	L_done;
     }
-    if (lib_strstr(provider_name, (char *)s_4c3f20) != 0) {
+    if (lib_strstr(provider_name, (char *)g_mplayerFilter) != 0) {
         goto	L_done;
     }
 
-    item_index = (void *)imp_SendMessageA((HWND)window_handle, 0x180, 0, (LPARAM)provider_name);
+    item_index = (void *)imp_SendMessageA((HWND)window_handle, LB_ADDSTRING, 0, (LPARAM)provider_name);
     if ((int32_t)item_index == -1) {
         goto	L_done;
     }
@@ -1016,14 +1031,14 @@ L_done:
 }
 
 /* 0x450cf0 */
-uint32_t AM_STDCALL SessionTree_AddPlayer(uint32_t arg_1, uint32_t arg_2, struct Sarge *player_descriptor, uint32_t arg_4, void *tree_handle)
+uint32_t AM_STDCALL SessionTree_AddPlayer(uint32_t player_id, uint32_t player_type, struct Sarge *player_descriptor, uint32_t enum_flags, void *tree_handle)
 {
     TreeView_InsertItem(tree_handle, (uint32_t)player_descriptor->next_node, 0, -1);
     return 1;
 }
 
 /* 0x450d10 */
-uint32_t AM_STDCALL SessionTree_AddAndSelectSession(int32_t session_descriptor, uint32_t arg_2, uint8_t enum_flags, void *tree_handle)
+uint32_t AM_STDCALL SessionTree_AddAndSelectSession(int32_t session_descriptor, uint32_t timeout_pointer, uint8_t enum_flags, void *tree_handle)
 {
     uint8_t callback_flags = enum_flags;
     void *session_payload;
@@ -1060,7 +1075,7 @@ uint32_t AM_STDCALL SessionTree_AddAndSelectSession(int32_t session_descriptor, 
     item_handle = (int32_t)TreeView_InsertItem(tree_handle, (uint32_t)session_name, (uint32_t)(uintptr_t)session_payload, 1);
 
     if (item_handle != 0) {
-        imp_SendMessageA((HWND)tree_handle, 0x110b, 9, item_handle);
+        imp_SendMessageA((HWND)tree_handle, TVM_SELECTITEM, TVGN_CARET, item_handle);
         return 1;
     }
 
@@ -1108,7 +1123,7 @@ uint32_t AM_FASTCALL SoundListBox_AddSound(int32_t sound_id, void *sound_name, s
     uint32_t channel_flags;
     int32_t channel_handle;
 
-    item_index = imp_SendMessageA(list_box->hwnd, 0x180, 0, (LPARAM)sound_name);
+    item_index = imp_SendMessageA(list_box->hwnd, LB_ADDSTRING, 0, (LPARAM)sound_name);
 
     if (sound_category == 0) {
         sound_source = g_sfxArchiveId;
@@ -1170,12 +1185,12 @@ uint32_t ObjUntyped::SessionTree_InitImageList(void)
     if ((int32_t)imp_ImageList_GetImageCount(image_list) < 2) {
         return 0;
     }
-    imp_SendMessageA((HWND)tree_handle, 0x1109, 0, (LPARAM)image_list);
+    imp_SendMessageA((HWND)tree_handle, TVM_SETIMAGELIST, 0, (LPARAM)image_list);
     return 1;
 }
 
 /* 0x450f90 */
-void * AM_FASTCALL SessionTree_MarkMatchingSession(uint32_t arg_1, uint32_t session_guid)
+void * AM_FASTCALL SessionTree_MarkMatchingSession(uint32_t unused_ecx, uint32_t session_guid)
 {
     struct TreeViewWnd *tree;
     struct ControlColorScheme *item;
@@ -1183,28 +1198,28 @@ void * AM_FASTCALL SessionTree_MarkMatchingSession(uint32_t arg_1, uint32_t sess
     uint32_t item_handle;
     HWND tree_handle;
 
-    (void)arg_1;
+    (void)unused_ecx;
     tree = (struct TreeViewWnd *)(uintptr_t)g_sessionTreeView;
     if (tree == NULL)
         return NULL;
 
     memset(item_query, 0, sizeof(item_query));
     tree_handle = (HWND)tree->hwnd;
-    item_handle = (uint32_t)imp_SendMessageA(tree_handle, 0x110a, 0, 0);
+    item_handle = (uint32_t)imp_SendMessageA(tree_handle, TVM_GETNEXTITEM, TVGN_ROOT, 0);
     if (item_handle == 0)
         return NULL;
 
     do {
         item_query[0] = 4;
         item_query[1] = item_handle;
-        imp_SendMessageA(tree_handle, 0x110c, 0, (LPARAM)item_query);
+        imp_SendMessageA(tree_handle, TVM_GETITEMA, 0, (LPARAM)item_query);
         item = (struct ControlColorScheme *)(uintptr_t)item_query[9];
         if (Guid_CompareEquality(item, (void *)(uintptr_t)session_guid) != 0) {
             item->alternate_state_color = 1;
-            imp_SendMessageA(tree_handle, 0x110d, 0, (LPARAM)item_query);
+            imp_SendMessageA(tree_handle, TVM_SETITEMA, 0, (LPARAM)item_query);
             return (void *)(uintptr_t)item_handle;
         }
-        item_handle = (uint32_t)imp_SendMessageA(tree_handle, 0x110a, 1, item_handle);
+        item_handle = (uint32_t)imp_SendMessageA(tree_handle, TVM_GETNEXTITEM, TVGN_NEXT, item_handle);
     } while (item_handle != 0);
 
     return NULL;
@@ -1247,7 +1262,7 @@ uint32_t AM_FASTCALL TreeView_InsertItem(void *tree_handle, uint32_t item_text, 
         value = g_treeBranchItem;
     msg.parent_item = value;
 
-    inserted_item = (uint32_t)imp_SendMessageA((HWND)tree_handle, 0x1100, 0, (LPARAM)(uintptr_t)&msg);
+    inserted_item = (uint32_t)imp_SendMessageA((HWND)tree_handle, TVM_INSERTITEMA, 0, (LPARAM)(uintptr_t)&msg);
 
     g_treeInsertAfter = inserted_item;
     if (item_category == 1) {
@@ -1282,7 +1297,7 @@ uint32_t SessionTree_ClearSessionMarks(void)
         query_word = query_word + 1;
     }
 
-    item_handle = imp_SendMessageA(tree_handle, 0x110a, 0, 0);
+    item_handle = imp_SendMessageA(tree_handle, TVM_GETNEXTITEM, TVGN_ROOT, 0);
     if (item_handle == 0) {
         return 0;
     }
@@ -1291,15 +1306,15 @@ uint32_t SessionTree_ClearSessionMarks(void)
         item_query[0] = 4;
         queried_item = item_handle;
 
-        imp_SendMessageA(tree_handle, 0x110c, 0, (LPARAM)item_query);
+        imp_SendMessageA(tree_handle, TVM_GETITEMA, 0, (LPARAM)item_query);
 
         if (item_payload != 0) {
             ((struct ControlColorScheme *)&item_payload)->alternate_state_color = 0;
         }
 
-        imp_SendMessageA(tree_handle, 0x110d, 0, (LPARAM)item_query);
+        imp_SendMessageA(tree_handle, TVM_SETITEMA, 0, (LPARAM)item_query);
 
-        item_handle = imp_SendMessageA(tree_handle, 0x110a, 1, item_handle);
+        item_handle = imp_SendMessageA(tree_handle, TVM_GETNEXTITEM, TVGN_NEXT, item_handle);
     } while (item_handle != 0);
 
     return 0;
@@ -1346,16 +1361,16 @@ uint32_t SessionTree_FreeSessionPayloads(void)
     uint32_t item_handle;
 
     if (g_sessionTreeView != 0) {
-        item_handle = imp_SendMessageA(*(HWND *)(g_sessionTreeView + 0x1c), 0x110a, 0, 0);
+        item_handle = imp_SendMessageA(*(HWND *)(g_sessionTreeView + 0x1c), TVM_GETNEXTITEM, TVGN_ROOT, 0);
         while (item_handle != 0) {
-            g_unused_699aac = item_handle;
-            g_unused_699ab8 = (uint32_t)a_699bc8;
-            g_unused_699abc = 0x20;
-            imp_SendMessageA(*(HWND *)(g_sessionTreeView + 0x1c), 0x110c, 0, (long)(a_699aa8));
+            g_treeQueryItem = item_handle;
+            g_treeQueryText = (uint32_t)g_sessionName;
+            g_treeQueryTextCapacity = 0x20;
+            imp_SendMessageA(*(HWND *)(g_sessionTreeView + 0x1c), TVM_GETITEMA, 0, (long)(g_treeItemQuery));
             if (g_treeQueryPayload != 0) {
                 lib_free((void *)g_treeQueryPayload);
             }
-            item_handle = imp_SendMessageA(*(HWND *)(g_sessionTreeView + 0x1c), 0x110a, 1, item_handle);
+            item_handle = imp_SendMessageA(*(HWND *)(g_sessionTreeView + 0x1c), TVM_GETNEXTITEM, TVGN_NEXT, item_handle);
         }
     }
     return 0;
@@ -1377,7 +1392,7 @@ uint32_t ProviderListBox_FreeProviderItems(void)
     if (gw == NULL) {
         return 0;
     }
-    item_count = (int)imp_SendMessageA(gw->window_handle, 0x18b, 0, 0);
+    item_count = (int)imp_SendMessageA(gw->window_handle, LB_GETCOUNT, 0, 0);
     if (item_count <= 0) {
         return 0;
     }
@@ -1413,12 +1428,12 @@ void SoundListBox_ClearSounds(void)
 
     window_handle = control->hwnd;
 
-    item_count = (int32_t)imp_SendMessageA(window_handle, 0x18b, 0, 0);
+    item_count = (int32_t)imp_SendMessageA(window_handle, LB_GETCOUNT, 0, 0);
 
     item_index = 0;
     if (item_count > 0) {
         do {
-            channel_handle = (int32_t)imp_SendMessageA(window_handle, 0x199, item_index, 0);
+            channel_handle = (int32_t)imp_SendMessageA(window_handle, LB_GETITEMDATA, item_index, 0);
             if (channel_handle != -1) {
                 ((struct ObjUntyped *)(channel_handle))->Audio_RemoveActiveSound();
             }
@@ -1426,7 +1441,7 @@ void SoundListBox_ClearSounds(void)
         } while (item_index < item_count);
     }
 
-    imp_SendMessageA(window_handle, 0x184, 0, 0);
+    imp_SendMessageA(window_handle, LB_RESETCONTENT, 0, 0);
 
     ((struct ObjUntyped *)(0))->Audio_SetActiveSoundCount();
     g_soundListPopulated = 0;

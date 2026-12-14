@@ -12,7 +12,7 @@
 #include "globals_auto.h"
 
 /* 0x432740 */
-uint32_t Nop_432740(void)
+uint32_t NetPacketQueue_Nop1(void)
 {
     return 0;
 }
@@ -32,7 +32,7 @@ uint32_t ObjUntyped::NetQueue_Init(void)
 }
 
 /* 0x432790 */
-int32_t NetQueue::NetQueue_GetCount(void)
+int32_t NetQueue::GetCount(void)
 {
     struct NetQueue * queue = this;
     return queue->count;
@@ -56,7 +56,7 @@ uint32_t AM_FASTCALL NetQueue_Append(struct NetQueue *queue, struct NetQueueNode
 }
 
 /* 0x4327e0 */
-uint32_t NetQueue::NetQueue_GetHeadPriority(void)
+uint32_t NetQueue::GetHeadPriority(void)
 {
     struct NetQueue * queue = this;
     struct NetQueueNode *head = queue->head;
@@ -64,7 +64,7 @@ uint32_t NetQueue::NetQueue_GetHeadPriority(void)
 }
 
 /* 0x4327f0 */
-struct NetQueueNode * NetQueue::NetQueue_PopHead(void)
+struct NetQueueNode * NetQueue::PopHead(void)
 {
     struct NetQueue * queue = this;
     struct NetQueueNode *head;
@@ -150,18 +150,18 @@ uint32_t ObjUntyped::NetQueue_RecycleNodes(void)
     void *free_queue;
 
     queue_cursor = source_queue;
-    popped_node = (int32_t)((struct NetQueue *)((struct NetQueue *)(void *)queue_cursor))->NetQueue_PopHead();
+    popped_node = (int32_t)((struct NetQueue *)((struct NetQueue *)(void *)queue_cursor))->PopHead();
     while (popped_node != 0) {
         queued_node = (uint32_t)popped_node;
         free_queue = g_freePacketQueueAddress;
         NetQueue_Append((struct NetQueue *)(free_queue), (struct NetQueueNode *)((void *)queued_node));
-        popped_node = (int32_t)((struct NetQueue *)((struct NetQueue *)(void *)queue_cursor))->NetQueue_PopHead();
+        popped_node = (int32_t)((struct NetQueue *)((struct NetQueue *)(void *)queue_cursor))->PopHead();
     }
     return 0;
 }
 
 /* 0x432910 */
-int32_t AM_FASTCALL NetQueue_SetMaskByPriority(void *queue, int32_t priority, int32_t mask, uint32_t arg_4)
+int32_t AM_FASTCALL NetQueue_SetMaskByPriority(void *queue, int32_t priority, int32_t mask, uint32_t unused_arg_4)
 {
     struct NetConnection * mutex_obj;
     mutex_obj = (struct NetConnection *)queue;
@@ -175,7 +175,7 @@ int32_t AM_FASTCALL NetQueue_SetMaskByPriority(void *queue, int32_t priority, in
 
     cur_node = (struct NetConnection *)(mutex_obj->following_word);
     if (cur_node == 0) {
-        goto	label_43297b;
+        goto	return_node;
     }
 
     while (1) {
@@ -184,21 +184,21 @@ int32_t AM_FASTCALL NetQueue_SetMaskByPriority(void *queue, int32_t priority, in
         }
         cur_node = (struct NetConnection *)(cur_node->following_word);
         if (cur_node == 0) {
-            goto	label_432978;
+            goto	release_mutex;
         }
     }
 
     if (queue == 0) {
-        goto	label_432978;
+        goto	release_mutex;
     }
 
     cur_node->receive_ring_index |= (uint32_t)mask;
-    goto	label_432978;
+    goto	release_mutex;
 
-label_43297b:
+return_node:
     return_code = (int32_t)cur_node;
 
-label_432978:
+release_mutex:
     imp_ReleaseMutex((void *)(mutex_obj->leading_word));
     return return_code;
 }
@@ -287,7 +287,7 @@ uint32_t AM_FASTCALL NetQueue_TakeResendPacket(void *resend_queue, void *destina
 }
 
 /* 0x432a80 */
-uint32_t NetQueue::NetQueue_WalkNodes(void)
+uint32_t NetQueue::WalkNodes(void)
 {
     struct NetQueue * queue = this;
     struct NetQueueNode *node;
@@ -481,7 +481,7 @@ type12: {
         }
         if (msg->ack_sequence > peer->acked_send_sequence && msg->ack_sequence < (uint32_t)local->next_send_sequence) {
             if (msg->sequence == 1) {
-                ((struct NetQueue *)(&g_sentPacketQueue))->NetQueue_WalkNodes();
+                ((struct NetQueue *)(&g_sentPacketQueue))->WalkNodes();
             }
             for (i = peer->acked_send_sequence + 1; i <= msg->ack_sequence; i++) {
                 struct NetQueueNode * n;
@@ -510,7 +510,7 @@ type12: {
             NetQueue_InsertByPriority(&peer->reorder_queue, (struct NetQueueNode *)(self));
             last_missing_sequence = msg->sequence - 1;
             if (peer->reorder_queue.head != 0) {
-                last_missing_sequence = ((struct NetQueue *)((int32_t)(uintptr_t)&peer->reorder_queue))->NetQueue_GetHeadPriority() - 1;
+                last_missing_sequence = ((struct NetQueue *)((int32_t)(uintptr_t)&peer->reorder_queue))->GetHeadPriority() - 1;
             }
             g_resendRequestStart = seq;
             g_resendRequestEnd = last_missing_sequence;
@@ -561,19 +561,19 @@ type12: {
         Net_RemoveResendInterval((int32_t)(uintptr_t)peer, seq);
         peer->in_order_sequence = seq;
         seq++;
-        if (((struct NetQueue *)((int32_t)(uintptr_t)&peer->reorder_queue))->NetQueue_GetHeadPriority() != seq) {
+        if (((struct NetQueue *)((int32_t)(uintptr_t)&peer->reorder_queue))->GetHeadPriority() != seq) {
             return 1;
         }
         do {
             struct NetQueueNode * x;
-            x = ((struct NetQueue *)(&peer->reorder_queue))->NetQueue_PopHead();
+            x = ((struct NetQueue *)(&peer->reorder_queue))->PopHead();
             if (x != 0) {
                 NetQueue_Append((struct NetQueue *)g_receivedPacketQueue, (struct NetQueueNode *)(uintptr_t)x);
             }
             Net_RemoveResendInterval((int32_t)(uintptr_t)peer, seq);
             peer->in_order_sequence = seq;
             seq++;
-        } while (((struct NetQueue *)((int32_t)(uintptr_t)&peer->reorder_queue))->NetQueue_GetHeadPriority() == seq);
+        } while (((struct NetQueue *)((int32_t)(uintptr_t)&peer->reorder_queue))->GetHeadPriority() == seq);
         return 1;
     }
     return 0;
@@ -612,9 +612,9 @@ uint32_t Net_RunReceiveThread(void)
 
         for (;;) {
             if (node == NULL) {
-                node = ((struct NetQueue *)(&g_packetQueue))->NetQueue_PopHead();
+                node = ((struct NetQueue *)(&g_packetQueue))->PopHead();
                 if (node == NULL) {
-                    node = ((struct NetQueue *)(&g_packetQueue))->NetQueue_PopHead();
+                    node = ((struct NetQueue *)(&g_packetQueue))->PopHead();
                 }
                 if (node == NULL) {
                     ((struct NetConnection *)(g_netConnection))->Net_ReceiveTrackedPacket(&discard_source, (uint32_t)(uintptr_t)&discard_destination, 1, g_discardPacketBuffer, &discard_size);
@@ -761,7 +761,7 @@ int32_t AM_FASTCALL Net_SendPacket(void *packet_data, int32_t destination, uint3
     if (packet->packet_type == 11) {
         uint32_t player_mask = ((struct ObjUntyped *)((uint32_t)destination))->Net_GetPlayerSlotBit();
         if (!NetQueue_SetMaskByPriority(&g_sentPacketQueue, (int32_t)packet->sequence, 1, player_mask)) {
-            struct NetQueueNode *node = (struct NetQueueNode *)(uintptr_t)((struct NetQueue *)(&g_packetQueue))->NetQueue_PopHead();
+            struct NetQueueNode *node = (struct NetQueueNode *)(uintptr_t)((struct NetQueue *)(&g_packetQueue))->PopHead();
             if (node == NULL) {
                 Net_ReportQueueError();
                 return E_OUTOFMEMORY;
@@ -815,7 +815,7 @@ int32_t AM_FASTCALL Net_SendPacket(void *packet_data, int32_t destination, uint3
         if (local->send_delay != 0) {
             uint32_t due_tick = Net_SampleSendDelay(local->send_delay, local->delay_smoothing);
             due_tick += imp_GetTickCount();
-            struct NetQueueNode *node = (struct NetQueueNode *)(uintptr_t)((struct NetQueue *)(&g_packetQueue))->NetQueue_PopHead();
+            struct NetQueueNode *node = (struct NetQueueNode *)(uintptr_t)((struct NetQueue *)(&g_packetQueue))->PopHead();
             if (node != NULL) {
                 node->priority = (int32_t)due_tick;
                 node->mask = send_flags;
@@ -874,7 +874,7 @@ uint32_t Net_DispatchReceivedPackets(void)
     if (g_netConnection->session_active == 0)
         return queue_stop_result;
 
-    node = ((struct NetQueue *)(g_receivedPacketQueue))->NetQueue_PopHead();
+    node = ((struct NetQueue *)(g_receivedPacketQueue))->PopHead();
     queue_stop_result = (uint32_t)(uintptr_t)node;
     while (node != NULL) {
         if (node->source_player_id != 0) {
@@ -883,7 +883,7 @@ uint32_t Net_DispatchReceivedPackets(void)
             ((struct ObjUntyped *)(node->packet_buffer))->Net_HandleSystemMessage(0, node->destination_player_id);
         }
         NetQueue_Append(&g_packetQueue, node);
-        node = ((struct NetQueue *)(g_receivedPacketQueue))->NetQueue_PopHead();
+        node = ((struct NetQueue *)(g_receivedPacketQueue))->PopHead();
         queue_stop_result = (uint32_t)(uintptr_t)node;
     }
     return queue_stop_result;
@@ -941,25 +941,25 @@ uint32_t ObjUntyped::Net_InitPlayerSlot(void)
     slot_bit <<= (slot_index & 0x1f);
 
     *(uint32_t *)(g_playerRecordTable + record_offset) = 0;
-    *(uint32_t *)(a_67426c + record_offset) = 0;
-    *(uint32_t *)(a_674270 + record_offset) = 0;
-    *(uint32_t *)(a_674274 + record_offset) = 0;
-    *(uint32_t *)(a_674278 + record_offset) = 0;
-    *(uint32_t *)(a_67427c + record_offset) = slot_bit;
-    *(uint32_t *)(a_674284 + record_offset) = 0;
-    *(uint32_t *)(a_674288 + record_offset) = 0;
-    *(uint32_t *)(a_674290 + record_offset) = 0;
-    *(uint32_t *)(a_674298 + record_offset) = 0;
-    *(uint32_t *)(a_67429c + record_offset) = 0;
-    *(uint32_t *)(a_6742f4 + record_offset) = 0;
-    *(uint32_t *)(a_6742a0 + record_offset) = 0;
-    *(uint32_t *)(a_6742a8 + record_offset) = 0;
-    *(uint32_t *)(a_6742ac + record_offset) = 0;
-    *(uint32_t *)(a_6742b0 + record_offset) = 0;
-    *(uint32_t *)(a_6742b4 + record_offset) = 0;
-    *(uint32_t *)(a_6742c4 + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordInOrderSequence + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordHighestSequence + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordAckedSendSequence + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordSentAckSequence + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordSlotBit + record_offset) = slot_bit;
+    *(uint32_t *)(g_playerRecordLastSendTick + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordReceivedPacketCount + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordSentPacketCount + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordAckedPacketCount + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordResetCounter + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordBadChecksumCount + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordMissingPacketCount + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordDuplicatePacketCount + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordRoundTripMin + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordRoundTripMax + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordRoundTripSum + record_offset) = 0;
+    *(uint32_t *)(g_playerRecordStartTick + record_offset) = 0;
 
-    return (uint32_t)((struct ObjUntyped *)((void *)(a_6742e0 + record_offset)))->NetQueue_Init();
+    return (uint32_t)((struct ObjUntyped *)((void *)(g_playerRecordReorderQueue + record_offset)))->NetQueue_Init();
 
 }
 
@@ -969,8 +969,8 @@ uint32_t ObjUntyped::Net_RegisterPlayer(void)
     int32_t id = (int32_t)this;
     uint32_t already_registered = 0;
 
-    for (size_t i = 0; i < sizeof(g_674268_players) / sizeof(g_674268_players[0]); ++i) {
-        struct NetPlayerRecord *player = &g_674268_players[i];
+    for (size_t i = 0; i < sizeof(g_playerRecordTable_typed) / sizeof(g_playerRecordTable_typed[0]); ++i) {
+        struct NetPlayerRecord *player = &g_playerRecordTable_typed[i];
         if (player->player_id != 0) {
             if (player->player_id == id)
                 already_registered = 1;
@@ -1026,8 +1026,8 @@ int32_t ObjUntyped::Net_FindPlayerRecord(void)
     int32_t player_record = 0;
 
     for (size_t i = 0; i < 6; ++i) {
-        if (g_674268_players[i].player_id == id)
-            player_record = (int32_t)(uintptr_t)&g_674268_players[i];
+        if (g_playerRecordTable_typed[i].player_id == id)
+            player_record = (int32_t)(uintptr_t)&g_playerRecordTable_typed[i];
     }
 
     return player_record;
@@ -1077,12 +1077,12 @@ uint32_t ObjUntyped::Net_RemovePlayer(void)
         }
     }
 
-    if ((int32_t)((struct NetQueue *)((intptr_t)&g_packetQueue))->NetQueue_GetCount() > 300 && (((struct Game *)(g_game))->Game_GetFlags() & 0x2000) != 0)
-        ((struct Game *)(g_game))->Game_ClearFlags(0x2000);
+    if ((int32_t)((struct NetQueue *)((intptr_t)&g_packetQueue))->GetCount() > 300 && (((struct Game *)(g_game))->GetFlags() & 0x2000) != 0)
+        ((struct Game *)(g_game))->ClearFlags(0x2000);
 
-    for (size_t i = 0; i < sizeof(g_674268_players) / sizeof(g_674268_players[0]); ++i) {
-        if (g_674268_players[i].player_id == id) {
-            g_674268_players[i].player_id = 0;
+    for (size_t i = 0; i < sizeof(g_playerRecordTable_typed) / sizeof(g_playerRecordTable_typed[0]); ++i) {
+        if (g_playerRecordTable_typed[i].player_id == id) {
+            g_playerRecordTable_typed[i].player_id = 0;
             return 1;
         }
     }
@@ -1153,10 +1153,10 @@ uint32_t AM_FASTCALL Net_ResetPlayerRecord(struct NetPlayerRecord *player, int32
         memset(player->send_sequence_marks, 0, 0x1e0);
         memset(player->receive_sequence_marks, 0, 0x1e0);
 
-        node = ((struct NetQueue *)(&player->reorder_queue))->NetQueue_PopHead();
+        node = ((struct NetQueue *)(&player->reorder_queue))->PopHead();
         while (node != NULL) {
             NetQueue_Append(&g_packetQueue, node);
-            node = ((struct NetQueue *)(&player->reorder_queue))->NetQueue_PopHead();
+            node = ((struct NetQueue *)(&player->reorder_queue))->PopHead();
         }
     }
 
@@ -1341,7 +1341,7 @@ uint32_t Net_SendDuePackets(void)
         if (current_tick < (uint32_t)head->priority) {
             break;
         }
-        struct NetQueueNode *node = ((struct NetQueue *)((struct NetQueue *)g_delayedPacketQueue))->NetQueue_PopHead();
+        struct NetQueueNode *node = ((struct NetQueue *)((struct NetQueue *)g_delayedPacketQueue))->PopHead();
         int32_t result = (int32_t)((struct NetConnection *)(g_netConnection))->Net_SendTrackedPacket(node->destination_player_id, node->mask, (uint32_t)(uintptr_t)node->packet_buffer, node->packet_size);
         if (result < 0) {
             if (result == (int32_t)0x80004005) {
@@ -1418,7 +1418,7 @@ uint32_t Net_ResendPendingPackets(void)
 }
 
 /* 0x434250 */
-uint32_t Nop_434250(void)
+uint32_t NetPacketQueue_Nop2(void)
 {
     return 0;
 }
@@ -1512,13 +1512,13 @@ uint32_t ObjUntyped::Net_QueueVehicleUpdate(void)
     struct {
         uint16_t length;
         uint16_t message_code;
-        uint32_t field_0x004;
+        uint32_t object_id;
         uint32_t position;
         uint16_t health;
-        uint16_t field_0x00e;
-        uint16_t field_0x010;
-        uint8_t field_0x012;
-        uint8_t field_0x013;
+        uint16_t requested_speed;
+        uint16_t current_speed;
+        uint8_t direction;
+        uint8_t turret_angle;
     } msg;
 
     if (g_netConnection->direct_play != 0 &&
@@ -1528,13 +1528,13 @@ uint32_t ObjUntyped::Net_QueueVehicleUpdate(void)
          obj->turret_angle != obj->previous_turret_angle)) {
         msg.length = 0x14;
         msg.message_code = 0;
-        msg.field_0x004 = obj->object_id;
+        msg.object_id = obj->object_id;
         msg.position = obj->packed_point;
         msg.health = obj->hit_points;
-        msg.field_0x00e = obj->requested_speed;
-        msg.field_0x010 = obj->current_speed;
-        msg.field_0x012 = (uint8_t)obj->direction;
-        msg.field_0x013 = (uint8_t)obj->turret_angle;
+        msg.requested_speed = obj->requested_speed;
+        msg.current_speed = obj->current_speed;
+        msg.direction = (uint8_t)obj->direction;
+        msg.turret_angle = (uint8_t)obj->turret_angle;
         ((struct Message425330 *)((struct Message425330 *)&msg))->Net_AppendBatchMessage();
     }
 
@@ -1610,37 +1610,34 @@ void Vehicle::Net_QueueVehicleUnlink(void)
 uint32_t ObjUntyped::Net_DispatchVehicleMessage(void)
 {
     int32_t message = (int32_t)this;
-    struct UnknownStruct {
-        uint16_t subtype_word;
-        uint16_t field_0x00c;
-    } *obj = (struct UnknownStruct *)message;
-    uint16_t dispatch_code = obj->subtype_word;
-    if (dispatch_code > 0x13) {
-        return 0;
-    }
-    static const uint8_t jump_table[] = {
-        0, 1, 2, 3, 4, 5
-    };
-    uint8_t dispatch_index = jump_table[dispatch_code];
-    switch (dispatch_index) {
+    const struct Message425330 *header = (const struct Message425330 *)(uintptr_t)message;
+    uint32_t code = header->message_code;
+    switch (code) {
         case 0:
-            ((struct ObjUntyped *)(message))->Net_ApplyVehicleUpdate();
-            return 0;
+            return ((struct ObjUntyped *)(message))->Net_ApplyVehicleUpdate();
         case 1:
-            ((struct ArmyItem *)(message))->Net_ApplyVehicleDamage();
-            return 0;
+            return ((struct ArmyItem *)((struct ArmyItem *)(uintptr_t)message))->Net_ApplyVehicleDamage();
         case 2:
-            ((struct ObjUntyped *)(message))->Net_ApplyVehicleFire();
-            return 0;
-        case 3:
-            ((struct ObjUntyped *)(message))->Net_ApplyVehicleUpdate();
-            return 0;
-        case 4:
-            ((struct ObjUntyped *)(message))->Net_ApplyVehicleUnlink();
-            return 0;
+            return ((struct ObjUntyped *)(message))->Net_ApplyVehicleFire();
+        case 0x11:
+            return ((struct ObjUntyped *)(message))->Net_ApplyVehicleDeploy();
+        case 0x13:
+            return ((struct ObjUntyped *)(message))->Net_ApplyVehicleUnlink();
         default:
-            return 0;
+            return code;
     }
+}
+
+/* 0x4345a0 */
+uint32_t ObjUntyped::Net_ApplyVehicleDeploy(void)
+{
+    int32_t message = (int32_t)this;
+    struct ObjectMessagePointPayload *payload = (struct ObjectMessagePointPayload *)(uintptr_t)message;
+    struct ArmyItem *item = ((struct ObjUntyped *)(payload->header.object_id))->Army_GetItemById();
+
+    if (item == NULL)
+        return 0;
+    return Vehicle_Deploy((struct Vehicle *)item, (int16_t *)&payload->override_point, (int16_t)payload->position_x_word);
 }
 
 /* 0x4345c0 */
@@ -1677,10 +1674,10 @@ uint32_t ObjUntyped::Net_ApplyVehicleUpdate(void)
 /* 0x434640 */
 uint32_t ObjUntyped::Net_ApplyVehicleFire(void)
 {
-    uint32_t object_id = (uint32_t)this;
-    struct ArmyItem *ecx = ((struct ObjUntyped *)(object_id))->Army_GetItemById();
+    int32_t message = (int32_t)this;
+    struct ArmyItem *ecx = ((struct ObjUntyped *)(((const struct Message425330 *)(uintptr_t)message)->object_id))->Army_GetItemById();
     if (ecx != NULL) {
-        return (uint32_t)((struct Vehicle *)(ecx))->Vehicle_FireWeapon();
+        return (uint32_t)((struct Vehicle *)(ecx))->FireWeapon();
     }
     return 0;
 }
@@ -1688,10 +1685,10 @@ uint32_t ObjUntyped::Net_ApplyVehicleFire(void)
 /* 0x434660 */
 uint32_t ObjUntyped::Net_ApplyVehicleUnlink(void)
 {
-    uint32_t object_id = (uint32_t)this;
-    struct ArmyItem *ecx = ((struct ObjUntyped *)(object_id))->Army_GetItemById();
+    int32_t message = (int32_t)this;
+    struct ArmyItem *ecx = ((struct ObjUntyped *)(((const struct Message425330 *)(uintptr_t)message)->object_id))->Army_GetItemById();
     if (ecx != NULL) {
-        return (uint32_t)((struct Vehicle *)(ecx))->Vehicle_Destroy();
+        return (uint32_t)((struct Vehicle *)(ecx))->Destroy();
     }
     return 0;
 }
@@ -1705,7 +1702,7 @@ uint32_t ArmyItem::Net_ApplyVehicleDamage(void)
     uint32_t army_occupied;
     struct ArmyItem *item;
 
-    army_occupied = ((struct ObjUntyped *)((int32_t)(((object_id >> 26) & 7U) - 1U)))->Army_IsLocallyControlled();
+    army_occupied = ((struct ObjUntyped *)((int32_t)(((object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1U)))->Army_IsLocallyControlled();
     if (army_occupied == 0)
         return army_occupied;
 
@@ -1725,45 +1722,45 @@ uint32_t ArmyItem::Net_ApplyVehicleDamage(void)
 uint32_t AM_FASTCALL NetMessage_DispatchOnTypeBits(struct ObjectMessage *message, int32_t sender_slot, uint32_t army_dispatch_argument)
 {
     int32_t session_army;
-    uint32_t local_slot;
-    uint32_t object_kind;
+    uint32_t slot;
+    uint32_t object_type;
     uint32_t dispatch_result;
     uint16_t code;
 
-    Nop_434890();
+    NetPacketQueue_Nop5();
     if (((struct ObjUntyped *)(message->object_id))->Army_IsObjectOwnerActive() == 0)
         return 0;
 
     if (message->object_id != 0) {
-        session_army = (int32_t)((message->object_id >> 26) & 7) - 1;
-        local_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(session_army);
+        session_army = (int32_t)OBJID_ARMY_PLUS1(message->object_id) - 1;
+        slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(session_army);
         if (session_army >= 0 && session_army <= 3)
-            message->object_id ^= (((local_slot + 1) << 26) ^ message->object_id) & 0x1c000000;
+            message->object_id ^= (((slot + 1) << OBJID_ARMY_SHIFT) ^ message->object_id) & OBJID_ARMY_BITS;
     }
 
-    object_kind = (message->object_id >> 22) & 0xf;
-    switch (object_kind) {
-    case 2:
+    object_type = (message->object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+    switch (object_type) {
+    case OBJ_TYPE_UNIT:
         return ((struct ObjectMessage *)(message))->Net_DispatchArmyItemMessage(army_dispatch_argument);
-    case 3:
+    case OBJ_TYPE_VEHICLE:
         return ((struct ObjUntyped *)((int32_t)(intptr_t)message))->Net_DispatchVehicleMessage();
-    case 4:
+    case OBJ_TYPE_4:
         return ((struct ObjectMessage *)(message))->Net_DispatchSoundMessage();
-    case 5:
+    case OBJ_TYPE_TROOPER:
         return ((struct ObjectMessage *)(message))->Net_DispatchTrooperMessage();
-    case 6:
+    case OBJ_TYPE_SARGE:
         return ((struct ObjectMessage *)(message))->Net_DispatchArmyObjectMessage();
-    case 7:
+    case OBJ_TYPE_7:
         return ((struct ObjUntyped *)((int32_t)(intptr_t)message))->NetMessage_FindRecordAndDispatch();
-    case 8:
-    case 9:
+    case OBJ_TYPE_8:
+    case OBJ_TYPE_9:
         return ((struct ObjectMessage *)(message))->Net_DispatchMapObjectMessage();
-    case 10:
+    case OBJ_TYPE_10:
         return ((struct ObjectMessage *)(message))->Net_ApplyDamageMessage();
     }
 
     code = (uint16_t)message->message_code;
-    dispatch_result = ((object_kind - 2) & 0xffff0000) | code;
+    dispatch_result = ((object_type - 2) & 0xffff0000) | code;
     switch (code) {
     case 4:
         g_game->army_slot_index = sender_slot;
@@ -1785,19 +1782,19 @@ uint32_t AM_FASTCALL NetMessage_DispatchOnTypeBits(struct ObjectMessage *message
 }
 
 /* 0x434870 */
-uint32_t Nop_434870(void)
+uint32_t NetPacketQueue_Nop3(void)
 {
     return 0;
 }
 
 /* 0x434880 */
-uint32_t Nop_434880(void)
+uint32_t NetPacketQueue_Nop4(void)
 {
     return 0;
 }
 
 /* 0x434890 */
-uint32_t Nop_434890(void)
+uint32_t NetPacketQueue_Nop5(void)
 {
     return 0;
 }

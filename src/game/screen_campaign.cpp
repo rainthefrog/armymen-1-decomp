@@ -17,17 +17,17 @@ uint32_t ObjUntyped::Screen_CreateCampaignSelect(void)
     ((struct ObjUntyped *)((int32_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
     g_game->map_loaded = 0;
     if (g_campaignCount != 0 && (int32_t)(g_campaignIndex + 4) < (int32_t)g_campaignCount) {
-        uint32_t screen = (unsigned int)(Screen_Create((uint32_t)a_4d15dc, (uint32_t)g_campaignPageFlags));
-        Screen_ApplyDescriptor((struct Screen *)((void *)screen), (const struct ScreenDescriptor *)((int32_t)a_4d15d8));
-        ((struct Screen *)(screen))->Screen_PopulateCampaignPage();
+        uint32_t screen = (unsigned int)(Screen_Create((uint32_t)g_campaignPagePosition, (uint32_t)g_campaignPageFlags));
+        Screen_ApplyDescriptor((struct Screen *)((void *)screen), (const struct ScreenDescriptor *)((int32_t)g_campaignPageDescriptor));
+        ((struct Screen *)(screen))->PopulateCampaignPage();
         ((struct Sarge *)screen)->update_position = 1;
         *(uint32_t *)screen_slot = screen;
         ((struct ObjUntyped *)(1))->Cursor_SetSoftwareMode();
         return 0;
     }
-    uint32_t screen = (unsigned int)(Screen_Create((uint32_t)a_4d145c, (uint32_t)g_campaignSelectScreenFlags));
-    Screen_ApplyDescriptor((struct Screen *)((void *)screen), (const struct ScreenDescriptor *)((int32_t)a_4d1458));
-    ((struct Screen *)(screen))->Screen_LoadCampaignFiles();
+    uint32_t screen = (unsigned int)(Screen_Create((uint32_t)g_campaignSelectPosition, (uint32_t)g_campaignSelectScreenFlags));
+    Screen_ApplyDescriptor((struct Screen *)((void *)screen), (const struct ScreenDescriptor *)((int32_t)g_campaignSelectDescriptor));
+    ((struct Screen *)(screen))->LoadCampaignFiles();
     ((struct Sarge *)screen)->update_position = 1;
     *(uint32_t *)screen_slot = screen;
     ((struct ObjUntyped *)(1))->Cursor_SetSoftwareMode();
@@ -57,7 +57,7 @@ uint32_t Screen_AdvanceCampaignPage(void)
 
     if ((int32_t)following_page_index < (int32_t)g_campaignCount) {
         g_campaignIndex = next_page_index;
-        ((struct Screen *)(g_screen))->Screen_PopulateCampaignPage();
+        ((struct Screen *)(g_screen))->PopulateCampaignPage();
         return 0;
     }
 
@@ -68,7 +68,7 @@ uint32_t Screen_AdvanceCampaignPage(void)
 }
 
 /* 0x463d40 */
-uint32_t Screen::Screen_LoadCampaignFiles(void)
+uint32_t Screen::LoadCampaignFiles(void)
 {
     struct Screen * screen = this;
     struct Widget *base;
@@ -88,7 +88,7 @@ uint32_t Screen::Screen_LoadCampaignFiles(void)
 }
 
 /* 0x463da0 */
-uint32_t Screen::Screen_PopulateCampaignPage(void)
+uint32_t Screen::PopulateCampaignPage(void)
 {
     struct Screen * screen = this;
     struct Widget *base;
@@ -173,7 +173,7 @@ uint32_t ObjUntyped::Screen_CreateMissionSelect(void)
     if (page_scenario_count > 4)
         page_scenario_count = 4;
     if (page_scenario_count > 0 && page_scenario_count <= 4)
-        descriptor = (const struct ScreenDescriptor *)a_4d1758;
+        descriptor = (const struct ScreenDescriptor *)g_missionSelectDescriptor;
     else
         descriptor = (const struct ScreenDescriptor *)screen_slot;
 
@@ -187,7 +187,7 @@ uint32_t ObjUntyped::Screen_CreateMissionSelect(void)
     if (Screen_LoadImage(screen, record->image_name) != 0)
         return 0xffffffffu;
 
-    ((struct Screen *)(screen))->Screen_PopulateScenarioPage();
+    ((struct Screen *)(screen))->PopulateScenarioPage();
     screen->needs_redraw = 1;
     *(struct Screen **)screen_slot = screen;
     Audio_OpenAndRestoreCategories();
@@ -212,13 +212,13 @@ uint32_t ObjUntyped::Screen_ReleaseMissionSelect(void)
 uint32_t Screen_AdvanceScenarioPage(void)
 {
     g_subrecordIndex = g_subrecordIndex + 4;
-    ((struct ObjUntyped *)((uint32_t)a_6a5944))->Screen_ReleaseMissionSelect();
-    ((struct ObjUntyped *)(a_6a5944))->Screen_CreateCampaignSelect();
+    ((struct ObjUntyped *)((uint32_t)g_screenAddress))->Screen_ReleaseMissionSelect();
+    ((struct ObjUntyped *)(g_screenAddress))->Screen_CreateCampaignSelect();
     return 0;
 }
 
 /* 0x464060 */
-void Screen::Screen_PopulateScenarioPage(void)
+void Screen::PopulateScenarioPage(void)
 {
     struct Screen * screen = this;
 
@@ -250,7 +250,7 @@ uint32_t Control::Mission_StartSelectedMap(void)
         uint16_t previous_mission_id = (uint16_t)(g_game->mission_id - 1);
         if (Stats_HasMissionSave(Player_GetSelectedIndex(), previous_mission_id) == 0) {
             CString missing_filename;
-            ((struct ObjUntyped *)(&missing_filename))->lib_CString_CString_LPCSTR((char *)s_4d3a50);
+            ((struct ObjUntyped *)(&missing_filename))->lib_CString_CString_LPCSTR((char *)g_saveFileLabel);
             ((struct ObjUntyped *)((uint32_t)mission_control))->Screen_ReportMissingFile((uint32_t)missing_filename.data);
             return 1;
         }
@@ -258,9 +258,9 @@ uint32_t Control::Mission_StartSelectedMap(void)
 
     char path[0x40];
     strcpy(path, leaf->map_basename);
-    memcpy(path + strlen(path), s_4d3a38, strlen(s_4d3a38) + 1);
+    memcpy(path + strlen(path), g_mapExtension, strlen(g_mapExtension) + 1);
     ((struct ObjUntyped *)(&g_game->map_filename))->CString_AssignSz(path);
-    ((struct ObjUntyped *)((int32_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
 
     if (((struct ObjUntyped *)(g_game->map_filename.data))->File_Exists() == 0) {
         CString missing_filename;
@@ -281,8 +281,8 @@ uint32_t ObjUntyped::Screen_CreateFromDescriptor4d12d8(void)
     void * screen_slot = (void *)this;
     ((struct ObjUntyped *)((int32_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
     uint32_t screen_flags = g_startupMenuFlags;
-    struct Screen *esi = Screen_Create((uint32_t)a_4d12dc, screen_flags);
-    Screen_ApplyDescriptor(esi, (const struct ScreenDescriptor *)((int32_t)a_4d12d8));
+    struct Screen *esi = Screen_Create((uint32_t)g_startupMenuPosition, screen_flags);
+    Screen_ApplyDescriptor(esi, (const struct ScreenDescriptor *)((int32_t)g_startupMenuDescriptor));
     ((struct Sarge *)esi)->update_position = 1;
     *(uint32_t *)screen_slot = (unsigned int)(esi);
     ((struct ObjUntyped *)(1))->Cursor_SetSoftwareMode();
@@ -301,8 +301,8 @@ uint32_t ObjUntyped::Screen_CreateOptions(void)
     void * screen_slot = (void *)this;
     Display_ClearSurfaces();
     ((struct ObjUntyped *)((int32_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
-    struct Screen *ecx = Screen_Create((uint32_t)a_4d1a5c, (uint32_t)g_optionsScreenFlags);
-    Screen_ApplyDescriptor((struct Screen *)((void *)ecx), (const struct ScreenDescriptor *)((int32_t)a_4d1a58));
+    struct Screen *ecx = Screen_Create((uint32_t)g_optionsPosition, (uint32_t)g_optionsScreenFlags);
+    Screen_ApplyDescriptor((struct Screen *)((void *)ecx), (const struct ScreenDescriptor *)((int32_t)g_optionsDescriptor));
     ecx->needs_redraw = 1;
     *(struct Screen **)screen_slot = ecx;
     ((struct ObjUntyped *)(1))->Cursor_SetSoftwareMode();
@@ -317,7 +317,7 @@ uint32_t ObjUntyped::Screen_CreateAudioOptions(void)
     ((struct ObjUntyped *)((int32_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
     Audio_Close();
 
-    struct Screen *screen = Screen_Create((uint32_t)a_4d1d5c, g_audioOptionsDescriptor);
+    struct Screen *screen = Screen_Create((uint32_t)g_audioOptionsPosition, g_audioOptionsDescriptor);
     Screen_ApplyDescriptor(screen, (const struct ScreenDescriptor *)&g_audioOptionsDescriptor);
     ((struct ObjUntyped *)((uint32_t)g_mainFrame->hwnd))->Audio_Open();
 
@@ -339,8 +339,8 @@ uint32_t ObjUntyped::Screen_CreateAudioOptions(void)
 
     {
         void *volume_slider = screen->groups[2]->children[1];
-        uint32_t volume = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
-        uint16_t *slider_position = (uint16_t *)((struct ObjUntyped *)((int32_t)volume_slider))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+        uint32_t volume = ((struct ObjUntyped *)(AUDIO_CATEGORY_SFX))->Audio_GetCategoryVolume();
+        uint16_t *slider_position = (uint16_t *)((struct ObjUntyped *)((int32_t)volume_slider))->Control_GetOffset();
         *slider_position = (uint16_t)(*slider_position + (volume - 100));
         Control_SetOffset((int32_t)volume_slider, slider_position);
     }
@@ -363,8 +363,8 @@ uint32_t ObjUntyped::Screen_CreateAudioOptions(void)
 
     {
         void *volume_slider = screen->groups[5]->children[1];
-        uint32_t volume = ((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
-        uint16_t *slider_position = (uint16_t *)((struct ObjUntyped *)((int32_t)volume_slider))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+        uint32_t volume = ((struct ObjUntyped *)(AUDIO_CATEGORY_MUSIC))->Audio_GetCategoryVolume();
+        uint16_t *slider_position = (uint16_t *)((struct ObjUntyped *)((int32_t)volume_slider))->Control_GetOffset();
         *slider_position = (uint16_t)(*slider_position + (volume - 100));
         Control_SetOffset((int32_t)volume_slider, slider_position);
     }
@@ -387,8 +387,8 @@ uint32_t ObjUntyped::Screen_CreateAudioOptions(void)
 
     {
         void *volume_slider = screen->groups[8]->children[1];
-        uint32_t volume = ((struct ObjUntyped *)(4))->Audio_GetCategoryVolume();
-        uint16_t *slider_position = (uint16_t *)((struct ObjUntyped *)((int32_t)volume_slider))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+        uint32_t volume = ((struct ObjUntyped *)(AUDIO_CATEGORY_VOICE))->Audio_GetCategoryVolume();
+        uint16_t *slider_position = (uint16_t *)((struct ObjUntyped *)((int32_t)volume_slider))->Control_GetOffset();
         *slider_position = (uint16_t)(*slider_position + (volume - 100));
         Control_SetOffset((int32_t)volume_slider, slider_position);
     }
@@ -417,7 +417,7 @@ uint32_t ObjUntyped::Screen_PlayCredits(void)
     struct Screen *object;
 
     ((struct ObjUntyped *)((int32_t)(uintptr_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
-    object = Screen_Create((uint32_t)(uintptr_t)a_4d0fdc, g_creditsDescriptor);
+    object = Screen_Create((uint32_t)(uintptr_t)g_creditsPosition, g_creditsDescriptor);
     Screen_ApplyDescriptor(object, (const struct ScreenDescriptor *)&g_creditsDescriptor);
     object->needs_redraw = 1;
     *(struct Screen **)screen_slot = object;
@@ -492,7 +492,7 @@ uint32_t ObjUntyped::Screen_CreatePauseMenu(void)
 {
     void * screen_slot = (void *)this;
     ((struct ObjUntyped *)((int32_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
-    struct Screen *context = Screen_Create((uint32_t)a_4d24dc, g_pauseDescriptor);
+    struct Screen *context = Screen_Create((uint32_t)g_pausePosition, g_pauseDescriptor);
     Screen_ApplyDescriptor(context, (const struct ScreenDescriptor *)&g_pauseDescriptor);
 
     if (g_game->boot_camp_active != 0 && context->groups[0] != 0 &&
@@ -508,7 +508,7 @@ uint32_t ObjUntyped::Screen_CreatePauseMenu(void)
 }
 
 struct Fn4646b0This {
-    struct Screen *field_0x000;
+    struct Screen *screen;
 };
 
 /* 0x4646b0 */
@@ -523,18 +523,18 @@ uint32_t ObjUntyped::Screen_CreateControls(void)
     uint32_t game_state;
 
     ((struct ObjUntyped *)((int32_t)(uintptr_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
-    game_state = (uint32_t)((struct Game *)(g_game))->Game_GetState();
+    game_state = (uint32_t)((struct Game *)(g_game))->GetState();
     if (game_state == 5U) {
-        desc = (struct ScreenDescriptor *)(uintptr_t)a_4d2658;
+        desc = (struct ScreenDescriptor *)(uintptr_t)g_playControlsDescriptor;
     } else {
-        desc = (struct ScreenDescriptor *)(uintptr_t)a_4d1bd8;
+        desc = (struct ScreenDescriptor *)(uintptr_t)g_controlsDescriptor;
     }
 
     context = Screen_Create((uint32_t)(uintptr_t)desc->position,
                         (uint32_t)desc->flags);
     Screen_ApplyDescriptor(context, desc);
     context->needs_redraw = 1U;
-    self->field_0x000 = context;
+    self->screen = context;
 
     group = context->groups[0];
     if (Joystick_IsPresent() == 0U) {
@@ -551,7 +551,7 @@ uint32_t ObjUntyped::Screen_ReleaseAndClear(void)
 {
     void * screen_slot = (void *)this;
     if (screen_slot != NULL) {
-        ((struct ObjUntyped *)(*(int32_t *)screen_slot))->Obj462740_ReleaseEntriesAndFree();
+        ((struct ObjUntyped *)(*(int32_t *)screen_slot))->Screen_DestroyChildrenAndFree();
         *(int32_t *)screen_slot = 0;
     }
     ((struct ObjUntyped *)(0))->Cursor_SetSoftwareMode();
@@ -568,7 +568,7 @@ uint32_t ObjUntyped::Screen_CreatePlayAudioOptions(void)
     Audio_StopAndFreeAll();
     Audio_OpenAndRestoreCategories();
 
-    struct Screen *context = Screen_Create((uint32_t)(uintptr_t)a_4d27dc, g_playAudioOptionsDescriptor);
+    struct Screen *context = Screen_Create((uint32_t)(uintptr_t)g_playAudioOptionsPosition, g_playAudioOptionsDescriptor);
     Screen_ApplyDescriptor(context, (const struct ScreenDescriptor *)&g_playAudioOptionsDescriptor);
     ((struct ObjUntyped *)((uint32_t)(uintptr_t)g_mainFrame->hwnd))->Audio_Open();
 
@@ -588,8 +588,8 @@ uint32_t ObjUntyped::Screen_CreatePlayAudioOptions(void)
     Control_SetState(toggle, 2);
 
     struct Control *obj = (struct Control *)(context->groups[2]->children[1]);
-    uint32_t volume_offset = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume() - 100u;
-    uint16_t *slider_position = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    uint32_t volume_offset = ((struct ObjUntyped *)(AUDIO_CATEGORY_SFX))->Audio_GetCategoryVolume() - 100u;
+    uint16_t *slider_position = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Control_GetOffset();
     *slider_position = (uint16_t)(*slider_position + volume_offset);
     Control_SetOffset((int32_t)(uintptr_t)obj, slider_position);
 
@@ -609,8 +609,8 @@ uint32_t ObjUntyped::Screen_CreatePlayAudioOptions(void)
     Control_SetState(toggle, 2);
 
     obj = (struct Control *)(context->groups[5]->children[1]);
-    volume_offset = ((struct ObjUntyped *)(8))->Audio_GetCategoryVolume() - 100u;
-    slider_position = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    volume_offset = ((struct ObjUntyped *)(AUDIO_CATEGORY_MUSIC))->Audio_GetCategoryVolume() - 100u;
+    slider_position = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Control_GetOffset();
     *slider_position = (uint16_t)(*slider_position + volume_offset);
     Control_SetOffset((int32_t)(uintptr_t)obj, slider_position);
 
@@ -630,8 +630,8 @@ uint32_t ObjUntyped::Screen_CreatePlayAudioOptions(void)
     Control_SetState(toggle, 2);
 
     obj = (struct Control *)(context->groups[8]->children[1]);
-    volume_offset = ((struct ObjUntyped *)(4))->Audio_GetCategoryVolume() - 100u;
-    slider_position = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    volume_offset = ((struct ObjUntyped *)(AUDIO_CATEGORY_VOICE))->Audio_GetCategoryVolume() - 100u;
+    slider_position = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Control_GetOffset();
     *slider_position = (uint16_t)(*slider_position + volume_offset);
     Control_SetOffset((int32_t)(uintptr_t)obj, slider_position);
 
@@ -641,25 +641,25 @@ uint32_t ObjUntyped::Screen_CreatePlayAudioOptions(void)
     return 0;
 }
 
-struct Fn4649b0This {
-    struct Screen *field_0x000;
+struct ScreenSlot {
+    struct Screen *screen;
 };
 
 /* 0x4649b0 */
 uint32_t ObjUntyped::Screen_PlayCreditsWithInputHandlers(void)
 {
     void * screen_slot = (void *)this;
-    struct Fn4649b0This *self = (struct Fn4649b0This *)screen_slot;
+    struct ScreenSlot *self = (struct ScreenSlot *)screen_slot;
     struct Screen *context;
 
     ((struct ObjUntyped *)((int32_t)(uintptr_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
-    context = Screen_Create((uint32_t)(uintptr_t)a_4d0fdc, g_creditsDescriptor);
+    context = Screen_Create((uint32_t)(uintptr_t)g_creditsPosition, g_creditsDescriptor);
     Screen_ApplyDescriptor(context, (const struct ScreenDescriptor *)(uintptr_t)&g_creditsDescriptor);
     context->needs_redraw = 1;
-    self->field_0x000 = context;
+    self->screen = context;
     Audio_MuteActiveCategories();
     ((struct ObjUntyped *)(0))->Cursor_SetSoftwareMode();
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)((struct GameWnd *)g_mainFrame))->CMainFrame_SetKeyCallback((uint32_t)(uintptr_t)Screen_AcceptStatsOnReturn);
     ((struct CMainFrame *)(g_mainFrame))->CMainFrame_ShowGdiSurface();
     ((struct ObjUntyped *)(4))->Movie_SnapshotSelection();
@@ -676,10 +676,10 @@ uint32_t ObjUntyped::Screen_RestorePlayDisplayAndInput(void)
     ((struct ObjUntyped *)((uint32_t)g_objectArchiveDirectory))->Palette_LoadFinal();
     ((struct ObjUntyped *)(1))->Cursor_SetSoftwareMode();
     Audio_OpenAndRestoreCategories();
-    if (((struct Game *)(g_game))->Game_GetSubstate() == 2) {
-        ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_alternatePlayInputHandlers);
+    if (((struct Game *)(g_game))->GetSubstate() == 2) {
+        ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_alternatePlayInputHandlers);
     } else {
-        ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_playInputHandlers);
+        ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_playInputHandlers);
     }
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback(0);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_ResumePresentation();
@@ -687,7 +687,7 @@ uint32_t ObjUntyped::Screen_RestorePlayDisplayAndInput(void)
 }
 
 /* 0x464aa0 */
-uint32_t Obj6a5944_CallStateHandler0xC_ThenMainFrame4089d0_464aa0(void)
+uint32_t Screen_OpenPlayControls(void)
 {
     ((struct ObjUntyped *)(0xc))->Screen_ChangeState();
     ((struct ObjUntyped *)((struct GameWnd *)g_mainFrame))->CMainFrame_SetKeyCallback(0);
@@ -705,21 +705,21 @@ uint32_t Screen_OpenPlayAudioOptions(void)
 /* 0x464ae0 */
 uint32_t ObjUntyped::Game_ExitPlay(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    (void)arg_1;
+    uint32_t unused_ecx = (uint32_t)this;
+    (void)unused_ecx;
 
     Audio_StopAndFreeAll();
     ((struct ObjUntyped *)(0))->Cursor_SetSoftwareMode();
     Display_ClearSurfaces();
-    ((struct Game *)(g_game))->Game_ClearFlags(8);
+    ((struct Game *)(g_game))->ClearFlags(8);
     if (g_game->network_role != 0) {
         Net_BroadcastGameFlags(0, 8);
         ((struct NetConnection *)(g_netConnection))->Net_ResetConnection();
     }
     ((struct ObjUntyped *)((struct GameWnd *)g_mainFrame))->CMainFrame_SetKeyCallback(0);
     ((struct ObjUntyped *)(-1))->Screen_ChangeState();
-    ((struct Game *)(g_game))->Game_SetSubstate(0);
-    ((struct Game *)(g_game))->Game_SetState(3);
+    ((struct Game *)(g_game))->SetSubstate(NULL_SUB_STATE);
+    ((struct Game *)(g_game))->SetState(GAME_TITLE_SCREEN_STATE);
     ((struct ObjUntyped *)(1))->Screen_ChangeState();
     if (g_netConnection->lobby_connected != 0) {
         return CMainFrame_PostClose();
@@ -728,35 +728,35 @@ uint32_t ObjUntyped::Game_ExitPlay(void)
 }
 
 /* 0x464b80 */
-uint32_t Obj6a5944_CallStateHandler0xe_464b80(void)
+uint32_t Screen_OpenPlayAbout(void)
 {
     ((struct ObjUntyped *)(0xe))->Screen_ChangeState();
     return 1;
 }
 
 /* 0x464b90 */
-uint32_t Obj6a5944_CallStateHandler0x11_464b90(void)
+uint32_t Screen_OpenFirstKeyboardConfigAlt(void)
 {
     ((struct ObjUntyped *)(0x11))->Screen_ChangeState();
     return 1;
 }
 
 /* 0x464ba0 */
-uint32_t Obj6a5944_CallStateHandler0x12_464ba0(void)
+uint32_t Screen_OpenSecondKeyboardConfigAlt(void)
 {
     ((struct ObjUntyped *)(0x12))->Screen_ChangeState();
     return 1;
 }
 
 /* 0x464bb0 */
-uint32_t Obj6a5944_CallStateHandler0x13_464bb0(void)
+uint32_t Screen_OpenCustomKeyboardConfigAlt(void)
 {
     ((struct ObjUntyped *)(0x13))->Screen_ChangeState();
     return 1;
 }
 
 /* 0x464bc0 */
-uint32_t Obj6a5944_CallStateHandler0x14_464bc0(void)
+uint32_t Screen_OpenJoystickConfigAlt(void)
 {
     ((struct ObjUntyped *)(0x14))->Screen_ChangeState();
     return 1;

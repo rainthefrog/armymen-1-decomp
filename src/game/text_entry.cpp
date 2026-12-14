@@ -43,13 +43,13 @@ uint32_t ObjUntyped::Player_HandleNameKey(void)
         if (cursor_index != 0)
             name_text[cursor_index] = '\0';
         if (cursor_index <= 0) {
-            strcpy(name_text, s_4bd368);
-            const char *cursor_text = a_4cff88;
+            strcpy(name_text, g_defaultPlayerName);
+            const char *cursor_text = g_nameEntryCursorText;
             size_t name_length = strlen(name_text);
             memcpy(&name_text[name_length], cursor_text, strlen(cursor_text) + 1);
             obj->needs_redraw = 1;
         } else {
-            if (crt_strncmp(name_text, s_4bd368, g_defaultPlayerNameLength) == 0) {
+            if (crt_strncmp(name_text, g_defaultPlayerName, g_defaultPlayerNameLength) == 0) {
                 ((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Player_EndNameEntry();
                 if (g_activeControl != NULL)
                     Control_SetState(g_activeControl, 1);
@@ -57,7 +57,7 @@ uint32_t ObjUntyped::Player_HandleNameKey(void)
                 return 1;
             }
             if (((struct ObjUntyped *)((uint32_t)(uintptr_t)name_text))->Player_HasName() != 0) {
-                strcpy(name_text, s_4cff80);
+                strcpy(name_text, g_duplicateNameText);
                 obj->needs_redraw = 1;
             } else {
                 int32_t player_row = obj->selection_key;
@@ -99,9 +99,9 @@ uint32_t ObjUntyped::Player_EndNameEntry(void)
     ((struct CMainFrame *)(g_mainFrame))->CMainFrame_SetCharCallback(0);
     obj->linked_control = obj;
 
-    if (crt_strncmp(obj->text, s_4bd368, g_defaultPlayerNameLength) != 0) {
+    if (crt_strncmp(obj->text, g_defaultPlayerName, g_defaultPlayerNameLength) != 0) {
         const char *text_cursor = obj->text;
-        const char *cursor_character_pointer = (const char *)a_4cff88;
+        const char *cursor_character_pointer = (const char *)g_nameEntryCursorText;
         int32_t cursor_matches = 1;
         for (;;) {
             uint8_t character = (uint8_t)*text_cursor;
@@ -121,14 +121,14 @@ uint32_t ObjUntyped::Player_EndNameEntry(void)
         }
 
         uint32_t name_size = 0;
-        while (s_4bd368[name_size] != '\0') {
+        while (g_defaultPlayerName[name_size] != '\0') {
             name_size++;
         }
         name_size++;
 
         uint32_t byte_index;
         for (byte_index = 0; byte_index < name_size; byte_index++) {
-            obj->text[byte_index] = s_4bd368[byte_index];
+            obj->text[byte_index] = g_defaultPlayerName[byte_index];
         }
     }
 
@@ -294,7 +294,7 @@ uint32_t ObjUntyped::Chat_BeginTextEntry(void)
 
     char sender_label[0x50];
     const char *player_name = g_netConnection->player_names[0];
-    const char *name_separator = (const char *)a_4cff8c;
+    const char *name_separator = (const char *)g_chatNameSeparator;
     size_t name_length = strlen(player_name);
     memcpy(sender_label, player_name, name_length + 1);
     memcpy(sender_label + name_length, name_separator, strlen(name_separator) + 1);
@@ -354,7 +354,7 @@ uint32_t AM_FASTCALL Chat_SendLine(int32_t control, int32_t end_entry)
         edi++;
     }
 
-    esi = (uint32_t)a_4cff8c;
+    esi = (uint32_t)g_chatNameSeparator;
     ecx = 0xffffffff;
     while (ecx) {
         if (*(char *)esi == 0) break;
@@ -455,7 +455,7 @@ uint32_t ObjUntyped::Input_AssignKeyboardBinding(void)
     uint8_t key_byte = (uint8_t)key_code;
     struct BindingPresetRow *gameplay = (struct BindingPresetRow *)g_gameplayBindingRows;
     struct BindingPresetRow *sarge = (struct BindingPresetRow *)g_sargeBindingRows;
-    const char **key_name_table = (const char **)a_4cf940;
+    const char **key_name_table = (const char **)g_keyNames;
     struct Control *obj = (struct Control *)(uintptr_t)Screen_GetActiveControl();
     struct Widget *label;
     struct Control *text;
@@ -493,7 +493,7 @@ uint32_t ObjUntyped::Input_AssignKeyboardBinding(void)
                 label = g_screen->groups[35 + binding_index];
                 text = (struct Control *)label->children[1];
                 label->needs_redraw = 1;
-                Control_SetText(text, (char *)s_4cff90);
+                Control_SetText(text, (char *)g_undefinedKeyName);
                 text->needs_redraw = 1;
             }
         }
@@ -511,7 +511,7 @@ uint32_t ObjUntyped::Input_AssignKeyboardBinding(void)
                 label = g_screen->groups[3 + binding_index];
                 text = (struct Control *)label->children[1];
                 label->needs_redraw = 1;
-                Control_SetText(text, (char *)s_4cff90);
+                Control_SetText(text, (char *)g_undefinedKeyName);
                 text->needs_redraw = 1;
             }
         }
@@ -551,16 +551,16 @@ uint32_t ObjUntyped::Input_AssignJoystickBinding(void)
 
     if (button_byte == '\r') {
         binding_row = binding_row * 3;
-        button_byte = ((char *)a_4d0a54)[binding_row * 8];
+        button_byte = ((char *)g_joystickButtonBindings)[binding_row * 8];
         obj->needs_redraw = 1;
-        Control_SetText(obj, (char *)(s_4cff90));
+        Control_SetText(obj, (char *)(g_undefinedKeyName));
         ((struct ObjUntyped *)(obj))->Input_EndBindingCapture();
         return 1;
     }
 
     if (g_joystickBindings != 0) {
         int32_t label_offset = 0x7c;
-        char *binding_slot = (char *)a_4d0a54;
+        char *binding_slot = (char *)g_joystickButtonBindings;
         int32_t binding_index = 0;
 
         do {
@@ -571,7 +571,7 @@ uint32_t ObjUntyped::Input_AssignJoystickBinding(void)
                 void *binding_label = *(void **)((char *)ctx + label_offset);
                 int32_t *label_words = (int32_t *)binding_label;
                 label_words[0x27] = 1;
-                Control_SetText(binding_label, (char *)(s_4cff90));
+                Control_SetText(binding_label, (char *)(g_undefinedKeyName));
                 obj->needs_redraw = 1;
             }
             binding_slot += 0x18;
@@ -580,10 +580,10 @@ uint32_t ObjUntyped::Input_AssignJoystickBinding(void)
         } while (*(int32_t *)(binding_slot - 0x14) != 0);
     }
 
-    ((char *)a_4d0a54)[binding_row * 8] = button_byte;
+    ((char *)g_joystickButtonBindings)[binding_row * 8] = button_byte;
 
     ((struct ObjUntyped *)(binding_row))->Joystick_GetInputLabel();
-    Control_SetText(obj, (char *)(s_4cff90));
+    Control_SetText(obj, (char *)(g_undefinedKeyName));
     obj->needs_redraw = 1;
     ((struct ObjUntyped *)(obj))->Input_EndBindingCapture();
 
@@ -639,14 +639,14 @@ uint32_t ObjUntyped::Input_GetKeyName(void)
 {
     uint32_t key_code = (uint32_t)this;
     uint8_t key_byte = (uint8_t)key_code;
-    const char *key_name = *(const char **)(a_4cf940 + key_byte * 4);
+    const char *key_name = *(const char **)(g_keyNames + key_byte * 4);
     if (key_name == 0) {
-        g_unused_6a5041 = 0;
-        g_unused_6a5040 = key_byte;
-        key_name = (const char *)a_6a5040;
+        g_keyNameTerminator = 0;
+        g_keyNameChar = key_byte;
+        key_name = (const char *)g_keyNameBuffer;
     }
     if (*key_name == 0) {
-        key_name = s_4cff90;
+        key_name = g_undefinedKeyName;
     }
     return (uint32_t)key_name;
 }
@@ -658,6 +658,6 @@ uint32_t ObjUntyped::Chat_GetPrefixCode(void)
 
     int32_t signed_index = (int32_t)lookup_index;
     uint32_t lookup_result = (uint32_t)signed_index & 0xffffff00U;
-    lookup_result |= ((uint8_t *)a_4b8c70)[signed_index * 4];
+    lookup_result |= ((uint8_t *)g_chatPrefixCodes)[signed_index * 4];
     return lookup_result;
 }

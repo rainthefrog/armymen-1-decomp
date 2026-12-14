@@ -11,7 +11,7 @@
 #include "globals_auto.h"
 
 /* 0x45d100 */
-uint32_t Widget::Widget_DispatchChildren(void)
+uint32_t Widget::DispatchChildren(void)
 {
     struct Widget * group = this;
     int32_t child_index = 0;
@@ -32,11 +32,11 @@ uint32_t Widget::Widget_DispatchChildren(void)
 }
 
 /* 0x45d130 */
-uint32_t AM_FASTCALL Widget_ResetRegisteredChildren(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL Widget_ResetRegisteredChildren(uint32_t unused_ecx, uint32_t unused_edx)
 {
     uint32_t group_count = g_controlGroupCount;
     uint32_t group_index = 0;
-    void **group_table = (void **)a_6a4e40;
+    void **group_table = (void **)g_controlGroupsAddress;
 
     if ((int32_t)group_count <= 0) {
         return 0;
@@ -60,12 +60,12 @@ uint32_t AM_FASTCALL Widget_ResetRegisteredChildren(uint32_t arg_1, uint32_t arg
 }
 
 /* 0x45d1a0 */
-uint32_t AM_FASTCALL Widget_ResetChildren(int32_t group, uint32_t arg_2)
+uint32_t AM_FASTCALL Widget_ResetChildren(int32_t group, uint32_t unused_edx)
 {
     struct Widget *self_ = (struct Widget *)(uintptr_t)group;
     int32_t count = self_->child_count;
     int32_t child_index = 0;
-    (void)arg_2;
+    (void)unused_edx;
     if (count > 0) {
         do {
             ((struct ObjUntyped *)(self_->children[child_index]))->Control_ResetState();
@@ -76,7 +76,7 @@ uint32_t AM_FASTCALL Widget_ResetChildren(int32_t group, uint32_t arg_2)
 }
 
 /* 0x45d1d0 */
-uint32_t Widget::Widget_MarkGroupAtPoint(void)
+uint32_t Widget::MarkGroupAtPoint(void)
 {
     struct Widget * point = this;
     struct Widget *group;
@@ -105,7 +105,7 @@ uint32_t ObjUntyped::Widget_FindAtPoint(void)
     uint32_t point = (uint32_t)this;
     int32_t group_index = 0;
     int group_found = 0;
-    uint32_t *group_table = (uint32_t *)a_6a4e40;
+    uint32_t *group_table = (uint32_t *)g_controlGroupsAddress;
     uint32_t matching_group = 0;
 
     while ((int32_t)group_index < (int32_t)g_controlGroupCount) {
@@ -162,7 +162,7 @@ uint32_t AM_FASTCALL Widget_AppendChild(struct Widget *group, struct Control *ch
 uint32_t ObjUntyped::Widget_Register(void)
 {
     uint32_t group = (uint32_t)this;
-    ((uint32_t *)a_6a4e40)[g_controlGroupCount] = group;
+    ((uint32_t *)g_controlGroupsAddress)[g_controlGroupCount] = group;
     g_controlGroupCount = g_controlGroupCount + 1;
     return 0;
 }
@@ -171,7 +171,7 @@ uint32_t ObjUntyped::Widget_Register(void)
 uint32_t ObjUntyped::Widget_Unregister(void)
 {
     uint32_t group = (uint32_t)this;
-    uint32_t *group_table = (uint32_t *)a_6a4e40;
+    uint32_t *group_table = (uint32_t *)g_controlGroupsAddress;
     int32_t group_count = (int32_t)g_controlGroupCount;
     uint32_t *group_slot = group_table;
     int32_t group_index = 0;
@@ -212,7 +212,7 @@ uint32_t AM_FASTCALL Widget_LoadImage(struct Widget *group, char *image_source)
     uint32_t load_flags = 0x40 + ((group->flags & 8) != 8);
 
     if (group->image_name[0] != 0) {
-        ((struct Image *)(&group->image))->Image_Release();
+        ((struct Image *)(&group->image))->Release();
         group->image_name[0] = 0;
     }
 
@@ -232,7 +232,7 @@ uint32_t AM_FASTCALL Widget_LoadImage(struct Widget *group, char *image_source)
         } else {
             group->image_resource_id = NULL;
             if (Image_LoadBitmap(&group->image, (const char *)((uint32_t)group->image_name), load_flags) == 0 &&
-                Image_LoadBitmap(&group->image, (const char *)((uint32_t)s_4c826c), load_flags) == 0)
+                Image_LoadBitmap(&group->image, (const char *)((uint32_t)g_fallbackImageName), load_flags) == 0)
                 return 1;
         }
         if (Image_GetBounds((const struct Image *)((int32_t)&group->image), (struct Bounds *)(&group->box_x)) != 0)
@@ -252,12 +252,12 @@ uint32_t ObjUntyped::Widget_NeedsRedraw(void)
 }
 
 /* 0x45d4b0 */
-uint32_t Widget::Widget_RedrawWithChildren(void)
+uint32_t Widget::RedrawWithChildren(void)
 {
     struct Widget * group = this;
 
     if ((group->flags & 0x8000000U) != 0x8000000U) {
-        const int16_t *group_bounds = (const int16_t *)(uintptr_t)((struct Widget *)(group))->Widget_DrawBackground();
+        const int16_t *group_bounds = (const int16_t *)(uintptr_t)((struct Widget *)(group))->DrawBackground();
         RECT redraw_rect;
 
         redraw_rect.left = (int32_t)group->origin_x + (int32_t)group->placement_x + (int32_t)group_bounds[0];
@@ -268,14 +268,14 @@ uint32_t Widget::Widget_RedrawWithChildren(void)
         if (group->needs_redraw != 0) {
             ((struct ObjUntyped *)((uint32_t)(uintptr_t)&redraw_rect))->Cursor_RestoreOverlappingBackground();
             if ((group->flags & 0x8000000U) != 0x8000000U) {
-                ((struct Widget *)(group))->Widget_DrawLabel();
+                ((struct Widget *)(group))->DrawLabel();
             }
         }
 
         for (int32_t i = 0; i < group->child_count; i++) {
             struct Control *child = (struct Control *)group->children[i];
             if (child != NULL && child->needs_redraw != 0) {
-                ((struct Control *)(child))->Control_Redraw();
+                ((struct Control *)(child))->Redraw();
             }
         }
     }
@@ -285,18 +285,18 @@ uint32_t Widget::Widget_RedrawWithChildren(void)
 }
 
 /* 0x45d590 */
-uint32_t Nop_45d590(void)
+uint32_t WidgetChildren_Nop(void)
 {
     return 0;
 }
 
 /* 0x45d5a0 */
-uint32_t Widget::Widget_DrawBackground(void)
+uint32_t Widget::DrawBackground(void)
 {
     struct Widget * group = this;
     int32_t background_rect[4];
     int32_t x, y;
-    uint32_t *colour_table = (uint32_t *)a_4cf8e0;
+    uint32_t *colour_table = (uint32_t *)g_fillColors;
     if ((group->flags & 1) == 1) {
         if (group->needs_redraw == 0)
             return (uint32_t)(uintptr_t)&group->box_x;
@@ -326,10 +326,10 @@ uint32_t Widget::Widget_DrawBackground(void)
 }
 
 /* 0x45d6c0 */
-uint32_t Widget::Widget_DrawLabel(void)
+uint32_t Widget::DrawLabel(void)
 {
     struct Widget * group = this;
-    uint32_t *colour_table = (uint32_t *)a_4cf8e0;
+    uint32_t *colour_table = (uint32_t *)g_fillColors;
     int32_t label_x;
     int32_t label_y;
     uint32_t text_colour;
@@ -431,31 +431,31 @@ uint32_t ObjUntyped::Widget_AppendSharedControls(void)
 
     shared_index = SharedControl_GetMaskedIndex((void *)group_address, 0x10);
     if (shared_index != 0xffffffff) {
-        uint32_t shared_control = ((uint32_t *)a_6a5458)[shared_index];
+        uint32_t shared_control = ((uint32_t *)g_sharedControls)[shared_index];
         Widget_AppendChild((struct Widget *)(group_address), (struct Control *)(shared_control));
     }
 
     shared_index = SharedControl_GetMaskedIndex((void *)group_address, 0x20);
     if (shared_index != 0xffffffff) {
-        uint32_t shared_control = ((uint32_t *)a_6a5458)[shared_index];
+        uint32_t shared_control = ((uint32_t *)g_sharedControls)[shared_index];
         Widget_AppendChild((struct Widget *)(group_address), (struct Control *)(shared_control));
     }
 
     shared_index = SharedControl_GetMaskedIndex((void *)group_address, 0x40);
     if (shared_index != 0xffffffff) {
-        uint32_t shared_control = ((uint32_t *)a_6a5458)[shared_index];
+        uint32_t shared_control = ((uint32_t *)g_sharedControls)[shared_index];
         Widget_AppendChild((struct Widget *)(group_address), (struct Control *)(shared_control));
     }
 
     shared_index = SharedControl_GetMaskedIndex((void *)group_address, 0x80);
     if (shared_index != 0xffffffff) {
-        uint32_t shared_control = ((uint32_t *)a_6a5458)[shared_index];
+        uint32_t shared_control = ((uint32_t *)g_sharedControls)[shared_index];
         Widget_AppendChild((struct Widget *)(group_address), (struct Control *)(shared_control));
     }
 
     shared_index = SharedControl_GetMaskedIndex((void *)group_address, 0x100);
     if (shared_index != 0xffffffff) {
-        uint32_t shared_control = ((uint32_t *)a_6a5458)[shared_index];
+        uint32_t shared_control = ((uint32_t *)g_sharedControls)[shared_index];
         return (uint32_t)Widget_AppendChild((struct Widget *)(group_address), (struct Control *)(shared_control));
     }
 
@@ -498,7 +498,7 @@ void AM_FASTCALL Widget_InitLabel(struct Widget *group, struct LabelDescriptor *
     if (screen_state == 5 || screen_state == 6) {
         scheme_index = 4;
     } else {
-        scheme_index = (int32_t)(int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+        scheme_index = (int32_t)(int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
     }
     struct ControlColorScheme *rec = g_colorSchemes[scheme_index];
     Widget_SetTextOffset(group, label_descriptor);
@@ -517,7 +517,7 @@ void AM_FASTCALL Input_UpdateBindingLabelColor(struct Control *control, int32_t 
     uint32_t slot;
     struct Widget *group;
 
-    scheme_index = (int16_t)((struct ObjUntyped *)(0U))->Obj4b4188_GetArray218Entry_418bb0();
+    scheme_index = (int16_t)((struct ObjUntyped *)(0U))->Army_GetSlotMapping();
     rec = g_colorSchemes[scheme_index];
     slot = (uint32_t)control->selection_key;
     if ((slot >> 31) != 0U) {

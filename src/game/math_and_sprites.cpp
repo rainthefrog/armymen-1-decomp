@@ -176,7 +176,7 @@ uint32_t AM_FASTCALL Math_GetPointAngle(const int16_t *source_point, const int16
 }
 
 /* 0x4142d0 */
-void Sprite::Sprite_ComputePivotExtents(void)
+void Sprite::ComputePivotExtents(void)
 {
     struct Sprite * sprite = this;
     const struct AnimationSequenceTable *table;
@@ -218,10 +218,10 @@ void AM_FASTCALL Sprite_InitSequenceAndPosition(struct Sprite *sprite, int32_t p
 }
 
 /* 0x4143b0 */
-uint32_t AM_FASTCALL ObjE4_SetField80_4143b0(int32_t connection, uint32_t arg_2)
+uint32_t AM_FASTCALL Sprite_SetAnimationTable(int32_t connection, uint32_t value)
 {
     struct NetConnection *obj = (struct NetConnection *)connection;
-    obj->stored_dword = arg_2;
+    obj->stored_dword = value;
     return 0;
 }
 
@@ -235,12 +235,12 @@ uint32_t AM_FASTCALL Object_SetBiasedTag(struct Sarge *object, uint32_t unbiased
 }
 
 /* 0x4143e0 */
-uint32_t AM_FASTCALL Sprite_SetHeightAndVelocity(struct Sprite *sprite, uint32_t arg_2, uint16_t arg_3)
+uint32_t AM_FASTCALL Sprite_SetHeightAndVelocity(struct Sprite *sprite, uint32_t height, uint16_t height_velocity)
 {
     uint16_t previous = (uint16_t)sprite->height;
-    sprite->height = (int16_t)arg_2;
+    sprite->height = (int16_t)height;
     sprite->previous_height = (int16_t)previous;
-    sprite->height_velocity = (int16_t)arg_3;
+    sprite->height_velocity = (int16_t)height_velocity;
     return 0;
 }
 
@@ -434,7 +434,7 @@ void AM_FASTCALL Sprite_SetLookupId(void *sprite_pointer, int32_t lookup_id)
 }
 
 /* 0x414820 */
-uint32_t AM_FASTCALL fn_414820(int32_t record_pointer, int32_t expected_member)
+uint32_t AM_FASTCALL Record_HasField0x0cEqual(int32_t record_pointer, int32_t expected_member)
 {
     int *record_words = (int *)record_pointer;
     int member_to_match = expected_member;
@@ -446,18 +446,18 @@ uint32_t AM_FASTCALL fn_414820(int32_t record_pointer, int32_t expected_member)
 }
 
 /* 0x414830 */
-void AM_FASTCALL Sprite_SetFrameCallback(struct Sprite *obj, AM_THISCALL void (*callback)(struct Sprite *), uint32_t a, uint32_t b)
+void AM_FASTCALL Sprite_SetFrameCallback(struct Sprite *obj, void (*callback)(struct Sprite *), uint32_t a, uint32_t b)
 {
-    *(void **)&obj->field_0x0d0 = (void *)callback;
+    *(void **)&obj->frame_callback = (void *)callback;
     obj->callback_frame = (int16_t)a;
     obj->callback_sequence_id = (int16_t)b;
 }
 
 /* 0x414860 */
-uint32_t Sprite::Sprite_ClearFrameCallback(void)
+uint32_t Sprite::ClearFrameCallback(void)
 {
     struct Sprite * sprite = this;
-    sprite->field_0x0d0 = NULL;
+    sprite->frame_callback = NULL;
     sprite->callback_frame = 0;
     sprite->callback_sequence_id = 0;
     return 0;
@@ -504,12 +504,12 @@ void AM_FASTCALL Sprite_RestartSequence(struct Sprite *sprite, int32_t a, int32_
 }
 
 /* 0x414970 */
-uint32_t AM_FASTCALL fn_414970(int32_t object_pointer, uint8_t paired_byte, uint16_t arg_3)
+uint32_t AM_FASTCALL Sarge_SetPairedByteAndWord(int32_t object_pointer, uint8_t paired_byte, uint16_t word_value)
 {
     struct Sarge *obj = (struct Sarge *)object_pointer;
-    obj->field_0x0dc_b0 = paired_byte;
-    obj->returned_word = arg_3;
-    return arg_3;
+    obj->paired_byte = paired_byte;
+    obj->returned_word = word_value;
+    return word_value;
 }
 
 /* 0x414990 */
@@ -527,7 +527,7 @@ void AM_FASTCALL Sprite_SetSpeedMode(struct Sprite *sprite, int32_t mode, int32_
 }
 
 /* 0x414ac0 */
-uint32_t Nop_414ac0(void)
+uint32_t Sprites_Nop(void)
 {
     return 0;
 }
@@ -566,7 +566,7 @@ uint32_t AM_FASTCALL Sprite_AdvancePosition(struct Sprite *sprite, int32_t use_m
                 int32_t whole_step;
 
                 if (sprite->unit != 0 &&
-                    ((sprite->unit->object_id >> 22) & 0xf) == 3) {
+                    OBJID_TYPE(sprite->unit->object_id) == OBJ_TYPE_VEHICLE) {
                     move_angle = (int16_t)((move_angle + 4) / 8 * 8);
                     if (move_angle >= 0x100)
                         move_angle = 0;
@@ -601,7 +601,7 @@ uint32_t AM_FASTCALL Sprite_AdvancePosition(struct Sprite *sprite, int32_t use_m
                 sprite->height_fraction = (float)(z - whole_step);
             }
 
-            ((struct Sprite *)(sprite))->Sprite_ClampPosition();
+            ((struct Sprite *)(sprite))->ClampPosition();
         } else {
             struct Sprite *base = sprite->parent;
             struct AnimationFrame *frame = &base->frames[base->frame_index];
@@ -626,14 +626,14 @@ uint32_t AM_FASTCALL Sprite_AdvancePosition(struct Sprite *sprite, int32_t use_m
 }
 
 /* 0x414d20 */
-uint32_t Sprite::Sprite_UpdateChainFromRoot(void)
+uint32_t Sprite::UpdateChainFromRoot(void)
 {
     struct Sprite * sprite = this;
     do {
         uint32_t sprite_flags = sprite->flags;
         if ((sprite_flags & 1U) != 0) {
             if ((sprite_flags & 2U) == 0) {
-                ((struct Sprite *)(sprite))->Sprite_ClampPosition();
+                ((struct Sprite *)(sprite))->ClampPosition();
             } else {
                 struct Sprite *frame_obj =
                     (struct Sprite *)(uintptr_t)sprite->chain_root;
@@ -776,7 +776,7 @@ uint64_t AM_FASTCALL Sprite_ProjectSequenceDisplacement(struct Sprite *sprite, i
     while (!(fabs(copy.x_fraction) >= 1.0)) {
         if (fabs(copy.y_fraction) >= 1.0 || projection_done)
             break;
-        fn_414d90_original(&copy, requested_sequence_id, requested_angle, (uint32_t)projection_mode);
+        Sprite_AdvanceFrame_original(&copy, requested_sequence_id, requested_angle, (uint32_t)projection_mode);
         if (projection_mode == 1) {
             elapsed_ms += (uint32_t)(((int32_t)copy.current_sequence->frame_count - (int32_t)copy.frame_index) *
                                 (int32_t)copy.step_timer_ms);
@@ -809,7 +809,7 @@ uint64_t AM_FASTCALL Sprite_ProjectSequenceDisplacement(struct Sprite *sprite, i
 }
 
 /* 0x4151a0 */
-uint32_t Sprite::Sprite_PositionChildren(void)
+uint32_t Sprite::PositionChildren(void)
 {
     struct Sprite * sprite = this;
     int32_t idx = sprite->frame_index;
@@ -830,7 +830,7 @@ uint32_t Sprite::Sprite_PositionChildren(void)
 }
 
 /* 0x415200 */
-void Sprite::Sprite_AdvanceChainFrames(void)
+void Sprite::AdvanceChainFrames(void)
 {
     struct Sprite * sprite = this;
     do {
@@ -866,9 +866,9 @@ void Sprite::Sprite_AdvanceChainFrames(void)
                     sprite->current_image = &sprite->images[frames[frame].image_index];
                 }
                 if (current_time_ms >= (uint32_t)(int32_t)frames[frame].duration_ms + (uint32_t)sprite->frame_start_ms) {
-                    if (sprite->field_0x0d0 != NULL && sprite->callback_sequence_id == sprite->sequence_id &&
+                    if (sprite->frame_callback != NULL && sprite->callback_sequence_id == sprite->sequence_id &&
                         (sprite->callback_frame == frame || seq->callback_frame == frame))
-                        (((struct Sprite *)(sprite))->*(sprite->field_0x0d0))();
+                        (((struct Sprite *)(sprite))->*(sprite->frame_callback))();
                     frame = (int16_t)(frame + 1);
                     sprite->frame_start_ms = (int32_t)current_time_ms;
                     if (frame < seq->frame_count) {
@@ -900,7 +900,7 @@ void Sprite::Sprite_AdvanceChainFrames(void)
 }
 
 /* 0x415400 */
-uint32_t Sprite::Sprite_DrawChain(void)
+uint32_t Sprite::DrawChain(void)
 {
     struct Sprite * chain_head = this;
     struct Sprite *current = chain_head;
@@ -929,13 +929,13 @@ uint32_t Sprite::Sprite_DrawChain(void)
 }
 
 /* 0x4154b0 */
-void AM_FASTCALL ObjE4_SetField8_4154b0(struct Sprite *sprite, uint32_t draw_remap)
+void AM_FASTCALL Sprite_SetDrawRemap(struct Sprite *sprite, uint32_t draw_remap)
 {
     sprite->draw_or_sound_word = draw_remap;
 }
 
 /* 0x4154c0 */
-uint32_t Sprite::Sprite_DrawChainWithHeight(void)
+uint32_t Sprite::DrawChainWithHeight(void)
 {
     struct Sprite * sprite = this;
     uint32_t draw_result = sprite->flags;
@@ -977,11 +977,11 @@ uint32_t ObjUntyped::Sprite_ReleaseChainHead(void)
     uint32_t chain_head = (uint32_t)this;
     struct Sprite *obj = (struct Sprite *)chain_head;
     Sprite_DeactivateChain(obj, 1);
-    return ((struct Sprite *)(chain_head))->Sprite_FreeCellLinks();
+    return ((struct Sprite *)(chain_head))->FreeCellLinks();
 }
 
 /* 0x4155d0 */
-uint32_t Sprite::Sprite_ClampPosition(void)
+uint32_t Sprite::ClampPosition(void)
 {
     struct Sprite * sprite = this;
     struct ObjectSpriteImage *img;

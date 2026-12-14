@@ -11,7 +11,7 @@
 #include "globals_auto.h"
 
 /* 0x4125b0 */
-uint32_t Nop_4125b0(void)
+uint32_t BitmapCache_Nop1(void)
 {
     return 0;
 }
@@ -24,7 +24,7 @@ uint32_t Bitmap_ClearCache(void)
 }
 
 /* 0x4125e0 */
-uint32_t Nop_4125e0(void)
+uint32_t BitmapCache_Nop2(void)
 {
     return 0;
 }

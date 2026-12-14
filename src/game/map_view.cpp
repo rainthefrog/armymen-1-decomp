@@ -13,8 +13,8 @@
 /* 0x4385b0 */
 uint32_t MapView_FormatBitmapPath(void)
 {
-    lib_sprintf(a_691938, g_bitmapPathFormat, g_stringSlotEnd);
-    return (uint32_t)a_691938;
+    lib_sprintf(g_mapBitmapPath, g_bitmapPathFormat, g_stringSlotEnd);
+    return (uint32_t)g_mapBitmapPath;
 }
 
 /* 0x4385d0 */
@@ -96,7 +96,7 @@ struct MapView * MapView_Create(void)
 
         for (int32_t k = 0; k < g_mapObjectCount; k++) {
             struct MapObject *rec = &g_mapObjects[k];
-            int32_t army_index = (int32_t)((rec->object_id >> 26) & 7) - 1;
+            int32_t army_index = (int32_t)OBJID_ARMY_PLUS1(rec->object_id) - 1;
             if (army_index == i && (rec->pickup_flags & 0xc) == 0x8) {
                 struct MapMarker *e = &obj->markers[marker_index++];
                 e->object = rec;
@@ -110,7 +110,7 @@ struct MapView * MapView_Create(void)
 
     for (int32_t k = 0; k < g_mapObjectCount; k++) {
         struct MapObject *rec = &g_mapObjects[k];
-        int32_t army_index = (int32_t)((rec->object_id >> 26) & 7) - 1;
+        int32_t army_index = (int32_t)OBJID_ARMY_PLUS1(rec->object_id) - 1;
         if (army_index == -1 && (rec->pickup_flags & 0xc) == 0x8) {
             struct MapMarker *e = &obj->markers[marker_index++];
             e->object = rec;
@@ -155,7 +155,7 @@ uint32_t MapView::MapView_LoadImage(void)
         return 0;
     }
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b49bc))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapImageDirectory))->DriveManager_ChdirDotThenPath();
 
     uint32_t bitmap_path = MapView_FormatBitmapPath();
     if (bitmap_path == 0) {
@@ -176,7 +176,7 @@ uint32_t MapView::MapView_LoadImage(void)
     view->origin_y = (int16_t)((int32_t)(g_mapViewBottom + g_mapViewTop) / 2 - height / 2);
 
     if ((int32_t)view->origin_x < (int32_t)g_mapViewLeft) {
-        ((struct Image *)(&view->image))->Image_Release();
+        ((struct Image *)(&view->image))->Release();
         return (uint32_t)-1;
     }
 
@@ -185,19 +185,19 @@ uint32_t MapView::MapView_LoadImage(void)
         return 0;
     }
 
-    ((struct Image *)(&view->image))->Image_Release();
+    ((struct Image *)(&view->image))->Release();
     return (uint32_t)-1;
 }
 
 /* 0x438a90 */
-uint32_t MapView::MapView_ReleaseImage(void)
+uint32_t MapView::ReleaseImage(void)
 {
     struct MapView * view = this;
     if (view == NULL) {
         return UINT32_MAX;
     }
     if (view->image_state != 0) {
-        ((struct Image *)(&view->image))->Image_Release();
+        ((struct Image *)(&view->image))->Release();
         view->image_state = 0;
     }
     return 0;
@@ -211,7 +211,7 @@ uint32_t ObjUntyped::MapView_Destroy(void)
         return 0xffffffff;
     }
     if (*(uint32_t *)view != 0) {
-        ((struct MapView *)(view))->MapView_ReleaseImage();
+        ((struct MapView *)(view))->ReleaseImage();
     }
     if (((uint32_t *)view)[0x16] != 0) {
         lib_free((void *)((uint32_t *)view)[0x16]);
@@ -235,10 +235,10 @@ uint32_t ObjUntyped::BackSurface_FillBlackRect(void)
 }
 
 /* 0x438b40 */
-uint32_t MapView::MapView_Draw(void)
+uint32_t MapView::Draw(void)
 {
     struct MapView * view = this;
-    typedef AM_THISCALL long double (*CoordinateTransform)(struct MapView *, float);
+    typedef long double (*CoordinateTransform)(struct MapView *, float);
     uint32_t tick = imp_GetTickCount();
 
     if (!view || view->image_state != 2)
@@ -255,7 +255,7 @@ uint32_t MapView::MapView_Draw(void)
         int32_t phase = (int8_t)entry->blink_phase;
         if (entry->blink_deadline < tick) {
             int32_t army_delay = phase ? entry->army_slot * 50 - 50 : 0;
-            entry->blink_deadline = ((const uint32_t *)a_4b4900)[phase] + army_delay + tick;
+            entry->blink_deadline = ((const uint32_t *)g_markerBlinkDurations)[phase] + army_delay + tick;
             view->markers[i].blink_phase = phase == 0;
         }
         if (!phase)
@@ -272,8 +272,8 @@ uint32_t MapView::MapView_Draw(void)
         MapView_DrawMarker((struct MapView *)((int32_t)(uintptr_t)view), i, flag);
     }
 
-    int16_t left = (int16_t)(int64_t)(((struct ObjUntyped *)(view))->*am_pmf_at((const void *)((uintptr_t)am_fnaddr_of(&MapView::MapView_ProjectX)), (long double (ObjUntyped::**)(float))0))((float)(int16_t)g_viewportX);
-    int16_t top = (int16_t)(int64_t)(((struct ObjUntyped *)(view))->*am_pmf_at((const void *)((uintptr_t)am_fnaddr_of(&MapView::MapView_ProjectY)), (long double (ObjUntyped::**)(float))0))((float)(int16_t)g_viewportY);
+    int16_t left = (int16_t)(int64_t)(((struct ObjUntyped *)(view))->*am_pmf_at((const void *)((uintptr_t)am_fnaddr_of(&MapView::ProjectX)), (long double (ObjUntyped::**)(float))0))((float)(int16_t)g_viewportX);
+    int16_t top = (int16_t)(int64_t)(((struct ObjUntyped *)(view))->*am_pmf_at((const void *)((uintptr_t)am_fnaddr_of(&MapView::ProjectY)), (long double (ObjUntyped::**)(float))0))((float)(int16_t)g_viewportY);
     int16_t right = (int16_t)(int64_t)((long double)(int16_t)g_viewportWidth *
         view->scale_x + left);
     int16_t bottom = (int16_t)(int64_t)((long double)(int16_t)g_viewportHeight *
@@ -336,7 +336,7 @@ void AM_FASTCALL MapView_DrawMarker(struct MapView *view, int32_t marker_index, 
         }
     }
 
-    if (g_overlayVisible == 0 || ((struct Game *)(g_game))->Game_GetSubstate() != 1 || !g_overlayMarkerGate || !g_overlayMarkersToggle)
+    if (g_overlayVisible == 0 || ((struct Game *)(g_game))->GetSubstate() != 1 || !g_overlayMarkerGate || !g_overlayMarkersToggle)
         return;
 
     struct ObjectHeader *head = (struct ObjectHeader *)(view->markers[marker_index].object);
@@ -365,7 +365,7 @@ void AM_FASTCALL MapView_DrawMarker(struct MapView *view, int32_t marker_index, 
 }
 
 /* 0x438fa0 */
-uint32_t MapView::MapView_BlitToPrimary(void)
+uint32_t MapView::BlitToPrimary(void)
 {
     struct MapView * view = this;
 
@@ -375,7 +375,7 @@ uint32_t MapView::MapView_BlitToPrimary(void)
 }
 
 /* 0x438fc0 */
-long double MapView::MapView_ProjectX(float map_x)
+long double MapView::ProjectX(float map_x)
 {
     struct MapView * view = this;
     long double result = ((long double)map_x - (long double)(int32_t)g_viewportLeftBound) *
@@ -386,7 +386,7 @@ long double MapView::MapView_ProjectX(float map_x)
 }
 
 /* 0x438ff0 */
-long double MapView::MapView_ProjectY(float map_y)
+long double MapView::ProjectY(float map_y)
 {
     struct MapView * view = this;
     return ((long double)map_y - (long double)(int32_t)g_viewportTopBound) * (long double)view->scale_y
@@ -394,7 +394,7 @@ long double MapView::MapView_ProjectY(float map_y)
 }
 
 /* 0x439020 */
-long double MapView::MapView_UnprojectX(float screen_x)
+long double MapView::UnprojectX(float screen_x)
 {
     struct MapView * view = this;
   return ((long double)screen_x - (long double)(int32_t)view->origin_x) /
@@ -402,14 +402,14 @@ long double MapView::MapView_UnprojectX(float screen_x)
 }
 
 /* 0x439050 */
-long double MapView::MapView_UnprojectY(float screen_y)
+long double MapView::UnprojectY(float screen_y)
 {
     struct MapView * view = this;
     return ((long double)screen_y - (long double)(int32_t)view->origin_y) /
            (long double)view->scale_y + (long double)(int32_t)g_viewportTopBound;
 }
 
-typedef AM_THISCALL long double (*CoordinateTransform)(struct MapView *, float);
+typedef long double (*CoordinateTransform)(struct MapView *, float);
 
 static uint16_t project_coordinate(struct MapView *collection, int16_t coordinate,
                                    CoordinateTransform transform)
@@ -418,7 +418,7 @@ static uint16_t project_coordinate(struct MapView *collection, int16_t coordinat
 }
 
 /* 0x439080 */
-uint32_t MapView::MapView_UpdateMarkers(void)
+uint32_t MapView::UpdateMarkers(void)
 {
     struct MapView * view = this;
     if (!view || view->image_state == 0)
@@ -511,9 +511,9 @@ uint32_t MapView::MapView_UpdateMarkers(void)
 
         if (entry->visible) {
             entry->screen_x = project_coordinate(view, position->xy[0],
-                                                     (CoordinateTransform)(uintptr_t)am_fnaddr_of(&MapView::MapView_ProjectX));
+                                                     (CoordinateTransform)(uintptr_t)am_fnaddr_of(&MapView::ProjectX));
             entry->screen_y = project_coordinate(view, position->xy[1],
-                                                     (CoordinateTransform)(uintptr_t)am_fnaddr_of(&MapView::MapView_ProjectY));
+                                                     (CoordinateTransform)(uintptr_t)am_fnaddr_of(&MapView::ProjectY));
         }
     }
 
@@ -537,10 +537,10 @@ uint32_t AM_FASTCALL MapView_UnprojectPoint(struct MapView *view, void *screen_p
     int16_t *map_coordinates = (int16_t *)map_point;
 
     float screen_x = (float)(int32_t)screen_coordinates[0];
-    map_coordinates[0] = (int16_t)(int32_t)((struct MapView *)(view))->MapView_UnprojectX(screen_x);
+    map_coordinates[0] = (int16_t)(int32_t)((struct MapView *)(view))->UnprojectX(screen_x);
 
     float screen_y = (float)(int32_t)screen_coordinates[1];
-    map_coordinates[1] = (int16_t)(int32_t)((struct MapView *)(view))->MapView_UnprojectY(screen_y);
+    map_coordinates[1] = (int16_t)(int32_t)((struct MapView *)(view))->UnprojectY(screen_y);
 
     int16_t map_x = map_coordinates[0];
     int16_t map_y = map_coordinates[1];

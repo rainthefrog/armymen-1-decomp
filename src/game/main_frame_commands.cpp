@@ -11,10 +11,10 @@
 #include "input.h"
 
 /* 0x409890 */
-uint32_t ObjUntyped::CMainFrame_OnTimer(int32_t arg_2)
+uint32_t ObjUntyped::CMainFrame_OnTimer(int32_t timer_id)
 {
     int32_t frame = (int32_t)this;
-    if ((uint32_t)arg_2 == (uint32_t)((struct CMainFrame *)(uintptr_t)frame)->timer_id)
+    if ((uint32_t)timer_id == (uint32_t)((struct CMainFrame *)(uintptr_t)frame)->timer_id)
         Lobby_RefreshFocusedPlayerLabels();
     return 0;
 }
@@ -28,9 +28,9 @@ uint32_t Map_ClearDebugMode(void)
 }
 
 /* 0x4098c0 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand32778_CallVtableSlot0With1_4098c0(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateClearMapOfMarks(void *cmdui)
 {
-    struct CCmdUI * ui = (struct CCmdUI *)arg_1;
+    struct CCmdUI * ui = (struct CCmdUI *)cmdui;
 
     (ui->*ui->vtbl->Enable)(1);
     return 0;
@@ -45,21 +45,21 @@ uint32_t Map_SelectDebugModeTwo(void)
 }
 
 /* 0x4098e0 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand32779_CallVtableSlot0With1_4098e0(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateShowElevationContours(void *cmdui)
 {
-    struct CCmdUI *ui = (struct CCmdUI *)(arg_1);
+    struct CCmdUI *ui = (struct CCmdUI *)(cmdui);
     (ui->*ui->vtbl->Enable)(1);
     return 0;
 }
 
 /* 0x4098f0 */
-uint32_t CMainFrame_OnCommand32782_Empty_4098f0(void)
+uint32_t CMainFrame_OnCommand800e(void)
 {
     return 0;
 }
 
 /* 0x409900 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand32782_Empty_409900(uint32_t arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateCommand800e(uint32_t unused_cmdui)
 {
     return 0x4;
 }
@@ -76,7 +76,7 @@ uint32_t AM_STDCALL CMainFrame_UpdateLatchedCommandCheck(void *obj)
 {
     struct Fn409920Vtable {
         void *slot_0;
-        AM_THISCALL uint32_t (*slot_1)(void *, int32_t);
+        uint32_t (*slot_1)(void *, int32_t);
     } *vtable;
     int32_t value;
 
@@ -88,14 +88,14 @@ uint32_t AM_STDCALL CMainFrame_UpdateLatchedCommandCheck(void *obj)
 /* 0x409940 */
 void Audio_DispatchMusicToggle(void)
 {
-    ((struct Game *)(g_game))->Game_ToggleMusic();
+    ((struct Game *)(g_game))->ToggleMusic();
 }
 
 /* 0x409950 */
 uint32_t Audio_DispatchSfxToggle(void)
 {
 
-    return ((struct Game *)(g_game))->Game_ToggleSfx();
+    return ((struct Game *)(g_game))->ToggleSfx();
 }
 
 /* 0x409960 */
@@ -105,7 +105,7 @@ uint32_t CMainFrame_EmptyCommand(void)
 }
 
 /* 0x409970 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand32797_Empty_409970(uint32_t arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateCommand801d(uint32_t unused_cmdui)
 {
     return 0x4;
 }
@@ -122,13 +122,13 @@ uint32_t Game_CycleWaypointMode(void)
 }
 
 /* 0x4099a0 */
-uint32_t AM_STDCALL CMainFrame_UpdateWaypointModeCheck(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_UpdateWaypointModeCheck(void *cmdui)
 {
     struct Fn4099a0Vtable {
         void *slot_0;
-        AM_THISCALL uint32_t (*slot_1)(void *, int32_t);
-    } *vtable = *(struct Fn4099a0Vtable **)arg_1;
-    return (((struct ObjUntyped *)(arg_1))->*am_pmf_at((const void *)(vtable->slot_1), (uint32_t (ObjUntyped::**)(int32_t))0))((int32_t)(int8_t)g_waypointMode);
+        uint32_t (*slot_1)(void *, int32_t);
+    } *vtable = *(struct Fn4099a0Vtable **)cmdui;
+    return (((struct ObjUntyped *)(cmdui))->*am_pmf_at((const void *)(vtable->slot_1), (uint32_t (ObjUntyped::**)(int32_t))0))((int32_t)(int8_t)g_waypointMode);
 }
 
 /* 0x4099c0 */
@@ -139,9 +139,9 @@ uint32_t Game_RequestTargetTrace(void)
 }
 
 /* 0x4099d0 */
-uint32_t AM_STDCALL CMainFrame_EnableTargetTraceCommand(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_EnableTargetTraceCommand(void *cmdui)
 {
-    struct CCmdUI *ui = (struct CCmdUI *)arg_1;
+    struct CCmdUI *ui = (struct CCmdUI *)cmdui;
     (ui->*ui->vtbl->Enable)(1);
     return 0;
 }
@@ -157,22 +157,22 @@ uint32_t Game_ToggleVariableTimestepOption(void)
     return 0;
 }
 
-struct fn_409a00_obj;
+struct CMainFrame_UpdateVariableTimestepCommand_obj;
 
-struct fn_409a00_vtable {
-    AM_THISCALL uint32_t (*slot_0x00)(struct fn_409a00_obj *self, uint32_t enabled);
-    AM_THISCALL uint32_t (*slot_0x04)(struct fn_409a00_obj *self, int32_t value);
+struct CMainFrame_UpdateVariableTimestepCommand_vtable {
+    uint32_t (*slot_0x00)(struct CMainFrame_UpdateVariableTimestepCommand_obj *self, uint32_t enabled);
+    uint32_t (*slot_0x04)(struct CMainFrame_UpdateVariableTimestepCommand_obj *self, int32_t value);
 };
 
-struct fn_409a00_obj {
-    const struct fn_409a00_vtable *vtable;
+struct CMainFrame_UpdateVariableTimestepCommand_obj {
+    const struct CMainFrame_UpdateVariableTimestepCommand_vtable *vtable;
 };
 
 /* 0x409a00 */
-uint32_t AM_STDCALL CMainFrame_UpdateVariableTimestepCommand(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_UpdateVariableTimestepCommand(void *cmdui)
 {
-    struct fn_409a00_obj *obj = (struct fn_409a00_obj *)arg_1;
-    const struct fn_409a00_vtable *vtable;
+    struct CMainFrame_UpdateVariableTimestepCommand_obj *obj = (struct CMainFrame_UpdateVariableTimestepCommand_obj *)cmdui;
+    const struct CMainFrame_UpdateVariableTimestepCommand_vtable *vtable;
     int32_t value;
 
     value = (int32_t)(int8_t)g_reseedObjectRandom;
@@ -196,9 +196,9 @@ uint32_t Map_SelectDebugModeFour(void)
 }
 
 /* 0x409a60 */
-uint32_t AM_STDCALL ShowPads_UpdateUI(void *arg_1)
+uint32_t AM_STDCALL ShowPads_UpdateUI(void *cmdui)
 {
-    struct CCmdUI *ui = (struct CCmdUI *)(arg_1);
+    struct CCmdUI *ui = (struct CCmdUI *)(cmdui);
     (ui->*ui->vtbl->Enable)(1);
     return 0;
 }
@@ -212,9 +212,9 @@ uint32_t Map_SelectDebugModeThree(void)
 }
 
 /* 0x409a80 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand40017_409a80(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateShowBITPADS(void *cmdui)
 {
-    struct CCmdUI *ui = (struct CCmdUI *)(arg_1);
+    struct CCmdUI *ui = (struct CCmdUI *)(cmdui);
     (ui->*ui->vtbl->Enable)(1);
     return 0;
 }
@@ -226,9 +226,9 @@ uint32_t CMainFrame_Command_40014(void)
 }
 
 /* 0x409aa0 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand40014_Empty_409aa0(uint32_t arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateFogOfWar(uint32_t cmdui)
 {
-    return arg_1;
+    return cmdui;
 }
 
 /* 0x409ab0 */
@@ -257,14 +257,14 @@ uint32_t Game_ToggleTargetTrace(void)
 }
 
 /* 0x409af0 */
-uint32_t AM_STDCALL CMainFrame_UpdateTargetTraceCheck(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_UpdateTargetTraceCheck(void *cmdui)
 {
 
     struct Fn409af0Vtable {
         void *slot_0;
-        AM_THISCALL uint32_t (*slot_1)(void *, int32_t);
-    } *vtable = *(struct Fn409af0Vtable **)arg_1;
-    return (((struct ObjUntyped *)(arg_1))->*am_pmf_at((const void *)(vtable->slot_1), (uint32_t (ObjUntyped::**)(int32_t))0))((int32_t)(int8_t)g_targetTraceToggle);
+        uint32_t (*slot_1)(void *, int32_t);
+    } *vtable = *(struct Fn409af0Vtable **)cmdui;
+    return (((struct ObjUntyped *)(cmdui))->*am_pmf_at((const void *)(vtable->slot_1), (uint32_t (ObjUntyped::**)(int32_t))0))((int32_t)(int8_t)g_targetTraceToggle);
 }
 
 /* 0x409b10 */
@@ -286,20 +286,20 @@ uint32_t Game_CycleCheatMode(void)
 {
     g_cheatPairMode = g_cheatPairMode + 1;
     if (g_cheatPairMode != 3) {
-        goto	loc_409b57;
+        goto	done;
     }
     g_cheatPairMode = 0;
-loc_409b57:
+done:
     return 0;
 }
 
 /* 0x409b60 */
-uint32_t AM_STDCALL CMainFrame_UpdateCheatModeCheck(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_UpdateCheatModeCheck(void *cmdui)
 {
-    uint32_t vtable = *(uint32_t *)arg_1;
+    uint32_t vtable = *(uint32_t *)cmdui;
     int8_t arg = (int8_t)g_cheatPairMode;
-    AM_THISCALL uint32_t (*handler)(void *, int) = (AM_THISCALL uint32_t (*)(void *, int))*(void **)(vtable + 4);
-    return (((struct ObjUntyped *)(arg_1))->*am_pmf_at((const void *)(handler), (uint32_t (ObjUntyped::**)(int))0))(arg);
+    uint32_t (*handler)(void *, int) = (uint32_t (*)(void *, int))*(void **)(vtable + 4);
+    return (((struct ObjUntyped *)(cmdui))->*am_pmf_at((const void *)(handler), (uint32_t (ObjUntyped::**)(int))0))(arg);
 }
 
 /* 0x409b80 */
@@ -316,14 +316,14 @@ uint32_t AM_FASTCALL Game_ToggleCombinedCheat(uint32_t ecx, uint32_t edx)
     g_cheatPairMode = (uint8_t)(new_flag != 0);
     g_allahMode = (uint8_t)(new_flag != 0);
     g_waypointMode = (uint8_t)(new_flag != 0 ? 2 : 0);
-    ((struct ObjUntyped *)(1))->Set_g_60c2e0_Clear_g_60c2e4_ThenForward_Map60c2e4_SetIfBuffersAllocated_WithEcx0_42b8f0();
+    ((struct ObjUntyped *)(1))->Map_SetDebugModeAndEnableCellSearch();
     return ((struct CMainFrame *)(g_mainFrame))->CMainFrame_ToggleRecordsMarked();
 }
 
 /* 0x409be0 */
-uint32_t AM_STDCALL CMainFrame_UpdateCombinedCheatCheck(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_UpdateCombinedCheatCheck(void *cmdui)
 {
-    struct CCmdUI *ui = (struct CCmdUI *)arg_1;
+    struct CCmdUI *ui = (struct CCmdUI *)cmdui;
     (ui->*(ui->vtbl->SetCheck))((int32_t)(int8_t)g_cheatPairFlag);
     return 0;
 }
@@ -331,30 +331,30 @@ uint32_t AM_STDCALL CMainFrame_UpdateCombinedCheatCheck(void *arg_1)
 /* 0x409c00 */
 uint32_t Flag4e2e3c_Toggle(void)
 {
-    uint8_t cl = g_4e2e3c;
+    uint8_t cl = g_command9c62Checked;
     uint8_t al = (cl == 0);
-    g_4e2e3c = al;
+    g_command9c62Checked = al;
     return al;
 }
 
-struct fn_409c20_obj;
+struct CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c_obj;
 
-struct fn_409c20_vtable {
+struct CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c_vtable {
     void *slot_0x00;
-    AM_THISCALL uint32_t (*slot_0x04)(struct fn_409c20_obj *self, int32_t value);
+    uint32_t (*slot_0x04)(struct CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c_obj *self, int32_t value);
 };
 
-struct fn_409c20_obj {
-    const struct fn_409c20_vtable *vtable;
+struct CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c_obj {
+    const struct CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c_vtable *vtable;
 };
 
 /* 0x409c20 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c(void *cmdui)
 {
-    struct fn_409c20_obj *obj = (struct fn_409c20_obj *)arg_1;
+    struct CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c_obj *obj = (struct CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c_obj *)cmdui;
     int32_t value;
 
-    value = (int32_t)(int8_t)g_4e2e3c;
+    value = (int32_t)(int8_t)g_command9c62Checked;
     return (((struct ObjUntyped *)(obj))->*am_pmf_at((const void *)(obj->vtable->slot_0x04), (uint32_t (ObjUntyped::**)(int32_t))0))(value);
 }
 
@@ -367,21 +367,21 @@ uint32_t Game_ToggleParalysis(void)
     return result;
 }
 
-struct fn_409c60_obj;
+struct CMainFrame_UpdateParalysisCheck_obj;
 
-struct fn_409c60_vtable {
+struct CMainFrame_UpdateParalysisCheck_vtable {
     void *slot_0x00;
-    AM_THISCALL uint32_t (*slot_0x04)(struct fn_409c60_obj *self, int32_t value);
+    uint32_t (*slot_0x04)(struct CMainFrame_UpdateParalysisCheck_obj *self, int32_t value);
 };
 
-struct fn_409c60_obj {
-    const struct fn_409c60_vtable *vtable;
+struct CMainFrame_UpdateParalysisCheck_obj {
+    const struct CMainFrame_UpdateParalysisCheck_vtable *vtable;
 };
 
 /* 0x409c60 */
-uint32_t AM_STDCALL CMainFrame_UpdateParalysisCheck(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_UpdateParalysisCheck(void *cmdui)
 {
-    struct fn_409c60_obj *obj = (struct fn_409c60_obj *)arg_1;
+    struct CMainFrame_UpdateParalysisCheck_obj *obj = (struct CMainFrame_UpdateParalysisCheck_obj *)cmdui;
     int32_t value;
 
     value = (int32_t)(int8_t)g_cheatParalysis;
@@ -398,21 +398,21 @@ uint32_t Flag4e2e38_Toggle(void)
 }
 
 /* 0x409ca0 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand0x9c64_Flag4e2e38(void *arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateCommand0x9c64_Flag4e2e38(void *cmdui)
 {
-    struct CCmdUI *ui = (struct CCmdUI *)arg_1;
+    struct CCmdUI *ui = (struct CCmdUI *)cmdui;
     (((struct CCmdUI *)(ui))->*(ui->vtbl->SetCheck))((int32_t)(int8_t)g_drawPointHitDebug);
     return 0;
 }
 
 /* 0x409cc0 */
-uint32_t CMainFrame_OnCommand40037_Empty_409cc0(void)
+uint32_t CMainFrame_OnNoCDOK(void)
 {
     return 0;
 }
 
 /* 0x409cd0 */
-uint32_t AM_STDCALL CMainFrame_OnUpdateCommand40037_Empty_409cd0(uint32_t arg_1)
+uint32_t AM_STDCALL CMainFrame_OnUpdateNoCDOK(uint32_t unused_cmdui)
 {
     return 0x4;
 }

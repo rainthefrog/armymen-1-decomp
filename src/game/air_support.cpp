@@ -20,12 +20,12 @@ uint32_t AirSupport_LoadAircraftImages(void)
     if (g_useImageCache == 0) {
         lib_sprintf(directory_path, g_miscAssetPathFormat, g_explosionCatalogDirectory);
     } else {
-        lib_sprintf(directory_path, s_4d0fcc, g_explosionCatalogDirectory);
+        lib_sprintf(directory_path, g_miscDirectoryFormat, g_explosionCatalogDirectory);
     }
     ((struct ObjUntyped *)((int32_t)(uintptr_t)directory_path))->DriveManager_ChdirDotThenPath();
 
-    Image_LoadMaskByName(a_6a563c, 0x19b, 1, 2, (unsigned int)(s_4d0fc4), g_defaultRemapTable);
-    Image_LoadMaskByName(a_6a5638, 0x19b, 2, 2, (unsigned int)(s_4d0fc4), g_defaultRemapTable);
+    Image_LoadMaskByName(g_aircraftImageAddress, 0x19b, 1, 2, (unsigned int)(g_aircraftAssetDirName), g_defaultRemapTable);
+    Image_LoadMaskByName(g_alternateAircraftImageAddress, 0x19b, 2, 2, (unsigned int)(g_aircraftAssetDirName), g_defaultRemapTable);
 
     ((struct Image *)(uintptr_t)g_aircraftImage)->hotspot_x = 0;
     ((struct Image *)(uintptr_t)g_aircraftImage)->hotspot_y = 0;
@@ -54,10 +54,10 @@ uint32_t AirSupport_Reset(void)
 uint32_t AirSupport_ReleaseAircraftImages(void)
 {
     if (g_aircraftImage != 0) {
-        ((struct ObjUntyped *)(a_6a563c))->Image_ReleaseSlot();
+        ((struct ObjUntyped *)(g_aircraftImageAddress))->Image_ReleaseSlot();
     }
     if (g_alternateAircraftImage != 0) {
-        ((struct ObjUntyped *)(a_6a5638))->Image_ReleaseSlot();
+        ((struct ObjUntyped *)(g_alternateAircraftImageAddress))->Image_ReleaseSlot();
     }
     return AirSupport_Reset();
 }
@@ -71,12 +71,12 @@ uint32_t AM_STDCALL AirSupport_StartParachute(uint32_t packed_point)
         int32_t half_width = parachute_width >> 1;
         int32_t parachute_left = point_x - half_width;
         int16_t point_y = (int16_t)(packed_point >> 16);
-        struct tagRECT loc_10, out;
-        loc_10.left = parachute_left;
-        loc_10.right = parachute_left + parachute_width;
-        loc_10.top = point_y - (int32_t)g_parachuteHeight;
-        loc_10.bottom = point_y;
-        if (Rect_Intersect((const struct tagRECT *)(a_4e2fd4), (const struct tagRECT *)&loc_10, &out) != 0) {
+        struct tagRECT parachute_rect, out;
+        parachute_rect.left = parachute_left;
+        parachute_rect.right = parachute_left + parachute_width;
+        parachute_rect.top = point_y - (int32_t)g_parachuteHeight;
+        parachute_rect.bottom = point_y;
+        if (Rect_Intersect((const struct tagRECT *)(g_viewportAddress), (const struct tagRECT *)&parachute_rect, &out) != 0) {
             Image_LoadParachutes();
             g_parachutePoint = packed_point;
             g_parachuteElapsed = 1;
@@ -192,7 +192,7 @@ uint32_t AirSupport_DispatchQueuedEvent(void)
     AirSupport_DispatchEvent(g_firstEventType, g_firstEventArmy, g_firstEventPoint);
     events_left = g_queuedEventCount;
     if ((int32_t)events_left >= 2) {
-        event_cursor = (uint32_t *)a_6a54d8;
+        event_cursor = (uint32_t *)g_secondEventAddress;
         do {
             event_cursor[-2] = event_cursor[1];
             event_cursor[-3] = event_cursor[0];
@@ -210,20 +210,20 @@ uint32_t AirSupport_DispatchQueuedEvent(void)
 int32_t AirSupport_DeployParatroopers(void)
 {
     uint32_t army_index;
-    struct Control *var_obj;
+    struct Control *obj;
     int32_t item_value;
-    struct Trooper *var_field_0x0b4;
+    struct Trooper *paratrooper;
     uint32_t damage_roll;
 
     g_deploymentElapsed = 0;
     army_index = g_airSupportArmy;
-    var_obj = (struct Control *)((struct ObjUntyped *)(army_index))->Army_FindReserveParatrooper();
-    if (var_obj == NULL) {
+    obj = (struct Control *)((struct ObjUntyped *)(army_index))->Army_FindReserveParatrooper();
+    if (obj == NULL) {
         return 0;
     }
-    ArmyItem_DeployAndNotify((struct ArmyItem *)((uint32_t)var_obj), (unsigned int *)(a_6a5640), 0, 2);
-    item_value = var_obj->font_index;
-    var_field_0x0b4 = (struct Trooper *)(var_obj->state);
+    ArmyItem_DeployAndNotify((struct ArmyItem *)((uint32_t)obj), (unsigned int *)(g_airSupportPointAddress), 0, 2);
+    item_value = obj->font_index;
+    paratrooper = (struct Trooper *)(obj->state);
     if (item_value < 0) {
         return 0;
     }
@@ -231,16 +231,16 @@ int32_t AirSupport_DeployParatroopers(void)
     if ((int32_t)(damage_roll % 0x19) != 0xd) {
         return 0;
     }
-    Trooper_ApplyDamage((struct Trooper *)((uint32_t)var_field_0x0b4), (int)(var_field_0x0b4->position), 0, 6, (uint32_t)var_field_0x0b4);
+    Trooper_ApplyDamage((struct Trooper *)((uint32_t)paratrooper), (int)(paratrooper->position), 0, 6, (uint32_t)paratrooper);
     return 0;
 }
 
 /* 0x4620a0 */
 uint32_t AirSupport_ApplyEffect(void)
 {
-    uint32_t event_kind = g_airSupportType;
+    uint32_t event_type = g_airSupportType;
 
-    if (event_kind == 0) {
+    if (event_type == 0) {
         uint32_t effect_result;
         int burst_index;
 
@@ -262,11 +262,11 @@ uint32_t AirSupport_ApplyEffect(void)
                 offset_y += (int32_t)lib_rand() % 150 - 150;
             }
             obj = ((struct ObjUntyped *)((int32_t)g_airSupportArmy))->Army_GetSarge();
-            owner_id = obj->field_0x000;
+            owner_id = obj->object_id;
             random_variation = (int32_t)lib_rand() % 10;
             sequence_index = lib_rand() % 7u;
             effect_x = g_airSupportPoint + (uint32_t)offset_x;
-            sequence_entry = ((const uint32_t *)a_4d0fa8)[sequence_index];
+            sequence_entry = ((const uint32_t *)g_airSupportExplosionSequences)[sequence_index];
             packed_effect_y = (sequence_entry & 0xffff0000u) | (uint16_t)(g_airSupportY + offset_y);
             effect_result = (uint32_t)Explosion_StartWithSfx(effect_x, packed_effect_y, sequence_entry, 0, 0x45, 0x14, 0,
                                            1, random_variation, owner_id, 0x3ec);
@@ -275,7 +275,7 @@ uint32_t AirSupport_ApplyEffect(void)
         return effect_result;
     }
 
-    if (event_kind == 1) {
+    if (event_type == 1) {
         uint32_t recon_timer = g_sightingCountdownMs;
         g_airSupportActive = 0;
         if ((int32_t)recon_timer <= 0)
@@ -283,7 +283,7 @@ uint32_t AirSupport_ApplyEffect(void)
         return recon_timer;
     }
 
-    if (event_kind == 2) {
+    if (event_type == 2) {
         uint32_t target_point;
         struct Sarge *obj;
         uint32_t effect_result;
@@ -296,7 +296,7 @@ uint32_t AirSupport_ApplyEffect(void)
         return effect_result;
     }
 
-    return event_kind - 2u;
+    return event_type - 2u;
 }
 
 /* 0x462220 */
@@ -321,7 +321,7 @@ uint32_t ObjUntyped::Map_HasOtherArmyObjectNearPoint(uint32_t packed_point)
         int32_t object_x = (int32_t)rec->x;
         int32_t object_y = (int32_t)rec->y;
         if (object_x > rect_left && object_x < rect_right && object_y > rect_top && object_y < rect_bottom) {
-            int32_t object_army = (int32_t)((rec->object_id >> 26) & 7u) - 1;
+            int32_t object_army = (int32_t)((rec->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
             if (object_army != army_index && rec->hit_points > 0) {
                 return 1;
             }
@@ -332,14 +332,14 @@ uint32_t ObjUntyped::Map_HasOtherArmyObjectNearPoint(uint32_t packed_point)
 }
 
 /* 0x4622d0 */
-void AM_FASTCALL AirSupport_DispatchEvent(int32_t event_kind, uint32_t army_index, uint32_t target_point)
+void AM_FASTCALL AirSupport_DispatchEvent(int32_t event_type, uint32_t army_index, uint32_t target_point)
 {
-    if (event_kind == 3) {
+    if (event_type == 3) {
         AirSupport_StartParachute(target_point);
         return;
     }
 
-    if (event_kind == 2 && ((struct ObjUntyped *)(g_airSupportArmy))->Army_IsLocallyControlled() != 0) {
+    if (event_type == 2 && ((struct ObjUntyped *)(g_airSupportArmy))->Army_IsLocallyControlled() != 0) {
         if (((struct ObjUntyped *)(g_airSupportArmy))->Army_FindReserveParatrooper() == 0)
             return;
 
@@ -347,13 +347,13 @@ void AM_FASTCALL AirSupport_DispatchEvent(int32_t event_kind, uint32_t army_inde
                      + ((int16_t)target_point >> 4);
         int32_t target_cell = Map_FindCellInSquareRings(0, cell, 25, &ObjUntyped::Map_AcceptCellWithoutHits);
         if (target_cell == 0) {
-            Obj696eac_AddWrappedTextForKey(0x1006, 100);
+            Audio_StartSoundWithText(0x1006, 100);
             return;
         }
         target_point = ((struct ObjUntyped *)(target_cell))->Grid_GetCellCenter();
     }
 
-    g_airSupportType = event_kind;
+    g_airSupportType = event_type;
     g_airSupportActive = 1;
     g_airSupportPoint = target_point;
     g_airSupportArmy = army_index;
@@ -365,35 +365,35 @@ void AM_FASTCALL AirSupport_DispatchEvent(int32_t event_kind, uint32_t army_inde
 
     Audio_PlaySfxAtObject(0x40f, (int32_t)(intptr_t)((struct ObjUntyped *)(0))->Army_GetSarge());
     if (((struct ObjUntyped *)(g_airSupportArmy))->Army_IsLocallyControlled() != 0)
-        Net_QueueArmyCounterEvent(((struct ObjUntyped *)(g_airSupportArmy))->Army_GetSarge(), event_kind, target_point);
+        Net_QueueArmyCounterEvent(((struct ObjUntyped *)(g_airSupportArmy))->Army_GetSarge(), event_type, target_point);
 
     Armies_AlertTroopersNearPoint(g_airSupportPoint);
 }
 
 /* 0x462410 */
-uint32_t AM_FASTCALL AirSupport_RequestEvent(int32_t event_kind, uint32_t arg_2, uint32_t target_point)
+uint32_t AM_FASTCALL AirSupport_RequestEvent(int32_t event_type, uint32_t army_index, uint32_t target_point)
 {
     struct Army *army;
 
-    if (event_kind != 1 && ((struct ObjUntyped *)(arg_2))->Map_HasOtherArmyObjectNearPoint(target_point) != 0)
+    if (event_type != 1 && ((struct ObjUntyped *)(army_index))->Map_HasOtherArmyObjectNearPoint(target_point) != 0)
         return (uint32_t)-2;
 
-    army = Army_Get(arg_2);
-    switch (event_kind) {
+    army = Army_Get(army_index);
+    switch (event_type) {
     case 0:
         if (army->strike_count == 0)
             return (uint32_t)-1;
-        ((struct ObjUntyped *)(arg_2))->Army_DecrementField_42d();
+        ((struct ObjUntyped *)(army_index))->Army_DecrementField_42d();
         break;
     case 1:
         if (army->recon_count == 0)
             return (uint32_t)-1;
-        ((struct ObjUntyped *)(arg_2))->Army_DecrementField_42f();
+        ((struct ObjUntyped *)(army_index))->Army_DecrementField_42f();
         break;
     case 2:
         if (army->paradrop_count == 0)
             return (uint32_t)-1;
-        ((struct ObjUntyped *)(arg_2))->Army_DecrementCounter_42e();
+        ((struct ObjUntyped *)(army_index))->Army_DecrementCounter_42e();
         break;
     }
 
@@ -402,14 +402,14 @@ uint32_t AM_FASTCALL AirSupport_RequestEvent(int32_t event_kind, uint32_t arg_2,
         if ((int32_t)g_queuedEventCount > 30)
             return (uint32_t)-1;
         g_queuedEventCount++;
-        entry = &((struct QueuedEvent *)a_6a54c0)[g_queuedEventCount];
+        entry = &((struct QueuedEvent *)g_eventQueueBase)[g_queuedEventCount];
         entry->packed_point = target_point;
-        entry->type = event_kind;
-        entry->army_index = arg_2;
+        entry->type = event_type;
+        entry->army_index = army_index;
         return 1;
     }
 
-    AirSupport_DispatchEvent(event_kind, arg_2, target_point);
+    AirSupport_DispatchEvent(event_type, army_index, target_point);
     return 1;
 }
 
@@ -479,9 +479,9 @@ uint32_t ObjUntyped::Object_IsInsideRect(uint32_t min_point, uint32_t max_point)
 uint32_t Player_InitTable(void)
 {
     g_ruleDescriptionStart = 2;
-    *(uint8_t *)a_6a5920 = 0;
-    *(uint8_t *)a_6a5948 = 0;
-    *(uint8_t *)a_6a5a50 = 0;
+    *(uint8_t *)g_ruleFourthLineAddress = 0;
+    *(uint8_t *)g_ruleDescriptionStartAddress = 0;
+    *(uint8_t *)g_ruleBasename = 0;
     Widget_InitRegistry();
     return 0;
 }

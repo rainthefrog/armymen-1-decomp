@@ -260,7 +260,7 @@ uint32_t ObjUntyped::Text_DrawTextWithBackground(void)
     uint32_t rect_height = g_textRectHeight;
     uint32_t rect_right = rect_left + rect_width;
     uint32_t rect_bottom = rect_top + rect_height;
-    g_textSetupResult = ClearByteG6968e0ReturnAddr_443770(0xc0);
+    g_textSetupResult = Dashboard_ClearByteAndReturnItsAddress(0xc0);
     ((struct ObjUntyped *)(&rect_right))->Surface_ClearPrimaryRect();
     Graphics_DrawWrappedText(text_copy, (char *)(&rect_right));
     lib_free(text_copy);

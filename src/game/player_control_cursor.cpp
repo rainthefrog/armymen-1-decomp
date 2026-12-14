@@ -32,7 +32,7 @@ uint32_t AM_FASTCALL Point_OffsetByHeadingScaled(int32_t heading, int32_t step_d
 /* 0x43e630 */
 uint32_t Range_InitSweep(void)
 {
-    g_unused_6969f0 = 2;
+    g_sweepSelector = 2;
     g_sweepStartMs = 0;
     g_sweepWeaponType = 0;
     return 0;
@@ -51,24 +51,24 @@ uint32_t ObjUntyped::Range_BeginSweep(void)
     int32_t sweep_selector = (int32_t)this;
 
     if (sweep_selector < 2) {
-        g_unused_6969f0 = (uint32_t)sweep_selector;
+        g_sweepSelector = (uint32_t)sweep_selector;
         g_sweepPercent = 0;
         g_sweepStartMs = g_game->simulation_time_ms - 0x1f4U;
     }
 
     struct Sarge *obj = ((struct ObjUntyped *)(0))->Army_GetSarge();
-    int32_t weapon_kind = *(int32_t *)obj->current_weapon;
-    uint32_t kind_difference = (uint32_t)weapon_kind - 2U;
+    int32_t weapon_type = *(int32_t *)obj->current_weapon;
+    uint32_t type_difference = (uint32_t)weapon_type - 2U;
 
-    if (kind_difference != 0) {
+    if (type_difference != 0) {
         g_sweepWeaponType = 0;
-        kind_difference -= 3U;
-        if (kind_difference != 0)
-            return kind_difference;
+        type_difference -= 3U;
+        if (type_difference != 0)
+            return type_difference;
     }
 
-    g_sweepWeaponType = (uint32_t)weapon_kind;
-    return kind_difference;
+    g_sweepWeaponType = (uint32_t)weapon_type;
+    return type_difference;
 }
 
 /* 0x43e6c0 */
@@ -130,12 +130,12 @@ uint32_t ObjUntyped::Cursor_GetUnitImageOffset(void)
         return 0;
     }
     uint32_t object_id = *(uint32_t *)unit;
-    uint32_t object_kind = (object_id >> 0x16) & 0xf;
-    if (object_kind != 2 && object_kind != 3) {
+    uint32_t object_type = (object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+    if (object_type != OBJ_TYPE_UNIT && object_type != OBJ_TYPE_VEHICLE) {
         return 0;
     }
-    uint32_t object_subtype = (object_id >> 0x10) & 0x3f;
-    if (object_kind == 3) {
+    uint32_t object_subtype = (object_id >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK;
+    if (object_type == OBJ_TYPE_VEHICLE) {
         switch (object_subtype) {
         case 2:
             return 6;
@@ -245,7 +245,7 @@ uint32_t AM_FASTCALL Deployment_CanPlaceUnit(struct ObjectHeader *unit, void *ta
     int32_t cell_y;
     int32_t cell_index;
     uint32_t unit_id;
-    uint32_t unit_kind;
+    uint32_t unit_type;
 
     struct DeferredAreaDamage *point = (struct DeferredAreaDamage *)target_position;
 
@@ -261,10 +261,10 @@ uint32_t AM_FASTCALL Deployment_CanPlaceUnit(struct ObjectHeader *unit, void *ta
     if (cell_y >= (int32_t)((uint16_t)g_mapCellHeight - 0x12))
         return 0;
 
-    unit_id = unit->field_0x000;
-    unit_kind = (unit_id >> 0x16) & 0xf;
+    unit_id = unit->object_id;
+    unit_type = (unit_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
 
-    if (unit_kind == 2) {
+    if (unit_type == 2) {
         cell_index = cell_y * (int32_t)(uint16_t)g_mapCellWidth + cell_x;
         if (((struct ObjUntyped *)(cell_index))->Map_IsCellBlocked() != 0)
             return 0;
@@ -282,11 +282,11 @@ uint32_t AM_FASTCALL Deployment_CanPlaceUnit(struct ObjectHeader *unit, void *ta
         return 1;
     }
 
-    if (unit_kind != 3)
+    if (unit_type != 3)
         return 1;
 
     {
-        int32_t footprint_index = (int32_t)((unit_id >> 0x10) & 0x3f) - 1;
+        int32_t footprint_index = (int32_t)OBJID_SUBTYPE(unit_id) - 1;
 
         if (Vehicle_IsFootprintClear(target_position, 0x21, footprint_index) == 0)
             return 0;
@@ -305,8 +305,8 @@ uint32_t AM_FASTCALL Deployment_PlaceUnitAndSend(void *unit, uint32_t target_pos
         return 0xffffffff;
     }
     deployment_branch = *(uint32_t *)deploy_unit;
-    deployment_branch = deployment_branch >> 0x16;
-    deployment_branch = deployment_branch & 0xf;
+    deployment_branch = deployment_branch >> OBJID_TYPE_SHIFT;
+    deployment_branch = deployment_branch & OBJID_TYPE_MASK;
     deployment_branch = deployment_branch - 1;
     deployment_branch = deployment_branch - 1;
     if (deployment_branch == 0) {
@@ -348,15 +348,15 @@ void Cursor_LoadImages(void)
         }
         if (g_game->network_role != 0) {
             {
-                uint32_t *first_image_slot = &g_696a34_slots[0][0];
-                uint32_t *image_slots_end = &g_696a34_slots[1][0];
+                uint32_t *first_image_slot = &g_deploymentCursorImageSlots[0][0];
+                uint32_t *image_slots_end = &g_deploymentCursorImageSlots[1][0];
                 int image_key = 1;
 
                 for (; first_image_slot < image_slots_end; first_image_slot++, image_key++) {
                     uint32_t *image_slot = first_image_slot;
 
                     for (j = 1; j <= 3; j++) {
-                        int16_t player_color = (int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+                        int16_t player_color = (int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
 
                         *image_slot = (unsigned int)(ObjectArchive_AcquireImage(player_color + 201, image_key, j));
                         image_slot += 9;
@@ -367,12 +367,12 @@ void Cursor_LoadImages(void)
     } else {
         const char *color_directories[4];
 
-        color_directories[0] = s_4bcc10;
-        color_directories[1] = (const char *)a_4bcc0c;
-        color_directories[2] = s_4bcc04;
-        color_directories[3] = s_4bcbfc;
+        color_directories[0] = g_greenDirectory;
+        color_directories[1] = (const char *)g_tanDirectory;
+        color_directories[2] = g_blueDirectory;
+        color_directories[3] = g_greyDirectory;
 
-        ((struct ObjUntyped *)((int32_t)s_4bcc18))->DriveManager_ChdirDotThenPath();
+        ((struct ObjUntyped *)((int32_t)g_cursorDirectory))->DriveManager_ChdirDotThenPath();
         for (i = 0; i < 10; i++) {
             struct Image *image = (struct Image *)lib_malloc(sizeof(struct Image));
 
@@ -382,10 +382,10 @@ void Cursor_LoadImages(void)
         if (g_game->network_role != 0) {
             char color_path[80];
 
-            lib_sprintf(color_path, s_4bcbf4, s_4bcc18, color_directories[(int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0()]);
+            lib_sprintf(color_path, g_directoryJoinFormat, g_cursorDirectory, color_directories[(int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping()]);
             ((struct ObjUntyped *)((int32_t)color_path))->DriveManager_ChdirDotThenPath();
       {
-        uint32_t *image_slot = &g_696a34_slots[0][0];
+        uint32_t *image_slot = &g_deploymentCursorImageSlots[0][0];
 
         for (i = 0; i < 27; i++, image_slot++) {
           struct Image *image = (struct Image *)lib_malloc(sizeof(struct Image));
@@ -414,7 +414,7 @@ uint32_t Cursor_ReleaseImages(void)
                     (struct Image *)(uintptr_t)*image_slot;
                 if (g_useImageCache == 0) {
                     if (object->source_surface != NULL)
-                        ((struct Image *)(object))->Image_Release();
+                        ((struct Image *)(object))->Release();
                     lib_free(object);
                 } else {
                     ((struct Image *)((int32_t)(uintptr_t)object))->ObjectArchive_ReleaseImage();
@@ -422,7 +422,7 @@ uint32_t Cursor_ReleaseImages(void)
                 *image_slot = 0;
             }
             ++image_slot;
-        } while (image_slot < (uint32_t *)a_696aa0);
+        } while (image_slot < (uint32_t *)g_cursorImagesEnd);
         g_cursorImagesLoaded = 0;
     }
     return 0;
@@ -529,11 +529,11 @@ uint32_t Cursor_Draw(void)
     }
 
     if (g_sargeControlMode == 0) {
-        goto	call_4490d0;
+        goto	get_sarge;
     }
 
     if ((int32_t)g_forceAimCursor > 0) {
-        goto	call_4490d0;
+        goto	get_sarge;
     }
 
     if (g_selectedCursorImage != 0) {
@@ -542,7 +542,7 @@ uint32_t Cursor_Draw(void)
     }
     goto	end;
 
-call_4490d0:
+get_sarge:
     struct Sarge * obj;
     obj = ((struct ObjUntyped *)(0))->Army_GetSarge();
 
@@ -561,7 +561,7 @@ call_4490d0:
         if (*(uint32_t *)vehicle_weapon == 0) {
             goto	end;
         }
-        Image_DrawClipped((struct Image *)((void **)a_696a28)[g_cursorWhite],
+        Image_DrawClipped((struct Image *)((void **)g_aimCursorImages)[g_cursorWhite],
                   (int32_t)(int16_t)g_aimCursorX, (int32_t)(int16_t)g_aimCursorY);
         goto	end;
     }
@@ -574,7 +574,7 @@ call_4490d0:
     if (*(uint32_t *)unit_weapon == 0) {
         goto	end;
     }
-    Image_DrawClipped((struct Image *)((void **)a_696a28)[g_cursorWhite],
+    Image_DrawClipped((struct Image *)((void **)g_aimCursorImages)[g_cursorWhite],
               (int32_t)(int16_t)g_aimCursorX, (int32_t)(int16_t)g_aimCursorY);
     goto	end;
 
@@ -588,7 +588,7 @@ int32_t ObjUntyped::Range_InterpolateAimDistance(void)
     int32_t unit_pointer = (int32_t)this;
     struct NetConnection *self = (struct NetConnection *)unit_pointer;
     int32_t aim_distance = 0x5f;
-    int32_t weapon_kind;
+    int32_t weapon_type;
     int32_t range_index;
     int32_t distance_span;
 
@@ -604,9 +604,9 @@ int32_t ObjUntyped::Range_InterpolateAimDistance(void)
         }
     }
 
-    weapon_kind = *(int32_t *)(uintptr_t)self->packet_buffer;
-    if (weapon_kind == 2 || weapon_kind == 5) {
-        range_index = weapon_kind;
+    weapon_type = *(int32_t *)(uintptr_t)self->packet_buffer;
+    if (weapon_type == WEAPON_GRENADE || weapon_type == WEAPON_MORTAR) {
+        range_index = weapon_type;
         aim_distance = ((struct ObjUntyped *)(range_index))->Weapon_GetMinRange();
         distance_span = ((struct ObjUntyped *)(*(int32_t *)(uintptr_t)self->packet_buffer))->Weapon_GetMaxRange() - aim_distance;
         aim_distance += distance_span * (int32_t)Range_GetSweepPercent() / 100;
@@ -790,12 +790,11 @@ void AM_FASTCALL Viewport_ScrollWithCursor(int16_t delta_x, int16_t delta_y)
 uint32_t ObjUntyped::Viewport_CenterAndUpdateUnitRect(void)
 {
     uint32_t unit_pointer = (uint32_t)this;
-    struct NetConnection *obj = (struct NetConnection *)unit_pointer;
-    uint32_t viewport_target = obj->field_0x268;
-    struct Sarge *subobj = (struct Sarge *)viewport_target;
-    viewport_target = subobj->hit_points;
+    struct Sarge *obj = (struct Sarge *)unit_pointer;
+    struct ActionState *subobj = obj->action_state;
+    uint32_t viewport_target = (uint32_t)(uintptr_t)subobj->sprite;
     Viewport_CenterOnSprite((void *)(viewport_target), 1, 0, 0);
-    return ((struct Sarge *)(unit_pointer))->Sarge_StoreViewportRect();
+    return ((struct Sarge *)(unit_pointer))->StoreViewportRect();
 }
 
 /* 0x43f410 */
@@ -856,7 +855,7 @@ void Viewport_FollowOrScroll(void)
             Viewport_ApproachSprite(sprite, 1, viewport_flag, center_offset);
         }
         Cursor_UpdateAimPoint();
-        ((struct Sarge *)((int32_t)(uintptr_t)obj))->Sarge_StoreViewportRect();
+        ((struct Sarge *)((int32_t)(uintptr_t)obj))->StoreViewportRect();
         return;
     }
     case 2:
@@ -890,23 +889,23 @@ void Viewport_FollowOrScroll(void)
 }
 
 /* 0x43f610 */
-uint32_t AM_FASTCALL Cursor_SelectImage(int32_t image_index, uint32_t arg_2)
+uint32_t AM_FASTCALL Cursor_SelectImage(int32_t image_index, uint32_t unknown_unused_argument)
 {
     g_cursorImageIndex = image_index;
-    g_selectedCursorImage = ((uint32_t *)a_696a08)[image_index];
+    g_selectedCursorImage = ((uint32_t *)g_cursorImagesAddress)[image_index];
     return g_selectedCursorImage;
 }
 
 /* 0x43f630 */
 uint32_t PlayerControl_ResetScrollInPlay(void)
 {
-    int play_substate = ((struct Game *)(g_game))->Game_GetSubstate();
+    int play_substate = ((struct Game *)(g_game))->GetSubstate();
     if (play_substate == 1) {
         g_sargeControlMode = 0;
         play_substate = (int)Cursor_SelectImage(0, 0);
         g_cursorTimeoutMs = 0;
         g_recenterViewport = 1;
-        g_unused_696ecc = 0;
+        g_scrollActive = 0;
     }
     return (uint32_t)play_substate;
 }
@@ -919,7 +918,7 @@ uint32_t Deployment_ClearPendingUnit(void)
     }
     {
         int32_t slot_index = 0;
-        uint32_t *slot_pointer = (uint32_t *)a_696aa8;
+        uint32_t *slot_pointer = (uint32_t *)g_armyItemSlotsAddress;
         while (1) {
             if (*slot_pointer == 0) {
                 g_pendingUnit = 0;
@@ -928,7 +927,7 @@ uint32_t Deployment_ClearPendingUnit(void)
             }
             slot_pointer++;
             slot_index++;
-            if ((int32_t)slot_pointer >= (int32_t)a_696ad0) {
+            if ((int32_t)slot_pointer >= (int32_t)g_cancelSlotScanEnd) {
                 break;
             }
         }
@@ -963,7 +962,7 @@ uint32_t ObjUntyped::PlayerControl_ToggleScroll(void)
         Viewport_SetClampedCenter((int32_t)selected_position[2], (int32_t)selected_position[3]);
     }
 
-    g_unused_696ecc = 1;
+    g_scrollActive = 1;
     g_cursorMessageX = 0x134;
     g_cursorMessageY = 0xb0;
 
@@ -975,9 +974,9 @@ uint32_t Deployment_SelectCursorImage(void)
 {
     uint64_t slot_return = (((struct ObjUntyped *)((void *)g_pendingUnit))->*am_pmf_at(am_fnaddr_of(&ObjUntyped::Cursor_GetUnitImageOffset).v, (uint64_t (ObjUntyped::**)(void))0))();
     uint32_t cursor_slot = (uint32_t)slot_return;
-    uint32_t arg_2 = (uint32_t)(slot_return >> 32);
+    uint32_t returned_edx = (uint32_t)(slot_return >> 32);
     g_deploymentCursorOffset = cursor_slot - 1;
-    uint32_t cursor_image = Cursor_SelectImage((int32_t)(g_deploymentCursorOffset + 0xb), arg_2);
+    uint32_t cursor_image = Cursor_SelectImage((int32_t)(g_deploymentCursorOffset + 0xb), returned_edx);
     g_sargeControlMode = 2;
     return cursor_image;
 }
@@ -1012,8 +1011,8 @@ uint32_t Dashboard_SubmitChat(void)
         obj->chat_text[obj->chat_text_length] = 0;
         if (obj->chat_text[0] != 0) {
             char chat_packet[32];
-            int16_t prefix_index = (int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
-            chat_packet[0] = ((const char *)a_4b8c70)[prefix_index * 4];
+            int16_t prefix_index = (int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
+            chat_packet[0] = ((const char *)g_chatPrefixCodes)[prefix_index * 4];
             const char *text = (const char *)&obj->chat_text[0];
             uint32_t copy_index = 0;
             do {
@@ -1038,7 +1037,7 @@ uint32_t Dashboard_EndChatInput(void)
     if (g_dashboard->chat_input_active != 0) {
         g_dashboard->chat_input_active = 0;
         ((struct CMainFrame *)(g_mainFrame))->CMainFrame_SetCharCallback(0);
-        g_unused_4fe46c = g_chatSavedBindingLists;
+        g_activeBindingLists = (struct InputBinding **)(uintptr_t)g_chatSavedBindingLists;
         g_chatSavedBindingLists = 0;
         return 1;
     }
@@ -1046,9 +1045,9 @@ uint32_t Dashboard_EndChatInput(void)
 }
 
 /* 0x43f8f0 */
-uint32_t AM_STDCALL Dashboard_BeginChatInput(uint32_t arg_1)
+uint32_t AM_STDCALL Dashboard_BeginChatInput(uint32_t unknown_unused_argument)
 {
-    (void)arg_1;
+    (void)unknown_unused_argument;
 
     if (g_dashboard->chat_input_active == 0) {
         g_dashboard->chat_input_active = 1;
@@ -1057,7 +1056,7 @@ uint32_t AM_STDCALL Dashboard_BeginChatInput(uint32_t arg_1)
         g_dashboard->chat_text[g_dashboard->chat_text_length] = 0x5f;
         g_dashboard->chat_text_length = g_dashboard->chat_text_length + 1;
         g_chatSavedBindingLists = (uint32_t)(uintptr_t)g_activeBindingLists;
-        g_activeBindingLists = (struct InputBinding **)a_6a54b8;
+        g_activeBindingLists = (struct InputBinding **)g_chatKeyBindings;
     }
     return (uint32_t)(uintptr_t)g_dashboard;
 }
@@ -1264,7 +1263,7 @@ void DashboardEntry::DashboardWidget_DrawToBackSurface(void)
         break;
     }
     case 2: {
-        struct Obj696eacType2Data *data = (struct Obj696eacType2Data *)(dashboard_entry->widget);
+        struct DashboardEntryType2Data *data = (struct DashboardEntryType2Data *)(dashboard_entry->widget);
         void *draw_image = data->images[data->image_index];
         if (draw_image != NULL)
             Image_BlitToBack((struct Image *)(draw_image), data->x, data->y);
@@ -1351,7 +1350,7 @@ uint32_t DashboardEntry::DashboardWidget_DrawToPrimarySurface(void)
         break;
     }
     case 2: {
-        struct Obj696eacType2Data *data = (struct Obj696eacType2Data *)(dashboard_entry->widget);
+        struct DashboardEntryType2Data *data = (struct DashboardEntryType2Data *)(dashboard_entry->widget);
         void *draw_image = data->images[data->image_index];
         if (draw_image != NULL)
             Image_BlitToPrimary((struct Image *)(draw_image), data->x, data->y);
@@ -1384,8 +1383,8 @@ uint32_t DashboardEntry::DashboardWidget_DrawToPrimarySurface(void)
                           data->lines[line_index], 0, NULL, 0xfa);
             }
         }
-        if (data->field_0x028 != NULL)
-            (data->*(data->field_0x028))();
+        if (data->callback != NULL)
+            (data->*(data->callback))();
         break;
     }
     case 5: {
@@ -1404,7 +1403,7 @@ uint32_t DashboardEntry::DashboardWidget_DrawToPrimarySurface(void)
 }
 
 /* 0x440210 */
-uint32_t Dashboard::Dashboard_DrawToBackSurface(void)
+uint32_t Dashboard::DrawToBackSurface(void)
 {
     struct Dashboard * dashboard = this;
 
@@ -1436,7 +1435,7 @@ uint32_t Dashboard::Dashboard_DrawToBackSurface(void)
 }
 
 /* 0x440260 */
-uint32_t Dashboard::Dashboard_DrawToPrimarySurface(void)
+uint32_t Dashboard::DrawToPrimarySurface(void)
 {
     struct Dashboard * dashboard = this;
     if (dashboard != NULL) {
@@ -1464,10 +1463,10 @@ uint32_t Dashboard_RefreshWidgets(void)
     if (entry != NULL) {
         struct TextLinesWidget *data = (struct TextLinesWidget *)entry->widget;
         if (g_selectedItem != 0) {
-            uint32_t unit_name = ((struct ArmyItem *)((struct ArmyItem *)(uintptr_t)g_selectedItem))->ArmyItem_GetName();
+            uint32_t unit_name = ((struct ArmyItem *)((struct ArmyItem *)(uintptr_t)g_selectedItem))->GetName();
             lib_sprintf((char *)data->lines[0], g_stringFormat, (const char *)(uintptr_t)unit_name);
         } else {
-            lib_sprintf((char *)data->lines[0], s_4bcc2c);
+            lib_sprintf((char *)data->lines[0], g_noUnitText);
         }
     }
 
@@ -1476,15 +1475,15 @@ uint32_t Dashboard_RefreshWidgets(void)
         struct TextLinesWidget *data = (struct TextLinesWidget *)entry->widget;
         int32_t second_slot_count = ((struct ObjUntyped *)(1))->Sarge_GetWeaponSlotCount();
         if (second_slot_count > 0)
-            lib_sprintf((char *)data->lines[0], (const char *)a_4b3e60, second_slot_count % 100);
+            lib_sprintf((char *)data->lines[0], (const char *)g_integerFormat, second_slot_count % 100);
         else
-            lib_sprintf((char *)data->lines[0], (const char *)a_696ee0);
+            lib_sprintf((char *)data->lines[0], (const char *)g_emptyCountFormat);
 
         int32_t third_slot_count = ((struct ObjUntyped *)(2))->Sarge_GetWeaponSlotCount();
         if (third_slot_count > 0)
-            lib_sprintf((char *)data->lines[1], (const char *)a_4b3e60, third_slot_count % 100);
+            lib_sprintf((char *)data->lines[1], (const char *)g_integerFormat, third_slot_count % 100);
         else
-            lib_sprintf((char *)data->lines[1], (const char *)a_696ee0);
+            lib_sprintf((char *)data->lines[1], (const char *)g_emptyCountFormat);
     }
 
     entry = g_dashboard->entries[19];
@@ -1511,7 +1510,7 @@ uint32_t Dashboard_RefreshWidgets(void)
     int32_t entry_index;
 
     entry_index = 0;
-    for (entry_index_pointer = (const uint32_t *)a_4b8ae8; entry_index_pointer < (const uint32_t *)a_4b8af4; ++entry_index_pointer, ++entry_index) {
+    for (entry_index_pointer = (const uint32_t *)g_weaponSelectionEntries; entry_index_pointer < (const uint32_t *)g_weaponSelectionEnd; ++entry_index_pointer, ++entry_index) {
         entry = g_dashboard->entries[*entry_index_pointer];
         if (entry != NULL) {
             struct FlashImageSetWidgetState *data = (struct FlashImageSetWidgetState *)entry->widget;
@@ -1522,8 +1521,8 @@ uint32_t Dashboard_RefreshWidgets(void)
         }
     }
 
-    const int32_t *meter_thresholds = (const int32_t *)a_4b8af8;
-    const uint32_t *unit_meter_entries = (const uint32_t *)a_4b8aa8;
+    const int32_t *meter_thresholds = (const int32_t *)g_meterThresholds;
+    const uint32_t *unit_meter_entries = (const uint32_t *)g_unitMeterEntries;
     int32_t unit_percent = Sarge_GetHealthPercent();
     for (entry_index = 0; entry_index < 8; ++entry_index) {
         entry = g_dashboard->entries[unit_meter_entries[entry_index]];
@@ -1533,7 +1532,7 @@ uint32_t Dashboard_RefreshWidgets(void)
         }
     }
 
-    const uint32_t *player_meter_entries = (const uint32_t *)a_4b8ac8;
+    const uint32_t *player_meter_entries = (const uint32_t *)g_playerMeterEntries;
     int32_t player_percent = (int32_t)Sarge_GetVehicleHealthPercent();
     for (entry_index = 0; entry_index < 8; ++entry_index) {
         entry = g_dashboard->entries[player_meter_entries[entry_index]];
@@ -1545,7 +1544,7 @@ uint32_t Dashboard_RefreshWidgets(void)
 
     int32_t paratroop_count = Army_GetField0x42e();
     entry_index = 0;
-    for (entry_index_pointer = (const uint32_t *)a_4b8b48; entry_index_pointer < (const uint32_t *)a_4b8b54; ++entry_index_pointer, ++entry_index) {
+    for (entry_index_pointer = (const uint32_t *)g_paratroopCountEntries; entry_index_pointer < (const uint32_t *)g_paratroopCountEntriesEnd; ++entry_index_pointer, ++entry_index) {
         entry = g_dashboard->entries[*entry_index_pointer];
         if (entry != NULL) {
             struct FlashImageSetWidgetState *data = (struct FlashImageSetWidgetState *)entry->widget;
@@ -1555,7 +1554,7 @@ uint32_t Dashboard_RefreshWidgets(void)
 
     int32_t air_strike_count = Army_GetField_42d();
     entry_index = 0;
-    for (entry_index_pointer = (const uint32_t *)a_4b8b58; entry_index_pointer < (const uint32_t *)a_4b8b64; ++entry_index_pointer, ++entry_index) {
+    for (entry_index_pointer = (const uint32_t *)g_airStrikeCountEntries; entry_index_pointer < (const uint32_t *)g_airStrikeCountEntriesEnd; ++entry_index_pointer, ++entry_index) {
         entry = g_dashboard->entries[*entry_index_pointer];
         if (entry != NULL) {
             struct FlashImageSetWidgetState *data = (struct FlashImageSetWidgetState *)entry->widget;
@@ -1565,7 +1564,7 @@ uint32_t Dashboard_RefreshWidgets(void)
 
     int32_t air_recon_count = Army0_GetField42f();
     entry_index = 0;
-    for (entry_index_pointer = (const uint32_t *)a_4b8b68; entry_index_pointer < (const uint32_t *)a_4b8b74; ++entry_index_pointer, ++entry_index) {
+    for (entry_index_pointer = (const uint32_t *)g_airReconCountEntries; entry_index_pointer < (const uint32_t *)g_airReconCountEntriesEnd; ++entry_index_pointer, ++entry_index) {
         entry = g_dashboard->entries[*entry_index_pointer];
         if (entry != NULL) {
             struct FlashImageSetWidgetState *data = (struct FlashImageSetWidgetState *)entry->widget;
@@ -1586,16 +1585,16 @@ uint32_t Dashboard_RefreshWidgets(void)
         if (Sarge_GetVehicleType() != 0) {
             struct Vehicle *item = ((struct ObjUntyped *)(0))->Army_GetSarge()->vehicle;
             if (item != NULL && item->weapon != NULL) {
-                int32_t weapon_kind = item->weapon->type;
-                if (weapon_kind == 6)
+                int32_t weapon_type = item->weapon->type;
+                if (weapon_type == WEAPON_LARGE_CANNON)
                     weapon_image_index = 3;
-                else if (weapon_kind == 7 || weapon_kind == 8)
+                else if (weapon_type == WEAPON_MEDIUM_MACHINE_GUN || weapon_type == WEAPON_HEAVY_MACHINE_GUN)
                     weapon_image_index = 4;
             }
         } else {
-            uint32_t weapon_kind = ((struct ObjUntyped *)(0))->Sarge_GetWeaponSlotType();
-            if (weapon_kind != 0)
-                weapon_image_index = weapon_kind == 10 ? 2 : 1;
+            uint32_t weapon_type = ((struct ObjUntyped *)(0))->Sarge_GetWeaponSlotType();
+            if (weapon_type != 0)
+                weapon_image_index = weapon_type == WEAPON_AUTO_RIFLE ? 2 : 1;
         }
         data->image_index = weapon_image_index;
     }
@@ -1608,13 +1607,13 @@ uint32_t Dashboard_RefreshWidgets(void)
         if (item != NULL && item->weapon != NULL && item->weapon->type != 0)
             vehicle_weapon_count = ((struct ObjUntyped *)((int32_t)(uintptr_t)item))->Vehicle_GetWeaponCount();
         if (vehicle_weapon_count >= 0)
-            lib_sprintf((char *)data->lines[0], (const char *)a_4b3e60, vehicle_weapon_count);
+            lib_sprintf((char *)data->lines[0], (const char *)g_integerFormat, vehicle_weapon_count);
         else
-            lib_sprintf((char *)data->lines[0], (const char *)a_696ee0);
+            lib_sprintf((char *)data->lines[0], (const char *)g_emptyCountFormat);
     }
 
-    const uint32_t *unit_slot_entries = (const uint32_t *)a_4b8b78;
-    void *const *units = (void *const *)a_696aa8;
+    const uint32_t *unit_slot_entries = (const uint32_t *)g_unitSlotEntries;
+    void *const *units = (void *const *)g_armyItemSlotsAddress;
     for (entry_index = 0; entry_index < 18; ++entry_index) {
         entry = g_dashboard->entries[unit_slot_entries[entry_index]];
         if (entry != NULL) {
@@ -1625,10 +1624,10 @@ uint32_t Dashboard_RefreshWidgets(void)
     }
 
     entry_index = 0;
-    for (entry_index_pointer = (const uint32_t *)a_4b8b18; entry_index_pointer < (const uint32_t *)a_4b8b24; ++entry_index_pointer, ++entry_index) {
+    for (entry_index_pointer = (const uint32_t *)g_networkSlotEntries; entry_index_pointer < (const uint32_t *)g_networkSlotEntriesEnd; ++entry_index_pointer, ++entry_index) {
         entry = g_dashboard->entries[*entry_index_pointer];
         if (entry != NULL) {
-            const int32_t *network_slot_flags = &g_netConnection->field_0x2b0;
+            const int32_t *network_slot_flags = &g_netConnection->player_ready_1;
             struct ImageWidgetState *data = (struct ImageWidgetState *)entry->widget;
             data->payload = network_slot_flags[entry_index] != 0 ? 10 : 0;
         }
@@ -1699,13 +1698,13 @@ uint32_t AM_STDCALL Input_HandleLeftButtonDown(uint32_t screen_x, int32_t screen
 {
     struct Game * game;
     game = g_game;
-    if (((struct Game *)(game))->Game_GetFlags() != 0) {
+    if (((struct Game *)(game))->GetFlags() != 0) {
         goto	done;
     }
     if (Viewport_ConvertScreenPoint((int16_t)screen_x, screen_y) != 0) {
         goto	done;
     }
-    if (game->substate == 1 && g_sargeControlMode == 0) {
+    if (game->substate == PLAY_SUB_STATE && g_sargeControlMode == 0) {
         goto	done;
     }
     if (game->input_delay != 0) {
@@ -1796,7 +1795,7 @@ uint32_t Input_ActivateAtCursor(void)
 }
 
 /* 0x440a20 */
-uint32_t AM_STDCALL Input_IgnoreLeftButtonUp(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Input_IgnoreLeftButtonUp(uint32_t unknown_unused_argument_1, uint32_t unknown_unused_argument_2)
 {
     return 0;
 }
@@ -1835,14 +1834,14 @@ uint32_t Army_DefendWithSelectedUnit(void)
 /* 0x440ab0 */
 uint32_t ObjUntyped::Army_AttackAtCursor(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unknown_unused_argument = (uint32_t)this;
     struct Sarge *obj = ((struct ObjUntyped *)(0))->Army_GetSarge();
     if (obj != NULL && obj->action_state != NULL && obj->hit_points != 0 && g_selectedItem != 0) {
         uint16_t cursor_x = (uint16_t)g_cursorMessageX;
         uint16_t cursor_y = (uint16_t)g_cursorMessageY;
         uint32_t packed_point = (cursor_y << 16) | cursor_x;
         ((struct Point16 *)((void *)packed_point))->Point_AddViewportOrigin();
-        int shift_key_state = imp_GetKeyState(0x10);
+        int shift_key_state = imp_GetKeyState(VK_SHIFT);
         int shift_pressed = shift_key_state < 0;
         Army_IssueItemOrders((struct ArmyItem *)(packed_point), 0, shift_pressed, 0, 2);
     }
@@ -1852,14 +1851,14 @@ uint32_t ObjUntyped::Army_AttackAtCursor(void)
 /* 0x440b20 */
 uint32_t ObjUntyped::Army_DefendAtCursor(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unknown_unused_argument = (uint32_t)this;
     struct Sarge *obj = ((struct ObjUntyped *)(0))->Army_GetSarge();
     if (obj != NULL && obj->action_state != NULL && obj->hit_points != 0 && g_selectedItem != 0) {
         uint16_t cursor_x = (uint16_t)g_cursorMessageX;
         uint16_t cursor_y = (uint16_t)g_cursorMessageY;
         uint32_t packed_point = (cursor_y << 16) | cursor_x;
         ((struct Point16 *)((void *)packed_point))->Point_AddViewportOrigin();
-        SHORT shift_key_state = imp_GetKeyState(0x10);
+        SHORT shift_key_state = imp_GetKeyState(VK_SHIFT);
         uint32_t shift_pressed = (shift_key_state < 0) ? 1 : 0;
         Army_IssueItemOrders((struct ArmyItem *)(packed_point), 0, shift_pressed, 0, 1);
     }
@@ -1871,8 +1870,8 @@ uint32_t Army_FollowWithSelectedUnit(void)
 {
     struct Sarge *obj = ((struct ObjUntyped *)(0))->Army_GetSarge();
     if (obj != NULL && obj->action_state != 0 && obj->hit_points != 0 && g_selectedItem != 0) {
-        int16_t shift_key_state = (int16_t)imp_GetKeyState(0x10);
-        Army_IssueItemOrders((struct ArmyItem *)(uintptr_t)g_selectedItem, 3, *(uint32_t *)a_4e3aa4, 0, (shift_key_state < 0) ? 1 : 0);
+        int16_t shift_key_state = (int16_t)imp_GetKeyState(VK_SHIFT);
+        Army_IssueItemOrders((struct ArmyItem *)(uintptr_t)g_selectedItem, 3, *(uint32_t *)g_emptyPositionAddress, 0, (shift_key_state < 0) ? 1 : 0);
     }
     return 0;
 }
@@ -1892,10 +1891,10 @@ uint32_t ObjUntyped::PlayerControl_SelectAttack(void)
     obj = ((struct ObjUntyped *)(0))->Army_GetSarge();
     attack_source = (int)(obj->action_state);
     if (attack_source == 0) {
-        goto	loc_440c6c;
+        goto	return_zero;
     }
     if (obj->hit_points == 0) {
-        goto	loc_440c6c;
+        goto	return_zero;
     }
     if (dispatch_immediately != 0) {
         Army_AttackWithSelectedUnit();
@@ -1912,29 +1911,29 @@ uint32_t ObjUntyped::PlayerControl_SelectAttack(void)
     }
     voice_variant = absolute_sample & 1;
     if (voice_variant == 0) {
-        voice_key = *(uint32_t *)(attack_source * 4 + (uint32_t)a_4b8c90);
+        voice_key = *(uint32_t *)(attack_source * 4 + (uint32_t)g_attackVoiceKeysB);
     } else {
-        voice_key = *(uint32_t *)(attack_source * 4 + (uint32_t)a_4b8c80);
+        voice_key = *(uint32_t *)(attack_source * 4 + (uint32_t)g_attackVoiceKeysA);
     }
-    Obj696eac_AddWrappedTextForKey(voice_key, 0x64);
+    Audio_StartSoundWithText(voice_key, 0x64);
 
     control_mode = g_sargeControlMode;
     if (control_mode == 0) {
-        goto	loc_440c53;
+        goto	enable_scroll;
     }
     if (control_mode == 1) {
-        goto	loc_440c62;
+        goto	select_cursor_image_2;
     }
     return 0;
 
-loc_440c53:
+enable_scroll:
     Army_SetFields6cAnd70IfField2d0Zero();
     ((struct ObjUntyped *)(1))->PlayerControl_ToggleScroll();
 
-loc_440c62:
+select_cursor_image_2:
     Cursor_SelectImage(2, 0);
 
-loc_440c6c:
+return_zero:
     return 0;
 }
 
@@ -1951,8 +1950,8 @@ uint32_t ObjUntyped::PlayerControl_SelectDefend(void)
         return Army_DefendWithSelectedUnit();
 
     uint32_t player_index = ((struct NetConnection *)(g_netConnection))->Net_GetSlotArmy(0);
-    const uint32_t *voice_keys = (const unsigned int *)((lib_rand() & 1) ? a_4b8ca0 : a_4b8cb0);
-    Obj696eac_AddWrappedTextForKey(voice_keys[player_index], 100);
+    const uint32_t *voice_keys = (const unsigned int *)((lib_rand() & 1) ? g_defendVoiceKeysA : g_defendVoiceKeysB);
+    Audio_StartSoundWithText(voice_keys[player_index], 100);
 
     int32_t control_mode = (int8_t)g_sargeControlMode;
     if (control_mode == 0) {
@@ -1987,7 +1986,7 @@ uint32_t PlayerControl_SelectParatroop(void)
     eax_ptr = ((struct ObjUntyped *)(0))->Army_GetSarge();
     if (eax_ptr->action_state != 0 && (int16_t)eax_ptr->hit_points != 0) {
         if (paratroop_count <= 0) {
-            Obj696eac_AddWrappedTextForKey(0x1008, 0x64);
+            Audio_StartSoundWithText(0x1008, 0x64);
             return 0;
         }
         uint32_t voice_variant = lib_rand();
@@ -1998,9 +1997,9 @@ uint32_t PlayerControl_SelectParatroop(void)
         voice_variant ^= sign_mask;
         voice_variant -= sign_mask;
         if (voice_variant != 0) {
-            Obj696eac_AddWrappedTextForKey(0xfa6, 0x64);
+            Audio_StartSoundWithText(0xfa6, 0x64);
         } else {
-            Obj696eac_AddWrappedTextForKey(0xfa7, 0x64);
+            Audio_StartSoundWithText(0xfa7, 0x64);
         }
         int8_t control_mode = (int8_t)g_sargeControlMode;
         if (control_mode == 0) {
@@ -2028,11 +2027,11 @@ uint32_t PlayerControl_SelectAirStrike(void)
     }
 
     if (air_strike_count <= 0) {
-        return Obj696eac_AddWrappedTextForKey(0x1008, 100);
+        return Audio_StartSoundWithText(0x1008, 100);
     }
 
     voice_key = (lib_rand() & 1) != 0 ? 0xfaa : 0xfab;
-    Obj696eac_AddWrappedTextForKey(voice_key, 100);
+    Audio_StartSoundWithText(voice_key, 100);
 
     control_mode = (int8_t)g_sargeControlMode;
     if (control_mode == 0) {
@@ -2048,7 +2047,7 @@ uint32_t PlayerControl_SelectAirStrike(void)
 /* 0x440e50 */
 uint32_t ObjUntyped::PlayerControl_QueueAirReconAtCursor(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unknown_unused_argument = (uint32_t)this;
     int32_t air_recon_count;
     struct Sarge *eax_2;
     uint16_t map_point[2];
@@ -2064,7 +2063,7 @@ uint32_t ObjUntyped::PlayerControl_QueueAirReconAtCursor(void)
             ((struct Point16 *)((struct Point16 *)map_point))->Point_AddViewportOrigin();
             recon_outcome = AirSupport_RequestEvent(1, 0, *(uint32_t *)map_point);
             if (recon_outcome == 0xfffffffe) {
-                Obj696eac_AddWrappedTextForKey(0x1007, 0x64);
+                Audio_StartSoundWithText(0x1007, 0x64);
                 return 0;
             }
             recon_outcome = lib_rand();
@@ -2075,12 +2074,12 @@ uint32_t ObjUntyped::PlayerControl_QueueAirReconAtCursor(void)
             recon_outcome ^= sign_mask;
             recon_outcome -= sign_mask;
             if (recon_outcome != 0) {
-                Obj696eac_AddWrappedTextForKey(0xfa8, 0x64);
+                Audio_StartSoundWithText(0xfa8, 0x64);
             } else {
-                Obj696eac_AddWrappedTextForKey(0xfa9, 0x64);
+                Audio_StartSoundWithText(0xfa9, 0x64);
             }
         } else {
-            Obj696eac_AddWrappedTextForKey(0x1008, 0x64);
+            Audio_StartSoundWithText(0x1008, 0x64);
         }
     }
     return 0;
@@ -2143,7 +2142,7 @@ uint32_t PlayerControl_StartChat(void)
 {
     Army_SetFields6cAnd70IfField2d0Zero();
     Dashboard_BeginChatInput(0);
-    if (((struct Game *)(g_game))->Game_GetSubstate() == 1) {
+    if (((struct Game *)(g_game))->GetSubstate() == 1) {
         if (g_sargeControlMode == 0) {
             g_savedChatControlMode = (int)g_sargeControlMode;
             ((struct ObjUntyped *)(1))->PlayerControl_ToggleScroll();
@@ -2161,7 +2160,7 @@ uint32_t PlayerControl_EndChat(void)
         return 0;
     }
     ArmySub124_Init6c70IfField2d0Zero();
-    int play_substate = ((struct Game *)(g_game))->Game_GetSubstate();
+    int play_substate = ((struct Game *)(g_game))->GetSubstate();
     if (play_substate != 1) {
         return 0;
     }
@@ -2208,7 +2207,7 @@ uint32_t ObjUntyped::PlayerControl_ConfirmCursorAction(void)
                 return Cursor_SelectImage(10, 0);
             }
             if ((int32_t)action_result == -2)
-                return Obj696eac_AddWrappedTextForKey(0x1007, 100);
+                return Audio_StartSoundWithText(0x1007, 100);
             return action_result;
         }
         default:
@@ -2238,7 +2237,7 @@ uint32_t ObjUntyped::PlayerControl_ConfirmCursorAction(void)
 /* 0x4411c0 */
 uint32_t ObjUntyped::Input_HandleRightButtonDown(uint32_t screen_x, int32_t screen_y)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unknown_unused_argument = (uint32_t)this;
 
     PlayerControl_EndChat();
 
@@ -2294,7 +2293,7 @@ set_flag:
 }
 
 /* 0x441290 */
-uint32_t AM_STDCALL Input_IgnoreRightButtonUp(uint32_t arg_1, uint32_t arg_2)
+uint32_t AM_STDCALL Input_IgnoreRightButtonUp(uint32_t unknown_unused_argument_1, uint32_t unknown_unused_argument_2)
 {
     return 0x8;
 }

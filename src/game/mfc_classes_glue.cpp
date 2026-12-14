@@ -118,277 +118,277 @@ void MfcGlue_OnMouseMove(void *frame, unsigned flags, int x, int y)
 }
 
 /* 0x409430 */
-void MfcGlue_Command_409430(void)
+void MfcGlue_Game_ToggleFixedTimestep(void)
 {
     Game_ToggleFixedTimestep();
 }
 
 /* 0x409440 */
-void MfcGlue_Update_409440(void *cmdui)
+void MfcGlue_CMainFrame_UpdateFixedTimestepCheck(void *cmdui)
 {
     CMainFrame_UpdateFixedTimestepCheck(cmdui);
 }
 
 /* 0x4094a0 */
-void MfcGlue_Update_4094a0(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateUntrafficable(void *cmdui)
 {
     CMainFrame_OnUpdateUntrafficable(cmdui);
 }
 
 /* 0x4098c0 */
-void MfcGlue_Update_4098c0(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateClearMapOfMarks(void *cmdui)
 {
-    CMainFrame_OnUpdateCommand32778_CallVtableSlot0With1_4098c0(cmdui);
+    CMainFrame_OnUpdateClearMapOfMarks(cmdui);
 }
 
 /* 0x4098d0 */
-void MfcGlue_Command_4098d0(void)
+void MfcGlue_Map_SelectDebugModeTwo(void)
 {
     Map_SelectDebugModeTwo();
 }
 
 /* 0x4098e0 */
-void MfcGlue_Update_4098e0(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateShowElevationContours(void *cmdui)
 {
-    CMainFrame_OnUpdateCommand32779_CallVtableSlot0With1_4098e0(cmdui);
+    CMainFrame_OnUpdateShowElevationContours(cmdui);
 }
 
 /* 0x4098f0 */
-void MfcGlue_Command_4098f0(void)
+void MfcGlue_CMainFrame_OnCommand800e(void)
 {
-    CMainFrame_OnCommand32782_Empty_4098f0();
+    CMainFrame_OnCommand800e();
 }
 
 /* 0x409900 */
-void MfcGlue_Update_409900(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateCommand800e(void *cmdui)
 {
-    CMainFrame_OnUpdateCommand32782_Empty_409900((uint32_t)(uintptr_t)cmdui);
+    CMainFrame_OnUpdateCommand800e((uint32_t)(uintptr_t)cmdui);
 }
 
 /* 0x409910 */
-void MfcGlue_Command_409910(void)
+void MfcGlue_CMainFrame_Command_32784(void)
 {
     CMainFrame_Command_32784();
 }
 
 /* 0x409920 */
-void MfcGlue_Update_409920(void *cmdui)
+void MfcGlue_CMainFrame_UpdateLatchedCommandCheck(void *cmdui)
 {
     CMainFrame_UpdateLatchedCommandCheck(cmdui);
 }
 
 /* 0x409460 */
-void MfcGlue_Command_409460(void)
+void MfcGlue_Display_ToggleKeepWindowed(void)
 {
     Display_ToggleKeepWindowed();
 }
 
 /* 0x409470 */
-void MfcGlue_Update_409470(void *cmdui)
+void MfcGlue_CMainFrame_UpdateKeepWindowedCheck(void *cmdui)
 {
     CMainFrame_UpdateKeepWindowedCheck(cmdui);
 }
 
 /* 0x409960 */
-void MfcGlue_Command_409960(void)
+void MfcGlue_CMainFrame_EmptyCommand(void)
 {
     CMainFrame_EmptyCommand();
 }
 
 /* 0x409970 */
-void MfcGlue_Update_409970(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateCommand801d(void *cmdui)
 {
-    CMainFrame_OnUpdateCommand32797_Empty_409970((uint32_t)(uintptr_t)cmdui);
+    CMainFrame_OnUpdateCommand801d((uint32_t)(uintptr_t)cmdui);
 }
 
 /* 0x409980 */
-void MfcGlue_Command_409980(void)
+void MfcGlue_Game_CycleWaypointMode(void)
 {
     Game_CycleWaypointMode();
 }
 
 /* 0x4099a0 */
-void MfcGlue_Update_4099a0(void *cmdui)
+void MfcGlue_CMainFrame_UpdateWaypointModeCheck(void *cmdui)
 {
     CMainFrame_UpdateWaypointModeCheck(cmdui);
 }
 
 /* 0x4099c0 */
-void MfcGlue_Command_4099c0(void)
+void MfcGlue_Game_RequestTargetTrace(void)
 {
     Game_RequestTargetTrace();
 }
 
 /* 0x4099d0 */
-void MfcGlue_Update_4099d0(void *cmdui)
+void MfcGlue_CMainFrame_EnableTargetTraceCommand(void *cmdui)
 {
     CMainFrame_EnableTargetTraceCommand(cmdui);
 }
 
 /* 0x4099e0 */
-void MfcGlue_Command_4099e0(void)
+void MfcGlue_Game_ToggleVariableTimestepOption(void)
 {
     Game_ToggleVariableTimestepOption();
 }
 
 /* 0x409a00 */
-void MfcGlue_Update_409a00(void *cmdui)
+void MfcGlue_CMainFrame_UpdateVariableTimestepCommand(void *cmdui)
 {
     CMainFrame_UpdateVariableTimestepCommand(cmdui);
 }
 
 /* 0x409a60 */
-void MfcGlue_Update_409a60(void *cmdui)
+void MfcGlue_ShowPads_UpdateUI(void *cmdui)
 {
     ShowPads_UpdateUI(cmdui);
 }
 
 /* 0x409a90 */
-void MfcGlue_Command_409a90(void)
+void MfcGlue_CMainFrame_Command_40014(void)
 {
     CMainFrame_Command_40014();
 }
 
 /* 0x409aa0 */
-void MfcGlue_Update_409aa0(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateFogOfWar(void *cmdui)
 {
-    CMainFrame_OnUpdateCommand40014_Empty_409aa0((uint32_t)(uintptr_t)cmdui);
+    CMainFrame_OnUpdateFogOfWar((uint32_t)(uintptr_t)cmdui);
 }
 
 /* 0x409a80 */
-void MfcGlue_Update_409a80(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateShowBITPADS(void *cmdui)
 {
-    CMainFrame_OnUpdateCommand40017_409a80(cmdui);
+    CMainFrame_OnUpdateShowBITPADS(cmdui);
 }
 
 /* 0x409ab0 */
-void MfcGlue_Command_409ab0(void)
+void MfcGlue_Map_SelectDebugModeFive(void)
 {
     Map_SelectDebugModeFive();
 }
 
 /* 0x409ac0 */
-void MfcGlue_Command_409ac0(void)
+void MfcGlue_Map_SelectDebugModeSix(void)
 {
     Map_SelectDebugModeSix();
 }
 
 /* 0x409ad0 */
-void MfcGlue_Command_409ad0(void)
+void MfcGlue_Game_ToggleTargetTrace(void)
 {
     Game_ToggleTargetTrace();
 }
 
 /* 0x409af0 */
-void MfcGlue_Update_409af0(void *cmdui)
+void MfcGlue_CMainFrame_UpdateTargetTraceCheck(void *cmdui)
 {
     CMainFrame_UpdateTargetTraceCheck(cmdui);
 }
 
 /* 0x409b40 */
-void MfcGlue_Command_409b40(void)
+void MfcGlue_Game_CycleCheatMode(void)
 {
     Game_CycleCheatMode();
 }
 
 /* 0x409b60 */
-void MfcGlue_Update_409b60(void *cmdui)
+void MfcGlue_CMainFrame_UpdateCheatModeCheck(void *cmdui)
 {
     CMainFrame_UpdateCheatModeCheck(cmdui);
 }
 
 /* 0x409b80 */
-void MfcGlue_Command_409b80(void)
+void MfcGlue_Game_ToggleCombinedCheat(void)
 {
     Game_ToggleCombinedCheat(0, 0);
 }
 
 /* 0x409be0 */
-void MfcGlue_Update_409be0(void *cmdui)
+void MfcGlue_CMainFrame_UpdateCombinedCheatCheck(void *cmdui)
 {
     CMainFrame_UpdateCombinedCheatCheck(cmdui);
 }
 
 /* 0x409c00 */
-void MfcGlue_Command_409c00(void)
+void MfcGlue_Flag4e2e3c_Toggle(void)
 {
     Flag4e2e3c_Toggle();
 }
 
 /* 0x409c20 */
-void MfcGlue_Update_409c20(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c(void *cmdui)
 {
     CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c(cmdui);
 }
 
 /* 0x409c40 */
-void MfcGlue_Command_409c40(void)
+void MfcGlue_Game_ToggleParalysis(void)
 {
     Game_ToggleParalysis();
 }
 
 /* 0x409c60 */
-void MfcGlue_Update_409c60(void *cmdui)
+void MfcGlue_CMainFrame_UpdateParalysisCheck(void *cmdui)
 {
     CMainFrame_UpdateParalysisCheck(cmdui);
 }
 
 /* 0x409c80 */
-void MfcGlue_Command_409c80(void)
+void MfcGlue_Flag4e2e38_Toggle(void)
 {
     Flag4e2e38_Toggle();
 }
 
 /* 0x409ca0 */
-void MfcGlue_Update_409ca0(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateCommand0x9c64_Flag4e2e38(void *cmdui)
 {
     CMainFrame_OnUpdateCommand0x9c64_Flag4e2e38(cmdui);
 }
 
 /* 0x409cc0 */
-void MfcGlue_Command_409cc0(void)
+void MfcGlue_CMainFrame_OnNoCDOK(void)
 {
-    CMainFrame_OnCommand40037_Empty_409cc0();
+    CMainFrame_OnNoCDOK();
 }
 
 /* 0x409cd0 */
-void MfcGlue_Update_409cd0(void *cmdui)
+void MfcGlue_CMainFrame_OnUpdateNoCDOK(void *cmdui)
 {
-    CMainFrame_OnUpdateCommand40037_Empty_409cd0((uint32_t)(uintptr_t)cmdui);
+    CMainFrame_OnUpdateNoCDOK((uint32_t)(uintptr_t)cmdui);
 }
 
 /* 0x409490 */
-void MfcGlue_Command_409490(void)
+void MfcGlue_Map_SelectDebugModeOne(void)
 {
     Map_SelectDebugModeOne();
 }
 
 /* 0x4098b0 */
-void MfcGlue_Command_4098b0(void)
+void MfcGlue_Map_ClearDebugMode(void)
 {
     Map_ClearDebugMode();
 }
 
 /* 0x409a50 */
-void MfcGlue_Command_409a50(void)
+void MfcGlue_Map_SelectDebugModeFour(void)
 {
     Map_SelectDebugModeFour();
 }
 
 /* 0x409a70 */
-void MfcGlue_Command_409a70(void)
+void MfcGlue_Map_SelectDebugModeThree(void)
 {
     Map_SelectDebugModeThree();
 }
 
 /* 0x401690 */
-void MfcGlue_AppCommand_401690(void)
+void MfcGlue_Dialog_RunModalCommand(void)
 {
     Dialog_RunModalCommand();
 }
 
 /* 0x401530 */
-void MfcGlue_AppCommand_401530(void)
+void MfcGlue_Map_SelectFile(void)
 {
     Map_SelectFile();
 }

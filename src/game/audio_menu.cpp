@@ -102,7 +102,7 @@ uint32_t ObjUntyped::AudioMenu_MusicOff(void)
 }
 
 /* 0x464d30 */
-uint32_t Control::Obj6a5050_SetPanelChildState_464d30(void)
+uint32_t Control::AudioMenu_VoiceOn(void)
 {
     struct Control * self = this;
 
@@ -159,9 +159,9 @@ uint32_t Control::AudioMenu_SfxVolumeDown(void)
 
     struct Widget *panel = g_screen->groups[2];
     struct Control *audio = (struct Control *)panel->children[1];
-    uint32_t step = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
+    uint32_t step = ((struct ObjUntyped *)(AUDIO_CATEGORY_SFX))->Audio_GetCategoryVolume();
     uint16_t *volume = (uint16_t *)(uintptr_t)(uint32_t)
-        ((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+        ((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Control_GetOffset();
     int32_t signed_step = (int16_t)step;
 
     if (signed_step - 10 > 0) {
@@ -172,9 +172,9 @@ uint32_t Control::AudioMenu_SfxVolumeDown(void)
         step = 0;
     }
 
-    Audio_SetCategoryVolume(1, (uint32_t)(int32_t)(int16_t)step);
+    Audio_SetCategoryVolume(AUDIO_CATEGORY_SFX, (uint32_t)(int32_t)(int16_t)step);
     Control_SetOffset((int32_t)(uintptr_t)audio, volume);
-    ((struct Widget *)(panel))->Widget_RequestRedraw();
+    ((struct Widget *)(panel))->RequestRedraw();
     Control_SetState(self, 0);
     self->needs_redraw = 1;
     return 1;
@@ -189,8 +189,8 @@ uint32_t Control::AudioMenu_SfxVolumeUp(void)
     struct Widget *ebx = ctx->groups[2];
     struct Control *obj = (struct Control *)(ebx->children[1]);
 
-    uint32_t esi = ((struct ObjUntyped *)(1))->Audio_GetCategoryVolume();
-    uint16_t *pos = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    uint32_t esi = ((struct ObjUntyped *)(AUDIO_CATEGORY_SFX))->Audio_GetCategoryVolume();
+    uint16_t *pos = (uint16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Control_GetOffset();
 
     int32_t ecx = (int32_t)(int16_t)esi + 10;
     if (ecx <= 100) {
@@ -201,9 +201,9 @@ uint32_t Control::AudioMenu_SfxVolumeUp(void)
         esi = 100u;
     }
 
-    Audio_SetCategoryVolume(1, (uint32_t)(int32_t)(int16_t)esi);
+    Audio_SetCategoryVolume(AUDIO_CATEGORY_SFX, (uint32_t)(int32_t)(int16_t)esi);
     Control_SetOffset((int32_t)(uintptr_t)obj, pos);
-    ((struct Widget *)((int32_t)(uintptr_t)ebx))->Widget_RequestRedraw();
+    ((struct Widget *)((int32_t)(uintptr_t)ebx))->RequestRedraw();
     Control_SetState(self_, 0);
     self_->needs_redraw = 1;
     return 1;
@@ -215,9 +215,9 @@ uint32_t Control::AudioMenu_MusicVolumeDown(void)
     struct Control * self = this;
     struct Widget *panel = g_screen->groups[5];
     struct Control *audio = (struct Control *)panel->children[1];
-    int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
+    int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(AUDIO_CATEGORY_MUSIC))->Audio_GetCategoryVolume();
 
-    int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Control_GetOffset();
     if ((int32_t)step - 10 > 0) {
         *volume -= 10;
         step -= 10;
@@ -225,9 +225,9 @@ uint32_t Control::AudioMenu_MusicVolumeDown(void)
         *volume -= step;
         step = 0;
     }
-    Audio_SetCategoryVolume(8, (uint32_t)(int32_t)step);
+    Audio_SetCategoryVolume(AUDIO_CATEGORY_MUSIC, (uint32_t)(int32_t)step);
     Control_SetOffset((int32_t)(uintptr_t)audio, volume);
-    ((struct Widget *)(panel))->Widget_RequestRedraw();
+    ((struct Widget *)(panel))->RequestRedraw();
     Control_SetState(self, 0);
     self->needs_redraw = 1;
     return 1;
@@ -239,8 +239,8 @@ uint32_t Control::AudioMenu_MusicVolumeUp(void)
     struct Control * self = this;
     struct Widget *panel = g_screen->groups[5];
     struct Control *audio = (struct Control *)panel->children[1];
-    int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(8))->Audio_GetCategoryVolume();
-    int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(AUDIO_CATEGORY_MUSIC))->Audio_GetCategoryVolume();
+    int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Control_GetOffset();
     int32_t next = (int32_t)step + 10;
 
     if (next <= 100) {
@@ -250,9 +250,9 @@ uint32_t Control::AudioMenu_MusicVolumeUp(void)
         *volume += (int16_t)(100 - step);
         step = 100;
     }
-    Audio_SetCategoryVolume(8, (uint32_t)(int32_t)step);
+    Audio_SetCategoryVolume(AUDIO_CATEGORY_MUSIC, (uint32_t)(int32_t)step);
     Control_SetOffset((int32_t)(uintptr_t)audio, volume);
-    ((struct Widget *)(panel))->Widget_RequestRedraw();
+    ((struct Widget *)(panel))->RequestRedraw();
     Control_SetState(self, 0);
     self->needs_redraw = 1;
     return 1;
@@ -264,9 +264,9 @@ uint32_t Control::AudioMenu_VoiceVolumeDown(void)
     struct Control * self_ = this;
     struct Widget *panel = g_screen->groups[8];
     struct Control *audio = (struct Control *)panel->children[1];
-    int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(4))->Audio_GetCategoryVolume();
+    int16_t step = (int16_t)(uint16_t)((struct ObjUntyped *)(AUDIO_CATEGORY_VOICE))->Audio_GetCategoryVolume();
 
-    int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    int16_t *volume = (int16_t *)(uintptr_t)(uint32_t)((struct ObjUntyped *)((int32_t)(uintptr_t)audio))->Control_GetOffset();
     if ((int32_t)step - 10 > 0) {
         *volume -= 10;
         step -= 10;
@@ -274,9 +274,9 @@ uint32_t Control::AudioMenu_VoiceVolumeDown(void)
         *volume -= step;
         step = 0;
     }
-    Audio_SetCategoryVolume(4, (uint32_t)(int32_t)step);
+    Audio_SetCategoryVolume(AUDIO_CATEGORY_VOICE, (uint32_t)(int32_t)step);
     Control_SetOffset((int32_t)(uintptr_t)audio, volume);
-    ((struct Widget *)(panel))->Widget_RequestRedraw();
+    ((struct Widget *)(panel))->RequestRedraw();
     Control_SetState(self_, 0);
     self_->needs_redraw = 1;
     return 1;
@@ -290,8 +290,8 @@ uint32_t Control::AudioMenu_VoiceVolumeUp(void)
     struct Widget *group = g_screen->groups[8];
     struct Control *obj = (struct Control *)(group->children[1]);
 
-    uint32_t esi = ((struct ObjUntyped *)(4))->Audio_GetCategoryVolume();
-    uint16_t *pos = (uint16_t *)((struct ObjUntyped *)((int32_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    uint32_t esi = ((struct ObjUntyped *)(AUDIO_CATEGORY_VOICE))->Audio_GetCategoryVolume();
+    uint16_t *pos = (uint16_t *)((struct ObjUntyped *)((int32_t)obj))->Control_GetOffset();
 
     if ((int32_t)(int16_t)esi + 10 <= 100) {
         *pos = (uint16_t)(*pos + 10);
@@ -301,9 +301,9 @@ uint32_t Control::AudioMenu_VoiceVolumeUp(void)
         esi = 0x64;
     }
 
-    Audio_SetCategoryVolume(4, (uint32_t)(int32_t)(int16_t)esi);
+    Audio_SetCategoryVolume(AUDIO_CATEGORY_VOICE, (uint32_t)(int32_t)(int16_t)esi);
     Control_SetOffset((int32_t)obj, pos);
-    ((struct Widget *)((int32_t)group))->Widget_RequestRedraw();
+    ((struct Widget *)((int32_t)group))->RequestRedraw();
 
     Control_SetState(self_, 0);
 
@@ -342,8 +342,8 @@ uint32_t Control::AudioMenu_ToggleSfxTest(void)
 /* 0x4651a0 */
 uint32_t ObjUntyped::AudioMenu_ToggleMusicTest(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Control *self = (struct Control *)(intptr_t)arg_1;
+    int32_t control_address = (int32_t)this;
+    struct Control *self = (struct Control *)(intptr_t)control_address;
 
     if (g_musicTestHandle != 0xffffffffU) {
         if (g_musicTestPlaying == 0) {
@@ -372,8 +372,8 @@ uint32_t ObjUntyped::AudioMenu_ToggleMusicTest(void)
 /* 0x465240 */
 uint32_t ObjUntyped::AudioMenu_ToggleVoiceTest(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Control *self = (struct Control *)(intptr_t)arg_1;
+    int32_t control_address = (int32_t)this;
+    struct Control *self = (struct Control *)(intptr_t)control_address;
 
     if (g_voiceTestHandle != 0xffffffffU) {
         if (g_voiceTestPlaying == 0) {

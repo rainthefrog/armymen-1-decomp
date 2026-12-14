@@ -15,18 +15,18 @@ AM_STATIC_ASSERT(sizeof(struct IntegerRecord) == 0x08, "0x422210: 8-byte keyword
 struct Sarge;
 
 struct NodeReference {
-    uint32_t field_0x000;
+    uint32_t padding_0x000;
     uint32_t node_move_argument;
-    uint32_t field_0x008;
+    uint32_t padding_0x008;
     uint32_t node;
-    uint32_t field_0x010;
+    uint32_t padding_0x010;
     AM_METHODS(NodeReference)
 };
 AM_FIELD_AT(struct NodeReference, node_move_argument, 0x4);
-AM_FIELD_AT(struct NodeReference, field_0x008, 0x8);
+AM_FIELD_AT(struct NodeReference, padding_0x008, 0x8);
 AM_FIELD_AT(struct NodeReference, node, 0xc);
-AM_FIELD_AT(struct NodeReference, field_0x010, 0x10);
-AM_STATIC_ASSERT(sizeof(struct NodeReference) == 0x14, "Rec4273e0");
+AM_FIELD_AT(struct NodeReference, padding_0x010, 0x10);
+AM_STATIC_ASSERT(sizeof(struct NodeReference) == 0x14, "NodeReference");
 
 struct ScenarioHeader {
     uint32_t tag_prefix;
@@ -39,7 +39,7 @@ AM_STATIC_ASSERT(sizeof(struct ScenarioHeader) == 0x10, "ScenarioEntry4210f0");
 struct WeaponSoundPair {
     int32_t primary_sfx_id;
     int32_t secondary_sfx_id;
-    int32_t field_0x008;
+    int32_t padding_0x008;
 };
 AM_FIELD_AT(struct WeaponSoundPair, secondary_sfx_id, 0x4);
 AM_STATIC_ASSERT(sizeof(struct WeaponSoundPair) == 0xc, "WeaponSoundPair");
@@ -53,7 +53,7 @@ struct PathSearchCell {
     uint16_t bucket_previous;
     uint16_t bucket_index;
 };
-AM_STATIC_ASSERT(sizeof(struct PathSearchCell) == 0x10, "Rec507f80");
+AM_STATIC_ASSERT(sizeof(struct PathSearchCell) == 0x10, "PathSearchCell");
 AM_FIELD_AT(struct PathSearchCell, parent_cell, 0x04);
 AM_FIELD_AT(struct PathSearchCell, cost, 0x06);
 AM_FIELD_AT(struct PathSearchCell, bucket_next, 0x0a);
@@ -238,11 +238,11 @@ struct CFile {
     const void *vtable;
     int32_t m_hFile;
     int32_t m_bCloseOnDelete;
-    uint32_t field_0x00c;
+    uint32_t m_strFileName;
 };
 
 struct AFX_EXCEPTION_LINK {
-    uint32_t field_0x000;
+    uint32_t m_pLinkNext;
     void *m_pException;
 };
 
@@ -256,7 +256,7 @@ struct CArchive {
     uint8_t *cursor;
     uint8_t *buffer_end;
     uint8_t *buffer;
-    uint8_t field_0x030[0x14];
+    uint8_t padding_0x030[0x14];
     AM_METHODS(CArchive)
 };
 
@@ -294,8 +294,8 @@ AM_FIELD_AT(struct CObArray, capacity, 0x0c);
 AM_FIELD_AT(struct CObArray, grow_by, 0x10);
 
 struct CObArrayVtable {
-    const void *field_0x00;
-    const void *field_0x04;
+    const void *slot_0x00;
+    const void *slot_0x04;
     void (CObArray::*slot_0x08)(struct CArchive *ar);
 };
 
@@ -313,7 +313,7 @@ struct CSpriteCatalogVtable {
 
 struct CatalogSlotRecord {
     uint16_t delay_ms;
-    uint16_t field_0x002;
+    uint16_t element_value;
     int16_t x;
     int16_t y;
     uint16_t delta_x;
@@ -325,11 +325,11 @@ struct CatalogSlotData {
     uint16_t records_per_frame;
     int16_t sequence_count;
     uint16_t step_256_div_count;
-    uint16_t field_0x006;
+    uint16_t slot_value;
     struct CatalogSlotRecord *records;
     struct CSpriteCatalogEntry *entries;
     uint16_t last_entry_index;
-    uint16_t field_0x012;
+    uint16_t version;
 };
 AM_STATIC_ASSERT(sizeof(struct CatalogSlotData) == 0x14, "0x4285ec: operator new(0x14)");
 
@@ -340,7 +340,7 @@ struct CatalogSlot {
     };
     union {
         void **owned_object;
-        struct CatalogSlotData *field_0x004_data;
+        struct CatalogSlotData *slot_data;
     };
     uint8_t not_owned;
     uint8_t unknown_0x009[0x3];
@@ -394,14 +394,14 @@ struct CSpriteSequenceMemberVtable {
 #include "sprite_catalog_class.h"
 
 AM_STATIC_ASSERT(sizeof(struct CSpriteSequence) == 0x78, "CSpriteSequence runtime-class size");
-AM_FIELD_AT(struct CSpriteSequence, field_0x004, 0x04);
+AM_FIELD_AT(struct CSpriteSequence, archived_string, 0x04);
 AM_FIELD_AT(struct CSpriteSequence, member_vtable, 0x24);
-AM_FIELD_AT(struct CSpriteSequence, field_0x028, 0x28);
+AM_FIELD_AT(struct CSpriteSequence, element_buffer_address, 0x28);
 AM_FIELD_AT(struct CSpriteSequence, growth, 0x34);
 AM_FIELD_AT(struct CSpriteSequence, pairs, 0x38);
 AM_FIELD_AT(struct CSpriteSequence, points, 0x4c);
-AM_FIELD_AT(struct CSpriteSequence, field_0x060, 0x60);
-AM_FIELD_AT(struct CSpriteSequence, field_0x074, 0x74);
+AM_FIELD_AT(struct CSpriteSequence, delta_points, 0x60);
+AM_FIELD_AT(struct CSpriteSequence, unused_dword, 0x74);
 AM_STATIC_ASSERT(sizeof(struct CSpriteCatalog) == 0x34, "CSpriteCatalog runtime-class size");
 AM_FIELD_AT(struct CSpriteCatalog, entry_count, 0x04);
 AM_FIELD_AT(struct CSpriteCatalog, entries, 0x08);
@@ -410,7 +410,7 @@ AM_FIELD_AT(struct CSpriteCatalog, flags, 0x10);
 AM_FIELD_AT(struct CSpriteCatalog, name, 0x14);
 AM_FIELD_AT(struct CSpriteCatalog, objects_size, 0x18);
 AM_FIELD_AT(struct CSpriteCatalog, objects, 0x1c);
-AM_FIELD_AT(struct CSpriteCatalog, field_0x030, 0x30);
+AM_FIELD_AT(struct CSpriteCatalog, unused_dword, 0x30);
 
 struct Image;
 struct ObjectArchiveSlot {
@@ -544,7 +544,7 @@ AM_FIELD_AT(struct Widget, text_resource_id, 0xbc);
 AM_FIELD_AT(struct Widget, text, 0xc0);
 AM_FIELD_AT(struct Widget, child_count, 0xe4);
 AM_FIELD_AT(struct Widget, children, 0xe8);
-AM_STATIC_ASSERT(sizeof(struct Widget) == 0x10c, "Obj45cc50 allocation");
+AM_STATIC_ASSERT(sizeof(struct Widget) == 0x10c, "Widget allocation");
 
 struct WidgetContentRecord {
     uint8_t unknown_0x000[0x08];
@@ -561,14 +561,14 @@ AM_FIELD_AT(struct WidgetContentRecord, child_count, 0x14);
 AM_FIELD_AT(struct WidgetContentRecord, children, 0x18);
 
 struct LabelDescriptor {
-    int16_t field_0x000;
-    int16_t field_0x002;
+    int16_t offset_x;
+    int16_t offset_y;
     uint32_t font_index;
     uint8_t unknown_0x008[0x0c];
     char *text;
 };
-AM_FIELD_AT(struct LabelDescriptor, field_0x000, 0x00);
-AM_FIELD_AT(struct LabelDescriptor, field_0x002, 0x02);
+AM_FIELD_AT(struct LabelDescriptor, offset_x, 0x00);
+AM_FIELD_AT(struct LabelDescriptor, offset_y, 0x02);
 AM_FIELD_AT(struct LabelDescriptor, font_index, 0x04);
 AM_FIELD_AT(struct LabelDescriptor, text, 0x14);
 
@@ -586,7 +586,7 @@ AM_FIELD_AT(struct WidgetBoxRecord, box_width, 0x4);
 AM_FIELD_AT(struct WidgetBoxRecord, box_height, 0x6);
 AM_FIELD_AT(struct WidgetBoxRecord, box_payload, 0x8);
 AM_FIELD_AT(struct WidgetBoxRecord, extra_box_payload, 0xc);
-AM_STATIC_ASSERT(sizeof(struct WidgetBoxRecord) == 0x10, "Rec45d060 size");
+AM_STATIC_ASSERT(sizeof(struct WidgetBoxRecord) == 0x10, "WidgetBoxRecord size");
 
 struct BindingConfigRecord {
     uintptr_t handler;
@@ -599,10 +599,10 @@ AM_STATIC_ASSERT(sizeof(struct BindingConfigRecord) == 0x18, "InputBindingRecord
 struct GroupDescriptor {
     uint32_t group_flags;
     uint8_t group_properties[0x10];
-    int32_t field_0x014;
+    int32_t child_count;
 };
 AM_FIELD_AT(struct GroupDescriptor, group_properties, 0x4);
-AM_FIELD_AT(struct GroupDescriptor, field_0x014, 0x14);
+AM_FIELD_AT(struct GroupDescriptor, child_count, 0x14);
 
 struct ScreenDescriptor {
     uint16_t flags;
@@ -615,7 +615,7 @@ struct ScreenDescriptor {
 };
 AM_FIELD_AT(struct ScreenDescriptor, child_count, 0x58);
 AM_FIELD_AT(struct ScreenDescriptor, children, 0x5c);
-AM_STATIC_ASSERT(sizeof(struct ScreenDescriptor) == 0x180, "Rec462e70");
+AM_STATIC_ASSERT(sizeof(struct ScreenDescriptor) == 0x180, "ScreenDescriptor");
 
 struct Screen {
     uint16_t flags;
@@ -652,7 +652,7 @@ AM_FIELD_AT(struct Screen, width, 0x68);
 AM_FIELD_AT(struct Screen, height, 0x6a);
 AM_FIELD_AT(struct Screen, child_count, 0x6c);
 AM_FIELD_AT(struct Screen, groups, 0x70);
-AM_STATIC_ASSERT(sizeof(struct Screen) == 0x194, "Obj6a5944 allocation");
+AM_STATIC_ASSERT(sizeof(struct Screen) == 0x194, "Screen allocation");
 
 struct DialogWindow {
     uint8_t unknown_0x000[0x1c];
@@ -666,13 +666,13 @@ AM_FIELD_AT(struct DialogWindow, hwnd, 0x1c);
 AM_FIELD_AT(struct DialogWindow, selected_index, 0x60);
 AM_FIELD_AT(struct DialogWindow, previous_selected_index, 0x64);
 
-struct Obj450aa0 {
+struct ListBoxDialogSelection {
     uint8_t unknown_0x000[0x60];
     uint32_t selected_index;
     uint32_t unused_064;
 };
-AM_FIELD_AT(struct Obj450aa0, selected_index, 0x60);
-AM_FIELD_AT(struct Obj450aa0, unused_064, 0x64);
+AM_FIELD_AT(struct ListBoxDialogSelection, selected_index, 0x60);
+AM_FIELD_AT(struct ListBoxDialogSelection, unused_064, 0x64);
 
 struct DashboardEntry {
     int32_t type;
@@ -729,8 +729,8 @@ struct FlashImageSetWidgetState {
 AM_STATIC_ASSERT(sizeof(struct FlashImageSetWidgetState) == 0x1c, "Obj696eacInitData1");
 
 union ImageSelectionSlot {
-    uint32_t field_0x000;
-    uint16_t field_0x000_word;
+    uint32_t payload;
+    uint16_t payload_low_word;
 };
 struct ImageSelectionWidgetState {
     uint8_t selection_mode;
@@ -859,7 +859,7 @@ AM_FIELD_AT(struct FlashImageSetWidget, image_count, 0x4);
 AM_FIELD_AT(struct FlashImageSetWidget, ptr_010, 0x10);
 AM_FIELD_AT(struct FlashImageSetWidget, flash_images, 0x14);
 
-struct Obj696eacType2Data {
+struct DashboardEntryType2Data {
     int16_t x;
     int16_t y;
     union {
@@ -871,8 +871,8 @@ struct Obj696eacType2Data {
     };
     uint8_t image_index;
 };
-AM_FIELD_AT(struct Obj696eacType2Data, first_image, 0x4);
-AM_FIELD_AT(struct Obj696eacType2Data, second_image, 0x8);
+AM_FIELD_AT(struct DashboardEntryType2Data, first_image, 0x4);
+AM_FIELD_AT(struct DashboardEntryType2Data, second_image, 0x8);
 
 struct SignedPoint {
     int16_t x;
@@ -881,7 +881,7 @@ struct SignedPoint {
 AM_STATIC_ASSERT(sizeof(struct SignedPoint) == 0x4, "Obj696eacPos16");
 
 struct ImageSelectionWidget {
-    uint8_t field_0x000;
+    uint8_t selection_mode;
     uint8_t selected_index;
     uint8_t image_count;
     uint8_t unknown_0x003;
@@ -905,7 +905,7 @@ struct ScrollTextWidgetView {
     uint8_t unknown_0x00b[0xd];
     const char **lines;
     uint8_t unknown_0x01c[0xc];
-    void (ScrollTextWidgetView::*field_0x028)(void);
+    void (ScrollTextWidgetView::*callback)(void);
 };
 AM_FIELD_AT(struct ScrollTextWidgetView, selection_mode, 0x0);
 AM_FIELD_AT(struct ScrollTextWidgetView, first_visible_line, 0x2);
@@ -915,7 +915,7 @@ AM_FIELD_AT(struct ScrollTextWidgetView, x, 0x6);
 AM_FIELD_AT(struct ScrollTextWidgetView, y, 0x8);
 AM_FIELD_AT(struct ScrollTextWidgetView, line_height, 0xa);
 AM_FIELD_AT(struct ScrollTextWidgetView, lines, 0x18);
-AM_FIELD_AT(struct ScrollTextWidgetView, field_0x028, 0x28);
+AM_FIELD_AT(struct ScrollTextWidgetView, callback, 0x28);
 
 struct TextLinesWidgetView {
     uint8_t line_count;
@@ -994,51 +994,51 @@ struct KeyDispatchEntry;
 
 struct CMainFrame {
     int32_t vtable;
-    int32_t field_0x004;
-    int32_t field_0x008;
+    int32_t padding_0x004;
+    int32_t padding_0x008;
     int32_t window_handle;
-    int32_t field_0x010;
-    int32_t field_0x014;
-    int32_t field_0x018;
+    int32_t padding_0x010;
+    int32_t padding_0x014;
+    int32_t padding_0x018;
     HWND hwnd;
-    int32_t field_0x020;
-    int32_t field_0x024;
-    int32_t field_0x028;
-    int32_t field_0x02c;
-    int32_t field_0x030;
-    int32_t field_0x034;
-    int32_t field_0x038;
-    int32_t field_0x03c;
-    int32_t field_0x040;
-    int32_t field_0x044;
-    int32_t field_0x048;
-    int32_t field_0x04c;
-    int32_t field_0x050;
-    int32_t field_0x054;
-    int32_t field_0x058;
+    int32_t padding_0x020;
+    int32_t padding_0x024;
+    int32_t padding_0x028;
+    int32_t padding_0x02c;
+    int32_t padding_0x030;
+    int32_t padding_0x034;
+    int32_t padding_0x038;
+    int32_t padding_0x03c;
+    int32_t padding_0x040;
+    int32_t padding_0x044;
+    int32_t padding_0x048;
+    int32_t padding_0x04c;
+    int32_t padding_0x050;
+    int32_t padding_0x054;
+    int32_t padding_0x058;
     int32_t radio_clear_first;
     int32_t radio_clear_second;
     int32_t radio_selected;
-    int32_t field_0x068;
-    int32_t field_0x06c;
-    int32_t field_0x070;
-    int32_t field_0x074;
-    int32_t field_0x078;
-    int32_t field_0x07c;
-    int32_t field_0x080;
-    int32_t field_0x084;
-    int32_t field_0x088;
-    int32_t field_0x08c;
-    int32_t field_0x090;
-    int32_t field_0x094;
-    int32_t field_0x098;
-    int32_t field_0x09c;
-    int32_t field_0x0a0;
-    int32_t field_0x0a4;
-    int32_t field_0x0a8;
-    int32_t field_0x0ac;
-    int32_t field_0x0b0;
-    int32_t field_0x0b4;
+    int32_t padding_0x068;
+    int32_t padding_0x06c;
+    int32_t padding_0x070;
+    int32_t padding_0x074;
+    int32_t padding_0x078;
+    int32_t padding_0x07c;
+    int32_t padding_0x080;
+    int32_t padding_0x084;
+    int32_t padding_0x088;
+    int32_t padding_0x08c;
+    int32_t padding_0x090;
+    int32_t padding_0x094;
+    int32_t padding_0x098;
+    int32_t padding_0x09c;
+    int32_t padding_0x0a0;
+    int32_t padding_0x0a4;
+    int32_t padding_0x0a8;
+    int32_t padding_0x0ac;
+    int32_t padding_0x0b0;
+    int32_t padding_0x0b4;
     int32_t requested_speed;
     int32_t color_depth;
     int32_t display_width;
@@ -1153,13 +1153,13 @@ struct DirectPlaySessionDescriptor {
     uint32_t max_players;
     uint32_t current_players;
     char *session_name_a;
-    uint32_t field_0x034;
-    uint32_t field_0x038;
-    uint32_t field_0x03c;
+    uint32_t password_a;
+    uint32_t reserved1;
+    uint32_t reserved2;
     int32_t army_slots;
-    uint32_t field_0x044;
-    uint32_t field_0x048;
-    uint32_t field_0x04c;
+    uint32_t user2;
+    uint32_t user3;
+    uint32_t user4;
 };
 AM_FIELD_AT(struct DirectPlaySessionDescriptor, session_flags, 0x4);
 AM_FIELD_AT(struct DirectPlaySessionDescriptor, guid_application, 0x18);
@@ -1171,9 +1171,9 @@ AM_STATIC_ASSERT(sizeof(struct DirectPlaySessionDescriptor) == 0x50, "DirectPlay
 
 struct SystemMessage {
     uint32_t message_type;
-    uint32_t field_0x004;
+    uint32_t padding_0x004;
     uint32_t id;
-    uint32_t field_0x00c[5];
+    uint32_t padding_0x00c[5];
     char *army_name;
 };
 AM_FIELD_AT(struct SystemMessage, id, 0x8);
@@ -1193,152 +1193,151 @@ struct NetConnection {
     };
     union {
         int32_t send_ring_index;
-        int32_t field_0x014_by_index[1];
     };
     int32_t receive_ring_index;
     union {
         struct {
-            int32_t field_0x01c;
+            int32_t padding_0x01c;
             int32_t packet_buffer;
             int32_t packet_size;
             int32_t reset_handler;
             int32_t session_slot_count;
             int32_t shadow_run_word;
             int32_t unused_034;
-            int32_t field_0x038;
-            int32_t field_0x03c;
-            int32_t field_0x040;
+            int32_t padding_0x038;
+            int32_t padding_0x03c;
+            int32_t padding_0x040;
             int32_t unused_044;
             int32_t unused_048;
-            float field_0x04c;
-            float field_0x050;
-            int32_t field_0x054;
-            int32_t field_0x058;
+            float padding_0x04c;
+            float padding_0x050;
+            int32_t padding_0x054;
+            int32_t padding_0x058;
             union {
                 struct {
-                    int16_t field_0x05c;
-                    int16_t field_0x05e;
+                    int16_t padding_0x05c;
+                    int16_t padding_0x05e;
                 };
-                int32_t field_0x05c_dword;
+                int32_t unknown_0x05c;
             };
-            int32_t field_0x060;
-            int32_t field_0x064;
-            int32_t field_0x068;
-            int32_t field_0x06c;
+            int32_t padding_0x060;
+            int32_t padding_0x064;
+            int32_t padding_0x068;
+            int32_t padding_0x06c;
             int32_t link_flags;
             int32_t record_lookup_payload;
-            int32_t field_0x078;
+            int32_t padding_0x078;
             int32_t object_flag_alias;
             int32_t stored_dword;
-            int32_t field_0x084;
-            int32_t field_0x088;
-            int32_t field_0x08c;
-            int32_t field_0x090;
+            int32_t padding_0x084;
+            int32_t padding_0x088;
+            int32_t padding_0x08c;
+            int32_t padding_0x090;
         };
         uint32_t sent_ticks[30];
     };
     union {
         struct {
             int32_t sent_sizes;
-            int32_t field_0x098;
-            int32_t field_0x09c;
-            int32_t field_0x0a0;
-            int32_t field_0x0a4;
-            int32_t field_0x0a8;
-            int32_t field_0x0ac;
-            int32_t field_0x0b0;
-            int32_t field_0x0b4;
-            int32_t field_0x0b8;
+            int32_t padding_0x098;
+            int32_t padding_0x09c;
+            int32_t padding_0x0a0;
+            int32_t padding_0x0a4;
+            int32_t padding_0x0a8;
+            int32_t padding_0x0ac;
+            int32_t padding_0x0b0;
+            int32_t padding_0x0b4;
+            int32_t padding_0x0b8;
             int32_t next_link;
-            int32_t field_0x0c0;
-            int32_t field_0x0c4;
-            int32_t field_0x0c8;
-            int32_t field_0x0cc;
-            int32_t field_0x0d0;
-            int32_t field_0x0d4;
-            int32_t field_0x0d8;
-            int32_t field_0x0dc;
+            int32_t padding_0x0c0;
+            int32_t padding_0x0c4;
+            int32_t padding_0x0c8;
+            int32_t padding_0x0cc;
+            int32_t padding_0x0d0;
+            int32_t padding_0x0d4;
+            int32_t padding_0x0d8;
+            int32_t padding_0x0dc;
             int32_t trooper_count_alias;
-            int32_t field_0x0e4;
-            int32_t stored_argument;
-            int32_t field_0x0ec;
-            int32_t field_0x0f0;
-            int32_t field_0x0f4;
-            int32_t field_0x0f8;
-            int32_t field_0x0fc;
-            int32_t field_0x100;
-            int32_t field_0x104;
-            int32_t field_0x108;
+            int32_t padding_0x0e4;
+            int32_t padding_0x0e8;
+            int32_t padding_0x0ec;
+            int32_t padding_0x0f0;
+            int32_t padding_0x0f4;
+            int32_t padding_0x0f8;
+            int32_t padding_0x0fc;
+            int32_t padding_0x100;
+            int32_t padding_0x104;
+            int32_t padding_0x108;
         };
         uint32_t sent_size_ring_buffer[30];
     };
     union {
         struct {
-        int32_t field_0x10c;
-        int32_t field_0x110;
-        int32_t field_0x114;
-        int32_t field_0x118;
-        int32_t field_0x11c;
-        int32_t field_0x120;
-        int32_t field_0x124;
-        int32_t field_0x128;
-        int32_t field_0x12c;
-        int32_t field_0x130;
-        int32_t field_0x134;
-        int32_t field_0x138;
-        int32_t field_0x13c;
-        int32_t field_0x140;
-        int32_t field_0x144;
-        int32_t field_0x148;
-        int32_t field_0x14c;
-        int32_t field_0x150;
-        int32_t field_0x154;
-        int32_t field_0x158;
-        int32_t field_0x15c;
-        int32_t field_0x160;
-        int32_t field_0x164;
-        int32_t field_0x168;
-        int32_t field_0x16c;
-        int32_t field_0x170;
-        int32_t field_0x174;
-        int32_t field_0x178;
-        int32_t field_0x17c;
-        int32_t field_0x180;
+        int32_t padding_0x10c;
+        int32_t padding_0x110;
+        int32_t padding_0x114;
+        int32_t padding_0x118;
+        int32_t padding_0x11c;
+        int32_t padding_0x120;
+        int32_t padding_0x124;
+        int32_t padding_0x128;
+        int32_t padding_0x12c;
+        int32_t padding_0x130;
+        int32_t padding_0x134;
+        int32_t padding_0x138;
+        int32_t padding_0x13c;
+        int32_t padding_0x140;
+        int32_t padding_0x144;
+        int32_t padding_0x148;
+        int32_t padding_0x14c;
+        int32_t padding_0x150;
+        int32_t padding_0x154;
+        int32_t padding_0x158;
+        int32_t padding_0x15c;
+        int32_t padding_0x160;
+        int32_t padding_0x164;
+        int32_t padding_0x168;
+        int32_t padding_0x16c;
+        int32_t padding_0x170;
+        int32_t padding_0x174;
+        int32_t padding_0x178;
+        int32_t padding_0x17c;
+        int32_t padding_0x180;
         };
         uint32_t received_ticks[30];
     };
     union {
         struct {
-        int32_t field_0x184;
-        int32_t field_0x188;
-        int32_t field_0x18c;
-        int32_t field_0x190;
-        int32_t field_0x194;
-        int32_t field_0x198;
-        int32_t field_0x19c;
-        int32_t field_0x1a0;
-        int32_t field_0x1a4;
-        int32_t field_0x1a8;
-        int32_t field_0x1ac;
-        int32_t field_0x1b0;
-        int32_t field_0x1b4;
-        int32_t field_0x1b8;
-        int32_t field_0x1bc;
-        int32_t field_0x1c0;
-        int32_t field_0x1c4;
-        int32_t field_0x1c8;
-        int32_t field_0x1cc;
-        int32_t field_0x1d0;
-        int32_t field_0x1d4;
-        int32_t field_0x1d8;
-        int32_t field_0x1dc;
-        int32_t field_0x1e0;
-        int32_t field_0x1e4;
-        int32_t field_0x1e8;
-        int32_t field_0x1ec;
-        int32_t field_0x1f0;
-        int32_t field_0x1f4;
-        int32_t field_0x1f8;
+        int32_t padding_0x184;
+        int32_t padding_0x188;
+        int32_t padding_0x18c;
+        int32_t padding_0x190;
+        int32_t padding_0x194;
+        int32_t padding_0x198;
+        int32_t padding_0x19c;
+        int32_t padding_0x1a0;
+        int32_t padding_0x1a4;
+        int32_t padding_0x1a8;
+        int32_t padding_0x1ac;
+        int32_t padding_0x1b0;
+        int32_t padding_0x1b4;
+        int32_t padding_0x1b8;
+        int32_t padding_0x1bc;
+        int32_t padding_0x1c0;
+        int32_t padding_0x1c4;
+        int32_t padding_0x1c8;
+        int32_t padding_0x1cc;
+        int32_t padding_0x1d0;
+        int32_t padding_0x1d4;
+        int32_t padding_0x1d8;
+        int32_t padding_0x1dc;
+        int32_t padding_0x1e0;
+        int32_t padding_0x1e4;
+        int32_t padding_0x1e8;
+        int32_t padding_0x1ec;
+        int32_t padding_0x1f0;
+        int32_t padding_0x1f4;
+        int32_t padding_0x1f8;
         };
         uint32_t receive_size_ring[30];
     };
@@ -1352,19 +1351,19 @@ struct NetConnection {
     union {
         struct {
             int32_t army_by_slot;
-            int32_t field_0x21c;
-            int32_t field_0x220;
-            int32_t field_0x224;
+            int32_t padding_0x21c;
+            int32_t padding_0x220;
+            int32_t padding_0x224;
         };
         int32_t army_slots[4];
     };
     int32_t slot_count;
     union {
         struct {
-            int32_t field_0x22c;
-            int32_t field_0x230;
-            int32_t field_0x234;
-            int32_t field_0x238;
+            int32_t padding_0x22c;
+            int32_t padding_0x230;
+            int32_t padding_0x234;
+            int32_t padding_0x238;
         };
         int32_t checksum_failure_counts[4];
     };
@@ -1373,37 +1372,37 @@ struct NetConnection {
         struct {
             int32_t local_slot_player_id;
             int32_t remote_player_ids;
-            int32_t field_0x248;
-            int32_t field_0x24c;
+            int32_t padding_0x248;
+            int32_t padding_0x24c;
         };
         int32_t player_ids[4];
     };
     union {
         struct {
             void *local_army_name;
-            int32_t field_0x254;
-            int32_t field_0x258;
-            int32_t field_0x25c;
+            int32_t padding_0x254;
+            int32_t padding_0x258;
+            int32_t padding_0x25c;
         };
         char *player_names[4];
     };
     union {
         struct {
-            int32_t field_0x260;
-            int32_t field_0x264;
-            int32_t field_0x268;
-            int32_t field_0x26c;
+            int32_t padding_0x260;
+            int32_t padding_0x264;
+            int32_t padding_0x268;
+            int32_t padding_0x26c;
         };
         uint32_t unanswered_send_count_by_army[4];
     };
     union {
         struct {
-            int32_t field_0x270;
-            int32_t field_0x274;
-            int32_t field_0x278;
-            int32_t field_0x27c;
+            int32_t padding_0x270;
+            int32_t padding_0x274;
+            int32_t padding_0x278;
+            int32_t padding_0x27c;
         };
-        int32_t field_0x270_by_army[4];
+        int32_t army_value[4];
     };
     int32_t is_host;
     int32_t session_active;
@@ -1422,18 +1421,18 @@ struct NetConnection {
     union {
         struct {
             int32_t play_ready;
-            int32_t field_0x2b0;
-            int32_t field_0x2b4;
-            int32_t field_0x2b8;
+            int32_t player_ready_1;
+            int32_t player_ready_2;
+            int32_t player_ready_3;
         };
         uint32_t player_ready[4];
     };
     union {
         struct {
             int32_t local_rule_ack;
-            int32_t field_0x2c0;
-            int32_t field_0x2c4;
-            int32_t field_0x2c8;
+            int32_t rule_ack_1;
+            int32_t rule_ack_2;
+            int32_t rule_ack_3;
         };
         uint32_t rule_ack_flags[4];
     };
@@ -1441,10 +1440,10 @@ struct NetConnection {
     int32_t stats_reset_tick;
     union {
         struct {
-            int32_t field_0x2d4;
-            int32_t field_0x2d8;
-            int32_t field_0x2dc;
-            int32_t field_0x2e0;
+            int32_t padding_0x2d4;
+            int32_t padding_0x2d8;
+            int32_t padding_0x2dc;
+            int32_t padding_0x2e0;
         };
         uint32_t last_receive_ticks[4];
     };
@@ -1458,15 +1457,15 @@ struct NetConnection {
     int32_t max_send_interval_ms;
     int32_t send_payload_limit;
     int32_t direct_play_caps;
-    int32_t field_0x30c;
+    int32_t padding_0x30c;
     int32_t caps_max_buffer_size;
-    int32_t field_0x314;
-    int32_t field_0x318;
-    int32_t field_0x31c;
-    int32_t field_0x320;
-    int32_t field_0x324;
+    int32_t padding_0x314;
+    int32_t padding_0x318;
+    int32_t padding_0x31c;
+    int32_t padding_0x320;
+    int32_t padding_0x324;
     int32_t input_mode;
-    int32_t field_0x32c;
+    int32_t padding_0x32c;
     int32_t timeout_message_enabled;
     int32_t peak_send_rate;
     int32_t peak_receive_rate;
@@ -1483,127 +1482,127 @@ AM_FIELD_AT(struct NetConnection, map_object_cell_alias, 0xc);
 AM_FIELD_AT(struct NetConnection, linked_record, 0x10);
 AM_FIELD_AT(struct NetConnection, send_ring_index, 0x14);
 AM_FIELD_AT(struct NetConnection, receive_ring_index, 0x18);
-AM_FIELD_AT(struct NetConnection, field_0x01c, 0x1c);
+AM_FIELD_AT(struct NetConnection, padding_0x01c, 0x1c);
 AM_FIELD_AT(struct NetConnection, packet_buffer, 0x20);
 AM_FIELD_AT(struct NetConnection, packet_size, 0x24);
 AM_FIELD_AT(struct NetConnection, reset_handler, 0x28);
 AM_FIELD_AT(struct NetConnection, session_slot_count, 0x2c);
 AM_FIELD_AT(struct NetConnection, shadow_run_word, 0x30);
 AM_FIELD_AT(struct NetConnection, unused_034, 0x34);
-AM_FIELD_AT(struct NetConnection, field_0x038, 0x38);
-AM_FIELD_AT(struct NetConnection, field_0x03c, 0x3c);
-AM_FIELD_AT(struct NetConnection, field_0x040, 0x40);
+AM_FIELD_AT(struct NetConnection, padding_0x038, 0x38);
+AM_FIELD_AT(struct NetConnection, padding_0x03c, 0x3c);
+AM_FIELD_AT(struct NetConnection, padding_0x040, 0x40);
 AM_FIELD_AT(struct NetConnection, unused_044, 0x44);
 AM_FIELD_AT(struct NetConnection, unused_048, 0x48);
-AM_FIELD_AT(struct NetConnection, field_0x04c, 0x4c);
-AM_FIELD_AT(struct NetConnection, field_0x050, 0x50);
-AM_FIELD_AT(struct NetConnection, field_0x054, 0x54);
-AM_FIELD_AT(struct NetConnection, field_0x058, 0x58);
-AM_FIELD_AT(struct NetConnection, field_0x05c, 0x5c);
-AM_FIELD_AT(struct NetConnection, field_0x05e, 0x5e);
-AM_FIELD_AT(struct NetConnection, field_0x060, 0x60);
-AM_FIELD_AT(struct NetConnection, field_0x064, 0x64);
-AM_FIELD_AT(struct NetConnection, field_0x068, 0x68);
-AM_FIELD_AT(struct NetConnection, field_0x06c, 0x6c);
+AM_FIELD_AT(struct NetConnection, padding_0x04c, 0x4c);
+AM_FIELD_AT(struct NetConnection, padding_0x050, 0x50);
+AM_FIELD_AT(struct NetConnection, padding_0x054, 0x54);
+AM_FIELD_AT(struct NetConnection, padding_0x058, 0x58);
+AM_FIELD_AT(struct NetConnection, padding_0x05c, 0x5c);
+AM_FIELD_AT(struct NetConnection, padding_0x05e, 0x5e);
+AM_FIELD_AT(struct NetConnection, padding_0x060, 0x60);
+AM_FIELD_AT(struct NetConnection, padding_0x064, 0x64);
+AM_FIELD_AT(struct NetConnection, padding_0x068, 0x68);
+AM_FIELD_AT(struct NetConnection, padding_0x06c, 0x6c);
 AM_FIELD_AT(struct NetConnection, link_flags, 0x70);
 AM_FIELD_AT(struct NetConnection, record_lookup_payload, 0x74);
-AM_FIELD_AT(struct NetConnection, field_0x078, 0x78);
+AM_FIELD_AT(struct NetConnection, padding_0x078, 0x78);
 AM_FIELD_AT(struct NetConnection, object_flag_alias, 0x7c);
 AM_FIELD_AT(struct NetConnection, stored_dword, 0x80);
-AM_FIELD_AT(struct NetConnection, field_0x084, 0x84);
-AM_FIELD_AT(struct NetConnection, field_0x088, 0x88);
-AM_FIELD_AT(struct NetConnection, field_0x08c, 0x8c);
-AM_FIELD_AT(struct NetConnection, field_0x090, 0x90);
+AM_FIELD_AT(struct NetConnection, padding_0x084, 0x84);
+AM_FIELD_AT(struct NetConnection, padding_0x088, 0x88);
+AM_FIELD_AT(struct NetConnection, padding_0x08c, 0x8c);
+AM_FIELD_AT(struct NetConnection, padding_0x090, 0x90);
 AM_FIELD_AT(struct NetConnection, sent_sizes, 0x94);
-AM_FIELD_AT(struct NetConnection, field_0x098, 0x98);
-AM_FIELD_AT(struct NetConnection, field_0x09c, 0x9c);
-AM_FIELD_AT(struct NetConnection, field_0x0a0, 0xa0);
-AM_FIELD_AT(struct NetConnection, field_0x0a4, 0xa4);
-AM_FIELD_AT(struct NetConnection, field_0x0a8, 0xa8);
-AM_FIELD_AT(struct NetConnection, field_0x0ac, 0xac);
-AM_FIELD_AT(struct NetConnection, field_0x0b0, 0xb0);
-AM_FIELD_AT(struct NetConnection, field_0x0b4, 0xb4);
-AM_FIELD_AT(struct NetConnection, field_0x0b8, 0xb8);
+AM_FIELD_AT(struct NetConnection, padding_0x098, 0x98);
+AM_FIELD_AT(struct NetConnection, padding_0x09c, 0x9c);
+AM_FIELD_AT(struct NetConnection, padding_0x0a0, 0xa0);
+AM_FIELD_AT(struct NetConnection, padding_0x0a4, 0xa4);
+AM_FIELD_AT(struct NetConnection, padding_0x0a8, 0xa8);
+AM_FIELD_AT(struct NetConnection, padding_0x0ac, 0xac);
+AM_FIELD_AT(struct NetConnection, padding_0x0b0, 0xb0);
+AM_FIELD_AT(struct NetConnection, padding_0x0b4, 0xb4);
+AM_FIELD_AT(struct NetConnection, padding_0x0b8, 0xb8);
 AM_FIELD_AT(struct NetConnection, next_link, 0xbc);
-AM_FIELD_AT(struct NetConnection, field_0x0c0, 0xc0);
-AM_FIELD_AT(struct NetConnection, field_0x0c4, 0xc4);
-AM_FIELD_AT(struct NetConnection, field_0x0c8, 0xc8);
-AM_FIELD_AT(struct NetConnection, field_0x0cc, 0xcc);
-AM_FIELD_AT(struct NetConnection, field_0x0d0, 0xd0);
-AM_FIELD_AT(struct NetConnection, field_0x0d4, 0xd4);
-AM_FIELD_AT(struct NetConnection, field_0x0d8, 0xd8);
-AM_FIELD_AT(struct NetConnection, field_0x0dc, 0xdc);
+AM_FIELD_AT(struct NetConnection, padding_0x0c0, 0xc0);
+AM_FIELD_AT(struct NetConnection, padding_0x0c4, 0xc4);
+AM_FIELD_AT(struct NetConnection, padding_0x0c8, 0xc8);
+AM_FIELD_AT(struct NetConnection, padding_0x0cc, 0xcc);
+AM_FIELD_AT(struct NetConnection, padding_0x0d0, 0xd0);
+AM_FIELD_AT(struct NetConnection, padding_0x0d4, 0xd4);
+AM_FIELD_AT(struct NetConnection, padding_0x0d8, 0xd8);
+AM_FIELD_AT(struct NetConnection, padding_0x0dc, 0xdc);
 AM_FIELD_AT(struct NetConnection, trooper_count_alias, 0xe0);
-AM_FIELD_AT(struct NetConnection, field_0x0e4, 0xe4);
-AM_FIELD_AT(struct NetConnection, stored_argument, 0xe8);
-AM_FIELD_AT(struct NetConnection, field_0x0ec, 0xec);
-AM_FIELD_AT(struct NetConnection, field_0x0f0, 0xf0);
-AM_FIELD_AT(struct NetConnection, field_0x0f4, 0xf4);
-AM_FIELD_AT(struct NetConnection, field_0x0f8, 0xf8);
-AM_FIELD_AT(struct NetConnection, field_0x0fc, 0xfc);
-AM_FIELD_AT(struct NetConnection, field_0x100, 0x100);
-AM_FIELD_AT(struct NetConnection, field_0x104, 0x104);
-AM_FIELD_AT(struct NetConnection, field_0x108, 0x108);
-AM_FIELD_AT(struct NetConnection, field_0x10c, 0x10c);
-AM_FIELD_AT(struct NetConnection, field_0x110, 0x110);
-AM_FIELD_AT(struct NetConnection, field_0x114, 0x114);
-AM_FIELD_AT(struct NetConnection, field_0x118, 0x118);
-AM_FIELD_AT(struct NetConnection, field_0x11c, 0x11c);
-AM_FIELD_AT(struct NetConnection, field_0x120, 0x120);
-AM_FIELD_AT(struct NetConnection, field_0x124, 0x124);
-AM_FIELD_AT(struct NetConnection, field_0x128, 0x128);
-AM_FIELD_AT(struct NetConnection, field_0x12c, 0x12c);
-AM_FIELD_AT(struct NetConnection, field_0x130, 0x130);
-AM_FIELD_AT(struct NetConnection, field_0x134, 0x134);
-AM_FIELD_AT(struct NetConnection, field_0x138, 0x138);
-AM_FIELD_AT(struct NetConnection, field_0x13c, 0x13c);
-AM_FIELD_AT(struct NetConnection, field_0x140, 0x140);
-AM_FIELD_AT(struct NetConnection, field_0x144, 0x144);
-AM_FIELD_AT(struct NetConnection, field_0x148, 0x148);
-AM_FIELD_AT(struct NetConnection, field_0x14c, 0x14c);
-AM_FIELD_AT(struct NetConnection, field_0x150, 0x150);
-AM_FIELD_AT(struct NetConnection, field_0x154, 0x154);
-AM_FIELD_AT(struct NetConnection, field_0x158, 0x158);
-AM_FIELD_AT(struct NetConnection, field_0x15c, 0x15c);
-AM_FIELD_AT(struct NetConnection, field_0x160, 0x160);
-AM_FIELD_AT(struct NetConnection, field_0x164, 0x164);
-AM_FIELD_AT(struct NetConnection, field_0x168, 0x168);
-AM_FIELD_AT(struct NetConnection, field_0x16c, 0x16c);
-AM_FIELD_AT(struct NetConnection, field_0x170, 0x170);
-AM_FIELD_AT(struct NetConnection, field_0x174, 0x174);
-AM_FIELD_AT(struct NetConnection, field_0x178, 0x178);
-AM_FIELD_AT(struct NetConnection, field_0x17c, 0x17c);
-AM_FIELD_AT(struct NetConnection, field_0x180, 0x180);
-AM_FIELD_AT(struct NetConnection, field_0x184, 0x184);
-AM_FIELD_AT(struct NetConnection, field_0x188, 0x188);
-AM_FIELD_AT(struct NetConnection, field_0x18c, 0x18c);
-AM_FIELD_AT(struct NetConnection, field_0x190, 0x190);
-AM_FIELD_AT(struct NetConnection, field_0x194, 0x194);
-AM_FIELD_AT(struct NetConnection, field_0x198, 0x198);
-AM_FIELD_AT(struct NetConnection, field_0x19c, 0x19c);
-AM_FIELD_AT(struct NetConnection, field_0x1a0, 0x1a0);
-AM_FIELD_AT(struct NetConnection, field_0x1a4, 0x1a4);
-AM_FIELD_AT(struct NetConnection, field_0x1a8, 0x1a8);
-AM_FIELD_AT(struct NetConnection, field_0x1ac, 0x1ac);
-AM_FIELD_AT(struct NetConnection, field_0x1b0, 0x1b0);
-AM_FIELD_AT(struct NetConnection, field_0x1b4, 0x1b4);
-AM_FIELD_AT(struct NetConnection, field_0x1b8, 0x1b8);
-AM_FIELD_AT(struct NetConnection, field_0x1bc, 0x1bc);
-AM_FIELD_AT(struct NetConnection, field_0x1c0, 0x1c0);
-AM_FIELD_AT(struct NetConnection, field_0x1c4, 0x1c4);
-AM_FIELD_AT(struct NetConnection, field_0x1c8, 0x1c8);
-AM_FIELD_AT(struct NetConnection, field_0x1cc, 0x1cc);
-AM_FIELD_AT(struct NetConnection, field_0x1d0, 0x1d0);
-AM_FIELD_AT(struct NetConnection, field_0x1d4, 0x1d4);
-AM_FIELD_AT(struct NetConnection, field_0x1d8, 0x1d8);
-AM_FIELD_AT(struct NetConnection, field_0x1dc, 0x1dc);
-AM_FIELD_AT(struct NetConnection, field_0x1e0, 0x1e0);
-AM_FIELD_AT(struct NetConnection, field_0x1e4, 0x1e4);
-AM_FIELD_AT(struct NetConnection, field_0x1e8, 0x1e8);
-AM_FIELD_AT(struct NetConnection, field_0x1ec, 0x1ec);
-AM_FIELD_AT(struct NetConnection, field_0x1f0, 0x1f0);
-AM_FIELD_AT(struct NetConnection, field_0x1f4, 0x1f4);
-AM_FIELD_AT(struct NetConnection, field_0x1f8, 0x1f8);
+AM_FIELD_AT(struct NetConnection, padding_0x0e4, 0xe4);
+AM_FIELD_AT(struct NetConnection, padding_0x0e8, 0xe8);
+AM_FIELD_AT(struct NetConnection, padding_0x0ec, 0xec);
+AM_FIELD_AT(struct NetConnection, padding_0x0f0, 0xf0);
+AM_FIELD_AT(struct NetConnection, padding_0x0f4, 0xf4);
+AM_FIELD_AT(struct NetConnection, padding_0x0f8, 0xf8);
+AM_FIELD_AT(struct NetConnection, padding_0x0fc, 0xfc);
+AM_FIELD_AT(struct NetConnection, padding_0x100, 0x100);
+AM_FIELD_AT(struct NetConnection, padding_0x104, 0x104);
+AM_FIELD_AT(struct NetConnection, padding_0x108, 0x108);
+AM_FIELD_AT(struct NetConnection, padding_0x10c, 0x10c);
+AM_FIELD_AT(struct NetConnection, padding_0x110, 0x110);
+AM_FIELD_AT(struct NetConnection, padding_0x114, 0x114);
+AM_FIELD_AT(struct NetConnection, padding_0x118, 0x118);
+AM_FIELD_AT(struct NetConnection, padding_0x11c, 0x11c);
+AM_FIELD_AT(struct NetConnection, padding_0x120, 0x120);
+AM_FIELD_AT(struct NetConnection, padding_0x124, 0x124);
+AM_FIELD_AT(struct NetConnection, padding_0x128, 0x128);
+AM_FIELD_AT(struct NetConnection, padding_0x12c, 0x12c);
+AM_FIELD_AT(struct NetConnection, padding_0x130, 0x130);
+AM_FIELD_AT(struct NetConnection, padding_0x134, 0x134);
+AM_FIELD_AT(struct NetConnection, padding_0x138, 0x138);
+AM_FIELD_AT(struct NetConnection, padding_0x13c, 0x13c);
+AM_FIELD_AT(struct NetConnection, padding_0x140, 0x140);
+AM_FIELD_AT(struct NetConnection, padding_0x144, 0x144);
+AM_FIELD_AT(struct NetConnection, padding_0x148, 0x148);
+AM_FIELD_AT(struct NetConnection, padding_0x14c, 0x14c);
+AM_FIELD_AT(struct NetConnection, padding_0x150, 0x150);
+AM_FIELD_AT(struct NetConnection, padding_0x154, 0x154);
+AM_FIELD_AT(struct NetConnection, padding_0x158, 0x158);
+AM_FIELD_AT(struct NetConnection, padding_0x15c, 0x15c);
+AM_FIELD_AT(struct NetConnection, padding_0x160, 0x160);
+AM_FIELD_AT(struct NetConnection, padding_0x164, 0x164);
+AM_FIELD_AT(struct NetConnection, padding_0x168, 0x168);
+AM_FIELD_AT(struct NetConnection, padding_0x16c, 0x16c);
+AM_FIELD_AT(struct NetConnection, padding_0x170, 0x170);
+AM_FIELD_AT(struct NetConnection, padding_0x174, 0x174);
+AM_FIELD_AT(struct NetConnection, padding_0x178, 0x178);
+AM_FIELD_AT(struct NetConnection, padding_0x17c, 0x17c);
+AM_FIELD_AT(struct NetConnection, padding_0x180, 0x180);
+AM_FIELD_AT(struct NetConnection, padding_0x184, 0x184);
+AM_FIELD_AT(struct NetConnection, padding_0x188, 0x188);
+AM_FIELD_AT(struct NetConnection, padding_0x18c, 0x18c);
+AM_FIELD_AT(struct NetConnection, padding_0x190, 0x190);
+AM_FIELD_AT(struct NetConnection, padding_0x194, 0x194);
+AM_FIELD_AT(struct NetConnection, padding_0x198, 0x198);
+AM_FIELD_AT(struct NetConnection, padding_0x19c, 0x19c);
+AM_FIELD_AT(struct NetConnection, padding_0x1a0, 0x1a0);
+AM_FIELD_AT(struct NetConnection, padding_0x1a4, 0x1a4);
+AM_FIELD_AT(struct NetConnection, padding_0x1a8, 0x1a8);
+AM_FIELD_AT(struct NetConnection, padding_0x1ac, 0x1ac);
+AM_FIELD_AT(struct NetConnection, padding_0x1b0, 0x1b0);
+AM_FIELD_AT(struct NetConnection, padding_0x1b4, 0x1b4);
+AM_FIELD_AT(struct NetConnection, padding_0x1b8, 0x1b8);
+AM_FIELD_AT(struct NetConnection, padding_0x1bc, 0x1bc);
+AM_FIELD_AT(struct NetConnection, padding_0x1c0, 0x1c0);
+AM_FIELD_AT(struct NetConnection, padding_0x1c4, 0x1c4);
+AM_FIELD_AT(struct NetConnection, padding_0x1c8, 0x1c8);
+AM_FIELD_AT(struct NetConnection, padding_0x1cc, 0x1cc);
+AM_FIELD_AT(struct NetConnection, padding_0x1d0, 0x1d0);
+AM_FIELD_AT(struct NetConnection, padding_0x1d4, 0x1d4);
+AM_FIELD_AT(struct NetConnection, padding_0x1d8, 0x1d8);
+AM_FIELD_AT(struct NetConnection, padding_0x1dc, 0x1dc);
+AM_FIELD_AT(struct NetConnection, padding_0x1e0, 0x1e0);
+AM_FIELD_AT(struct NetConnection, padding_0x1e4, 0x1e4);
+AM_FIELD_AT(struct NetConnection, padding_0x1e8, 0x1e8);
+AM_FIELD_AT(struct NetConnection, padding_0x1ec, 0x1ec);
+AM_FIELD_AT(struct NetConnection, padding_0x1f0, 0x1f0);
+AM_FIELD_AT(struct NetConnection, padding_0x1f4, 0x1f4);
+AM_FIELD_AT(struct NetConnection, padding_0x1f8, 0x1f8);
 AM_FIELD_AT(struct NetConnection, max_receive_size, 0x1fc);
 AM_FIELD_AT(struct NetConnection, max_send_size, 0x200);
 AM_FIELD_AT(struct NetConnection, received_bytes, 0x204);
@@ -1612,31 +1611,31 @@ AM_FIELD_AT(struct NetConnection, receive_packet_count, 0x20c);
 AM_FIELD_AT(struct NetConnection, sent_packet_count, 0x210);
 AM_FIELD_AT(struct NetConnection, local_player_id, 0x214);
 AM_FIELD_AT(struct NetConnection, army_by_slot, 0x218);
-AM_FIELD_AT(struct NetConnection, field_0x21c, 0x21c);
-AM_FIELD_AT(struct NetConnection, field_0x220, 0x220);
-AM_FIELD_AT(struct NetConnection, field_0x224, 0x224);
+AM_FIELD_AT(struct NetConnection, padding_0x21c, 0x21c);
+AM_FIELD_AT(struct NetConnection, padding_0x220, 0x220);
+AM_FIELD_AT(struct NetConnection, padding_0x224, 0x224);
 AM_FIELD_AT(struct NetConnection, slot_count, 0x228);
-AM_FIELD_AT(struct NetConnection, field_0x22c, 0x22c);
-AM_FIELD_AT(struct NetConnection, field_0x230, 0x230);
-AM_FIELD_AT(struct NetConnection, field_0x234, 0x234);
-AM_FIELD_AT(struct NetConnection, field_0x238, 0x238);
+AM_FIELD_AT(struct NetConnection, padding_0x22c, 0x22c);
+AM_FIELD_AT(struct NetConnection, padding_0x230, 0x230);
+AM_FIELD_AT(struct NetConnection, padding_0x234, 0x234);
+AM_FIELD_AT(struct NetConnection, padding_0x238, 0x238);
 AM_FIELD_AT(struct NetConnection, application_guid, 0x23c);
 AM_FIELD_AT(struct NetConnection, local_slot_player_id, 0x240);
 AM_FIELD_AT(struct NetConnection, remote_player_ids, 0x244);
-AM_FIELD_AT(struct NetConnection, field_0x248, 0x248);
-AM_FIELD_AT(struct NetConnection, field_0x24c, 0x24c);
+AM_FIELD_AT(struct NetConnection, padding_0x248, 0x248);
+AM_FIELD_AT(struct NetConnection, padding_0x24c, 0x24c);
 AM_FIELD_AT(struct NetConnection, local_army_name, 0x250);
-AM_FIELD_AT(struct NetConnection, field_0x254, 0x254);
-AM_FIELD_AT(struct NetConnection, field_0x258, 0x258);
-AM_FIELD_AT(struct NetConnection, field_0x25c, 0x25c);
-AM_FIELD_AT(struct NetConnection, field_0x260, 0x260);
-AM_FIELD_AT(struct NetConnection, field_0x264, 0x264);
-AM_FIELD_AT(struct NetConnection, field_0x268, 0x268);
-AM_FIELD_AT(struct NetConnection, field_0x26c, 0x26c);
-AM_FIELD_AT(struct NetConnection, field_0x270, 0x270);
-AM_FIELD_AT(struct NetConnection, field_0x274, 0x274);
-AM_FIELD_AT(struct NetConnection, field_0x278, 0x278);
-AM_FIELD_AT(struct NetConnection, field_0x27c, 0x27c);
+AM_FIELD_AT(struct NetConnection, padding_0x254, 0x254);
+AM_FIELD_AT(struct NetConnection, padding_0x258, 0x258);
+AM_FIELD_AT(struct NetConnection, padding_0x25c, 0x25c);
+AM_FIELD_AT(struct NetConnection, padding_0x260, 0x260);
+AM_FIELD_AT(struct NetConnection, padding_0x264, 0x264);
+AM_FIELD_AT(struct NetConnection, padding_0x268, 0x268);
+AM_FIELD_AT(struct NetConnection, padding_0x26c, 0x26c);
+AM_FIELD_AT(struct NetConnection, padding_0x270, 0x270);
+AM_FIELD_AT(struct NetConnection, padding_0x274, 0x274);
+AM_FIELD_AT(struct NetConnection, padding_0x278, 0x278);
+AM_FIELD_AT(struct NetConnection, padding_0x27c, 0x27c);
 AM_FIELD_AT(struct NetConnection, is_host, 0x280);
 AM_FIELD_AT(struct NetConnection, session_active, 0x284);
 AM_FIELD_AT(struct NetConnection, send_blocked, 0x288);
@@ -1649,19 +1648,19 @@ AM_FIELD_AT(struct NetConnection, lobby_connected, 0x2a0);
 AM_FIELD_AT(struct NetConnection, lobby_connect_started, 0x2a4);
 AM_FIELD_AT(struct NetConnection, local_player_created, 0x2a8);
 AM_FIELD_AT(struct NetConnection, play_ready, 0x2ac);
-AM_FIELD_AT(struct NetConnection, field_0x2b0, 0x2b0);
-AM_FIELD_AT(struct NetConnection, field_0x2b4, 0x2b4);
-AM_FIELD_AT(struct NetConnection, field_0x2b8, 0x2b8);
+AM_FIELD_AT(struct NetConnection, player_ready_1, 0x2b0);
+AM_FIELD_AT(struct NetConnection, player_ready_2, 0x2b4);
+AM_FIELD_AT(struct NetConnection, player_ready_3, 0x2b8);
 AM_FIELD_AT(struct NetConnection, local_rule_ack, 0x2bc);
-AM_FIELD_AT(struct NetConnection, field_0x2c0, 0x2c0);
-AM_FIELD_AT(struct NetConnection, field_0x2c4, 0x2c4);
-AM_FIELD_AT(struct NetConnection, field_0x2c8, 0x2c8);
+AM_FIELD_AT(struct NetConnection, rule_ack_1, 0x2c0);
+AM_FIELD_AT(struct NetConnection, rule_ack_2, 0x2c4);
+AM_FIELD_AT(struct NetConnection, rule_ack_3, 0x2c8);
 AM_FIELD_AT(struct NetConnection, last_broadcast_tick, 0x2cc);
 AM_FIELD_AT(struct NetConnection, stats_reset_tick, 0x2d0);
-AM_FIELD_AT(struct NetConnection, field_0x2d4, 0x2d4);
-AM_FIELD_AT(struct NetConnection, field_0x2d8, 0x2d8);
-AM_FIELD_AT(struct NetConnection, field_0x2dc, 0x2dc);
-AM_FIELD_AT(struct NetConnection, field_0x2e0, 0x2e0);
+AM_FIELD_AT(struct NetConnection, padding_0x2d4, 0x2d4);
+AM_FIELD_AT(struct NetConnection, padding_0x2d8, 0x2d8);
+AM_FIELD_AT(struct NetConnection, padding_0x2dc, 0x2dc);
+AM_FIELD_AT(struct NetConnection, padding_0x2e0, 0x2e0);
 AM_FIELD_AT(struct NetConnection, packet_size_limit, 0x2e4);
 AM_FIELD_AT(struct NetConnection, registry_key, 0x2e8);
 AM_FIELD_AT(struct NetConnection, registry_disposition, 0x2ec);
@@ -1672,15 +1671,15 @@ AM_FIELD_AT(struct NetConnection, min_send_interval, 0x2fc);
 AM_FIELD_AT(struct NetConnection, max_send_interval_ms, 0x300);
 AM_FIELD_AT(struct NetConnection, send_payload_limit, 0x304);
 AM_FIELD_AT(struct NetConnection, direct_play_caps, 0x308);
-AM_FIELD_AT(struct NetConnection, field_0x30c, 0x30c);
+AM_FIELD_AT(struct NetConnection, padding_0x30c, 0x30c);
 AM_FIELD_AT(struct NetConnection, caps_max_buffer_size, 0x310);
-AM_FIELD_AT(struct NetConnection, field_0x314, 0x314);
-AM_FIELD_AT(struct NetConnection, field_0x318, 0x318);
-AM_FIELD_AT(struct NetConnection, field_0x31c, 0x31c);
-AM_FIELD_AT(struct NetConnection, field_0x320, 0x320);
-AM_FIELD_AT(struct NetConnection, field_0x324, 0x324);
+AM_FIELD_AT(struct NetConnection, padding_0x314, 0x314);
+AM_FIELD_AT(struct NetConnection, padding_0x318, 0x318);
+AM_FIELD_AT(struct NetConnection, padding_0x31c, 0x31c);
+AM_FIELD_AT(struct NetConnection, padding_0x320, 0x320);
+AM_FIELD_AT(struct NetConnection, padding_0x324, 0x324);
 AM_FIELD_AT(struct NetConnection, input_mode, 0x328);
-AM_FIELD_AT(struct NetConnection, field_0x32c, 0x32c);
+AM_FIELD_AT(struct NetConnection, padding_0x32c, 0x32c);
 AM_FIELD_AT(struct NetConnection, timeout_message_enabled, 0x330);
 AM_FIELD_AT(struct NetConnection, peak_send_rate, 0x334);
 AM_FIELD_AT(struct NetConnection, peak_receive_rate, 0x338);
@@ -1789,7 +1788,7 @@ struct Control {
             int16_t box_x;
             int16_t box_y;
             int16_t box_width;
-            int16_t field_0x302;
+            int16_t box_height;
         };
     };
     union {
@@ -1848,10 +1847,10 @@ AM_FIELD_AT(struct Control, key_accepted, 0x324);
 AM_FIELD_AT(struct Control, input_mode, 0x328);
 AM_FIELD_AT(struct Control, max_text_length, 0x32c);
 AM_FIELD_AT(struct Control, linked_control, 0x334);
-AM_STATIC_ASSERT(sizeof(struct Control) == 0x338, "Obj6a5050");
+AM_STATIC_ASSERT(sizeof(struct Control) == 0x338, "Control");
 
 struct ControlDescriptor {
-    uint32_t field_0x000;
+    uint32_t flags;
     int32_t font_index;
     int32_t background_color_index;
     uint8_t unknown_0x00c[0x18];
@@ -1860,11 +1859,11 @@ struct ControlDescriptor {
     uint8_t unknown_0x02c[0x104];
     struct Bounds text_bounds;
     int32_t handler_event3;
-    int32_t field_0x13c;
+    int32_t selection_key;
 };
 AM_FIELD_AT(struct ControlDescriptor, max_text_length, 0x24);
 AM_FIELD_AT(struct ControlDescriptor, text_bounds, 0x130);
-AM_STATIC_ASSERT(sizeof(struct ControlDescriptor) == 0x140, "Rec4c8c20");
+AM_STATIC_ASSERT(sizeof(struct ControlDescriptor) == 0x140, "ControlDescriptor");
 
 struct ControlColorScheme {
     int32_t label_color_index;
@@ -1874,9 +1873,9 @@ struct ControlColorScheme {
     int32_t alternate_state_color;
     int32_t alternate_text_color;
     int32_t background_color_index;
-    int32_t field_0x01c;
+    int32_t padding_0x01c;
 };
-AM_STATIC_ASSERT(sizeof(struct ControlColorScheme) == 0x20, "Rec4c8290");
+AM_STATIC_ASSERT(sizeof(struct ControlColorScheme) == 0x20, "ControlColorScheme");
 
 struct WeaponTypeRecord {
     int16_t reload_ms;
@@ -1900,7 +1899,7 @@ struct ActiveSound {
     union {
         uint16_t play_flags;
         struct {
-            uint8_t field_0x008_low;
+            uint8_t play_flags_low;
             uint8_t flags_high_byte_0x40;
         };
     };
@@ -2001,10 +2000,10 @@ AM_FIELD_AT(struct AiDefaultRecord, scenarios, 0xd4);
 
 struct Record419430GroupCount {
     uint8_t unknown_0x000[0x1a0];
-    uint32_t field_0x1a0;
+    uint32_t group_count;
     uint8_t unknown_0x1a4[0x24c];
 };
-AM_FIELD_AT(struct Record419430GroupCount, field_0x1a0, 0x1a0);
+AM_FIELD_AT(struct Record419430GroupCount, group_count, 0x1a0);
 AM_STATIC_ASSERT(sizeof(struct Record419430GroupCount) == 0x3f0, "Rec419430GroupCount");
 
 struct MissionSaveEntry {
@@ -2017,9 +2016,9 @@ AM_STATIC_ASSERT(sizeof(struct MissionSaveEntry) == 0xc8, "Rec419430Entry");
 
 struct Record419430LeafView {
     uint8_t unknown_0x000[0x10];
-    struct MissionSaveEntry field_0x010[4];
+    struct MissionSaveEntry army_entries[4];
 };
-AM_FIELD_AT(struct Record419430LeafView, field_0x010, 0x10);
+AM_FIELD_AT(struct Record419430LeafView, army_entries, 0x10);
 
 struct AnimationFrame {
     int16_t duration_ms;
@@ -2156,7 +2155,7 @@ struct SavedObjectRecord {
     uint32_t packed_position;
     uint32_t placed_position;
     union {
-        uint32_t field_0x014_dword;
+        uint32_t flags_and_ammo;
         struct {
             uint8_t object_flags;
             uint8_t relink_flags;
@@ -2164,7 +2163,7 @@ struct SavedObjectRecord {
         };
     };
     union {
-        uint32_t field_0x018_dword;
+        uint32_t saved_object_dword;
         uint8_t saved_object_byte;
     };
     AM_METHODS(SavedObjectRecord)
@@ -2206,7 +2205,7 @@ struct Sprite {
     int32_t grid_type;
     uint16_t draw_order;
     uint8_t mission_token_buffer[0x32];
-    int32_t grid_kind;
+    int32_t linked_grid_type;
     uint16_t time_ms;
     uint8_t unknown_0x076[2];
     struct DeferredAreaDamage *deferred_damage;
@@ -2235,7 +2234,7 @@ struct Sprite {
         int32_t x_motion_state;
         float x_fraction;
         struct {
-            int16_t field_0x0b8_word;
+            int16_t x_motion_word;
             int16_t signed_sprite_word;
         };
     };
@@ -2253,7 +2252,7 @@ struct Sprite {
     int16_t pivot_to_bottom;
     int16_t callback_sequence_id;
     int16_t callback_frame;
-    void (Sprite::*field_0x0d0)(void);
+    void (Sprite::*frame_callback)(void);
     struct Sprite *next;
     union {
         int32_t chain_root;
@@ -2305,7 +2304,7 @@ AM_FIELD_AT(struct Sprite, pivot_to_right, 0xc8);
 AM_FIELD_AT(struct Sprite, pivot_to_bottom, 0xca);
 AM_FIELD_AT(struct Sprite, callback_sequence_id, 0xcc);
 AM_FIELD_AT(struct Sprite, callback_frame, 0xce);
-AM_FIELD_AT(struct Sprite, field_0x0d0, 0xd0);
+AM_FIELD_AT(struct Sprite, frame_callback, 0xd0);
 AM_FIELD_AT(struct Sprite, next, 0xd4);
 AM_FIELD_AT(struct Sprite, chain_root, 0xd8);
 AM_FIELD_AT(struct Sprite, speed_mode, 0xdc);
@@ -2316,7 +2315,7 @@ AM_STATIC_ASSERT(sizeof(struct Sprite) == 0xe4, "ObjE4");
 struct KeyDispatchEntry {
     uint32_t key_min;
     uint32_t key_max;
-    void (AM_FASTCALL *field_0x008)(uint32_t value, uint32_t arg);
+    void (AM_FASTCALL *handler)(uint32_t value, uint32_t arg);
     uint32_t modifier_bits;
 };
 AM_STATIC_ASSERT(sizeof(struct KeyDispatchEntry) == 0x10, "KeyDispatchEntry");
@@ -2350,10 +2349,10 @@ AM_FIELD_AT(struct VehicleTypeRecord, hit_points, 0x08);
 AM_FIELD_AT(struct VehicleTypeRecord, forward_speed_limit, 0x12);
 AM_FIELD_AT(struct VehicleTypeRecord, weapon_count, 0x18);
 AM_FIELD_AT(struct VehicleTypeRecord, collision_weight, 0x24);
-AM_STATIC_ASSERT(sizeof(struct VehicleTypeRecord) == 0x28, "Rec504b44");
+AM_STATIC_ASSERT(sizeof(struct VehicleTypeRecord) == 0x28, "VehicleTypeRecord");
 
 struct Record4f7310 {
-    uint16_t field_0x000[16];
+    uint16_t word_table[16];
 };
 AM_STATIC_ASSERT(sizeof(struct Record4f7310) == 0x20, "VehicleSpriteTypeRecord");
 
@@ -2479,7 +2478,7 @@ struct ViewportShakeEntry {
     int32_t velocity_y;
     int32_t amplitude;
 };
-AM_STATIC_ASSERT(sizeof(struct ViewportShakeEntry) == 0x10, "Rec4b0320");
+AM_STATIC_ASSERT(sizeof(struct ViewportShakeEntry) == 0x10, "ViewportShakeEntry");
 
 struct TargetOwner {
     int32_t object_id;
@@ -2519,8 +2518,8 @@ AM_FIELD_AT(struct TargetNode, targeter_count, 0x22);
 AM_FIELD_AT(struct TargetNode, targeters, 0x24);
 
 struct GridCell {
-    uint32_t field_0x000;
-    uint32_t field_0x004;
+    uint32_t padding_0x000;
+    uint32_t padding_0x004;
     union {
         struct TargetNode *first_target_node;
         struct Sarge *first_object;
@@ -2559,7 +2558,7 @@ struct ObjectMessagePointPayload {
     int32_t override_point;
     union {
         uint16_t position_x_word;
-        uint32_t field_0x00c_dword;
+        uint32_t position_dword;
         struct {
             uint16_t position_x;
             uint16_t position_y;
@@ -2567,7 +2566,7 @@ struct ObjectMessagePointPayload {
     };
     union {
         uint16_t speed_word;
-        int32_t field_0x010_dword;
+        int32_t action_dword;
         struct {
             uint16_t override_speed;
             uint8_t sprite_angle;
@@ -2585,15 +2584,15 @@ AM_FIELD_AT(struct ObjectMessagePointPayload, speed_word, 0x10);
 AM_FIELD_AT(struct ObjectMessagePointPayload, sprite_angle, 0x12);
 AM_STATIC_ASSERT(sizeof(struct ObjectMessagePointPayload) == 0x14, "0x44b2b0: 20-byte message (len 0x14)");
 struct PlayerControlMessage {
-    uint32_t field_0x000;
-    uint32_t field_0x004;
+    uint32_t dispatch_code;
+    uint32_t padding_0x004;
     uint32_t player_flag;
 };
 AM_FIELD_AT(struct PlayerControlMessage, player_flag, 0x8);
 
 struct PlayerEnumerationName {
-    uint32_t field_0x000;
-    uint32_t field_0x004;
+    uint32_t padding_0x000;
+    uint32_t padding_0x004;
     const char *army_name;
 };
 AM_FIELD_AT(struct PlayerEnumerationName, army_name, 0x8);
@@ -2608,14 +2607,14 @@ struct MapObjectDamage {
 struct TrooperDamage {
     uint32_t attacker_id;
     uint16_t position_x;
-    uint16_t field_0x00e;
+    uint16_t position_y;
     uint16_t damage;
     uint8_t damage_type;
 };
 struct ObjectSoundMessage {
-    uint32_t field_0x008;
-    uint16_t field_0x00c;
-    uint16_t field_0x00e;
+    uint32_t padding_0x008;
+    uint16_t position_x;
+    uint16_t position_y;
     uint32_t sound_id;
     uint8_t explosion_sequence;
     uint8_t defer_sound;
@@ -2626,10 +2625,10 @@ struct ArmyDeployPosition {
     int16_t angle;
 };
 struct Message4346e0_k2_cd {
-    uint32_t field_0x008;
-    uint32_t field_0x00c;
-    uint32_t field_0x010;
-    uint8_t field_0x014;
+    uint32_t target_id;
+    uint32_t argument;
+    uint32_t position;
+    uint8_t direction_byte;
 };
 struct ArmyObjectDamage {
     uint32_t attacker_id;
@@ -2663,10 +2662,10 @@ struct ArmyObjectKill {
     uint32_t action;
 };
 struct Message4346e0_k6_c19 {
-    uint32_t field_0x008;
-    uint32_t field_0x00c;
-    uint32_t field_0x010;
-    uint16_t field_0x014;
+    uint32_t target_id;
+    uint32_t position;
+    uint32_t mode;
+    uint16_t weapon_use_count;
 };
 #pragma pack(push, 1)
 struct ArmyCounterEvent {
@@ -2712,10 +2711,10 @@ AM_FIELD_AT(struct ObjectMessage, payload.k6_c17.linked_object_id, 0x8);
 AM_FIELD_AT(struct ObjectMessage, payload.k6_c17.action, 0xc);
 AM_FIELD_AT(struct ObjectMessage, payload.k6_c17.position, 0x10);
 AM_FIELD_AT(struct ObjectMessage, payload.k6_c17.direction, 0x14);
-AM_FIELD_AT(struct ObjectMessage, payload.k6_c19.field_0x008, 0x8);
-AM_FIELD_AT(struct ObjectMessage, payload.k6_c19.field_0x00c, 0xc);
-AM_FIELD_AT(struct ObjectMessage, payload.k6_c19.field_0x010, 0x10);
-AM_FIELD_AT(struct ObjectMessage, payload.k6_c19.field_0x014, 0x14);
+AM_FIELD_AT(struct ObjectMessage, payload.k6_c19.target_id, 0x8);
+AM_FIELD_AT(struct ObjectMessage, payload.k6_c19.position, 0xc);
+AM_FIELD_AT(struct ObjectMessage, payload.k6_c19.mode, 0x10);
+AM_FIELD_AT(struct ObjectMessage, payload.k6_c19.weapon_use_count, 0x14);
 AM_FIELD_AT(struct ObjectMessage, payload.k6_14.killer_army, 0x8);
 AM_FIELD_AT(struct ObjectMessage, payload.k6_14.position, 0xc);
 AM_FIELD_AT(struct ObjectMessage, payload.k6_14.action, 0x10);
@@ -2828,7 +2827,7 @@ struct MapObject {
     int32_t rect_right;
     int32_t rect_bottom;
     uint8_t unknown_0x0a8[0x10];
-    int16_t field_0x0b8;
+    int16_t record_key;
     uint8_t unknown_0x0ba[2];
     struct MapObject *next_peer;
     struct MapObject *previous_object;
@@ -2846,7 +2845,7 @@ AM_FIELD_AT(struct MapObject, pickup_flags, 0x70);
 AM_FIELD_AT(struct MapObject, army_index, 0x74);
 AM_FIELD_AT(struct MapObject, embedded_sprite, 0x7c);
 AM_FIELD_AT(struct MapObject, position_x, 0x8c);
-AM_FIELD_AT(struct MapObject, field_0x0b8, 0xb8);
+AM_FIELD_AT(struct MapObject, record_key, 0xb8);
 AM_FIELD_AT(struct MapObject, layer, 0xc8);
 AM_FIELD_AT(struct MapObject, drop_time, 0xcc);
 AM_FIELD_AT(struct MapObject, name, 0x5c);
@@ -2882,7 +2881,7 @@ struct ActiveAnimation {
 AM_STATIC_ASSERT(sizeof(struct ActiveAnimation) == 8, "0x40da9f: add esi, 8");
 
 struct ObjectHeader {
-    uint32_t field_0x000;
+    uint32_t object_id;
     union {
         uint32_t position;
         int16_t xy[2];
@@ -3042,7 +3041,7 @@ struct MarkerRgb {
     uint8_t blue;
     uint8_t unknown_0x009[0x1b];
 };
-AM_STATIC_ASSERT(sizeof(struct MarkerRgb) == 0x24, "Rec4b4908 stride at 0x43891b");
+AM_STATIC_ASSERT(sizeof(struct MarkerRgb) == 0x24, "MarkerRgb stride at 0x43891b");
 
 struct MapView {
     uint32_t image_state;
@@ -3050,7 +3049,7 @@ struct MapView {
         struct Image image;
         struct {
             uint8_t unknown_0x004[0x13];
-            uint8_t field_0x017[2];
+            uint8_t unknown_0x017[2];
             uint8_t unknown_0x019[0xb];
             int32_t image_width;
             int32_t image_height;
@@ -3107,7 +3106,7 @@ struct SmackerHandle {
     uint32_t height;
     uint32_t last_frame;
     uint8_t unknown_0x010[0x58];
-    uint32_t field_0x068;
+    uint32_t palette_changed;
     union {
         struct {
             uint8_t unknown_0x06c[0x308];
@@ -3122,7 +3121,7 @@ struct SmackerHandle {
 AM_FIELD_AT(struct SmackerHandle, width, 0x04);
 AM_FIELD_AT(struct SmackerHandle, height, 0x08);
 AM_FIELD_AT(struct SmackerHandle, last_frame, 0x0c);
-AM_FIELD_AT(struct SmackerHandle, field_0x068, 0x68);
+AM_FIELD_AT(struct SmackerHandle, palette_changed, 0x68);
 AM_FIELD_AT(struct SmackerHandle, frame_index, 0x374);
 
 struct MoviePlayer;
@@ -3161,8 +3160,8 @@ struct MoviePaletteVtable {
     void (*slot_0x10)(void);
     void (*slot_0x14)(void);
     void (AM_STDCALL *slot_0x18)(struct MoviePalette *self,
-                                  uint32_t arg_0, uint32_t arg_4,
-                                  uint32_t arg_8, void *arg_c);
+                                  uint32_t flags, uint32_t start_entry,
+                                  uint32_t entry_count, void *entries);
     void (*slot_0x1c)(void);
     void (*slot_0x20)(void);
     void (*slot_0x24)(void);
@@ -3327,7 +3326,7 @@ struct RemainsSlot {
         };
     };
     union {
-        uint32_t field_0x008_word;
+        uint32_t next_index_dword;
         int16_t next_index;
     };
     AM_METHODS(RemainsSlot)
@@ -3365,9 +3364,9 @@ struct FlashSlot {
     struct FlashSprite *sprite;
     uint8_t unknown_0x024[4];
     uint32_t owner_id;
-    int16_t field_0x02c;
-    int16_t field_0x02e;
-    int16_t field_0x030;
+    int16_t padding_0x02c;
+    int16_t padding_0x02e;
+    int16_t padding_0x030;
     uint8_t unknown_0x032[2];
 };
 AM_STATIC_ASSERT(sizeof(struct FlashSlot) == 0x34, "0x44c710 slot stride");
@@ -3380,7 +3379,7 @@ struct Point16 {
 AM_STATIC_ASSERT(sizeof(struct Point16) == 4, "0x44e5b0 table stride");
 
 struct DirectionalBitmapSet {
-    uint32_t field_0x000;
+    uint32_t padding_0x000;
     uint8_t unknown_0x004[4];
     uint32_t filename_prefix;
     int32_t direction_count;
@@ -3393,7 +3392,7 @@ struct AiKeyEntry {
     int16_t category_key;
     int16_t variant_key;
     int16_t stage_index;
-    int16_t field_0x006;
+    int16_t defined_flag;
     int16_t layer;
     int16_t hit_points;
     uint8_t height;
@@ -3552,15 +3551,15 @@ struct TreeInsertRequest {
     uint32_t parent_item;
     uint32_t insert_after;
     uint32_t item_mask;
-    uint32_t field_0x00c;
-    uint32_t field_0x010;
-    uint32_t field_0x014;
-    uint32_t field_0x018;
-    uint32_t field_0x01c;
-    uint32_t field_0x020;
-    uint32_t field_0x024;
-    uint32_t field_0x028;
-    uint32_t field_0x02c;
+    uint32_t item_handle;
+    uint32_t item_state;
+    uint32_t item_state_mask;
+    uint32_t item_text;
+    uint32_t item_text_capacity;
+    uint32_t item_image;
+    uint32_t item_selected_image;
+    uint32_t item_child_count;
+    uint32_t item_payload;
 };
 AM_STATIC_ASSERT(sizeof(struct TreeInsertRequest) == 0x30, "0x451060: 48-byte SendMessageA lParam block");
 
@@ -3575,12 +3574,12 @@ AM_FIELD_AT(struct PalettePair, draw_palette, 0x4);
 AM_STATIC_ASSERT(sizeof(struct PalettePair) == 8, "0x408448/0x408453: CMainFrame+0xf0 and +0xf8");
 
 struct KeywordEntry {
-    uint32_t field_0x000;
+    uint32_t padding_0x000;
     uint32_t argument;
-    void (AM_FASTCALL *field_0x008)(uint32_t arg);
+    void (AM_FASTCALL *callback)(uint32_t arg);
 };
 AM_FIELD_AT(struct KeywordEntry, argument, 0x4);
-AM_FIELD_AT(struct KeywordEntry, field_0x008, 0x8);
+AM_FIELD_AT(struct KeywordEntry, callback, 0x8);
 
 struct ThingToDoRecord {
     uint8_t unknown_0x000[0x44];
@@ -3683,7 +3682,7 @@ struct UnitRecord {
     union {
         uint32_t alternate_type;
         struct {
-            uint16_t field_0x004_low;
+            uint16_t alternate_type_low;
             uint16_t key;
         };
     };
@@ -3691,7 +3690,7 @@ struct UnitRecord {
     int16_t trooper_count;
     union {
         uint16_t speed_first;
-        uint8_t field_0x00c_low;
+        uint8_t speed_first_low_byte;
     };
     uint16_t speed_second;
     uint16_t speed_third;
@@ -3711,18 +3710,18 @@ struct WeaponRecord {
     union {
         uint32_t first_weapon_id;
         struct {
-            uint16_t field_0x000;
-            uint16_t field_0x002;
+            uint16_t unused_000;
+            uint16_t rate_of_fire;
         };
     };
     union {
         uint32_t second_weapon_id;
         struct {
-            uint16_t field_0x004_low;
-            uint16_t field_0x006;
+            uint16_t second_weapon_id_low;
+            uint16_t key;
         };
     };
-    uint16_t field_0x008;
+    uint16_t unused_008;
     uint16_t unused_00a;
     union {
         uint16_t acceleration_or_target;
@@ -3734,7 +3733,7 @@ struct WeaponRecord {
         uint16_t speed_or_target;
         struct {
             uint8_t damage_decrease_rate;
-            uint8_t field_0x013;
+            uint8_t padding_0x013;
         };
     };
     uint16_t unused_014;
@@ -3778,25 +3777,25 @@ struct StrategicObject {
 AM_FIELD_AT(struct StrategicObject, strategic_flags, 0x24);
 AM_FIELD_AT(struct StrategicObject, flags_070, 0x70);
 struct KeyValueBuffer {
-    uint32_t field_0x000;
+    uint32_t padding_0x000;
     uint32_t entry_count;
 };
-AM_FIELD_AT(struct KeyValueBuffer, field_0x000, 0x00);
+AM_FIELD_AT(struct KeyValueBuffer, padding_0x000, 0x00);
 AM_FIELD_AT(struct KeyValueBuffer, entry_count, 0x04);
 
 struct FirstFileBlock {
-    uint32_t field_0x000;
+    uint32_t padding_0x000;
     uint32_t entry_count;
 };
-AM_FIELD_AT(struct FirstFileBlock, field_0x000, 0x00);
+AM_FIELD_AT(struct FirstFileBlock, padding_0x000, 0x00);
 AM_FIELD_AT(struct FirstFileBlock, entry_count, 0x04);
 struct Record421ef0 {
     uint8_t unknown_0x000[0x18];
-    uint16_t field_0x018;
-    uint16_t field_0x01a;
+    uint16_t ammo_first;
+    uint16_t ammo_second;
 };
-AM_FIELD_AT(struct Record421ef0, field_0x018, 0x018);
-AM_FIELD_AT(struct Record421ef0, field_0x01a, 0x01a);
+AM_FIELD_AT(struct Record421ef0, ammo_first, 0x018);
+AM_FIELD_AT(struct Record421ef0, ammo_second, 0x01a);
 
 struct WordPairRecord {
     uint8_t unknown_0x000[0x1c];
@@ -3816,21 +3815,21 @@ AM_FIELD_AT(struct CellHitNode, next, 0x060);
 AM_STATIC_ASSERT(sizeof(struct CellHitNode) == 0x64, "0x41ae42: link at +0x60");
 
 struct ObjAudioStream {
-    uint8_t field_0x000[0x0c];
+    uint8_t padding_0x000[0x0c];
     uint8_t flags_00c;
 };
 
 struct CampaignDescriptor {
     uint32_t enabled;
     uint16_t selection_key;
-    uint16_t field_0x006;
-    uint8_t field_0x008[4];
+    uint16_t padding_0x006;
+    uint8_t padding_0x008[4];
     char text[0x40];
 };
 
 struct SlotTable {
     int16_t slot_count;
-    uint16_t field_0x002;
+    uint16_t padding_0x002;
     struct SlotEntry *slots;
     AM_METHODS(SlotTable)
 };
@@ -3840,10 +3839,10 @@ AM_STATIC_ASSERT(sizeof(struct SlotTable) == 0x8, "0x429400: count word and entr
 
 struct SlotEntry {
     uint16_t key;
-    uint16_t field_0x002;
+    uint16_t padding_0x002;
     uint32_t slot_payload;
     uint8_t borrowed;
-    uint8_t field_0x009[3];
+    uint8_t padding_0x009[3];
 };
 AM_FIELD_AT(struct SlotEntry, key, 0x0);
 AM_FIELD_AT(struct SlotEntry, slot_payload, 0x4);
@@ -3851,13 +3850,13 @@ AM_FIELD_AT(struct SlotEntry, borrowed, 0x8);
 AM_STATIC_ASSERT(sizeof(struct SlotEntry) == 0xc, "0x429400: stride 12");
 
 struct LibFile {
-    uint32_t field_0x000_0x00b[3];
+    uint32_t unknown_0x000[3];
     uint32_t stream_flags;
 };
 AM_FIELD_AT(struct LibFile, stream_flags, 0xc);
 
 struct BitmapSequence {
-    uint32_t field_0x000;
+    uint32_t unknown_0x000;
     uint8_t unknown_0x004[4];
     uint32_t filename_prefix;
     int32_t frame_count;
@@ -3872,7 +3871,7 @@ struct ImpactEffectSpec {
     uint32_t effect_argument;
     uint32_t entry_count;
 };
-AM_STATIC_ASSERT(sizeof(struct ImpactEffectSpec) == 0x10, "Rec445a50");
+AM_STATIC_ASSERT(sizeof(struct ImpactEffectSpec) == 0x10, "ImpactEffectSpec");
 
 struct DrawBounds {
     int32_t left;
@@ -3884,7 +3883,7 @@ AM_STATIC_ASSERT(sizeof(struct DrawBounds) == 0x10, "Rec42e950Area");
 
 struct DrawListNode {
     void *column_start;
-    uint32_t field_0x004;
+    uint32_t padding_0x004;
     struct DrawListNode *next;
 };
 AM_STATIC_ASSERT(sizeof(struct DrawListNode) == 0xc, "DrawListNode");
@@ -3924,15 +3923,15 @@ struct PlayerRosterEntry {
     int32_t player_id;
     int32_t army_slot;
     int32_t unused_008;
-    uint8_t field_0x00c[4];
+    uint8_t padding_0x00c[4];
     char army_name[0x20];
 };
 AM_STATIC_ASSERT(sizeof(struct PlayerRosterEntry) == 0x30, "0x425d97: add ebx,0x30");
 struct PlayerRosterMessage {
-    uint8_t field_0x000[8];
+    uint8_t padding_0x000[8];
     int32_t slot_count;
     int32_t sender_player_id;
-    uint8_t field_0x010[4];
+    uint8_t padding_0x010[4];
     int32_t clear_rule_acks;
     char rule_name[0x20];
     char map_name[0x20];
@@ -3956,17 +3955,17 @@ AM_STATIC_ASSERT(sizeof(struct PaletteRemapRecord) == 0x8, "0x418b10 record");
 
 struct Record4b0238 {
     uint32_t base_index;
-    uint32_t field_0x004;
+    uint32_t damage_scale;
 };
 AM_FIELD_AT(struct Record4b0238, base_index, 0x0);
-AM_FIELD_AT(struct Record4b0238, field_0x004, 0x4);
+AM_FIELD_AT(struct Record4b0238, damage_scale, 0x4);
 AM_STATIC_ASSERT(sizeof(struct Record4b0238) == 0x8, "0x40d550 record");
 
 struct PaletteColor {
     uint8_t red;
     uint8_t green;
     uint8_t blue;
-    uint8_t field_0x003;
+    uint8_t padding_0x003;
 };
 AM_STATIC_ASSERT(sizeof(struct PaletteColor) == 0x4, "0x418b10 colour entry");
 
@@ -4022,24 +4021,24 @@ struct MissionDeployment {
 AM_STATIC_ASSERT(sizeof(struct MissionDeployment) == 0x6c, "MissionDeployment");
 struct DamageRectEntry {
     struct tagRECT rect;
-    uint16_t field_0x010;
+    uint16_t padding_0x010;
     uint16_t next_index;
 };
 AM_FIELD_AT(struct DamageRectEntry, rect, 0x000);
 AM_FIELD_AT(struct DamageRectEntry, next_index, 0x012);
 AM_STATIC_ASSERT(sizeof(struct DamageRectEntry) == 0x14, "0x42e380: damage rectangle stride");
 
-struct Obj43b010Child {
-    uint32_t field_0x000;
+struct ObjectChildRecord {
+    uint32_t padding_0x000;
     uint32_t child_payload;
 };
-AM_FIELD_AT(struct Obj43b010Child, child_payload, 0x004);
+AM_FIELD_AT(struct ObjectChildRecord, child_payload, 0x004);
 
-struct Obj43b010 {
+struct ObjectChildHolder {
     uint8_t unknown_0x000[0x10];
-    struct Obj43b010Child *child;
+    struct ObjectChildRecord *child;
 };
-AM_FIELD_AT(struct Obj43b010, child, 0x010);
+AM_FIELD_AT(struct ObjectChildHolder, child, 0x010);
 
 struct JoinDialog {
     uint8_t unknown_0x000[0x1c];

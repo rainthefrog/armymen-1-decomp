@@ -25,16 +25,16 @@ uint32_t ObjUntyped::Lobby_InitHostScreen(void)
     for (int32_t i = 0; i < 4; i++)
         g_netConnection->rule_ack_flags[i] = 0;
 
-    struct Screen *screen = Screen_Create((uint32_t)a_4d325c, g_hostLobbyScreenFlags);
+    struct Screen *screen = Screen_Create((uint32_t)g_hostLobbyScreenSpec, g_hostLobbyScreenFlags);
     *screen_out = screen;
     screen->state_index = 5;
-    Screen_ApplyDescriptor(screen, (const struct ScreenDescriptor *)a_4d3258);
+    Screen_ApplyDescriptor(screen, (const struct ScreenDescriptor *)g_hostLobbyDescriptor);
 
     struct Control *item = (struct Control *)screen->groups[13]->children[0];
-    int16_t selection_index = (int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+    int16_t selection_index = (int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
     uint32_t selection_entry = 0xf;
     if (selection_index != -1)
-        selection_entry = ((const uint32_t *)a_4d3780)[selection_index];
+        selection_entry = ((const uint32_t *)g_armySlotColors)[selection_index];
     for (int32_t state = 0; state < 5; state++)
         Control_SetStateColor(item, state, selection_entry);
 
@@ -45,11 +45,11 @@ uint32_t ObjUntyped::Lobby_InitHostScreen(void)
         pos.y = (int16_t)(pos.y + 20);
     }
 
-    memset(a_6a5704, 0, 0x87 * sizeof(uint32_t));
+    memset(g_unused_6a5704Address, 0, 0x87 * sizeof(uint32_t));
     for (int32_t i = 0; i < 6; i++)
-        ((char **)a_6a570c)[i] = (char *)a_6a571c + i * 0x81;
+        ((char **)g_chatLines)[i] = (char *)g_chatLineBuffers + i * 0x81;
     g_chatLineCount = 0;
-    ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_fn_4088e0(a_4c5ff0);
+    ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_InstallInputHandlers(g_lobbyHandlerTable);
     ((struct ObjUntyped *)((struct GameWnd *)g_mainFrame))->CMainFrame_SetKeyCallback((uint32_t)Screen_FilterVirtualKey);
     screen->needs_redraw = 1;
 
@@ -82,7 +82,7 @@ uint32_t ObjUntyped::Lobby_LeaveHostScreen(void)
         g_mainFrame->timer_id = 0;
     }
     ((struct ObjUntyped *)((void *)screen))->Screen_ReleaseAndClear();
-    ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback(0);
     Audio_OpenAndRestoreCategories();
     return 1;
@@ -118,26 +118,26 @@ uint32_t ObjUntyped::Lobby_InitClientScreen(void)
     ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_GetWindowHandle();
     ((struct ObjUntyped *)((int32_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
 
-    struct Screen *screen = Screen_Create((uint32_t)a_4d33dc, g_clientLobbyDescriptor);
+    struct Screen *screen = Screen_Create((uint32_t)g_clientLobbyScreenSpec, g_clientLobbyDescriptor);
     *(struct Screen **)screen_out = screen;
     screen->state_index = 6;
     Screen_ApplyDescriptor(screen, (const struct ScreenDescriptor *)&g_clientLobbyDescriptor);
 
     struct Control *item = (struct Control *)(screen->groups[13]->children[0]);
-    int16_t selection_index = (int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
-    uint32_t selection_entry = selection_index == -1 ? 15 : ((const uint32_t *)a_4d3780)[selection_index];
+    int16_t selection_index = (int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
+    uint32_t selection_entry = selection_index == -1 ? 15 : ((const uint32_t *)g_armySlotColors)[selection_index];
     Control_SetStateColor(item, 0, selection_entry);
     Control_SetStateColor(item, 1, selection_entry);
     Control_SetStateColor(item, 2, selection_entry);
     Control_SetStateColor(item, 4, selection_entry);
     Control_SetStateColor(item, 3, selection_entry);
 
-    memset(a_6a5704, 0, 0x87 * sizeof(uint32_t));
+    memset(g_unused_6a5704Address, 0, 0x87 * sizeof(uint32_t));
     for (int32_t i = 0; i < 6; i++)
-        ((char **)a_6a570c)[i] = (char *)a_6a571c + i * 0x81;
+        ((char **)g_chatLines)[i] = (char *)g_chatLineBuffers + i * 0x81;
     g_chatLineCount = 0;
 
-    ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_fn_4088e0(a_4c5ff0);
+    ((struct ObjUntyped *)((int32_t)g_mainFrame))->CMainFrame_InstallInputHandlers(g_lobbyHandlerTable);
     ((struct ObjUntyped *)((struct GameWnd *)g_mainFrame))->CMainFrame_SetKeyCallback((uint32_t)Screen_FilterVirtualKey);
     screen->needs_redraw = 1;
 
@@ -170,7 +170,7 @@ uint32_t ObjUntyped::Lobby_LeaveClientScreen(void)
     }
 
     ((struct ObjUntyped *)((void *)screen))->Screen_ReleaseAndClear();
-    ((struct ObjUntyped *)((int32_t)mw))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)((int32_t)mw))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)(mw))->CMainFrame_SetKeyCallback(0);
     Audio_OpenAndRestoreCategories();
 
@@ -213,7 +213,7 @@ uint32_t Control::Lobby_SelectArmy(void)
     struct Control * army_control = this;
 
     int32_t selection_index = army_control->selection_key;
-    int32_t current_selection = (int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+    int32_t current_selection = (int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
 
     if (selection_index == current_selection) {
         Net_GetRemotePlayerSlot((uint32_t)g_netConnection->local_slot_player_id);
@@ -226,7 +226,7 @@ uint32_t Control::Lobby_SelectArmy(void)
             struct Widget *group = g_screen->groups[i];
             if (group != NULL) {
                 struct Control *item = (struct Control *)group->children[0];
-                if (item != NULL && ((struct Control *)(item))->Control_GetState() != 2) {
+                if (item != NULL && ((struct Control *)(item))->GetState() != 2) {
                     Control_SetState(item, 0);
                 }
             }
@@ -236,7 +236,7 @@ uint32_t Control::Lobby_SelectArmy(void)
     army_control->needs_redraw = 1;
     army_control->flags |= 0x800u;
 
-    ((struct ObjUntyped *)((uint32_t)selection_index))->g_507ac0_SetAndSendPacketIfNet_425ec0();
+    ((struct ObjUntyped *)((uint32_t)selection_index))->Net_RequestArmySlot();
 
     if (g_netConnection->is_host != 0) {
         Lobby_RefreshFocusedHostScreen();
@@ -247,10 +247,10 @@ uint32_t Control::Lobby_SelectArmy(void)
 }
 
 /* 0x4668b0 */
-uint32_t AM_FASTCALL Lobby_StartCampaign(uint32_t start_control, uint32_t arg_2)
+uint32_t AM_FASTCALL Lobby_StartCampaign(uint32_t start_control, uint32_t unused_edx)
 {
     struct Control *obj = (struct Control *)(uintptr_t)start_control;
-    (void)arg_2;
+    (void)unused_edx;
 
     if (g_campaignStartAllowed == 0 || ((struct NetConnection *)(g_netConnection))->Net_AreAllPlayersUnready() == 0) {
         Control_SetState(obj, 0);
@@ -283,8 +283,8 @@ uint32_t AM_FASTCALL Lobby_StartCampaign(uint32_t start_control, uint32_t arg_2)
 /* 0x4669b0 */
 uint32_t ObjUntyped::Lobby_Disconnect(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    (void)arg_1;
+    uint32_t unused_ecx = (uint32_t)this;
+    (void)unused_ecx;
 
     struct NetConnection *connection = g_netConnection;
     int32_t was_connected = connection->lobby_connected;
@@ -315,7 +315,7 @@ uint32_t Control::Lobby_SelectRule(void)
         return 0;
 
     memset(&record, 0, sizeof(record));
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
     strcpy(rule_basename, rule_control->text);
     if (rule_basename[0] == '\0')
         return 0xffffffff;
@@ -330,15 +330,15 @@ uint32_t Control::Lobby_SelectRule(void)
             g_game->map_header_checksum = ((struct ObjUntyped *)(g_game->map_filename.data))->Map_ReadFormChecksum();
         } else {
             strcpy(record.bitmap_name, (const char *)(uintptr_t)g_defaultPreviewBasename);
-            ((struct ObjUntyped *)(&g_game->map_filename))->CString_AssignSz((const char *)a_4fe728);
+            ((struct ObjUntyped *)(&g_game->map_filename))->CString_AssignSz((const char *)g_mapFilenameFallback);
         }
     } else {
         strcpy(record.bitmap_name, (const char *)(uintptr_t)g_defaultPreviewBasename);
     }
 
-    g_unused_6a5b7c = 0;
+    g_ruleSelectionResetWord = 0;
     g_netConnection->local_rule_ack = 1;
-    memcpy(record.bitmap_name + strlen(record.bitmap_name), s_4d3a8c, strlen(s_4d3a8c) + 1);
+    memcpy(record.bitmap_name + strlen(record.bitmap_name), g_previewBitmapSuffix, strlen(g_previewBitmapSuffix) + 1);
     if (Widget_LoadNamedImage((uint32_t)(uintptr_t)g_screen->groups[0], (int32_t)(uintptr_t)&record))
         g_campaignStartAllowed = 0;
 
@@ -371,7 +371,7 @@ uint32_t Control::Lobby_ScrollRulesUp(void)
     if (g_ruleScrollIndex != 0) {
         int32_t rule_index = (int32_t)(g_ruleScrollIndex - 1);
         struct Widget *panel = g_screen->groups[19];
-        char **rule_names = (char **)a_6a5a98;
+        char **rule_names = (char **)g_ruleNames;
         int32_t child_index;
         g_ruleScrollIndex = (uint32_t)rule_index;
         for (child_index = 0; child_index < panel->child_count; child_index++, rule_index++) {
@@ -393,13 +393,13 @@ uint32_t Control::Lobby_ScrollRulesUp(void)
             }
             item->needs_redraw = 1;
         }
-        ((struct Widget *)((int32_t)(uintptr_t)panel))->Widget_RequestRedraw();
+        ((struct Widget *)((int32_t)(uintptr_t)panel))->RequestRedraw();
     } else {
         Audio_PlaySound(0x3f0, 0x4001);
     }
     Control_SetState(scroll_control, 0);
     scroll_control->needs_redraw = 1;
-    ((struct Widget *)((int32_t)(uintptr_t)g_screen->groups[20]))->Widget_RequestRedraw();
+    ((struct Widget *)((int32_t)(uintptr_t)g_screen->groups[20]))->RequestRedraw();
     return 0;
 }
 
@@ -413,7 +413,7 @@ uint32_t Control::Lobby_ScrollRulesDown(void)
         g_ruleScrollIndex = (uint32_t)rule_index;
 
         struct Widget *panel = g_screen->groups[19];
-        char **rule_names = (char **)a_6a5a98;
+        char **rule_names = (char **)g_ruleNames;
         int32_t child_index;
 
         for (child_index = 0; child_index < panel->child_count; child_index++, rule_index++) {
@@ -436,25 +436,25 @@ uint32_t Control::Lobby_ScrollRulesDown(void)
             }
             item->needs_redraw = 1;
         }
-        ((struct Widget *)((int32_t)(uintptr_t)panel))->Widget_RequestRedraw();
+        ((struct Widget *)((int32_t)(uintptr_t)panel))->RequestRedraw();
     } else {
         Audio_PlaySound(0x3f0, 0x4001);
     }
 
     Control_SetState(scroll_control, 0);
     scroll_control->needs_redraw = 1;
-    ((struct Widget *)((int32_t)(uintptr_t)g_screen->groups[20]))->Widget_RequestRedraw();
+    ((struct Widget *)((int32_t)(uintptr_t)g_screen->groups[20]))->RequestRedraw();
     return 0;
 }
 
 /* 0x467010 */
-uint32_t ReturnConst_0_467010(void)
+uint32_t Lobby_ReturnZero1(void)
 {
     return 0;
 }
 
 /* 0x467020 */
-uint32_t ReturnConst_0_467020(void)
+uint32_t Lobby_ReturnZero2(void)
 {
     return 0;
 }
@@ -475,13 +475,13 @@ uint32_t Screen::Lobby_UpdateArmyControlStates(void)
             if (player_id == 0 || player_id == -1)
                 continue;
 
-            if ((int16_t)((struct ObjUntyped *)(slot_index))->Obj4b4188_GetArray218Entry_418bb0() == group_index && slot_index != 0) {
+            if ((int16_t)((struct ObjUntyped *)(slot_index))->Army_GetSlotMapping() == group_index && slot_index != 0) {
                 control_state = Control_SetState(object, 0);
                 break;
             }
 
-            if ((int16_t)((struct ObjUntyped *)(slot_index))->Obj4b4188_GetArray218Entry_418bb0() == group_index && slot_index == 0) {
-                control_state = ((struct Control *)((int32_t)(intptr_t)object))->Control_GetState();
+            if ((int16_t)((struct ObjUntyped *)(slot_index))->Army_GetSlotMapping() == group_index && slot_index == 0) {
+                control_state = ((struct Control *)((int32_t)(intptr_t)object))->GetState();
                 break;
             }
         }
@@ -512,11 +512,11 @@ uint32_t Screen::Lobby_UpdateArmyBitmaps(void)
             g_netConnection->player_ids[slot_index] == -1) {
             bitmap_name = g_noSelectionBitmap;
         } else {
-            selection_index = (int16_t)((struct ObjUntyped *)((uint32_t)slot_index))->Obj4b4188_GetArray218Entry_418bb0();
+            selection_index = (int16_t)((struct ObjUntyped *)((uint32_t)slot_index))->Army_GetSlotMapping();
             if (selection_index == -1)
                 bitmap_name = g_noSelectionBitmap;
             else
-                bitmap_name = ((uint32_t *)a_4d3790)[selection_index];
+                bitmap_name = ((uint32_t *)g_armySelectionBitmaps)[selection_index];
         }
 
         Control_SetStateImage((uint32_t)object, 0, bitmap_name);
@@ -563,8 +563,8 @@ uint32_t Lobby_RefreshFocusedPlayerLabels(void)
                 return 0;
             }
         }
-        if (*(uint32_t *)a_6a5944 != 0) {
-            ((struct Screen *)(*(uint32_t *)a_6a5944))->Lobby_UpdatePlayerLabels();
+        if (*(uint32_t *)g_screenAddress != 0) {
+            ((struct Screen *)(*(uint32_t *)g_screenAddress))->Lobby_UpdatePlayerLabels();
         }
     }
     return 0;
@@ -676,7 +676,7 @@ static int rule_name_matches(char *path, const char *name)
 uint32_t Screen::Lobby_ScanRuleFiles(void)
 {
     struct Screen * screen = this;
-    char **rule_names = (char ** )(a_6a5a98);
+    char **rule_names = (char ** )(g_ruleNames);
     union {
         char search_pattern[0x8c + sizeof(WIN32_FIND_DATAA)];
         struct {
@@ -693,8 +693,8 @@ uint32_t Screen::Lobby_ScanRuleFiles(void)
     int32_t list_index;
 
     Lobby_FreeRuleNames();
-    copy_string(scratch.search_pattern, s_4d3a94);
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    copy_string(scratch.search_pattern, g_ruleFilePattern);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
     HANDLE search_handle = imp_FindFirstFileA(scratch.search_pattern, file_match);
     if (search_handle != INVALID_HANDLE_VALUE) {
         while ((int32_t)g_ruleNameCount < 0x30) {
@@ -792,7 +792,7 @@ uint32_t AM_FASTCALL Net_ReportRemoteMapError(int32_t error_code, uint32_t rule_
     char chat_line[0x7f];
     char error_text[0x40];
     const char *format_argument = (const char *)(uintptr_t)rule_filename;
-    const char *name_separator = (const char *)a_4cff8c;
+    const char *name_separator = (const char *)g_chatNameSeparator;
     uint32_t selection_index;
     size_t text_length;
     const char *error_format;
@@ -807,11 +807,11 @@ uint32_t AM_FASTCALL Net_ReportRemoteMapError(int32_t error_code, uint32_t rule_
     memcpy(chat_line + 1 + strlen(chat_line + 1), name_separator, text_length + 1);
 
     if (error_code == 1)
-        error_format = s_4d3a9c;
+        error_format = g_damagedMapFormat;
     else if (error_code == 2)
-        error_format = s_4d3ab8;
+        error_format = g_missingMapFormat;
     else if (error_code == 3)
-        error_format = s_4d3ad4;
+        error_format = g_damagedScriptFormat;
     else
         error_format = (const char *)(uintptr_t)0;
 
@@ -864,7 +864,7 @@ int32_t MapPreview::Lobby_ValidateMap(void)
 {
     struct MapPreview * preview_out = this;
     memset(preview_out, 0, sizeof(*preview_out));
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
 
     struct Game *game = g_game;
     char *map_name = game->map_filename.data;
@@ -896,10 +896,10 @@ int32_t MapPreview::Lobby_ValidateMap(void)
             map_basename[filename_length - 4] = '\0';
 
         strcpy(preview_out->bitmap_name, map_basename);
-        strcpy(preview_out->bitmap_name + strlen(preview_out->bitmap_name), s_4d3a8c);
+        strcpy(preview_out->bitmap_name + strlen(preview_out->bitmap_name), g_previewBitmapSuffix);
         Net_SendMapValidationSuccess();
     } else if (map_status != 3) {
-        strcpy(preview_out->bitmap_name, s_4d37a8);
+        strcpy(preview_out->bitmap_name, g_defaultPreviewBitmap);
     }
 
     return map_status;
@@ -938,7 +938,7 @@ uint32_t Screen::Lobby_DrawChatLines(void)
     struct Widget *group = screen->groups[14];
     if (group == NULL)
         return 0;
-    const struct Bounds *widget_bounds = ((struct Widget *)(group))->Widget_GetBox();
+    const struct Bounds *widget_bounds = ((struct Widget *)(group))->GetBox();
     if (widget_bounds == NULL)
         return 0;
 
@@ -958,11 +958,11 @@ uint32_t Screen::Lobby_DrawChatLines(void)
 
     uint32_t line_color = 0;
     for (int32_t i = 0; i < (int32_t)g_chatLineCount; ++i) {
-        char *chat_line = ((char **)a_6a570c)[i];
+        char *chat_line = ((char **)g_chatLines)[i];
         if (*chat_line == '\0')
             continue;
         if ((int8_t)*chat_line > 0 && (int8_t)*chat_line < 0x20) {
-            line_color = ((const uint32_t *)a_4d376c)[(int8_t)*chat_line];
+            line_color = ((const uint32_t *)g_chatLineColors)[(int8_t)*chat_line];
             ++chat_line;
         }
         memcpy(text_buffer, chat_line, 0x80);
@@ -982,7 +982,7 @@ uint32_t ObjUntyped::Lobby_ReloadRuleIfChanged(void)
     int32_t basename_length;
     const char *rule = g_game->rule_filename.data;
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
     while (rule[filename_length] != '\0')
         ++filename_length;
     basename_length = filename_length - 4;
@@ -991,11 +991,11 @@ uint32_t ObjUntyped::Lobby_ReloadRuleIfChanged(void)
         return reload_result;
 
     if (force_reload == 0 &&
-        crt_strncmp((const char *)a_6a5a50, rule, (size_t)basename_length) == 0)
+        crt_strncmp((const char *)g_ruleBasename, rule, (size_t)basename_length) == 0)
         return 0;
 
-    lib_crt_strncpy((char *)a_6a5a50, (char *)rule, (uint32_t)basename_length);
-    ((char *)a_6a5a50)[basename_length] = '\0';
+    lib_crt_strncpy((char *)g_ruleBasename, (char *)rule, (uint32_t)basename_length);
+    ((char *)g_ruleBasename)[basename_length] = '\0';
     reload_result = ((struct ObjUntyped *)((char *)rule))->Lobby_ParseRuleFile();
     if (reload_result != 0)
         g_ruleDescriptionStart = 0;
@@ -1011,10 +1011,10 @@ uint32_t Screen::Lobby_DrawRuleText(void)
         char text_buffer[0x104];
     } local;
 
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)s_4b03f0))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mapsDirectory))->DriveManager_ChdirDotThenPath();
 
     for (int i = 0; i < 2; ++i) {
-        const char *rule_text = i == 0 ? a_6a5a50 : a_6a5948;
+        const char *rule_text = i == 0 ? g_ruleBasename : g_ruleDescriptionStartAddress;
         int32_t text_length = 0;
 
         if (i == 0) {
@@ -1026,7 +1026,7 @@ uint32_t Screen::Lobby_DrawRuleText(void)
 
         struct Widget *group = screen->groups[15 + i];
         const struct Bounds *bounds =
-            (const struct Bounds *)(uintptr_t)((struct Widget *)(group))->Widget_GetBox();
+            (const struct Bounds *)(uintptr_t)((struct Widget *)(group))->GetBox();
         if (bounds == NULL)
             return 0;
 
@@ -1097,7 +1097,7 @@ uint32_t Lobby_FreeRuleNames(void)
     uint32_t rule_index;
     rule_index = 0;
     void ** rule_name_slot;
-    rule_name_slot = (void **)a_6a5a98;
+    rule_name_slot = (void **)g_ruleNames;
 
     if ((int32_t)rule_name_count <= 0) {
         goto	skip_loop;
@@ -1139,7 +1139,7 @@ uint32_t ObjUntyped::Lobby_AppendChatLine(void)
     if ((int32_t)g_chatLineCount < 4) {
         g_chatLineCount++;
     } else {
-        char **chat_lines = (char **)a_6a570c;
+        char **chat_lines = (char **)g_chatLines;
         for (int i = 0; i < 3; i++) {
             char *source_line = chat_lines[i + 1];
             uint32_t line_copy_size = 0;
@@ -1170,7 +1170,7 @@ uint32_t ObjUntyped::Lobby_AppendChatLine(void)
         destination_line[copy_length + 1] = 0;
     }
 
-    g_unused_6a5704 = 1;
+    g_chatLineAppended = 1;
     g_screen->groups[14]->needs_redraw = 1;
     return 1;
 }

@@ -5,7 +5,7 @@
 #include "game_decls.h"
 
 /* 0x423b10 */
-void Game::Game_Destroy(void)
+void Game::Destroy(void)
 {
     struct Game * game = this;
     ((struct ObjUntyped *)(&game->rule_filename))->CString_Destruct();

@@ -207,7 +207,7 @@ int32_t AM_FASTCALL Image_LoadSprite(struct Image *image, const char *sprite_nam
     char mask_path[0x100];
     char redirect_name[0x2000];
     WIN32_FIND_DATAA find_record;
-    struct ConvertedBitmap local_rec;
+    struct ConvertedBitmap converted_bitmap;
     struct ConvertedBitmap *rec;
     uint32_t load_result;
     uint16_t image_flags;
@@ -217,11 +217,11 @@ int32_t AM_FASTCALL Image_LoadSprite(struct Image *image, const char *sprite_nam
     for (word_index = 0; word_index < 0x12; word_index++) {
         ((uint32_t *)image)[word_index] = 0;
     }
-    rec = &local_rec;
+    rec = &converted_bitmap;
     lib_sprintf(bitmap_path, g_bitmapPathFormat, sprite_name);
     if (File_ReadShortText((uint32_t)(uintptr_t)bitmap_path, redirect_name) == 0) {
-        local_rec.format_flags = requested_flags;
-        load_result = Bitmap_ConvertByName(bitmap_path, &local_rec);
+        converted_bitmap.format_flags = requested_flags;
+        load_result = Bitmap_ConvertByName(bitmap_path, &converted_bitmap);
         if (load_result == 0) {
             image->source_surface = NULL;
             return 0;
@@ -600,7 +600,7 @@ uint32_t AM_FASTCALL Image_BlitClippedToPrimary(struct Image *image, int32_t x, 
                                              blit_flags, NULL);
 }
 
-static void release_413700(struct Image *img)
+static void Image_ReleaseData(struct Image *img)
 {
     if (img->source_surface != NULL) {
         if (img->flags & 0x1e)
@@ -619,19 +619,19 @@ static void release_413700(struct Image *img)
 }
 
 /* 0x413700 */
-void Image::Image_Release(void)
+void Image::Release(void)
 {
     struct Image * image = this;
     struct BitmapCacheEntry *shared;
 
     shared = image->cache_entry;
     if (shared == NULL) {
-        release_413700(image);
+        Image_ReleaseData(image);
         return;
     }
     if (--shared->reference_count != 0)
         return;
-    release_413700(image);
+    Image_ReleaseData(image);
     memset(shared, 0, sizeof *shared);
 }
 

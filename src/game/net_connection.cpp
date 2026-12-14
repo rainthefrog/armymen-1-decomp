@@ -222,19 +222,19 @@ uint32_t AM_STDCALL Net_MapObjectIdToSession(uint32_t object_id)
     uint32_t mapped_id;
     mapped_id = object_id;
     int32_t slot_index;
-    slot_index = (int32_t)(mapped_id >> 0x1a) & 7;
+    slot_index = (int32_t)(mapped_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK;
     slot_index--;
     if (slot_index == -1) {
-        goto	loc_42716e;
+        goto	done;
     }
     uint32_t army_bits;
     army_bits = ((struct NetConnection *)(g_netConnection))->Net_GetSlotArmy(slot_index);
-    army_bits = (army_bits + 1) << 0x1a;
+    army_bits = (army_bits + 1) << OBJID_ARMY_SHIFT;
     army_bits ^= mapped_id;
-    army_bits &= 0x1c000000;
+    army_bits &= OBJID_ARMY_BITS;
     army_bits ^= mapped_id;
     mapped_id = army_bits;
-loc_42716e:
+done:
     return mapped_id;
 }
 
@@ -244,10 +244,10 @@ uint32_t AM_STDCALL Net_MapObjectIdToLocal(uint32_t object_id)
     uint32_t mapped_id;
     mapped_id = object_id;
     int32_t session_army;
-    session_army = (int32_t)(mapped_id >> 0x1a) & 7;
+    session_army = (int32_t)(mapped_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK;
     session_army -= 1;
     if (session_army == -1) {
-        goto	loc_4271ae;
+        goto	done;
     }
     int32_t slot_index;
     slot_index = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(session_army);
@@ -255,10 +255,10 @@ uint32_t AM_STDCALL Net_MapObjectIdToLocal(uint32_t object_id)
     slot_bits = (uint32_t)(slot_index + 1);
     slot_bits <<= 0x1a;
     slot_bits ^= mapped_id;
-    slot_bits &= 0x1c000000;
+    slot_bits &= OBJID_ARMY_BITS;
     slot_bits ^= mapped_id;
     mapped_id = slot_bits;
-loc_4271ae:
+done:
     return mapped_id;
 }
 
@@ -267,7 +267,7 @@ uint32_t ObjUntyped::Net_GetPlayerLabel(uint32_t player_id)
 {
     uint32_t connection = (uint32_t)this;
     uint32_t label_index = ((struct NetConnection *)((struct NetConnection *)connection))->Net_FindArmyByPlayerId((int32_t)player_id);
-    return ((uint32_t *)a_4b4190)[label_index];
+    return ((uint32_t *)g_armyColorNames)[label_index];
 }
 
 /* 0x4271e0 */
@@ -518,7 +518,7 @@ uint32_t AM_STDCALL Net_RemoveAndCompactSlot(int32_t player_id)
         g_netConnection->occupied_slots[i] = g_netConnection->occupied_slots[i + 1];
         g_netConnection->checksum_failure_counts[i] = g_netConnection->checksum_failure_counts[i + 1];
         g_netConnection->unanswered_send_count_by_army[i] = g_netConnection->unanswered_send_count_by_army[i + 1];
-        g_netConnection->field_0x270_by_army[i] = g_netConnection->field_0x270_by_army[i + 1];
+        g_netConnection->army_value[i] = g_netConnection->army_value[i + 1];
         g_netConnection->last_receive_ticks[i] = g_netConnection->last_receive_ticks[i + 1];
     }
     g_netConnection->player_ids[g_netConnection->slot_count] = 0;
@@ -551,33 +551,33 @@ uint32_t NetConnection::Net_DisconnectPlayer(int32_t player_id)
     ((int32_t *)p_obj)[0x240 / 4 + player_slot] = -1;
     ((struct NetConnection *)(p_obj))->Net_ClearSlotOccupancy((int32_t)player_slot);
     if (player_slot == 1) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x400);
+        ((struct Game *)(g_game))->ClearFlags(0x400);
     }
     if (player_slot == 2) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x800);
+        ((struct Game *)(g_game))->ClearFlags(0x800);
     }
     if (player_slot == 3) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x1000);
+        ((struct Game *)(g_game))->ClearFlags(0x1000);
     }
     if (player_slot == 1) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x10);
+        ((struct Game *)(g_game))->ClearFlags(0x10);
     }
     if (player_slot == 2) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x20);
+        ((struct Game *)(g_game))->ClearFlags(0x20);
     }
     if (player_slot == 3) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x40);
+        ((struct Game *)(g_game))->ClearFlags(0x40);
     }
     if (player_slot == 1) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x8000);
+        ((struct Game *)(g_game))->ClearFlags(0x8000);
     }
     if (player_slot == 2) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x10000);
+        ((struct Game *)(g_game))->ClearFlags(0x10000);
     }
     if (player_slot == 3) {
-        ((struct Game *)(g_game))->Game_ClearFlags(0x20000);
+        ((struct Game *)(g_game))->ClearFlags(0x20000);
     }
-    int32_t game_substate = ((struct Game *)(g_game))->Game_GetSubstate();
+    int32_t game_substate = ((struct Game *)(g_game))->GetSubstate();
     if (game_substate == 2) {
         ((int32_t *)p_obj)[0x2ac / 4 + player_slot] = 1;
     }
@@ -630,12 +630,12 @@ uint32_t NetConnection::Net_HaveAllPlayersAcknowledgedRule(void)
 uint32_t ObjUntyped::Army_IsObjectOwnerActive(void)
 {
     int32_t object_id = (int32_t)this;
-    int32_t owner_army = object_id >> 0x1a;
-    owner_army &= 0x7;
+    int32_t owner_army = object_id >> OBJID_ARMY_SHIFT;
+    owner_army &= OBJID_ARMY_MASK;
     owner_army--;
     if (owner_army == -1) {
         return 1;
     }
-    uint32_t local_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(owner_army);
-    return g_armies[local_slot].active;
+    uint32_t owner_army_slot = ((struct NetConnection *)(g_netConnection))->Net_FindArmySlot(owner_army);
+    return g_armies[owner_army_slot].active;
 }

@@ -18,9 +18,9 @@ uint32_t ObjUntyped::Screen_CreateTimedTitle(void)
 
     g_game->boot_camp_active = 0;
     ((struct ObjUntyped *)((int32_t)g_screensDirectory))->DriveManager_ChdirDotThenPath();
-    obj = Screen_Create((uint32_t)a_4d115c, g_timedTitleScreenFlags);
+    obj = Screen_Create((uint32_t)g_timedTitlePosition, g_timedTitleScreenFlags);
     Screen_ApplyDescriptor(obj,
-        (const struct ScreenDescriptor *)a_4d1158);
+        (const struct ScreenDescriptor *)g_timedTitleDescriptor);
     obj->needs_redraw = 1;
     *(struct Screen **)screen_slot = obj;
     g_screenStartTick = imp_GetTickCount();
@@ -37,7 +37,7 @@ uint32_t Screen_CheckTitleTimeout(void)
         if (elapsed_ms > 0x1388) {
             g_screenStartTick = 0;
             if (g_netConnection->lobby_connected != 0) {
-                ((struct Game *)(g_game))->Game_SetSubstate(0);
+                ((struct Game *)(g_game))->SetSubstate(NULL_SUB_STATE);
                 if (g_netConnection->is_host != 0) {
                     g_game->network_role = 1;
                     ((struct ObjUntyped *)(5))->Screen_ChangeState();

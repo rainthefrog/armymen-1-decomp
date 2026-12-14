@@ -37,7 +37,7 @@ uint32_t List4fe4c0_MarkCurrentEntryAndTestIsLast(void)
 /* 0x418d10 */
 uint32_t Progress_GetCampaign(void)
 {
-    return ((uint32_t *)a_4fe4c0)[g_campaignIndex];
+    return ((uint32_t *)g_campaignRecordsAddress)[g_campaignIndex];
 }
 
 /* 0x418d20 */
@@ -48,7 +48,7 @@ int32_t Progress_GetScenario(void)
     int32_t scenario_offset = scenario_index;
     scenario_offset = scenario_offset << 6;
     scenario_offset = scenario_offset - scenario_index;
-    int32_t campaign = ((int32_t *)a_4fe4c0)[campaign_index];
+    int32_t campaign = ((int32_t *)g_campaignRecordsAddress)[campaign_index];
     scenario_offset = scenario_offset << 4;
     int32_t scenario = campaign + scenario_offset + 0xd4;
     return scenario;
@@ -72,7 +72,7 @@ int32_t Progress_GetMission(void)
 }
 
 /* 0x418d90 */
-uint32_t ObjUntyped::Game_SetStateThreeAndSaveAsf_418d90(void)
+uint32_t ObjUntyped::Progress_SetMissionStateThreeAndSave(void)
 {
     void * mission = (void *)this;
     uint32_t *mission_words = (uint32_t *)mission;
@@ -105,7 +105,7 @@ uint32_t AiDefaultLeafRecord::SetField0To5SaveAsfUnlessGameField94(void)
 uint32_t List4fe4c0_AdvanceToNextEntry(void)
 {
     struct AiDefaultSubRecord *sub = (struct AiDefaultSubRecord *)(uintptr_t)Progress_GetScenario();
-    ((struct ObjUntyped *)((void *)(uintptr_t)Progress_GetMission()))->Game_SetStateThreeAndSaveAsf_418d90();
+    ((struct ObjUntyped *)((void *)(uintptr_t)Progress_GetMission()))->Progress_SetMissionStateThreeAndSave();
 
     uint32_t advanced = 0;
     uint32_t next_mission_index = g_entryIndex + 1u;
@@ -140,7 +140,7 @@ uint32_t List4fe4c0_AdvanceToNextEntryAndSaveAsf(void)
     struct AiDefaultLeafRecord *cur_leaf = (struct AiDefaultLeafRecord *)Progress_GetMission();
 
     cur_sub->progress_flags = 3;
-    ((struct ObjUntyped *)(cur_leaf))->Game_SetStateThreeAndSaveAsf_418d90();
+    ((struct ObjUntyped *)(cur_leaf))->Progress_SetMissionStateThreeAndSave();
 
     int32_t next_scenario_index = (int32_t)(g_subrecordIndex + 1u);
     if (next_scenario_index < rec->scenario_count) {
@@ -181,7 +181,7 @@ uint32_t List4fe4c0_AdvanceToNextRecord(void)
 
     current->byte_after_key = 3;
     current_sub->progress_flags = 3;
-    ((struct ObjUntyped *)(current_leaf))->Game_SetStateThreeAndSaveAsf_418d90();
+    ((struct ObjUntyped *)(current_leaf))->Progress_SetMissionStateThreeAndSave();
 
     uint32_t next_campaign_index = g_campaignIndex + 1u;
     if ((int32_t)next_campaign_index < (int32_t)g_campaignCount) {
@@ -225,17 +225,17 @@ void AM_FASTCALL Globals4fdfb8_SetValuesKeepingPrevious(int32_t campaign_index, 
     if (campaign_index != -1) {
         uint32_t previous_index = g_current_entry_index;
         g_current_entry_index = (uint32_t)campaign_index;
-        g_current_entry_index_4fdfc4 = previous_index;
+        g_previousCampaignIndex = previous_index;
     }
     if (scenario_index != -1) {
         uint32_t previous_index = g_sub_record_index;
         g_sub_record_index = (uint32_t)scenario_index;
-        g_sub_record_index_4fdfc8 = previous_index;
+        g_previousScenarioIndex = previous_index;
     }
     if (mission_index != -1) {
         uint32_t previous_index = g_leaf_entry_index;
         g_leaf_entry_index = (uint32_t)mission_index;
-        g_leaf_entry_index_4fdfcc = previous_index;
+        g_previousMissionIndex = previous_index;
     }
 }
 
@@ -249,7 +249,7 @@ uint32_t AM_FASTCALL Progress_SetSelectedIndices(uint32_t campaign_index, uint32
 }
 
 /* 0x419120 */
-uint32_t List4fe4c0_ReadCurrentEntry_419120(void)
+uint32_t Progress_GetCurrentCampaignId(void)
 {
 
     uint32_t game_address = (uint32_t)(uintptr_t)g_game;
@@ -281,7 +281,7 @@ void Progress_SelectLastMarkedEntries(void)
             struct Game *game;
 
             if (scenario_index != (int32_t)g_sub_record_index)
-                g_sub_record_index_4fdfc8 = g_sub_record_index;
+                g_previousScenarioIndex = g_sub_record_index;
             game = g_game;
             g_sub_record_index = (uint32_t)scenario_index;
             game->scenario_id = sub->scenario_id;
@@ -298,7 +298,7 @@ void Progress_SelectLastMarkedEntries(void)
                     struct Game *game;
 
                     if (mission_index != selected_mission_index)
-                        g_leaf_entry_index_4fdfcc = (uint32_t)selected_mission_index;
+                        g_previousMissionIndex = (uint32_t)selected_mission_index;
                     game = g_game;
                     g_leaf_entry_index = (uint32_t)mission_index;
                     game->mission_id = leaf->mission_id;
@@ -313,19 +313,19 @@ void Progress_SelectLastMarkedEntries(void)
 /* 0x419230 */
 uint32_t Progress_CommitSelection(void)
 {
-    struct AiDefaultRecord *rec = g_campaignRecords[g_current_entry_index_4fdfc4];
+    struct AiDefaultRecord *rec = g_campaignRecords[g_previousCampaignIndex];
     struct AiDefaultSubRecord *sub;
     struct AiDefaultLeafRecord *leaf;
     uint32_t player_index;
 
-    if (g_current_entry_index_4fdfc4 != g_current_entry_index)
+    if (g_previousCampaignIndex != g_current_entry_index)
         rec->byte_after_key = 3;
-    sub = &rec->scenarios[g_sub_record_index_4fdfc8];
-    if (g_sub_record_index_4fdfc8 != g_sub_record_index)
+    sub = &rec->scenarios[g_previousScenarioIndex];
+    if (g_previousScenarioIndex != g_sub_record_index)
         sub->progress_flags = 3;
-    leaf = &sub->missions[g_leaf_entry_index_4fdfcc];
-    if (g_leaf_entry_index_4fdfcc != g_leaf_entry_index)
-        ((struct ObjUntyped *)(leaf))->Game_SetStateThreeAndSaveAsf_418d90();
+    leaf = &sub->missions[g_previousMissionIndex];
+    if (g_previousMissionIndex != g_leaf_entry_index)
+        ((struct ObjUntyped *)(leaf))->Progress_SetMissionStateThreeAndSave();
 
     rec = g_campaignRecords[g_current_entry_index];
     if (rec->byte_after_key == 0)
@@ -351,10 +351,10 @@ uint32_t Progress_CommitSelection(void)
 /* 0x419370 */
 uint32_t ObjUntyped::Progress_SelectCampaignById(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t campaign_index = ((struct ObjUntyped *)(arg_1))->Progress_FindCampaignIndex();
+    uint32_t campaign_id = (uint32_t)this;
+    uint32_t campaign_index = ((struct ObjUntyped *)(campaign_id))->Progress_FindCampaignIndex();
     g_current_entry_index = campaign_index;
-    g_game->campaign_id = arg_1;
+    g_game->campaign_id = campaign_id;
     g_campaignIndex = campaign_index;
     return campaign_index;
 }
@@ -362,12 +362,12 @@ uint32_t ObjUntyped::Progress_SelectCampaignById(void)
 /* 0x4193a0 */
 uint32_t ObjUntyped::Progress_SelectScenarioById(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t scenario_id = (uint32_t)this;
     uint32_t campaign_index = g_current_entry_index;
     struct AiDefaultRecord *v1 = g_campaignRecords[campaign_index];
-    uint32_t scenario_index = Progress_FindScenarioIndex(v1, arg_1);
+    uint32_t scenario_index = Progress_FindScenarioIndex(v1, scenario_id);
     g_sub_record_index = scenario_index;
-    g_game->scenario_id = arg_1;
+    g_game->scenario_id = scenario_id;
     g_subrecordIndex = scenario_index;
     return scenario_index;
 }
@@ -375,14 +375,14 @@ uint32_t ObjUntyped::Progress_SelectScenarioById(void)
 /* 0x4193e0 */
 uint32_t ObjUntyped::Progress_SelectMissionById(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t mission_id = (uint32_t)this;
     uint32_t scenario_index = g_subrecordIndex;
     uint32_t scenario_offset = (scenario_index << 6) - scenario_index;
     scenario_offset <<= 4;
-    const struct AiDefaultSubRecord *scenario = (const struct AiDefaultSubRecord *)(((const struct AiDefaultRecord **)a_4fe4c0)[g_campaignIndex]);
-    uint32_t mission_index = Progress_FindMissionIndex(scenario, arg_1);
+    const struct AiDefaultSubRecord *scenario = (const struct AiDefaultSubRecord *)(((const struct AiDefaultRecord **)g_campaignRecordsAddress)[g_campaignIndex]);
+    uint32_t mission_index = Progress_FindMissionIndex(scenario, mission_id);
     g_leaf_entry_index = mission_index;
-    g_game->mission_id = arg_1;
+    g_game->mission_id = mission_id;
     g_entryIndex = mission_index;
     return mission_index;
 }

@@ -20,9 +20,9 @@ uint32_t Movie_ResetSelectionArgument(void)
 }
 
 /* 0x443960 */
-uint32_t thunk_Obj696ef4_DeleteAndClear_443960(void)
+uint32_t Movie_DeletePlayer_Thunk(void)
 {
-    return Obj696ef4_DeleteAndClear();
+    return Movie_DeletePlayer();
 }
 
 /* 0x443970 */
@@ -61,7 +61,7 @@ uint32_t AM_FASTCALL Movie_OpenIfAvailable(uint32_t unused, uint32_t video_path,
     if (((struct ObjUntyped *)(file_path))->File_Exists() == 0 || g_skipMovie != 0) {
         open_result = (uint32_t)imp_PostMessageA(g_mainFrame->hwnd, WM_USER, 0, 0);
     } else {
-        Obj696ef4_DeleteAndClear();
+        Movie_DeletePlayer();
         struct MoviePlayer *movie = (struct MoviePlayer *)(uintptr_t)lib_operator_new(sizeof(*movie));
         frame.allocation = movie;
         frame.unwind_state = 0;
@@ -90,22 +90,22 @@ uint32_t Movie_SelectNextStateAfterPlayback(void)
         return 1;
     }
     if (List4fe4c0_AdvanceToNextEntryAndSaveAsf() != 0) {
-        ((struct Game *)(g_game))->Game_SetState(3);
+        ((struct Game *)(g_game))->SetState(GAME_TITLE_SCREEN_STATE);
         ((struct ObjUntyped *)(4))->Screen_ChangeState();
         return 1;
     }
     if (List4fe4c0_AdvanceToNextRecord() != 0) {
-        ((struct Game *)(g_game))->Game_SetState(3);
+        ((struct Game *)(g_game))->SetState(GAME_TITLE_SCREEN_STATE);
         ((struct ObjUntyped *)(2))->Screen_ChangeState();
         return 1;
     }
-    ((struct Game *)(g_game))->Game_SetState(3);
+    ((struct Game *)(g_game))->SetState(GAME_TITLE_SCREEN_STATE);
     ((struct ObjUntyped *)(1))->Screen_ChangeState();
     return 1;
 }
 
 /* 0x443b40 */
-uint32_t Obj696ef4_DeleteAndClear(void)
+uint32_t Movie_DeletePlayer(void)
 {
     if (g_moviePlayerAlias != 0) {
         Movie_ClearActivePlayer();
@@ -145,9 +145,9 @@ uint32_t Movie_OpenLogo(void)
 /* 0x443c40 */
 uint32_t Game_SetState2_AfterDeletingMovieObject(void)
 {
-    Obj696ef4_DeleteAndClear();
+    Movie_DeletePlayer();
     ((struct ObjUntyped *)(1))->Movie_SnapshotSelection();
-    ((struct Game *)(g_game))->Game_SetState(2);
+    ((struct Game *)(g_game))->SetState(GAME_MOVIE_STATE);
     return 0;
 }
 
@@ -165,9 +165,9 @@ uint32_t Movie_OpenIntro(void)
 /* 0x443c90 */
 uint32_t Movie_ExitWithInputDelay(void)
 {
-    Obj696ef4_DeleteAndClear();
+    Movie_DeletePlayer();
     ((struct ObjUntyped *)(0xffffffff))->Movie_SnapshotSelection();
-    ((struct Game *)(g_game))->Game_SetState(3);
+    ((struct Game *)(g_game))->SetState(GAME_TITLE_SCREEN_STATE);
     g_game->input_delay = imp_GetTickCount() + 0x1f4;
     return 0;
 }
@@ -177,10 +177,10 @@ uint32_t Movie_OpenSubrecordMovie(void)
 {
     char video_path[0x20];
 
-    ((struct Game *)(g_game))->Game_SetFlags(0x200);
+    ((struct Game *)(g_game))->SetFlags(0x200);
     Display_ClearSurfaces();
     ((struct ObjUntyped *)(0))->Cursor_SetSoftwareMode();
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_movieHandlers);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_movieHandlers);
     struct AiDefaultRecord *record = g_campaignRecords[g_movieRecordIndex];
     struct AiDefaultSubRecord *sub = &record->scenarios[g_movieSubrecordIndex];
     Audio_StopAndFreeAll();
@@ -193,12 +193,12 @@ uint32_t Movie_OpenSubrecordMovie(void)
 /* 0x443d50 */
 uint32_t Movie_ExitPlaybackState(void)
 {
-    Obj696ef4_DeleteAndClear();
+    Movie_DeletePlayer();
     ((struct ObjUntyped *)(0xffffffff))->Movie_SnapshotSelection();
     ((struct ObjUntyped *)(1))->Cursor_SetSoftwareMode();
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback((unsigned int)(Screen_HandleKeyPress));
-    ((struct Game *)(g_game))->Game_ClearFlags(0x200);
+    ((struct Game *)(g_game))->ClearFlags(0x200);
     Movie_SelectNextStateAfterPlayback();
     return 0;
 }
@@ -207,10 +207,10 @@ uint32_t Movie_ExitPlaybackState(void)
 uint32_t Movie_OpenRandomSubrecordMovie(void)
 {
     struct Game *game = g_game;
-    ((struct Game *)(game))->Game_SetFlags(0x200);
+    ((struct Game *)(game))->SetFlags(0x200);
     Display_ClearSurfaces();
     ((struct ObjUntyped *)(0))->Cursor_SetSoftwareMode();
-    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mainFrame))->CMainFrame_fn_4088e0(g_movieHandlers);
+    ((struct ObjUntyped *)((int32_t)(uintptr_t)g_mainFrame))->CMainFrame_InstallInputHandlers(g_movieHandlers);
     int32_t video_index = (int32_t)lib_rand() % 3;
     uint32_t stem_base = (uint32_t)(uintptr_t)g_campaignRecords[g_movieRecordIndex] + (uint32_t)(g_movieSubrecordIndex * 63 * 16) + 0xd4;
     Audio_StopAndFreeAll();
@@ -224,16 +224,16 @@ uint32_t Movie_OpenRandomSubrecordMovie(void)
 /* 0x443e40 */
 uint32_t Movie_ExitByRole(void)
 {
-    Obj696ef4_DeleteAndClear();
+    Movie_DeletePlayer();
     ((struct ObjUntyped *)((uint32_t)-1))->Movie_SnapshotSelection();
     ((struct ObjUntyped *)(1))->Cursor_SetSoftwareMode();
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback((unsigned int)(Screen_HandleKeyPress));
-    ((struct Game *)(g_game))->Game_ClearFlags(0x200);
+    ((struct Game *)(g_game))->ClearFlags(0x200);
     {
         int32_t network_role = g_game->network_role;
         if (network_role == 0) {
-            ((struct Game *)(g_game))->Game_SetState(3);
+            ((struct Game *)(g_game))->SetState(GAME_TITLE_SCREEN_STATE);
             ((struct ObjUntyped *)(4))->Screen_ChangeState();
         } else if (network_role == 1) {
             ((struct ObjUntyped *)(5))->Screen_ChangeState();
@@ -248,10 +248,10 @@ uint32_t Movie_ExitByRole(void)
 uint32_t Movie_OpenCredits(void)
 {
     uint32_t video_path[0x20];
-    ((struct Game *)(g_game))->Game_SetFlags(0x200);
+    ((struct Game *)(g_game))->SetFlags(0x200);
     Display_ClearSurfaces();
     ((struct ObjUntyped *)(0))->Cursor_SetSoftwareMode();
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_movieHandlers);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_movieHandlers);
     Movie_BuildPath((char *)video_path, (char *)g_creditsMovieStem);
     Movie_OpenIfAvailable((uint32_t)(uintptr_t)g_mainFrame->hwnd, (uint32_t)(uintptr_t)video_path, 0);
     return 0;
@@ -262,14 +262,14 @@ uint32_t Movie_ExitCredits(void)
 {
     uint32_t state_index;
 
-    Obj696ef4_DeleteAndClear();
+    Movie_DeletePlayer();
     ((struct ObjUntyped *)((uint32_t)-1))->Movie_SnapshotSelection();
     state_index = Screen_GetStateIndex();
     ((struct ObjUntyped *)(state_index == 0xa ? 0 : -1))->Screen_ChangeState();
     ((struct ObjUntyped *)(1))->Cursor_SetSoftwareMode();
-    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_fn_4088e0(g_restoredHandlers);
+    ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_InstallInputHandlers(g_restoredHandlers);
     ((struct ObjUntyped *)(g_mainFrame))->CMainFrame_SetKeyCallback((uint32_t)(uintptr_t)Screen_HandleKeyPress);
-    ((struct Game *)(g_game))->Game_ClearFlags(0x200);
+    ((struct Game *)(g_game))->ClearFlags(0x200);
     return 0;
 }
 

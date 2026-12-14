@@ -15,12 +15,12 @@
 uint32_t Stats_InitPlayers(void)
 {
 
-    g_unused_6a6458 = 0x54415453;
+    g_statsChunkTag = 0x54415453;
 
-    g_unused_6a645c = 0x30;
+    g_statsHeaderSize = 0x30;
 
     {
-        uint32_t *clear_cursor = (uint32_t *)a_6a6460;
+        uint32_t *clear_cursor = (uint32_t *)g_statsClearedWords;
         uint32_t words_remaining;
         for (words_remaining = 0; words_remaining < 10; words_remaining++) {
             *clear_cursor = 0;
@@ -29,7 +29,7 @@ uint32_t Stats_InitPlayers(void)
     }
 
     {
-        uint32_t *clear_cursor = (uint32_t *)a_6a6490;
+        uint32_t *clear_cursor = (uint32_t *)g_playerStatsAddress;
         uint32_t words_remaining;
         for (words_remaining = 0; words_remaining < 10; words_remaining++) {
             *clear_cursor = 0;
@@ -38,7 +38,7 @@ uint32_t Stats_InitPlayers(void)
     }
 
     {
-        uint32_t *clear_cursor = (uint32_t *)a_6a6430;
+        uint32_t *clear_cursor = (uint32_t *)g_loadedStats;
         uint32_t words_remaining;
         for (words_remaining = 0; words_remaining < 10; words_remaining++) {
             *clear_cursor = 0;
@@ -58,9 +58,9 @@ uint32_t Stats_InitPlayers(void)
     }
 
     {
-        const char *registry_key_cursor = (const char *)a_4d3b30;
+        const char *registry_key_cursor = (const char *)g_playerNameRegistryKeys;
         char *player_name_slot = (char *)g_playerNames;
-        const char *registry_key_end = (const char *)s_4d3b40;
+        const char *registry_key_end = (const char *)g_playerNameRegistryKeyEnd;
 
         do {
             uint32_t registry_key;
@@ -75,7 +75,7 @@ uint32_t Stats_InitPlayers(void)
             ((struct NetConnection *)(g_netConnection))->Registry_ReadValue(registry_key, (unsigned int)(player_name_slot), (unsigned int)(&buffer_size));
 
             if (*player_name_slot == 0) {
-                const char *default_name_cursor = (const char *)s_4bd368;
+                const char *default_name_cursor = (const char *)g_defaultPlayerName;
                 char *name_copy_cursor = player_name_slot;
                 uint32_t default_name_length;
 
@@ -181,7 +181,7 @@ uint32_t AM_FASTCALL Stats_UpdatePlayer(int32_t player_index, uint32_t update_fl
                 result = strlen(g_playerName) + 1;
                 strcpy(player_name_slot, g_playerName);
             } else {
-                result = ((struct NetConnection *)(g_netConnection))->Registry_WriteRecord(((uint32_t *)a_4d3b30)[player_index], (uint32_t)(uintptr_t)g_playerNames[player_index], strlen(g_playerNames[player_index]));
+                result = ((struct NetConnection *)(g_netConnection))->Registry_WriteRecord(((uint32_t *)g_playerNameRegistryKeys)[player_index], (uint32_t)(uintptr_t)g_playerNames[player_index], strlen(g_playerNames[player_index]));
             }
         }
         return result;
@@ -193,21 +193,21 @@ uint32_t AM_FASTCALL Stats_UpdatePlayer(int32_t player_index, uint32_t update_fl
             result = 0;
         } else {
             uint32_t buffer_size = 0x11;
-            result = ((struct NetConnection *)(g_netConnection))->Registry_ReadValue(((uint32_t *)a_4d3b30)[player_index], (uint32_t)(uintptr_t)g_playerNames[player_index], (uint32_t)(uintptr_t)&buffer_size);
+            result = ((struct NetConnection *)(g_netConnection))->Registry_ReadValue(((uint32_t *)g_playerNameRegistryKeys)[player_index], (uint32_t)(uintptr_t)g_playerNames[player_index], (uint32_t)(uintptr_t)&buffer_size);
         }
     }
     if ((update_flags & 2) && player_index == -1) {
         g_playerStats = g_game->mission_id;
-        g_unused_6a6494 = ((struct ObjUntyped *)(0))->Army_CountDeployedTroopers();
-        g_unused_6a6498 = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_GetField20();
-        g_unused_6a649c = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_GetField24();
-        g_unused_6a64a4 = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_SumField20ExceptIndex();
-        g_unused_6a64a8 = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_SumField24ExceptIndex();
-        g_unused_6a64a0 = ((struct ObjUntyped *)(0))->Army_GetTrooperKills();
-        g_unused_6a64ac = ((struct ObjUntyped *)(0))->Army_GetField198c();
-        g_unused_6a64b0 = ((struct ObjUntyped *)(0))->Army_SumKillsByAttacker();
+        g_armyItemTotal = ((struct ObjUntyped *)(0))->Army_CountDeployedTroopers();
+        g_playerFirstTally = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_GetField20();
+        g_playerSecondTally = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_GetField24();
+        g_otherPlayersFirstTally = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_SumField20ExceptIndex();
+        g_otherPlayersSecondTally = ((struct ObjUntyped *)(0))->PlayerTable4f91c4_SumField24ExceptIndex();
+        g_playerThirdTally = ((struct ObjUntyped *)(0))->Army_GetTrooperKills();
+        g_armySlotStat = ((struct ObjUntyped *)(0))->Army_GetField198c();
+        g_playerCombinedTotal = ((struct ObjUntyped *)(0))->Army_SumKillsByAttacker();
         result = ((struct ObjUntyped *)(0))->Army_SumKillsOfOtherArmies();
-        g_unused_6a64b4 = result;
+        g_otherArmySlotTotal = result;
     }
     return result;
 }
@@ -242,7 +242,7 @@ uint32_t AM_FASTCALL Stats_SaveMission(int32_t player_index, uint32_t mission_id
     lib_fwrite((uint32_t)(uintptr_t)&stats_chunk_tag, 4U, 1U, save_stream);
     tag_size_word = 0x28U;
     lib_fwrite((uint32_t)(uintptr_t)&tag_size_word, 4U, 1U, save_stream);
-    lib_fwrite((uint32_t)(uintptr_t)a_6a6490, 0x28U, 1U, save_stream);
+    lib_fwrite((uint32_t)(uintptr_t)g_playerStatsAddress, 0x28U, 1U, save_stream);
     ((struct ObjUntyped *)(save_stream))->Mission_WriteDeployments();
     return lib_fclose((int32_t)save_stream);
 }
@@ -251,7 +251,7 @@ uint32_t AM_FASTCALL Stats_SaveMission(int32_t player_index, uint32_t mission_id
 uint32_t AM_FASTCALL Progress_SavePlayer(int32_t player_index, uint32_t campaign_id, uint32_t mission_id, uint32_t increment_save_count)
 {
     char save_filename[32];
-    lib_sprintf(save_filename, s_4d3b70, g_playerNames[player_index]);
+    lib_sprintf(save_filename, g_progressSaveFormat, g_playerNames[player_index]);
     return Progress_WriteSaveFile((uint32_t)save_filename, (uint16_t)campaign_id, (int16_t)mission_id, (int32_t)increment_save_count);
 }
 
@@ -266,22 +266,22 @@ uint32_t Progress_LoadPlayer(void)
     int32_t i, j, k;
 
     memset(entries, 0, sizeof(entries));
-    lib_sprintf(save_filename, s_4d3b70, g_playerNames[Player_GetSelectedIndex()]);
+    lib_sprintf(save_filename, g_progressSaveFormat, g_playerNames[Player_GetSelectedIndex()]);
     ((struct ObjUntyped *)((int32_t)(intptr_t)g_saveDirectory))->DriveManager_ChdirDotThenPath();
     f = (struct FileStream *)lib_fopen((uint32_t)save_filename, (uint32_t)s_rb);
     if (f != NULL) {
         if (File_FindChunkFromStart(f, 0x43525453)) {
-            File_ReadExact((uint32_t)&bytes_remaining, 1, 4, (uint32_t)f, (uint32_t)s_4d3b78, 0x27c);
+            File_ReadExact((uint32_t)&bytes_remaining, 1, 4, (uint32_t)f, (uint32_t)g_progressSource, 0x27c);
             if (!(f->stream_flags & CRT_IOEOF)) {
                 while (bytes_remaining != 0) {
                     File_ReadExact((uint32_t)&entries[entry_count].progress_id, 1, 2, (uint32_t)f,
-                                     (uint32_t)s_4d3b78, 0x282);
+                                     (uint32_t)g_progressSource, 0x282);
                     bytes_remaining -= 2;
                     File_ReadExact((uint32_t)&entries[entry_count].progress_flags, 1, 1, (uint32_t)f,
-                                     (uint32_t)s_4d3b78, 0x284);
+                                     (uint32_t)g_progressSource, 0x284);
                     bytes_remaining -= 1;
                     File_ReadExact((uint32_t)&entries[entry_count].save_count, 1, 1, (uint32_t)f,
-                                     (uint32_t)s_4d3b78, 0x286);
+                                     (uint32_t)g_progressSource, 0x286);
                     bytes_remaining -= 1;
                     entry_count++;
                     if (f->stream_flags & CRT_IOEOF)
@@ -347,16 +347,16 @@ uint32_t AM_FASTCALL Progress_WriteSaveFile(uint32_t save_filename, uint32_t key
         if (File_FindChunkFromStart(file, 0x43525453  ) != 0) {
             struct SavedProgressEntry *e = entries;
             File_ReadExact((uint32_t)(uintptr_t)&chunk_size, 1, 4, (uint32_t)(uintptr_t)file,
-                             (uint32_t)(uintptr_t)s_4d3b78, 0x2f8);
+                             (uint32_t)(uintptr_t)g_progressSource, 0x2f8);
             while (!(file->stream_flags & CRT_IOEOF) && chunk_size != 0) {
                 File_ReadExact((uint32_t)(uintptr_t)&e->progress_id, 1, 2,
-                                 (uint32_t)(uintptr_t)file, (uint32_t)(uintptr_t)s_4d3b78, 0x2fe);
+                                 (uint32_t)(uintptr_t)file, (uint32_t)(uintptr_t)g_progressSource, 0x2fe);
                 chunk_size -= 2;
                 File_ReadExact((uint32_t)(uintptr_t)&e->progress_flags, 1, 1,
-                                 (uint32_t)(uintptr_t)file, (uint32_t)(uintptr_t)s_4d3b78, 0x300);
+                                 (uint32_t)(uintptr_t)file, (uint32_t)(uintptr_t)g_progressSource, 0x300);
                 chunk_size--;
                 File_ReadExact((uint32_t)(uintptr_t)&e->save_count, 1, 1,
-                                 (uint32_t)(uintptr_t)file, (uint32_t)(uintptr_t)s_4d3b78, 0x302);
+                                 (uint32_t)(uintptr_t)file, (uint32_t)(uintptr_t)g_progressSource, 0x302);
                 chunk_size--;
                 e++;
                 entry_count++;
@@ -419,8 +419,8 @@ uint32_t AM_FASTCALL Progress_WriteSaveFile(uint32_t save_filename, uint32_t key
 /* 0x46afe0 */
 uint32_t Stats_CopyStoredStats(void)
 {
-    uint32_t *stats_source = (uint32_t *)a_6a64c0;
-    uint32_t *stats_destination = (uint32_t *)a_6a6490;
+    uint32_t *stats_source = (uint32_t *)g_storedStats;
+    uint32_t *stats_destination = (uint32_t *)g_playerStatsAddress;
     int words_remaining = 10;
 
     while (words_remaining != 0) {
@@ -452,8 +452,8 @@ uint32_t AM_FASTCALL Progress_LoadCampaignFlags(struct AiDefaultRecord *campaign
 }
 
 struct ScenarioProgressRecord {
-  uint32_t field_0x00;
-  uint16_t field_0x04;
+  uint32_t flags;
+  uint16_t scenario_id;
 };
 
 /* 0x46b040 */
@@ -461,19 +461,19 @@ void AM_FASTCALL Progress_LoadScenarioFlags(struct ScenarioProgressRecord *scena
 {
   uint32_t progress_flags = 0;
 
-  if (Progress_FindFlagsById(((uint32_t)entry_count & 0xFFFF0000U) | (uint32_t)scenario->field_0x04,
+  if (Progress_FindFlagsById(((uint32_t)entry_count & 0xFFFF0000U) | (uint32_t)scenario->scenario_id,
                 (const struct Entry46b0e0 *)progress_entries, entry_count, (int *)&progress_flags) != 0) {
-    scenario->field_0x00 = progress_flags;
+    scenario->flags = progress_flags;
   }
   if ((progress_flags & 5U) == 5U) {
-    ((struct ObjUntyped *)((uint32_t)scenario->field_0x04))->Progress_SelectScenarioById();
+    ((struct ObjUntyped *)((uint32_t)scenario->scenario_id))->Progress_SelectScenarioById();
   }
 }
 
 struct MissionProgressRecord {
-    int32_t field_0x00;
+    int32_t flags;
     uint8_t pad_0x04[4];
-    uint16_t field_0x08;
+    uint16_t mission_id;
     uint16_t pad_0x0a;
 };
 
@@ -481,10 +481,10 @@ struct MissionProgressRecord {
 uint32_t AM_FASTCALL Progress_LoadMissionFlags(struct MissionProgressRecord *mission, void *progress_entries, int32_t entry_count)
 {
     int32_t progress_flags = 0;
-    uint32_t progress_lookup_key = ((uint32_t)entry_count & 0xffff0000u) | (uint32_t)mission->field_0x08;
+    uint32_t progress_lookup_key = ((uint32_t)entry_count & 0xffff0000u) | (uint32_t)mission->mission_id;
     uint32_t entry_found = Progress_FindFlagsById(progress_lookup_key, (const struct Entry46b0e0 *)(progress_entries), entry_count, &progress_flags);
     if (entry_found != 0) {
-        mission->field_0x00 = progress_flags;
+        mission->flags = progress_flags;
     }
     return entry_found;
 }
@@ -492,21 +492,21 @@ uint32_t AM_FASTCALL Progress_LoadMissionFlags(struct MissionProgressRecord *mis
 /* 0x46b0b0 */
 uint32_t AM_FASTCALL Progress_LoadMissionSaveCount(struct AiDefaultLeafRecord *mission, uint16_t *progress_entries, uint32_t entry_count)
 {
-    uint8_t local_m3;
+    uint8_t save_count;
     uint32_t entry_found;
 
-    local_m3 = 0;
+    save_count = 0;
     entry_found = Progress_FindSaveCountById((entry_count & 0xffff0000U) |
                        (uint32_t)mission->mission_id,
-                       progress_entries, (int32_t)entry_count, &local_m3);
+                       progress_entries, (int32_t)entry_count, &save_count);
     if (entry_found != 0)
-        mission->save_count = local_m3;
+        mission->save_count = save_count;
     return entry_found;
 }
 
 struct Entry46b0e0 {
-    uint16_t field_0x00;
-    int8_t   field_0x02;
+    uint16_t progress_id;
+    int8_t   flags;
     uint8_t  pad_0x03;
 };
 AM_STATIC_ASSERT(sizeof(struct Entry46b0e0) == 4, "Entry46b0e0 size");
@@ -520,7 +520,7 @@ uint32_t AM_FASTCALL Progress_FindFlagsById(uint16_t progress_id, const struct E
 
     *flags_output = 0;
     while (entry_index < entry_count) {
-        if (entry_cursor->field_0x00 == progress_id) {
+        if (entry_cursor->progress_id == progress_id) {
             entry_found = 1;
             break;
         }
@@ -529,7 +529,7 @@ uint32_t AM_FASTCALL Progress_FindFlagsById(uint16_t progress_id, const struct E
     }
 
     if (entry_found != 0) {
-        *flags_output = (int32_t)entry_cursor->field_0x02;
+        *flags_output = (int32_t)entry_cursor->flags;
     }
 
     return entry_found;
@@ -578,15 +578,15 @@ uint32_t AM_FASTCALL Stats_LoadSaveChunk(uint32_t stats_buffer, uint32_t save_fi
 }
 
 /* 0x46b1d0 */
-void * AM_FASTCALL Stats_GetMissionRecord(int32_t player_index, uint16_t arg_2)
+void * AM_FASTCALL Stats_GetMissionRecord(int32_t player_index, uint16_t mission_id)
 {
 
     char *player_name_cursor = g_playerNames[player_index];
-    const char *default_name_cursor = s_4bd368;
+    const char *default_name_cursor = g_defaultPlayerName;
     int32_t name_comparison = 0;
     char save_filename[32];
-    uint16_t filename_mission_id = arg_2;
-    void *stats_record = a_6a6430;
+    uint16_t filename_mission_id = mission_id;
+    void *stats_record = g_loadedStats;
 
     for (;;) {
         uint8_t player_name_byte = (uint8_t)player_name_cursor[0];
@@ -615,7 +615,7 @@ void * AM_FASTCALL Stats_GetMissionRecord(int32_t player_index, uint16_t arg_2)
     if (name_comparison != 0) {
         lib_sprintf(save_filename, g_missionSaveFormat, g_playerNames[player_index],
                     (uint32_t)filename_mission_id & 0xffff);
-        if (Stats_LoadSaveChunk((uint32_t)a_6a6430,
+        if (Stats_LoadSaveChunk((uint32_t)g_loadedStats,
                                (uint32_t)save_filename) != 0) {
             stats_record = NULL;
         }
@@ -647,7 +647,7 @@ uint32_t ObjUntyped::Stats_GetArmyItemTotal(void)
 {
     int32_t stats_selector = (int32_t)this;
     if (stats_selector != -1) {
-        return ((struct LoadedStats *)a_6a6430)->army_item_total;
+        return ((struct LoadedStats *)g_loadedStats)->army_item_total;
     }
-    return ((struct StatsBlock *)a_6a6490)->army_item_total;
+    return ((struct StatsBlock *)g_playerStatsAddress)->army_item_total;
 }

@@ -20,11 +20,11 @@ int Dialog_ShowError(const char *format, ...)
     crt_vsprintf(g_errorMessage, format, arguments);
     va_end(arguments);
     IDirectDraw_FlipToGDISurface(g_directDraw);
-    return imp_MessageBoxA(g_mainFrame->hwnd, g_errorMessage, s_4b3f64, MB_OK);
+    return imp_MessageBoxA(g_mainFrame->hwnd, g_errorMessage, g_errorDialogTitle, MB_OK);
 }
 
 /* 0x423710 */
-uint32_t Nop_423710(void)
+uint32_t Indicator_Nop(void)
 {
     return 0;
 }
@@ -41,9 +41,9 @@ uint32_t Net_DrawSlotSampleIndicators(void)
     int32_t slot_offset;
     slot_offset = 0x244;
     void * position_x_base;
-    position_x_base = a_4be546;
+    position_x_base = g_slotIndicatorX;
     void * position_y_base;
-    position_y_base = a_4be544;
+    position_y_base = g_slotIndicatorY;
     void * position_y_origin;
     position_y_origin = (char *)position_y_base - slot_offset;
 
@@ -77,7 +77,7 @@ uint32_t Net_DrawSlotSampleIndicators(void)
                 sample_band = 3;
             }
             uint8_t fill_color;
-            fill_color = *(uint8_t *)((char *)a_4b3f60 + sample_band);
+            fill_color = *(uint8_t *)((char *)g_slotSampleColors + sample_band);
             int16_t origin_x;
             origin_x = *(int16_t *)((char *)position_x_base + slot_offset);
             int16_t origin_y;
@@ -102,7 +102,7 @@ uint32_t AM_FASTCALL Display_FillIndicatorRectangles(int32_t origin_x, int32_t o
         Display_InitIndicatorRectangles();
 
     blit_result = 0;
-    for (rectangle_index = 0; rectangle_index < G_505348_RECT_COUNT; rectangle_index++) {
+    for (rectangle_index = 0; rectangle_index < G_INDICATOR_RECTANGLE_COUNT; rectangle_index++) {
         uint32_t fill_flag = rectangle_flags[rectangle_index];
 
         blit_result = fill_flag;
@@ -172,7 +172,7 @@ void Display_InitIndicatorRectangles(void)
     rectangles[92].right = rectangles[92].left + 4;
     rectangles[92].top = rectangles[91].top + 2;
     rectangles[92].bottom = rectangles[92].top + 2;
-    for (rectangle_index = 93; rectangle_index < G_505348_RECT_COUNT; rectangle_index++) {
+    for (rectangle_index = 93; rectangle_index < G_INDICATOR_RECTANGLE_COUNT; rectangle_index++) {
         rectangles[rectangle_index].left = rectangles[rectangle_index - 1].left;
         rectangles[rectangle_index].right = rectangles[rectangle_index].left + 4;
         rectangles[rectangle_index].top = rectangles[rectangle_index - 1].top - 2;

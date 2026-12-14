@@ -10,7 +10,6 @@
 #define AM_EXTERN_C_BEGIN
 #define AM_EXTERN_C_END
 
-#define AM_THISCALL
 #define AM_FASTCALL __fastcall
 #define AM_STDCALL  __stdcall
 #define AM_METHODS(x) AM_METHODS_##x

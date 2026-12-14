@@ -10,13 +10,13 @@
 #include "globals_auto.h"
 
 /* 0x429530 */
-uint32_t Forward_fn_429540_429530(void)
+uint32_t Script_ClearSoundPosition_Thunk(void)
 {
-    return Get_g_4e3aa4_Then_Set_g_507f00_429540();
+    return Script_ClearSoundPosition();
 }
 
 /* 0x429540 */
-uint32_t Get_g_4e3aa4_Then_Set_g_507f00_429540(void)
+uint32_t Script_ClearSoundPosition(void)
 {
     g_scriptSoundPosition = g_emptyPosition;
     return g_scriptSoundPosition;

@@ -10,7 +10,7 @@
 #include "globals_auto.h"
 
 /* 0x401700 */
-uint32_t AM_STDCALL CMainFrame_401700(uint32_t arg_1)
+uint32_t AM_STDCALL VtableStub_ReturnFourSlot08(uint32_t unused_arg_1)
 {
     return 4;
 }
@@ -22,14 +22,14 @@ uint32_t AM_STDCALL Memory_Delete(uint32_t allocation)
 }
 
 /* 0x401720 */
-void CMainFrame::CMainFrame_401720(void)
+void CMainFrame::VtableStub_NopSlot0c(void)
 {
     struct CMainFrame * frame = this;
     (void)frame;
 }
 
 /* 0x401730 */
-uint32_t AM_STDCALL CMainFrame_401730(uint32_t arg_1)
+uint32_t AM_STDCALL VtableStub_ReturnFourSlot10(uint32_t unused_arg_1)
 {
     return 0x4;
 }

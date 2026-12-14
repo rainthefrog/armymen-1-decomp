@@ -15,22 +15,22 @@
 uint32_t Widget::Campaign_InitFiles(void)
 {
     struct Widget * group = this;
-    g_unused_6a4f60 = 0;
-    g_unused_6a4f64 = 0;
+    g_firstCampaignFileName = 0;
+    g_secondCampaignFileName = 0;
     return (uint32_t)((struct Widget *)((uint32_t)group))->Campaign_LoadFiles();
 }
 
 /* 0x45da90 */
 uint32_t Campaign_FreeFileNames(void)
 {
-    void **file_name_slot = (void **)a_6a4f60;
+    void **file_name_slot = (void **)g_campaignFileNames;
     do {
         if (*file_name_slot != 0) {
             lib_free(*file_name_slot);
             *file_name_slot = 0;
         }
         file_name_slot++;
-    } while ((uint32_t)file_name_slot < (uint32_t)(a_6a4f60 + 8));
+    } while ((uint32_t)file_name_slot < (uint32_t)(g_campaignFileNames + 8));
     return 0;
 }
 
@@ -38,7 +38,7 @@ uint32_t Campaign_FreeFileNames(void)
 int32_t AM_FASTCALL Campaign_InitMissionControls(struct Widget *group, struct AiDefaultSubRecord *scenario)
 {
 
-    int16_t scheme_index = (int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+    int16_t scheme_index = (int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
     struct ControlColorScheme *rec = g_colorSchemes[scheme_index];
 
     Widget_SetText(group, scenario->smack_file_name);
@@ -102,17 +102,17 @@ int32_t Widget::Campaign_LoadFiles(void)
     char file_pattern[0x40];
     WIN32_FIND_DATAA file_record;
     HANDLE search_handle;
-    char **file_names = (char **)a_6a4f60;
+    char **file_names = (char **)g_campaignFileNames;
     int32_t file_count = 0;
 
     Campaign_FreeFileNames();
     ((struct ObjUntyped *)((int32_t)(uintptr_t)g_campaignsDirectory))->DriveManager_ChdirDotThenPath();
 
-    strcpy(file_pattern, s_4c827c);
+    strcpy(file_pattern, g_campaignFilePattern);
     search_handle = imp_FindFirstFileA(file_pattern, &file_record);
     if (search_handle != INVALID_HANDLE_VALUE) {
         do {
-            if (&file_names[file_count] >= (char **)a_6a4fdc)
+            if (&file_names[file_count] >= (char **)g_campaignFileNameLimit)
                 break;
             if (strlen(file_record.cFileName) != 0) {
                 uint32_t name_storage = lib_malloc(strlen(file_record.cFileName) + 1);
@@ -130,7 +130,7 @@ int32_t Widget::Campaign_LoadFiles(void)
     file_names[file_count] = NULL;
 
     if ((int32_t)g_campaignCount > 4)
-        ((struct Widget *)((int32_t)(uintptr_t)group))->Widget_ClearConditionalChildFlags();
+        ((struct Widget *)((int32_t)(uintptr_t)group))->ClearConditionalChildFlags();
     ((struct Widget *)((uint32_t)(uintptr_t)group))->Campaign_InitControls((int32_t)g_campaignCount);
     return (int32_t)g_campaignCount;
 }
@@ -159,7 +159,7 @@ uint32_t AM_FASTCALL Campaign_InitControl(struct Widget *group, struct CampaignD
     struct Control *obj = (struct Control *)group->children[child_index];
     int16_t child_offset[2];
 
-    int16_t *offset_pair = (int16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Obj6a5050_GetAddrOfField0x40_45e9f0();
+    int16_t *offset_pair = (int16_t *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)obj))->Control_GetOffset();
 
     child_offset[0] = (int16_t)(offset_pair[0] + row_offset[0]);
     child_offset[1] = (int16_t)(offset_pair[1] + row_offset[1]);
@@ -178,7 +178,7 @@ uint32_t AM_FASTCALL Campaign_InitControl(struct Widget *group, struct CampaignD
 }
 
 /* 0x45de50 */
-uint32_t Widget::Widget_ClearConditionalChildFlags(void)
+uint32_t Widget::ClearConditionalChildFlags(void)
 {
     struct Widget * group = this;
   int32_t child_index = 0;
@@ -199,7 +199,7 @@ uint32_t Widget::Widget_ClearConditionalChildFlags(void)
 }
 
 /* 0x45de90 */
-uint32_t Widget::Widget_SetConditionalChildFlags(void)
+uint32_t Widget::SetConditionalChildFlags(void)
 {
     struct Widget * group = this;
 
@@ -265,7 +265,7 @@ uint32_t AM_FASTCALL Widget_Translate(int32_t group_address, void *displacement,
 }
 
 /* 0x45df70 */
-uint32_t Widget::Widget_RequestRedraw(void)
+uint32_t Widget::RequestRedraw(void)
 {
     struct Widget * group = this;
     int32_t child_index = 0;
@@ -282,11 +282,11 @@ uint32_t Widget::Widget_RequestRedraw(void)
 }
 
 /* 0x45dfb0 */
-uint32_t ObjUntyped::Obj45cc50_CallOnChildren_45dfb0(void)
+uint32_t ObjUntyped::Widget_CallOnChildren(void)
 {
     void * group_address = (void *)this;
     uint32_t *group_words = (uint32_t *)group_address;
-    ((struct Widget *)(group_address))->Widget_GetBox();
+    ((struct Widget *)(group_address))->GetBox();
     if ((group_words[0] & 0x8000000) != 0x8000000) {
         int32_t child_count = group_words[0x39];
         int32_t child_index = 0;
@@ -307,7 +307,7 @@ uint32_t Control_InitRegistry(void)
 {
 
     {
-        uint32_t *control_slot = (uint32_t *)a_6a5058;
+        uint32_t *control_slot = (uint32_t *)g_controls;
         int remaining_slots = 0x100;
         while (remaining_slots > 0) {
             *control_slot = 0;
@@ -317,7 +317,7 @@ uint32_t Control_InitRegistry(void)
     }
 
     {
-        uint32_t *control_slot = (uint32_t *)a_6a5058;
+        uint32_t *control_slot = (uint32_t *)g_controls;
         int remaining_slots = 0x100;
         while (remaining_slots > 0) {
             *control_slot = 0;
@@ -327,7 +327,7 @@ uint32_t Control_InitRegistry(void)
     }
 
     {
-        const char *default_name = s_4bd368;
+        const char *default_name = g_defaultPlayerName;
         uint32_t remaining_bytes = 0xffffffff;
         const char *name_cursor = default_name;
         char character;
@@ -366,20 +366,20 @@ void Control_FreeRegistry(void)
     if (g_controlCount > 0) {
         int32_t control_index = 0;
         do {
-            struct Control *entry = a_6a5058[control_index];
+            struct Control *entry = g_controls[control_index];
             if (entry != NULL) {
                 if ((entry->flags & 0x800000u) == 0x800000u) {
                     if (entry->idle_image_name != 0) {
-                        ((struct Image *)(&entry->idle_image))->Image_Release();
+                        ((struct Image *)(&entry->idle_image))->Release();
                     }
                     if (entry->hover_image_name != 0) {
-                        ((struct Image *)(&entry->hover_image))->Image_Release();
+                        ((struct Image *)(&entry->hover_image))->Release();
                     }
                     if (entry->active_image_name != 0) {
-                        ((struct Image *)(&entry->active_image))->Image_Release();
+                        ((struct Image *)(&entry->active_image))->Release();
                     }
                     if (entry->alternate_image_name != 0) {
-                        ((struct Image *)(&entry->alternate_image))->Image_Release();
+                        ((struct Image *)(&entry->alternate_image))->Release();
                     }
                 }
                 lib_free(entry);
@@ -406,13 +406,13 @@ uint32_t AM_FASTCALL Control_Create(uint32_t offset, uint32_t control_flags, voi
     uint32_t screen_state = Screen_GetStateIndex();
     uint32_t path_index;
     if (screen_state < 5 || (screen_state > 6 && screen_state != 0x10)) {
-        uint32_t player_slot = ((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+        uint32_t player_slot = ((struct ObjUntyped *)(0))->Army_GetSlotMapping();
         path_index = (uint32_t)(int16_t)player_slot;
     } else {
         path_index = 4;
     }
 
-    ((struct ObjUntyped *)((int32_t)((void **)a_4c8348)[path_index]))->DriveManager_ChdirDotThenPath();
+    ((struct ObjUntyped *)((int32_t)((void **)g_resourcePaths)[path_index]))->DriveManager_ChdirDotThenPath();
 
     void *allocation = (void *)lib_malloc(0x338);
     uint32_t control_address = (uint32_t)allocation;
@@ -446,7 +446,7 @@ uint32_t AM_FASTCALL Control_Create(uint32_t offset, uint32_t control_flags, voi
 }
 
 /* 0x45e200 */
-uint32_t Control::Control_ReleaseChild(void)
+uint32_t Control::ReleaseChild(void)
 {
     struct Control * control = this;
 
@@ -462,26 +462,26 @@ uint32_t Control::Control_ReleaseChild(void)
 
     if ((control->flags & 0x800000u) != 0) {
         if (control->idle_image_name != 0) {
-            ((struct Image *)(&control->idle_image))->Image_Release();
+            ((struct Image *)(&control->idle_image))->Release();
         }
         if (control->hover_image_name != 0) {
-            ((struct Image *)(&control->hover_image))->Image_Release();
+            ((struct Image *)(&control->hover_image))->Release();
         }
         if (control->active_image_name != 0) {
-            ((struct Image *)(&control->active_image))->Image_Release();
+            ((struct Image *)(&control->active_image))->Release();
         }
         if (control->alternate_image_name != 0) {
-            ((struct Image *)(&control->alternate_image))->Image_Release();
+            ((struct Image *)(&control->alternate_image))->Release();
         }
     }
 
-    ((struct Control *)((int32_t)(intptr_t)control))->Control_Unregister();
+    ((struct Control *)((int32_t)(intptr_t)control))->Unregister();
     lib_free(control);
     return 0;
 }
 
 /* 0x45e2a0 */
-uint32_t Control::Control_Destroy(void)
+uint32_t Control::Destroy(void)
 {
     struct Control * control = this;
 
@@ -490,17 +490,17 @@ uint32_t Control::Control_Destroy(void)
 
     if ((control->flags & 0x800000u) != 0) {
         if (control->idle_image_name != 0)
-            ((struct Image *)(&control->idle_image))->Image_Release();
+            ((struct Image *)(&control->idle_image))->Release();
         if (control->hover_image_name != 0)
-            ((struct Image *)(&control->hover_image))->Image_Release();
+            ((struct Image *)(&control->hover_image))->Release();
         if (control->active_image_name != 0)
-            ((struct Image *)(&control->active_image))->Image_Release();
+            ((struct Image *)(&control->active_image))->Release();
         if (control->alternate_image_name != 0)
-            ((struct Image *)(&control->alternate_image))->Image_Release();
+            ((struct Image *)(&control->alternate_image))->Release();
     }
 
     if (((struct ObjUntyped *)(control))->Control_IsShared() == 0)
-        ((struct Control *)(control))->Control_Unregister();
+        ((struct Control *)(control))->Unregister();
 
     return lib_free(control);
 }
@@ -514,7 +514,7 @@ uint32_t Control_DestroyAll(void)
         }
         struct Control *ecx = g_playerList;
         if (ecx != 0) {
-            ((struct Control *)(ecx))->Control_ReleaseChild();
+            ((struct Control *)(ecx))->ReleaseChild();
         }
         if (g_controlCount == 0) {
             break;
@@ -589,7 +589,7 @@ uint32_t AM_FASTCALL Control_SetState(struct Control *control, uint32_t requeste
     control_flags = control->flags;
     if ((control_flags & 0x80000000u) == 0x80000000u) {
         int16_t scheme_index;
-        scheme_index = (int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+        scheme_index = (int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
         Control_SetBackgroundColorIndex(control, g_colorSchemes[scheme_index]->background_color_index);
         ((struct ObjUntyped *)(control->selection_key))->Player_SetSelectedIndex();
         int32_t player_row;
@@ -598,7 +598,7 @@ uint32_t AM_FASTCALL Control_SetState(struct Control *control, uint32_t requeste
         strcpy(g_playerName, control->text);
         strcpy(g_playerNames[player_row], g_playerName);
         Stats_UpdatePlayer(player_row, 1, 1);
-        if (crt_strncmp(control->text, s_4bd368, g_defaultPlayerNameLength) == 0) {
+        if (crt_strncmp(control->text, g_defaultPlayerName, g_defaultPlayerNameLength) == 0) {
             memset(control->text, 0, sizeof control->text);
             ((struct ObjUntyped *)(control))->Player_BeginNameEntry();
             requested_state = 3;
@@ -638,7 +638,7 @@ leave_prev:
 }
 
 /* 0x45e640 */
-uint32_t Control::Control_GetState(void)
+uint32_t Control::GetState(void)
 {
     struct Control * control = this;
     return control->state;
@@ -698,10 +698,10 @@ uint32_t AM_FASTCALL Control_SetFontIndex(struct Control *control, uint32_t val)
 }
 
 /* 0x45e6e0 */
-uint32_t ObjUntyped::fn_45e6e0(void)
+uint32_t ObjUntyped::Widget_GetImage(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    return ((struct NetConnection *)arg_1)->map_object_cell_alias;
+    int32_t widget = (int32_t)this;
+    return ((struct NetConnection *)widget)->map_object_cell_alias;
 }
 
 /* 0x45e6f0 */
@@ -747,7 +747,7 @@ uint32_t AM_FASTCALL Control_SetText(void *control, char *text_source)
 
     state_bounds = 0;
     if ((obj->flags & 0x800000) == 0x800000) {
-        state_bounds = (const struct Bounds *)(uintptr_t)((struct Control *)(obj))->Control_GetStateBounds();
+        state_bounds = (const struct Bounds *)(uintptr_t)((struct Control *)(obj))->GetStateBounds();
     }
 
     if (obj->text[0] != 0) {
@@ -802,7 +802,7 @@ uint32_t AM_FASTCALL Control_SetBackgroundColorIndex(struct Control *control, in
 }
 
 /* 0x45e940 */
-uint32_t Control::Control_GetBackgroundColorIndex(void)
+uint32_t Control::GetBackgroundColorIndex(void)
 {
     struct Control * control = this;
     return (uint32_t)control->background_color_index;
@@ -816,9 +816,9 @@ uint32_t AM_FASTCALL Control_SetStateColor(struct Control *control, int32_t stat
 }
 
 /* 0x45e960 */
-uint32_t AM_FASTCALL Control_GetStateColor(struct NetConnection *control, uint32_t state_index)
+uint32_t AM_FASTCALL Control_GetStateColor(struct Control *control, uint32_t state_index)
 {
-    return (uint32_t)control->field_0x014_by_index[state_index];
+    return control->state_colors[state_index];
 }
 
 /* 0x45e970 */
@@ -859,7 +859,7 @@ uint32_t AM_FASTCALL Control_SetOffset(int32_t control, void *offset)
 }
 
 /* 0x45e9f0 */
-int32_t ObjUntyped::Obj6a5050_GetAddrOfField0x40_45e9f0(void)
+int32_t ObjUntyped::Control_GetOffset(void)
 {
     int32_t control = (int32_t)this;
     return control + 0x40;
@@ -895,7 +895,7 @@ uint32_t AM_FASTCALL Control_SetStateBounds(struct Control *control, uint32_t st
 }
 
 /* 0x45ea70 */
-int32_t Control::Control_GetStateBounds(void)
+int32_t Control::GetStateBounds(void)
 {
     struct Control * control = this;
     uint32_t state_index = control->state;
@@ -917,14 +917,14 @@ int32_t Control::Control_GetStateBounds(void)
 }
 
 /* 0x45eac0 */
-uint32_t AM_FASTCALL Control_SetSelectionKey(struct Control *control, uint32_t arg_2)
+uint32_t AM_FASTCALL Control_SetSelectionKey(struct Control *control, uint32_t selection_key)
 {
-    control->selection_key = (int32_t)arg_2;
+    control->selection_key = (int32_t)selection_key;
     return 0;
 }
 
 /* 0x45ead0 */
-uint32_t Control::Control_GetSelectionKey(void)
+uint32_t Control::GetSelectionKey(void)
 {
     struct Control * control = this;
     return (uint32_t)control->selection_key;
@@ -1042,7 +1042,7 @@ uint32_t AM_FASTCALL Control_LoadStateImage(struct Control *control, char *image
     }
 
     if (image_name != NULL && image_name[0] != 0) {
-        ((struct Image *)(image))->Image_Release();
+        ((struct Image *)(image))->Release();
         image_name[0] = 0;
     }
 
@@ -1085,7 +1085,7 @@ uint32_t AM_FASTCALL Control_LoadStateImage(struct Control *control, char *image
 /* 0x45ed90 */
 uint32_t AM_FASTCALL Control_ContainsPoint(struct Control *control, const struct tagPOINTS *point)
 {
-    uint32_t state_index = ((struct Control *)((int32_t)control))->Control_GetState();
+    uint32_t state_index = ((struct Control *)((int32_t)control))->GetState();
     uint32_t control_flags = control->flags;
     const volatile struct Bounds *hit_bounds = NULL;
     struct Bounds translated;
@@ -1151,7 +1151,7 @@ uint32_t AM_FASTCALL Control_ExcludesPoint(struct Control *control, const void *
     int16_t test_left, test_top;
     uint32_t point_inside;
 
-    state_index = ((struct Control *)(control))->Control_GetState();
+    state_index = ((struct Control *)(control))->GetState();
 
     if ((int32_t)state_index > 4) {
         hit_bounds = (const int16_t *)point;
@@ -1215,17 +1215,17 @@ uint32_t AM_FASTCALL Control_ExcludesPoint(struct Control *control, const void *
 }
 
 /* 0x45f020 */
-void Control::Control_Redraw(void)
+void Control::Redraw(void)
 {
     struct Control * control = this;
     struct ControlColorScheme *rec;
-    const uint32_t *colour_table = (const uint32_t *)a_4cf8e0;
+    const uint32_t *colour_table = (const uint32_t *)g_fillColors;
     RECT redraw_rect;
 
     if (control->needs_redraw == 0 || (control->flags & 1) == 1)
         return;
 
-    rec = g_colorSchemes[(int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0()];
+    rec = g_colorSchemes[(int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping()];
 
     if ((control->flags & 0x800000) == 0x800000) {
         struct Image *image;
@@ -1301,13 +1301,13 @@ void Control::Control_Redraw(void)
 void AM_FASTCALL Control_DrawTextWithFill(struct Control *control, uint32_t edx)
 {
     struct ControlColorScheme *rec;
-    const uint32_t *colour_table = (const uint32_t *)a_4cf8e0;
+    const uint32_t *colour_table = (const uint32_t *)g_fillColors;
     uint32_t back, first;
     int32_t width, indent;
     RECT redraw_rect;
 
     (void)edx;
-    rec = g_colorSchemes[(int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0()];
+    rec = g_colorSchemes[(int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping()];
     back = colour_table[control->background_color_index];
     first = colour_table[control->state_colors[control->state]];
 
@@ -1373,8 +1373,8 @@ void AM_FASTCALL Control_DrawTextWithFill(struct Control *control, uint32_t edx)
 uint32_t Control::Control_DrawText(void)
 {
     struct Control * control = this;
-    uint32_t *colour_table = (uint32_t *)a_4cf8e0;
-    int32_t scheme_index = (int16_t)(uint16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+    uint32_t *colour_table = (uint32_t *)g_fillColors;
+    int32_t scheme_index = (int16_t)(uint16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
     uint32_t background_colour = colour_table[control->background_color_index];
     uint32_t text_colour = colour_table[control->state_colors[control->state]];
     struct ControlColorScheme *record = g_colorSchemes[scheme_index];
@@ -1417,12 +1417,12 @@ uint32_t Control_DispatchResetToAll(void)
         return 0;
     }
 
-    struct Control **ptr = a_6a5058;
+    struct Control **ptr = g_controls;
 
     do {
         struct Control *obj = *ptr;
         if (obj != NULL) {
-            ((struct Control *)(obj))->Control_GetState();
+            ((struct Control *)(obj))->GetState();
             Control_DispatchEvent(obj, 0);
         }
         control_index++;
@@ -1436,7 +1436,7 @@ uint32_t Control_DispatchResetToAll(void)
 uint32_t ObjUntyped::Control_DispatchStateEvent(void)
 {
     uint32_t control = (uint32_t)this;
-    uint32_t state_index = ((struct Control *)(control))->Control_GetState();
+    uint32_t state_index = ((struct Control *)(control))->GetState();
     uint32_t handler_result = Control_DispatchEvent((struct Control *)control, state_index);
     if (handler_result == 1) {
         return state_index;
@@ -1459,7 +1459,7 @@ struct Control * ObjUntyped::Control_FindAtPoint(void)
     int32_t control_index = 0;
 
     while (control_index < g_controlCount) {
-        struct Control *obj = a_6a5058[control_index];
+        struct Control *obj = g_controls[control_index];
         uint32_t control_flags = obj->flags;
 
         if (control_flags != 0 && (control_flags & 0xf) == 0 && Control_ContainsPoint(obj, point) != 0) {
@@ -1470,7 +1470,7 @@ struct Control * ObjUntyped::Control_FindAtPoint(void)
     }
 
     if (control_found) {
-        return a_6a5058[control_index];
+        return g_controls[control_index];
     }
     return NULL;
 }
@@ -1520,8 +1520,8 @@ uint32_t ObjUntyped::Screen_ClearHoverOutsideControl(void)
 uint32_t ObjUntyped::Control_Register(void)
 {
     uint32_t control = (uint32_t)this;
-    uint32_t *idx_ptr = (uint32_t *)a_6a5058;
-    uint32_t *control_table = (uint32_t *)a_6a5058;
+    uint32_t *idx_ptr = (uint32_t *)g_controls;
+    uint32_t *control_table = (uint32_t *)g_controls;
     uint32_t control_index = g_controlCount;
     control_table[control_index] = control;
     g_controlCount = control_index + 1;
@@ -1529,13 +1529,13 @@ uint32_t ObjUntyped::Control_Register(void)
 }
 
 /* 0x45f6e0 */
-uint32_t Control::Control_Unregister(void)
+uint32_t Control::Unregister(void)
 {
     struct Control * control = this;
 
     int32_t control_count = g_controlCount;
     int32_t control_index = 0;
-    struct Control **table = a_6a5058;
+    struct Control **table = g_controls;
 
     while (control_index < control_count && table[control_index] != control) {
         ++control_index;
@@ -1599,7 +1599,7 @@ uint32_t AM_FASTCALL Control_GetOrCreate(struct Dashboard *control_descriptor, v
 {
   if (((struct ObjUntyped *)(control_descriptor))->Control_IsShared() != 0) {
     uint32_t shared_index = ((struct ObjUntyped *)(control_descriptor->entries[0]))->SharedControl_GetIndex();
-    return ((uint32_t *)a_6a5458)[shared_index];
+    return ((uint32_t *)g_sharedControls)[shared_index];
   }
   struct Control *esi = (struct Control *)(uintptr_t)Control_Create(
       (uint32_t)(uintptr_t)&control_descriptor->entries[8], (uint32_t)(uintptr_t)control_descriptor->entries[0], parent_bounds);
@@ -1622,10 +1622,10 @@ uint32_t AM_FASTCALL SharedControl_Create(int32_t control_descriptor, int32_t sh
 {
 
     struct Control *obj = (struct Control *)control_descriptor;
-    uint32_t control_address = Control_Create((uint32_t)&obj->state_colors[3], obj->flags, a_4cf938);
-    ((uint32_t *)a_6a5458)[shared_index] = control_address;
+    uint32_t control_address = Control_Create((uint32_t)&obj->state_colors[3], obj->flags, g_sharedControlBounds);
+    ((uint32_t *)g_sharedControls)[shared_index] = control_address;
 
-    struct ControlColorScheme *rec = g_colorSchemes[(int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0()];
+    struct ControlColorScheme *rec = g_colorSchemes[(int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping()];
 
     Control_SetFontIndex((struct Control *)((int32_t)control_address), obj->state);
     Control_SetBackgroundColorIndex((struct Control *)control_address, obj->previous_state);
@@ -1650,7 +1650,7 @@ uint32_t AM_FASTCALL Control_InitStyledText(struct Control *control, struct Cont
     if (scheme_index == 5 || scheme_index == 6) {
         scheme_index = 4;
     } else {
-        scheme_index = (uint32_t)(int32_t)(int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0();
+        scheme_index = (uint32_t)(int32_t)(int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping();
     }
 
     struct ControlColorScheme *rec = g_colorSchemes[scheme_index];
@@ -1684,7 +1684,7 @@ uint32_t AM_FASTCALL Control_InitStateImages(uint32_t control, uint32_t control_
 uint32_t AM_FASTCALL Control_InitTextEntry(struct Control *control, struct ControlDescriptor *control_descriptor)
 {
 
-    struct ControlColorScheme *rec = g_colorSchemes[(int16_t)((struct ObjUntyped *)(0))->Obj4b4188_GetArray218Entry_418bb0()];
+    struct ControlColorScheme *rec = g_colorSchemes[(int16_t)((struct ObjUntyped *)(0))->Army_GetSlotMapping()];
 
     Control_SetFontIndex((struct Control *)((int32_t)control), control_descriptor->font_index);
     Control_SetBackgroundColorIndex(control, control_descriptor->background_color_index);
@@ -1770,63 +1770,63 @@ uint32_t AM_FASTCALL Control_Translate(struct Control *control, const struct Bou
 /* 0x45fd40 */
 uint32_t SharedControl_CreateFirst(void)
 {
-    return SharedControl_Create((int32_t)a_4c8c20, 0);
+    return SharedControl_Create((int32_t)g_firstSharedDescriptor, 0);
 }
 
 /* 0x45fd50 */
 uint32_t SharedControl_CreateSecond(void)
 {
-    return SharedControl_Create((int)(a_4c8d60), 1);
+    return SharedControl_Create((int)(g_secondSharedDescriptor), 1);
 }
 
 /* 0x45fd60 */
 uint32_t SharedControl_CreateThird(void)
 {
-    return SharedControl_Create((int)(a_4c8ea0), 2);
+    return SharedControl_Create((int)(g_thirdSharedDescriptor), 2);
 }
 
 /* 0x45fd70 */
 uint32_t SharedControl_CreateFifth(void)
 {
-    return SharedControl_Create((int)(a_4c8fe0), 4);
+    return SharedControl_Create((int)(g_fifthSharedDescriptor), 4);
 }
 
 /* 0x45fd80 */
 uint32_t SharedControl_DestroyFirst(void)
 {
-    uint32_t destroy_status = ((struct Control *)((void *)g_ptr_6a5458))->Control_Destroy();
-    g_ptr_6a5458 = 0;
+    uint32_t destroy_status = ((struct Control *)((void *)g_firstSharedControl))->Destroy();
+    g_firstSharedControl = 0;
     return destroy_status;
 }
 
 /* 0x45fda0 */
 uint32_t SharedControl_DestroySecond(void)
 {
-    uint32_t destroy_status = ((struct Control *)((void *)g_ptr_6a545c))->Control_Destroy();
-    g_ptr_6a545c = 0;
+    uint32_t destroy_status = ((struct Control *)((void *)g_secondSharedControl))->Destroy();
+    g_secondSharedControl = 0;
     return destroy_status;
 }
 
 /* 0x45fdc0 */
 uint32_t SharedControl_DestroyThird(void)
 {
-    uint32_t destroy_status = ((struct Control *)((void *)g_ptr_6a5460))->Control_Destroy();
-    g_ptr_6a5460 = 0;
+    uint32_t destroy_status = ((struct Control *)((void *)g_thirdSharedControl))->Destroy();
+    g_thirdSharedControl = 0;
     return destroy_status;
 }
 
 /* 0x45fde0 */
 uint32_t SharedControl_DestroyFourth(void)
 {
-    uint32_t destroy_status = ((struct Control *)((void *)g_ptr_6a5464))->Control_Destroy();
-    g_ptr_6a5464 = 0;
+    uint32_t destroy_status = ((struct Control *)((void *)g_fourthSharedControl))->Destroy();
+    g_fourthSharedControl = 0;
     return destroy_status;
 }
 
 /* 0x45fe00 */
 uint32_t SharedControl_DestroyFifth(void)
 {
-    uint32_t destroy_status = ((struct Control *)((void *)g_ptr_6a5468))->Control_Destroy();
-    g_ptr_6a5468 = 0;
+    uint32_t destroy_status = ((struct Control *)((void *)g_fifthSharedControl))->Destroy();
+    g_fifthSharedControl = 0;
     return destroy_status;
 }

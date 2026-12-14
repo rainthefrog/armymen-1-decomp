@@ -14,51 +14,51 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CLOSE()
     ON_WM_KEYUP()
     ON_WM_TIMER()
-    ON_COMMAND(0x8003, Command8003)
-    ON_UPDATE_COMMAND_UI(0x8003, Update8003)
-    ON_UPDATE_COMMAND_UI(0x8006, Update8006)
-    ON_UPDATE_COMMAND_UI(0x800a, Update800a)
-    ON_COMMAND(0x800b, Command800b)
-    ON_UPDATE_COMMAND_UI(0x800b, Update800b)
+    ON_COMMAND(0x8003, OnUseConstantFrameTime)
+    ON_UPDATE_COMMAND_UI(0x8003, OnUpdateUseConstantFrameTime)
+    ON_UPDATE_COMMAND_UI(0x8006, OnUpdateShowTermpPermUntrafficable)
+    ON_UPDATE_COMMAND_UI(0x800a, OnUpdateClearMapOfMarks)
+    ON_COMMAND(0x800b, OnShowElevationContours)
+    ON_UPDATE_COMMAND_UI(0x800b, OnUpdateShowElevationContours)
     ON_COMMAND(0x800e, Command800e)
     ON_UPDATE_COMMAND_UI(0x800e, Update800e)
-    ON_COMMAND(0x8010, Command8010)
-    ON_UPDATE_COMMAND_UI(0x8010, Update8010)
+    ON_COMMAND(0x8010, OnValidateDataStructures)
+    ON_UPDATE_COMMAND_UI(0x8010, OnUpdateValidateDataStructures)
     ON_WM_CHAR()
-    ON_COMMAND(0x801b, Command801b)
-    ON_UPDATE_COMMAND_UI(0x801b, Update801b)
+    ON_COMMAND(0x801b, OnRunWindowed)
+    ON_UPDATE_COMMAND_UI(0x801b, OnUpdateRunWindowed)
     ON_COMMAND(0x801d, Command801d)
     ON_UPDATE_COMMAND_UI(0x801d, Update801d)
-    ON_COMMAND(0x801e, Command801e)
-    ON_UPDATE_COMMAND_UI(0x801e, Update801e)
-    ON_COMMAND(0x801f, Command801f)
-    ON_UPDATE_COMMAND_UI(0x801f, Update801f)
-    ON_COMMAND(0x8020, Command8020)
-    ON_UPDATE_COMMAND_UI(0x8020, Update8020)
-    ON_UPDATE_COMMAND_UI(0x9c4c, Update9c4c)
-    ON_COMMAND(0x9c4e, Command9c4e)
-    ON_UPDATE_COMMAND_UI(0x9c4e, Update9c4e)
-    ON_UPDATE_COMMAND_UI(0x9c51, Update9c51)
-    ON_COMMAND(0x9c5d, Command9c5d)
-    ON_COMMAND(0x9c5e, Command9c5e)
-    ON_COMMAND(0x9c5f, Command9c5f)
-    ON_UPDATE_COMMAND_UI(0x9c5f, Update9c5f)
-    ON_COMMAND(0x9c60, Command9c60)
-    ON_UPDATE_COMMAND_UI(0x9c60, Update9c60)
-    ON_COMMAND(0x9c61, Command9c61)
-    ON_UPDATE_COMMAND_UI(0x9c61, Update9c61)
-    ON_COMMAND(0x9c62, Command9c62)
-    ON_UPDATE_COMMAND_UI(0x9c62, Update9c62)
-    ON_COMMAND(0x9c63, Command9c63)
-    ON_UPDATE_COMMAND_UI(0x9c63, Update9c63)
-    ON_COMMAND(0x9c64, Command9c64)
-    ON_UPDATE_COMMAND_UI(0x9c64, Update9c64)
-    ON_COMMAND(0x9c65, Command9c65)
-    ON_UPDATE_COMMAND_UI(0x9c65, Update9c65)
-    ON_COMMAND(0x8006, Command8006)
-    ON_COMMAND(0x800a, Command800a)
-    ON_COMMAND(0x9c4c, Command9c4c)
-    ON_COMMAND(0x9c51, Command9c51)
+    ON_COMMAND(0x801e, OnDrawUnitRoutings)
+    ON_UPDATE_COMMAND_UI(0x801e, OnUpdateDrawUnitRoutings)
+    ON_COMMAND(0x801f, OnTraceUnitBehavior)
+    ON_UPDATE_COMMAND_UI(0x801f, OnUpdateTraceUnitBehavior)
+    ON_COMMAND(0x8020, OnEnableRandom)
+    ON_UPDATE_COMMAND_UI(0x8020, OnUpdateEnableRandom)
+    ON_UPDATE_COMMAND_UI(0x9c4c, OnUpdateShowPADS)
+    ON_COMMAND(0x9c4e, OnFogOfWar)
+    ON_UPDATE_COMMAND_UI(0x9c4e, OnUpdateFogOfWar)
+    ON_UPDATE_COMMAND_UI(0x9c51, OnUpdateShowBITPADS)
+    ON_COMMAND(0x9c5d, OnShowELEVATION)
+    ON_COMMAND(0x9c5e, OnShowVISIBILITY)
+    ON_COMMAND(0x9c5f, OnScriptsTrace)
+    ON_UPDATE_COMMAND_UI(0x9c5f, OnUpdateScriptsTrace)
+    ON_COMMAND(0x9c60, OnLabelForces)
+    ON_UPDATE_COMMAND_UI(0x9c60, OnUpdateLabelForces)
+    ON_COMMAND(0x9c61, OnFULLCHEATVIEW)
+    ON_UPDATE_COMMAND_UI(0x9c61, OnUpdateFULLCHEATVIEW)
+    ON_COMMAND(0x9c62, OnBw2)
+    ON_UPDATE_COMMAND_UI(0x9c62, OnUpdateBw2)
+    ON_COMMAND(0x9c63, OnImmobilizeFoeTroopers)
+    ON_UPDATE_COMMAND_UI(0x9c63, OnUpdateImmobilizeFoeTroopers)
+    ON_COMMAND(0x9c64, OnShowObjectsNearCursor)
+    ON_UPDATE_COMMAND_UI(0x9c64, OnUpdateShowObjectsNearCursor)
+    ON_COMMAND(0x9c65, OnNoCDOK)
+    ON_UPDATE_COMMAND_UI(0x9c65, OnUpdateNoCDOK)
+    ON_COMMAND(0x8006, OnShowTermpPermUntrafficable)
+    ON_COMMAND(0x800a, OnClearMapOfMarks)
+    ON_COMMAND(0x9c4c, OnShowPADS)
+    ON_COMMAND(0x9c51, OnShowBITPADS)
     ON_WM_CREATE()
     ON_WM_DESTROY()
 END_MESSAGE_MAP()
@@ -69,7 +69,7 @@ CMainFrame::CMainFrame()
     display_height = 0x1e0;
     window_width = display_width;
     window_height = display_height;
-    field_0x0bc = 8;
+    color_depth = 8;
     clipper = NULL;
 
     CoInitialize(NULL);
@@ -181,229 +181,229 @@ void CMainFrame::OnMouseMove(UINT nFlags, CPoint point)
     MfcGlue_OnMouseMove(MFC_THIS, nFlags, point.x, point.y);
 }
 
-void CMainFrame::Command8003()
+void CMainFrame::OnUseConstantFrameTime()
 {
-    MfcGlue_Command_409430();
+    MfcGlue_Game_ToggleFixedTimestep();
 }
 
-void CMainFrame::Update8003(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateUseConstantFrameTime(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409440(pCmdUI);
+    MfcGlue_CMainFrame_UpdateFixedTimestepCheck(pCmdUI);
 }
 
-void CMainFrame::Update8006(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateShowTermpPermUntrafficable(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_4094a0(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateUntrafficable(pCmdUI);
 }
 
-void CMainFrame::Update800a(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateClearMapOfMarks(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_4098c0(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateClearMapOfMarks(pCmdUI);
 }
 
-void CMainFrame::Command800b()
+void CMainFrame::OnShowElevationContours()
 {
-    MfcGlue_Command_4098d0();
+    MfcGlue_Map_SelectDebugModeTwo();
 }
 
-void CMainFrame::Update800b(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateShowElevationContours(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_4098e0(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateShowElevationContours(pCmdUI);
 }
 
 void CMainFrame::Command800e()
 {
-    MfcGlue_Command_4098f0();
+    MfcGlue_CMainFrame_OnCommand800e();
 }
 
 void CMainFrame::Update800e(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409900(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateCommand800e(pCmdUI);
 }
 
-void CMainFrame::Command8010()
+void CMainFrame::OnValidateDataStructures()
 {
-    MfcGlue_Command_409910();
+    MfcGlue_CMainFrame_Command_32784();
 }
 
-void CMainFrame::Update8010(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateValidateDataStructures(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409920(pCmdUI);
+    MfcGlue_CMainFrame_UpdateLatchedCommandCheck(pCmdUI);
 }
 
-void CMainFrame::Command801b()
+void CMainFrame::OnRunWindowed()
 {
-    MfcGlue_Command_409460();
+    MfcGlue_Display_ToggleKeepWindowed();
 }
 
-void CMainFrame::Update801b(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateRunWindowed(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409470(pCmdUI);
+    MfcGlue_CMainFrame_UpdateKeepWindowedCheck(pCmdUI);
 }
 
 void CMainFrame::Command801d()
 {
-    MfcGlue_Command_409960();
+    MfcGlue_CMainFrame_EmptyCommand();
 }
 
 void CMainFrame::Update801d(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409970(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateCommand801d(pCmdUI);
 }
 
-void CMainFrame::Command801e()
+void CMainFrame::OnDrawUnitRoutings()
 {
-    MfcGlue_Command_409980();
+    MfcGlue_Game_CycleWaypointMode();
 }
 
-void CMainFrame::Update801e(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateDrawUnitRoutings(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_4099a0(pCmdUI);
+    MfcGlue_CMainFrame_UpdateWaypointModeCheck(pCmdUI);
 }
 
-void CMainFrame::Command801f()
+void CMainFrame::OnTraceUnitBehavior()
 {
-    MfcGlue_Command_4099c0();
+    MfcGlue_Game_RequestTargetTrace();
 }
 
-void CMainFrame::Update801f(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateTraceUnitBehavior(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_4099d0(pCmdUI);
+    MfcGlue_CMainFrame_EnableTargetTraceCommand(pCmdUI);
 }
 
-void CMainFrame::Command8020()
+void CMainFrame::OnEnableRandom()
 {
-    MfcGlue_Command_4099e0();
+    MfcGlue_Game_ToggleVariableTimestepOption();
 }
 
-void CMainFrame::Update8020(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateEnableRandom(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409a00(pCmdUI);
+    MfcGlue_CMainFrame_UpdateVariableTimestepCommand(pCmdUI);
 }
 
-void CMainFrame::Update9c4c(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateShowPADS(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409a60(pCmdUI);
+    MfcGlue_ShowPads_UpdateUI(pCmdUI);
 }
 
-void CMainFrame::Command9c4e()
+void CMainFrame::OnFogOfWar()
 {
-    MfcGlue_Command_409a90();
+    MfcGlue_CMainFrame_Command_40014();
 }
 
-void CMainFrame::Update9c4e(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateFogOfWar(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409aa0(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateFogOfWar(pCmdUI);
 }
 
-void CMainFrame::Update9c51(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateShowBITPADS(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409a80(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateShowBITPADS(pCmdUI);
 }
 
-void CMainFrame::Command9c5d()
+void CMainFrame::OnShowELEVATION()
 {
-    MfcGlue_Command_409ab0();
+    MfcGlue_Map_SelectDebugModeFive();
 }
 
-void CMainFrame::Command9c5e()
+void CMainFrame::OnShowVISIBILITY()
 {
-    MfcGlue_Command_409ac0();
+    MfcGlue_Map_SelectDebugModeSix();
 }
 
-void CMainFrame::Command9c5f()
+void CMainFrame::OnScriptsTrace()
 {
-    MfcGlue_Command_409ad0();
+    MfcGlue_Game_ToggleTargetTrace();
 }
 
-void CMainFrame::Update9c5f(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateScriptsTrace(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409af0(pCmdUI);
+    MfcGlue_CMainFrame_UpdateTargetTraceCheck(pCmdUI);
 }
 
-void CMainFrame::Command9c60()
+void CMainFrame::OnLabelForces()
 {
-    MfcGlue_Command_409b40();
+    MfcGlue_Game_CycleCheatMode();
 }
 
-void CMainFrame::Update9c60(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateLabelForces(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409b60(pCmdUI);
+    MfcGlue_CMainFrame_UpdateCheatModeCheck(pCmdUI);
 }
 
-void CMainFrame::Command9c61()
+void CMainFrame::OnFULLCHEATVIEW()
 {
-    MfcGlue_Command_409b80();
+    MfcGlue_Game_ToggleCombinedCheat();
 }
 
-void CMainFrame::Update9c61(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateFULLCHEATVIEW(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409be0(pCmdUI);
+    MfcGlue_CMainFrame_UpdateCombinedCheatCheck(pCmdUI);
 }
 
-void CMainFrame::Command9c62()
+void CMainFrame::OnBw2()
 {
-    MfcGlue_Command_409c00();
+    MfcGlue_Flag4e2e3c_Toggle();
 }
 
-void CMainFrame::Update9c62(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateBw2(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409c20(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c(pCmdUI);
 }
 
-void CMainFrame::Command9c63()
+void CMainFrame::OnImmobilizeFoeTroopers()
 {
-    MfcGlue_Command_409c40();
+    MfcGlue_Game_ToggleParalysis();
 }
 
-void CMainFrame::Update9c63(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateImmobilizeFoeTroopers(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409c60(pCmdUI);
+    MfcGlue_CMainFrame_UpdateParalysisCheck(pCmdUI);
 }
 
-void CMainFrame::Command9c64()
+void CMainFrame::OnShowObjectsNearCursor()
 {
-    MfcGlue_Command_409c80();
+    MfcGlue_Flag4e2e38_Toggle();
 }
 
-void CMainFrame::Update9c64(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateShowObjectsNearCursor(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409ca0(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateCommand0x9c64_Flag4e2e38(pCmdUI);
 }
 
-void CMainFrame::Command9c65()
+void CMainFrame::OnNoCDOK()
 {
-    MfcGlue_Command_409cc0();
+    MfcGlue_CMainFrame_OnNoCDOK();
 }
 
-void CMainFrame::Update9c65(CCmdUI *pCmdUI)
+void CMainFrame::OnUpdateNoCDOK(CCmdUI *pCmdUI)
 {
-    MfcGlue_Update_409cd0(pCmdUI);
+    MfcGlue_CMainFrame_OnUpdateNoCDOK(pCmdUI);
 }
 
-void CMainFrame::Command8006()
+void CMainFrame::OnShowTermpPermUntrafficable()
 {
-    MfcGlue_Command_409490();
+    MfcGlue_Map_SelectDebugModeOne();
 }
 
-void CMainFrame::Command800a()
+void CMainFrame::OnClearMapOfMarks()
 {
-    MfcGlue_Command_4098b0();
+    MfcGlue_Map_ClearDebugMode();
 }
 
-void CMainFrame::Command9c4c()
+void CMainFrame::OnShowPADS()
 {
-    MfcGlue_Command_409a50();
+    MfcGlue_Map_SelectDebugModeFour();
 }
 
-void CMainFrame::Command9c51()
+void CMainFrame::OnShowBITPADS()
 {
-    MfcGlue_Command_409a70();
+    MfcGlue_Map_SelectDebugModeThree();
 }
 
 BEGIN_MESSAGE_MAP(App, CWinApp)
-    ON_COMMAND(0x9c4d, OnCommand9c4d)
-    ON_COMMAND(0xe101, OnCmde101)
+    ON_COMMAND(0x9c4d, OnAudioDiagnostics)
+    ON_COMMAND(0xe101, OnOpen)
 END_MESSAGE_MAP()
 
 App::App() : CWinApp(NULL)
@@ -439,12 +439,12 @@ int App::Run()
     return MfcGlue_AppRun(MFC_THIS);
 }
 
-void App::OnCommand9c4d()
+void App::OnAudioDiagnostics()
 {
-    MfcGlue_AppCommand_401690();
+    MfcGlue_Dialog_RunModalCommand();
 }
 
-void App::OnCmde101()
+void App::OnOpen()
 {
-    MfcGlue_AppCommand_401530();
+    MfcGlue_Map_SelectFile();
 }

@@ -58,9 +58,9 @@ void Map_BuildPadPositions(void)
 int32_t AM_FASTCALL Map_ReadPadPosition(int32_t pad_index, void *position_output)
 {
 
-    int16_t position_x = ((int16_t *)((uint8_t *)a_4e36a0 + pad_index * 4))[0];
+    int16_t position_x = ((int16_t *)((uint8_t *)g_padPositionsAddress + pad_index * 4))[0];
     ((int16_t *)position_output)[0] = position_x;
-    int16_t position_y = ((int16_t *)((uint8_t *)a_4e36a2 + pad_index * 4))[0];
+    int16_t position_y = ((int16_t *)((uint8_t *)g_padPositionYTable + pad_index * 4))[0];
     ((int16_t *)position_output)[1] = position_y;
 
     int32_t status = (position_x == 0) ? -1 : 0;

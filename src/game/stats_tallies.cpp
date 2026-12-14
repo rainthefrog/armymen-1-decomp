@@ -17,9 +17,9 @@ uint32_t ObjUntyped::Stats_GetPlayerFirstTally(void)
     int32_t stats_selector = (int32_t)this;
     void *stats_record;
     if (stats_selector == -1) {
-        stats_record = a_6a6490;
+        stats_record = g_playerStatsAddress;
     } else {
-        stats_record = a_6a6430;
+        stats_record = g_loadedStats;
     }
     return ((uint32_t *)stats_record)[2];
 }
@@ -30,9 +30,9 @@ uint32_t ObjUntyped::Stats_GetPlayerSecondTally(void)
     int32_t stats_selector = (int32_t)this;
     void *stats_record;
     if (stats_selector == -1) {
-        stats_record = a_6a6490;
+        stats_record = g_playerStatsAddress;
     } else {
-        stats_record = a_6a6430;
+        stats_record = g_loadedStats;
     }
     return ((uint32_t *)stats_record)[3];
 }
@@ -43,9 +43,9 @@ uint32_t ObjUntyped::Stats_GetOtherPlayersFirstTally(void)
     int32_t stats_selector = (int32_t)this;
     void *stats_record;
     if (stats_selector == -1) {
-        stats_record = a_6a6490;
+        stats_record = g_playerStatsAddress;
     } else {
-        stats_record = a_6a6430;
+        stats_record = g_loadedStats;
     }
     return ((uint32_t *)stats_record)[5];
 }
@@ -56,9 +56,9 @@ uint32_t ObjUntyped::Stats_GetOtherPlayersSecondTally(void)
     int32_t stats_selector = (int32_t)this;
     void *stats_record;
     if (stats_selector == -1) {
-        stats_record = a_6a6490;
+        stats_record = g_playerStatsAddress;
     } else {
-        stats_record = a_6a6430;
+        stats_record = g_loadedStats;
     }
     return ((uint32_t *)stats_record)[6];
 }
@@ -69,9 +69,9 @@ uint32_t ObjUntyped::Stats_GetPlayerThirdTally(void)
     int32_t stats_selector = (int32_t)this;
     void *stats_record;
     if (stats_selector == -1) {
-        stats_record = a_6a6490;
+        stats_record = g_playerStatsAddress;
     } else {
-        stats_record = a_6a6430;
+        stats_record = g_loadedStats;
     }
     return ((uint32_t *)stats_record)[4];
 }
@@ -82,9 +82,9 @@ uint32_t ObjUntyped::Stats_GetArmySlotStat(void)
     int32_t stats_selector = (int32_t)this;
     void *stats_record;
     if (stats_selector == -1) {
-        stats_record = a_6a6490;
+        stats_record = g_playerStatsAddress;
     } else {
-        stats_record = a_6a6430;
+        stats_record = g_loadedStats;
     }
     return ((uint32_t *)stats_record)[7];
 }
@@ -95,9 +95,9 @@ uint32_t ObjUntyped::Stats_GetPlayerCombinedTotal(void)
     int32_t stats_selector = (int32_t)this;
     void *stats_record;
     if (stats_selector == -1) {
-        stats_record = a_6a6490;
+        stats_record = g_playerStatsAddress;
     } else {
-        stats_record = a_6a6430;
+        stats_record = g_loadedStats;
     }
     return ((uint32_t *)stats_record)[8];
 }
@@ -108,9 +108,9 @@ uint32_t ObjUntyped::Stats_GetOtherArmySlotTotal(void)
     int32_t stats_selector = (int32_t)this;
     void *stats_record;
     if (stats_selector == -1) {
-        stats_record = a_6a6490;
+        stats_record = g_playerStatsAddress;
     } else {
-        stats_record = a_6a6430;
+        stats_record = g_loadedStats;
     }
     return ((uint32_t *)stats_record)[9];
 }
@@ -120,7 +120,7 @@ uint32_t AM_FASTCALL Stats_HasMissionSave(int32_t player_index, uint32_t mission
 {
     const char *player_name = g_playerNames[player_index];
     char save_filename[0x20];
-    if (strcmp(player_name, s_4bd368) == 0)
+    if (strcmp(player_name, g_defaultPlayerName) == 0)
         return 0;
     lib_sprintf(save_filename, g_missionSaveFormat, player_name, (int32_t)(mission_id & 0xffff));
     return File_IsSaveMissing(save_filename) == 0;
@@ -131,10 +131,10 @@ int32_t ObjUntyped::Player_HasName(void)
 {
     uint32_t player_name = (uint32_t)this;
     int32_t name_found = 0;
-    char *name_slot = (char *)a_6a63e8;
+    char *name_slot = (char *)g_playerNamesAddress;
 
     while (1) {
-        if ((uint32_t)name_slot >= (uint32_t)a_6a6430) {
+        if ((uint32_t)name_slot >= (uint32_t)g_loadedStats) {
             break;
         }
         if (lib_stricmp((void *)name_slot, (void *)player_name) == 0) {
@@ -156,7 +156,7 @@ uint32_t ObjUntyped::Player_ClearName(void)
     slot_index = 0;
     uint8_t * slot_cursor;
     slot_cursor = (uint8_t *)g_playerNames;
-    const uint8_t *slots_end = (const uint8_t *)a_6a6430;
+    const uint8_t *slots_end = (const uint8_t *)g_loadedStats;
     uint32_t name_found;
     name_found = 0;
 
@@ -217,7 +217,7 @@ uint32_t Progress_MarkCampaignsAndScenarios(void)
     uint32_t campaign_count = g_campaignCount;
     uint32_t campaign_index = 0;
     uint32_t progress_flag = 1;
-    uint32_t campaign_slot = (uint32_t)a_4fe4c0;
+    uint32_t campaign_slot = (uint32_t)g_campaignRecordsAddress;
     uint32_t scenario_index;
 
     if ((int32_t)campaign_count <= 0) {

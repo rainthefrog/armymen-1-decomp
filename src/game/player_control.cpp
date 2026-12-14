@@ -19,7 +19,7 @@ uint32_t Window_PostClose(void)
     }
     struct GameWnd *wnd = g_mainFrame;
     HWND window_handle = wnd->hwnd;
-    return (uint32_t)imp_PostMessageA(window_handle, 0x10, 0, 0);
+    return (uint32_t)imp_PostMessageA(window_handle, WM_CLOSE, 0, 0);
 }
 
 /* 0x460b10 */
@@ -120,7 +120,7 @@ uint32_t PlayerControl_SetForwardRight(void)
 }
 
 /* 0x460c50 */
-uint32_t AM_FASTCALL PlayerControl_SetBackward(uint32_t arg_1, uint8_t handler_flags)
+uint32_t AM_FASTCALL PlayerControl_SetBackward(uint32_t unknown_unused_argument, uint8_t handler_flags)
 {
     uint32_t control_bits = g_controlInputBits | 4;
     if ((handler_flags & 2) == 0) {
@@ -131,15 +131,15 @@ uint32_t AM_FASTCALL PlayerControl_SetBackward(uint32_t arg_1, uint8_t handler_f
 }
 
 /* 0x460c70 */
-uint32_t AM_FASTCALL PlayerControl_DispatchStance(uint32_t arg_1, uint8_t handler_flags)
+uint32_t AM_FASTCALL PlayerControl_DispatchStance(uint32_t unknown_unused_argument, uint8_t handler_flags)
 {
     if ((handler_flags & 6) != 0) {
-        goto	label_4473a0;
+        goto	swap_idle_action;
     }
     return 0;
 
-label_4473a0:
-    return ArmySub124_UpdateFields6c70ByTable4b83b0Entry8_4473a0();
+swap_idle_action:
+    return Sarge_SwapIdleActionBySequenceAction();
 }
 
 /* 0x460c80 */
@@ -157,9 +157,9 @@ uint32_t PlayerControl_SetStance(void)
 }
 
 /* 0x460ca0 */
-uint32_t AM_FASTCALL PlayerControl_DispatchFire(uint32_t arg_1, uint32_t handler_flags)
+uint32_t AM_FASTCALL PlayerControl_DispatchFire(uint32_t unknown_unused_argument, uint32_t handler_flags)
 {
-    (void)arg_1;
+    (void)unknown_unused_argument;
     int32_t control_mode = (int8_t)g_sargeControlMode;
     if (control_mode == 0) {
         if ((handler_flags & 1) != 0) {
@@ -227,7 +227,7 @@ uint32_t PlayerControl_CycleWeaponSlot(void)
     if (g_controlInputBits & 1) {
         return 0;
     }
-    ((struct Sarge *)((int32_t)obj))->Sarge_CycleWeapon();
+    ((struct Sarge *)((int32_t)obj))->CycleWeapon();
     Range_ResetSweep();
     return 0;
 }
@@ -457,7 +457,7 @@ LAB_00461011:
 /* 0x461030 */
 uint32_t ObjUntyped::Cursor_SaveColor(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unknown_unused_argument = (uint32_t)this;
     const char *color_string;
     uint32_t remaining_length;
     const char *string_end;
@@ -479,7 +479,7 @@ uint32_t ObjUntyped::Cursor_SaveColor(void)
 /* 0x461070 */
 uint32_t ObjUntyped::Mouse_SaveRightAction(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unknown_unused_argument = (uint32_t)this;
     const char *action_string;
     if (g_rightMouseMoves != 0) {
         action_string = g_rightMouseMoveLabel;
@@ -534,7 +534,7 @@ uint32_t Joystick_SaveEnabled(void)
 /* 0x461180 */
 uint32_t ObjUntyped::PlayerControl_DispatchEscape(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t unknown_unused_argument = (uint32_t)this;
     return (uint32_t)Game_HandleEscapeKey();
 }
 

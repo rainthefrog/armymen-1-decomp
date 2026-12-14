@@ -60,13 +60,13 @@ uint32_t ObjUntyped::Object_LoadSaveChunks(void)
         while (((uint8_t)file->stream_flags & 0x10U) == 0U) {
             chunk_read_status = File_ReadExact((uint32_t)(uintptr_t)&object_record_size, 1U, 4U,
                                       (uint32_t)(uintptr_t)file,
-                                      (uint32_t)(uintptr_t)s_4d3b94, 0xa9U);
+                                      (uint32_t)(uintptr_t)g_objectSource, 0xa9U);
             if (object_record_size == 0U) {
                 scan_stopped = 1U;
             } else {
                 chunk_read_status = File_ReadExact((uint32_t)(uintptr_t)&record, 1U, object_record_size,
                                           (uint32_t)(uintptr_t)file,
-                                          (uint32_t)(uintptr_t)s_4d3b94, 0xadU);
+                                          (uint32_t)(uintptr_t)g_objectSource, 0xadU);
                 ((struct SavedObjectRecord *)(&record))->Object_ApplySaveRecord();
                 chunk_read_status = (uint32_t)File_FindChunk((struct FileStream *)((int32_t)(uintptr_t)file), 0x534a424f);
                 if (chunk_read_status == 0U)

@@ -40,41 +40,41 @@ uint32_t ObjUntyped::Trooper_GetTypeName(void)
 /* 0x446760 */
 char * ObjUntyped::Weapon_GetTypeName(void)
 {
-    uint32_t weapon_kind = (uint32_t)this;
-    uint32_t kind_index = weapon_kind - 1;
-    if (kind_index > 0x14) {
+    uint32_t weapon_type = (uint32_t)this;
+    uint32_t type_index = weapon_type - 1;
+    if (type_index > 0x14) {
         return (char *)(g_noWeaponName);
     }
-    switch (kind_index) {
-    case 0:
+    switch (type_index) {
+    case WEAPON_LIGHT_MACHINE_GUN - 1:
         return (char *)(g_lightMachineGunName);
-    case 1:
+    case WEAPON_GRENADE - 1:
         return (char *)(g_grenadeName);
-    case 2:
+    case WEAPON_FLAME_THROWER - 1:
         return (char *)(g_flameThrowerName);
-    case 3:
+    case WEAPON_BAZOOKA - 1:
         return (char *)(g_bazookaName);
-    case 4:
+    case WEAPON_MORTAR - 1:
         return (char *)(g_mortarName);
-    case 5:
+    case WEAPON_LARGE_CANNON - 1:
         return (char *)(g_largeCannonName);
-    case 6:
+    case WEAPON_MEDIUM_MACHINE_GUN - 1:
         return (char *)(g_mediumMachineGunName);
-    case 7:
+    case WEAPON_HEAVY_MACHINE_GUN - 1:
         return (char *)(g_heavyMachineGunName);
-    case 8:
+    case WEAPON_RIFLE - 1:
         return (char *)(g_rifleName);
-    case 9:
+    case WEAPON_AUTO_RIFLE - 1:
         return (char *)(g_autoRifleName);
-    case 0xa:
+    case WEAPON_MINE - 1:
         return (char *)(g_mineName);
-    case 0xb:
+    case WEAPON_EXPLOSIVE - 1:
         return (char *)(g_explosiveName);
-    case 0xc:
+    case WEAPON_DETONATOR - 1:
         return (char *)(g_detonatorName);
-    case 0x14:
+    case WEAPON_MINE_SWEEPER - 1:
         return (char *)(g_mineSweeperName);
-    case 0x15:
+    case WEAPON_TOWER_RIFLE - 1:
         return (char *)(g_towerRifleName);
     default:
         return (char *)(g_noWeaponName);
@@ -82,7 +82,7 @@ char * ObjUntyped::Weapon_GetTypeName(void)
 }
 
 /* 0x446830 */
-uint32_t ArmyItem::ArmyItem_GetName(void)
+uint32_t ArmyItem::GetName(void)
 {
     struct ArmyItem * army_item = this;
     if (army_item == NULL) {
@@ -90,22 +90,22 @@ uint32_t ArmyItem::ArmyItem_GetName(void)
     }
 
     uint32_t packed = army_item->object_id;
-    uint32_t kind_index = (((uint32_t)((int32_t)packed >> 0x16)) & 0xf) - 1;
+    uint32_t kind_index = (((uint32_t)((int32_t)packed >> OBJID_TYPE_SHIFT)) & OBJID_TYPE_MASK) - 1;
     switch (kind_index) {
     case 0:
         return (uint32_t)g_nullItemName;
     case 1:
         return ((struct ObjUntyped *)(army_item))->Item_FormatIndexedName();
     case 2:
-        return ((struct ObjUntyped *)((int32_t)((((int32_t)packed >> 0x10) & 0x3f) - 1)))->Vehicle_GetTypeName();
+        return ((struct ObjUntyped *)((int32_t)(OBJID_SUBTYPE((int32_t)packed) - 1)))->Vehicle_GetTypeName();
     case 4:
-        return ((struct ObjUntyped *)((int32_t)((((int32_t)packed >> 0x10) & 0x3f) - 1)))->Trooper_GetTypeName();
+        return ((struct ObjUntyped *)((int32_t)(OBJID_SUBTYPE((int32_t)packed) - 1)))->Trooper_GetTypeName();
     case 5:
         return (uint32_t)g_sargeName;
     case 6:
     case 7:
     case 8: {
-        uint32_t type_index = (packed & 0x3f0000) >> 0x10;
+        uint32_t type_index = (packed & OBJID_SUBTYPE_BITS) >> OBJID_SUBTYPE_SHIFT;
         return ((uint32_t *)g_itemTypeNames)[type_index];
     }
     case 3:

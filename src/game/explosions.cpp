@@ -29,7 +29,7 @@ uint32_t Explosion_LoadCatalog(void)
     }
 
     CSpriteCatalog_ForwardSlotBuild(g_explosionCatalog, (uint32_t)g_explosionSequences);
-    ((struct SlotTable *)(g_explosionSequences))->SlotTable_BorrowMissingPayloads(0);
+    ((struct SlotTable *)(g_explosionSequences))->BorrowMissingPayloads(0);
 
     g_explosionCatalogLoaded = 1;
 
@@ -76,7 +76,7 @@ uint32_t Explosion_FreeSpritePoolBuffers(void)
 }
 
 /* 0x4349a0 */
-uint32_t Nop_4349a0(void)
+uint32_t Explosion_Nop(void)
 {
     return 0;
 }
@@ -90,13 +90,13 @@ uint32_t AM_FASTCALL Explosion_StartNextSprite(uint32_t sequence_id, uint32_t po
     struct Sprite *obj;
 
     g_nextExplosionSlot = (uint32_t)((int32_t)(sprite_slot + 1) % 400);
-    Nop_4349a0();
+    Explosion_Nop();
     obj = &g_explosionSprites[sprite_slot];
     Sprite_InitSequenceAndPosition(obj, (int32_t)position_x, position_y, (int16_t *)g_explosionSequences, (int32_t)sequence_id, 0, 0);
     Sprite_ActivateChain(obj, 0);
     if (sprite_delay != 0)
         Object_SetBiasedTag((struct Sarge *)((int32_t)obj), (uint32_t)sprite_delay);
-    ((struct Sprite *)(obj))->Sprite_ClampPosition();
+    ((struct Sprite *)(obj))->ClampPosition();
     return Sprite_AdvancePosition(obj, 0, 0);
 }
 
@@ -117,8 +117,8 @@ uint32_t Explosion_UpdateActiveSprites(void)
 
     do {
         if (esi->flags & 1) {
-            ((struct Sprite *)(esi))->Sprite_AdvanceChainFrames();
-            ((struct Sprite *)(esi))->Sprite_ClampPosition();
+            ((struct Sprite *)(esi))->AdvanceChainFrames();
+            ((struct Sprite *)(esi))->ClampPosition();
             Sprite_AdvancePosition(esi, 0, 0);
         }
         esi++;
@@ -145,19 +145,19 @@ uint32_t Sprite::Explosion_ApplyDeferredDamage(void)
               record->sound_id);
     lib_free(record);
     explosion_sprite->deferred_damage = NULL;
-    ((struct Sprite *)(explosion_sprite))->Sprite_ClearFrameCallback();
+    ((struct Sprite *)(explosion_sprite))->ClearFrameCallback();
     return 0;
 }
 
 /* 0x434af0 */
-void AM_FASTCALL Grid_ApplyAreaDamage(int16_t center_x, int16_t center_y, const int16_t *area_bounds, int32_t damage_kind, int32_t damage_scale, struct GridObject *excluded_object, uint32_t arg_7, uint32_t source_id)
+void AM_FASTCALL Grid_ApplyAreaDamage(int16_t center_x, int16_t center_y, const int16_t *area_bounds, int32_t damage_type, int32_t damage_scale, struct GridObject *excluded_object, uint32_t unknown_unused_argument, uint32_t source_id)
 {
     const int16_t *relative_bounds;
     int32_t area_rect[4];
     uint32_t impact_point;
     struct GridObject *obj;
 
-    (void)arg_7;
+    (void)unknown_unused_argument;
     relative_bounds = (area_bounds != NULL) ? area_bounds : (const int16_t *)g_defaultAreaBounds;
     impact_point = ((uint32_t)(uint16_t)center_y << 16) | (uint32_t)(uint16_t)center_x;
     area_rect[0] = (int32_t)relative_bounds[2] + (int32_t)center_x;
@@ -170,21 +170,21 @@ void AM_FASTCALL Grid_ApplyAreaDamage(int16_t center_x, int16_t center_y, const 
         struct GridObject *next = obj->next_hit;
         if (obj != excluded_object) {
             int32_t overlap_damage = ((int32_t)obj->overlap_scale * damage_scale) >> 8;
-            Object_DispatchDamageByType(&obj->first_hit, overlap_damage, damage_kind, &impact_point, source_id);
+            Object_DispatchDamageByType(&obj->first_hit, overlap_damage, damage_type, &impact_point, source_id);
         }
         obj = next;
     }
 }
 
 /* 0x434b90 */
-uint32_t AM_FASTCALL Explosion_StartAtShortPoint(uint32_t position_x, uint32_t position_y, uint32_t explosion_sequence, uint32_t area_bounds, uint32_t damage_kind, uint32_t damage_scale, uint32_t excluded_object, uint32_t send_message, uint32_t source_id, uint32_t sound_id)
+uint32_t AM_FASTCALL Explosion_StartAtShortPoint(uint32_t position_x, uint32_t position_y, uint32_t explosion_sequence, uint32_t area_bounds, uint32_t damage_type, uint32_t damage_scale, uint32_t excluded_object, uint32_t send_message, uint32_t source_id, uint32_t sound_id)
 {
-    return (uint32_t)Explosion_StartWithSfx((uint16_t)position_x, (uint16_t)position_y, explosion_sequence, area_bounds, damage_kind, (int32_t)damage_scale, excluded_object,
+    return (uint32_t)Explosion_StartWithSfx((uint16_t)position_x, (uint16_t)position_y, explosion_sequence, area_bounds, damage_type, (int32_t)damage_scale, excluded_object,
                                (int32_t)send_message, 0, source_id, (int32_t)sound_id);
 }
 
 /* 0x434be0 */
-int32_t AM_FASTCALL Explosion_StartWithSfx(uint32_t position_x, uint32_t position_y, uint32_t sequence, uint32_t arg4, uint32_t damage_kind, int32_t arg6, uint32_t arg7, int32_t send_message, int32_t defer_sound, uint32_t source_id, int32_t sound)
+int32_t AM_FASTCALL Explosion_StartWithSfx(uint32_t position_x, uint32_t position_y, uint32_t sequence, uint32_t arg4, uint32_t damage_type, int32_t arg6, uint32_t arg7, int32_t send_message, int32_t defer_sound, uint32_t source_id, int32_t sound)
 {
     int16_t explosion_point[2];
     int32_t cell_x, cell_y, strength, index, level, handle, next;
@@ -208,7 +208,7 @@ int32_t AM_FASTCALL Explosion_StartWithSfx(uint32_t position_x, uint32_t positio
     if (strength != 0)
         Viewport_AddShakeByDistance(explosion_point, strength);
 
-    Nop_4349a0();
+    Explosion_Nop();
     Sprite_InitSequenceAndPosition(&g_explosionSprites[g_nextExplosionSlot], (int16_t)position_x, (int16_t)position_y,
               (int16_t *)g_explosionSequences, sequence, 0, 0);
     if (send_message != 0)
@@ -241,7 +241,7 @@ int32_t AM_FASTCALL Explosion_StartWithSfx(uint32_t position_x, uint32_t positio
         record = (struct DeferredAreaDamage *)lib_malloc(sizeof(*record));
         record->point[0] = (int16_t)position_x;
         record->point[1] = (int16_t)position_y;
-        record->damage_type = (int16_t)damage_kind;
+        record->damage_type = (int16_t)damage_type;
         record->area_bounds = arg4;
         record->damage_scale = arg6;
         record->excluded_object = arg7;
@@ -250,13 +250,13 @@ int32_t AM_FASTCALL Explosion_StartWithSfx(uint32_t position_x, uint32_t positio
         index = g_nextExplosionSlot;
         g_explosionSprites[index].deferred_damage = record;
         Sprite_SetFrameCallback(&g_explosionSprites[index],
-                  (AM_THISCALL void (*)(struct Sprite *))(void *)am_fnaddr_of(&Sprite::Explosion_ApplyDeferredDamage), 3, sequence);
+                  (void (*)(struct Sprite *))(void *)am_fnaddr_of(&Sprite::Explosion_ApplyDeferredDamage), 3, sequence);
         index = g_nextExplosionSlot;
     }
     Sprite_ActivateChain(&g_explosionSprites[g_nextExplosionSlot], 0);
     if (defer_sound != 0)
         Object_SetBiasedTag((struct Sarge *)&g_explosionSprites[g_nextExplosionSlot], defer_sound);
-    ((struct Sprite *)(&g_explosionSprites[g_nextExplosionSlot]))->Sprite_ClampPosition();
+    ((struct Sprite *)(&g_explosionSprites[g_nextExplosionSlot]))->ClampPosition();
     Sprite_AdvancePosition(&g_explosionSprites[g_nextExplosionSlot], 0, 0);
 
     next = (int32_t)(g_nextExplosionSlot + 1);
@@ -301,7 +301,7 @@ uint32_t AM_FASTCALL Army_InitNextObjE4(int32_t army_idx, struct Weapon *weapon,
 
     struct Army *army = &g_armies[army_idx];
     uint32_t slot = army->next_projectile_slot;
-    int32_t kind = weapon->type;
+    int32_t type = weapon->type;
     int32_t speed = (int32_t)weapon->speed;
     int32_t z_vel = (int32_t)weapon->height_velocity;
 
@@ -311,10 +311,10 @@ uint32_t AM_FASTCALL Army_InitNextObjE4(int32_t army_idx, struct Weapon *weapon,
     int32_t shadow_start;
     uint32_t grid_type;
 
-    switch (kind) {
-    case 1:
-    case 9:
-    case 10:
+    switch (type) {
+    case WEAPON_LIGHT_MACHINE_GUN:
+    case WEAPON_RIFLE:
+    case WEAPON_AUTO_RIFLE:
         obj_type = 4;
         sprite_start = 0x5b;
         shadow_start = 0x5d;
@@ -324,25 +324,25 @@ uint32_t AM_FASTCALL Army_InitNextObjE4(int32_t army_idx, struct Weapon *weapon,
         grid_type = 1;
         break;
 
-    case 2: {
+    case WEAPON_GRENADE: {
         float f_range = (float)range;
         obj_type = 3;
         sprite_start = 0x5a;
         shadow_start = 0x5c;
         height = 8;
-        int32_t r1 = ((struct ObjUntyped *)(kind))->Weapon_GetMaxRange();
-        int32_t base_speed = (int32_t)g_4b48c0;
+        int32_t r1 = ((struct ObjUntyped *)(type))->Weapon_GetMaxRange();
+        int32_t base_speed = (int32_t)g_weaponType2BaseSpeed;
         speed = (int32_t)(int64_t)(((double)f_range / (double)r1) * (double)(speed - base_speed) + (double)base_speed);
         int32_t r2 = ((struct ObjUntyped *)(weapon->type))->Weapon_GetMaxRange();
-        int32_t base_z = (int32_t)g_4b48bc;
+        int32_t base_z = (int32_t)g_weaponType2BaseZVelocity;
         z_vel = (int32_t)(int64_t)(((double)f_range / (double)r2) * (double)(z_vel - base_z) + (double)base_z);
         range = 1000;
         grid_type = 2;
         break;
     }
 
-    case 4:
-    case 6:
+    case WEAPON_BAZOOKA:
+    case WEAPON_LARGE_CANNON:
         obj_type = 1;
         sprite_start = 0x5a;
         shadow_start = 0x5c;
@@ -350,25 +350,25 @@ uint32_t AM_FASTCALL Army_InitNextObjE4(int32_t army_idx, struct Weapon *weapon,
         grid_type = 1;
         break;
 
-    case 5: {
+    case WEAPON_MORTAR: {
         float f_range = (float)range;
         obj_type = 3;
         sprite_start = 0x5a;
         shadow_start = 0x5c;
         height = 8;
-        int32_t r1 = ((struct ObjUntyped *)(kind))->Weapon_GetMaxRange();
-        int32_t base_z = (int32_t)g_4b48b4;
+        int32_t r1 = ((struct ObjUntyped *)(type))->Weapon_GetMaxRange();
+        int32_t base_z = (int32_t)g_weaponType5BaseZVelocity;
         z_vel = (int32_t)(int64_t)(((double)f_range / (double)r1) * (double)(z_vel - base_z) + (double)base_z);
         int32_t r2 = ((struct ObjUntyped *)(weapon->type))->Weapon_GetMaxRange();
-        int32_t base_speed = (int32_t)g_4b48b8;
+        int32_t base_speed = (int32_t)g_weaponType5BaseSpeed;
         speed = (int32_t)(int64_t)(((double)f_range / (double)r2) * (double)(speed - base_speed) + (double)base_speed);
         range = 1000;
         grid_type = 2;
         break;
     }
 
-    case 7:
-    case 8:
+    case WEAPON_MEDIUM_MACHINE_GUN:
+    case WEAPON_HEAVY_MACHINE_GUN:
         obj_type = 4;
         sprite_start = 0x5b;
         shadow_start = 0x5d;
@@ -423,19 +423,19 @@ uint32_t AM_FASTCALL Army_InitNextObjE4(int32_t army_idx, struct Weapon *weapon,
     Object_SetPackedId(rec, (uint32_t)army_idx, 3, obj_type, slot);
 
     y += height;
-    if (sprite->grid_kind != grid_type) {
-        ((struct Sprite *)(sprite))->Sprite_FreeCellLinks();
+    if (sprite->linked_grid_type != grid_type) {
+        ((struct Sprite *)(sprite))->FreeCellLinks();
         Sprite_AllocateCellLinks(10, 10, sprite, grid_type);
     }
 
-    Sprite_InitSequenceAndPosition(sprite, x, y, (int16_t *)a_4b2b18, sprite_start, (int32_t)dir, -128);
+    Sprite_InitSequenceAndPosition(sprite, x, y, (int16_t *)g_vehicleTableAddress, sprite_start, (int32_t)dir, -128);
     Sprite_SetHeightAndVelocity(sprite, (uint32_t)height, (uint16_t)z_vel);
     sprite->launch_reset_word = 0;
     sprite->frame_elapsed_ms = 0;
     sprite->draw_order = 0;
     Sprite_SetSpeedMode(sprite, -128, speed);
     Sprite_ActivateChain(sprite, 0);
-    ObjE4_SetField8_4154b0((struct Sprite *)(intptr_t)sprite, ((struct ObjUntyped *)(army_idx))->Army_GetSlotRemap());
+    Sprite_SetDrawRemap((struct Sprite *)(intptr_t)sprite, ((struct ObjUntyped *)(army_idx))->Army_GetSlotRemap());
 
     rec->travel_distance = 0;
     rec->max_range = range;
@@ -448,7 +448,7 @@ uint32_t AM_FASTCALL Army_InitNextObjE4(int32_t army_idx, struct Weapon *weapon,
     shadow_sprite->frame_elapsed_ms = 0;
     Object_SetPackedId(shadow_rec, (uint32_t)army_idx, 3, obj_type, slot);
 
-    Sprite_InitSequenceAndPosition(shadow_sprite, x, y, (int16_t *)a_4b2b18, shadow_start, (int32_t)dir, -128);
+    Sprite_InitSequenceAndPosition(shadow_sprite, x, y, (int16_t *)g_vehicleTableAddress, shadow_start, (int32_t)dir, -128);
     Sprite_SetHeightAndVelocity(shadow_sprite, 0, 0);
     Sprite_SetSpeedMode(shadow_sprite, -128, speed);
     Sprite_ActivateChain(shadow_sprite, 0);
@@ -473,11 +473,11 @@ uint32_t AM_FASTCALL Army_LaunchFlameProjectile(int32_t army_index, struct Weapo
 
     rec->owner_id = id;
     rec->next_projectile_slot = -1;
-    rec->weapon_type = 3;
+    rec->weapon_type = WEAPON_FLAME_THROWER;
 
     if (g_game->simulation_time_ms - weapon->last_fire_ms < 300 && weapon->last_projectile_slot >= 0) {
         struct Projectile *prev = &a->projectiles[weapon->last_projectile_slot];
-        if ((prev->next_obj->flags & 1) && prev->weapon_type == 3)
+        if ((prev->next_obj->flags & 1) && prev->weapon_type == WEAPON_FLAME_THROWER)
             prev->next_projectile_slot = (int16_t)projectile_slot;
     }
     weapon->last_projectile_slot = (int16_t)projectile_slot;
@@ -498,8 +498,8 @@ uint32_t AM_FASTCALL Army_LaunchFlameProjectile(int32_t army_index, struct Weapo
     Object_SetPackedId(rec, army_index, 3, 5, a->next_projectile_slot);
 
     struct Sprite *sprite = rec->next_obj;
-    if (sprite->grid_kind != 3) {
-        ((struct Sprite *)(sprite))->Sprite_FreeCellLinks();
+    if (sprite->linked_grid_type != 3) {
+        ((struct Sprite *)(sprite))->FreeCellLinks();
         Sprite_AllocateCellLinks(0x40, 0x40, sprite, 3);
     }
     sprite->target_angle = (int16_t)jittered_direction;
@@ -547,14 +547,14 @@ uint32_t AM_FASTCALL Display_SetPixelInViewport(uint16_t position_x, uint16_t po
 }
 
 /* 0x4359c0 */
-uint32_t AM_FASTCALL Projectile_TestArmyFilter(void *object_head, int32_t weapon_kind)
+uint32_t AM_FASTCALL Projectile_TestArmyFilter(void *object_head, int32_t weapon_type)
 {
     uint32_t object_id;
     object_id = *(uint32_t *)object_head;
     uint32_t shifted_object_id;
-    shifted_object_id = object_id >> 0x16;
+    shifted_object_id = object_id >> OBJID_TYPE_SHIFT;
     uint32_t masked_id_bits;
-    masked_id_bits = shifted_object_id & 0xf;
+    masked_id_bits = shifted_object_id & OBJID_TYPE_MASK;
     uint32_t decoded_id_index;
     decoded_id_index = masked_id_bits - 1;
     if (decoded_id_index == 4) {
@@ -564,18 +564,18 @@ uint32_t AM_FASTCALL Projectile_TestArmyFilter(void *object_head, int32_t weapon
         goto	default_ret;
     }
 check_param:
-    if (weapon_kind == 2) {
+    if (weapon_type == WEAPON_GRENADE) {
         goto	default_ret;
     }
-    if (weapon_kind <= 3) {
+    if (weapon_type <= 3) {
         goto	compute_result;
     }
-    if (weapon_kind > 6) {
+    if (weapon_type > 6) {
         goto	default_ret;
     }
 compute_result:
-    shifted_object_id = object_id >> 0x1a;
-    masked_id_bits = shifted_object_id & 7;
+    shifted_object_id = object_id >> OBJID_ARMY_SHIFT;
+    masked_id_bits = shifted_object_id & OBJID_ARMY_MASK;
     decoded_id_index = masked_id_bits - 1;
     if (decoded_id_index != g_updatingArmyIndex) {
         return 0;
@@ -595,10 +595,10 @@ uint32_t AM_FASTCALL Projectile_FindImpactAtPoint(struct tagPOINTS *sample_point
     int32_t filter;
 
     switch (source->weapon_type) {
-    case 1:
-    case 4:
-    case 9:
-    case 10: {
+    case WEAPON_LIGHT_MACHINE_GUN:
+    case WEAPON_BAZOOKA:
+    case WEAPON_RIFLE:
+    case WEAPON_AUTO_RIFLE: {
         struct Sprite * sprite;
         sprite = (struct Sprite *)(uintptr_t)g_currentProjectileSprite;
         projectile_height = (int32_t)(int64_t)((double)sprite->height - (double)sprite->height_fraction);
@@ -614,61 +614,61 @@ uint32_t AM_FASTCALL Projectile_FindImpactAtPoint(struct tagPOINTS *sample_point
     }
     }
 
-    struct GridObject * candidate;
-    candidate = (struct GridObject *)(uintptr_t)((struct ObjUntyped *)(&sample_point->x))->Grid_CollectPointHits();
+    struct GridObject * potential_target;
+    potential_target = (struct GridObject *)(uintptr_t)((struct ObjUntyped *)(&sample_point->x))->Grid_CollectPointHits();
     struct Projectile *other;
-    for (; candidate != NULL; candidate = candidate->next_hit) {
+    for (; potential_target != NULL; potential_target = potential_target->next_hit) {
         source = g_currentProjectile;
         uint32_t can_hit;
-        can_hit = Projectile_CanHitObject(candidate, source, projectile_height, filter);
+        can_hit = Projectile_CanHitObject(potential_target, source, projectile_height, filter);
         other = (struct Projectile *)(uintptr_t)g_currentShadowProjectile;
         if (!can_hit)
             continue;
 
         uint32_t index;
         index = other->weapon_type;
-        int32_t damage_kind;
-        damage_kind = (int8_t)g_weaponDamageKinds[index];
+        int32_t damage_type;
+        damage_type = (int8_t)g_weaponDamageTypes[index];
         int32_t value;
         value = g_weaponTypes[index].damage_amount;
-        uint32_t object_kind;
-        object_kind = OBJID_KIND(candidate->first_hit.field_0x000);
+        uint32_t object_type;
+        object_type = OBJID_TYPE(potential_target->first_hit.object_id);
 
-        switch (object_kind) {
-        case 5:
-        case 6:
+        switch (object_type) {
+        case OBJ_TYPE_TROOPER:
+        case OBJ_TYPE_SARGE:
             if (g_enableProjectileDamage != 0) {
                 source = g_currentProjectile;
                 switch (source->weapon_type) {
-                case 1:
-                case 7:
-                case 8:
-                case 9:
-                case 10:
-                case 21:
+                case WEAPON_LIGHT_MACHINE_GUN:
+                case WEAPON_MEDIUM_MACHINE_GUN:
+                case WEAPON_HEAVY_MACHINE_GUN:
+                case WEAPON_RIFLE:
+                case WEAPON_AUTO_RIFLE:
+                case WEAPON_MINE_SWEEPER:
                     value = Damage_DoubleWithinDirectionBounds(value, other->next_obj->direction_index,
-                                      (struct Sprite *)candidate);
+                                      (struct Sprite *)potential_target);
                     break;
                 }
                 source = g_currentProjectile;
-                Object_DispatchDamageByType(&candidate->first_hit, value, damage_kind,
+                Object_DispatchDamageByType(&potential_target->first_hit, value, damage_type,
                                              (uint32_t *)sample_point, source->owner_id);
             }
-            *hit_object = candidate;
+            *hit_object = potential_target;
             goto	accepted;
-        case 3:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
+        case OBJ_TYPE_VEHICLE:
+        case OBJ_TYPE_7:
+        case OBJ_TYPE_8:
+        case OBJ_TYPE_9:
+        case OBJ_TYPE_10:
             if (g_enableProjectileDamage != 0) {
                 source = g_currentProjectile;
-                Object_DispatchDamageByType(&candidate->first_hit, value, damage_kind,
+                Object_DispatchDamageByType(&potential_target->first_hit, value, damage_type,
                                              (uint32_t *)sample_point, source->owner_id);
             }
-            *hit_object = candidate;
+            *hit_object = potential_target;
             goto	accepted;
-        case 4:
+        case OBJ_TYPE_4:
         default:
             continue;
         }
@@ -680,7 +680,7 @@ uint32_t AM_FASTCALL Projectile_FindImpactAtPoint(struct tagPOINTS *sample_point
         int32_t cell_height;
         cell_height = (g_cellTerrainBytes[cell_index] >> 2) & 0x3c;
         source = g_currentProjectile;
-        if (source->weapon_type == 6)
+        if (source->weapon_type == WEAPON_LARGE_CANNON)
             projectile_height = (int32_t)((uint32_t)projectile_height + 4u);
         if (cell_height < projectile_height)
             return 0;
@@ -698,28 +698,28 @@ accepted:
 uint32_t AM_FASTCALL Projectile_CanHitObject(struct GridObject *grid_object, struct Projectile *projectile, uint32_t impact_height, int32_t travel_distance)
 {
 
-    uint32_t object_id = grid_object->first_hit.field_0x000;
+    uint32_t object_id = grid_object->first_hit.object_id;
     if (object_id == projectile->owner_id) {
         return 0;
     }
 
-    uint32_t object_kind = (object_id >> 22) & 0xf;
-    switch (object_kind) {
-    case 3:
+    uint32_t object_type = (object_id >> OBJID_TYPE_SHIFT) & OBJID_TYPE_MASK;
+    switch (object_type) {
+    case OBJ_TYPE_VEHICLE:
         if (grid_object->hit_points == 0) {
             return 0;
         }
         return Object_IsHeightAtLeast((uint32_t)grid_object, impact_height);
 
-    case 4:
+    case OBJ_TYPE_4:
         return 0;
 
-    case 5:
+    case OBJ_TYPE_TROOPER:
         if (grid_object->hit_points == 0) {
             return 0;
         }
-        if (projectile->weapon_type != 3 &&
-            ((object_id >> 26) & 7) == ((projectile->field_0x000 >> 26) & 7)) {
+        if (projectile->weapon_type != WEAPON_FLAME_THROWER &&
+            OBJID_ARMY_PLUS1(object_id) == OBJID_ARMY_PLUS1(projectile->object_id)) {
             return 0;
         }
         if (travel_distance != 0 && travel_distance < 0x30) {
@@ -727,12 +727,12 @@ uint32_t AM_FASTCALL Projectile_CanHitObject(struct GridObject *grid_object, str
         }
         return (int32_t)impact_height <= ((struct ObjectHeader *)(&grid_object->first_hit))->Object_GetHeight() + 2;
 
-    case 6:
+    case OBJ_TYPE_SARGE:
         if (grid_object->hit_points == 0) {
             return 0;
         }
-        if (projectile->weapon_type != 3 &&
-            ((object_id >> 26) & 7) == ((projectile->field_0x000 >> 26) & 7)) {
+        if (projectile->weapon_type != WEAPON_FLAME_THROWER &&
+            OBJID_ARMY_PLUS1(object_id) == OBJID_ARMY_PLUS1(projectile->object_id)) {
             return 0;
         }
         if (travel_distance != 0 && travel_distance < 0x30) {
@@ -740,10 +740,10 @@ uint32_t AM_FASTCALL Projectile_CanHitObject(struct GridObject *grid_object, str
         }
         return (int32_t)impact_height <= ((struct ObjectHeader *)(&grid_object->first_hit))->Object_GetHeight();
 
-    case 7:
-    case 8:
-    case 9:
-    case 10:
+    case OBJ_TYPE_7:
+    case OBJ_TYPE_8:
+    case OBJ_TYPE_9:
+    case OBJ_TYPE_10:
         if (LinkedRing_CheckFlags70((int32_t)grid_object, (uint32_t)projectile) != 0) {
             return 0;
         }
@@ -785,7 +785,7 @@ int32_t ObjUntyped::Grid_GetHeightAtPoint(void)
 #define DRIVER  ((struct Projectile *)(uintptr_t)g_currentShadowProjectile)
 #define LEAD    ((struct Sprite *)(uintptr_t)g_currentShadowSprite)
 #define SPRITE  ((struct Sprite *)(uintptr_t)g_currentProjectileSprite)
-#define KIND_BITS(rec) (((rec)->field_0x000 >> 16) & 0x3f)
+#define OBJID_SUBTYPE_OF(id) (((id) >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK)
 
 typedef uint32_t (AM_FASTCALL *Place4366e0)(struct Sarge *, int32_t, int32_t, int32_t, int32_t);
 #define PLACE(rec, px, py, h, h2) \
@@ -818,7 +818,7 @@ uint32_t Projectile_AdvanceAndCollide(void)
     if (lead->speed == 0 || delta == 0)
         return delta;
 
-    if (KIND_BITS(source) == 2) {
+    if (OBJID_SUBTYPE_OF((source)->object_id) == 2) {
         Explosion_StartAtShortPoint((uint16_t)sprite->x,
                   (uint16_t)(sprite->y - sprite->height),
                   0x79, (uint32_t)(uintptr_t)g_impactAreaBounds,   0x45, 0, 0, 0, 0, (uint32_t)-1);
@@ -831,9 +831,9 @@ uint32_t Projectile_AdvanceAndCollide(void)
     dist = (float)((long double)lead->speed * (int32_t)delta * 0.001f);
 
     switch (source->weapon_type) {
-    case 1:
-    case 9:
-    case 10:
+    case WEAPON_LIGHT_MACHINE_GUN:
+    case WEAPON_RIFLE:
+    case WEAPON_AUTO_RIFLE:
         if (sprite->height > 0) {
             long double range = source->travel_distance;
             if ((long double)dist + range > 48.0f) {
@@ -846,7 +846,7 @@ uint32_t Projectile_AdvanceAndCollide(void)
         projectile_height = (int32_t)(int64_t)((long double)sprite->height - sprite->height_fraction);
         delta = g_frameDeltaMs;
         break;
-    case 4:
+    case WEAPON_BAZOOKA:
         if (sprite->height > 0) {
             sprite->height_fraction = (float)((long double)(sprite->height - source->launch_height)
                                                 * source->travel_distance / source->max_range);
@@ -924,7 +924,7 @@ uint32_t Projectile_AdvanceAndCollide(void)
             impact_found = 1;
             goto	check_range;
         }
-        if (LEAD->speed > 0 && (SOURCE->weapon_type == 2 || SOURCE->weapon_type == 5))
+        if (LEAD->speed > 0 && (SOURCE->weapon_type == WEAPON_GRENADE || SOURCE->weapon_type == WEAPON_MORTAR))
             LEAD->speed = 25;
     }
 
@@ -933,7 +933,7 @@ uint32_t Projectile_AdvanceAndCollide(void)
         SPRITE->height = (int16_t)(next_y - (int32_t)g_projectileTopBound - 1);
 
     int32_t trace_height_offset;
-    trace_height_offset = KIND_BITS(SOURCE) == 2 ? -(int32_t)SPRITE->height : 0;
+    trace_height_offset = OBJID_SUBTYPE_OF((SOURCE)->object_id) == 2 ? -(int32_t)SPRITE->height : 0;
 
     if (!(__builtin_fabsl(step_x_float) < __builtin_fabsl(step_y_float))) {
         long double slope = (long double)step_y_float / __builtin_fabsl(step_x_float);
@@ -1021,8 +1021,8 @@ struck:
     impact_found = 1;
 
 move:
-    ((struct Sprite *)(LEAD))->Sprite_AdvanceChainFrames();
-    ((struct Sprite *)(SPRITE))->Sprite_AdvanceChainFrames();
+    ((struct Sprite *)(LEAD))->AdvanceChainFrames();
+    ((struct Sprite *)(SPRITE))->AdvanceChainFrames();
     {
         int16_t sprite_step_distance;
         sprite_step_distance = (int16_t)(int64_t)dist;
@@ -1032,7 +1032,7 @@ move:
     LEAD->x = (int16_t)next_x;
     LEAD->y = (int16_t)next_y;
     SPRITE->packed_point = LEAD->packed_point;
-    if (KIND_BITS(SOURCE) == 2 || KIND_BITS(SOURCE) == 4) {
+    if (OBJID_SUBTYPE_OF((SOURCE)->object_id) == 2 || OBJID_SUBTYPE_OF((SOURCE)->object_id) == 4) {
         int32_t ground_height;
         ground_height = ((struct ObjUntyped *)(&LEAD->packed_point))->Grid_GetHeightAtPoint();
         LEAD->height = (int16_t)ground_height;
@@ -1070,18 +1070,18 @@ check_range:
 #pragma optimize("", on)
 
 /* 0x4366e0 */
-uint32_t AM_FASTCALL Projectile_SetImpactPointAndPlaySfx(struct Sarge *projectile, uint16_t arg_2, uint16_t arg_3, int16_t impact_height, int32_t hit_object)
+uint32_t AM_FASTCALL Projectile_SetImpactPointAndPlaySfx(struct Sarge *projectile, uint16_t impact_x, uint16_t impact_y, int16_t impact_height, int32_t hit_object)
 {
     struct ProjectileImpactPoint *rec = (struct ProjectileImpactPoint *)(uintptr_t)projectile->action;
-    rec->impact_x = arg_2;
-    rec->impact_y = arg_3;
+    rec->impact_x = impact_x;
+    rec->impact_y = impact_y;
 
-    uint32_t impact_point = (uint32_t)arg_2 | ((uint32_t)arg_3 << 16);
+    uint32_t impact_point = (uint32_t)impact_x | ((uint32_t)impact_y << 16);
     projectile->position = impact_point;
 
-    uint32_t weapon_kind = (uint32_t)projectile->placement_word;
-    int32_t damage_kind = (int8_t)g_weaponDamageKinds[weapon_kind];
-    int32_t table = g_weaponTypes[weapon_kind].damage_amount;
+    uint32_t weapon_type = (uint32_t)projectile->placement_word;
+    int32_t damage_type = (int8_t)g_weaponDamageTypes[weapon_type];
+    int32_t table = g_weaponTypes[weapon_type].damage_amount;
 
     if (g_enableProjectileDamage == 0) {
         return (uint32_t)(uintptr_t)projectile;
@@ -1098,14 +1098,14 @@ uint32_t AM_FASTCALL Projectile_SetImpactPointAndPlaySfx(struct Sarge *projectil
 
         if ((*cell_flags & 1) != 0) {
             return Explosion_StartAtShortPoint(impact_point, (uint32_t)point_y, 0x92, (uint32_t)(uintptr_t)g_impactAreaBounds,
-                             (uint32_t)damage_kind, (uint32_t)table, 0, 1, (uint32_t)projectile->last_action,
+                             (uint32_t)damage_type, (uint32_t)table, 0, 1, (uint32_t)projectile->last_action,
                              0x3f1);
         }
     }
 
     uint16_t effect_y = (uint16_t)((effect_point >> 16) - (uint16_t)impact_height);
     effect_point = (effect_point & 0xffffu) | ((uint32_t)effect_y << 16);
-    return Audio_PlayImpactEffects(0, table, (uint32_t)damage_kind, (int16_t *)&effect_point, 0,
+    return Audio_PlayImpactEffects(0, table, (uint32_t)damage_type, (int16_t *)&effect_point, 0,
                      (uint32_t)projectile->last_action);
 }
 
@@ -1120,7 +1120,7 @@ uint32_t AM_FASTCALL Projectile_CheckFlameHits(int16_t *sample_point, int32_t la
     sprite->step_timer_ms = (int16_t)(sprite->step_timer_ms - 0x20);
 
     uint32_t idx = g_currentProjectile->weapon_type;
-    int32_t damage_kind = (int8_t)g_weaponDamageKinds[idx];
+    int32_t damage_type = (int8_t)g_weaponDamageTypes[idx];
     int32_t dmg = g_weaponTypes[idx].damage_amount;
     uint32_t blocking_hit = 0;
 
@@ -1128,10 +1128,10 @@ uint32_t AM_FASTCALL Projectile_CheckFlameHits(int16_t *sample_point, int32_t la
     while (obj != NULL) {
         if (Projectile_CanHitObject(obj, g_currentProjectile, 0, 0) != 0) {
             if (g_enableProjectileDamage != 0) {
-                Object_DispatchDamageByType(&obj->first_hit, dmg, damage_kind, (uint32_t *)sample_point, g_currentProjectile->owner_id);
+                Object_DispatchDamageByType(&obj->first_hit, dmg, damage_type, (uint32_t *)sample_point, g_currentProjectile->owner_id);
             }
-            uint32_t object_kind = OBJID_KIND(obj->first_hit.field_0x000);
-            if (object_kind == 3 || (object_kind >= 7 && object_kind <= 10)) {
+            uint32_t object_type = OBJID_TYPE(obj->first_hit.object_id);
+            if (object_type == OBJ_TYPE_VEHICLE || (object_type >= OBJ_TYPE_7 && object_type <= OBJ_TYPE_10)) {
                 if (((struct ObjectHeader *)(&obj->first_hit))->Object_GetHeight() >= launch_height) {
                     blocking_hit = 1;
                 }

@@ -87,8 +87,8 @@ uint32_t Sarge::Unit_CheckActionAndAvoidVehicles(void)
 
             int16_t vehicle_bearing = (int16_t)Math_GetPointAngle(unit->position, self->xy);
 
-            uint32_t unit_army = ((uint32_t)self->field_0x000 >> 26) & 7u;
-            uint32_t vehicle_army = ((uint32_t)unit->object_id >> 26) & 7u;
+            uint32_t unit_army = ((uint32_t)self->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U;
+            uint32_t vehicle_army = ((uint32_t)unit->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U;
 
             if (unit_army != vehicle_army) {
                 if (unit->requested_speed != 0 || unit->driver != NULL) {
@@ -145,7 +145,7 @@ uint32_t Sarge::Unit_CheckActionAndAvoidVehicles(void)
         }
 
         army_index = ((struct ObjUntyped *)(army_index))->Army_FindNextActive();
-    } while (army_index < 4);
+    } while (army_index < ARMY_COUNT);
 
     return (uint32_t)army_index;
 }
@@ -176,7 +176,7 @@ uint32_t Sarge::Unit_AvoidNearbyVehicles(void)
 
             int32_t bearing = (int16_t)Math_GetPointAngle(vehicle->position,
                                                                   unit->xy);
-            uint32_t unit_army = OBJID_ARMY_PLUS1(unit->field_0x000);
+            uint32_t unit_army = OBJID_ARMY_PLUS1(unit->object_id);
             uint32_t vehicle_army = OBJID_ARMY_PLUS1(vehicle->object_id);
             struct Sarge *other = (struct Sarge *)vehicle;
 
@@ -223,7 +223,7 @@ uint32_t Sarge::Unit_AvoidNearbyVehicles(void)
             break;
         }
         army_index = ((struct ObjUntyped *)(army_index))->Army_FindNextActive();
-    } while (army_index < 4);
+    } while (army_index < ARMY_COUNT);
 
     return (uint32_t)army_index;
 }

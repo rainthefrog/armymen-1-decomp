@@ -124,6 +124,17 @@ def scan_refs():
                 refs[a]["files"].add(rel)
             else:
                 bare[a].add(rel)
+    p = os.path.join(TOOLCHAIN_DATA, "data_refs.tsv")
+    if os.path.exists(p):
+        for l in open(p, encoding="utf-8"):
+            c = l.rstrip("\n").split("\t")
+            if len(c) >= 2 and c[0].startswith("0x"):
+                a = int(c[0], 16)
+                if DATA_LO <= a < DATA_HI:
+                    refs[a]["kinds"].add(c[1])
+                    if c[1] == "AM_AT" and len(c) > 2:
+                        refs[a]["types"].add(c[2])
+                    refs[a]["files"].add("decomp/toolchain/data_refs.tsv")
     for f in files:
         rel = os.path.relpath(f, REPO)
         t = strip_comments(open(f, encoding="utf-8", errors="replace").read())

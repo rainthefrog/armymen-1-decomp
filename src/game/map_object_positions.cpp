@@ -11,7 +11,7 @@
 #include "globals_auto.h"
 
 /* 0x40e560 */
-void MapObject::MapObject_ClearPositionAndGrid(void)
+void MapObject::ClearPositionAndGrid(void)
 {
     struct MapObject * map_object = this;
     if (g_enablePositionClear == 0)
@@ -42,7 +42,7 @@ uint32_t AM_FASTCALL MapObject_SetPosition(struct MapObject *map_object, int16_t
 /* 0x40e600 */
 uint32_t AM_FASTCALL GridObject_TestHitThreshold(struct GridObject *grid_object, int16_t impact_height)
 {
-    uint32_t object_subtype = (grid_object->first_hit.field_0x000 >> 16) & 0x3f;
+    uint32_t object_subtype = (grid_object->first_hit.object_id >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK;
     if (object_subtype == 2 || object_subtype == 26 || (object_subtype == 10 && grid_object->subtype == 11))
         return 0;
 
@@ -61,7 +61,7 @@ uint32_t AM_FASTCALL GridObject_TestHitThreshold(struct GridObject *grid_object,
 }
 
 /* 0x40e680 */
-uint32_t Nop_40e680(void)
+uint32_t MapObjectPositions_Nop(void)
 {
     return 0;
 }
@@ -81,7 +81,7 @@ void ObjUntyped::MapObject_ClearArmyPositions(void)
         struct MapObject *r = &g_mapObjects[i];
         if (r->army_list_class == 6 || r->army_index != key)
             continue;
-        ((struct MapObject *)((int32_t)r))->MapObject_ClearPositionAndGrid();
+        ((struct MapObject *)((int32_t)r))->ClearPositionAndGrid();
         r->pickup_flags |= 0x24;
     }
 }
@@ -95,7 +95,7 @@ uint32_t MapObject_ClearInactiveArmyPositions(void)
         if (*(int *)army_active_slot == 0) {
             ((struct ObjUntyped *)(army_index))->MapObject_ClearArmyPositions();
         }
-        army_active_slot += 0x19e8;
+        army_active_slot += ARMY_SIZE;
         army_index++;
         if (army_active_slot >= (uint8_t *)g_activeArmyTableEnd) {
             break;

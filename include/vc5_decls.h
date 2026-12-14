@@ -11,6 +11,7 @@ struct __single_inheritance App;
 struct Army;
 struct ArmyItem;
 struct AudioListDialog;
+struct AudioPreviewDialog;
 struct AudioWave;
 struct BitmapCacheEntry;
 struct Bounds;
@@ -28,7 +29,6 @@ struct CellByteMap;
 struct CellGrid;
 struct CellMask;
 struct CompoundEvent;
-struct ConnectionDlg;
 struct Control;
 struct ControlDescriptor;
 struct ConvertedBitmap;
@@ -49,7 +49,6 @@ struct EffectPool;
 struct EffectSlot;
 struct Entry46b0e0;
 struct FileStream;
-struct Fn43a950Object;
 struct FootprintMask;
 struct __single_inheritance Game;
 struct GameWnd;
@@ -66,7 +65,6 @@ struct IndexedBitmapHeader;
 struct JoinDialog;
 struct KeyDispatchEntry;
 struct LabelDescriptor;
-struct ListBoxDialog;
 struct MapObject;
 struct MapPreview;
 struct MapView;
@@ -81,7 +79,6 @@ struct NetQueue;
 struct NetQueueNode;
 struct NetworkRoleDialog;
 struct NodeReference;
-struct Obj4634f0;
 struct Obj4b4188;
 struct __single_inheritance ObjUntyped;
 struct ObjectAnimation;
@@ -96,7 +93,9 @@ struct PathResult;
 struct PlayerControlMessage;
 struct Point16;
 struct PositionPair;
+struct PotentialTargetScoreObject;
 struct Projectile;
+struct ProviderDialog;
 struct Record404e70Rect;
 struct RemainsSlot;
 struct Sarge;
@@ -105,6 +104,7 @@ struct ScenarioArmy;
 struct ScenarioProgressRecord;
 struct Screen;
 struct ScreenDescriptor;
+struct ScreenReturnContext;
 struct ScreenTransition;
 struct ScriptAction;
 struct ScriptAnimator;
@@ -154,10 +154,10 @@ template <class P> inline am_fnaddr am_fnaddr_of(P p) { am_fnaddr r; r.v = *(voi
 template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **)&m = p; return m; }
 
 #define AM_METHODS_ActionState \
-    void ActionState_Free(void); \
-    uint32_t ActionState_SetSpritePosition(uint32_t xy); \
-    void ActionState_ProcessSpriteOverlaps(void); \
-    uint32_t ActionState_GetSpritePosition(void);
+    void Free(void); \
+    uint32_t SetSpritePosition(uint32_t xy); \
+    void ProcessSpriteOverlaps(void); \
+    uint32_t GetSpritePosition(void);
 
 #define AM_METHODS_AiDefaultLeafRecord \
     uint32_t SetField0To5SaveAsfUnlessGameField94(void);
@@ -174,43 +174,46 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t App_Construct(void);
 
 #define AM_METHODS_Army \
-    void Army_ReleaseItems(void);
+    void ReleaseItems(void);
 
 #define AM_METHODS_ArmyItem \
     uint32_t Object_HasPendingOrder(void); \
-    uint32_t ArmyItem_SetAlert(void); \
-    uint32_t ArmyItem_ClearAlert(void); \
-    uint32_t ArmyItem_GetPackedId(void); \
-    uint32_t ArmyItem_ClearTrooperTargets(void); \
-    int32_t ArmyItem_GetMaxWeaponRange(void); \
-    void ArmyItem_Release(void); \
-    void ArmyItem_CompleteArrivalEvent(void); \
-    uint32_t ArmyItem_IsTargetInRange(void); \
-    uint32_t ArmyItem_Deactivate(void); \
-    void ArmyItem_SyncPosition(void); \
+    uint32_t SetAlert(void); \
+    uint32_t ClearAlert(void); \
+    uint32_t GetPackedId(void); \
+    uint32_t ClearTrooperTargets(void); \
+    int32_t GetMaxWeaponRange(void); \
+    void Release(void); \
+    void CompleteArrivalEvent(void); \
+    uint32_t IsTargetInRange(void); \
+    uint32_t Deactivate(void); \
+    void SyncPosition(void); \
     uint32_t Object_AimAtLinkedTarget(void); \
-    uint32_t ArmyItem_ReturnToRoster(void); \
-    void ArmyItem_RequestOrderWaypoint(void); \
-    uint32_t ArmyItem_GetAttackDestination(void); \
-    uint32_t ArmyItem_GetDefenseDestination(void); \
-    uint32_t ArmyItem_FindFarthestFreeCellCenter(void); \
-    int32_t ArmyItem_RefreshOrderTargetPosition(void); \
+    uint32_t ReturnToRoster(void); \
+    void RequestOrderWaypoint(void); \
+    uint32_t GetAttackDestination(void); \
+    uint32_t GetDefenseDestination(void); \
+    uint32_t FindFarthestFreeCellCenter(void); \
+    int32_t RefreshOrderTargetPosition(void); \
     uint32_t Map_VisitCellsInWeaponRange(void); \
-    uint32_t ArmyItem_AdjustReservedPosition(uint32_t pos); \
+    uint32_t AdjustReservedPosition(uint32_t pos); \
     uint32_t Net_ApplyVehicleDamage(void); \
-    uint32_t ArmyItem_GetName(void); \
+    uint32_t GetName(void); \
     uint32_t Object_FormatDescription(void); \
-    uint32_t ArmyItem_FindTrooperPlacement(uint32_t pos); \
-    uint32_t ArmyItem_BacktrackBlockedTarget(uint32_t target_pos); \
-    uint32_t ArmyItem_ResetFollowTargets(uint32_t target); \
+    uint32_t FindTrooperPlacement(uint32_t pos); \
+    uint32_t BacktrackBlockedTarget(uint32_t target_pos); \
+    uint32_t ResetFollowTargets(uint32_t target); \
     void Map_ListArmyItemCells(void); \
     void Net_QueueArmyDeploy(void); \
     void Net_QueueTrooperDeltas(void); \
-    void ArmyItem_43c0b0(void); \
-    void ArmyItem_43baf0(void);
+    void UpdateTroopersActions(void); \
+    void UpdateTroopersCombatMode(void);
 
 #define AM_METHODS_AudioListDialog \
     uint32_t AudioPreviewDialog_ShowSfx(void);
+
+#define AM_METHODS_AudioPreviewDialog \
+    uint32_t InitSoundList(void);
 
 #define AM_METHODS_CArchive \
     uint32_t lib_CArchive_ReadCount(void); \
@@ -221,10 +224,10 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
 
 #define AM_METHODS_CFileFind \
     struct CFileFind * lib_CFileFind_CFileFind(void); \
-    void fn_46dd00(void);
+    void fn(void);
 
 #define AM_METHODS_CMainFrame \
-    void CMainFrame_401720(void); \
+    void VtableStub_NopSlot0c(void); \
     uint32_t CMainFrame_EnterFullscreen(void); \
     uint32_t CMainFrame_SetCharCallback(uint32_t arg_2); \
     uint32_t CMainFrame_ToggleRecordsMarked(void); \
@@ -234,7 +237,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     void Game_PreparePlay(void); \
     void CMainFrame_OnChar(uint32_t ch, uint32_t rep, uint32_t flags); \
     void CMainFrame_OnKeyUp(uint32_t key, uint32_t repeat, uint32_t flags); \
-    uint32_t CMainFrame_SetKeyUpTables(uint32_t arg_2); \
+    uint32_t CMainFrame_SetKeyUpTables(uint32_t key_up_tables); \
     uint32_t CMainFrame_Construct(void); \
     uint32_t CMainFrame_CreateWindow(CString *title); \
     void Display_ReleaseSurfaces(void); \
@@ -246,7 +249,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     struct tagRECT * CMainFrame_CenterWindowAndCursor(struct tagRECT *out_rect);
 
 #define AM_METHODS_CObArray \
-    void CObArray_Destruct(void); \
+    void Destruct(void); \
     void CatalogObjectArray_ForwardDestruction(void);
 
 #define AM_METHODS_CSpriteCatalog \
@@ -254,7 +257,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     void SpriteCatalog_Release(void); \
     uint32_t SpriteCatalog_ClearSequences(void); \
     uint32_t CSpriteCatalog_Construct(void); \
-    uint32_t SpriteCatalog_SetFlags(uint32_t arg_2); \
+    uint32_t SpriteCatalog_SetFlags(uint32_t new_flags); \
     uint32_t CSpriteCatalog_ReadImages(struct CArchive *ar); \
     uint32_t CSpriteCatalog_BuildSlots(struct CatalogSlotTable *table); \
     void CSpriteCatalog_Destroy(void); \
@@ -268,20 +271,15 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     void CSpriteSequence_ReadArchive(struct CArchive *archive);
 
 #define AM_METHODS_CompoundEvent \
-    uint32_t CompoundEvent_FormatParticipants(void);
-
-#define AM_METHODS_ConnectionDlg \
-    uint32_t ProviderDialog_InitProviderList(void); \
-    uint32_t ProviderDialog_UpdateSelectedIndex(void); \
-    uint32_t ProviderDialog_ApplyProviderSelection(void);
+    uint32_t FormatParticipants(void);
 
 #define AM_METHODS_Control \
     int32_t Player_ValidateEnteredName(void); \
     uint32_t Screen_ResetOtherEntries(void); \
     uint32_t Screen_ResetOtherEntriesAndReturnGroup(void); \
-    uint32_t Control_Destroy(void); \
-    uint32_t Control_GetState(void); \
-    int32_t Control_GetStateBounds(void); \
+    uint32_t Destroy(void); \
+    uint32_t GetState(void); \
+    int32_t GetStateBounds(void); \
     uint32_t Input_ToggleJoystick(void); \
     uint32_t AudioMenu_ToggleSfxTest(void); \
     uint32_t Lobby_SelectRule(void); \
@@ -289,26 +287,26 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Mission_StartSelectedMap(void); \
     uint32_t AudioMenu_SfxVolumeUp(void); \
     uint32_t AudioMenu_VoiceVolumeUp(void); \
-    uint32_t Control_GetBackgroundColorIndex(void); \
-    uint32_t Control_GetSelectionKey(void); \
+    uint32_t GetBackgroundColorIndex(void); \
+    uint32_t GetSelectionKey(void); \
     uint32_t Audio_DisableSfx(void); \
     uint32_t AudioMenu_SfxVolumeDown(void); \
     uint32_t AudioMenu_MusicVolumeDown(void); \
     uint32_t AudioMenu_MusicVolumeUp(void); \
     uint32_t AudioMenu_VoiceVolumeDown(void); \
-    void Control_Redraw(void); \
+    void Redraw(void); \
     uint32_t Control_DrawText(void); \
     uint32_t Audio_MuteFindCdromOpen(void); \
-    uint32_t Obj6a5050_SetPanelChildState_464d30(void); \
+    uint32_t AudioMenu_VoiceOn(void); \
     uint32_t Lobby_SelectArmy(void); \
     uint32_t Lobby_ScrollRulesUp(void); \
     uint32_t Lobby_ScrollRulesDown(void); \
-    uint32_t Control_ReleaseChild(void); \
-    uint32_t Control_Unregister(void);
+    uint32_t ReleaseChild(void); \
+    uint32_t Unregister(void);
 
 #define AM_METHODS_Dashboard \
-    uint32_t Dashboard_DrawToBackSurface(void); \
-    uint32_t Dashboard_DrawToPrimarySurface(void);
+    uint32_t DrawToBackSurface(void); \
+    uint32_t DrawToPrimarySurface(void);
 
 #define AM_METHODS_DashboardEntry \
     uint32_t DashboardWidget_DrawToPrimarySurface(void); \
@@ -323,53 +321,53 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Display_PresentBackSurface(void);
 
 #define AM_METHODS_DriveManager \
-    uint32_t DriveManager_ResetAndChangeDirectory(uint32_t a2); \
-    uint32_t DriveManager_RemovePath(const char *path); \
-    uint32_t DriveManager_Destroy(void); \
-    uint32_t DriveManager_SearchDirectories(struct DriveNode *search); \
-    struct DriveManager * DriveManager_Construct(const char *target); \
-    uint32_t DriveManager_ResolvePath(uint32_t a2); \
-    struct DriveNode * DriveManager_FindPathNode(const char *path); \
+    uint32_t ResetAndChangeDirectory(uint32_t a2); \
+    uint32_t RemovePath(const char *path); \
+    uint32_t Destroy(void); \
+    uint32_t SearchDirectories(struct DriveNode *search); \
+    struct DriveManager * Construct(const char *target); \
+    uint32_t ResolvePath(uint32_t a2); \
+    struct DriveNode * FindPathNode(const char *path); \
     uint32_t DriveNode_ProbeDirectory(CString *directory, struct DriveNode *search); \
-    int32_t DriveManager_ChangeDirectory(uint32_t a2); \
-    uint32_t DriveManager_FindCdrom(char *target);
+    int32_t ChangeDirectory(uint32_t a2); \
+    uint32_t FindCdrom(char *target);
 
 #define AM_METHODS_DriveNode \
-    void DriveNode_Destroy(void);
+    void Destroy(void);
 
 #define AM_METHODS_DwordArray \
-    void DwordArray_Serialize(struct CArchive *ar); \
-    void DwordArray_Destroy(void);
+    void Serialize(struct CArchive *ar); \
+    void Destroy(void);
 
 #define AM_METHODS_EffectPool \
-    void EffectPool_Compact(void); \
-    void EffectPool_Free(void); \
-    struct EffectSlot * EffectPool_Append(void); \
-    void EffectPool_Update(void);
+    void Compact(void); \
+    void Free(void); \
+    struct EffectSlot * Append(void); \
+    void Update(void);
 
 #define AM_METHODS_FileStream \
     uint32_t Wave_CheckRiffHeader(void);
 
 #define AM_METHODS_Game \
-    uint32_t Game_SetFlags(uint32_t bits); \
-    uint32_t Game_ClearFlags(uint32_t bits); \
-    uint32_t Game_GetFlags(void); \
-    int Game_GetState(void); \
-    int Game_GetPreviousState(void); \
-    int Game_GetSubstate(void); \
-    int Game_GetPreviousSubstate(void); \
-    void Game_RunFocusedFrame(void); \
-    void Game_RunInputHandler(void); \
-    void Game_AdvanceCountdown(void); \
-    intptr_t Game_CallHandler0c(void); \
-    void Game_SetState(int state); \
-    void Game_SetSubstate(int sub_state); \
-    struct Game * Game_Construct(void); \
-    void Game_Destroy(void); \
-    void Game_ToggleMusic(void); \
-    void Game_ToggleVoice(void); \
-    void Game_Nop_423f20(void); \
-    uint32_t Game_ToggleSfx(void); \
+    uint32_t SetFlags(uint32_t bits); \
+    uint32_t ClearFlags(uint32_t bits); \
+    uint32_t GetFlags(void); \
+    int GetState(void); \
+    int GetPreviousState(void); \
+    int GetSubstate(void); \
+    int GetPreviousSubstate(void); \
+    void RunFocusedFrame(void); \
+    void RunInputHandler(void); \
+    void AdvanceCountdown(void); \
+    intptr_t CallHandler0c(void); \
+    void SetState(int state); \
+    void SetSubstate(int sub_state); \
+    struct Game * Construct(void); \
+    void Destroy(void); \
+    void ToggleMusic(void); \
+    void ToggleVoice(void); \
+    void Nop1(void); \
+    uint32_t ToggleSfx(void); \
     uint32_t Screen_ReturnToSubstate(void); \
     uint32_t Campaign_SelectAndOpenMissions(void); \
     int NullState_Handler0c(void); \
@@ -382,42 +380,39 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     void PlayState_HandleInput(void);
 
 #define AM_METHODS_Image \
-    void Image_Release(void); \
+    void Release(void); \
     void ObjectArchive_ReleaseImage(void);
 
 #define AM_METHODS_JoinDialog \
-    uint32_t JoinDialog_Cancel(void);
-
-#define AM_METHODS_ListBoxDialog \
-    uint32_t AudioPreviewDialog_InitSoundList(void);
+    uint32_t Cancel(void);
 
 #define AM_METHODS_MapObject \
-    void MapObject_ClearPositionAndGrid(void); \
+    void ClearPositionAndGrid(void); \
     uint32_t Net_QueueTargetMessage(void); \
     void Object_ClearPointXLowByte(void); \
     int32_t Script_RegisterNamedItem(void); \
-    uint32_t MapObject_ClearPosition(void); \
-    void MapObject_DamageSelectorGroup(void);
+    uint32_t ClearPosition(void); \
+    void DamageSelectorGroup(void);
 
 #define AM_METHODS_MapPreview \
     int32_t Lobby_ValidateMap(void);
 
 #define AM_METHODS_MapView \
-    uint32_t MapView_UpdateMarkers(void); \
-    uint32_t MapView_BlitToPrimary(void); \
-    long double MapView_UnprojectY(float value); \
-    long double MapView_ProjectY(float value); \
-    long double MapView_ProjectX(float value); \
-    uint32_t MapView_Draw(void); \
-    long double MapView_UnprojectX(float arg_2); \
+    uint32_t UpdateMarkers(void); \
+    uint32_t BlitToPrimary(void); \
+    long double UnprojectY(float value); \
+    long double ProjectY(float value); \
+    long double ProjectX(float value); \
+    uint32_t Draw(void); \
+    long double UnprojectX(float screen_x); \
     uint32_t MapView_LoadImage(void); \
-    uint32_t MapView_ReleaseImage(void);
+    uint32_t ReleaseImage(void);
 
 #define AM_METHODS_Message425330 \
     void Net_AppendBatchMessage(void);
 
 #define AM_METHODS_MoviePlayer \
-    uint32_t Movie_UploadPalette(struct MoviePaletteProvider *arg_2); \
+    uint32_t Movie_UploadPalette(struct MoviePaletteProvider *palette_provider); \
     void Movie_DrawFrame(uint32_t dst_surface); \
     uint32_t Movie_CreatePlayer(char *path, uint32_t width, uint32_t height, uint32_t flag); \
     uint32_t Movie_ReleasePlayback(void); \
@@ -446,22 +441,22 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Net_SampleReceiveRate(void); \
     uint32_t Net_GetPlayerSlotOccupancy(int32_t idx); \
     uint32_t Net_ClearSlotOccupancy(int32_t index); \
-    uint32_t Net_EnumerateConnections(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5); \
+    uint32_t Net_EnumerateConnections(uint32_t unused_arg_2, uint32_t connection_callback, uint32_t callback_context, uint32_t enum_flags); \
     uint32_t Net_ResetConnection(void); \
-    uint32_t Net_ReadSlotArmy(int32_t arg_2); \
-    uint32_t Net_SwapSlotArmies(uint32_t arg_2, int32_t arg_3); \
+    uint32_t Net_ReadSlotArmy(int32_t slot_index); \
+    uint32_t Net_SwapSlotArmies(uint32_t player_id, int32_t army); \
     int32_t Net_GetSlotOccupancy(int32_t idx); \
     uint32_t Net_GetRegistryKey(void); \
     uint32_t Net_HaveAllPlayersAcknowledgedRule(void); \
     uint32_t MapObject_NotifyAndStartExplosion(void); \
     uint32_t Net_ReleaseLobbyConnection(void); \
-    void * Net_CreateDirectPlay(int32_t arg_2); \
+    void * Net_CreateDirectPlay(int32_t provider_address); \
     uint32_t Net_DestroyLocalPlayer(void); \
     uint32_t Net_HasDirectPlay(void); \
     uint32_t Net_SetSessionDescriptor(uint32_t a2, uint32_t a3); \
-    int32_t Net_JoinSession(void *arg_2); \
-    uint32_t fn_426be0(uint32_t a2, uint32_t a3, uint32_t a4); \
-    uint32_t Net_SendTrackedPacket(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5); \
+    int32_t Net_JoinSession(void *instance_guid); \
+    uint32_t Net_GetSlotPlayerName(uint32_t a2, uint32_t a3, uint32_t a4); \
+    uint32_t Net_SendTrackedPacket(uint32_t recipient_id, uint32_t send_flags, uint32_t packet_address, uint32_t packet_size); \
     uint32_t Registry_ReadValue(uint32_t a, uint32_t b, uint32_t c); \
     uint32_t Registry_WriteSetting(uint32_t a, uint32_t b, uint32_t c);
 
@@ -469,17 +464,17 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     int32_t Net_AverageRoundTrip(void);
 
 #define AM_METHODS_NetQueue \
-    uint32_t NetQueue_GetHeadPriority(void); \
-    int32_t NetQueue_GetCount(void); \
-    struct NetQueueNode * NetQueue_PopHead(void); \
-    uint32_t NetQueue_WalkNodes(void);
+    uint32_t GetHeadPriority(void); \
+    int32_t GetCount(void); \
+    struct NetQueueNode * PopHead(void); \
+    uint32_t WalkNodes(void);
 
 #define AM_METHODS_NetworkRoleDialog \
-    uint32_t NetworkRoleDialog_ApplyRoleChoice(void);
+    uint32_t ApplyRoleChoice(void);
 
 #define AM_METHODS_NodeReference \
-    uint32_t NodeReference_MoveNode(void); \
-    uint32_t NodeReference_GetNode(void);
+    uint32_t MoveNode(void); \
+    uint32_t GetNode(void);
 
 #define AM_METHODS_ObjUntyped \
     uint32_t fn_46dbab(uint8_t); \
@@ -529,7 +524,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t lib_mfc_CListCtrl_InsertItem(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); \
     int32_t lib_mfc_CListCtrl_HitTest(uint32_t, uint32_t, void *); \
     uint32_t lib_mfc_CListCtrl_SetItem(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); \
-    uint32_t lib_mfc_CListCtrl_GetItemText_46f060(uint32_t, uint32_t, uint32_t, uint32_t); \
+    uint32_t lib_mfc_CListCtrl_GetItemText(uint32_t, uint32_t, uint32_t, uint32_t); \
     uint32_t lib_mfc_CListCtrl_GetItemData(uint32_t); \
     uint32_t fn_46f0ea(int32_t, uint32_t, uint32_t, uint32_t); \
     uint32_t fn_46f118(uint32_t); \
@@ -553,7 +548,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t fn_46f9e8(uint32_t, uint32_t, uint32_t, uint32_t); \
     int32_t fn_46faed(void); \
     int32_t fn_46fb87(void); \
-    int32_t lib_mfc_CImageList_Create_46fbe3(int32_t, int32_t, uint32_t, int32_t, int32_t); \
+    int32_t lib_mfc_CImageList_Create(int32_t, int32_t, uint32_t, int32_t, int32_t); \
     uint8_t fn_46fca0(int32_t); \
     uint8_t lib_mfc_CImageList_Read(uint32_t); \
     uint32_t lib_mfc_CImageList_Write(uint32_t); \
@@ -572,7 +567,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t lib_mfc_CToolTipCtrl_GetToolInfo(int32_t, uint32_t, uint32_t); \
     uint8_t lib_mfc_CToolTipCtrl_HitTest(int32_t, uint32_t, uint32_t, uint32_t); \
     uint32_t lib_mfc_CToolTipCtrl_SetToolRect(uint32_t, uint32_t, uint32_t); \
-    uint32_t lib_mfc_CToolTipCtrl_UpdateTipText_489045(uint32_t, uint32_t, uint32_t); \
+    uint32_t lib_mfc_CToolTipCtrl_UpdateTipText(uint32_t, uint32_t, uint32_t); \
     uint32_t lib_mfc_CWnd_EnableToolTips(int32_t); \
     uint32_t lib_mfc_CSimpleException_InitString(void); \
     uint32_t lib_mfc_CTime_ctor_4897ba(int32_t, int32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); \
@@ -651,7 +646,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t lib_mfc_CWnd_GetStyle(void); \
     uint32_t lib_mfc_CWnd_GetExStyle(void); \
     uint32_t lib_CWnd_ModifyStyle(uint32_t, uint32_t, uint32_t); \
-    uint32_t lib_mfc_CWnd_ModifyStyleEx_48c24a(uint32_t, uint32_t, uint32_t); \
+    uint32_t lib_mfc_CWnd_ModifyStyleEx(uint32_t, uint32_t, uint32_t); \
     uint32_t lib_CWnd_SetWindowText(char *); \
     uint32_t lib_mfc_CWnd_MoveWindow(int32_t, int32_t, int32_t, int32_t, int32_t); \
     uint32_t lib_CWnd_SetWindowPos(int32_t, int32_t, int32_t, int32_t, int32_t, uint32_t); \
@@ -665,7 +660,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t fn_48c588(void); \
     uint32_t lib_CString_CString_const_CString(void *); \
     uint32_t lib_mfc_CString_AllocBuffer(int32_t); \
-    uint32_t lib_mfc_CString_Release_48c609(void); \
+    uint32_t lib_mfc_CString_Release(void); \
     uint32_t lib_mfc_CString_Empty(void); \
     uint32_t lib_mfc_CString_CopyBeforeWrite(void); \
     uint32_t lib_mfc_CString_AllocBeforeWrite(int32_t); \
@@ -692,9 +687,9 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t fn_48ce51(uint32_t, int32_t, uint32_t, uint32_t); \
     uint32_t lib_mfc_CDialog_ctor_48ced6(void); \
     uint32_t fn_48cef8(uint8_t); \
-    uint32_t fn_48cf14(void); \
+    uint32_t lib_CDialog_Destruct(void); \
     uint32_t lib_mfc_CDialog_Create(char *, uint32_t); \
-    uint32_t lib_mfc_CDialog_CreateIndirect_48cfed(uint32_t, int32_t, uint32_t, uint32_t); \
+    uint32_t lib_mfc_CDialog_CreateIndirect(uint32_t, int32_t, uint32_t, uint32_t); \
     uint32_t lib_mfc_CDialog_ctor_48d29e(uint32_t, uint32_t); \
     uint32_t lib_CDialog_CDialog(uint32_t, uint32_t); \
     uint32_t lib_mfc_CDialog_PreModal(void); \
@@ -709,7 +704,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t lib_CWnd_Default(void); \
     uint8_t lib_mfc_CWnd_Attach(int32_t); \
     int32_t lib_mfc_CWnd_Detach(void); \
-    uint8_t lib_mfc_CWnd_CreateEx_48e215(uint32_t, char *, char *, uint32_t, int32_t, int32_t, int32_t, int32_t, void *, void *, void *); \
+    uint8_t lib_mfc_CWnd_CreateEx(uint32_t, char *, char *, uint32_t, int32_t, int32_t, int32_t, int32_t, void *, void *, void *); \
     uint32_t lib_mfc_CWnd_dtor(void); \
     uint32_t lib_mfc_CWnd_OnDestroy(void); \
     uint32_t lib_mfc_CWnd_OnNcDestroy(void); \
@@ -748,7 +743,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     int32_t lib_mfc_CWnd_OnDisplayChange(uint32_t, int32_t); \
     uint32_t lib_mfc_CDataExchange_ctor(uint32_t, uint32_t); \
     uint32_t lib_mfc_CWnd_CenterWindow(int32_t); \
-    uint16_t lib_mfc_CWnd_ExecuteDlgInit_49054b(void *); \
+    uint16_t lib_mfc_CWnd_ExecuteDlgInit(void *); \
     int32_t lib_mfc_CWnd_RunModalLoop(uint8_t); \
     uint32_t lib_mfc_CFrameWnd_IsTracking(void); \
     uint32_t lib_mfc_CWnd_SubclassCtl3d(int32_t); \
@@ -786,10 +781,10 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t fn_49275c(void); \
     uint32_t fn_4927bf(void); \
     uint32_t lib_mfc_CDialogTemplate_HasFont(void); \
-    uint32_t lib_mfc_CDialogTemplate_GetFont_49296c(uint32_t, uint32_t); \
+    uint32_t lib_mfc_CDialogTemplate_GetFont(uint32_t, uint32_t); \
     uint32_t lib_mfc_CDialogTemplate_SetFont(char *, uint16_t); \
     uint32_t lib_mfc_CDialogTemplate_GetSizeInDialogUnits(void *); \
-    uint32_t lib_mfc_CFile_GetStatus_492e5b(void *); \
+    uint32_t lib_mfc_CFile_GetStatus(void *); \
     uint32_t lib_mfc_CArchive_CheckCount(void); \
     uint32_t lib_mfc_CArchive_WriteObject(void *); \
     int32_t lib_CArchive_ReadObject(int32_t); \
@@ -991,7 +986,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t lib_mfc_CThreadLocalObject_GetDataNA(void); \
     uint32_t lib_mfc_CThreadLocalObject_dtor(void); \
     uint32_t lib_mfc_CProcessLocalObject_dtor(void); \
-    uint32_t lib_mfc_CWinApp_SetRegistryKey_49cf27(uint32_t); \
+    uint32_t lib_mfc_CWinApp_SetRegistryKey(uint32_t); \
     void * lib_mfc_CWinApp_GetAppRegistryKey(void); \
     uint32_t lib_mfc_CWinApp_GetProfileIntA(char *, char *, uint32_t); \
     uint32_t lib_mfc_AUX_DATA_ctor(void); \
@@ -1003,10 +998,10 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     void CString_AppendSz(const char *); \
     void CString_SetAt(int, char); \
     uint32_t lib_CString_SetAt(int32_t, uint8_t); \
-    uint32_t CMainFrame_fn_4088e0(void * arg_2); \
+    uint32_t CMainFrame_InstallInputHandlers(void * arg_2); \
     uint32_t CMainFrame_GetWindowHandle(void); \
-    uint32_t fn_48d6d3_this(void); \
-    uint32_t Set_g_60c2e0_Clear_g_60c2e4_ThenForward_Map60c2e4_SetIfBuffersAllocated_WithEcx0_42b8f0(void); \
+    uint32_t CDialog_OnCancel(void); \
+    uint32_t Map_SetDebugModeAndEnableCellSearch(void); \
     struct Sarge * Army_GetSarge(void); \
     uint32_t Chat_EndTextEntry(void); \
     uint32_t Input_EndBindingCapture(void); \
@@ -1014,7 +1009,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Chat_BeginTextEntry(void); \
     uint32_t Input_BeginKeyboardBindingCapture(void); \
     uint32_t Input_BeginJoystickBindingCapture(void); \
-    uint32_t Obj4b4188_GetArray218Entry_418bb0(void); \
+    uint32_t Army_GetSlotMapping(void); \
     uint32_t Player_SetSelectedIndex(void); \
     void lib_CFile_ctor(void); \
     int32_t lib_CFile_Open_member(const char *, uint32_t, void *); \
@@ -1033,9 +1028,9 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     int32_t Audio_PrimeChain(void); \
     uint32_t Audio_StartChannel(void); \
     uint32_t Audio_StopSoundChain(void); \
-    uint32_t Set_g_4e0108_AndReturn0_4022f0(void); \
+    uint32_t Audio_SetSettingA(void); \
     uint32_t Audio_GetChannelVolume(void); \
-    uint32_t Set_g_4e2120_AndReturn0_402400(void); \
+    uint32_t Audio_SetSettingB(void); \
     uint32_t Audio_AddOpenArchive(void); \
     uint32_t Audio_FindActiveSoundByHandle(void); \
     uint32_t Audio_FindActiveSoundBySoundId(void); \
@@ -1046,11 +1041,11 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Audio_PlayNewSoundFlags(uint32_t arg_2); \
     uint32_t Audio_ReleaseSoundIfValid(void); \
     uint32_t Audio_SetActiveSoundCount(void); \
-    uint32_t SetG4e2118FromEcx_4036f0(void); \
+    uint32_t Audio_SetSoundTableIndex(void); \
     uint32_t Audio_CompactActiveSounds(void); \
     uint32_t Point_SubtractViewportOrigin(void); \
     uint32_t CMainFrame_Allocate(void); \
-    uint32_t CMainFrame_407920(uint8_t arg_2); \
+    uint32_t CMainFrame_ScalarDeletingDestructor(uint8_t arg_2); \
     uint32_t CMainFrame_Destroy(void); \
     uint32_t CMainFrame_ApplyLayout(void); \
     uint32_t Display_UpdateWindowLayout(void); \
@@ -1058,7 +1053,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t CMainFrame_SetColorDepth(uint32_t arg_2); \
     uint32_t Game_Shutdown(void); \
     uint32_t CMainFrame_ResumePresentation(void); \
-    uint32_t NetConnection_SetStoredArgument(uint32_t a2); \
+    uint32_t CMainFrame_SetKeyDownTables(uint32_t a2); \
     uint32_t CMainFrame_SetKeyCallback(uint32_t arg_2); \
     uint32_t CMainFrame_OnLButtonUp(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4); \
     uint32_t CMainFrame_OnRButtonDown(uint32_t arg_2, uint32_t arg_3, uint32_t arg_4); \
@@ -1110,7 +1105,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     int32_t Music_Find(void); \
     uint32_t Music_HasTimer(void); \
     int32_t Music_GetChainNextBySoundId(void); \
-    uint32_t g_4b2834_Set_4123b0(void); \
+    uint32_t Music_SetSetting(void); \
     uint32_t Music_FreeAndRemove(void); \
     uint32_t Music_Service(void); \
     uint32_t Music_GetFlags(void); \
@@ -1121,7 +1116,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Vehicle_Free(void); \
     uint32_t Map_GetCellWithRequiredFlag(void); \
     uint32_t Army_GetSlotRemap(void); \
-    uint32_t Game_SetStateThreeAndSaveAsf_418d90(void); \
+    uint32_t Progress_SetMissionStateThreeAndSave(void); \
     uint32_t Progress_SelectCampaignById(void); \
     uint32_t Progress_SelectScenarioById(void); \
     uint32_t Progress_SelectMissionById(void); \
@@ -1185,7 +1180,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Script_DispatchArmyVictory(void); \
     uint32_t Lobby_HandleSessionStart(void); \
     uint32_t Net_SendRuleResponse(void); \
-    uint32_t g_507ac0_SetAndSendPacketIfNet_425ec0(void); \
+    uint32_t Net_RequestArmySlot(void); \
     uint32_t Net_ApplySendSettings(void); \
     uint32_t Net_UpdatePacketLimits(void); \
     uint32_t Net_GetSlotCount(void); \
@@ -1197,13 +1192,13 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Display_ReturnModeAddress(void); \
     uint32_t Display_PageLockBackSurface(void); \
     int32_t ObjectId_GetTypeIndex(void); \
-    uint32_t Obj_GetField0cOfPtr10_OrZero_427b40(void); \
+    uint32_t Object_GetCellNodeLinkedRecord(void); \
     uint32_t Object_GetWeaponRange(void); \
     int32_t ObjectId_CountArmyItemsAndVehicles(void); \
     int32_t ObjectId_GetFirstVehicleNumber(void); \
     int32_t Vehicle_GetRequestedSpeed(void); \
     uint32_t Army_GetRecordField74ById(void); \
-    uint32_t a_5042c4_Get_427f80(void); \
+    uint32_t WeaponTypes_GetEntry(void); \
     uint32_t Item_FormatIndexedName(void); \
     uint32_t CatalogObjectArray_DeleteScalar(uint8_t arg_2); \
     uint32_t DwordTable_InitIdentity(void * arg_2); \
@@ -1258,6 +1253,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Net_ApplyVehicleUpdate(void); \
     uint32_t Net_ApplyVehicleFire(void); \
     uint32_t Net_ApplyVehicleUnlink(void); \
+    uint32_t Net_ApplyVehicleDeploy(void); \
     uint32_t Projectile_FreeSprite(void); \
     uint32_t Army_UpdateProjectiles(void); \
     uint32_t Net_QueueTrooperSound(void); \
@@ -1279,14 +1275,14 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t ActionState_IsActionInRange(void); \
     uint32_t Action_GetHeight(void); \
     uint32_t TargetNode_UnlinkAndFree(void); \
-    int32_t fn_43acf0(void); \
-    int32_t fn_43ad10(void); \
+    int32_t ObjectNode_GetArmyIndex(void); \
+    int32_t ObjectNode_GetArmyIndexUnchecked(void); \
     uint32_t TargetNode_GetOwnerPosition(void); \
     int32_t TargetNode_GetOwnerHeading(void); \
-    uint32_t fn_43afd0(void); \
+    uint32_t Node_GetLinkedRecord(void); \
     uint32_t Obj_GetField0cOfPtr10_OrZero(void); \
     uint32_t GetDword10IfNonNull(void); \
-    uint32_t Obj43b480_JumpTableOnField0x4_43b020(void); \
+    uint32_t Object_GetRangeByField0x04(void); \
     uint32_t Map_DrawCellMarker(void); \
     uint32_t Grid_IsCellAtTraceThreshold(void); \
     uint32_t Point_AlignIfDistant(uint32_t a2, uint32_t a3); \
@@ -1386,11 +1382,11 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Font_CreateGdiFonts(void); \
     void * Vtable4a1770_Construct(uint32_t arg_2); \
     uint32_t Vtable4a1770_ScalarDeletingDestructor(uint8_t arg_2); \
-    uint32_t Vtable4a1770_Destructor_451630(void); \
+    uint32_t Vtable4a1770_Destructor(void); \
     uint32_t OnMove_451660(uint32_t arg_2, uint32_t arg_3); \
     void * Vtable4a1848_Construct(uint32_t arg_2); \
     uint32_t Vtable4a1848_ScalarDeletingDestructor(uint8_t arg_2); \
-    uint32_t Vtable4a1848_Destructor_4516d0(void); \
+    uint32_t Vtable4a1848_Destructor(void); \
     uint32_t OnMove_451700(uint32_t arg_2, uint32_t arg_3); \
     uint32_t Dialog205_Ctor(uint32_t arg_2); \
     uint32_t Vtable4a1920_ScalarDeletingDestructor(uint8_t arg_2); \
@@ -1425,11 +1421,11 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Widget_GetBoxPayload(void); \
     uint32_t Widget_Register(void); \
     uint32_t Widget_AppendSharedControls(void); \
-    uint32_t Obj45cc50_CallOnChildren_45dfb0(void); \
+    uint32_t Widget_CallOnChildren(void); \
     uint32_t Control_GetFlags(void); \
-    uint32_t fn_45e6e0(void); \
+    uint32_t Widget_GetImage(void); \
     int32_t Control_GetText(void); \
-    int32_t Obj6a5050_GetAddrOfField0x40_45e9f0(void); \
+    int32_t Control_GetOffset(void); \
     uint32_t Control_DispatchStateEvent(void); \
     uint32_t Control_NeedsRedraw(void); \
     uint32_t Control_ResetState(void); \
@@ -1447,7 +1443,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Cursor_SaveColor(void); \
     uint32_t Mouse_SaveRightAction(void); \
     uint32_t PlayerControl_DispatchEscape(void); \
-    int32_t Obj462740_ReleaseEntriesAndFree(void); \
+    int32_t Screen_DestroyChildrenAndFree(void); \
     uint32_t Game_GetRuleChecksum(void); \
     int32_t Screen_GetBoundsAddress(void); \
     int32_t Screen_GetYAddress(void); \
@@ -1495,7 +1491,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Voice_HasTimer(void); \
     int32_t Voice_GetChainNextBySoundId(void); \
     uint32_t Voice_SetCategoryVolume(void); \
-    uint32_t Set_g_4d3b00_46a1c0(void); \
+    uint32_t Voice_SetSetting(void); \
     uint32_t Voice_FreeAndRemove(void); \
     uint32_t Voice_Service(void); \
     uint32_t Audio_SetVoiceStartAudible(void); \
@@ -1551,7 +1547,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Keyword_DRIFT(void); \
     uint32_t Army_InitSarge(void); \
     uint32_t Voice_FindText(void); \
-    uint32_t fn_43a950(void); \
+    uint32_t Object_StorePotentialTargetScore(void); \
     uint32_t Lobby_InitHostScreen(void); \
     uint32_t ObjectArchive_Open(void); \
     uint32_t Screen_CreateCustomKeyboardConfig(void); \
@@ -1583,8 +1579,8 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Net_BroadcastBatch(void); \
     uint32_t Net_RegisterEnumeratedPlayer(int32_t army_id, uint32_t arg2, int32_t msg_arg, uint32_t arg4, uint32_t arg5); \
     uint32_t Viewport_RedrawIntersectingDamage(void); \
-    int32_t ActionState_GetStepFlag(uint32_t arg_2); \
-    uint32_t fn_43b010(void); \
+    int32_t ActionState_GetStepFlag(uint32_t action_state); \
+    uint32_t Object_GetChildPayload(void); \
     uint32_t Dashboard_HandleFirstEntry(void); \
     uint32_t File_ReadDwordOrZero(void); \
     uint32_t Map_GetClearNeighborMask(void); \
@@ -1598,7 +1594,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t AudioPreviewDialog_ShowMusic(void); \
     uint32_t AudioPreviewDialog_ShowVoice(void); \
     uint32_t Chat_GetPrefixCode(void); \
-    uint32_t Army_RecordObjectsInRect(uint32_t arg_2, uint32_t arg_3); \
+    uint32_t Army_RecordObjectsInRect(uint32_t min_point, uint32_t max_point); \
     uint32_t Screen_CreateMissionSelect(void); \
     uint32_t Screen_PlayCredits(void); \
     uint32_t Screen_PlayCreditsWithInputHandlers(void); \
@@ -1642,7 +1638,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Viewport_RedrawRect(void); \
     uint32_t Grid_GetCellCenter(void); \
     int32_t Net_FindPlayerRecord(void); \
-    uint32_t TargetGrid_FindNearbyCandidate(void); \
+    uint32_t TargetGrid_FindNearbyPotentialTarget(void); \
     uint32_t Range_BeginSweep(void); \
     uint32_t Dashboard_EditChatInput(void); \
     uint32_t Overlay_ShowBriefing(void); \
@@ -1675,7 +1671,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Input_AssignKeyboardBinding(void); \
     uint32_t Input_LoadBindingConfig(void); \
     uint32_t Input_InstallKeyboardConfig(void); \
-    uint32_t Map_HasOtherArmyObjectNearPoint(uint32_t arg_2); \
+    uint32_t Map_HasOtherArmyObjectNearPoint(uint32_t packed_point); \
     uint32_t Screen_ReturnWithKeyboardReload(void); \
     uint32_t Screen_CallExitHandler(void); \
     uint32_t Player_CommitName(void); \
@@ -1702,7 +1698,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Mission_ReadRecord(void); \
     uint32_t ArmyItem_RefreshTargets(void); \
     uint32_t Path_IsCellBlocked(void); \
-    uint32_t TargetGrid_LinkCellNode(uint32_t arg_2); \
+    uint32_t TargetGrid_LinkCellNode(uint32_t packed_point); \
     struct Trooper * ArmyItem_FindTrooperById(void); \
     uint32_t Screen_CreatePlayerSelect(void); \
     uint32_t DriveManager_ChdirDotThenPath(void); \
@@ -1732,7 +1728,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Keyword_BASEDOOR(void); \
     uint32_t Keyword_KEY(void); \
     uint32_t Net_BroadcastText(void); \
-    uint32_t Net_DispatchPacket(uint32_t arg_2, uint32_t arg_3); \
+    uint32_t Net_DispatchPacket(uint32_t lookup_player_id, uint32_t sender_player_id); \
     uint32_t Map_SetCardinalClearanceBits(void); \
     uint32_t Viewport_BlitTiles(void); \
     int32_t Glyph_EncodeRuns(uint32_t width, int32_t height); \
@@ -1762,7 +1758,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Bitmap_EncodeMaskRuns(void); \
     int32_t Voice_Free(void); \
     uint16_t Voice_GetFlags(void); \
-    uint32_t Game_Init(uint32_t arg_2); \
+    uint32_t Game_Init(uint32_t unused_arg_2); \
     int32_t Pad_FindByName(void); \
     uint32_t AudioMenu_VoiceOff(void); \
     int32_t Text_InitSurfaceDc(void); \
@@ -1819,58 +1815,63 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     void Palette_ReleasePair(void);
 
 #define AM_METHODS_PathFollower \
-    void PathFollower_SkipVisibleWaypoints(void); \
-    uint32_t PathFollower_UpdateWaypoint(uint32_t position); \
-    uint32_t PathFollower_HasPassedWaypoint(uint32_t position);
+    void SkipVisibleWaypoints(void); \
+    uint32_t UpdateWaypoint(uint32_t position); \
+    uint32_t HasPassedWaypoint(uint32_t position);
 
 #define AM_METHODS_Point16 \
     uint32_t Point_AddViewportOrigin(void);
+
+#define AM_METHODS_ProviderDialog \
+    uint32_t InitProviderList(void); \
+    uint32_t UpdateSelectedIndex(void); \
+    uint32_t ApplyProviderSelection(void);
 
 #define AM_METHODS_RemainsSlot \
     int32_t RemainsPool_Remove(void);
 
 #define AM_METHODS_Sarge \
     uint32_t ArmyItem_GetMinRangeOfLongestRangeWeapon(void); \
-    uint32_t Sarge_SelectAlternateAction(void); \
+    uint32_t SelectAlternateAction(void); \
     uint32_t Object_ReleaseKilledUnit(void); \
-    uint32_t Sarge_CycleWeapon(void); \
+    uint32_t CycleWeapon(void); \
     uint32_t Object_UpdateCellList(void); \
-    void Sarge_FreeActionState(void); \
+    void FreeActionState(void); \
     uint32_t Unit_AvoidNearbyVehicles(void); \
-    int32_t Sarge_GetCurrentWeaponMapObjectCount(void); \
+    int32_t GetCurrentWeaponMapObjectCount(void); \
     uint32_t Explosion_StartAtObjectPoint(void); \
     uint32_t Unit_SetPaddedViewRect(void); \
     uint32_t Map_VisitCellsNearObject(void); \
-    uint32_t Sarge_UpdateAI(void); \
-    uint32_t Sarge_ChooseActionForPoint(uint32_t target_xy); \
+    uint32_t UpdateAI(void); \
+    uint32_t ChooseActionForPoint(uint32_t target_xy); \
     uint32_t Unit_CheckActionAndAvoidVehicles(void); \
     uint32_t Unit_ProcessNeighborCells(void); \
-    uint32_t Sarge_SelectActionFromInput(void); \
+    uint32_t SelectActionFromInput(void); \
     uint32_t Object_StoreFireParameters(void); \
-    uint32_t Sarge_StoreViewportRect(void); \
+    uint32_t StoreViewportRect(void); \
     uint32_t Object_RefreshGridFootprint(void); \
-    void Sarge_ChooseMoveAction(void); \
+    void ChooseMoveAction(void); \
     int32_t Object_GetHealthPercent(void); \
-    void Sarge_AimWeapon(void); \
+    void AimWeapon(void); \
     void Object_UseWeapon(void); \
-    void Sarge_InitWeapons(void); \
-    void Sarge_ExitVehicle(void);
+    void InitWeapons(void); \
+    void ExitVehicle(void);
 
 #define AM_METHODS_SavedObjectRecord \
     uint32_t Object_ApplySaveRecord(void);
 
 #define AM_METHODS_Screen \
-    uint32_t Screen_Redraw(void); \
-    uint16_t Screen_GetFlags(void); \
-    uint32_t Screen_UpdateChildren(void); \
-    uint32_t Screen_NeedsRedraw(void); \
-    int16_t * Obj6a5944_BltImageOrFillRect_462d90(void); \
-    uint32_t Screen_PopulateCampaignPage(void); \
-    void Screen_PopulateScenarioPage(void); \
+    uint32_t Redraw(void); \
+    uint16_t GetFlags(void); \
+    uint32_t UpdateChildren(void); \
+    uint32_t NeedsRedraw(void); \
+    int16_t * BlitImageOrFillRect(void); \
+    uint32_t PopulateCampaignPage(void); \
+    void PopulateScenarioPage(void); \
     uint32_t Lobby_UpdateArmyBitmaps(void); \
     int32_t Lobby_RefreshMapPreview(void); \
     uint32_t Lobby_DrawChatLines(void); \
-    uint32_t Screen_LoadCampaignFiles(void); \
+    uint32_t LoadCampaignFiles(void); \
     uint32_t Lobby_UpdatePlayerLabels(void); \
     uint32_t Lobby_ScanRuleFiles(void); \
     uint32_t Lobby_DrawRuleText(void); \
@@ -1890,101 +1891,101 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     uint32_t Event_DispatchObjectRemoval(void);
 
 #define AM_METHODS_SlotTable \
-    uint32_t SlotTable_BorrowMissingPayloads(struct SlotTable *src);
+    uint32_t BorrowMissingPayloads(struct SlotTable *src);
 
 #define AM_METHODS_Sprite \
     void Obj_SetHalfExtentsFromSize(void); \
-    uint32_t Sprite_RecordVehicleAndClear(void); \
+    uint32_t RecordVehicleAndClear(void); \
     uint32_t Weapon_ResetReload(void); \
-    void Sprite_AdvanceChainFrames(void); \
-    uint32_t Sprite_ClearFrameCallback(void); \
-    uint32_t Sprite_FreeCellLinks(void); \
-    uint32_t Sprite_DrawChain(void); \
-    uint32_t Sprite_DrawChainWithHeight(void); \
-    uint32_t Sprite_UpdateChainFromRoot(void); \
-    uint32_t Sprite_PositionChildren(void); \
+    void AdvanceChainFrames(void); \
+    uint32_t ClearFrameCallback(void); \
+    uint32_t FreeCellLinks(void); \
+    uint32_t DrawChain(void); \
+    uint32_t DrawChainWithHeight(void); \
+    uint32_t UpdateChainFromRoot(void); \
+    uint32_t PositionChildren(void); \
     uint32_t Explosion_ApplyDeferredDamage(void); \
-    uint32_t Sprite_FireWeaponAndClearCallback(void); \
-    uint32_t Sprite_ClampPosition(void); \
+    uint32_t FireWeaponAndClearCallback(void); \
+    uint32_t ClampPosition(void); \
     uint32_t TargetGrid_FindObjectCellNode(void); \
-    int32_t Sprite_GetSignedSpriteWord(void); \
-    uint32_t Sprite_HasPixelsInCellSpan(void); \
-    void Sprite_ComputePivotExtents(void);
+    int32_t GetSignedSpriteWord(void); \
+    uint32_t HasPixelsInCellSpan(void); \
+    void ComputePivotExtents(void);
 
 #define AM_METHODS_TargetNode \
     void TargetGrid_UnregisterObject(void); \
-    void TargetNode_ValidateCandidate(void); \
-    void TargetNode_LoadTypeParameters(void); \
+    void ValidatePotentialTarget(void); \
+    void LoadTypeParameters(void); \
     int32_t TargetGrid_GetObjectCell(void);
 
 #define AM_METHODS_Trooper \
-    uint32_t Trooper_FreeActionState(void); \
+    uint32_t FreeActionState(void); \
     uint32_t Screen_ReturnWithJoystickReload(void); \
     uint32_t TargetNode_GetPackedOwnerPosition(void); \
     uint32_t Point_ApproximateDistance(void); \
-    uint32_t Trooper_UpdateAction(void); \
+    uint32_t UpdateAction(void); \
     void ArmyItem_FreeActionState(void); \
-    uint32_t Trooper_UpdateWeaponAnimationIndex(void); \
-    void Trooper_FireWeapon(void); \
-    uint32_t Trooper_GetFollowOffsetPosition(void); \
-    uint32_t Obj43b480_Update_43cba0(void); \
-    void Trooper_UpdateCombatMode(void); \
-    uint32_t Trooper_CheckNearbyVehicles(void); \
-    uint32_t Trooper_PlayActionSound(void); \
+    uint32_t UpdateWeaponAnimationIndex(void); \
+    void FireWeapon(void); \
+    uint32_t GetFollowOffsetPosition(void); \
+    uint32_t ChooseCombatPosition(void); \
+    void UpdateCombatMode(void); \
+    uint32_t CheckNearbyVehicles(void); \
+    uint32_t PlayActionSound(void); \
     int32_t Map_TestCellsNearArmyItem(void); \
-    void Trooper_FollowWaypoint(uint32_t target); \
-    uint32_t Trooper_GetFramePosition(void); \
-    void Trooper_Remove(void); \
-    uint32_t Trooper_ChooseCellMode(uint32_t arg_2); \
+    void FollowWaypoint(uint32_t target); \
+    uint32_t GetFramePosition(void); \
+    void Remove(void); \
+    uint32_t ChooseCellMode(uint32_t target_position); \
     uint32_t Map_TestAnyOffsetCell(void); \
     void Sprite_RemapOverlay(void);
 
 #define AM_METHODS_Vehicle \
-    uint32_t Vehicle_ApplyDrivingInput(void); \
-    int32_t Vehicle_GetForwardSpeedLimit(void); \
+    uint32_t ApplyDrivingInput(void); \
+    int32_t GetForwardSpeedLimit(void); \
     void Net_QueueVehicleUnlink(void); \
-    void Vehicle_AddFootprint(void); \
-    void Vehicle_RemoveFootprint(void); \
-    uint32_t Vehicle_FireWeapon(void); \
-    void Vehicle_Deactivate(void); \
-    uint32_t Vehicle_SetFireRangeAndAngle(uint32_t point); \
-    uint32_t Vehicle_GetSteeringFlags(uint32_t arg_2); \
-    uint32_t Vehicle_GetTurretTurnCommand(uint32_t target); \
-    void Vehicle_InitFromType(void); \
-    uint32_t Vehicle_UpdateAI(void); \
-    uint32_t Vehicle_AimAtTarget(void); \
-    uint32_t Vehicle_ClearRegisteredFootprint(void); \
-    uint32_t Vehicle_RecoverFromStall(void); \
-    uint32_t Vehicle_DispatchPendingEvent(void); \
-    void Vehicle_UpdateMovement(void); \
-    uint32_t Vehicle_Destroy(void);
+    void AddFootprint(void); \
+    void RemoveFootprint(void); \
+    uint32_t FireWeapon(void); \
+    void Deactivate(void); \
+    uint32_t SetFireRangeAndAngle(uint32_t point); \
+    uint32_t GetSteeringFlags(uint32_t destination_point); \
+    uint32_t GetTurretTurnCommand(uint32_t target); \
+    void InitFromType(void); \
+    uint32_t UpdateAI(void); \
+    uint32_t AimAtTarget(void); \
+    uint32_t ClearRegisteredFootprint(void); \
+    uint32_t RecoverFromStall(void); \
+    uint32_t DispatchPendingEvent(void); \
+    void UpdateMovement(void); \
+    uint32_t Destroy(void);
 
 #define AM_METHODS_VoiceChannel \
     void Voice_Refill(void);
 
 #define AM_METHODS_Weapon \
-    uint32_t Weapon_AdvanceReload(void); \
-    uint32_t Weapon_IsReloaded(void); \
+    uint32_t AdvanceReload(void); \
+    uint32_t IsReloaded(void); \
     uint32_t Value_IsNotOneOf_1_3_7_8_10(void);
 
 #define AM_METHODS_Widget \
     uint32_t Campaign_InitFiles(void); \
-    uint32_t Widget_SetConditionalChildFlags(void); \
-    uint32_t Widget_DispatchChildren(void); \
-    uint32_t Widget_GetFontIndex(void); \
-    uint32_t Widget_GetBackgroundColorIndex(void); \
-    uint32_t Widget_GetTextColorIndex(void); \
-    uint32_t Widget_GetExtraBoxPayload(void); \
-    uint32_t Widget_Destroy(void); \
-    uint32_t Widget_RedrawWithChildren(void); \
-    uint32_t Widget_DrawBackground(void); \
+    uint32_t SetConditionalChildFlags(void); \
+    uint32_t DispatchChildren(void); \
+    uint32_t GetFontIndex(void); \
+    uint32_t GetBackgroundColorIndex(void); \
+    uint32_t GetTextColorIndex(void); \
+    uint32_t GetExtraBoxPayload(void); \
+    uint32_t Destroy(void); \
+    uint32_t RedrawWithChildren(void); \
+    uint32_t DrawBackground(void); \
     int32_t Campaign_LoadFiles(void); \
     uint32_t Campaign_InitControls(int32_t count); \
-    uint32_t Widget_ClearConditionalChildFlags(void); \
-    uint32_t Widget_RequestRedraw(void); \
-    uint32_t Widget_DrawLabel(void); \
-    uint32_t Widget_MarkGroupAtPoint(void); \
-    struct Bounds * Widget_GetBox(void);
+    uint32_t ClearConditionalChildFlags(void); \
+    uint32_t RequestRedraw(void); \
+    uint32_t DrawLabel(void); \
+    uint32_t MarkGroupAtPoint(void); \
+    struct Bounds * GetBox(void);
 
 struct ObjUntyped { AM_METHODS_ObjUntyped };
 
@@ -2852,20 +2853,20 @@ uint32_t Screen_GetStateIndex(void);
 uint32_t Screen_Invalidate(void);
 uint32_t __fastcall Control_SetBackgroundColorIndex(struct Control *obj, int32_t value);
 uint32_t __fastcall Stats_UpdatePlayer(int32_t row, uint32_t flags, int32_t save);
-int32_t __fastcall Sfx_CreateChannel(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4);
-int32_t __fastcall Music_CreateChannel(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4);
-int32_t __fastcall Voice_CreateChannel(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4);
+int32_t __fastcall Sfx_CreateChannel(uint32_t archive_id, int32_t sound_id, uint32_t index_delta, uint32_t flags);
+int32_t __fastcall Music_CreateChannel(uint32_t archive_id, int32_t sound_id, uint32_t index_delta, uint32_t flags);
+int32_t __fastcall Voice_CreateChannel(uint32_t wave_data, int32_t sound_id, uint32_t table_key, uint32_t flags);
 void __fastcall Sprite_SelectSequence(struct Sprite *obj, uint16_t id);
-uint32_t __fastcall fn_43a270_edx(uint32_t, uint32_t);
+uint32_t __fastcall Action_TestHeightThreshold_edx(uint32_t, uint32_t);
 void Viewport_FollowOrScroll(void);
 uint32_t Sfx_FreeFinished(void);
 uint32_t __fastcall Viewport_ApplyAndGetCenterDelta(uint32_t arg_1, uint32_t arg_2, void * arg_3, void * arg_4);
 uint32_t __fastcall Cursor_AddClampedDelta(uint32_t arg_1, uint32_t arg_2);
-int fn_472b20(int);
+int lib_crt_isalnum(int);
 uint32_t __fastcall Text_ReadQuotedToken(char *out_buf, uint32_t max_len);
 int32_t __fastcall Script_ParsePadsAndEvents(char *text);
-HRESULT __stdcall fn_46da68_create(HINSTANCE, DWORD, IDirectInputA **, void *);
-uint32_t __fastcall fn_414d90_original(struct Sprite *, int32_t, int32_t, uint32_t);
+HRESULT __stdcall DirectInputCreateA_Thunk(HINSTANCE, DWORD, IDirectInputA **, void *);
+uint32_t __fastcall Sprite_AdvanceFrame_original(struct Sprite *, int32_t, int32_t, uint32_t);
 uint32_t Keyboard_PollAssignmentPresses(void);
 uint32_t Keyboard_DispatchBindings(void);
 uint32_t Audio_UnmuteVoice(void);
@@ -2873,7 +2874,7 @@ uint32_t Audio_UnmuteMusic(void);
 uint32_t Display_ClearSurfaces(void);
 uint8_t Surface_BlitBackToPrimary(void);
 uint32_t Map_RebuildObjectGroups(void);
-void __fastcall orig_fn_403ef0(intptr_t ecx);
+void __fastcall Palette_LoadFinalIfFrameSlotClear_ecx(intptr_t ecx);
 uint32_t Army_BuildObjectLists(void);
 uint32_t Map_FreeBuffers(void);
 uint32_t DisplayClip_UseMapViewport(void);
@@ -2881,19 +2882,19 @@ uint32_t DisplayClip_UseBackSurface(void);
 void Map_BuildPadPositions(void);
 uint32_t MapObject_ClearInactiveArmyPositions(void);
 uint32_t StringSlots_FreeAll(void);
-uint32_t Nop_415dc0(void);
+uint32_t Vehicle_Nop1(void);
 uint32_t Table_CopyColumnsToRows(void);
 uint32_t Army_FreeAll(void);
 uint32_t Army_BuildSlotRemaps(void);
-uint32_t __fastcall Mission_RestoreAndPlaceArmies(uint32_t arg_1);
+uint32_t __fastcall Mission_RestoreAndPlaceArmies(uint32_t save_number);
 uint32_t Armies_InitScenarioRoster(void);
-uint32_t Input_ReadJoystickState_4fe178(void);
+uint32_t Joystick_SampleBaseline(void);
 void Joystick_DispatchBindings(void);
 uint32_t Joystick_PollAxisAssignments(void);
 uint32_t PlayState_LoadAssetsWithProgress(void);
 uint32_t PlayState_FreeAssets(void);
 uint32_t Game_InitStatsAndEvents(void);
-uint32_t State69dbcc_FreeAll_424960(void);
+uint32_t Script_Free_Thunk(void);
 uint32_t PlayState_DrawFrame(void);
 uint32_t PlayState_UpdateSetupFrame(void);
 uint32_t Audio_MuteActiveCategories(void);
@@ -2936,17 +2937,17 @@ uint32_t App_RegisterExitDestructor(void);
 uint32_t App_DestroyStatic(void);
 uint32_t App_GetMessageMap_401040(void);
 uint32_t Dialog_RunModalCommand(void);
-uint32_t __stdcall CMainFrame_401700(uint32_t arg_1);
+uint32_t __stdcall VtableStub_ReturnFourSlot08(uint32_t arg_1);
 uint32_t __stdcall Memory_Delete(uint32_t arg_1);
-uint32_t __stdcall CMainFrame_401730(uint32_t arg_1);
+uint32_t __stdcall VtableStub_ReturnFourSlot10(uint32_t arg_1);
 uint32_t Audio_SaveSettings(void);
 uint32_t Audio_Shutdown(void);
 uint32_t Audio_Close(void);
 int32_t __fastcall Audio_OpenArchive(uint32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Audio_PlaySound(int32_t arg_1, uint32_t arg_2);
-uint32_t Get_g_4e0108_4022e0(void);
+uint32_t Audio_GetSettingA(void);
 uint32_t __fastcall Audio_SetChannelVolume(int32_t arg_1, uint32_t arg_2, int32_t arg_3);
-uint32_t Get_g_4e2120_4023f0(void);
+uint32_t Audio_GetSettingB(void);
 int32_t __fastcall Audio_CreateChain(uint32_t arg_1, void *arg_2, uint32_t arg_3);
 uint32_t __fastcall Audio_SetChainNext(uint32_t arg_1, uint32_t arg_2, uint8_t arg_3);
 uint32_t __fastcall Audio_SetCategoryVolume(uint32_t arg_1, uint32_t arg_2);
@@ -2957,13 +2958,13 @@ uint32_t Audio_UnmuteSfx(void);
 uint32_t Audio_IsSfxStartAudible(void);
 uint32_t __fastcall Audio_RemoveActiveSoundAndWave(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Audio_OffsetChannelVolume(int32_t arg_1, uint32_t arg_2);
-uint32_t Nop_402f80(void);
+uint32_t AudioEntries_Nop(void);
 uint32_t __fastcall Audio_SetSfxVolumeAtPoint(int32_t arg_1, uint32_t arg_2);
 int32_t __fastcall Audio_PlayOneShotSfxAtPoint(uint32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Audio_SilenceChannel(int32_t arg_1, int32_t arg_2, uint32_t arg_3);
 uint32_t __fastcall Audio_SetVolumeFromPercentPassArgument(int32_t arg_1, int32_t arg_2, uint32_t arg_3);
 void Audio_FreeTestAndStreamSounds(void);
-uint32_t Global4e2118_Get_403700(void);
+uint32_t Audio_GetSoundTableIndex(void);
 uint32_t Remap_InitDefaultTable(void);
 uint32_t Remap_SetDefaultTable(void);
 uint32_t Remap_InitOverlayTable(void);
@@ -2977,7 +2978,7 @@ uint32_t Palette_LoadFinalIfFrameSlotClear(void);
 uint32_t __fastcall Palette_LoadScatterRemap(uint32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Rle_TestPointLongOffsets(uint32_t arg_1, uint32_t arg_2, void * arg_3);
 uint32_t __fastcall Rle_TestPointShortOffsets(uint32_t arg_1, uint32_t arg_2, void * arg_3);
-uint32_t __stdcall Nop_Ret20_404380(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
+uint32_t __stdcall RleSprites_NopRet20(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
 uint32_t __fastcall Rle_FillTerminatedMask(int32_t arg_1, int32_t arg_2, int32_t arg_3, uint8_t arg_4);
 int32_t __fastcall Rle_CopyTerminatedRows(char * arg_1, char * arg_2, int32_t arg_3, uint32_t arg_4, uint32_t arg_5);
 void __fastcall Line_SubtractViewportOrigin(void * arg_1, void * arg_2);
@@ -3007,7 +3008,7 @@ uint32_t Map_DispatchDebugModeFour(void);
 uint32_t Map_DispatchDebugModeThree(void);
 uint32_t Map_DispatchClearDebugMode(void);
 uint32_t CMainFrame_GetRuntimeClass(void);
-uint32_t CMainFrame_407810(void);
+uint32_t CMainFrame_GetMessageMap(void);
 uint32_t __stdcall Key_MapNavigationToNumpad(uint32_t arg_1, uint32_t arg_2);
 uint32_t __stdcall CMainFrame_OnPaletteChanged(uint32_t arg_1);
 uint32_t Game_ToggleFixedTimestep(void);
@@ -3016,14 +3017,14 @@ uint32_t __stdcall CMainFrame_UpdateKeepWindowedCheck(void * arg_1);
 uint32_t __stdcall CMainFrame_OnUpdateUntrafficable(void * arg_1);
 uint32_t __stdcall Dialog_RunModalWithSubstate(uint32_t arg_1, int32_t arg_2);
 uint32_t __stdcall UI_RunModalDialog(uint32_t arg_1, int32_t arg_2);
-uint32_t __stdcall CMainFrame_OnUpdateCommand32778_CallVtableSlot0With1_4098c0(void *arg_1);
+uint32_t __stdcall CMainFrame_OnUpdateClearMapOfMarks(void *arg_1);
 uint32_t Map_SelectDebugModeTwo(void);
-uint32_t __stdcall CMainFrame_OnUpdateCommand32779_CallVtableSlot0With1_4098e0(void * arg_1);
-uint32_t CMainFrame_OnCommand32782_Empty_4098f0(void);
-uint32_t __stdcall CMainFrame_OnUpdateCommand32782_Empty_409900(uint32_t arg_1);
+uint32_t __stdcall CMainFrame_OnUpdateShowElevationContours(void * arg_1);
+uint32_t CMainFrame_OnCommand800e(void);
+uint32_t __stdcall CMainFrame_OnUpdateCommand800e(uint32_t arg_1);
 uint32_t CMainFrame_Command_32784(void);
 uint32_t CMainFrame_EmptyCommand(void);
-uint32_t __stdcall CMainFrame_OnUpdateCommand32797_Empty_409970(uint32_t arg_1);
+uint32_t __stdcall CMainFrame_OnUpdateCommand801d(uint32_t arg_1);
 uint32_t Game_CycleWaypointMode(void);
 uint32_t __stdcall CMainFrame_UpdateWaypointModeCheck(void * arg_1);
 uint32_t Game_RequestTargetTrace(void);
@@ -3031,9 +3032,9 @@ uint32_t __stdcall CMainFrame_EnableTargetTraceCommand(void * arg_1);
 uint32_t Game_ToggleVariableTimestepOption(void);
 uint32_t Game_HasNetRole(void);
 uint32_t __stdcall ShowPads_UpdateUI(void * arg_1);
-uint32_t __stdcall CMainFrame_OnUpdateCommand40017_409a80(void * arg_1);
+uint32_t __stdcall CMainFrame_OnUpdateShowBITPADS(void * arg_1);
 uint32_t CMainFrame_Command_40014(void);
-uint32_t __stdcall CMainFrame_OnUpdateCommand40014_Empty_409aa0(uint32_t arg_1);
+uint32_t __stdcall CMainFrame_OnUpdateFogOfWar(uint32_t arg_1);
 uint32_t Map_SelectDebugModeSix(void);
 uint32_t Game_ToggleTargetTrace(void);
 uint32_t __stdcall CMainFrame_UpdateTargetTraceCheck(void *arg_1);
@@ -3044,8 +3045,8 @@ uint32_t Flag4e2e3c_Toggle(void);
 uint32_t Game_ToggleParalysis(void);
 uint32_t Flag4e2e38_Toggle(void);
 uint32_t __stdcall CMainFrame_OnUpdateCommand0x9c64_Flag4e2e38(void *arg_1);
-uint32_t CMainFrame_OnCommand40037_Empty_409cc0(void);
-uint32_t __stdcall CMainFrame_OnUpdateCommand40037_Empty_409cd0(uint32_t arg_1);
+uint32_t CMainFrame_OnNoCDOK(void);
+uint32_t __stdcall CMainFrame_OnUpdateNoCDOK(uint32_t arg_1);
 uint32_t Screen_RequestRedraw(void);
 uint32_t __stdcall CMainFrame_409d60(uint32_t arg_1);
 uint32_t Time_InitStoredTime(void);
@@ -3059,17 +3060,17 @@ uint32_t __fastcall MapObject_RemoveCellContributions(int32_t arg_1, void *arg_2
 uint32_t Cheat_IncrementCounter(void);
 uint32_t __fastcall IntArray_ContainsNumber(int32_t arg_1, void * arg_2, int32_t arg_3);
 uint32_t __fastcall Sprite_TestPointAgainstBoundsAndMask(struct Sprite *obj, uint32_t arg_2);
-uint32_t __fastcall fn_40d9d0(uint32_t arg_1, void * arg_2);
+uint32_t __fastcall MapObjects_InitEmptyBuffer(uint32_t arg_1, void * arg_2);
 int32_t __fastcall Map_ReadPadPosition(int32_t arg_1, void * arg_2);
 uint32_t __fastcall Short_ClampInPlace(void * arg_1, int32_t arg_2, int32_t arg_3);
 uint32_t Viewport_RestoreCommittedCenter(void);
 uint32_t __fastcall Viewport_ApplyCenterAndVerticalDelta(int16_t arg_1, int16_t arg_2);
-uint32_t Nop_40e680(void);
+uint32_t MapObjectPositions_Nop(void);
 uint32_t StringSlots_CopyToNames(void);
 uint32_t DirectSound_GetUnavailableControlMessage(void);
-uint32_t ReturnConst_1_40f5b0(void);
-uint32_t ReturnConst_1_40f5c0(void);
-uint32_t __fastcall Table4e3ad0_SetEntryFlag200Or400_40f750(int32_t arg_1, int32_t arg_2);
+uint32_t Sfx_ReturnOne1(void);
+uint32_t Sfx_ReturnOne2(void);
+uint32_t __fastcall Sfx_SetFlagBySoundId(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Sfx_SetFrequencyBySoundId(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Sfx_SetVolume(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Sfx_SetPanBySoundId(int32_t arg_1, uint32_t arg_2);
@@ -3085,10 +3086,10 @@ uint32_t __fastcall Wave_FindBySlot(int32_t arg_1, struct AudioWave **arg_2, uin
 uint32_t __fastcall Wave_FindBySoundId(int32_t arg_1, void * arg_2);
 uint32_t __fastcall Archive_FindOrAdd(uint32_t arg_1, void * arg_2);
 uint32_t Music_GetIndexCount(void);
-uint32_t ReturnConst_1_410fd0(void);
-uint32_t ReturnConst_1_410fe0(void);
-uint32_t __fastcall Table4e3b0c_SetFlag200Or400Key4_4113c0(int32_t arg_1, int32_t arg_2);
-uint32_t __fastcall Table4e3b0c_SetFlag200Or400Key0xc_411430(int32_t arg_1, int32_t arg_2);
+uint32_t Music_ReturnOne1(void);
+uint32_t Music_ReturnOne2(void);
+uint32_t __fastcall Music_SetFlagByKey0x04(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall Music_SetFlagByKey0x0c(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Music_SetFrequencyBySoundId(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Music_SetPanBySoundId(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Music_SetChainNextBySoundId(int32_t arg_1, uint32_t arg_2);
@@ -3098,9 +3099,9 @@ uint32_t __fastcall Music_CreateChannel_Thunk(uint32_t arg_1, uint32_t arg_2, ui
 uint32_t Music_ServiceAll(void);
 uint32_t Audio_GetMusicStartAudible(void);
 uint32_t Audio_ToggleMusicStartAudible(void);
-uint32_t Nop_4125b0(void);
+uint32_t BitmapCache_Nop1(void);
 uint32_t Bitmap_ClearCache(void);
-uint32_t Nop_4125e0(void);
+uint32_t BitmapCache_Nop2(void);
 uint32_t __fastcall File_ReadShortText(uint32_t arg_1, char *arg_2);
 uint32_t __fastcall Surface_RestoreAndGetDc(void * arg_1, uint32_t arg_2);
 uint32_t __fastcall Surface_ReleaseDc(void * arg_1, uint32_t arg_2);
@@ -3113,16 +3114,16 @@ int32_t __fastcall Math_AddSignedRemainder(int32_t arg_1, int32_t arg_2);
 int32_t __fastcall Math_SubtractWrappedAngles(int32_t arg_1, int32_t arg_2);
 uint32_t SpriteCatalog_LoadInvisibleCatalog(void);
 uint32_t SpriteCatalog_ReleaseInvisibleCatalog(void);
-uint32_t __fastcall ObjE4_SetField80_4143b0(int32_t arg_1, uint32_t arg_2);
-uint32_t __fastcall fn_414820(int32_t arg_1, int32_t arg_2);
-uint32_t Nop_414ac0(void);
+uint32_t __fastcall Sprite_SetAnimationTable(int32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Record_HasField0x0cEqual(int32_t arg_1, int32_t arg_2);
+uint32_t Sprites_Nop(void);
 uint32_t __fastcall Point_ConvertToClippedViewport(void *arg_1, void *arg_2);
-uint32_t Nop_415e70(void);
+uint32_t Vehicle_Nop2(void);
 uint32_t __stdcall Geometry_TestPointInQuad(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
 uint32_t __fastcall Map_CanPlaceFootprint(uint32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Map_IsCellClear(int32_t arg_1, int32_t arg_2, uint32_t arg_3);
 uint32_t __fastcall Map_IsCellBelowBlockThreshold(int32_t arg_1, int32_t arg_2, uint32_t arg_3);
-uint32_t Nop_4166c0(void);
+uint32_t Deploy_Nop(void);
 int32_t __fastcall Army_FindItemAtCell(uint32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Army_ClaimAndDeployVehicle(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4);
 int32_t __fastcall Army_ClaimVehicle(uint32_t arg_1, int32_t arg_2);
@@ -3142,23 +3143,23 @@ uint32_t List4fe4c0_AdvanceToNextRecord(void);
 uint32_t __fastcall Progress_SetSelectedIndices(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3);
 uint32_t Armies_UpdateAndAnimate(void);
 uint32_t Armies_ReleaseRosters(void);
-uint32_t Nop_41a180(void);
+uint32_t Armies_Nop1(void);
 uint32_t Armies_ClearAffiliations(void);
 uint32_t __fastcall Mission_LoadSave(uint32_t arg_1, uint32_t arg_2);
 uint32_t Mission_IsFirstEntry(void);
 uint32_t Sprites_InitUnitCatalogs(void);
 uint32_t __fastcall ArmyItem_SetCountAndCreateTroopers(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall ArmyItem_PlaceTroopers(struct ArmyItem * arg_1, uint32_t arg_2, uint32_t arg_3);
-uint32_t Nop_41b4e0(void);
-uint32_t Nop_41b4f0(void);
+uint32_t Armies_Nop2(void);
+uint32_t Armies_Nop3(void);
 uint32_t Army_FindNextWithFirstDwordSetLoop(void);
 uint32_t __fastcall ArmyItem_GetTrooperHealthBand(int32_t arg_1, uint32_t arg_2);
 int32_t __fastcall Army_CollectReserveParatrooperIds(uint32_t arg_1, void *arg_2);
 uint32_t Armies_CleanupTargetsAndUpdateTroopers(void);
 uint32_t __fastcall Army_RecordSightingsOf(int32_t arg_1, uint32_t arg_2);
-uint32_t Nop_41d340(void);
+uint32_t Armies_NopBracket(void);
 uint32_t __fastcall Army_ApplyDestinationToItems(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6, uint32_t arg_7, uint32_t arg_8, uint32_t arg_9);
-uint32_t __fastcall ArmyItem_Call43b6c0Or43b660_41df50(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall ArmyItem_UpdateAlertById(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Army_ReplenishSargeOrLimits(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Army_SetRecordField07c(uint32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall ObjectId_AdjustHitPointsByPercent(int32_t arg_1, int32_t arg_2);
@@ -3183,7 +3184,7 @@ uint32_t Cursor_EnsureBackgroundSaved(void);
 uint32_t DriveManager_Init(void);
 uint32_t DriveManager_ConstructDefault(void);
 uint32_t DriveManager_DestroyAtExit(void);
-uint32_t __fastcall Obj696eac_AddWrappedTextForKey(uint32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Audio_StartSoundWithText(uint32_t arg_1, uint32_t arg_2);
 uint32_t Keywords_ClearDefinitions(void);
 uint32_t __fastcall ObjectDefinition_SwapEntries(void * arg_1, void * arg_2);
 uint32_t Keyword_TROOPERS(void);
@@ -3192,16 +3193,16 @@ void Keyword_AVI(void);
 uint32_t Text_ForceNewline(void);
 uint32_t Campaign_FindMissionText(void);
 int32_t Campaign_FindScenarioEnd(void);
-uint32_t Nop_422f70(void);
+uint32_t Keywords_Nop(void);
 int32_t Terrain_FindNameIndex(void);
-uint32_t g_4fe708_Get(void);
+uint32_t Get_g_variantDefinitionCount(void);
 uint32_t ObjectDefinition_GetDefaultCount(void);
-uint32_t __fastcall Obj_CallFn43b020OnField0x10IfNonNull_4232f0(struct Game *self_);
-uint32_t Nop_423550(void);
+uint32_t __fastcall Game_GetFrameHandlerRange(struct Game *self_);
+uint32_t ArmyItem_Nop(void);
 uint32_t Keywords_ClearStorageAndLoadDefault(void);
 uint32_t Keywords_FreeCampaigns(void);
 uint32_t __fastcall Template_GetByTypeAndIndex(int32_t arg_1, int32_t arg_2);
-uint32_t Nop_423710(void);
+uint32_t Indicator_Nop(void);
 uint32_t Net_DrawSlotSampleIndicators(void);
 uint32_t ExitPlayState_Enter(void);
 uint32_t ExitPlayState_Leave(void);
@@ -3212,8 +3213,8 @@ uint32_t TransitionState_Leave(void);
 uint32_t MovieState_Handler0c(void);
 uint32_t MovieState_Frame(void);
 uint32_t MovieState_Handler14(void);
-uint32_t ReturnConst_0_4249d0(void);
-uint32_t ReturnConst_0_424e20(void);
+uint32_t Game_ReturnZero(void);
+uint32_t NetSession_ReturnZero(void);
 uint32_t Net_ShutdownSession(void);
 uint32_t Dialog_CreateNetworkDialog(void);
 uint32_t __fastcall Net_ApplyPeerGameFlags(int32_t arg_1, uint32_t arg_2);
@@ -3236,7 +3237,7 @@ uint32_t Display_InitStatic(void);
 uint32_t Display_GetStaticMode(void);
 uint32_t Display_DestroyStatic(void);
 int32_t __fastcall ObjectId_GetPositionAddress(uint32_t arg_1, int32_t arg_2);
-uint32_t ReturnConst_0_427ce0(void);
+uint32_t ObjectId_ReturnZero(void);
 uint32_t __fastcall Vehicle_ForwardAngleAdjustment(int32_t arg_1, uint32_t arg_2);
 uint32_t CSpriteCatalog_GetRuntimeClass(void);
 uint32_t CSpriteCatalog_ForwardClassRegistration(void);
@@ -3252,13 +3253,13 @@ uint32_t SequencePointerArray_ForwardDestruction(void);
 uint32_t __stdcall Memory_ZeroDwords(void * arg_1, int32_t arg_2);
 uint32_t __fastcall CSpriteCatalog_ForwardSlotBuild(uint32_t arg_1, uint32_t arg_2);
 uint32_t thunk_AfxTryCleanup(void);
-uint32_t Forward_fn_429540_429530(void);
-uint32_t Get_g_4e3aa4_Then_Set_g_507f00_429540(void);
+uint32_t Script_ClearSoundPosition_Thunk(void);
+uint32_t Script_ClearSoundPosition(void);
 uint32_t Debug_Break(void);
 uint32_t MapAI_ResetState(void);
 uint32_t MapAI_ReturnZero(void);
 uint32_t MapAI_UpdateArmies(void);
-uint32_t Nop_42a220(void);
+uint32_t Map_Nop(void);
 uint32_t Map_AllocateCellBuffers(void);
 uint32_t Map_AllocateZeroedCellBuffers(void);
 uint32_t Map_InitNeighborOffsets(void);
@@ -3273,12 +3274,12 @@ uint32_t __fastcall Map_AreCellsAdjacent(uint32_t arg_1, uint32_t arg_2);
 int32_t __fastcall Sprite_CompareDrawOrder(struct Sprite *a1, struct Sprite *a2);
 uint32_t __fastcall Sprite_InsertSortedLink(int32_t node, void *list_head_ptr);
 uint32_t __fastcall List_UnlinkNode(int32_t arg_1, void * arg_2);
-uint32_t Nop_42e3d0(void);
+uint32_t Tile_Nop(void);
 uint32_t Surface_WithLockedMapPixels(void);
 uint32_t Surface_UnlockMap(void);
 uint32_t __fastcall Grid_Resize(void *arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4);
 uint32_t DamageRect_ResetList(void);
-uint32_t Nop_431740(void);
+uint32_t Hit_Nop(void);
 uint32_t __stdcall Nop_Ret16(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4);
 uint32_t __fastcall LinkedRing_CheckFlags70(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Guid_FormatWideString(int32_t arg_1, void * arg_2);
@@ -3289,7 +3290,7 @@ uint32_t __fastcall Text_ConvertMultibyteToWide(void * arg_1, char * arg_2, int3
 int32_t __fastcall Random_SampleIntegerRange(int32_t arg_1, int32_t arg_2);
 double __stdcall Random_SampleRealRange(double arg_1, double arg_2);
 int32_t __fastcall Math_ApproximatePointDistance(void * arg_1, void * arg_2);
-uint32_t Nop_432740(void);
+uint32_t NetPacketQueue_Nop1(void);
 uint32_t __fastcall NetQueue_Append(struct NetQueue *queue, struct NetQueueNode *node);
 int32_t __fastcall NetQueue_SetMaskByPriority(void * arg_1, int32_t arg_2, int32_t arg_3, uint32_t arg_4);
 uint32_t __fastcall NetQueue_CopyPacketByPriority(void * arg_1, int32_t arg_2, void * arg_3);
@@ -3306,17 +3307,17 @@ int32_t Net_FindLocalPlayerRecord(void);
 uint32_t Net_ResetActivePlayers(void);
 uint32_t __fastcall Net_RemoveResendInterval(int32_t arg_1, int32_t arg_2);
 uint32_t Net_SendDuePackets(void);
-uint32_t Nop_434250(void);
+uint32_t NetPacketQueue_Nop2(void);
 uint32_t Net_ReportQueueError(void);
 uint32_t __fastcall Net_MarkSequenceSent(int32_t *arg_1, uint32_t arg_2);
 uint32_t __fastcall Net_ClearSendSequenceMark(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Net_MarkSequenceReceived(uint32_t *arg_1, uint32_t arg_2);
-uint32_t Nop_434870(void);
-uint32_t Nop_434880(void);
-uint32_t Nop_434890(void);
+uint32_t NetPacketQueue_Nop3(void);
+uint32_t NetPacketQueue_Nop4(void);
+uint32_t NetPacketQueue_Nop5(void);
 uint32_t Explosion_LoadCatalog(void);
 uint32_t Explosion_ReleaseCatalog(void);
-uint32_t Nop_4349a0(void);
+uint32_t Explosion_Nop(void);
 uint32_t Noop(void);
 uint32_t Explosion_UpdateActiveSprites(void);
 uint32_t __fastcall Display_SetPixelInViewport(uint16_t arg_1, uint16_t arg_2);
@@ -3327,29 +3328,29 @@ uint32_t __fastcall Net_QueueMapObjectDamage(void * arg_1, uint32_t arg_2, uint3
 uint32_t __fastcall PathFollower_DrawClippedPath(int32_t arg_1, void * arg_2, uint32_t arg_3, uint32_t arg_4);
 uint32_t __stdcall Point_AreEqual(uint32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Net_QueueSoundMessage(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
-uint32_t ReturnConst_0_4381f0(void);
-uint32_t Nop_438200(void);
+uint32_t NetMessage_ReturnZero(void);
+uint32_t NetMessage_Nop1(void);
 uint32_t __fastcall Object_StoreAimAngle(struct Sprite *arg_1, uint16_t arg_2);
-uint32_t Nop_438490(void);
+uint32_t NetMessage_Nop2(void);
 uint32_t MapView_FormatBitmapPath(void);
 uint32_t __fastcall MapView_UnprojectPoint(struct MapView *param1, void *param2, void *param3);
 uint32_t Overlay_DrawAndProcessCue(void);
 uint32_t __fastcall Unit_StoreFireAimOnce(void * arg_1, uint32_t arg_2);
 uint32_t __fastcall Unit_RefreshFireAim(void * arg_1, uint32_t arg_2);
 uint32_t __fastcall Action_TestHeightThreshold(uint32_t arg_1, int16_t arg_2);
-uint32_t Nop_43a3c0(void);
+uint32_t ObjectCellGrid_Nop1(void);
 uint32_t __fastcall TargetGrid_AllocateCells(int32_t arg_1, int32_t arg_2);
 uint32_t TargetGrid_UpdateNodeTimers(void);
 void * __fastcall TargetGrid_FindNodeByObjectId(void * arg_1, void * arg_2, int32_t arg_3);
 int32_t __stdcall TargetGrid_GetPointCell(uint32_t arg_1);
-uint32_t __fastcall TargetGrid_ContainsCandidate(int32_t arg_1, int32_t arg_2);
-uint32_t __fastcall TargetGrid_ContainsCandidateId(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall TargetGrid_ContainsPotentialTarget(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall TargetGrid_ContainsPotentialTargetId(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall TargetGrid_CellContainsObjectId(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall TargetNode_HasFlags(struct CObArray *arg_1, uint32_t arg_2);
-uint32_t Nop_43b150(void);
-uint32_t Nop_43b160(void);
-uint32_t Nop_43b170(void);
-uint32_t Nop_43b180(void);
+uint32_t ObjectCellGrid_Nop2(void);
+uint32_t ObjectCellGrid_Nop3(void);
+uint32_t ObjectCellGrid_Nop4(void);
+uint32_t ObjectCellGrid_Nop5(void);
 int32_t __fastcall Map_GetCellIndexFromPixels(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Map_DrawMarkerAtCoordinates(int16_t arg_1, int16_t arg_2);
 uint32_t __stdcall Map_DrawMarkerAtPackedPoint(uint32_t arg_1);
@@ -3413,18 +3414,18 @@ uint32_t Deployment_ExchangeSlot14(void);
 uint32_t Deployment_ExchangeSlot15(void);
 uint32_t Deployment_ExchangeSlot16(void);
 uint32_t Deployment_ExchangeSlot17(void);
-uint32_t Nop_441d60(void);
+uint32_t Dashboard_NopActivateCallback(void);
 uint32_t Game_DisableInputDelay(void);
 uint32_t Dashboard_LoadImagesForArmyCount(void);
 uint32_t Dashboard_CollectArmyItems(void);
-uint32_t __stdcall ClearByteG6968e0ReturnAddr_443770(uint32_t arg_1);
+uint32_t __stdcall Dashboard_ClearByteAndReturnItsAddress(uint32_t arg_1);
 uint32_t Globals696eb4_ResetIfFlag4b8a88Set(void);
 uint32_t Movie_ResetSelectionArgument(void);
-uint32_t thunk_Obj696ef4_DeleteAndClear_443960(void);
+uint32_t Movie_DeletePlayer_Thunk(void);
 uint32_t Movie_GetSelectionArgument(void);
 uint32_t __fastcall Movie_OpenIfAvailable(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3);
 uint32_t Movie_SelectNextStateAfterPlayback(void);
-uint32_t Obj696ef4_DeleteAndClear(void);
+uint32_t Movie_DeletePlayer(void);
 uint32_t __fastcall Movie_BuildPath(char * arg_1, char * arg_2);
 uint32_t Movie_OpenLogo(void);
 uint32_t Game_SetState2_AfterDeletingMovieObject(void);
@@ -3444,7 +3445,7 @@ uint32_t __fastcall Weapon_SetRangePercent(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Weapon_PlaceMapObject(void * arg_1, int32_t arg_2, int32_t arg_3);
 uint32_t __fastcall Sprite_SetCurrentImage(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Map_IsCellInBoundsAndClear(int32_t arg_1, int32_t arg_2);
-uint32_t ArmySub124_UpdateFields6c70ByTable4b83b0Entry8_4473a0(void);
+uint32_t Sarge_SwapIdleActionBySequenceAction(void);
 uint32_t Army_SetFields6cAnd70IfField2d0Zero(void);
 uint32_t ArmySub124_Init6c70IfField2d0Zero(void);
 uint32_t Sarge_UpdateFrame(void);
@@ -3455,7 +3456,7 @@ int32_t Army_GetField0x42e(void);
 int32_t Army_GetField_42d(void);
 int32_t Army0_GetField42f(void);
 int32_t Sarge_GetVehicleType(void);
-uint32_t g_697540_IsNonZero(void);
+uint32_t IsNonZero_g_fireLatch(void);
 int32_t __fastcall Army_FindSargeAtCell(int32_t arg_1, int32_t arg_2);
 uint32_t ReturnConst_5(void);
 uint32_t __fastcall Object_SetPackedId(void * arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
@@ -3490,7 +3491,7 @@ int32_t EffectPool_CountFireEmitters(void);
 int32_t Event_AllocateId(void);
 uint32_t Timer_GetTick(void);
 uint32_t Timer_ResetClock(void);
-uint32_t Nop_44ed00(void);
+uint32_t EventTimers_Nop(void);
 uint32_t Timer_InitSlotPool(void);
 uint32_t __fastcall Net_SendEvent(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4);
 uint32_t Event_WalkCallbackBuckets(void);
@@ -3499,20 +3500,20 @@ uint32_t Event_ResetCallbackBuckets(void);
 uint32_t Script_RegisterEventCallbacks(void);
 uint32_t Dialog_InitControlsAndFont(void);
 uint32_t Display_DeleteGdiObjects(void);
-uint32_t __stdcall Dialog129_DoDataExchange_44f2e0(uint32_t arg_1);
-uint32_t Dialog129_GetMessageMap_44f2f0(void);
-uint32_t __stdcall Dialog114_DoDataExchange_44f6a0(uint32_t arg_1);
-uint32_t GetMessageMap_44f6b0(void);
-uint32_t __stdcall Dialog108_DoDataExchange_44f750(uint32_t arg_1);
-uint32_t Dialog108_GetMessageMap_44f760(void);
+uint32_t __stdcall ProviderDialog_DoDataExchange(uint32_t arg_1);
+uint32_t ProviderDialog_GetMessageMap(void);
+uint32_t __stdcall ConnectionStatusDialog_DoDataExchange(uint32_t arg_1);
+uint32_t ConnectionStatusDialog_GetMessageMap(void);
+uint32_t __stdcall NetworkRoleDialog_DoDataExchange(uint32_t arg_1);
+uint32_t NetworkRoleDialog_GetMessageMap(void);
 uint32_t Dialog131_RunModal(void);
 uint32_t Dialog130_RunModal(void);
-uint32_t __stdcall Dialog131_DoDataExchange_44fb90(uint32_t arg_1);
-uint32_t GetMessageMap_44fba0(void);
-uint32_t __stdcall Dialog130_DoDataExchange_44ff50(uint32_t arg_1);
-uint32_t GetMessageMap_44ff60(void);
-uint32_t __stdcall Dialog450640_DoDataExchange_4506c0(uint32_t arg_1);
-uint32_t Dialog450640_GetMessageMap_4506d0(void);
+uint32_t __stdcall HostDialog_DoDataExchange(uint32_t arg_1);
+uint32_t HostDialog_GetMessageMap(void);
+uint32_t __stdcall JoinDialog_DoDataExchange(uint32_t arg_1);
+uint32_t JoinDialog_GetMessageMap(void);
+uint32_t __stdcall AudioPreviewDialog_DoDataExchange(uint32_t arg_1);
+uint32_t AudioPreviewDialog_GetMessageMap(void);
 uint32_t __stdcall ProviderListBox_AddProvider(void * arg_1, void * arg_2, uint32_t arg_3, int32_t arg_4, uint32_t arg_5, int32_t arg_6);
 uint32_t __stdcall SessionTree_AddAndSelectSession(int32_t arg_1, uint32_t arg_2, uint8_t arg_3, void * arg_4);
 uint32_t SessionTree_ClearSessionMarks(void);
@@ -3538,16 +3539,16 @@ int32_t __fastcall Event_PackItemAndWeapon(int32_t arg_1, int32_t arg_2);
 int32_t __fastcall Event_PackItemPair(int32_t arg_1, int32_t arg_2);
 int32_t __fastcall Event_PackItemAndArmy(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Script_ParseItemId(void * arg_1, int32_t arg_2, void * arg_3);
-uint32_t Nop_458410(void);
+uint32_t Script_Nop1(void);
 uint32_t Animator_UpdateAll(void);
-uint32_t __stdcall Nop_Ret8_45a770(uint32_t arg_1, uint32_t arg_2);
-uint32_t __stdcall Nop_Ret8_45a780(uint32_t arg_1, uint32_t arg_2);
+uint32_t __stdcall Script_NopEventCallbackType1(uint32_t arg_1, uint32_t arg_2);
+uint32_t __stdcall Script_NopEventCallbackType2(uint32_t arg_1, uint32_t arg_2);
 uint32_t Net_PostArmyStatusEvents(void);
 uint32_t __fastcall Pad_MatchesFilter(uint32_t arg_1, void * arg_2);
 uint32_t __fastcall Relation_Test(int32_t arg_1, int32_t arg_2, int32_t arg_3);
 uint32_t __fastcall Pad_DispatchPendingExit(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, int32_t arg_4);
 uint32_t __fastcall Pad_DispatchPendingEnter(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, int32_t arg_4);
-uint32_t Nop_45ba70(void);
+uint32_t Script_Nop4(void);
 uint32_t Pad_ResetTables(void);
 uint32_t Flag6975d0_Toggle(void);
 uint32_t Flag6975d8_Toggle(void);
@@ -3558,21 +3559,21 @@ uint32_t Input_PollDevicesAndDispatch(void);
 uint32_t __fastcall Screen_HandleKeyPress(int32_t arg_1, int32_t arg_2);
 uint32_t Cheat_ClearBuffer(void);
 uint32_t __stdcall Game_RestoreInputOnClick(uint32_t arg_1, uint32_t arg_2);
-uint32_t __stdcall HandlerTable4c5f98_LButtonUp_Empty_45c130(uint32_t arg_1, uint32_t arg_2);
+uint32_t __stdcall InputHandlers_NopLButtonUp2(uint32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Game_RestoreInputOnKeyPress(uint32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Game_RestoreInputOrToggleFlag(int32_t arg_1, int32_t arg_2);
 uint32_t CMainFrame_ClearHandlers(void);
-uint32_t Nop_45c1a0(void);
-uint32_t ReturnConst_1_45c1b0(void);
-uint32_t Nop_45c1c0(void);
-uint32_t Nop_45c1d0(void);
+uint32_t ScreenFrameInput_Nop1(void);
+uint32_t ScreenFrameInput_ReturnOne(void);
+uint32_t ScreenFrameInput_Nop2(void);
+uint32_t ScreenFrameInput_Nop3(void);
 uint32_t Screen_LeaveAndDetach(void);
 uint32_t TestState_Handler0c(void);
 uint32_t Screen_DispatchInput(void);
-uint32_t ReturnConst_0_45c380(void);
+uint32_t ScreenFrameInput_ReturnZero(void);
 uint32_t __fastcall Screen_AcceptStatsOnReturn(int32_t arg_1, int32_t arg_2);
 void Screen_ReleaseImage(void);
-uint32_t __stdcall HandlerTable4c5ee8_LButtonUp_Empty_45c4e0(uint32_t arg_1, uint32_t arg_2);
+uint32_t __stdcall InputHandlers_NopLButtonUp1(uint32_t arg_1, uint32_t arg_2);
 uint32_t Label_InitGameStartThunk(void);
 uint32_t Label_InitGameStart(void);
 uint32_t Label_InitPlayerVsComputerThunk(void);
@@ -3674,8 +3675,8 @@ uint32_t Label_InitSend(void);
 uint32_t Label_InitUnitScrollThunk(void);
 uint32_t Label_InitUnitScroll(void);
 uint32_t Widget_InitRegistry(void);
-uint32_t ReturnConst_0_45cc30(void);
-uint32_t Nop_45cc40(void);
+uint32_t WidgetRegistry_ReturnZero(void);
+uint32_t WidgetRegistry_Nop(void);
 uint32_t Widget_DestroyAll(void);
 uint32_t __fastcall Widget_SetFlagsOrReset(void * arg_1, uint32_t arg_2);
 uint32_t __fastcall Widget_ClearFlags(void * arg_1, uint32_t arg_2);
@@ -3686,7 +3687,7 @@ uint32_t __fastcall Widget_SetBackgroundColorIndex(struct Widget * arg_1, uint32
 uint32_t __fastcall Widget_LoadNamedImage(uint32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Widget_SetExtraBoxPayload(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Widget_ResetRegisteredChildren(uint32_t arg_1, uint32_t arg_2);
-uint32_t Nop_45d590(void);
+uint32_t WidgetChildren_Nop(void);
 uint32_t __fastcall SharedControl_GetMaskedIndex(void * arg_1, uint32_t arg_2);
 uint32_t Campaign_FreeFileNames(void);
 uint32_t __fastcall Widget_Translate(int32_t arg_1, void * arg_2, int32_t arg_3);
@@ -3765,10 +3766,10 @@ uint32_t Player_InitTable(void);
 struct Screen * __fastcall Screen_Create(uint32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Flags_AddMaskOrClear(void * arg_1, uint16_t arg_2);
 uint32_t __fastcall Flags_MatchMask(void * arg_1, uint16_t arg_2);
-uint32_t __fastcall fn_4627f0(int32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Widget_SetImage(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Screen_LoadDescriptorImage(struct Screen * arg_1, uint32_t arg_2);
 uint32_t Screen_RedrawActive(void);
-int32_t Obj6a5944_ForEachChildUntilNonzero(void);
+int32_t Screen_FindChildInputMode(void);
 uint32_t __fastcall Screen_AddChild(struct Screen * arg_1, int32_t arg_2);
 uint32_t Screen_OpenOptions(void);
 uint32_t CMainFrame_PostClose(void);
@@ -3787,13 +3788,13 @@ uint32_t Screen_OpenSecondKeyboardConfig(void);
 uint32_t Screen_OpenCustomKeyboardConfig(void);
 uint32_t Screen_OpenJoystickConfig(void);
 uint32_t Screen_OpenAudioOptions(void);
-uint32_t Obj6a5944_CallStateHandler0xC_ThenMainFrame4089d0_464aa0(void);
+uint32_t Screen_OpenPlayControls(void);
 uint32_t Screen_OpenPlayAudioOptions(void);
-uint32_t Obj6a5944_CallStateHandler0xe_464b80(void);
-uint32_t Obj6a5944_CallStateHandler0x11_464b90(void);
-uint32_t Obj6a5944_CallStateHandler0x12_464ba0(void);
-uint32_t Obj6a5944_CallStateHandler0x13_464bb0(void);
-uint32_t Obj6a5944_CallStateHandler0x14_464bc0(void);
+uint32_t Screen_OpenPlayAbout(void);
+uint32_t Screen_OpenFirstKeyboardConfigAlt(void);
+uint32_t Screen_OpenSecondKeyboardConfigAlt(void);
+uint32_t Screen_OpenCustomKeyboardConfigAlt(void);
+uint32_t Screen_OpenJoystickConfigAlt(void);
 uint32_t Screen_ContinueFromOutcome(void);
 uint32_t Mission_Retry(void);
 uint32_t Mission_SaveAndExit(void);
@@ -3804,27 +3805,27 @@ uint32_t __fastcall Input_SetSecondaryBindingRowText(int32_t arg_1, uint32_t arg
 uint32_t Lobby_RefreshFocusedHostScreen(void);
 uint32_t Lobby_RefreshFocusedClientScreen(void);
 uint32_t __fastcall Lobby_StartCampaign(uint32_t arg_1, uint32_t arg_2);
-uint32_t ReturnConst_0_467010(void);
-uint32_t ReturnConst_0_467020(void);
+uint32_t Lobby_ReturnZero1(void);
+uint32_t Lobby_ReturnZero2(void);
 uint32_t Lobby_RefreshFocusedPlayerLabels(void);
 uint32_t Net_SendMapValidationSuccess(void);
 uint32_t Lobby_FreeRuleNames(void);
 uint32_t Screen_ExpireStartTick(void);
 uint32_t Screen_BeginNameEntry(void);
-uint32_t ReturnConst_0_468760(void);
-uint32_t Nop_468770(void);
-uint32_t Nop_468780(void);
-uint32_t __fastcall Obj6a5944_CallOn45dfb0ForEachChild(uint32_t arg_1, uint32_t arg_2);
+uint32_t LobbyRules_ReturnZero(void);
+uint32_t LobbyRules_Nop1(void);
+uint32_t LobbyRules_Nop2(void);
+uint32_t __fastcall Screen_CallOnChildrenOfGroups(uint32_t arg_1, uint32_t arg_2);
 uint32_t Screen_PropagateRedrawFlag(void);
-uint32_t ReturnConst_1_468dc0(void);
-uint32_t ReturnConst_1_468dd0(void);
+uint32_t Voice_ReturnOne1(void);
+uint32_t Voice_ReturnOne2(void);
 uint32_t __fastcall Timer_SetEventFlag(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Voice_SetFrequencyBySoundId(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Voice_SetPanBySoundId(int32_t arg_1, uint32_t arg_2);
 uint32_t __fastcall Voice_GetIndexOffset(int32_t arg_1, int32_t arg_2);
 uint32_t __fastcall Voice_SetChainNextBySoundId(int32_t arg_1, uint32_t arg_2);
 uint32_t Voice_GetVolume(void);
-uint32_t g_4d3b00_Get_46a1b0(void);
+uint32_t Voice_GetSetting(void);
 uint32_t Voice_FreeTexts(void);
 uint32_t __fastcall Voice_CreateChannel_Thunk(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4);
 uint32_t Audio_GetVoiceStartAudible(void);
@@ -3848,16 +3849,16 @@ uint32_t Cheat_Invulnerable(void);
 uint32_t Cheat_Paralysis(void);
 uint32_t Cheat_ToggleFlag(void);
 uint32_t Cheat_Pyromancer(void);
-uint32_t Obj4490d0_SetField0x280Shorts0xc0xeToFFFF_46b9e0(void);
+uint32_t Cheat_Plethora(void);
 uint32_t Cheat_Kahuna(void);
 uint32_t Input_InstallBindingOverride(void);
 uint32_t Input_RestoreBindingOverride(void);
 uint32_t __fastcall Viewport_SetOverrideCenter(uint16_t arg_1, uint16_t arg_2);
 uint32_t __stdcall Event_ReturnFour(uint32_t arg_1);
-uint32_t Nop_46bb90(void);
-uint32_t Nop_46bba0(void);
-uint32_t Nop_46bbb0(void);
-uint32_t Nop_46bbc0(void);
+uint32_t ViewportKeyBindings_Nop1(void);
+uint32_t ViewportKeyBindings_Nop2(void);
+uint32_t ViewportKeyBindings_Nop3(void);
+uint32_t ViewportKeyBindings_Nop4(void);
 uint32_t Movie_LoadSystemPalette(void);
 uint32_t __stdcall Movie_MarkFramePending(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
 uint32_t Movie_PostPlaybackEnd(void);
@@ -3873,7 +3874,7 @@ void Game_ConstructStatic(void);
 void Game_RegisterStaticDestructor(void);
 void Game_DestroyStatic(void);
 void Net_InitPacketBuffers(void);
-void Nop_424450(void);
+void Game_Nop2(void);
 uint32_t __fastcall Control_SetState(struct Control *obj, uint32_t state);
 uint32_t __fastcall Audio_SetChannelVolumePercent(int32_t id, int32_t level, int32_t arg);
 uint32_t __fastcall Rect_Intersect(const struct tagRECT *a, const struct tagRECT *b, struct tagRECT *out);
@@ -3929,11 +3930,11 @@ void Audio_FreeFinishedSfx(void);
 void __stdcall Path_Normalize(CString *path);
 void Map_ReloadLostTileSurface(void);
 int32_t Surface_LockBack(void);
-void __fastcall StringSlots_Set_40e730(const char *text, int32_t slot);
+void __fastcall StringSlots_StoreString(const char *text, int32_t slot);
 uint32_t Cursor_DrawSoftwareImage(void);
 void Cursor_RestoreBackground(void);
 void Cursor_SaveBackground(void);
-struct Weapon * __fastcall Weapon_Init(struct Weapon *obj, int32_t kind, int32_t count);
+struct Weapon * __fastcall Weapon_Init(struct Weapon *obj, int32_t type, int32_t count);
 long __fastcall DSBuffer_GetFrequency(struct IDirectSoundBuffer *buf, unsigned long *frequency);
 long __fastcall DSBuffer_SetFrequency(struct IDirectSoundBuffer *buf, unsigned long frequency);
 long __fastcall DSBuffer_GetVolume(struct IDirectSoundBuffer *buf, long *volume);
@@ -3942,12 +3943,12 @@ long __fastcall DSBuffer_GetPan(struct IDirectSoundBuffer *buf, long *pan);
 long __fastcall DSBuffer_SetPan(struct IDirectSoundBuffer *buf, long pan);
 int32_t __fastcall Sprite_FillCellMaskFromBounds(struct Sprite *obj, struct CellMask *mask);
 int32_t __fastcall Bitmap_CopyIndexedPixels(uint8_t *dst, int32_t dst_pitch, const uint8_t *src, int32_t width, int32_t height, const uint8_t *table);
-void __fastcall Vehicle_BuildFootprint(int32_t angle, int32_t kind, uint32_t pos, struct FootprintMask *mask);
+void __fastcall Vehicle_BuildFootprint(int32_t angle, int32_t type, uint32_t pos, struct FootprintMask *mask);
 int Dialog_ShowError(const char *fmt, ...);
 void __fastcall Rle_FillMaskedPixels(int32_t x, int32_t y, const uint8_t *shape, uint32_t left, uint32_t first_row, uint32_t right, uint32_t end_row, uint32_t colour);
 int32_t __fastcall Rect_OffsetAndClip(const struct tagRECT *r, int32_t *px, int32_t *py, struct tagRECT *out);
 void __fastcall Rle_RemapMaskedPixels(int32_t x, int32_t y, const uint8_t *shape, uint32_t left, uint32_t first_row, uint32_t right, uint32_t end_row);
-void __fastcall Sprite_SetFrameCallback(struct Sprite *obj, AM_THISCALL void (*callback)(struct Sprite *), uint32_t a, uint32_t b);
+void __fastcall Sprite_SetFrameCallback(struct Sprite *obj, void (*callback)(struct Sprite *), uint32_t a, uint32_t b);
 void __fastcall Sprite_SetNextSequence(struct Sprite *obj, int32_t v);
 uint32_t Map_FreeCellBuffers(void);
 uint32_t __fastcall Viewport_SetClampedCenter(int32_t x, int32_t y);
@@ -3981,11 +3982,11 @@ uint32_t __fastcall Sarge_TeleportAndCenterViewport(struct Sarge *obj, uint32_t 
 uint32_t __fastcall Army_GetAffiliation(int32_t a, int32_t b);
 uint32_t __fastcall ActionState_HasCompletedSequence(int32_t code, struct ActionState *obj);
 uint32_t Audio_DispatchSfxToggle(void);
-uint32_t __fastcall Template_FindByTypeAndIndex(uint32_t kind, uint32_t arg2);
+uint32_t __fastcall Template_FindByTypeAndIndex(uint32_t type, uint32_t arg2);
 void Audio_DispatchMusicToggle(void);
 uint32_t Map_SelectFile(void);
 int16_t __fastcall Short_ClampRange(int16_t value, int16_t lo, int16_t hi);
-uint32_t __fastcall Surface_PlotBackColor(const struct tagPOINTS *arg_1, uint32_t arg_2);
+uint32_t __fastcall Surface_PlotBackColor(const struct tagPOINTS *point, uint32_t color);
 uint32_t Audio_Update(void);
 int32_t __fastcall Deployment_PlaceRecords(void *records, int32_t count, int32_t restore);
 uint32_t __fastcall Rle_EncodeLongOffsets(const uint8_t *pixels, uint8_t **out, int32_t width, int32_t height, int32_t unused, const uint8_t *remap);
@@ -3996,7 +3997,7 @@ uint32_t Map_SelectDebugModeOne(void);
 uint32_t Map_SelectDebugModeFour(void);
 uint32_t __fastcall Music_ReadFromStart(struct MusicChannel *rec, void *dest, uint32_t size);
 uint32_t __fastcall Sprite_ProjectPosition(struct Sprite *obj, uint32_t dir, int32_t speed);
-uint32_t List4fe4c0_ReadCurrentEntry_419120(void);
+uint32_t Progress_GetCurrentCampaignId(void);
 int32_t __fastcall File_FindChunk(struct FileStream *f, int32_t tag);
 uint32_t __fastcall Net_MarkSequenceRequested(struct NetPlayerRecord *rec, uint32_t value);
 uint32_t __fastcall Vehicle_SetWeaponCount(int32_t ecx, uint32_t edx);
@@ -4008,11 +4009,11 @@ uint32_t __fastcall Map_CollectCellsInRings(void *unit, int32_t start_cell, int3
 uint32_t Image_LoadWreckSequences(void);
 uint32_t Image_LoadFlameGrid(void);
 uint32_t __fastcall Control_DispatchEvent(struct Control *self, uint32_t event);
-uint32_t __fastcall Outcome_BuildBitmapFilename(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall Outcome_BuildBitmapFilename(int32_t mission_won, int32_t single_player);
 uint32_t __fastcall Grid_ClearCellTrigger(void *owner, uint32_t cell_index, uint32_t unused);
-uint32_t __fastcall Net_QueueArmyObjectDamage(struct DamageableObject *arg_1, uint32_t arg_2, uint32_t arg_3, const struct PositionPair *arg_4, uint32_t arg_5);
-uint32_t __fastcall Effect_SpawnFire(void *point, int32_t slot_kind);
-void * __fastcall Stats_GetMissionRecord(int32_t arg_1, uint16_t arg_2);
+uint32_t __fastcall Net_QueueArmyObjectDamage(struct DamageableObject *object, uint32_t damage, uint32_t damage_type, const struct PositionPair *position, uint32_t attacker_id);
+uint32_t __fastcall Effect_SpawnFire(void *point, int32_t slot_type);
+void * __fastcall Stats_GetMissionRecord(int32_t player_index, uint16_t mission_id);
 uint32_t MaskedObjects_AppendRecord(void);
 void Game_UpdateFrame(void);
 uint32_t __fastcall Object_SetName(int32_t ecx, char *edx);
@@ -4020,14 +4021,14 @@ uint32_t __fastcall TargetNode_UpdateFlags(struct TargetNode *node, uint32_t mas
 int32_t __fastcall Image_LoadBitmap(struct Image *img, const char *name, uint32_t flags);
 uint32_t Armies_RefreshTargets(void);
 uint32_t Armies_SnapshotSightings(void);
-uint32_t __fastcall Net_DispatchBatchMessages(struct NetConnection *conn, uint32_t arg_2);
-uint32_t __fastcall Widget_SetBoxPayload(int32_t arg_1, uint32_t arg_2);
-uint32_t __fastcall TargetNode_GetTargetPosition(int32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Net_DispatchBatchMessages(struct NetConnection *conn, uint32_t sender_player_id);
+uint32_t __fastcall Widget_SetBoxPayload(int32_t widget, uint32_t payload);
+uint32_t __fastcall TargetNode_GetTargetPosition(int32_t trooper, uint32_t unknown_unused_argument);
 uint32_t __fastcall Surface_DrawBackLine(struct Point16 *from, struct Point16 *to, unsigned long color, int32_t clip);
-int32_t __fastcall Sfx_FreeByWaveSlot(int32_t arg_1, uint32_t arg_2);
-uint32_t __fastcall Deployment_RestoreVehicleAmmo(void *arg_1, int32_t arg_2, uint32_t arg_3);
+int32_t __fastcall Sfx_FreeByWaveSlot(int32_t wave_slot, uint32_t unused_edx);
+uint32_t __fastcall Deployment_RestoreVehicleAmmo(void *deployments, int32_t deployment_count, uint32_t unknown_unused_argument);
 uint32_t __fastcall ArmyItem_IssueSelectedOrder(struct Sarge *a1, int32_t a2, uint32_t a3, struct Sarge *a4, uint32_t a5);
-int32_t __fastcall ObjectId_ComparePositionDistances(uint32_t arg_1, uint32_t arg_2, int32_t arg_3);
+int32_t __fastcall ObjectId_ComparePositionDistances(uint32_t first_object_id, uint32_t second_object_id, int32_t position_selector);
 uint32_t Overlay_ShowMap(void);
 uint32_t Mouse_ToggleRightAction(void);
 uint32_t __fastcall String_CopyBeforeFirstDot(char *dest, char *src);
@@ -4042,15 +4043,15 @@ uint32_t __fastcall Music_ReadNext(struct MusicChannel *rec, void *dest, uint32_
 void __fastcall Vehicle_RampRequestedSpeed(struct Vehicle *self_, int32_t request);
 uint32_t __fastcall Army_AllocateVehicle(uint32_t army_index, int32_t type);
 uint32_t __fastcall Vehicle_Deploy(struct Vehicle *obj, int16_t *point, int16_t angle);
-uint32_t __fastcall Vehicle_DeployAndNotify(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3);
+uint32_t __fastcall Vehicle_DeployAndNotify(uint32_t vehicle, uint32_t deploy_point, uint32_t deploy_angle);
 int32_t __fastcall Vehicle_CollectFootprintHits(struct Vehicle *obj, struct FootprintMask *mask, int32_t *cells);
 uint32_t Progress_CommitSelection(void);
-uint32_t __fastcall Army_GetSlotPairCount(int32_t arg_1, int32_t arg_2);
-uint32_t __fastcall ArmyItem_SetDeployment(struct ArmyItem *arg_1, uint32_t *arg_2, uint16_t arg_3);
-uint32_t __fastcall ArmyItem_SetOrder(int32_t arg_1, int32_t arg_2, uint32_t arg_3, int32_t arg_4, uint32_t arg_5, uint32_t arg_6, uint32_t arg_7, uint32_t arg_8, uint32_t arg_9);
+uint32_t __fastcall Army_GetSlotPairCount(int32_t army_index, int32_t other_army);
+uint32_t __fastcall ArmyItem_SetDeployment(struct ArmyItem *item, uint32_t *packed_position_ptr, uint16_t deploy_angle);
+uint32_t __fastcall ArmyItem_SetOrder(int32_t item_address, int32_t order_type, uint32_t target_position, int32_t target_address, uint32_t idle_order, uint32_t travel_target_mode, uint32_t arrival_target_mode, uint32_t event_argument, uint32_t event_id);
 uint32_t Sprites_LoadUnitCatalogs(void);
 uint32_t __fastcall ArmyItem_Init(int32_t army_index, struct ArmyItem *item, uint32_t arg3);
-uint32_t __stdcall Joystick_ConfigureEnumeratedDevice(int32_t arg_1, void * arg_2);
+uint32_t __stdcall Joystick_ConfigureEnumeratedDevice(int32_t instance_ptr, void * input_interface);
 int32_t __fastcall Scenario_ParseArmyDeployments(struct ScenarioArmy *out, const uint8_t *data);
 uint32_t Keywords_ReadQuotedField(void);
 uint32_t __stdcall Net_RemoveAndCompactSlot(int32_t id);
@@ -4067,35 +4068,35 @@ uint32_t __fastcall TargetGrid_ListOffsetCells(int32_t base, int32_t key, void *
 uint32_t __fastcall Object_ComputeFirePoint(struct Sarge *obj, struct tagPOINTS *out);
 uint32_t __fastcall Sarge_DeployAndCenterViewport(struct Sarge *self, uint32_t other, uint32_t deploy_data);
 void Image_LoadFireGrid(void);
-uint32_t __fastcall Control_SetStateBounds(struct Control *obj, uint32_t kind, struct Bounds *src);
+uint32_t __fastcall Control_SetStateBounds(struct Control *obj, uint32_t type, struct Bounds *src);
 uint32_t __fastcall Control_LoadStateImage(struct Control *obj, char *name, uint32_t index);
 uint32_t __fastcall Progress_WriteSaveFile(uint32_t filename, uint32_t key, int16_t leaf_key, int32_t bump);
 uint32_t __fastcall Progress_LoadCampaignFlags(struct AiDefaultRecord *self, const struct Entry46b0e0 *table, int32_t count);
 uint32_t __fastcall Audio_StartSfxAtObject(int32_t id, uint32_t object);
 int32_t __fastcall Rle_EncodeTerminatedRows(void *dst_arg, void *src_arg, int32_t width, uint32_t height_arg, uint32_t match_arg, uint32_t remap_arg, uint32_t size);
 uint32_t __fastcall Point_ClampToRect(struct SignedPoint *point, struct Record404e70Rect *rect);
-uint32_t __fastcall Surface_PlotClippedPrimaryColor(const struct tagPOINTS *arg_1, uint32_t arg_2);
+uint32_t __fastcall Surface_PlotClippedPrimaryColor(const struct tagPOINTS *viewport_point, uint32_t color);
 uint32_t Map_SelectDebugModeFive(void);
 uint32_t __fastcall Game_ToggleCombinedCheat(uint32_t ecx, uint32_t edx);
 int32_t __fastcall Map_FindObjectBoundsAtPoint(uint32_t point, int32_t group_index);
 uint32_t __fastcall Map_CollectRectCellIndices(const struct DrawBounds *rect, int32_t *dst, int32_t limit);
 uint32_t __fastcall Map_ReadMovementCellAhead(void *point, int16_t heading);
-uint32_t __fastcall Sfx_PlayByWaveSlot(int32_t arg_1, uint32_t unused);
-uint32_t __fastcall Map_CountFootprintAndOccupiedCells(uint32_t arg_1, int32_t arg_2, void *arg_3, void *arg_4);
+uint32_t __fastcall Sfx_PlayByWaveSlot(int32_t wave_slot, uint32_t unused);
+uint32_t __fastcall Map_CountFootprintAndOccupiedCells(uint32_t unknown_forwarded_argument, int32_t footprint, void *covered_count_out, void *blocked_count_out);
 int32_t __fastcall Scenario_ParseGroups(char *input_arg, uint32_t cursor_arg);
 uint32_t Keyword_TARGET(void);
 uint32_t Keyword_COMPOSITION(void);
 void Mission_ReadToken(void);
 void Mission_ReadAdditionalToken(void);
-int32_t __fastcall fn_427c40(uint32_t arg_1, int32_t arg_2);
-uint32_t __fastcall MapObject_ApplyDamageAndNotify(int32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4, int32_t arg_5, uint32_t arg_6);
+int32_t __fastcall ObjectId_GetLinkedPositionAddress(uint32_t object_id, int32_t position_selector);
+uint32_t __fastcall MapObject_ApplyDamageAndNotify(int32_t map_object, int32_t damage_amount, uint32_t damage_type, uint32_t impact_point, int32_t enable_area_damage, uint32_t source_id);
 uint32_t __fastcall Net_ResetPlayerRecord(struct NetPlayerRecord *self, int32_t mode);
 uint32_t __fastcall Net_CheckResendInterval(int32_t this_, int32_t id);
-uint32_t __fastcall Net_QueueVehicleDamage(const uint32_t *arg_1, uint32_t arg_2, uint32_t arg_3, const struct PositionPair *arg_4);
+uint32_t __fastcall Net_QueueVehicleDamage(const uint32_t *object_id_ptr, uint32_t damage, uint32_t damage_type, const struct PositionPair *position);
 uint32_t __fastcall Explosion_StartNextSprite(uint32_t start, uint32_t x_low, int32_t y, int32_t arg);
 uint32_t __fastcall Net_DecodeTrooperDelta(void *data, struct ArmyItem *item);
 uint32_t __fastcall Trooper_CheckTargetWithDelay(struct Trooper *obj, struct Sarge *target);
-uint32_t __fastcall Trooper_TestFireAction(struct Trooper *self_, uint16_t arg_2);
+uint32_t __fastcall Trooper_TestFireAction(struct Trooper *self_, uint16_t height);
 uint32_t __fastcall Image_RemapClippedCentered(const uint16_t *image, uint32_t remap, int32_t x, int32_t y);
 uint32_t Deployment_SelectCursorImage(void);
 uint32_t Input_ActivateAtCursor(void);
@@ -4104,79 +4105,79 @@ uint32_t Movie_OpenSubrecordMovie(void);
 uint32_t Movie_ExitCredits(void);
 uint16_t __fastcall Buffer_ReadWord(const uint8_t *base, uint32_t byte_offset);
 uint32_t __fastcall Sarge_GetSteppedHeading(struct Sarge *obj, uint32_t step);
-uint32_t __fastcall Table4b83b0Entry8OfField268_Code_Map0B0C0DAtLeastEdx_449790(const struct Trooper *obj, uint16_t arg_2);
+uint32_t __fastcall Trooper_MapWeaponActionCode(const struct Trooper *obj, uint16_t height);
 int32_t __fastcall Font_FindGlyph(int32_t table_index, char glyph);
 int32_t SpritePool_Compact(void);
 int32_t __fastcall EffectPool_Remove(struct EffectPool *pool, struct EffectSlot *entry);
 uint32_t Image_FreeDebrisSequences(void);
-int32_t __fastcall RecordType6_Update(uint32_t arg_1, struct EffectSlot *arg_2, void *arg_3);
-uint32_t __stdcall Timer_ScheduleCounterEvent(uint32_t arg_1, uint32_t arg_2);
-uint32_t __stdcall SessionTree_AddPlayer(uint32_t arg_1, uint32_t arg_2, struct Sarge *arg_3, uint32_t arg_4, void *arg_5);
-uint32_t __fastcall Animator_DispatchEventCallback(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4);
+int32_t __fastcall RecordType6_Update(uint32_t slot_index, struct EffectSlot *entry, void *pool);
+uint32_t __stdcall Timer_ScheduleCounterEvent(uint32_t unknown_unused_argument_1, uint32_t unknown_unused_argument_2);
+uint32_t __stdcall SessionTree_AddPlayer(uint32_t player_id, uint32_t player_type, struct Sarge *player_descriptor, uint32_t enum_flags, void *tree_handle);
+uint32_t __fastcall Animator_DispatchEventCallback(uint32_t event_type, uint32_t event_id, uint32_t unused_arg_3, uint32_t animator);
 uint32_t Script_Free(void);
 uint32_t Pad_FreeNames(void);
 uint32_t Screen_EnterWithGdiSurface(void);
-uint32_t __fastcall Control_GetStateColor(struct NetConnection *arg_1, uint32_t arg_2);
+uint32_t __fastcall Control_GetStateColor(struct Control *control, uint32_t state_index);
 uint32_t Cursor_ToggleColor(void);
 uint32_t Lobby_OpenFromMultiplayerDialog(void);
-uint32_t __fastcall Player_CancelNameEntry(int32_t arg_1, uint32_t arg_2);
-uint32_t __fastcall Group_SetIntegerText(struct Widget *arg_1, uint32_t arg_2);
+uint32_t __fastcall Player_CancelNameEntry(int32_t control_address, uint32_t unused_edx);
+uint32_t __fastcall Group_SetIntegerText(struct Widget *group, uint32_t integer);
 uint32_t __fastcall Net_ReportRemoteMapError(int32_t error_code, uint32_t map_name);
 void Voice_Shutdown(void);
 uint32_t __fastcall Progress_FindSaveCountById(uint16_t key, void *table, int32_t count, uint8_t *out);
 uint32_t Cheat_Telekinetic(void);
-uint32_t __fastcall Viewport_ApplyOverrideCenterDelta(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3);
+uint32_t __fastcall Viewport_ApplyOverrideCenterDelta(uint32_t point_x, uint32_t point_y, uint32_t unknown_unused_argument);
 int32_t __fastcall Image_InitFromDib(struct Image *self, uint32_t dib, uint32_t src, struct ConvertedBitmap *rec, uint32_t table);
-uint32_t __fastcall Vehicle_AdjustAngleDelta(int32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Vehicle_AdjustAngleDelta(int32_t vehicle_pointer, uint32_t turn_command);
 uint32_t Game_UpdateInputDelay(void);
 uint32_t __fastcall ObjectId_Unpack(uint32_t id, uint32_t *out_26, uint32_t *out_22, uint32_t *out_16, uint32_t *out_0);
 uint32_t __fastcall MapObject_PlayDamageSfx(int32_t rec, int32_t a2, int32_t event);
-uint32_t __fastcall Net_QueueTrooperDamage(struct Trooper *arg_1, uint32_t arg_2, uint32_t arg_3, const int16_t *arg_4, uint32_t arg_5);
+uint32_t __fastcall Net_QueueTrooperDamage(struct Trooper *trooper, uint32_t damage, uint32_t damage_type, const int16_t *impact_position, uint32_t attacker_id);
 uint32_t Audio_LoadSettingsAndOpen(void);
 uint32_t Audio_FreeAll(void);
-uint32_t __fastcall Audio_StepChannelVolume(int32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Audio_StepChannelVolume(int32_t handle, uint32_t step_count);
 void Audio_FreeTestSounds(void);
 uint32_t __fastcall Viewport_ClipLine(struct tagPOINTS *first, struct tagPOINTS *second);
 uint32_t __fastcall Surface_DrawBackOutline(int32_t x1, int32_t y1, int32_t x2, int32_t y2);
-uint32_t __fastcall Gdi_DrawLine(void *arg_1, void *arg_2, void *arg_3, uint32_t arg_4, int32_t arg_5);
-uint32_t __fastcall Surface_PlotClippedBackColor(const struct tagPOINTS *arg_1, uint32_t arg_2);
+uint32_t __fastcall Gdi_DrawLine(void *dc, void *start_point, void *end_point, uint32_t color, int32_t subtract_origin);
+uint32_t __fastcall Surface_PlotClippedBackColor(const struct tagPOINTS *viewport_point, uint32_t color);
 uint32_t __fastcall Surface_DrawPrimaryLine(const struct tagPOINTS *a, const struct tagPOINTS *b, unsigned long color, int32_t convert);
-uint32_t __fastcall Surface_PlotPrimaryColorGdi(uint32_t *arg_1, uint32_t arg_2);
-uint32_t __fastcall Rle_BlitTerminatedRows(void *arg_1, int32_t arg_2, void *arg_3, int32_t arg_4);
+uint32_t __fastcall Surface_PlotPrimaryColorGdi(uint32_t *viewport_point, uint32_t color);
+uint32_t __fastcall Rle_BlitTerminatedRows(void *destination, int32_t pitch, void *stream, int32_t row_count);
 uint32_t __fastcall Rle_BlitRemappedTerminatedRows(uint8_t *dest, int32_t stride, const uint8_t *src, int32_t rows, const uint8_t *table);
 uint32_t __fastcall Rle_BlitClippedRemappedRows(uint8_t *dest, int32_t pitch, const uint8_t *src, struct tagRECT *clip, const uint8_t *table);
 uint32_t Map_ClearDebugMode(void);
 uint32_t Map_SelectDebugModeThree(void);
 void Map_AppendObjectSlots(void);
 uint32_t __fastcall MapObject_UpdateCellGrids(struct MapObject *rec, void *prev, uint32_t value);
-uint32_t __fastcall Sprite_BuildCellMaskFromPixels(int32_t arg_1, void *arg_2);
+uint32_t __fastcall Sprite_BuildCellMaskFromPixels(int32_t sprite, void *mask_output);
 uint32_t __stdcall Cheat_StartExplosionAtScreenPoint(uint32_t a1, int32_t a2);
 uint32_t __fastcall Sprite_TestPointAgainstBounds(struct Sprite *obj, const int16_t *point);
 int32_t __fastcall Sprite_FindHighestCellByte(struct Sprite *obj, struct CellByteMap *grid);
-uint32_t __fastcall Viewport_MergeShake(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, int32_t arg_4);
+uint32_t __fastcall Viewport_MergeShake(int32_t duration, uint32_t velocity_x, uint32_t velocity_y, int32_t amplitude);
 void Sfx_Shutdown(void);
 uint32_t Music_Shutdown(void);
-uint32_t __fastcall Music_SetVolume(int32_t arg_1, uint32_t arg_2);
-uint32_t __fastcall Music_GetIndexOffset(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall Music_SetVolume(int32_t handle, uint32_t volume);
+uint32_t __fastcall Music_GetIndexOffset(int32_t sound_id, int32_t index_delta);
 uint32_t Text_InitFontsAndGlyphs(void);
 uint32_t __fastcall Text_DrawOnSurface(void *surface, uint32_t x, int32_t y, char *text, int32_t font, void *size);
 uint32_t __fastcall Text_CreateFont(char *face_name, int32_t height, uint32_t flags);
 void Math_BuildDirectionTables(void);
 uint32_t __fastcall Object_SetBiasedTag(struct Sarge *obj, uint32_t tag);
 uint32_t __fastcall Sprite_SetPositionAndAngle(struct Sprite *obj, uint32_t x, uint16_t y, uint32_t facing);
-uint32_t __fastcall fn_414970(int32_t arg_1, uint8_t arg_2, uint16_t arg_3);
+uint32_t __fastcall Sarge_SetPairedByteAndWord(int32_t object_pointer, uint8_t paired_byte, uint16_t word_value);
 uint32_t __fastcall Sprite_AdvancePosition(struct Sprite *obj, int32_t use_stamp, int32_t turn);
 uint32_t __fastcall Sprite_AdvanceFrame(struct Sprite *obj, int32_t sequence_id, int16_t row, uint32_t unused);
 uint32_t __fastcall Vehicle_TurnTurret(struct Vehicle *obj, int32_t cmd, int32_t ref);
 uint32_t __stdcall Geometry_TestCrossProductSign(uint32_t a1, uint32_t a2, uint32_t a3);
 void Geometry_BuildFootprintSpans(void);
-uint32_t __fastcall FootprintMask_SubtractOverlap(struct FootprintMask *arg_1, struct FootprintMask *arg_2, struct FootprintMask *arg_3);
+uint32_t __fastcall FootprintMask_SubtractOverlap(struct FootprintMask *base_mask, struct FootprintMask *source_mask, struct FootprintMask *dest_mask);
 uint32_t Vehicle_LoadSprites(void);
 uint32_t __fastcall Vehicle_GetWeaponOrigin(struct Vehicle *self, int16_t *out);
-uint32_t __fastcall Vehicle_IsFootprintClear(void *pos, int32_t angle, int32_t kind);
-uint32_t __fastcall Vehicle_HasArmyEntryInFootprint(void *arg_1, int32_t arg_2, uint32_t arg_3);
+uint32_t __fastcall Vehicle_IsFootprintClear(void *pos, int32_t angle, int32_t type);
+uint32_t __fastcall Vehicle_HasArmyEntryInFootprint(void *deploy_point, int32_t facing_angle, uint32_t vehicle_type);
 uint32_t __fastcall ArmyItem_AdvancePositionAndAnimation(struct ArmyItem *self, uint16_t x, uint16_t y);
-uint32_t __fastcall Object_IsHeightAtLeast(uint32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Object_IsHeightAtLeast(uint32_t object, uint32_t min_weight);
 uint32_t Palette_BuildNearestColorRemaps(void);
 void Progress_SelectLastMarkedEntries(void);
 void Armies_UpdateScriptPads(void);
@@ -4184,44 +4185,44 @@ uint32_t Armies_UpdateMovement(void);
 uint32_t Army_ForEachItemRunArmyItem4373c0(void);
 uint32_t __fastcall Army_AllocateRoster(uint32_t army_index, int32_t slot_addr);
 void __fastcall Army_NameParatroopers(int32_t army_index, int32_t slot_addr, int32_t army_addr, int32_t count);
-uint32_t __fastcall Army_IncrementSlotPairCount(int32_t arg_1, int32_t arg_2);
-void __fastcall ArmyItem_DeployAndNotify(struct ArmyItem *arg_1, uint32_t *arg_2, uint32_t arg_3, uint32_t arg_4);
+uint32_t __fastcall Army_IncrementSlotPairCount(int32_t army_index, int32_t other_army);
+void __fastcall ArmyItem_DeployAndNotify(struct ArmyItem *item, uint32_t *deploy_position, uint32_t deploy_angle, uint32_t target_mode);
 uint32_t Armies_ResetOrders(void);
 uint32_t __fastcall Army_IssueItemOrders(struct ArmyItem *item, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-struct ArmyItem * __fastcall Army_ClaimReserveItem(int32_t arg_1, int32_t arg_2);
-int32_t __fastcall Army_CountSlotItems(uint32_t arg_1, int32_t arg_2);
-uint32_t __fastcall ArmyItem_Reset(uint32_t arg_1, uint32_t arg_2, int32_t arg_3);
+struct ArmyItem * __fastcall Army_ClaimReserveItem(int32_t army_index, int32_t slot_index);
+int32_t __fastcall Army_CountSlotItems(uint32_t army_index, int32_t slot_index);
+uint32_t __fastcall ArmyItem_Reset(uint32_t army_index, uint32_t item_type, int32_t item_address);
 uint32_t __fastcall ArmyItem_CreateTroopers(struct Sarge *self, int32_t count_override);
 uint32_t Armies_UpdateDeployedItemPositions(void);
 uint32_t Armies_RecordSightings(void);
 uint32_t Armies_DispatchNewSightingEvents(void);
 uint32_t __fastcall ArmyItem_EnterVehicle(struct ArmyItem *a1, struct ArmyItem *a2);
-uint32_t __fastcall ArmyItem_ExitVehicle(struct ArmyItem *self, uint32_t arg_2, uint32_t arg_3);
+uint32_t __fastcall ArmyItem_ExitVehicle(struct ArmyItem *self, uint32_t deploy_angle, uint32_t exit_position);
 uint32_t __fastcall Order_SetObjectDestination(int32_t id, uint32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, uint32_t arg6, uint32_t arg7, int32_t arg8, int32_t arg9);
 uint32_t __fastcall Deployment_DeployById(int32_t id, uint32_t arg2, uint32_t point, uint32_t from_id);
-uint32_t __fastcall Army_ApplyFollowOrderToItems(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6);
-uint32_t __fastcall Event_PlaySoundAtObject(const uint32_t *fallback_pos, int32_t obj_id, int32_t arg_3);
-uint32_t __fastcall Army_UpdateSlotPairCountOrIcons(int32_t arg_1, int32_t arg_2, int32_t arg_3);
-int32_t __fastcall Armies_FindTrooperAtCell(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall Army_ApplyFollowOrderToItems(int32_t army_selector, uint32_t target_object_id, uint32_t travel_target_mode, uint32_t arrival_target_mode, uint32_t event_arg, uint32_t event_id);
+uint32_t __fastcall Event_PlaySoundAtObject(const uint32_t *fallback_pos, int32_t obj_id, int32_t sound_code);
+uint32_t __fastcall Army_UpdateSlotPairCountOrIcons(int32_t first_slot_code, int32_t second_slot_code, int32_t update_mode);
+int32_t __fastcall Armies_FindTrooperAtCell(int32_t cell_x, int32_t cell_y);
 void Mouse_ReleaseCaptureAndWarpCursor(void);
-uint32_t Record4fe4c0_AddTextAndStartOrStopSound_420e70(void);
+uint32_t Progress_PlayMissionSound(void);
 uint32_t Scenario_FreeGroups(void);
 uint32_t ObjectDefinition_SortAndProbeStages(void);
 uint32_t Campaign_FreeRecords(void);
 void __fastcall ArmyItem_ChooseDefenderTarget(struct ArmyItem *attacker, struct ArmyItem *defender);
-uint32_t __fastcall NodeList_LinkOwner(uint32_t arg_1, uint32_t arg_2, struct TargetOwner *owner, uint32_t arg_4);
+uint32_t __fastcall NodeList_LinkOwner(uint32_t army_idx, uint32_t type, struct TargetOwner *owner, uint32_t flags);
 uint32_t __fastcall Display_FillIndicatorRectangles(int32_t a1, int32_t a2, uint32_t a3, uint32_t *a4);
-int32_t __fastcall Net_SendTextToPlayer(char *arg_1, int32_t arg_2);
+int32_t __fastcall Net_SendTextToPlayer(char *packet_text, int32_t player_index);
 uint32_t Net_BroadcastSessionStart(void);
-uint32_t __fastcall Net_ApplySlotRequest(struct PlayerControlMessage *msg, uint32_t arg_2);
+uint32_t __fastcall Net_ApplySlotRequest(struct PlayerControlMessage *msg, uint32_t sender_player_id);
 uint32_t Net_CleanupGlobalConnection(void);
 uint32_t __fastcall ObjectId_Pack(int32_t a0, int32_t a1, int32_t a2, int32_t a3);
 uint32_t __fastcall Vehicle_ForwardSpeedMode(struct Vehicle *self, int32_t mode);
 uint32_t __fastcall Vehicle_TurnTurretRelativeToBody(struct Vehicle *self, uint32_t action);
-int32_t __fastcall Map_CrossCellVectors(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3);
+int32_t __fastcall Map_CrossCellVectors(uint32_t origin_cell, uint32_t first_cell, uint32_t second_cell);
 uint32_t __fastcall Map_TraceCellsWithDetours(uint32_t from, uint32_t to, uint32_t *path);
 uint32_t __fastcall Path_FindBestCells(uint32_t *path, int32_t *cells, int32_t idx, uint32_t target, uint32_t *out, uint8_t flags);
-void __fastcall Path_WriteCellCenters(void *arg_1, void *arg_2, int32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6);
+void __fastcall Path_WriteCellCenters(void *path, void *centers_out, int32_t max_count, uint32_t start_point, uint32_t end_point, uint32_t flags);
 uint32_t __fastcall Sprite_IsPositionOutOfBounds(struct Sprite *obj, int32_t x, int32_t y);
 void __fastcall Sprite_ReorderDrawLink(struct SpriteSortNode *node, struct SpriteSortNode **head);
 uint32_t __fastcall Sprite_RelinkMovedCells(void *p, int32_t force);
@@ -4233,16 +4234,16 @@ uint32_t __fastcall Sprite_HasMaskOverlap(const struct Sprite *obj, const struct
 uint32_t __fastcall Sprite_TestMaskPoint(struct Sprite *obj, struct tagPOINTS *pt);
 struct GridObject * __fastcall Grid_CollectCellPointHits(struct tagPOINTS *pt, struct CellGrid *grid, struct GridObject *head);
 uint32_t __fastcall Rect_Intersects(uint32_t a, uint32_t b);
-uint32_t __stdcall Map_ApproximatePointDistance(uint32_t arg_1, uint32_t arg_2);
-uint32_t __stdcall Point_SnapToCellCenter(uint32_t arg_1);
-uint32_t __fastcall Vehicle_FindRetreatPoint(int32_t arg_1, int32_t arg_2);
+uint32_t __stdcall Map_ApproximatePointDistance(uint32_t first_packed_point, uint32_t second_packed_point);
+uint32_t __stdcall Point_SnapToCellCenter(uint32_t packed_point);
+uint32_t __fastcall Vehicle_FindRetreatPoint(int32_t vehicle, int32_t threat_object);
 void __fastcall Unit_TurnAcrossVehicleDirection(struct Sarge *self, struct Sarge *other, int32_t flag);
 uint32_t __fastcall MapObject_SetAnimationFrame(struct MapObject *rec, struct AiKeyEntry *def, int32_t state);
-uint32_t __fastcall SightedObject_ApplyDamageAndNotify(struct SightedObject *self, int32_t arg_2);
-uint32_t __fastcall MapObject_ApplyDamageAndSetFrame(struct MapObject *rec, int32_t amount, int32_t kind, uint32_t *point, int32_t arg3, int32_t arg4);
-uint32_t __fastcall MapObject_UpdateDamageFrame(struct Sarge *obj, int32_t delta, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
-uint32_t __fastcall Grid_SearchNearbyDamageEffects(struct Sarge *arg_1, uint32_t arg_2);
-uint32_t __fastcall MapObject_DispatchAdjustedDamage(int32_t arg_1, void *arg_2, int32_t kind, uint32_t point, int32_t arg3, int32_t arg4);
+uint32_t __fastcall SightedObject_ApplyDamageAndNotify(struct SightedObject *self, int32_t damage_amount);
+uint32_t __fastcall MapObject_ApplyDamageAndSetFrame(struct MapObject *rec, int32_t amount, int32_t type, uint32_t *point, int32_t arg3, int32_t arg4);
+uint32_t __fastcall MapObject_UpdateDamageFrame(struct Sarge *obj, int32_t delta, uint32_t unknown_unused_argument_3, uint32_t unknown_unused_argument_4, uint32_t unknown_unused_argument_5);
+uint32_t __fastcall Grid_SearchNearbyDamageEffects(struct Sarge *map_object, uint32_t effect_source_id);
+uint32_t __fastcall MapObject_DispatchAdjustedDamage(int32_t map_object, void *raw_damage, int32_t type, uint32_t point, int32_t arg3, int32_t arg4);
 uint32_t __fastcall ThresholdObject_ApplyDamage(struct ThresholdObject *obj, int32_t amount, int32_t a, uint32_t *b, uint32_t c);
 int32_t __fastcall Damage_DoubleWithinDirectionBounds(int32_t value, int32_t bound, struct Sprite *obj);
 void __fastcall Hex_ParseBytes(uint8_t *dst, char **pstr, int32_t count, int32_t reverse);
@@ -4251,74 +4252,74 @@ int32_t __fastcall File_FindChunkFromStart(struct FileStream *file, uint32_t tar
 uint32_t __fastcall File_ReadClampedChunk(uint32_t stream, uint32_t dst, uint32_t *max_len);
 struct NetQueueNode * __fastcall NetQueue_InsertByPriority(struct NetQueue *queue, struct NetQueueNode *node);
 uint32_t Net_StopReceiveThread(void);
-uint32_t __fastcall Net_SampleSendDelay(uint32_t arg_1, int32_t arg_2);
+uint32_t __fastcall Net_SampleSendDelay(uint32_t delay, int32_t smoothing);
 uint32_t Net_ResendPendingPackets(void);
 uint32_t __fastcall NetMessage_DispatchOnTypeBits(struct ObjectMessage *msg, int32_t a2, uint32_t a3);
-uint32_t __fastcall Projectile_CanHitObject(struct GridObject *obj, struct Projectile *rec, uint32_t height, int32_t arg_4);
+uint32_t __fastcall Projectile_CanHitObject(struct GridObject *obj, struct Projectile *rec, uint32_t height, int32_t travel_distance);
 void __fastcall Net_EncodeTrooperDelta(struct Message425330 *msg, struct Trooper *unit);
-uint32_t __fastcall Net_ApplyMapObjectDamage(struct MapObject *arg_1, struct ObjectMessage *arg_2);
-uint32_t __fastcall Grid_IsCellLineClear(uint32_t arg_1, uint32_t arg_2, int32_t arg_3);
-uint32_t __fastcall Object_PlaceAndRegister(uint32_t arg_1, int32_t arg_2, void *arg_3);
+uint32_t __fastcall Net_ApplyMapObjectDamage(struct MapObject *object, struct ObjectMessage *message);
+uint32_t __fastcall Grid_IsCellLineClear(uint32_t start_cell, uint32_t end_cell, int32_t allow_vehicle_cells);
+uint32_t __fastcall Object_PlaceAndRegister(uint32_t unused_param, int32_t placed_object, void *source_point);
 uint32_t __fastcall Net_ApplyTargetMessage(struct ObjectMessage *msg, struct MapObject *self);
 void __fastcall MapView_DrawMarker(struct MapView *collection, int32_t index, int32_t flag);
-void __fastcall MapObject_UpdateTriggeredEffect(struct Sarge *self, const uint32_t *arg_2);
+void __fastcall MapObject_UpdateTriggeredEffect(struct Sarge *self, const uint32_t *target_id);
 int32_t __fastcall ActionState_SetAction(int32_t action, int32_t alternate, uint32_t direction, int32_t unused, struct ActionState *obj);
 uint32_t __fastcall Sprite_AdjustSequenceDirection(struct Sprite *obj, int32_t index, uint32_t direction);
 void __fastcall TargetNode_RemoveTargeter(struct TargetNode *node, struct TargetNode *target);
-struct TargetNode * __fastcall TargetGrid_SelectCandidate(struct TargetNode *node, int32_t *indices, int32_t n);
+struct TargetNode * __fastcall TargetGrid_SelectPotentialTarget(struct TargetNode *node, int32_t *indices, int32_t n);
 uint32_t __fastcall TargetNode_IsOwnerEligible(uint32_t index, struct Sarge *obj);
 uint32_t __fastcall TargetNode_LinkTarget(struct TargetNode *node, struct TargetNode *owner);
-void __fastcall TargetGrid_SetFirstCandidate(uint32_t a1, uint16_t a2, uint32_t *rec);
-uint32_t __fastcall Trooper_InitForArmyItem(uint32_t *item, struct Trooper *self, uint32_t kind);
+void __fastcall TargetGrid_SetFirstPotentialTarget(uint32_t a1, uint16_t a2, uint32_t *rec);
+uint32_t __fastcall Trooper_InitForArmyItem(uint32_t *item, struct Trooper *self, uint32_t type);
 uint32_t __fastcall ArmyItem_AppendTrooper(struct Trooper *unit, struct ArmyItem *item);
-uint32_t __fastcall ArmyItem_Update_43b710(struct ArmyItem *self_, const int16_t *dir);
-uint32_t __stdcall Armies_AlertTroopersNearPoint(uint32_t arg_1);
+uint32_t __fastcall ArmyItem_UpdateFollowTargets(struct ArmyItem *self_, const int16_t *dir);
+uint32_t __stdcall Armies_AlertTroopersNearPoint(uint32_t packed_point);
 uint32_t Cursor_UpdateAimPoint(void);
-uint32_t __stdcall Dashboard_BeginChatInput(uint32_t arg_1);
+uint32_t __stdcall Dashboard_BeginChatInput(uint32_t unknown_unused_argument);
 uint32_t __fastcall Graphics_DrawWrappedText(void *rect, char *text);
 uint32_t __fastcall Dashboard_AppendText(char *text);
 uint32_t Dashboard_FreeImages(void);
 uint32_t Map_LoadOverlayImage(void);
-uint32_t __fastcall Bitmap_TestMaskBit(int32_t arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4, int32_t arg_5);
-int32_t __fastcall Bitmap_LoadResourceOrFile(char *arg_1, struct NetConnection *arg_2, uint32_t *arg_3);
+uint32_t __fastcall Bitmap_TestMaskBit(int32_t mask_pixels, int32_t column, int32_t y, int32_t height, int32_t row_stride);
+int32_t __fastcall Bitmap_LoadResourceOrFile(char *bitmap_name, struct NetConnection *header_palette, uint32_t *size_output);
 uint32_t __fastcall Image_LoadMask(struct Image *obj, uint32_t name);
 void __fastcall Image_LoadAuxRect(struct Image *obj, const char *filename);
 uint32_t __fastcall ObjectAnimation_LoadImages(uint32_t index, struct ObjectAnimation *entry, uint32_t number, int32_t type, uint32_t dir, int32_t *stats);
-struct Image * __fastcall ObjectArchive_AcquireImage(int32_t arg_1, int32_t arg_2, int32_t arg_3);
-uint32_t __fastcall Audio_PlayImpactEffects(uint32_t ecx_arg, int32_t edx_arg, uint32_t kind, int16_t *pos, struct ImpactEffectSpec *rec, uint32_t arg4);
+struct Image * __fastcall ObjectArchive_AcquireImage(int32_t object_type, int32_t object_subtype, int32_t frame_index);
+uint32_t __fastcall Audio_PlayImpactEffects(uint32_t ecx_arg, int32_t edx_arg, uint32_t type, int16_t *pos, struct ImpactEffectSpec *rec, uint32_t arg4);
 uint32_t __fastcall Weapon_PlaceMapObjectAtCellCenter(struct Weapon *a1, uint32_t a2, uint32_t a3);
 uint32_t __fastcall Map_IsPointBlockedForUnit(struct Sarge *obj, struct Sarge *chain, uint32_t point_xy);
 uint32_t __fastcall DamageableObject_ApplyDamage(struct DamageableObject *obj, int32_t amount, uint32_t cause, const int16_t *from, uint32_t source_id);
 uint32_t __fastcall Object_RecordKill(struct Sarge *obj, int32_t arg);
-uint32_t __fastcall Sarge_SetDeployPositionAndAngle(struct Sarge *arg_1, uint32_t *arg_2, uint16_t arg_3);
+uint32_t __fastcall Sarge_SetDeployPositionAndAngle(struct Sarge *sarge, uint32_t *deploy_point, uint16_t deploy_angle);
 uint32_t __fastcall Sarge_EnterVehicle(struct Sarge *obj, struct Vehicle *other);
 void __fastcall Sarge_SetWeaponSlotCount(int32_t slot, int16_t count);
 void __fastcall Sarge_DropSlotItem(struct Sarge *obj, int32_t slot, uint32_t pos);
-void __fastcall Sarge_PickUpItem(struct Sarge *arg_1, struct MapObject *arg_2, int32_t arg_3);
+void __fastcall Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_object, int32_t suppress_sound);
 uint32_t __fastcall Object_StoreArmySighting(int32_t index, struct Sarge *obj);
 uint32_t __fastcall Object_SetPositionAndCell(struct ObjectHeader *self, int16_t *pos);
-uint32_t __fastcall Map_FindCellInSquareRings(uint32_t arg_1, uint32_t cell, int32_t radius, CellCallback44a5e0 cb);
+uint32_t __fastcall Map_FindCellInSquareRings(uint32_t search_context, uint32_t cell, int32_t radius, CellCallback44a5e0 cb);
 void __fastcall Net_QueueArmyObjectKill(struct Sarge *obj, uint32_t arg);
 uint32_t __fastcall Text_DrawWrappedText(int32_t x, int32_t y, const char *text, uint32_t font_index, const struct tagSIZE *bounds, uint32_t colour);
 uint32_t __fastcall Font_MeasureText(char *text, int32_t font_index, void *result);
 uint32_t RemainsPool_Append(void);
 int32_t RemainsPool_Compact(void);
 int32_t __fastcall RecordType0_Update(uint32_t index, struct EffectSlot *effect, struct EffectPool *owner);
-uint32_t __fastcall Effect_SpawnDebris(void *arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4, int32_t arg_5);
+uint32_t __fastcall Effect_SpawnDebris(void *position, uint32_t draw_or_sound_word, int32_t image_set, int32_t spread, int32_t angle);
 int32_t __fastcall RecordType1_Update(uint32_t index, struct EffectSlot *effect, struct EffectPool *owner);
-int32_t __fastcall Effect_SpawnRandomDebris(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3);
-uint32_t __fastcall Effect_SpawnFlame(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4);
-int32_t __fastcall RecordType3_Update(uint32_t arg_1, struct Sarge *arg_2, void *arg_3);
+int32_t __fastcall Effect_SpawnRandomDebris(uint32_t origin_point, uint32_t draw_or_sound_word, uint32_t unknown_unused_argument);
+uint32_t __fastcall Effect_SpawnFlame(uint32_t x, uint32_t y, int32_t image_row, int32_t frame_index);
+int32_t __fastcall RecordType3_Update(uint32_t slot_index, struct Sarge *entry, void *pool);
 uint32_t __fastcall Effect_SpawnScar(uint32_t x, uint32_t y, int32_t idx);
-void __fastcall Effect_SpawnSmoke(void *arg_1, uint32_t arg_2);
-int32_t __fastcall RecordType5_Update(uint32_t arg_1, struct EffectSlot *rec, void *pool);
+void __fastcall Effect_SpawnSmoke(void *position, uint32_t height);
+int32_t __fastcall RecordType5_Update(uint32_t slot_index, struct EffectSlot *rec, void *pool);
 uint32_t Army_DrawSlotIcons(void);
 void TimedEventList699268_Update(void);
-uint32_t __stdcall Event_DispatchAndFreeQueuedEvent(uint32_t arg_1, struct DelayedEventNode *node);
-uint32_t __fastcall Event_QueueDelayedEvent(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
+uint32_t __stdcall Event_DispatchAndFreeQueuedEvent(uint32_t unknown_unused_argument, struct DelayedEventNode *node);
+uint32_t __fastcall Event_QueueDelayedEvent(uint32_t event_type, uint32_t event_id, uint32_t object_id, uint32_t delay_ticks, uint32_t event_flags);
 uint32_t Event_FreeQueuesAndCallbacks(void);
 uint32_t __fastcall SoundListBox_AddSound(int32_t id, void *text, struct DialogWindow *wnd, int32_t mode);
-void * __fastcall SessionTree_MarkMatchingSession(uint32_t arg_1, uint32_t arg_2);
+void * __fastcall SessionTree_MarkMatchingSession(uint32_t unused_ecx, uint32_t session_guid);
 void SessionTree_RemoveUnmarkedSessions(void);
 void __fastcall CompoundEvent_DispatchActions(struct CompoundEvent *ev, uint32_t arg);
 int32_t __fastcall Script_TokenizeMessages(char *text, void *tokens, int32_t max);
@@ -4328,41 +4329,41 @@ void __fastcall Event_Process(int32_t type, int32_t id, uint32_t arg, struct Com
 void CompoundEvent_FreeAll(void);
 int32_t __fastcall Animator_FindLastActionAnchor(struct ScriptAnimator *self, int32_t index, int32_t target);
 uint32_t __fastcall Animator_EnterAction(struct ScriptAnimator *self, int32_t table_index, int32_t action_index);
-void __fastcall Animator_HandleDamageThresholds(struct ScriptAnimator *self, int32_t arg_2, int32_t arg_3);
-uint32_t __fastcall Animator_ParseEventName(char *arg_1, int32_t *arg_2, int32_t *arg_3, uint32_t arg_4);
-uint32_t fn_42b060(void);
+void __fastcall Animator_HandleDamageThresholds(struct ScriptAnimator *self, int32_t previous_durability, int32_t current_durability);
+uint32_t __fastcall Animator_ParseEventName(char *event_name, int32_t *event_type_out, int32_t *event_id_out, uint32_t item_number);
+uint32_t Map_FreeCellBuffersTail(void);
 uint32_t Event_PostStartup(void);
 void __fastcall PadList_HandleEnter(void *source, struct PadList *pad_list);
-uint32_t __fastcall PadList_HandleExit(uint32_t arg_1, void *arg_2);
+uint32_t __fastcall PadList_HandleExit(uint32_t occupant, void *pad_list);
 uint32_t Input_LoadControlConfig(void);
 uint32_t __fastcall Screen_LoadAndBlitImage(char *name, int32_t rebuild_palette);
 uint32_t __stdcall Screen_ActivateControlAtPoint(uint16_t a1, uint16_t a2);
-struct Widget * __fastcall Widget_Create(uint32_t arg_1, uint32_t arg_2, uint16_t *arg_3);
-uint32_t __fastcall Widget_SetOrigin(struct Widget *arg_1, void *arg_2);
-uint32_t __fastcall Widget_SetText(struct Widget *arg_1, char *arg_2);
+struct Widget * __fastcall Widget_Create(uint32_t origin, uint32_t group_flags, uint16_t *placement);
+uint32_t __fastcall Widget_SetOrigin(struct Widget *group, void *origin);
+uint32_t __fastcall Widget_SetText(struct Widget *group, char *text_source);
 uint32_t __fastcall Widget_SetTextColorIndex(struct Widget *self, uint32_t value);
-uint32_t __fastcall Widget_ResetChildren(int32_t arg_1, uint32_t arg_2);
-uint32_t __fastcall Widget_InitChildren(struct Widget *arg_1, struct WidgetContentRecord *arg_2);
-void __fastcall Widget_InitLabel(struct Widget *arg_1, struct LabelDescriptor *arg_2);
+uint32_t __fastcall Widget_ResetChildren(int32_t group, uint32_t unused_edx);
+uint32_t __fastcall Widget_InitChildren(struct Widget *group, struct WidgetContentRecord *group_descriptor);
+void __fastcall Widget_InitLabel(struct Widget *group, struct LabelDescriptor *label_descriptor);
 void Control_FreeRegistry(void);
 uint32_t __fastcall Control_SetFontIndex(struct Control *obj, uint32_t val);
-uint32_t __fastcall Control_SetText(void *arg_1, char *arg_2);
-uint32_t __fastcall Control_SetSelectionKey(struct Control *arg_1, uint32_t arg_2);
+uint32_t __fastcall Control_SetText(void *control, char *text_source);
+uint32_t __fastcall Control_SetSelectionKey(struct Control *control, uint32_t selection_key);
 void __fastcall Control_DrawTextWithFill(struct Control *obj, uint32_t edx);
 uint32_t __fastcall Control_GetOrCreate(struct Dashboard *a1, void *a2);
-uint32_t __fastcall Control_InitStyledText(struct Control *arg_1, struct Control *arg_2);
-uint32_t __fastcall Control_InitStateImages(uint32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Control_InitStyledText(struct Control *control, struct Control *control_descriptor);
+uint32_t __fastcall Control_InitStateImages(uint32_t control, uint32_t control_descriptor);
 uint32_t __fastcall Control_InitTextEntry(struct Control *object, struct ControlDescriptor *record);
 uint32_t __fastcall Control_Translate(struct Control *obj, const struct Bounds *delta);
-uint32_t __fastcall PlayerControl_DispatchFire(uint32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall PlayerControl_DispatchFire(uint32_t unknown_unused_argument, uint32_t handler_flags);
 uint32_t Joystick_LoadEnabled(void);
 uint32_t Joystick_SaveEnabled(void);
-uint32_t __fastcall Input_RefreshJoystickBindingRows(struct Screen *arg_1, uint32_t arg_2, int32_t arg_3);
+uint32_t __fastcall Input_RefreshJoystickBindingRows(struct Screen *screen, uint32_t binding_preset, int32_t translate_rows);
 uint32_t Mission_Advance(void);
 int32_t __fastcall Graphics_FitTextToBox(char *text, struct Widget *box);
 uint32_t Screen_GetNameEntry(void);
 uint32_t __fastcall Voice_SetVolume(int32_t event_id, uint32_t volume);
-uint32_t __fastcall Voice_ReadFromStart(struct VoiceChannel *arg_1, void *arg_2, uint32_t arg_3);
+uint32_t __fastcall Voice_ReadFromStart(struct VoiceChannel *channel, void *buffer, uint32_t byte_count);
 int32_t Voice_FindFree(void);
 void Voice_LoadTexts(void);
 uint32_t Progress_ResolveGameSelection(void);
@@ -4372,18 +4373,18 @@ uint32_t __fastcall Progress_LoadMissionFlags(struct MissionProgressRecord *obj,
 uint32_t __fastcall Progress_LoadMissionSaveCount(struct AiDefaultLeafRecord *leaf, uint16_t *table, uint32_t count);
 uint32_t __fastcall Progress_FindFlagsById(uint16_t key, const struct Entry46b0e0 *table, int32_t count, int32_t *out_val);
 int32_t __fastcall Path_TraceCells(uint32_t start, uint32_t end, uint32_t *output, uint32_t flags);
-uint32_t __fastcall Bitmap_ReadIndexedHeader(char *arg_1, struct IndexedBitmapHeader *arg_2);
+uint32_t __fastcall Bitmap_ReadIndexedHeader(char *bitmap_name, struct IndexedBitmapHeader *bitmap_header);
 uint32_t __fastcall Rle_CopyOffsetRowsWithRemap(uint8_t *dst, const uint8_t *src, int32_t count, const uint8_t *remap, uint32_t n);
 uint32_t __fastcall Palette_MatchSurfaceColor(struct IDirectDrawSurface *surface, uint32_t color);
 uint32_t __fastcall Surface_SetSourceColorKey(struct IDirectDrawSurface *surface, uint32_t colorkey);
 uint32_t __fastcall Surface_FillColor(struct IDirectDrawSurface *surface, uint32_t color);
 uint32_t __fastcall Surface_CreateOffscreenKeyed(uint32_t width, uint32_t height, uint8_t flags, uint32_t colorkey);
 int32_t __fastcall File_ReadAllWithChecksum(uint32_t filename, void *size_out, void *sum_out);
-uint32_t __fastcall MapObject_AssignArmyAndInit(struct MapObject *rec, uint32_t arg_2);
+uint32_t __fastcall MapObject_AssignArmyAndInit(struct MapObject *rec, uint32_t object_index);
 uint32_t Map_SyncViewport(void);
 uint32_t __fastcall Sprite_FillCellMaskFromFlag(struct Sprite *obj, struct CellMask *mask);
 uint32_t Viewport_ApplyShake(void);
-uint32_t __fastcall Viewport_ApproachPoint(uint32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall Viewport_ApproachPoint(uint32_t point_x, uint32_t point_y);
 uint32_t __fastcall Point_ProjectByHeading(void *pos, int32_t reverse, uint32_t dir, int32_t min_dist);
 int32_t __fastcall Audio_InitDirectSound(uint32_t hwnd, uint32_t channels);
 uint32_t __fastcall Wave_FindData(int32_t stream_handle, uint32_t start_offset, uint32_t unused_arg, void *out_size);
@@ -4392,40 +4393,40 @@ uint32_t __fastcall Vehicle_ApplySpeedMode(struct Vehicle *self, int32_t mode);
 void __fastcall Vehicle_RegisterFootprint(struct Vehicle *obj, int32_t flag);
 void Sarge_ToggleVehicle(void);
 uint32_t List4fe4c0_AdvanceToNextEntryAndSaveAsf(void);
-void __fastcall Army_InitItemSlot(int32_t army_index, uint32_t arg_2, struct ArmyItem *items, int32_t count);
-int32_t __fastcall Army_CollectReserveItemIds(uint32_t arg_1, int32_t arg_2, void *arg_3);
+void __fastcall Army_InitItemSlot(int32_t army_index, uint32_t item_type, struct ArmyItem *items, int32_t count);
+int32_t __fastcall Army_CollectReserveItemIds(uint32_t army_index, int32_t slot_index, void *item_ids);
 uint32_t Armies_UpdateItemDeploymentStates(void);
 uint32_t Armies_UpdateWaypointDeadlines(void);
 uint32_t Armies_UpdateTrooperTargets(void);
-uint32_t __fastcall Event_MoveMapObject(int32_t arg_1, uint32_t *arg_2, int32_t arg_3);
+uint32_t __fastcall Event_MoveMapObject(int32_t map_object_id, uint32_t *fallback_position, int32_t target_object_id);
 uint32_t Armies_ResetMovementOrders(void);
-uint32_t __fastcall Cursor_ApplyMouseDelta(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall Cursor_ApplyMouseDelta(int32_t delta_x, int32_t delta_y);
 uint32_t Mouse_CaptureFromCursor(void);
 uint32_t ObjectDefinition_SortVariants(void);
 void ObjectDefinition_SortDefaults(void);
 uint32_t Keyword_MESSAGE(void);
 uint32_t Keyword_MUSIC(void);
 uint32_t Keywords_FindEntry(void);
-void Viewport_Update_42d610(void);
+void Viewport_Update(void);
 uint32_t __fastcall Sprite_HitTestPoint(struct Sprite *obj, struct tagPOINTS *pt);
-uint32_t __fastcall TargetGrid_MoveCellNode(uint32_t arg_1, int32_t arg_2, struct Sarge *arg_3, uint32_t arg_4);
-uint32_t __fastcall Trooper_PlaceSprite(struct Trooper *arg_1, uint32_t arg_2, uint32_t arg_3);
+uint32_t __fastcall TargetGrid_MoveCellNode(uint32_t unknown_unused_argument, int32_t old_cell, struct Sarge *object, uint32_t destination_point);
+uint32_t __fastcall Trooper_PlaceSprite(struct Trooper *trooper, uint32_t placement_direction, uint32_t packed_point);
 void __fastcall Trooper_ApplyDamage(struct Trooper *unit, int32_t damage, uint32_t damage_type, uint32_t pos, uint32_t attacker_id);
 void __fastcall Trooper_ChooseModeAndHoldPosition(struct Trooper *unit, const int16_t *dir);
-void __fastcall Trooper_UpdateFollowTarget(struct Trooper *obj, uint32_t arg_2);
+void __fastcall Trooper_UpdateFollowTarget(struct Trooper *obj, uint32_t facing);
 void * __fastcall Dashboard_FindImageByKey(struct DashboardImageRecord *images, int32_t key, struct Dashboard *obj);
 uint32_t Image_LoadDebrisSequences(void);
-int32_t __fastcall CompoundEvent_ParseParticipants(int32_t arg_1, int32_t arg_2, struct CompoundEvent *arg_3);
+int32_t __fastcall CompoundEvent_ParseParticipants(int32_t tokens, int32_t token_count, struct CompoundEvent *compound_event);
 void CompoundEvent_RegisterCallbacks(void);
 uint32_t Animator_RegisterCallbacks(void);
 void Animator_FreeAll(void);
 uint32_t __fastcall Pad_UpdateCondition(struct ScriptPad *pad, void *source);
 int32_t __fastcall Campaign_InitMissionControls(struct Widget *group, struct AiDefaultSubRecord *sub);
 uint32_t __fastcall Campaign_InitControl(struct Widget *group, struct CampaignDescriptor *arg, int16_t *offset, int32_t index);
-uint32_t __fastcall SharedControl_Create(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall SharedControl_Create(int32_t control_descriptor, int32_t shared_index);
 uint32_t __fastcall Image_InitFromShadow(struct Image *obj, const char *filename, const uint8_t *remap);
 uint32_t TransitionState_Enter(void);
-int32_t __fastcall Map_VisitLineSteps(uint32_t arg_1, uint32_t arg_2, void *callback_ptr);
+int32_t __fastcall Map_VisitLineSteps(uint32_t start_cell, uint32_t end_cell, void *callback_ptr);
 void __fastcall Path_FindCellList(uint32_t start_cell, uint32_t blocked_cell, int32_t *out);
 uint32_t __fastcall Sarge_UpdateMovement(struct Sarge *self_, uint32_t unused_edx);
 uint32_t Sarge_ApplyInput(void);
@@ -4435,36 +4436,36 @@ uint32_t Palette_AttachPrimaryPalette(void);
 uint32_t __fastcall Surface_FillRect(struct IDirectDrawSurface *surface, struct tagRECT *rect, uint32_t color);
 int32_t __fastcall Bitmap_ConvertIndexedImage(struct IndexedBitmapHeader *dib, int32_t src, struct ConvertedBitmap *rec, void *table);
 int32_t __fastcall Bitmap_SaveSurface(uint32_t filename, struct IDirectDrawSurface *surface);
-uint32_t __stdcall CMainFrame_UpdateFixedTimestepCheck(void *arg_1);
+uint32_t __stdcall CMainFrame_UpdateFixedTimestepCheck(void *cmdui);
 uint32_t __stdcall CMainFrame_UpdateLatchedCommandCheck(void *obj);
-uint32_t __stdcall CMainFrame_UpdateVariableTimestepCommand(void *arg_1);
-uint32_t __stdcall CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c(void *arg_1);
-uint32_t __stdcall CMainFrame_UpdateParalysisCheck(void *arg_1);
-int32_t __fastcall Record4214d0_GetField6_40a120(uint32_t arg_1, uint32_t arg_2);
+uint32_t __stdcall CMainFrame_UpdateVariableTimestepCommand(void *cmdui);
+uint32_t __stdcall CMainFrame_OnUpdateCommand0x9c62_Flag4e2e3c(void *cmdui);
+uint32_t __stdcall CMainFrame_UpdateParalysisCheck(void *cmdui);
+int32_t __fastcall ObjectDefinition_GetCopyCount(uint32_t type, uint32_t subtype);
 uint32_t Sfx_GetIndexCount(void);
 int32_t Sfx_FindFree(void);
-uint32_t __stdcall Music_TimerCallback(int32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
+uint32_t __stdcall Music_TimerCallback(int32_t timer_id, uint32_t message, uint32_t user_data, uint32_t reserved1, uint32_t reserved2);
 int32_t __fastcall Image_LoadSprite(struct Image *obj, const char *name, uint32_t flags);
 uint32_t __fastcall Image_BlitClippedToPrimary(struct Image *obj, int32_t x, int32_t y);
 uint32_t Text_ReleaseFontsAndGlyphs(void);
-uint32_t __fastcall Sprite_OffsetPosition(struct Sprite *obj, int16_t arg_2, int16_t arg_3);
-void __fastcall ObjE4_SetField8_4154b0(struct Sprite *obj, uint32_t value);
+uint32_t __fastcall Sprite_OffsetPosition(struct Sprite *obj, int16_t x_offset, int16_t y_offset);
+void __fastcall Sprite_SetDrawRemap(struct Sprite *obj, uint32_t value);
 int32_t __fastcall Sprite_GetSequenceFrameImage(struct Sprite *obj, int32_t sequence_id, int16_t row, int16_t frame);
 uint32_t __fastcall Vehicle_IntegrateTurretTurn(struct Vehicle *obj, uint32_t count);
-uint32_t __fastcall ArmyItem_CopyOrderById(uint32_t arg_1, uint32_t arg_2);
-uint32_t __stdcall Joystick_CountButtonObject(int32_t arg_1, uint32_t arg_2);
+uint32_t __fastcall ArmyItem_CopyOrderById(uint32_t destination_item_id, uint32_t source_item_id);
+uint32_t __stdcall Joystick_CountButtonObject(int32_t object_record, uint32_t unknown_unused_argument);
 uint32_t Joystick_AcquireDevice(void);
 uint32_t Weapon_SetModeOne(void);
 uint32_t Keyword_GROUND_MISSILE(void);
 uint32_t Keyword_CONE(void);
 uint32_t Keyword_AREA(void);
 void Keyword_UNIT(void);
-int32_t __fastcall Campaign_FindScenario(int32_t arg_1, uint32_t arg_2);
+int32_t __fastcall Campaign_FindScenario(int32_t campaign, uint32_t scenario_id);
 uint32_t __fastcall Net_ApplyPeerReadyState(struct PlayerControlMessage *msg, uint32_t army_id);
 void Net_PostPeerTimeouts(void);
 uint32_t Net_RegisterExitCleanup(void);
 uint32_t Net_CloseDirectPlay(void);
-uint32_t __stdcall Net_EnumeratePlayers(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4);
+uint32_t __stdcall Net_EnumeratePlayers(uint32_t instance_guid, uint32_t player_callback, uint32_t callback_context, uint32_t enum_flags);
 int Display_RegisterExitDestructor(void);
 struct CSpriteCatalog * CSpriteCatalog_CreateObject(void);
 int32_t __fastcall Map_TraceCellSupercover(uint32_t start, uint32_t end, struct PathLine *line);
@@ -4472,21 +4473,21 @@ int32_t __fastcall Net_SendPacket(void *packet_data, int32_t destination, uint32
 uint32_t __fastcall Army_InitNextObjE4(int32_t army_idx, struct Weapon *weapon, int32_t x, int32_t y, int32_t height_override, uint32_t dir, int32_t range, uint8_t arg8, struct Vehicle *vehicle, uint32_t owner_id);
 uint32_t __fastcall Army_LaunchFlameProjectile(int32_t army, struct Weapon *obj, int16_t x, int16_t y, int32_t dir, uint32_t arg6, int32_t arg7, uint32_t id);
 uint32_t Projectile_AdvanceFlameSprite(void);
-uint32_t __fastcall Deployment_CanPlaceUnit(struct ObjectHeader *arg_1, void *arg_2);
+uint32_t __fastcall Deployment_CanPlaceUnit(struct ObjectHeader *unit, void *target_position);
 uint32_t Dashboard_RefreshWidgets(void);
 uint32_t Army_DefendWithSelectedUnit(void);
 uint32_t ObjectArchive_ReloadLostSurfaces(void);
 uint32_t Army0Obj_GetField298(void);
 uint32_t Sarge_DrawClippedImage(void);
-uint32_t __fastcall Map_FindCellInInsetRings(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, CellCallback44aca0 arg_4);
+uint32_t __fastcall Map_FindCellInInsetRings(uint32_t search_context, uint32_t center_cell, int32_t ring_count, CellCallback44aca0 cell_callback);
 void __fastcall Net_QueueArmyObjectAction(struct Sarge *obj, struct Vehicle *other, uint32_t action);
 void RemainsPool_Init(void);
 uint32_t Image_LoadFlashDirections(void);
-uint32_t __fastcall Effect_SpawnFireEmitter(void *arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4);
+uint32_t __fastcall Effect_SpawnFireEmitter(void *origin_point, uint32_t owner_id, int32_t x_step, int32_t y_step);
 uint32_t __fastcall Event_FormatDescription(uint32_t event_type, int32_t event_number, void *output);
-uint32_t __stdcall SwitchCase_MarkMatched(uint32_t arg_1, struct SwitchCase *arg_2);
+uint32_t __stdcall SwitchCase_MarkMatched(uint32_t unused_arg_1, struct SwitchCase *switch_case);
 uint32_t Screen_DispatchFrame(void);
-uint32_t __fastcall Widget_CopyBoxRecord(struct Widget *arg_1, const struct WidgetBoxRecord *arg_2);
+uint32_t __fastcall Widget_CopyBoxRecord(struct Widget *widget, const struct WidgetBoxRecord *box_record);
 uint32_t PlayerControl_RequestItemDrop(void);
 void AirSupport_AdvanceAndDraw(void);
 uint32_t AirSupport_DispatchQueuedEvent(void);
@@ -4499,58 +4500,58 @@ uint32_t Display_EnterGdi(void);
 uint32_t Audio_FreeWavesAndArchives(void);
 int32_t Music_FindFree(void);
 uint32_t __fastcall Image_GetBounds(const struct Image *obj, struct Bounds *out);
-uint32_t __fastcall Text_SelectFontOnSurface(void *arg_1, int32_t arg_2);
-uint32_t __fastcall Text_MeasureOnSurface(void *arg_1, char *arg_2, void *arg_3);
-uint32_t __fastcall Sprite_SetHeightAndVelocity(struct Sprite *arg_1, uint32_t arg_2, uint16_t arg_3);
+uint32_t __fastcall Text_SelectFontOnSurface(void *surface, int32_t font_index);
+uint32_t __fastcall Text_MeasureOnSurface(void *source_surface, char *text, void *extent_output);
+uint32_t __fastcall Sprite_SetHeightAndVelocity(struct Sprite *sprite, uint32_t height, uint16_t height_velocity);
 int DriveManager_RegisterExit(void);
 uint32_t Keywords_ReadLine(void);
-uint32_t __stdcall Net_CreateSession(char *arg_1);
+uint32_t __stdcall Net_CreateSession(char *session_name);
 uint32_t __fastcall Grid_TraceLineCells(uint32_t start, uint32_t target, uint32_t *output);
 uint32_t Map_MarkBlockedBorders(void);
 uint32_t __fastcall Net_ApplyMapObjectPosition(struct MapObject *obj, struct ObjectMessage *msg);
-int32_t __fastcall ActionState_ResolveStep(struct ActionState *arg_1, int32_t arg_2);
+int32_t __fastcall ActionState_ResolveStep(struct ActionState *action_state, int32_t action_id);
 uint32_t TargetGrid_Shutdown(void);
 void Grid_BuildLineStepTables(void);
-int32_t __fastcall Grid_BuildLineStepDeltas(uint32_t arg_1, uint32_t arg_2, int16_t *arg_3);
+int32_t __fastcall Grid_BuildLineStepDeltas(uint32_t origin_cell, uint32_t target_cell, int16_t *step_deltas);
 uint32_t Cursor_ReleaseImages(void);
 uint32_t __fastcall DashboardWidget_ActivateRegion(struct HitRegion *region, uint32_t value, int32_t index);
 uint32_t Army_SelectNextUnitAndCenter(void);
 uint32_t __fastcall Bitmap_ReadRemappedRuns(uint32_t stream, uint32_t size, uint32_t mode);
 uint32_t Sarge_IsWeaponReady(void);
 uint32_t Sarge_GetPrimaryPosition(void);
-uint32_t __fastcall Map_FindCellInRings(uint32_t arg_1, uint32_t arg_2, int32_t arg_3, AM_THISCALL uint32_t (*arg_4)(uint32_t), int32_t arg_5, int32_t arg_6);
+uint32_t __fastcall Map_FindCellInRings(uint32_t search_context, uint32_t center_cell, int32_t radius, uint32_t (*cell_callback)(uint32_t), int32_t horizontal_side, int32_t vertical_side);
 uint32_t RemainsPool_Free(void);
-uint32_t __fastcall Effect_SpawnWreckDebris(void *arg_1, uint32_t arg_2, int32_t arg_3, int32_t arg_4);
-uint32_t __fastcall Effect_SpawnWreck(int32_t arg_1, void *arg_2, uint32_t arg_3, int32_t arg_4);
+uint32_t __fastcall Effect_SpawnWreckDebris(void *position, uint32_t draw_or_sound_word, int32_t image_set, int32_t spread);
+uint32_t __fastcall Effect_SpawnWreck(int32_t wreck_type, void *origin_point, uint32_t draw_or_sound_word, int32_t angle);
 void Image_LoadSmoke(void);
-uint32_t __fastcall Effect_SpawnSmokeEmitter(void *arg_1, uint32_t arg_2);
-uint32_t __fastcall Screen_FilterVirtualKey(uint32_t arg_1, int32_t arg_2);
+uint32_t __fastcall Effect_SpawnSmokeEmitter(void *position, uint32_t owner_id);
+uint32_t __fastcall Screen_FilterVirtualKey(uint32_t virtual_key, int32_t key_pressed);
 uint32_t __fastcall Screen_CopyDescriptorBounds(struct Screen *ctx, const struct ScreenDescriptor *desc);
 uint32_t __fastcall Screen_SetPosition(struct Screen *ctx, const struct tagPOINTS *pos);
-uint32_t __fastcall Table6a5ba8_SetEntryFlag200Or400_4691b0(int32_t arg_1, int32_t arg_2);
-void __stdcall Voice_TimerCallback(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5);
+uint32_t __fastcall Voice_SetFlagByEntry(int32_t sound_id, int32_t flag);
+void __stdcall Voice_TimerCallback(uint32_t timer_id, uint32_t message, uint32_t user_data, uint32_t reserved1, uint32_t reserved2);
 void Voice_ServiceAll(void);
 uint32_t __fastcall Stats_SaveMission(int32_t player, uint32_t value);
 uint32_t MaskedObjects_PruneUnmarked(void);
 uint32_t __fastcall Rect_ClipLine(struct tagPOINTS *first, struct tagPOINTS *second, const struct tagRECT *bounds);
 void Widget_FreeRegistry(void);
-void Armies_ClearObjHeadFields10To18_4195d0(void);
-uint32_t __fastcall Net_ApplyRuleResponse(int32_t arg_1, uint32_t arg_2);
+void Armies_ClearStoredPositions(void);
+uint32_t __fastcall Net_ApplyRuleResponse(int32_t response_packet, uint32_t sender_player_id);
 int32_t __fastcall Dashboard_LoadImages(struct DashboardImageBinding *descs, struct DashboardImageRecord *images);
-uint32_t __fastcall Buffer_CopyRowsBottomUp(void *arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4);
-int32_t __fastcall Point_ComputeDirection(struct tagPOINTS *arg_1, struct tagPOINTS *arg_2, int32_t arg_3);
+uint32_t __fastcall Buffer_CopyRowsBottomUp(void *destination, int32_t source, int32_t pixel_bytes, int32_t row_count);
+int32_t __fastcall Point_ComputeDirection(struct tagPOINTS *first_point, struct tagPOINTS *second_point, int32_t distance);
 int32_t __fastcall Action_Parse(struct ScriptToken *tokens, int32_t count, struct ScriptAction *out);
 int32_t __fastcall CompoundEvent_Parse(char *tokens, int32_t token_count);
 int32_t __fastcall Animator_ParseDefinition(char *tokens, int32_t token_count, struct MapObject *obj);
 int32_t __fastcall Pad_Parse(void *tokens, int32_t count);
-uint32_t __fastcall Widget_ApplyContent(struct Widget *arg_1, uint32_t arg_2);
+uint32_t __fastcall Widget_ApplyContent(struct Widget *widget, uint32_t content_record);
 long Surface_UnlockBack(void);
 void Map_FreeGraphics(void);
 void Map_AdvanceObjectAnimations(void);
 void MapAI_UpdateScriptedEvents(void);
 uint32_t __fastcall Forward_Forward_Obj_UpdateSpeedWordB8ByMode_WithEdx0x51(void *self);
-void __fastcall Trooper_HandleDamage(struct Trooper *unit, int32_t damage, int32_t kind, uint32_t *point, uint32_t source_id);
-void __fastcall Overlay_Close(int32_t arg_1, int32_t arg_2);
+void __fastcall Trooper_HandleDamage(struct Trooper *unit, int32_t damage, int32_t type, uint32_t *point, uint32_t source_id);
+void __fastcall Overlay_Close(int32_t click_x, int32_t click_y);
 void Image_LoadOverlaySet(void);
 uint32_t Surface_ClearBack(void);
 void __fastcall Vehicle_AddTurretAngle(struct Vehicle *obj, int32_t delta);
@@ -4558,19 +4559,19 @@ uint32_t Keywords_DispatchLines(void);
 uint32_t Surface_UnlockMapPixels(void);
 uint32_t __fastcall Projectile_AllocateSprite(struct Projectile *rec, uint32_t army_index, uint32_t unused);
 uint32_t Projectile_AdvanceAndCollide(void);
-uint32_t __fastcall Projectile_CheckFlameHits(int16_t *arg_1, int32_t arg_2);
-uint32_t __fastcall TargetGrid_RegisterObject(int32_t army_idx, uint32_t kind, struct TargetOwner *owner, uint32_t flags);
+uint32_t __fastcall Projectile_CheckFlameHits(int16_t *sample_point, int32_t launch_height);
+uint32_t __fastcall TargetGrid_RegisterObject(int32_t army_idx, uint32_t type, struct TargetOwner *owner, uint32_t flags);
 uint32_t __fastcall Map_AppendClearCell(int32_t cell, int32_t *list);
-uint32_t __fastcall Widget_AppendChild(struct Widget *arg_1, struct Control *arg_2);
+uint32_t __fastcall Widget_AppendChild(struct Widget *group, struct Control *child);
 uint32_t __fastcall Widget_LoadImage(struct Widget *obj, char *name);
 uint64_t Viewport_GetOriginAndSize(void);
 void Display_InitIndicatorRectangles(void);
-int32_t __fastcall Sprite_AllocateCellLinks(int32_t arg_1, int32_t arg_2, struct Sprite *obj, uint32_t grid_type);
+int32_t __fastcall Sprite_AllocateCellLinks(int32_t width, int32_t height, struct Sprite *obj, uint32_t grid_type);
 void __fastcall Sprite_UpdateGridImage(struct Sprite *obj, int32_t grid_type, struct ObjectSpriteImage *img);
-uint32_t __fastcall Obj_Call427f60WithCode3_4306c0(void *self);
+uint32_t __fastcall Vehicle_ForwardSpeedModeStop(void *self);
 uint32_t __fastcall TargetNode_ScoreDistance(int32_t army_idx, struct TargetNode *target, uint32_t origin_pos);
 int32_t __fastcall Weapon_CheckRangeAndLine(struct Weapon *weapon, struct ObjectHeader *shooter, uint32_t target_cell);
-uint32_t __fastcall Point_OffsetByHeadingScaled(int32_t arg_1, int32_t arg_2, uint32_t arg_3);
+uint32_t __fastcall Point_OffsetByHeadingScaled(int32_t heading, int32_t step_distance, uint32_t packed_point);
 void Cursor_LoadImages(void);
 struct IDirectDrawSurface * __fastcall Surface_LoadPixels(void *file, uint32_t size, int32_t width, int32_t height);
 int32_t __fastcall Text_DrawWrappedTextOnSurface(struct IDirectDrawSurface *surface, int32_t x, int32_t y, const char *text, uint32_t font_index, const struct tagSIZE *bounds, uint32_t colour);
@@ -4578,7 +4579,7 @@ void Image_LoadScars(void);
 int32_t __fastcall RecordType4_Update(uint32_t index, struct EffectSlot *effect, struct EffectPool *owner);
 int32_t __fastcall Script_TokenizeLines(const char *src, char *tokens, int32_t max_tokens);
 int32_t __fastcall StateName_FindOrAdd(struct StateName *table, struct StateNameCount *count, const char *name);
-uint32_t __fastcall Widget_ContainsPoint(const struct Widget *arg_1, const struct tagPOINTS *arg_2);
+uint32_t __fastcall Widget_ContainsPoint(const struct Widget *group, const struct tagPOINTS *point);
 uint32_t __fastcall Control_ContainsPoint(struct Control *obj, const struct tagPOINTS *point);
 uint32_t __fastcall Viewport_ApproachSprite(struct Sprite *obj, int32_t flag, int32_t a, int32_t b);
 uint32_t __fastcall GridObject_TestHitThreshold(struct GridObject *obj, int16_t height);
@@ -4588,12 +4589,12 @@ uint32_t List4fe4c0_AdvanceToNextEntry(void);
 uint32_t __fastcall Army_UpdateVehicleAI(uint32_t army_index, int32_t force_update);
 void Path_ExpandNeighbors(void);
 struct GridObject * __fastcall Grid_CollectRectOverlaps(const struct tagRECT *rect, struct CellGrid *grid, struct GridObject *head);
-uint32_t __fastcall Event_DispatchDamageChange(void *arg_1, int32_t arg_2, int32_t arg_3, int32_t arg_4);
+uint32_t __fastcall Event_DispatchDamageChange(void *event_object, int32_t old_health, int32_t new_health, int32_t event_threshold);
 uint32_t __fastcall Projectile_FindImpactAtPoint(struct tagPOINTS *point, struct GridObject **hit);
 uint32_t __fastcall PathFollower_SetTargetAndGetWaypoint(struct PathFollower *path, uint32_t flags, uint32_t target, uint32_t position, uint32_t unused);
 uint32_t __fastcall Object_FireAtTarget(struct MapObject *self, struct MapObject *target);
 uint32_t __fastcall ActionState_ProjectPosition(int32_t action, int32_t alternate, uint32_t direction, int32_t flag, struct ActionState *obj);
-uint32_t __fastcall Trooper_FindOffsetPosition(struct Trooper *unit, int32_t arg_2);
+uint32_t __fastcall Trooper_FindOffsetPosition(struct Trooper *unit, int32_t excluded_cell);
 uint32_t __fastcall Dashboard_AppendWrappedText(char *text, uint32_t value);
 int32_t __fastcall Bitmap_ReadFile(uint32_t file, struct IndexedBitmapHeader *info);
 uint32_t __fastcall Object_SetPointAndCell(struct Sarge *obj, uint32_t a2, uint32_t a3);
@@ -4602,50 +4603,50 @@ int32_t __fastcall Effect_UpdateFireEmitter(uint32_t index, struct EffectSlot *e
 int32_t __fastcall Timer_ScheduleEvent(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5);
 uint32_t __fastcall TreeView_InsertItem(void *hwnd, uint32_t a2, uint32_t a3, int32_t a4);
 uint32_t __fastcall Animator_HandleEvent(struct ScriptAnimator *self, int32_t event, int32_t qualifier);
-void __fastcall AirSupport_DispatchEvent(int32_t kind, uint32_t id, uint32_t arg);
+void __fastcall AirSupport_DispatchEvent(int32_t type, uint32_t id, uint32_t arg);
 uint32_t __fastcall Screen_LoadImage(struct Screen *ctx, char *name);
 uint32_t __fastcall Sprite_SetTargetAngleAndGetSlot(struct Sprite *obj, int32_t frame);
 uint32_t Movie_ExitWithInputDelay(void);
 void Viewport_ScrollRedraw(void);
 void __fastcall Image_Draw(struct Image *image, int32_t x, int32_t y, struct tagRECT *clip);
-uint32_t __fastcall Projectile_SetImpactPointAndPlaySfx(struct Sarge *arg_1, uint16_t arg_2, uint16_t arg_3, int16_t arg_4, int32_t arg_5);
+uint32_t __fastcall Projectile_SetImpactPointAndPlaySfx(struct Sarge *projectile, uint16_t impact_x, uint16_t impact_y, int16_t impact_height, int32_t hit_object);
 uint32_t __fastcall Trooper_AimAndChooseFireMode(struct Trooper *unit, struct ObjectHeader *target, int32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
 uint32_t __fastcall Trooper_MoveToCellCenter(struct Trooper *unit, uint32_t cell);
 uint32_t __fastcall Trooper_SetHeadingAndDestination(struct Trooper *unit, uint32_t unused_edx, uint32_t target, const int16_t *origin);
 int32_t __fastcall Bitmap_ConvertByName(const char *name, struct ConvertedBitmap *output);
 uint32_t __fastcall ArmyItem_Deploy(struct ArmyItem *item, int16_t arg2, uint32_t position, uint32_t arg4, int32_t arg5);
-struct AiKeyEntry * __fastcall ObjectDefinition_FindByKey(int32_t arg_1, int32_t arg_2, int32_t arg_3);
-void __fastcall Trooper_SetModeAndPosition(struct Trooper *arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4);
+struct AiKeyEntry * __fastcall ObjectDefinition_FindByKey(int32_t key_part1, int32_t key_part2, int32_t key_part3);
+void __fastcall Trooper_SetModeAndPosition(struct Trooper *trooper, int32_t mode, uint32_t target_position, uint32_t requested_facing);
 void __fastcall Dashboard_ActivateRegionAtPoint(struct Dashboard *obj, const struct tagPOINT *point, uint32_t arg3);
-uint32_t __fastcall File_ReadExact(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t arg_5, uint32_t arg_6);
+uint32_t __fastcall File_ReadExact(uint32_t destination, uint32_t item_size, uint32_t item_count, uint32_t file_handle, uint32_t unused_arg_5, uint32_t unused_arg_6);
 void __fastcall Weapon_DispatchFire(int32_t army, struct Weapon *obj, const struct tagPOINTS *point, int32_t arg4, uint32_t arg5, int32_t arg6, uint32_t arg7, uint32_t id);
 void __fastcall Object_RecordSighting(struct Sarge *source, struct SightedObject *target);
-void __fastcall Event_RegisterCallback(int32_t arg_1, int32_t arg_2, uint32_t arg_3, uint32_t arg_4);
+void __fastcall Event_RegisterCallback(int32_t event_type, int32_t event_id, uint32_t callback, uint32_t callback_argument);
 void __fastcall Event_DispatchCallbacks(int32_t category, int32_t id, uint32_t arg3, uint32_t arg4, int32_t skip);
-int32_t __fastcall Event_ParseName(char *arg_1, int32_t *arg_2, int32_t *arg_3);
-uint32_t __fastcall Cheat_ProcessKey(uint32_t arg_1, int32_t arg_2);
-void __fastcall Input_UpdateBindingLabelColor(struct Control *arg_1, int32_t arg_2);
-uint32_t __fastcall Control_SetStateColor(struct Control *arg_1, int32_t arg_2, uint32_t arg_3);
+int32_t __fastcall Event_ParseName(char *event_name, int32_t *event_type_out, int32_t *event_id_out);
+uint32_t __fastcall Cheat_ProcessKey(uint32_t key_code, int32_t key_pressed);
+void __fastcall Input_UpdateBindingLabelColor(struct Control *control, int32_t restore_colour);
+uint32_t __fastcall Control_SetStateColor(struct Control *control, int32_t state_index, uint32_t colour_index);
 void __fastcall Screen_ApplyDescriptor(struct Screen *context, const struct ScreenDescriptor *desc);
 uint32_t __fastcall Input_RefreshKeyboardBindingRows(struct Screen *context, uint32_t mode, int32_t move);
-uint32_t __fastcall Voice_ReadNext(struct VoiceChannel *arg_1, void *arg_2, uint32_t arg_3, uint32_t arg_4);
-void __fastcall Army_ReleaseRoster(int32_t arg_1, int32_t arg_2);
+uint32_t __fastcall Voice_ReadNext(struct VoiceChannel *channel, void *buffer, uint32_t byte_count, uint32_t play_cursor);
+void __fastcall Army_ReleaseRoster(int32_t army_index, int32_t remove_player);
 int32_t __fastcall Voice_PresentSelectedLine(int32_t arg1, int32_t use_config);
-void __fastcall Grid_ApplyAreaDamage(int16_t arg_1, int16_t arg_2, const int16_t *arg_3, int32_t arg_4, int32_t arg_5, struct GridObject *arg_6, uint32_t arg_7, uint32_t arg_8);
+void __fastcall Grid_ApplyAreaDamage(int16_t center_x, int16_t center_y, const int16_t *area_bounds, int32_t damage_type, int32_t damage_scale, struct GridObject *excluded_object, uint32_t unknown_unused_argument, uint32_t source_id);
 int32_t __fastcall Explosion_StartWithSfx(uint32_t x, uint32_t y, uint32_t sequence, uint32_t arg4, uint32_t arg5, int32_t arg6, uint32_t arg7, int32_t arg8, int32_t arg9, uint32_t arg10, int32_t sound);
-void __fastcall Trooper_CalculateAim(struct Trooper *arg_1, uint32_t arg_2);
-void __fastcall Trooper_UpdateWaypoint(struct Trooper *arg_1, struct ObjectHeader *arg_2);
-uint32_t __stdcall Point_GetCellCornerTowardPoint(uint32_t arg_1, uint32_t arg_2);
+void __fastcall Trooper_CalculateAim(struct Trooper *trooper, uint32_t base_angle);
+void __fastcall Trooper_UpdateWaypoint(struct Trooper *trooper, struct ObjectHeader *target_object);
+uint32_t __stdcall Point_GetCellCornerTowardPoint(uint32_t origin_packed_point, uint32_t toward_packed_point);
 uint32_t Range_GetSweepPercent(void);
-void __fastcall Viewport_ScrollWithCursor(int16_t arg_1, int16_t arg_2);
-uint64_t __fastcall Weapon_ComputeFireAngleAndRange(struct Weapon *arg_1, void *arg_2, int32_t arg_3, struct ObjectHeader *arg_4);
+void __fastcall Viewport_ScrollWithCursor(int16_t delta_x, int16_t delta_y);
+uint64_t __fastcall Weapon_ComputeFireAngleAndRange(struct Weapon *weapon, void *first_point, int32_t base_angle, struct ObjectHeader *target_object);
 void Sarge_SyncAction(void);
-void __fastcall Sarge_PickUpItemAndNotify(struct Sarge *arg_1, struct MapObject *arg_2, int32_t arg_3);
-uint32_t __fastcall Sarge_SendSlotItemMessage(struct Sarge *arg_1, int32_t arg_2, uint32_t arg_3);
-uint32_t __fastcall Object_IsCellWithinDistance(struct ObjectHeader *arg_1, uint32_t arg_2);
-void __fastcall Effect_SpawnDirectionalDebris(void *arg_1, int32_t arg_2, uint32_t arg_3);
-void __fastcall Effect_SpawnFlash(uint32_t x, uint32_t y, int32_t direction, int32_t slot_kind, uint32_t arg5);
-int32_t __fastcall RecordType2_Update(uint32_t arg_1, struct EffectSlot *arg_2, void *arg_3);
+void __fastcall Sarge_PickUpItemAndNotify(struct Sarge *sarge, struct MapObject *pickup_object, int32_t suppress_sound);
+uint32_t __fastcall Sarge_SendSlotItemMessage(struct Sarge *sarge, int32_t item_slot, uint32_t drop_position);
+uint32_t __fastcall Object_IsCellWithinDistance(struct ObjectHeader *object, uint32_t target_cell);
+void __fastcall Effect_SpawnDirectionalDebris(void *position, int32_t direction_angle, uint32_t draw_or_sound_word);
+void __fastcall Effect_SpawnFlash(uint32_t x, uint32_t y, int32_t direction, int32_t slot_type, uint32_t arg5);
+int32_t __fastcall RecordType2_Update(uint32_t slot_index, struct EffectSlot *entry, void *pool);
 uint32_t Game_HandleEscapeKey(void);
 void __fastcall NullState_Enter(int prev_state);
 void __fastcall NullState_Leave(int next_state);

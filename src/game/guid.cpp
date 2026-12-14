@@ -120,7 +120,7 @@ uint32_t AM_FASTCALL Guid_ParseWideString(uint32_t wide_string, void *output_gui
 
     Text_ConvertWideToMultibyte(&narrow_buffer, (void *)(wide_string), 0x40);
     if (narrow_buffer != 0x7b) {
-        return 0x80004005;
+        return E_FAIL;
     }
 
     Hex_ParseBytes((unsigned char *)(4), (char ** )(1), 0, 0);
@@ -133,7 +133,7 @@ uint32_t AM_FASTCALL Guid_ParseWideString(uint32_t wide_string, void *output_gui
         ((int32_t *)guid_bytes)[1] = 0;
         ((int32_t *)guid_bytes)[2] = 0;
         ((int32_t *)guid_bytes)[3] = 0;
-        return 0x80004005;
+        return E_FAIL;
     }
 
     return 0;

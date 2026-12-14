@@ -13,12 +13,12 @@
 #include "platform_audio.h"
 
 /* 0x418420 */
-uint32_t Sprite::Sprite_RecordVehicleAndClear(void)
+uint32_t Sprite::RecordVehicleAndClear(void)
 {
     struct Sprite * sprite = this;
     struct Vehicle *param = (struct Vehicle *)sprite->message_id;
-    ((struct Vehicle *)(param))->Vehicle_ClearRegisteredFootprint();
-    ((struct Sprite *)(sprite))->Sprite_ClearFrameCallback();
+    ((struct Vehicle *)(param))->ClearRegisteredFootprint();
+    ((struct Sprite *)(sprite))->ClearFrameCallback();
     ((struct ObjUntyped *)(param))->MaskedObjects_AppendFromVehicle();
     Vehicle_RegisterFootprint(param, 1);
     param->deployment_state = 3;
@@ -26,40 +26,40 @@ uint32_t Sprite::Sprite_RecordVehicleAndClear(void)
 }
 
 /* 0x418460 */
-int32_t AM_FASTCALL Vehicle_ApplyDamage(void *vehicle, int32_t damage, int32_t weapon_kind, uint32_t impact_point, int32_t attacker_id)
+int32_t AM_FASTCALL Vehicle_ApplyDamage(void *vehicle, int32_t damage, int32_t weapon_type, uint32_t impact_point, int32_t attacker_id)
 {
     struct Vehicle *obj = (struct Vehicle *)vehicle;
     int32_t damage_amount = damage;
-    int32_t army_index = (int32_t)((obj->object_id >> 26) & 7) - 1;
+    int32_t army_index = (int32_t)OBJID_ARMY_PLUS1(obj->object_id) - 1;
     int32_t old_hp, keep;
     struct ArmyItem *other;
 
     if (obj->driver != NULL && g_invulnerability != 0 && army_index == 0)
         return (int16_t)obj->hit_points;
     old_hp = (int16_t)obj->hit_points;
-    if (weapon_kind == 6) {
+    if (weapon_type == WEAPON_LARGE_CANNON) {
         Audio_PlaySfxAtObject(0x3fd, (int32_t)(uintptr_t)obj);
         Effect_SpawnRandomDebris(impact_point, ((struct ObjUntyped *)(army_index))->Army_GetSlotRemap(), 0);
     }
     if (((struct ObjUntyped *)(army_index))->Army_IsLocallyControlled() == 0) {
-        Net_QueueVehicleDamage((const uint32_t *)obj, (uint32_t)damage_amount, (uint32_t)weapon_kind,
+        Net_QueueVehicleDamage((const uint32_t *)obj, (uint32_t)damage_amount, (uint32_t)weapon_type,
                             (const struct PositionPair *)(uintptr_t)impact_point);
         return (int16_t)obj->hit_points;
     }
     other = (struct ArmyItem *)((struct ObjUntyped *)(attacker_id))->ObjectId_Find();
     if (other != NULL) {
-        if (((other->object_id >> 22) & 0xf) - 1 == 4)
+        if (OBJID_TYPE(other->object_id) - 1 == OBJ_TYPE_TROOPER - 1)
             other = other->parent_unit;
         ArmyItem_ChooseDefenderTarget(other, (struct ArmyItem *)obj);
     }
     if (old_hp == 0)
         return 0;
     if ((int16_t)obj->hit_points <= damage_amount) {
-        ((struct Vehicle *)(obj))->Vehicle_Destroy();
-        if ((((uint32_t)attacker_id >> 22) & 0xf) - 1 == 5)
-            g_armies[(int32_t)(((uint32_t)attacker_id >> 26) & 7) - 1].trooper_kills++;
+        ((struct Vehicle *)(obj))->Destroy();
+        if (OBJID_TYPE((uint32_t)attacker_id) - 1 == OBJ_TYPE_SARGE - 1)
+            g_armies[(int32_t)OBJID_ARMY_PLUS1((uint32_t)attacker_id) - 1].trooper_kills++;
     } else {
-        if (weapon_kind == 7 && damage_amount > 1) {
+        if (weapon_type == WEAPON_MEDIUM_MACHINE_GUN && damage_amount > 1) {
             keep = damage_amount;
             if ((lib_rand() & 0xff) < 0x60)
                 keep = damage_amount - 1;
@@ -76,32 +76,32 @@ int32_t AM_FASTCALL Vehicle_ApplyDamage(void *vehicle, int32_t damage, int32_t w
 }
 
 /* 0x4185f0 */
-uint32_t Vehicle::Vehicle_Destroy(void)
+uint32_t Vehicle::Destroy(void)
 {
     struct Vehicle * self = this;
     int32_t army_plus_one = OBJID_ARMY_PLUS1(self->object_id);
     struct Sprite *sprites = self->sprites;
     self->deployment_state = 2;
     self->hit_points = 0;
-    ++AM_AT(uint32_t, (uintptr_t)a_4f7800 + army_plus_one * sizeof(struct Army));
+    ++AM_AT(uint32_t, (uintptr_t)g_armySlotSecondStatTotalBase + army_plus_one * sizeof(struct Army));
 
     if (self->target_node != NULL) {
-        Nop_41d340();
+        Armies_NopBracket();
         ((struct ObjUntyped *)(self->target_node))->NodeList_UnlinkOwner();
         self->target_node = NULL;
-        Nop_41d340();
+        Armies_NopBracket();
     }
 
     self->requested_speed = 0;
     sprites[0].speed = 0;
     Sprite_SetNextSequence(&sprites[0], 0x55);
     Sprite_SetNextSequence(&sprites[1], 0);
-    Sprite_SetFrameCallback(sprites, (AM_THISCALL void (*)(struct Sprite *))(void *)am_fnaddr_of(&Sprite::Sprite_RecordVehicleAndClear), 0, 0x54);
-    Effect_SpawnWreckDebrisPair((int32_t)((self->object_id >> 16) & 0x3f) - 1,
+    Sprite_SetFrameCallback(sprites, (void (*)(struct Sprite *))(void *)am_fnaddr_of(&Sprite::RecordVehicleAndClear), 0, 0x54);
+    Effect_SpawnWreckDebrisPair((int32_t)OBJID_SUBTYPE(self->object_id) - 1,
               (uintptr_t)&sprites->packed_point, sprites->draw_or_sound_word);
-    ((struct Vehicle *)(self))->Vehicle_ClearRegisteredFootprint();
+    ((struct Vehicle *)(self))->ClearRegisteredFootprint();
     self->stored_position = self->packed_point;
-    Object_SetPositionAndNotifyScripts((uintptr_t)self, (uintptr_t)a_4e3aa4);
+    Object_SetPositionAndNotifyScripts((uintptr_t)self, (uintptr_t)g_emptyPositionAddress);
 
     if (((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(self->object_id) - 1))->Army_IsLocallyControlled()) {
         ((struct Vehicle *)(self))->Net_QueueVehicleUnlink();
@@ -109,9 +109,9 @@ uint32_t Vehicle::Vehicle_Destroy(void)
     }
 
     struct Sarge *region = ((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(self->object_id) - 1))->Army_GetSarge();
-    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(region->field_0x000) - 1))->Army_IsLocallyControlled()
+    if (((struct ObjUntyped *)(OBJID_ARMY_PLUS1(region->object_id) - 1))->Army_IsLocallyControlled()
         && region->vehicle == self) {
-        ((struct Sarge *)(region))->Sarge_ExitVehicle();
+        ((struct Sarge *)(region))->ExitVehicle();
     }
 
     struct Army *army = Army_Get((int32_t)OBJID_ARMY_PLUS1(self->object_id) - 1);
@@ -153,8 +153,8 @@ uint32_t AM_FASTCALL Vehicle_ControlLoopedAudio(int32_t vehicle_ptr, int32_t aud
         if (handle != -1)
             return Audio_SetChannelVolumePercent(handle, volume_percent, 0);
 
-        const int32_t *sound_ids = (const int *)(a_4b2b50);
-        int32_t type_index = (int32_t)((vehicle_id >> 16) & 0x3f) - 1;
+        const int32_t *sound_ids = (const int *)(g_vehicleLoopedSoundIds);
+        int32_t type_index = (int32_t)OBJID_SUBTYPE(vehicle_id) - 1;
         int32_t sound_id = sound_ids[type_index];
         uint32_t result = ((struct ObjUntyped *)(sound_id))->Audio_FindActiveSoundBySoundId();
         int missing = result == UINT32_MAX;
@@ -213,7 +213,7 @@ void Sarge_ToggleVehicle(void)
     if (vehicle != NULL) {
         if (vehicle->requested_speed == 0) {
             Vehicle_ControlLoopedAudio((int32_t)vehicle, 6);
-            ((struct Sarge *)(sarge))->Sarge_ExitVehicle();
+            ((struct Sarge *)(sarge))->ExitVehicle();
         }
         return;
     }
@@ -259,7 +259,7 @@ int32_t AM_FASTCALL Army_CollectItemsByType(uint32_t army_index, int32_t vehicle
         struct ArmyItem *item = army->vehicle_items[i];
         if (item->trooper_count == 0) {
             uint32_t vehicle_id = item->object_id;
-            int32_t type_index = (int32_t)((vehicle_id >> 16) & 0x3f) - 1;
+            int32_t type_index = (int32_t)OBJID_SUBTYPE(vehicle_id) - 1;
             if (type_index == vehicle_type) {
                 *matches = vehicle_id;
                 matches++;
@@ -302,7 +302,7 @@ void Army_ResetStorage(void)
 {
     g_armyResetCounter = 0;
     g_scenarioGroups = 0;
-    memset(g_armySlotStorage, 0, 0x19e8 * 4);
+    memset(g_armySlotStorage, 0, ARMY_SIZE * 4);
 }
 
 /* 0x418b00 */

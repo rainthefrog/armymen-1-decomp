@@ -11,13 +11,13 @@
 #include "globals_auto.h"
 
 /* 0x438120 */
-uint32_t AM_FASTCALL Net_QueueSoundMessage(uint32_t arg_1, uint32_t arg_2, uint32_t arg_3, uint32_t arg_4, uint32_t sound_id)
+uint32_t AM_FASTCALL Net_QueueSoundMessage(uint32_t position_x, uint32_t position_y, uint32_t explosion_sequence, uint32_t defer_sound, uint32_t sound_id)
 {
 
-    uint16_t v_si = (uint16_t)(arg_1 & 0xffff);
-    uint16_t v_di = (uint16_t)(arg_2 & 0xffff);
-    uint8_t v_cl = (uint8_t)(arg_3 & 0xff);
-    uint8_t v_al = (uint8_t)(arg_4 & 0xff);
+    uint16_t v_si = (uint16_t)(position_x & 0xffff);
+    uint16_t v_di = (uint16_t)(position_y & 0xffff);
+    uint8_t v_cl = (uint8_t)(explosion_sequence & 0xff);
+    uint8_t v_al = (uint8_t)(defer_sound & 0xff);
     uint32_t packed_sound_id = sound_id;
 
     ObjectId_Pack(0, 3, 6, 0);
@@ -41,8 +41,8 @@ uint32_t ObjectMessage::Object_PlayMessageSound(void)
 {
     struct ObjectMessage * sound_message = this;
     return (uint32_t)Explosion_StartWithSfx(
-        ((uint32_t)(uintptr_t)sound_message & 0xFFFF0000u) | sound_message->payload.k4.field_0x00c,
-        sound_message->payload.k4.field_0x00e,
+        ((uint32_t)(uintptr_t)sound_message & 0xFFFF0000u) | sound_message->payload.k4.position_x,
+        sound_message->payload.k4.position_y,
         sound_message->payload.k4.explosion_sequence,
         0,
         0,
@@ -58,26 +58,26 @@ uint32_t ObjectMessage::Object_PlayMessageSound(void)
 uint32_t ObjectMessage::Net_DispatchSoundMessage(void)
 {
     struct ObjectMessage * object_message = this;
-    uint32_t loc_0;
-    uint32_t loc_4;
-    uint32_t loc_8;
-    uint32_t sound_kind;
+    uint32_t army_index;
+    uint32_t kind_index;
+    uint32_t object_index;
+    uint32_t sound_type;
     uint32_t dispatch_result;
 
-    dispatch_result = ObjectId_Unpack(object_message->object_id, &loc_0, &loc_4, &sound_kind, &loc_8);
-    if (sound_kind == 6)
+    dispatch_result = ObjectId_Unpack(object_message->object_id, &army_index, &kind_index, &sound_type, &object_index);
+    if (sound_type == 6)
         dispatch_result = ((struct ObjectMessage *)(object_message))->Object_PlayMessageSound();
     return dispatch_result;
 }
 
 /* 0x4381f0 */
-uint32_t ReturnConst_0_4381f0(void)
+uint32_t NetMessage_ReturnZero(void)
 {
     return 0;
 }
 
 /* 0x438200 */
-uint32_t Nop_438200(void)
+uint32_t NetMessage_Nop1(void)
 {
     return 0;
 }
@@ -96,7 +96,7 @@ uint32_t AM_FASTCALL Object_PlaceAndRegister(uint32_t unused_param, int32_t plac
     obj->stored_position_x = source->x;
     obj->stored_position_y = source->y;
 
-    owner_index = ((int32_t)obj->field_0x000 >> 0x1a) & 7;
+    owner_index = ((int32_t)obj->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK;
     node_result = NodeList_LinkOwner((uint32_t)(owner_index - 1), 6,
         (struct TargetOwner *)(uintptr_t)obj, 0x8000000);
     return node_result != 0 ? 1U : 0U;
@@ -111,17 +111,17 @@ uint32_t ArmyItem::Object_AimAtLinkedTarget(void)
 
     if ((game->flags & 0x08000000u) != 0 && ((struct ObjUntyped *)((int32_t)(uintptr_t)army_item))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull() != 0) {
         int32_t range_limit = (int32_t)((struct ObjUntyped *)((void *)army_item))->Object_GetWeaponRange();
-        uint32_t linked_range = Obj_CallFn43b020OnField0x10IfNonNull_4232f0(game);
+        uint32_t linked_range = Game_GetFrameHandlerRange(game);
         if (range_limit < (int32_t)linked_range) {
             range_limit = (int32_t)linked_range;
         }
         int32_t object_limit = (int32_t)((struct Trooper *)((struct Trooper *)(uintptr_t)army_item->link_object))->Point_ApproximateDistance();
         if (object_limit < range_limit) {
             uint32_t source_point = (uint32_t)army_item->position;
-            uint32_t local_to = TargetNode_GetTargetPosition(
+            uint32_t target_position = TargetNode_GetTargetPosition(
                 (int32_t)(uintptr_t)army_item->link_object, source_point);
             uint32_t angle = Math_GetPointAngle((const int16_t *)&source_point,
-                                       (const int16_t *)&local_to);
+                                       (const int16_t *)&target_position);
             Object_StoreAimAngle((struct Sprite *)(uintptr_t)army_item, (uint16_t)(int16_t)angle);
             aim_updated = 1;
         }
@@ -155,7 +155,7 @@ static uint32_t direction_index(int32_t dy, int32_t distance)
 /* 0x4382f0 */
 uint32_t AM_FASTCALL Object_FireAtTarget(struct MapObject *firing_object, struct MapObject *target_object)
 {
-    uint32_t army_occupied = ((struct ObjUntyped *)((int32_t)((firing_object->object_id >> 26) & 7) - 1))->Army_IsLocallyControlled();
+    uint32_t army_occupied = ((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(firing_object->object_id) - 1))->Army_IsLocallyControlled();
     if ((army_occupied && firing_object->hit_points <= 0) || !target_object)
         return army_occupied;
     if (!firing_object->weapon)
@@ -167,7 +167,7 @@ uint32_t AM_FASTCALL Object_FireAtTarget(struct MapObject *firing_object, struct
     int32_t max_range = ((struct ObjUntyped *)(firing_object->weapon->type))->Weapon_GetMaxRange();
     int32_t min_range = ((struct ObjUntyped *)(firing_object->weapon->type))->Weapon_GetMinRange();
     if (target_distance < min_range || target_distance > max_range) {
-        army_occupied = ((struct ObjUntyped *)((int32_t)((firing_object->object_id >> 26) & 7) - 1))->Army_IsLocallyControlled();
+        army_occupied = ((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(firing_object->object_id) - 1))->Army_IsLocallyControlled();
         if (army_occupied)
             return army_occupied;
     }
@@ -195,16 +195,16 @@ uint32_t AM_FASTCALL Object_FireAtTarget(struct MapObject *firing_object, struct
     uint32_t firing_object_id = firing_object->object_id;
     struct Weapon *weapon = firing_object->weapon;
     firing_object->target = target_object;
-    Weapon_DispatchFire((int32_t)((firing_object_id >> 26) & 7) - 1, weapon, &point,
+    Weapon_DispatchFire((int32_t)OBJID_ARMY_PLUS1(firing_object_id) - 1, weapon, &point,
               0x60, (uint8_t)shot_direction, firing_distance, 0, firing_object_id);
 
     ((struct ObjUntyped *)((uintptr_t)firing_object))->Object_StoreAllArmySightings();
-    army_occupied = ((struct ObjUntyped *)((int32_t)((firing_object->object_id >> 26) & 7) - 1))->Army_IsLocallyControlled();
+    army_occupied = ((struct ObjUntyped *)((int32_t)OBJID_ARMY_PLUS1(firing_object->object_id) - 1))->Army_IsLocallyControlled();
     return army_occupied ? ((struct MapObject *)(firing_object))->Net_QueueTargetMessage() : army_occupied;
 }
 
 /* 0x438490 */
-uint32_t Nop_438490(void)
+uint32_t NetMessage_Nop2(void)
 {
     return 0;
 }
@@ -212,11 +212,11 @@ uint32_t Nop_438490(void)
 /* 0x4384a0 */
 uint32_t ObjUntyped::Map_FindObjectById(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
-    uint32_t candidate_index = arg_1 & 0xffff;
+    uint32_t object_id = (uint32_t)this;
+    uint32_t potential_target_index = object_id & 0xffff;
     struct MapObject *base = g_mapObjects;
-    struct MapObject *entry = &base[candidate_index];
-    if (entry->object_id == arg_1) {
+    struct MapObject *entry = &base[potential_target_index];
+    if (entry->object_id == object_id) {
         return (uint32_t)entry;
     }
     int32_t map_object_count = g_mapObjectCount;
@@ -226,7 +226,7 @@ uint32_t ObjUntyped::Map_FindObjectById(void)
     struct MapObject *p = base;
     int32_t scan_index = 0;
     while (scan_index < map_object_count) {
-        if (p->object_id == arg_1) {
+        if (p->object_id == object_id) {
             return (uint32_t)&base[scan_index];
         }
         p++;
@@ -242,7 +242,7 @@ uint32_t MapObject::Net_QueueTargetMessage(void)
     struct {
         struct Message425330 hdr;
         uint32_t target_id;
-        uint32_t field_0x00c;
+        uint32_t padding_0x00c;
     } msg = {0};
     uint32_t mapped_target_id;
 
@@ -279,7 +279,7 @@ uint32_t ObjUntyped::NetMessage_FindRecordAndDispatch(void)
     uint32_t map_object;
     map_object = ((struct ObjUntyped *)(object_id))->Map_FindObjectById();
     if (map_object == 0) {
-        goto	loc_4385ac;
+        goto	done;
     }
     uint16_t message_subtype;
     message_subtype = obj->leading_word;
@@ -290,6 +290,6 @@ uint32_t ObjUntyped::NetMessage_FindRecordAndDispatch(void)
     } else {
         return (uint32_t)((struct ObjectMessage *)((int32_t)obj))->Net_DispatchMapObjectMessage();
     }
-loc_4385ac:
+done:
     return 0;
 }

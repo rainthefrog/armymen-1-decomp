@@ -16,7 +16,7 @@ uint32_t Palette_ResetSystemUse(void)
 {
     HDC screen_dc;
     screen_dc = imp_GetDC((HWND)0);
-    imp_SetSystemPaletteUse(screen_dc, 2);
+    imp_SetSystemPaletteUse(screen_dc, SYSPAL_NOSTATIC);
     imp_SetSystemPaletteUse(screen_dc, 1);
     return (uint32_t)imp_ReleaseDC((HWND)0, screen_dc);
 }

@@ -11,14 +11,14 @@
 #include "globals_auto.h"
 
 /* 0x427d40 */
-int32_t Vehicle::Vehicle_GetForwardSpeedLimit(void)
+int32_t Vehicle::GetForwardSpeedLimit(void)
 {
     struct Vehicle * vehicle = this;
     return (int16_t)vehicle->forward_speed_limit;
 }
 
 /* 0x427d50 */
-uint32_t Vehicle::Vehicle_GetSteeringFlags(uint32_t destination_point)
+uint32_t Vehicle::GetSteeringFlags(uint32_t destination_point)
 {
     struct Vehicle * vehicle = this;
     union {
@@ -56,7 +56,7 @@ uint32_t Vehicle::Vehicle_GetSteeringFlags(uint32_t destination_point)
 }
 
 /* 0x427dd0 */
-uint32_t Vehicle::Vehicle_GetTurretTurnCommand(uint32_t target_point)
+uint32_t Vehicle::GetTurretTurnCommand(uint32_t target_point)
 {
     struct Vehicle * vehicle = this;
     union {
@@ -108,10 +108,10 @@ uint32_t ObjUntyped::Army_GetRecordField74ById(void)
     uint32_t record_or_result;
     record_or_result = (uint32_t)((struct ObjUntyped *)(record_id))->Army_FindItemById();
     if (record_or_result == 0) {
-        goto	loc_427f3f;
+        goto	return_lookup_payload;
     }
     lookup_payload = ((struct NetConnection *)record_or_result)->record_lookup_payload;
-loc_427f3f:
+return_lookup_payload:
     record_or_result = lookup_payload;
     return record_or_result;
 }
@@ -135,10 +135,10 @@ uint32_t AM_FASTCALL Vehicle_TurnTurretRelativeToBody(struct Vehicle *vehicle, u
 }
 
 /* 0x427f80 */
-uint32_t ObjUntyped::a_5042c4_Get_427f80(void)
+uint32_t ObjUntyped::WeaponTypes_GetEntry(void)
 {
     int32_t entry_index = (int32_t)this;
-    return ((uint32_t *)a_5042c4)[entry_index];
+    return ((uint32_t *)g_targetAimAngleTable)[entry_index];
 }
 
 /* 0x427f90 */

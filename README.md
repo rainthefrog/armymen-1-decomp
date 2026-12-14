@@ -94,7 +94,7 @@ tools/inputs/     unpackers for the VC5 CD image and the DirectX 5 SDK installer
 
 ## Status
 
-Functions with an address marker in `src/`: 3033. Build result: see `tools/build/summary.py` output (0 compile errors, 0 unresolved symbols).
+Functions with an address marker in `src/`: 3034. Build result: see `tools/build/summary.py` output (0 compile errors, 0 unresolved symbols).
 
 ## How the names and code were made
 

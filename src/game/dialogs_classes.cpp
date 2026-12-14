@@ -3,54 +3,54 @@
 #include "dialog_glue.h"
 #include "dialog_glue_dlg.h"
 
-class ConnectionDlg : public CDialog {
+class ProviderDialog : public CDialog {
 public:
-    ConnectionDlg(CWnd *pParent = NULL);
-    virtual ~ConnectionDlg();
+    ProviderDialog(CWnd *pParent = NULL);
+    virtual ~ProviderDialog();
     uint32_t list_index;
 protected:
     virtual void DoDataExchange(CDataExchange *pDX);
     virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam);
     virtual BOOL OnInitDialog();
-    afx_msg void Command_44f580();
-    afx_msg void Command_44f480();
-    afx_msg void Command_44f4a0();
-    afx_msg void Command_44f5c0();
+    afx_msg void OnCancelClicked();
+    afx_msg void OnBackClicked();
+    afx_msg void OnNextClicked();
+    afx_msg void OnProviderListSelChange();
     afx_msg void OnMove(int x, int y);
     DECLARE_MESSAGE_MAP()
 };
 
-ConnectionDlg::ConnectionDlg(CWnd *pParent) : CDialog(0x81, pParent)
+ProviderDialog::ProviderDialog(CWnd *pParent) : CDialog(0x81, pParent)
 {
     list_index = 0;
 }
-ConnectionDlg::~ConnectionDlg() {}
-void ConnectionDlg::DoDataExchange(CDataExchange *) {}
-BEGIN_MESSAGE_MAP(ConnectionDlg, CDialog)
-    ON_COMMAND(2, Command_44f580)
-    ON_COMMAND(1016, Command_44f480)
-    ON_COMMAND(1017, Command_44f4a0)
-    ON_CONTROL(1, 0x3fd, Command_44f5c0)
+ProviderDialog::~ProviderDialog() {}
+void ProviderDialog::DoDataExchange(CDataExchange *) {}
+BEGIN_MESSAGE_MAP(ProviderDialog, CDialog)
+    ON_COMMAND(2, OnCancelClicked)
+    ON_COMMAND(1016, OnBackClicked)
+    ON_COMMAND(1017, OnNextClicked)
+    ON_CONTROL(1, 0x3fd, OnProviderListSelChange)
     ON_WM_MOVE()
 END_MESSAGE_MAP()
-LRESULT ConnectionDlg::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
+LRESULT ProviderDialog::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    return (LRESULT)DialogGlue_44f250(DLG_SELF, message, wParam, lParam);
+    return (LRESULT)DialogGlue_ProviderDialog_FilterScreenSaver(DLG_SELF, message, wParam, lParam);
 }
-BOOL ConnectionDlg::OnInitDialog()
+BOOL ProviderDialog::OnInitDialog()
 {
-    return (BOOL)DialogGlue_44f300(DLG_SELF);
+    return (BOOL)DialogGlue_ProviderDialog_InitProviderList(DLG_SELF);
 }
-void ConnectionDlg::Command_44f580() { DialogGlue_44f580(DLG_SELF); }
-void ConnectionDlg::Command_44f480() { DialogGlue_44f480(DLG_SELF); }
-void ConnectionDlg::Command_44f4a0() { DialogGlue_44f4a0(DLG_SELF); }
-void ConnectionDlg::Command_44f5c0() { DialogGlue_44f5c0(DLG_SELF); }
-void ConnectionDlg::OnMove(int x, int y) { DialogGlue_44f5e0(DLG_SELF, x, y); }
+void ProviderDialog::OnCancelClicked() { DialogGlue_ProviderDialog_OnCancelClicked(DLG_SELF); }
+void ProviderDialog::OnBackClicked() { DialogGlue_ProviderDialog_OnBackClicked(DLG_SELF); }
+void ProviderDialog::OnNextClicked() { DialogGlue_ProviderDialog_OnNextClicked(DLG_SELF); }
+void ProviderDialog::OnProviderListSelChange() { DialogGlue_ProviderDialog_OnProviderListSelChange(DLG_SELF); }
+void ProviderDialog::OnMove(int x, int y) { DialogGlue_ProviderDialog_RedrawMainWindowOnMove(DLG_SELF, x, y); }
 
-class vt_4a1338 : public CDialog {
+class ConnectionStatusDialog : public CDialog {
 public:
-    vt_4a1338(CWnd *pParent = NULL);
-    virtual ~vt_4a1338();
+    ConnectionStatusDialog(CWnd *pParent = NULL);
+    virtual ~ConnectionStatusDialog();
 protected:
     virtual void DoDataExchange(CDataExchange *pDX);
     virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam);
@@ -58,236 +58,236 @@ protected:
     DECLARE_MESSAGE_MAP()
 };
 
-vt_4a1338::vt_4a1338(CWnd *pParent) : CDialog(0x72, pParent)
+ConnectionStatusDialog::ConnectionStatusDialog(CWnd *pParent) : CDialog(0x72, pParent)
 {
 }
-vt_4a1338::~vt_4a1338() {}
-void vt_4a1338::DoDataExchange(CDataExchange *) {}
-BEGIN_MESSAGE_MAP(vt_4a1338, CDialog)
+ConnectionStatusDialog::~ConnectionStatusDialog() {}
+void ConnectionStatusDialog::DoDataExchange(CDataExchange *) {}
+BEGIN_MESSAGE_MAP(ConnectionStatusDialog, CDialog)
 END_MESSAGE_MAP()
-LRESULT vt_4a1338::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
+LRESULT ConnectionStatusDialog::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    return (LRESULT)DialogGlue_44f610(DLG_SELF, message, wParam, lParam);
+    return (LRESULT)DialogGlue_BaseInitDialog_FilterScreenSaver(DLG_SELF, message, wParam, lParam);
 }
-BOOL vt_4a1338::OnInitDialog()
+BOOL ConnectionStatusDialog::OnInitDialog()
 {
-    return (BOOL)DialogGlue_44f6c0(DLG_SELF);
+    return (BOOL)DialogGlue_BaseInitDialog_Init(DLG_SELF);
 }
 
-class vt_4a1410 : public CDialog {
+class NetworkRoleDialog : public CDialog {
 public:
-    vt_4a1410(CWnd *pParent = NULL);
-    virtual ~vt_4a1410();
+    NetworkRoleDialog(CWnd *pParent = NULL);
+    virtual ~NetworkRoleDialog();
     uint32_t radio_choice;
     uint8_t unknown_0x060[8];
 protected:
     virtual void DoDataExchange(CDataExchange *pDX);
     virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam);
     virtual BOOL OnInitDialog();
-    afx_msg void Command_44f930();
-    afx_msg void Command_44f950();
-    afx_msg void Command_44f990();
-    afx_msg void Command_44f820();
-    afx_msg void Command_44f810();
+    afx_msg void OnCancelClicked();
+    afx_msg void OnStartWarClicked();
+    afx_msg void OnJoinFrayClicked();
+    afx_msg void OnNextClicked();
+    afx_msg void OnBackClicked();
     afx_msg void OnMove(int x, int y);
     DECLARE_MESSAGE_MAP()
 };
 
-vt_4a1410::vt_4a1410(CWnd *pParent) : CDialog(0x6c, pParent)
+NetworkRoleDialog::NetworkRoleDialog(CWnd *pParent) : CDialog(0x6c, pParent)
 {
 }
-vt_4a1410::~vt_4a1410() {}
-void vt_4a1410::DoDataExchange(CDataExchange *) {}
-BEGIN_MESSAGE_MAP(vt_4a1410, CDialog)
-    ON_COMMAND(2, Command_44f930)
-    ON_COMMAND(1027, Command_44f950)
-    ON_COMMAND(1028, Command_44f990)
-    ON_COMMAND(1017, Command_44f820)
-    ON_COMMAND(1016, Command_44f810)
+NetworkRoleDialog::~NetworkRoleDialog() {}
+void NetworkRoleDialog::DoDataExchange(CDataExchange *) {}
+BEGIN_MESSAGE_MAP(NetworkRoleDialog, CDialog)
+    ON_COMMAND(2, OnCancelClicked)
+    ON_COMMAND(1027, OnStartWarClicked)
+    ON_COMMAND(1028, OnJoinFrayClicked)
+    ON_COMMAND(1017, OnNextClicked)
+    ON_COMMAND(1016, OnBackClicked)
     ON_WM_MOVE()
 END_MESSAGE_MAP()
-LRESULT vt_4a1410::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
+LRESULT NetworkRoleDialog::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    return (LRESULT)DialogGlue_44f6d0(DLG_SELF, message, wParam, lParam);
+    return (LRESULT)DialogGlue_NetworkRoleDialog_FilterScreenSaver(DLG_SELF, message, wParam, lParam);
 }
-BOOL vt_4a1410::OnInitDialog()
+BOOL NetworkRoleDialog::OnInitDialog()
 {
-    return (BOOL)DialogGlue_44f770(DLG_SELF);
+    return (BOOL)DialogGlue_NetworkRoleDialog_InitRoleChoice(DLG_SELF);
 }
-void vt_4a1410::Command_44f930() { DialogGlue_44f930(DLG_SELF); }
-void vt_4a1410::Command_44f950() { DialogGlue_44f950(DLG_SELF); }
-void vt_4a1410::Command_44f990() { DialogGlue_44f990(DLG_SELF); }
-void vt_4a1410::Command_44f820() { DialogGlue_44f820(DLG_SELF); }
-void vt_4a1410::Command_44f810() { DialogGlue_44f810(DLG_SELF); }
-void vt_4a1410::OnMove(int x, int y) { DialogGlue_44fae0(DLG_SELF, x, y); }
+void NetworkRoleDialog::OnCancelClicked() { DialogGlue_NetworkRoleDialog_OnCancelClicked(DLG_SELF); }
+void NetworkRoleDialog::OnStartWarClicked() { DialogGlue_NetworkRoleDialog_OnStartWarClicked(DLG_SELF); }
+void NetworkRoleDialog::OnJoinFrayClicked() { DialogGlue_NetworkRoleDialog_OnJoinFrayClicked(DLG_SELF); }
+void NetworkRoleDialog::OnNextClicked() { DialogGlue_NetworkRoleDialog_OnNextClicked(DLG_SELF); }
+void NetworkRoleDialog::OnBackClicked() { DialogGlue_NetworkRoleDialog_OnBackClicked(DLG_SELF); }
+void NetworkRoleDialog::OnMove(int x, int y) { DialogGlue_NetworkRoleDialog_RedrawOnMove(DLG_SELF, x, y); }
 
-class vt_4a14e8 : public CDialog {
+class HostDialog : public CDialog {
 public:
-    vt_4a14e8(CWnd *pParent = NULL);
-    virtual ~vt_4a14e8();
+    HostDialog(CWnd *pParent = NULL);
+    virtual ~HostDialog();
 protected:
     virtual void DoDataExchange(CDataExchange *pDX);
     virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam);
     virtual BOOL OnInitDialog();
-    afx_msg void Command_44fcb0();
-    afx_msg void Command_44fcc0();
-    afx_msg void Command_44fe20();
-    afx_msg void Command_44fe60();
-    afx_msg void Command_44fe80();
+    afx_msg void OnBackClicked();
+    afx_msg void OnNextClicked();
+    afx_msg void OnCancelClicked();
+    afx_msg void OnSargeNameChange();
+    afx_msg void OnBattleNameChange();
     afx_msg void OnMove(int x, int y);
     DECLARE_MESSAGE_MAP()
 };
 
-vt_4a14e8::vt_4a14e8(CWnd *pParent) : CDialog(0x83, pParent)
+HostDialog::HostDialog(CWnd *pParent) : CDialog(0x83, pParent)
 {
 }
-vt_4a14e8::~vt_4a14e8() {}
-void vt_4a14e8::DoDataExchange(CDataExchange *) {}
-BEGIN_MESSAGE_MAP(vt_4a14e8, CDialog)
-    ON_COMMAND(108, Command_44fcb0)
-    ON_COMMAND(1017, Command_44fcc0)
-    ON_COMMAND(2, Command_44fe20)
-    ON_CONTROL(768, 0x3e9, Command_44fe60)
-    ON_CONTROL(768, 0x401, Command_44fe80)
-    ON_COMMAND(1016, Command_44fcb0)
+HostDialog::~HostDialog() {}
+void HostDialog::DoDataExchange(CDataExchange *) {}
+BEGIN_MESSAGE_MAP(HostDialog, CDialog)
+    ON_COMMAND(108, OnBackClicked)
+    ON_COMMAND(1017, OnNextClicked)
+    ON_COMMAND(2, OnCancelClicked)
+    ON_CONTROL(768, 0x3e9, OnSargeNameChange)
+    ON_CONTROL(768, 0x401, OnBattleNameChange)
+    ON_COMMAND(1016, OnBackClicked)
     ON_WM_MOVE()
 END_MESSAGE_MAP()
-LRESULT vt_4a14e8::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
+LRESULT HostDialog::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    return (LRESULT)DialogGlue_44fb10(DLG_SELF, message, wParam, lParam);
+    return (LRESULT)DialogGlue_HostDialog_FilterScreenSaver(DLG_SELF, message, wParam, lParam);
 }
-BOOL vt_4a14e8::OnInitDialog()
+BOOL HostDialog::OnInitDialog()
 {
-    return (BOOL)DialogGlue_44fbb0(DLG_SELF);
+    return (BOOL)DialogGlue_HostDialog_LoadNames(DLG_SELF);
 }
-void vt_4a14e8::Command_44fcb0() { DialogGlue_44fcb0(DLG_SELF); }
-void vt_4a14e8::Command_44fcc0() { DialogGlue_44fcc0(DLG_SELF); }
-void vt_4a14e8::Command_44fe20() { DialogGlue_44fe20(DLG_SELF); }
-void vt_4a14e8::Command_44fe60() { DialogGlue_44fe60(DLG_SELF); }
-void vt_4a14e8::Command_44fe80() { DialogGlue_44fe80(DLG_SELF); }
-void vt_4a14e8::OnMove(int x, int y) { DialogGlue_44fea0(DLG_SELF, x, y); }
+void HostDialog::OnBackClicked() { DialogGlue_HostDialog_OnBackClicked(DLG_SELF); }
+void HostDialog::OnNextClicked() { DialogGlue_HostDialog_OnNextClicked(DLG_SELF); }
+void HostDialog::OnCancelClicked() { DialogGlue_HostDialog_OnCancelClicked(DLG_SELF); }
+void HostDialog::OnSargeNameChange() { DialogGlue_HostDialog_OnSargeNameChange(DLG_SELF); }
+void HostDialog::OnBattleNameChange() { DialogGlue_HostDialog_OnBattleNameChange(DLG_SELF); }
+void HostDialog::OnMove(int x, int y) { DialogGlue_HostDialog_RedrawOnMove(DLG_SELF, x, y); }
 
-class vt_4a15c0 : public CDialog {
+class JoinDialog : public CDialog {
 public:
-    vt_4a15c0(CWnd *pParent = NULL);
-    virtual ~vt_4a15c0();
+    JoinDialog(CWnd *pParent = NULL);
+    virtual ~JoinDialog();
 protected:
     virtual void DoDataExchange(CDataExchange *pDX);
     virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam);
     virtual BOOL OnInitDialog();
-    afx_msg void Command_4505d0();
-    afx_msg void Command_4503b0();
-    afx_msg void Command_450410();
-    afx_msg void Command_450220();
-    afx_msg void Notify_4501b0(NMHDR *pNMHDR, LRESULT *pResult);
+    afx_msg void OnCancelClicked();
+    afx_msg void OnBackClicked();
+    afx_msg void OnNextClicked();
+    afx_msg void OnSargeNameUpdate();
+    afx_msg void OnSessionTreeSelChanging(NMHDR *pNMHDR, LRESULT *pResult);
     afx_msg void OnTimer(UINT nIDEvent);
     DECLARE_MESSAGE_MAP()
 };
 
-vt_4a15c0::vt_4a15c0(CWnd *pParent) : CDialog(0x82, pParent)
+JoinDialog::JoinDialog(CWnd *pParent) : CDialog(0x82, pParent)
 {
 }
-vt_4a15c0::~vt_4a15c0() {}
-void vt_4a15c0::DoDataExchange(CDataExchange *) {}
-BEGIN_MESSAGE_MAP(vt_4a15c0, CDialog)
-    ON_COMMAND(2, Command_4505d0)
-    ON_COMMAND(1016, Command_4503b0)
-    ON_COMMAND(1017, Command_450410)
-    ON_CONTROL(1024, 0x402, Command_450220)
-    ON_NOTIFY(65135, 0x400, Notify_4501b0)
+JoinDialog::~JoinDialog() {}
+void JoinDialog::DoDataExchange(CDataExchange *) {}
+BEGIN_MESSAGE_MAP(JoinDialog, CDialog)
+    ON_COMMAND(2, OnCancelClicked)
+    ON_COMMAND(1016, OnBackClicked)
+    ON_COMMAND(1017, OnNextClicked)
+    ON_CONTROL(1024, 0x402, OnSargeNameUpdate)
+    ON_NOTIFY(65135, 0x400, OnSessionTreeSelChanging)
     ON_WM_TIMER()
 END_MESSAGE_MAP()
-LRESULT vt_4a15c0::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
+LRESULT JoinDialog::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    return (LRESULT)DialogGlue_44fed0(DLG_SELF, message, wParam, lParam);
+    return (LRESULT)DialogGlue_JoinDialog_FilterScreenSaver(DLG_SELF, message, wParam, lParam);
 }
-BOOL vt_4a15c0::OnInitDialog()
+BOOL JoinDialog::OnInitDialog()
 {
-    return (BOOL)DialogGlue_44ff70(DLG_SELF);
+    return (BOOL)DialogGlue_JoinDialog_InitSessionTree(DLG_SELF);
 }
-void vt_4a15c0::Command_4505d0() { DialogGlue_4505d0(DLG_SELF); }
-void vt_4a15c0::Command_4503b0() { DialogGlue_4503b0(DLG_SELF); }
-void vt_4a15c0::Command_450410() { DialogGlue_450410(DLG_SELF); }
-void vt_4a15c0::Command_450220() { DialogGlue_450220(DLG_SELF); }
-void vt_4a15c0::Notify_4501b0(NMHDR *pNMHDR, LRESULT *pResult) { DialogGlue_4501b0(DLG_SELF, pNMHDR, pResult); }
-void vt_4a15c0::OnTimer(UINT nIDEvent) { DialogGlue_450260(DLG_SELF, nIDEvent); }
+void JoinDialog::OnCancelClicked() { DialogGlue_JoinDialog_OnCancelClicked(DLG_SELF); }
+void JoinDialog::OnBackClicked() { DialogGlue_JoinDialog_OnBackClicked(DLG_SELF); }
+void JoinDialog::OnNextClicked() { DialogGlue_JoinDialog_OnNextClicked(DLG_SELF); }
+void JoinDialog::OnSargeNameUpdate() { DialogGlue_JoinDialog_OnSargeNameUpdate(DLG_SELF); }
+void JoinDialog::OnSessionTreeSelChanging(NMHDR *pNMHDR, LRESULT *pResult) { DialogGlue_JoinDialog_OnSessionTreeSelChanging(DLG_SELF, pNMHDR, pResult); }
+void JoinDialog::OnTimer(UINT nIDEvent) { DialogGlue_JoinDialog_RefreshSessionTree(DLG_SELF, nIDEvent); }
 
-class ListBoxDialog : public CDialog {
+class AudioPreviewDialog : public CDialog {
 public:
-    ListBoxDialog(CWnd *pParent = NULL);
-    virtual ~ListBoxDialog();
+    AudioPreviewDialog(CWnd *pParent = NULL);
+    virtual ~AudioPreviewDialog();
     uint32_t button_id;
     uint32_t selected_index;
-    uint32_t field_0x064;
+    uint32_t previous_selected_index;
 protected:
     virtual void DoDataExchange(CDataExchange *pDX);
     virtual BOOL OnInitDialog();
-    afx_msg void Command_450880();
-    afx_msg void Command_450900();
-    afx_msg void Command_450a00();
-    afx_msg void Command_450aa0();
-    afx_msg void Command_450be0();
-    afx_msg void Command_450b00();
-    afx_msg void Command_450980();
+    afx_msg void OnSfxSoundsClicked();
+    afx_msg void OnMusicClicked();
+    afx_msg void OnPlayClicked();
+    afx_msg void OnStopClicked();
+    afx_msg void OnSoundListSelChange();
+    afx_msg void OnExitClicked();
+    afx_msg void OnVoiceClicked();
     DECLARE_MESSAGE_MAP()
 };
 
-ListBoxDialog::ListBoxDialog(CWnd *pParent) : CDialog(0xb5, pParent)
+AudioPreviewDialog::AudioPreviewDialog(CWnd *pParent) : CDialog(0xb5, pParent)
 {
     selected_index = 0;
-    field_0x064 = 0xffffffff;
+    previous_selected_index = 0xffffffff;
     button_id = 0;
     Audio_Close();
 }
-ListBoxDialog::~ListBoxDialog() {}
-void ListBoxDialog::DoDataExchange(CDataExchange *) {}
-BEGIN_MESSAGE_MAP(ListBoxDialog, CDialog)
-    ON_COMMAND(1085, Command_450880)
-    ON_COMMAND(1084, Command_450900)
-    ON_COMMAND(1086, Command_450a00)
-    ON_COMMAND(1087, Command_450aa0)
-    ON_CONTROL(1, 0x440, Command_450be0)
-    ON_COMMAND(1090, Command_450b00)
-    ON_COMMAND(1091, Command_450980)
+AudioPreviewDialog::~AudioPreviewDialog() {}
+void AudioPreviewDialog::DoDataExchange(CDataExchange *) {}
+BEGIN_MESSAGE_MAP(AudioPreviewDialog, CDialog)
+    ON_COMMAND(1085, OnSfxSoundsClicked)
+    ON_COMMAND(1084, OnMusicClicked)
+    ON_COMMAND(1086, OnPlayClicked)
+    ON_COMMAND(1087, OnStopClicked)
+    ON_CONTROL(1, 0x440, OnSoundListSelChange)
+    ON_COMMAND(1090, OnExitClicked)
+    ON_COMMAND(1091, OnVoiceClicked)
 END_MESSAGE_MAP()
-BOOL ListBoxDialog::OnInitDialog()
+BOOL AudioPreviewDialog::OnInitDialog()
 {
-    return (BOOL)DialogGlue_4506e0(DLG_SELF);
+    return (BOOL)DialogGlue_AudioPreviewDialog_InitSoundList(DLG_SELF);
 }
-void ListBoxDialog::Command_450880() { DialogGlue_450880(DLG_SELF); }
-void ListBoxDialog::Command_450900() { DialogGlue_450900(DLG_SELF); }
-void ListBoxDialog::Command_450a00() { DialogGlue_450a00(DLG_SELF); }
-void ListBoxDialog::Command_450aa0() { DialogGlue_450aa0(DLG_SELF); }
-void ListBoxDialog::Command_450be0() { DialogGlue_450be0(DLG_SELF); }
-void ListBoxDialog::Command_450b00() { DialogGlue_450b00(DLG_SELF); }
-void ListBoxDialog::Command_450980() { DialogGlue_450980(DLG_SELF); }
+void AudioPreviewDialog::OnSfxSoundsClicked() { DialogGlue_AudioPreviewDialog_OnSfxSoundsClicked(DLG_SELF); }
+void AudioPreviewDialog::OnMusicClicked() { DialogGlue_AudioPreviewDialog_OnMusicClicked(DLG_SELF); }
+void AudioPreviewDialog::OnPlayClicked() { DialogGlue_AudioPreviewDialog_OnPlayClicked(DLG_SELF); }
+void AudioPreviewDialog::OnStopClicked() { DialogGlue_AudioPreviewDialog_OnStopClicked(DLG_SELF); }
+void AudioPreviewDialog::OnSoundListSelChange() { DialogGlue_AudioPreviewDialog_OnSoundListSelChange(DLG_SELF); }
+void AudioPreviewDialog::OnExitClicked() { DialogGlue_AudioPreviewDialog_OnExitClicked(DLG_SELF); }
+void AudioPreviewDialog::OnVoiceClicked() { DialogGlue_AudioPreviewDialog_OnVoiceClicked(DLG_SELF); }
 
 extern "C" {
 
-void *ConnectionDlg_Create(void *mem) { return new (mem) ConnectionDlg(NULL); }
-void ConnectionDlg_Destroy(void *obj) { ((ConnectionDlg *)obj)->~ConnectionDlg(); }
-typedef char assert_size_ConnectionDlg[sizeof(ConnectionDlg) <= 0x60 ? 1 : -1];
-typedef char assert_size_vt_4a1338[sizeof(vt_4a1338) <= 0x5c ? 1 : -1];
-void *Dialog108_Create(void *mem) { return new (mem) vt_4a1410(NULL); }
-void Dialog108_Destroy(void *obj) { ((vt_4a1410 *)obj)->~vt_4a1410(); }
-typedef char assert_size_vt_4a1410[sizeof(vt_4a1410) <= 0x68 ? 1 : -1];
+void *ConnectionDlg_Create(void *mem) { return new (mem) ProviderDialog(NULL); }
+void ConnectionDlg_Destroy(void *obj) { ((ProviderDialog *)obj)->~ProviderDialog(); }
+typedef char assert_size_ConnectionDlg[sizeof(ProviderDialog) <= 0x60 ? 1 : -1];
+typedef char assert_size_ConnectionStatusDialog[sizeof(ConnectionStatusDialog) <= 0x5c ? 1 : -1];
+void *Dialog108_Create(void *mem) { return new (mem) NetworkRoleDialog(NULL); }
+void Dialog108_Destroy(void *obj) { ((NetworkRoleDialog *)obj)->~NetworkRoleDialog(); }
+typedef char assert_size_NetworkRoleDialog[sizeof(NetworkRoleDialog) <= 0x68 ? 1 : -1];
 uint32_t Dialog131_RunModal(void)
 {
-    vt_4a14e8 dialog(NULL);
+    HostDialog dialog(NULL);
     return (uint32_t)dialog.DoModal();
 }
-typedef char assert_size_vt_4a14e8[sizeof(vt_4a14e8) <= 0x5c ? 1 : -1];
+typedef char assert_size_HostDialog[sizeof(HostDialog) <= 0x5c ? 1 : -1];
 uint32_t Dialog130_RunModal(void)
 {
-    vt_4a15c0 dialog(NULL);
+    JoinDialog dialog(NULL);
     return (uint32_t)dialog.DoModal();
 }
-typedef char assert_size_vt_4a15c0[sizeof(vt_4a15c0) <= 0x5c ? 1 : -1];
+typedef char assert_size_JoinDialog[sizeof(JoinDialog) <= 0x5c ? 1 : -1];
 uint32_t Dialog_RunModalCommand(void)
 {
-    ListBoxDialog dialog(NULL);
+    AudioPreviewDialog dialog(NULL);
     return (uint32_t)dialog.DoModal();
 }
-typedef char assert_size_ListBoxDialog[sizeof(ListBoxDialog) <= 0x68 ? 1 : -1];
+typedef char assert_size_ListBoxDialog[sizeof(AudioPreviewDialog) <= 0x68 ? 1 : -1];
 
 }

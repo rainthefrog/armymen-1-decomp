@@ -28,7 +28,7 @@ uint32_t TargetGrid_Init(void)
 }
 
 /* 0x43a3c0 */
-uint32_t Nop_43a3c0(void)
+uint32_t ObjectCellGrid_Nop1(void)
 {
     return 0;
 }
@@ -57,7 +57,7 @@ uint32_t TargetGrid_FreeArmyNodes(void)
 }
 
 /* 0x43a420 */
-uint32_t AM_FASTCALL TargetGrid_RegisterObject(int32_t army_idx, uint32_t kind, struct TargetOwner *owner, uint32_t flags)
+uint32_t AM_FASTCALL TargetGrid_RegisterObject(int32_t army_idx, uint32_t type, struct TargetOwner *owner, uint32_t flags)
 {
 
     if (g_targetGridReady == 0) {
@@ -71,11 +71,11 @@ uint32_t AM_FASTCALL TargetGrid_RegisterObject(int32_t army_idx, uint32_t kind, 
 
     memset(node, 0, 0x140);
     node->flags = flags;
-    node->type = kind;
+    node->type = type;
     node->owner = owner;
     owner->node = node;
 
-    ((struct TargetNode *)((int32_t)(uintptr_t)node))->TargetNode_LoadTypeParameters();
+    ((struct TargetNode *)((int32_t)(uintptr_t)node))->LoadTypeParameters();
     if (((struct ObjUntyped *)((int32_t)(uintptr_t)node))->TargetGrid_LinkCellNode(owner->point) != 0) {
         ((struct TargetNode *)(node))->TargetGrid_UnregisterObject();
         return 1;
@@ -88,15 +88,15 @@ uint32_t AM_FASTCALL TargetGrid_RegisterObject(int32_t army_idx, uint32_t kind, 
 }
 
 /* 0x43a4c0 */
-uint32_t AM_FASTCALL TargetGrid_AllocateCells(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL TargetGrid_AllocateCells(int32_t map_width, int32_t map_height)
 {
 
     uint32_t eax;
     eax = g_targetGridReady;
     int32_t ebx;
-    ebx = arg_2;
+    ebx = map_height;
     int32_t esi;
-    esi = arg_1;
+    esi = map_width;
     int32_t ebp;
     ebp = 1;
 
@@ -190,17 +190,17 @@ uint32_t TargetGrid_Shutdown(void)
 }
 
 /* 0x43a5c0 */
-uint32_t ObjUntyped::TargetGrid_LinkCellNode(uint32_t arg_2)
+uint32_t ObjUntyped::TargetGrid_LinkCellNode(uint32_t packed_point)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t target_node = (int32_t)this;
 
     uint32_t result = 1;
 
-    if (g_targetGridReady == 0 || arg_1 == 0) {
+    if (g_targetGridReady == 0 || target_node == 0) {
         return result;
     }
 
-    int32_t idx = TargetGrid_GetPointCell(arg_2);
+    int32_t idx = TargetGrid_GetPointCell(packed_point);
     if (idx == -1) {
         return result;
     }
@@ -210,11 +210,11 @@ uint32_t ObjUntyped::TargetGrid_LinkCellNode(uint32_t arg_2)
         return result;
     }
 
-    node->next_in_army = (struct TargetNode *)(uintptr_t)arg_1;
+    node->next_in_army = (struct TargetNode *)(uintptr_t)target_node;
     node->list_link = NULL;
     node->type = 0;
 
-    TargetGrid_CellContainsObjectId(idx, arg_1);
+    TargetGrid_CellContainsObjectId(idx, target_node);
 
     struct GridCell *table = (struct GridCell *)(uintptr_t)g_targetGridCells;
     struct GridCell *entry = &table[idx];
@@ -233,16 +233,16 @@ uint32_t ObjUntyped::TargetGrid_LinkCellNode(uint32_t arg_2)
 }
 
 /* 0x43a640 */
-uint32_t AM_FASTCALL TargetGrid_MoveCellNode(uint32_t arg_1, int32_t arg_2, struct Sarge *arg_3, uint32_t arg_4)
+uint32_t AM_FASTCALL TargetGrid_MoveCellNode(uint32_t unknown_unused_argument, int32_t old_cell, struct Sarge *object, uint32_t destination_point)
 {
     uint32_t result = g_targetGridReady;
-    uint32_t index = (uint32_t)(uintptr_t)arg_3;
+    uint32_t index = (uint32_t)(uintptr_t)object;
     struct GridCell *table;
     struct Sarge *node;
     struct Sarge *owner;
     uint32_t other;
 
-    (void)arg_1;
+    (void)unknown_unused_argument;
     if (g_targetGridReady == 0) {
         return result;
     }
@@ -253,7 +253,7 @@ uint32_t AM_FASTCALL TargetGrid_MoveCellNode(uint32_t arg_1, int32_t arg_2, stru
             return (uint32_t)source;
         }
 
-        int32_t destination = TargetGrid_GetPointCell(arg_4);
+        int32_t destination = TargetGrid_GetPointCell(destination_point);
         if (destination == -1 || source == destination) {
             return (uint32_t)destination;
         }
@@ -269,8 +269,8 @@ uint32_t AM_FASTCALL TargetGrid_MoveCellNode(uint32_t arg_1, int32_t arg_2, stru
         }
 
         for (;;) {
-            owner = (struct Sarge *)(uintptr_t)node->field_0x000;
-            if ((uintptr_t)owner->cell == (uintptr_t)(uint32_t)arg_2) {
+            owner = (struct Sarge *)(uintptr_t)node->object_id;
+            if ((uintptr_t)owner->cell == (uintptr_t)(uint32_t)old_cell) {
                 break;
             }
             node = (struct Sarge *)(uintptr_t)node->next_node;
@@ -293,8 +293,8 @@ uint32_t AM_FASTCALL TargetGrid_MoveCellNode(uint32_t arg_1, int32_t arg_2, stru
         index = (uint32_t)destination;
         other = (uint32_t)(uintptr_t)node;
     } else {
-        node = arg_3;
-        index = (uint32_t)(uintptr_t)arg_3;
+        node = object;
+        index = (uint32_t)(uintptr_t)object;
         other = (uint32_t)(uintptr_t)node;
     }
 
@@ -335,29 +335,29 @@ void AM_FASTCALL TargetNode_RemoveTargeter(struct TargetNode *node, struct Targe
 }
 
 /* 0x43a770 */
-uint32_t ObjUntyped::TargetGrid_FindNearbyCandidate(void)
+uint32_t ObjUntyped::TargetGrid_FindNearbyPotentialTarget(void)
 {
-    uint32_t arg_1 = (uint32_t)this;
+    uint32_t target_node = (uint32_t)this;
     int32_t value;
     uint32_t node_value;
-    uint32_t loc_60[25];
+    uint32_t offset_cells[25];
 
-    node_value = (uint32_t)((struct TargetNode *)((struct TargetNode *)arg_1))->TargetGrid_GetObjectCell();
-    value = ((struct ObjUntyped *)((int32_t)arg_1))->TargetNode_GetOwnerHeading();
+    node_value = (uint32_t)((struct TargetNode *)((struct TargetNode *)target_node))->TargetGrid_GetObjectCell();
+    value = ((struct ObjUntyped *)((int32_t)target_node))->TargetNode_GetOwnerHeading();
     if (value < 0)
         return 0;
 
     for (uint32_t i = 0; i < 25; i++)
-        loc_60[i] = 0xffffffffu;
+        offset_cells[i] = 0xffffffffu;
 
-    TargetGrid_ListOffsetCells((int32_t)node_value, value, loc_60);
-    return (uint32_t)TargetGrid_SelectCandidate((struct TargetNode *)((int32_t)arg_1), (int *)(loc_60), 25);
+    TargetGrid_ListOffsetCells((int32_t)node_value, value, offset_cells);
+    return (uint32_t)TargetGrid_SelectPotentialTarget((struct TargetNode *)((int32_t)target_node), (int *)(offset_cells), 25);
 }
 
 /* 0x43a7d0 */
-struct TargetNode * AM_FASTCALL TargetGrid_SelectCandidate(struct TargetNode *node, int32_t *indices, int32_t n)
+struct TargetNode * AM_FASTCALL TargetGrid_SelectPotentialTarget(struct TargetNode *node, int32_t *indices, int32_t n)
 {
-    struct TargetNode **candidates = (struct TargetNode **)g_targetCandidates;
+    struct TargetNode **potential_targets = (struct TargetNode **)g_targetPotentialTargets;
     uint32_t own_id = (uint32_t)node->owner->object_id;
     uint32_t own_pos = node->owner->point;
     int32_t army;
@@ -365,9 +365,9 @@ struct TargetNode * AM_FASTCALL TargetGrid_SelectCandidate(struct TargetNode *no
     int32_t done = 0;
     int32_t i;
 
-    memset(g_targetCandidates, 0, 0x44);
-    memset(a_6919c8, 0, 0x22);
-    army = (int32_t)((own_id >> 26) & 7) - 1;
+    memset(g_targetPotentialTargets, 0, 0x44);
+    memset(g_firstPotentialTargetScoreAddress, 0, 0x22);
+    army = (int32_t)OBJID_ARMY_PLUS1(own_id) - 1;
 
     for (i = 0; i < n; i++, indices++) {
         if (*indices >= 0) {
@@ -375,7 +375,7 @@ struct TargetNode * AM_FASTCALL TargetGrid_SelectCandidate(struct TargetNode *no
             for (; link != NULL; link = link->list_link) {
                 struct TargetNode *target = link->next_in_army;
                 struct TargetOwner *owner = target->owner;
-                int32_t other = (int32_t)(((uint32_t)owner->object_id >> 26) & 7) - 1;
+                int32_t other = (int32_t)OBJID_ARMY_PLUS1((uint32_t)owner->object_id) - 1;
                 if (other == -1 || other == army)
                     continue;
                 if (Army_GetAffiliation(army, other) != 0)
@@ -387,7 +387,7 @@ struct TargetNode * AM_FASTCALL TargetGrid_SelectCandidate(struct TargetNode *no
                     continue;
                 if (Object_HasArmySighting(army, (struct Sarge *)owner) == 0)
                     continue;
-                TargetGrid_SetFirstCandidate((uint32_t)(uintptr_t)target, TargetNode_ScoreDistance(army, target, own_pos), (unsigned int *)(&found));
+                TargetGrid_SetFirstPotentialTarget((uint32_t)(uintptr_t)target, TargetNode_ScoreDistance(army, target, own_pos), (unsigned int *)(&found));
             }
             if (i >= 3 && found >= 16)
                 done = 1;
@@ -399,28 +399,28 @@ struct TargetNode * AM_FASTCALL TargetGrid_SelectCandidate(struct TargetNode *no
     if (found != 0) {
         int32_t j;
         for (j = 0; j < found; j++) {
-            struct TargetNode *c = candidates[j];
-            if (TargetGrid_ContainsCandidate((int32_t)(uintptr_t)c, (int32_t)(uintptr_t)node) != 0 || c->targeter_count < 0x40)
+            struct TargetNode *c = potential_targets[j];
+            if (TargetGrid_ContainsPotentialTarget((int32_t)(uintptr_t)c, (int32_t)(uintptr_t)node) != 0 || c->targeter_count < 0x40)
                 return c;
         }
     }
     return NULL;
 }
 
-struct Fn43a950Object {
+struct PotentialTargetScoreObject {
     uint8_t unknown_0x000[0x1a];
-    uint16_t field_0x01a;
+    uint16_t potential_target_score;
     uint8_t unknown_0x01c[0x11c];
-    int8_t field_0x138;
+    int8_t score_bias;
 };
 
 /* 0x43a950 */
-uint32_t ObjUntyped::fn_43a950(void)
+uint32_t ObjUntyped::Object_StorePotentialTargetScore(void)
 {
-    struct Fn43a950Object * self_ = (struct Fn43a950Object *)this;
-    uint32_t result = ((uint32_t)(int32_t)self_->field_0x138 +
-                       (uint32_t)g_firstCandidateScore - (uint32_t)g_secondCandidateScore) & 0xffffu;
-    self_->field_0x01a = (uint16_t)result;
+    struct PotentialTargetScoreObject * self_ = (struct PotentialTargetScoreObject *)this;
+    uint32_t result = ((uint32_t)(int32_t)self_->score_bias +
+                       (uint32_t)g_firstPotentialTargetScore - (uint32_t)g_secondPotentialTargetScore) & 0xffffu;
+    self_->potential_target_score = (uint16_t)result;
     return result;
 }
 
@@ -437,16 +437,16 @@ uint32_t AM_FASTCALL TargetNode_IsOwnerEligible(uint32_t index, struct Sarge *ob
     if (Object_HasArmySighting(index, inner) == 0) {
         return 0;
     }
-    slot = (((int32_t)inner->field_0x000 >> 0x1a) & 7) - 1;
+    slot = OBJID_ARMY_PLUS1((int32_t)inner->object_id) - 1;
     return Army_GetAffiliation(index, slot) != 1;
 }
 
 /* 0x43a9b0 */
-void TargetNode::TargetNode_ValidateCandidate(void)
+void TargetNode::ValidatePotentialTarget(void)
 {
     struct TargetNode * node = this;
     struct TargetNode *target = node->candidate;
-    uint32_t army = (uint32_t)(((node->owner->object_id >> 26) & 7) - 1);
+    uint32_t army = (uint32_t)(OBJID_ARMY_PLUS1(node->owner->object_id) - 1);
 
     if (target != NULL) {
         if (TargetNode_IsOwnerEligible(army, (struct Sarge *)((int32_t)target)) == 0) {
@@ -456,7 +456,7 @@ void TargetNode::TargetNode_ValidateCandidate(void)
     }
 
     if (target == NULL) {
-        target = (struct TargetNode *)((struct ObjUntyped *)((uint32_t)node))->TargetGrid_FindNearbyCandidate();
+        target = (struct TargetNode *)((struct ObjUntyped *)((uint32_t)node))->TargetGrid_FindNearbyPotentialTarget();
         if (target != NULL && TargetNode_IsOwnerEligible(army, (struct Sarge *)((int32_t)target)) == 0) {
             target = NULL;
         }
@@ -477,7 +477,7 @@ uint32_t AM_FASTCALL TargetNode_LinkTarget(struct TargetNode *node, struct Targe
     owner->target = node;
 
     if (node != NULL && node->targeter_count < 0x40) {
-        uint32_t result = TargetGrid_ContainsCandidate((int32_t)(uintptr_t)node,
+        uint32_t result = TargetGrid_ContainsPotentialTarget((int32_t)(uintptr_t)node,
                                     (int32_t)(uintptr_t)owner);
         if (result == 0) {
             node->targeters[node->targeter_count] = owner;
@@ -561,49 +561,49 @@ uint32_t TargetGrid_UpdateNodeTimers(void)
 /* 0x43ab90 */
 uint32_t ObjUntyped::TargetNode_UnlinkAndFree(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    if (arg_1 == 0) {
+    int32_t object = (int32_t)this;
+    if (object == 0) {
         return 0;
     }
     struct Sarge * obj;
-    obj = (struct Sarge *)arg_1;
-    int32_t var_a;
-    var_a = obj->next_node;
-    int32_t var_d;
-    var_d = obj->position;
-    if (var_a != 0) {
+    obj = (struct Sarge *)object;
+    int32_t next_node_value;
+    next_node_value = obj->next_node;
+    int32_t position_value;
+    position_value = obj->position;
+    if (next_node_value != 0) {
         struct Sarge * ptr_a;
-        ptr_a = (struct Sarge *)var_a;
+        ptr_a = (struct Sarge *)next_node_value;
         ptr_a->position = 0;
-        if (var_d == 0) {
-            goto	lbl_43abbe;
+        if (position_value == 0) {
+            goto	free_node;
         }
-        ptr_a->position = var_d;
+        ptr_a->position = position_value;
     }
-    if (var_d != 0) {
+    if (position_value != 0) {
         struct Sarge * ptr_d;
-        ptr_d = (struct Sarge *)var_d;
+        ptr_d = (struct Sarge *)position_value;
         ptr_d->next_node = 0;
-        if (var_a != 0) {
-            ptr_d->next_node = var_a;
+        if (next_node_value != 0) {
+            ptr_d->next_node = next_node_value;
         }
     }
-lbl_43abbe:
-    lib_free((void *)(arg_1));
+free_node:
+    lib_free((void *)(object));
     return 0;
 }
 
 /* 0x43abd0 */
-void * AM_FASTCALL TargetGrid_FindNodeByObjectId(void *arg_1, void *arg_2, int32_t arg_3)
+void * AM_FASTCALL TargetGrid_FindNodeByObjectId(void *army_node, void *node_count_ptr, int32_t object_id)
 {
-    struct TargetNode *node = (struct TargetNode *)(arg_1);
+    struct TargetNode *node = (struct TargetNode *)(army_node);
 
-    if (node == NULL || arg_3 == 0 || *(const int32_t *)arg_2 <= 0) {
+    if (node == NULL || object_id == 0 || *(const int32_t *)node_count_ptr <= 0) {
         return NULL;
     }
 
     while (node != NULL) {
-        if (node->next_in_army->owner->object_id == arg_3) {
+        if (node->next_in_army->owner->object_id == object_id) {
             return node;
         }
         node = node->list_link;
@@ -654,9 +654,9 @@ int32_t TargetNode::TargetGrid_GetObjectCell(void)
     struct TargetNode * node = this;
     if (node != NULL) {
         struct TargetOwner *owner = node->owner;
-        int32_t kind = (int32_t)node->type;
+        int32_t type = (int32_t)node->type;
 
-        if (kind == 0 || (kind > 0 && kind <= 8)) {
+        if (type == 0 || (type > 0 && type <= 8)) {
             return TargetGrid_GetPointCell(owner->point);
         }
     }
@@ -664,16 +664,16 @@ int32_t TargetNode::TargetGrid_GetObjectCell(void)
 }
 
 /* 0x43aca0 */
-int32_t AM_STDCALL TargetGrid_GetPointCell(uint32_t arg_1)
+int32_t AM_STDCALL TargetGrid_GetPointCell(uint32_t packed_point)
 {
     int32_t esi = -1;
-    uint32_t eax = Rect_ContainsPointByExtent(g_targetGridBounds, &arg_1);
+    uint32_t eax = Rect_ContainsPointByExtent(g_targetGridBounds, &packed_point);
     if (eax != 0) {
-        int16_t high_word = (int16_t)(arg_1 >> 16);
+        int16_t high_word = (int16_t)(packed_point >> 16);
         int32_t eax_sar = high_word >> 8;
         int32_t ecx = g_targetGridHeight;
         if (eax_sar <= ecx) {
-            int16_t low_word = (int16_t)arg_1;
+            int16_t low_word = (int16_t)packed_point;
             int32_t edx = g_targetGridWidth;
             int32_t ecx_sar = low_word >> 8;
             if (ecx_sar <= edx) {
@@ -685,26 +685,26 @@ int32_t AM_STDCALL TargetGrid_GetPointCell(uint32_t arg_1)
 }
 
 /* 0x43acf0 */
-int32_t ObjUntyped::fn_43acf0(void)
+int32_t ObjUntyped::ObjectNode_GetArmyIndex(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t node = (int32_t)this;
     int32_t result = -1;
-    if (arg_1 != 0) {
-        int32_t *ptr = *(int32_t **)(arg_1 + 0xc);
-        result = (*ptr >> 0x1a) & 7;
+    if (node != 0) {
+        int32_t *ptr = *(int32_t **)(node + 0xc);
+        result = (*ptr >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK;
         result -= 1;
     }
     return result;
 }
 
 /* 0x43ad10 */
-int32_t ObjUntyped::fn_43ad10(void)
+int32_t ObjUntyped::ObjectNode_GetArmyIndexUnchecked(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    int32_t *ptr = *(int32_t **)(arg_1 + 0xc);
+    int32_t node = (int32_t)this;
+    int32_t *ptr = *(int32_t **)(node + 0xc);
     int32_t val = *ptr;
-    val >>= 0x1a;
-    val &= 0x7;
+    val >>= OBJID_ARMY_SHIFT;
+    val &= OBJID_ARMY_MASK;
     val -= 1;
     return val;
 }
@@ -716,14 +716,14 @@ uint32_t AM_FASTCALL TargetNode_ScoreDistance(int32_t army_idx, struct TargetNod
 
     if (target != NULL) {
         struct TargetOwner *owner = target->owner;
-        uint32_t kind = target->type;
+        uint32_t type = target->type;
         uint32_t target_pos = owner->point;
         uint32_t val;
         uint32_t val_sq;
         uint32_t mode;
         uint32_t dist;
 
-        switch (kind) {
+        switch (type) {
         case 1:
         case 2:
         case 5:
@@ -762,28 +762,28 @@ uint32_t AM_FASTCALL TargetNode_ScoreDistance(int32_t army_idx, struct TargetNod
 }
 
 /* 0x43ae10 */
-void AM_FASTCALL TargetGrid_SetFirstCandidate(uint32_t a1, uint16_t a2, uint32_t *rec)
+void AM_FASTCALL TargetGrid_SetFirstPotentialTarget(uint32_t a1, uint16_t a2, uint32_t *rec)
 {
 
     if (*rec == 0) {
-        g_firstTargetCandidate = a1;
-        g_firstCandidateScore = a2;
+        g_firstTargetPotentialTarget = a1;
+        g_firstPotentialTargetScore = a2;
         *rec = 1;
     }
 }
 
 /* 0x43ae40 */
-void TargetNode::TargetNode_LoadTypeParameters(void)
+void TargetNode::LoadTypeParameters(void)
 {
     struct TargetNode * node = this;
     uint32_t subtype;
-    uint32_t kind;
+    uint32_t type;
     const uint16_t *pair = NULL;
 
-    subtype = (((uint32_t)node->owner->object_id >> 16) & 0x3fU) - 1U;
-    kind = node->type;
+    subtype = (((uint32_t)node->owner->object_id >> OBJID_SUBTYPE_SHIFT) & OBJID_SUBTYPE_MASK_U) - 1U;
+    type = node->type;
 
-    switch (kind) {
+    switch (type) {
     case 1:
         pair = (const uint16_t *)(uintptr_t)((struct ObjUntyped *)(subtype))->Template_GetTrooperCompositionRecord();
         break;
@@ -810,14 +810,14 @@ void TargetNode::TargetNode_LoadTypeParameters(void)
 }
 
 /* 0x43aec0 */
-uint32_t AM_FASTCALL TargetGrid_ContainsCandidate(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL TargetGrid_ContainsPotentialTarget(int32_t node_address, int32_t potential_target)
 {
-    if (arg_1 == arg_2) {
+    if (node_address == potential_target) {
         return 0;
     }
 
-    struct TargetNode *node = (struct TargetNode *)(uintptr_t)arg_1;
-    struct TargetNode *target = (struct TargetNode *)(uintptr_t)arg_2;
+    struct TargetNode *node = (struct TargetNode *)(uintptr_t)node_address;
+    struct TargetNode *target = (struct TargetNode *)(uintptr_t)potential_target;
     uint32_t count = node->targeter_count;
 
     for (uint32_t i = 0; i < count; i++) {
@@ -831,14 +831,14 @@ uint32_t AM_FASTCALL TargetGrid_ContainsCandidate(int32_t arg_1, int32_t arg_2)
 }
 
 /* 0x43af00 */
-uint32_t AM_FASTCALL TargetGrid_ContainsCandidateId(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL TargetGrid_ContainsPotentialTargetId(int32_t node, int32_t object_id)
 {
     uint32_t result = 0;
-    int32_t *esi = *(int32_t **)(arg_1 + 0xc);
+    int32_t *esi = *(int32_t **)(node + 0xc);
 
-    if (arg_2 != 0 && esi != 0) {
-        int32_t *edx = (int32_t *)g_targetCandidates;
-        int32_t *end = (int32_t *)g_targetCandidateLastSlot;
+    if (object_id != 0 && esi != 0) {
+        int32_t *edx = (int32_t *)g_targetPotentialTargets;
+        int32_t *end = (int32_t *)g_targetPotentialTargetLastSlot;
         do {
             if (edx >= end) {
                 break;
@@ -857,7 +857,7 @@ uint32_t AM_FASTCALL TargetGrid_ContainsCandidateId(int32_t arg_1, int32_t arg_2
 }
 
 /* 0x43af40 */
-uint32_t AM_FASTCALL TargetGrid_CellContainsObjectId(int32_t arg_1, int32_t arg_2)
+uint32_t AM_FASTCALL TargetGrid_CellContainsObjectId(int32_t cell, int32_t target_node)
 {
     uint32_t result = 0;
     int *target_ptr;
@@ -866,10 +866,10 @@ uint32_t AM_FASTCALL TargetGrid_CellContainsObjectId(int32_t arg_1, int32_t arg_
     int *item;
     int item_value;
 
-    target_ptr = *(int **)(arg_2 + 0xc);
+    target_ptr = *(int **)(target_node + 0xc);
     target_value = *target_ptr;
 
-    int index = arg_1 + (arg_1 * 2);
+    int index = cell + (cell * 2);
 
     table_entry = *(int **)(g_targetGridCells + index * 4 + 8);
 
@@ -898,10 +898,10 @@ uint32_t AM_FASTCALL TargetGrid_CellContainsObjectId(int32_t arg_1, int32_t arg_
 /* 0x43af90 */
 uint32_t ObjUntyped::TargetNode_GetOwnerPosition(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t self = (int32_t)this;
     uint32_t result = g_emptyPosition;
-    if (arg_1 != 0) {
-        result = ((struct Trooper *)(arg_1))->TargetNode_GetPackedOwnerPosition();
+    if (self != 0) {
+        result = ((struct Trooper *)(self))->TargetNode_GetPackedOwnerPosition();
     }
     return result;
 }
@@ -917,8 +917,8 @@ uint32_t Trooper::TargetNode_GetPackedOwnerPosition(void)
 /* 0x43afb0 */
 int32_t ObjUntyped::TargetNode_GetOwnerHeading(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    int32_t *v = (int32_t *)arg_1;
+    int32_t node = (int32_t)this;
+    int32_t *v = (int32_t *)node;
     int32_t edx = v[1];
     if (edx != 0 && edx > 0 && edx < 7) {
         int32_t *ptr = (int *)(v[3]);
@@ -928,11 +928,11 @@ int32_t ObjUntyped::TargetNode_GetOwnerHeading(void)
 }
 
 /* 0x43afd0 */
-uint32_t ObjUntyped::fn_43afd0(void)
+uint32_t ObjUntyped::Node_GetLinkedRecord(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    if (arg_1 != 0) {
-        return ((struct NetConnection *)arg_1)->linked_record;
+    int32_t node = (int32_t)this;
+    if (node != 0) {
+        return ((struct NetConnection *)node)->linked_record;
     }
     return 0;
 }
@@ -954,21 +954,21 @@ uint32_t ObjUntyped::Obj_GetField0cOfPtr10_OrZero(void)
 /* 0x43b000 */
 uint32_t ObjUntyped::GetDword10IfNonNull(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t record = (int32_t)this;
     uint32_t result = 0;
-    if (arg_1 != 0) {
-        struct NetConnection *obj = (struct NetConnection *)arg_1;
+    if (record != 0) {
+        struct NetConnection *obj = (struct NetConnection *)record;
         result = obj->linked_record;
     }
     return result;
 }
 
 /* 0x43b010 */
-uint32_t ObjUntyped::fn_43b010(void)
+uint32_t ObjUntyped::Object_GetChildPayload(void)
 {
-    int32_t arg_1 = (int32_t)this;
-    struct Obj43b010 *self_ = (struct Obj43b010 *)(uintptr_t)(uint32_t)arg_1;
-    struct Obj43b010Child *child;
+    int32_t holder = (int32_t)this;
+    struct ObjectChildHolder *self_ = (struct ObjectChildHolder *)(uintptr_t)(uint32_t)holder;
+    struct ObjectChildRecord *child;
 
     child = self_->child;
     if (child != NULL) {
@@ -978,20 +978,20 @@ uint32_t ObjUntyped::fn_43b010(void)
 }
 
 /* 0x43b020 */
-uint32_t ObjUntyped::Obj43b480_JumpTableOnField0x4_43b020(void)
+uint32_t ObjUntyped::Object_GetRangeByField0x04(void)
 {
-    int32_t arg_1 = (int32_t)this;
+    int32_t trooper = (int32_t)this;
     uint32_t eax = 0;
-    int32_t edx = (int)(((struct Trooper *)arg_1)->position);
+    int32_t edx = (int)(((struct Trooper *)trooper)->position);
     if (edx < 6) {
         switch (edx) {
             case 1:
-                eax = ((struct ArmyItem *)(arg_1))->ArmyItem_GetMaxWeaponRange();
+                eax = ((struct ArmyItem *)(trooper))->GetMaxWeaponRange();
                 break;
             case 2:
             case 4:
             case 5:
-                eax = ((struct ObjUntyped *)(arg_1))->Object_GetWeaponRange();
+                eax = ((struct ObjUntyped *)(trooper))->Object_GetWeaponRange();
                 break;
             default:
                 break;
@@ -1018,12 +1018,12 @@ uint32_t Trooper::Point_ApproximateDistance(void)
 }
 
 /* 0x43b0a0 */
-uint32_t AM_FASTCALL TargetNode_GetTargetPosition(int32_t arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL TargetNode_GetTargetPosition(int32_t trooper, uint32_t unknown_unused_argument)
 {
-    (void)arg_2;
+    (void)unknown_unused_argument;
     uint32_t result = g_emptyPosition;
-    if (arg_1 != 0) {
-        struct Trooper *obj = (struct Trooper *)(uintptr_t)arg_1;
+    if (trooper != 0) {
+        struct Trooper *obj = (struct Trooper *)(uintptr_t)trooper;
         if (obj->previous_position != 0) {
             result = ((struct ObjUntyped *)(obj->previous_position))->TargetNode_GetOwnerPosition();
         }
@@ -1073,10 +1073,10 @@ uint32_t AM_FASTCALL TargetNode_UpdateFlags(struct TargetNode *node, uint32_t ma
 }
 
 /* 0x43b130 */
-uint32_t AM_FASTCALL TargetNode_HasFlags(struct CObArray *arg_1, uint32_t arg_2)
+uint32_t AM_FASTCALL TargetNode_HasFlags(struct CObArray *node, uint32_t flags)
 {
-    if (arg_1 != 0) {
-        if ((arg_1->size & arg_2) == arg_2) {
+    if (node != 0) {
+        if ((node->size & flags) == flags) {
             return 1;
         }
     }

@@ -29,15 +29,15 @@ uint32_t ObjUntyped::Font_CreateGdiFonts(void)
         uint8_t quality;
         uint8_t pitch_and_family;
         char descriptor_face_name[32];
-    } loc_3c;
+    } log_font;
 
     imp_LoadStringA((void *)(g_moduleHandle), 0xef14, face_name, 0x20);
 
     if (!g_italicDialogFont) {
-        memset(&loc_3c, 0, sizeof(loc_3c));
+        memset(&log_font, 0, sizeof(log_font));
 
-        int32_t scaled_height = imp_MulDiv(0xb, imp_GetDeviceCaps((HDC)device_context, 0x5a), 0x48);
-        loc_3c.pixel_height = -scaled_height;
+        int32_t scaled_height = imp_MulDiv(0xb, imp_GetDeviceCaps((HDC)device_context, LOGPIXELSY), 0x48);
+        log_font.pixel_height = -scaled_height;
 
         uint32_t face_name_length = 0xffffffff;
         char *face_name_end = face_name;
@@ -47,11 +47,11 @@ uint32_t ObjUntyped::Font_CreateGdiFonts(void)
         }
         face_name_length = ~face_name_length;
 
-        loc_3c.weight = 0x1f4;
-        loc_3c.italic = 1;
+        log_font.weight = 0x1f4;
+        log_font.italic = 1;
 
         char *copy_source = face_name_end - face_name_length;
-        char *copy_target = loc_3c.descriptor_face_name;
+        char *copy_target = log_font.descriptor_face_name;
         uint32_t copy_words = face_name_length >> 2;
         while (copy_words--) {
             *(int32_t *)copy_target = *(int32_t *)copy_source;
@@ -63,14 +63,14 @@ uint32_t ObjUntyped::Font_CreateGdiFonts(void)
             *copy_target++ = *copy_source++;
         }
 
-        g_italicDialogFont = (unsigned int)(imp_CreateFontIndirectA((const struct tagLOGFONTA *)(&loc_3c)));
+        g_italicDialogFont = (unsigned int)(imp_CreateFontIndirectA((const struct tagLOGFONTA *)(&log_font)));
     }
 
     if (!g_dialogFont) {
-        memset(&loc_3c, 0, sizeof(loc_3c));
+        memset(&log_font, 0, sizeof(log_font));
 
-        int32_t scaled_height = imp_MulDiv(0xb, imp_GetDeviceCaps((HDC)device_context, 0x5a), 0x48);
-        loc_3c.pixel_height = -scaled_height;
+        int32_t scaled_height = imp_MulDiv(0xb, imp_GetDeviceCaps((HDC)device_context, LOGPIXELSY), 0x48);
+        log_font.pixel_height = -scaled_height;
 
         uint32_t face_name_length = 0xffffffff;
         char *face_name_end = face_name;
@@ -80,10 +80,10 @@ uint32_t ObjUntyped::Font_CreateGdiFonts(void)
         }
         face_name_length = ~face_name_length;
 
-        loc_3c.weight = 0x1f4;
+        log_font.weight = 0x1f4;
 
         char *copy_source = face_name_end - face_name_length;
-        char *copy_target = loc_3c.descriptor_face_name;
+        char *copy_target = log_font.descriptor_face_name;
         uint32_t copy_words = face_name_length >> 2;
         while (copy_words--) {
             *(int32_t *)copy_target = *(int32_t *)copy_source;
@@ -95,14 +95,14 @@ uint32_t ObjUntyped::Font_CreateGdiFonts(void)
             *copy_target++ = *copy_source++;
         }
 
-        g_dialogFont = (unsigned int)(imp_CreateFontIndirectA((const struct tagLOGFONTA *)(&loc_3c)));
+        g_dialogFont = (unsigned int)(imp_CreateFontIndirectA((const struct tagLOGFONTA *)(&log_font)));
     }
 
     {
-        memset(&loc_3c, 0, sizeof(loc_3c));
+        memset(&log_font, 0, sizeof(log_font));
 
-        int32_t scaled_height = imp_MulDiv(8, imp_GetDeviceCaps((HDC)device_context, 0x5a), 0x48);
-        loc_3c.pixel_height = -scaled_height;
+        int32_t scaled_height = imp_MulDiv(8, imp_GetDeviceCaps((HDC)device_context, LOGPIXELSY), 0x48);
+        log_font.pixel_height = -scaled_height;
 
         uint32_t face_name_length = 0xffffffff;
         char *face_name_end = face_name;
@@ -112,10 +112,10 @@ uint32_t ObjUntyped::Font_CreateGdiFonts(void)
         }
         face_name_length = ~face_name_length;
 
-        loc_3c.weight = 0x1f4;
+        log_font.weight = 0x1f4;
 
         char *copy_source = face_name_end - face_name_length;
-        char *copy_target = loc_3c.descriptor_face_name;
+        char *copy_target = log_font.descriptor_face_name;
         uint32_t copy_words = face_name_length >> 2;
         while (copy_words--) {
             *(int32_t *)copy_target = *(int32_t *)copy_source;
@@ -127,7 +127,7 @@ uint32_t ObjUntyped::Font_CreateGdiFonts(void)
             *copy_target++ = *copy_source++;
         }
 
-        g_smallFont = (unsigned int)(imp_CreateFontIndirectA((const struct tagLOGFONTA *)(&loc_3c)));
+        g_smallFont = (unsigned int)(imp_CreateFontIndirectA((const struct tagLOGFONTA *)(&log_font)));
     }
 
     return 0;

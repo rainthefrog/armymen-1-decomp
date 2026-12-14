@@ -10,25 +10,25 @@
 #include "globals_auto.h"
 
 /* 0x43b150 */
-uint32_t Nop_43b150(void)
+uint32_t ObjectCellGrid_Nop2(void)
 {
     return 0;
 }
 
 /* 0x43b160 */
-uint32_t Nop_43b160(void)
+uint32_t ObjectCellGrid_Nop3(void)
 {
     return 0;
 }
 
 /* 0x43b170 */
-uint32_t Nop_43b170(void)
+uint32_t ObjectCellGrid_Nop4(void)
 {
     return 0;
 }
 
 /* 0x43b180 */
-uint32_t Nop_43b180(void)
+uint32_t ObjectCellGrid_Nop5(void)
 {
     return 0;
 }

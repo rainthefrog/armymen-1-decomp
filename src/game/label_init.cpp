@@ -240,7 +240,7 @@ uint32_t Label_InitRotateRightThunk(void)
 /* 0x45c7a0 */
 uint32_t Label_InitRotateRight(void)
 {
-    g_unused_4c637c = g_defaultRotateRightLabel;
+    g_rotateRightLabel = g_defaultRotateRightLabel;
     return 0;
 }
 
@@ -331,7 +331,7 @@ uint32_t Label_InitFireThunk(void)
 /* 0x45c880 */
 uint32_t Label_InitFire(void)
 {
-    g_unused_4c6424 = g_defaultFireLabel;
+    g_fireLabel = g_defaultFireLabel;
     return 0;
 }
 
@@ -409,7 +409,7 @@ uint32_t Label_InitDiveThunk(void)
 /* 0x45c940 */
 uint32_t Label_InitDive(void)
 {
-    g_unused_4c64b4 = g_defaultDiveLabel;
+    g_diveLabel = g_defaultDiveLabel;
     return 0;
 }
 
@@ -448,7 +448,7 @@ uint32_t Label_InitRaisePositionThunk(void)
 /* 0x45c9a0 */
 uint32_t Label_InitRaisePosition(void)
 {
-    g_unused_4c64fc = g_defaultRaisePositionLabel;
+    g_raisePositionLabel = g_defaultRaisePositionLabel;
     return 0;
 }
 

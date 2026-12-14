@@ -24,7 +24,7 @@ uint32_t AM_FASTCALL Trooper_CheckTargetWithDelay(struct Trooper *trooper, struc
     struct Weapon *record;
     uint32_t current_time_ms;
     int32_t target_army_index;
-    int32_t weapon_kind;
+    int32_t weapon_type;
 
     if (target_unit->linked_item == (int32_t)(intptr_t)trooper)
         return UINT32_MAX;
@@ -45,28 +45,28 @@ uint32_t AM_FASTCALL Trooper_CheckTargetWithDelay(struct Trooper *trooper, struc
             return 0;
         break;
     case 24:
-        target_army_index = (int32_t)((target_unit->field_0x000 >> 26) & 7u) - 1;
-        if ((int8_t)Army_GetByIndex_41a160(target_army_index)->strike_count >= 3)
+        target_army_index = (int32_t)((target_unit->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
+        if ((int8_t)Army_Get(target_army_index)->strike_count >= 3)
             return 0;
         break;
     case 25:
-        target_army_index = (int32_t)((target_unit->field_0x000 >> 26) & 7u) - 1;
-        if ((int8_t)Army_GetByIndex_41a160(target_army_index)->paradrop_count >= 3)
+        target_army_index = (int32_t)((target_unit->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
+        if ((int8_t)Army_Get(target_army_index)->paradrop_count >= 3)
             return 0;
         break;
     case 26:
-        target_army_index = (int32_t)((target_unit->field_0x000 >> 26) & 7u) - 1;
-        if ((int8_t)Army_GetByIndex_41a160(target_army_index)->recon_count >= 3)
+        target_army_index = (int32_t)((target_unit->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
+        if ((int8_t)Army_Get(target_army_index)->recon_count >= 3)
             return 0;
         break;
     }
 
-    weapon_kind = (int32_t)trooper->weapon->type;
-    return weapon_kind < 6 || weapon_kind > 8;
+    weapon_type = (int32_t)trooper->weapon->type;
+    return weapon_type < 6 || weapon_type > 8;
 }
 
 /* 0x439800 */
-void ActionState::ActionState_ProcessSpriteOverlaps(void)
+void ActionState::ProcessSpriteOverlaps(void)
 {
     struct ActionState * action_state = this;
     struct Sprite *image;
@@ -78,7 +78,7 @@ void ActionState::ActionState_ProcessSpriteOverlaps(void)
 
     image = action_state->sprite;
     target = image->linked_unit;
-    if ((((int32_t)target->field_0x000 >> 0x16) & 0xf) != 6)
+    if (OBJID_TYPE((int32_t)target->object_id) != OBJ_TYPE_SARGE)
         target = NULL;
 
     sprite_point = image->packed_point;
@@ -116,7 +116,7 @@ void AM_FASTCALL MapObject_UpdateTriggeredEffect(struct Sarge *map_object, const
 {
 
     if (target_id != NULL) {
-        int32_t target_army_index = (int32_t)((*target_id >> 26) & 7u) - 1;
+        int32_t target_army_index = (int32_t)((*target_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) - 1;
         int32_t weapon_slot = ((struct ObjUntyped *)(target_army_index))->Army_GetSargeWeaponIndex();
         if (((struct ObjUntyped *)(weapon_slot))->Sarge_GetWeaponSlotType() == 0x14u) {
             if (((uint32_t)map_object->placement_word & 0x40000000u) != 0) {
@@ -154,7 +154,7 @@ uint32_t NetConnection::MapObject_NotifyAndStartExplosion(void)
     ((struct ObjUntyped *)((uint32_t)(uintptr_t)map_object))->MapObject_NotifyRemoval();
     obj = ((struct ObjUntyped *)((intptr_t)(int8_t)map_object->record_lookup_payload))->Army_GetSarge();
     if (obj != NULL)
-        source_id = obj->field_0x000;
+        source_id = obj->object_id;
     else
         source_id = 0;
     return Explosion_StartAtShortPoint(packed_point, position_y, 0x8b, (uint32_t)(uintptr_t)g_impactAreaBounds, 0x45,
@@ -216,7 +216,7 @@ uint32_t AM_FASTCALL Grid_ClearCellTrigger(void *sweeping_unit, uint32_t target_
                 entry->pickup_flags &= 0xefu;
                 Sprite_ForceRelinkCells(&entry->placement_word, 1);
             }
-            if ((((uint32_t)self->field_0x000 >> 26) & 7u) == 1u &&
+            if ((((uint32_t)self->object_id >> OBJID_ARMY_SHIFT) & OBJID_ARMY_MASK_U) == 1u &&
                 (g_controlInputBits & 1) != 0) {
                 ((struct Sarge *)(entry))->Explosion_StartAtObjectPoint();
                 Effect_SpawnScar((uint32_t)(int32_t)entry->xy[0],

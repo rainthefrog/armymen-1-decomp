@@ -58,7 +58,7 @@ uint32_t Screen_ExpireStartTick(void)
         uint32_t elapsed_ms = g_game->last_tick_ms - start_tick;
         if (elapsed_ms > 0x1388) {
             g_screenStartTick = 0;
-            g_unused_6a5b6c = 1;
+            g_screenTimedOut = 1;
         }
     }
 

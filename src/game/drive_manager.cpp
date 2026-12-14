@@ -21,7 +21,7 @@ uint32_t DriveManager_Init(void)
 /* 0x420710 */
 uint32_t DriveManager_ConstructDefault(void)
 {
-    return (uint32_t)((struct DriveManager *)((struct DriveManager *)a_4fe4a0))->DriveManager_Construct((const char *)s_4b31bc);
+    return (uint32_t)((struct DriveManager *)((struct DriveManager *)g_driveManagerAddress))->Construct((const char *)g_expectedVolumeLabel);
 }
 
 /* 0x420720 */
@@ -33,11 +33,11 @@ int DriveManager_RegisterExit(void)
 /* 0x420730 */
 uint32_t DriveManager_DestroyAtExit(void)
 {
-    return ((struct DriveManager *)(a_4fe4a0))->DriveManager_Destroy();
+    return ((struct DriveManager *)(g_driveManagerAddress))->Destroy();
 }
 
 /* 0x420740 */
-struct DriveManager * DriveManager::DriveManager_Construct(const char *target)
+struct DriveManager * DriveManager::Construct(const char *target)
 {
     struct DriveManager * self = this;
     char cwd[0x104];
@@ -46,7 +46,7 @@ struct DriveManager * DriveManager::DriveManager_Construct(const char *target)
     ((struct ObjUntyped *)(&self->working_directory))->CString_Construct();
     ((struct ObjUntyped *)(&self->volume_label))->CString_Construct();
     ((struct ObjUntyped *)(&self->volume_label))->CString_AssignSz(target);
-    ((struct DriveManager *)(self))->DriveManager_FindCdrom(self->volume_label.data);
+    ((struct DriveManager *)(self))->FindCdrom(self->volume_label.data);
     lib_getcwd((uint32_t)(uintptr_t)cwd, 0x104U);
     ((struct ObjUntyped *)(&self->working_directory))->CString_AssignSz(cwd);
     self->list_tail = NULL;
@@ -58,7 +58,7 @@ struct DriveManager * DriveManager::DriveManager_Construct(const char *target)
 }
 
 /* 0x420820 */
-uint32_t DriveManager::DriveManager_Destroy(void)
+uint32_t DriveManager::Destroy(void)
 {
     struct DriveManager * self_ = this;
     struct DriveNode *node = self_->list_head;
@@ -78,14 +78,14 @@ uint32_t DriveManager::DriveManager_Destroy(void)
 }
 
 /* 0x4208c0 */
-uint32_t DriveManager::DriveManager_ResolvePath(uint32_t a2)
+uint32_t DriveManager::ResolvePath(uint32_t a2)
 {
     struct DriveManager * self = this;
     struct DriveNode *found;
     struct DriveNode *node;
     struct DriveNode *tail;
 
-    found = (struct DriveNode *)(uintptr_t)((struct DriveManager *)((int32_t)(uintptr_t)self))->DriveManager_FindPathNode((const char *)(a2));
+    found = (struct DriveNode *)(uintptr_t)((struct DriveManager *)((int32_t)(uintptr_t)self))->FindPathNode((const char *)(a2));
     if (found != NULL) {
         return (uint32_t)(uintptr_t)found->absolute_path.data;
     }
@@ -98,7 +98,7 @@ uint32_t DriveManager::DriveManager_ResolvePath(uint32_t a2)
     ((struct ObjUntyped *)(&node->relative_path))->CString_AssignSz((const char *)(uintptr_t)a2);
     Path_Normalize(&node->relative_path);
     node->relative_path_length = CString_Header(&node->relative_path)->nDataLength;
-    ((struct DriveManager *)((int32_t)(uintptr_t)self))->DriveManager_SearchDirectories((struct DriveNode *)((uint32_t)(uintptr_t)node));
+    ((struct DriveManager *)((int32_t)(uintptr_t)self))->SearchDirectories((struct DriveNode *)((uint32_t)(uintptr_t)node));
 
     tail = self->list_tail;
     if (tail != NULL) {
@@ -114,11 +114,11 @@ uint32_t DriveManager::DriveManager_ResolvePath(uint32_t a2)
 }
 
 /* 0x4209a0 */
-uint32_t DriveManager::DriveManager_RemovePath(const char *path)
+uint32_t DriveManager::RemovePath(const char *path)
 {
     struct DriveManager * self = this;
 
-    struct DriveNode *node = ((struct DriveManager *)(self))->DriveManager_FindPathNode(path);
+    struct DriveNode *node = ((struct DriveManager *)(self))->FindPathNode(path);
 
     if (node == NULL) {
         return 0;
@@ -140,14 +140,14 @@ uint32_t DriveManager::DriveManager_RemovePath(const char *path)
         node->next->previous = node->previous;
     }
 
-    ((struct DriveNode *)(node))->DriveNode_Destroy();
+    ((struct DriveNode *)(node))->Destroy();
     lib_operator_delete((uint32_t)node);
 
     return 1;
 }
 
 /* 0x420a00 */
-void DriveNode::DriveNode_Destroy(void)
+void DriveNode::Destroy(void)
 {
     struct DriveNode * node = this;
     ((struct ObjUntyped *)(&node->absolute_path))->CString_Destruct();
@@ -167,7 +167,7 @@ uint32_t ObjUntyped::DriveManager_WalkDriveList(void)
 }
 
 /* 0x420a60 */
-uint32_t DriveManager::DriveManager_FindCdrom(char *target)
+uint32_t DriveManager::FindCdrom(char *target)
 {
     struct DriveManager * manager = this;
     char *volume_label_buffer;
@@ -189,7 +189,7 @@ uint32_t DriveManager::DriveManager_FindCdrom(char *target)
     volume_label_buffer = (char *)(uintptr_t)lib_malloc(0x105U);
     search_status = 1U;
     while (*drive_cursor != '\0' && search_status != 0U) {
-        if (imp_GetDriveTypeA(drive_cursor) == 5U) {
+        if (imp_GetDriveTypeA(drive_cursor) == DRIVE_CDROM) {
             if (target == NULL || *target == '\0') {
                 search_status = 0U;
             } else if (imp_GetVolumeInformationA(
@@ -215,12 +215,12 @@ uint32_t DriveManager::DriveManager_FindCdrom(char *target)
 }
 
 /* 0x420b50 */
-int32_t DriveManager::DriveManager_ChangeDirectory(uint32_t relative_path)
+int32_t DriveManager::ChangeDirectory(uint32_t relative_path)
 {
     struct DriveManager * manager = this;
     int32_t absolute_path;
 
-    absolute_path = (int32_t)((struct DriveManager *)((int32_t)(uintptr_t)manager))->DriveManager_ResolvePath(relative_path);
+    absolute_path = (int32_t)((struct DriveManager *)((int32_t)(uintptr_t)manager))->ResolvePath(relative_path);
     manager->current_path = absolute_path;
     if (absolute_path != 0) {
         lib_chdir((char *)(uintptr_t)absolute_path);
@@ -229,40 +229,40 @@ int32_t DriveManager::DriveManager_ChangeDirectory(uint32_t relative_path)
 }
 
 /* 0x420b80 */
-uint32_t DriveManager::DriveManager_ResetAndChangeDirectory(uint32_t relative_path)
+uint32_t DriveManager::ResetAndChangeDirectory(uint32_t relative_path)
 {
     struct DriveManager * manager = this;
 
-    ((struct DriveManager *)(manager))->DriveManager_ChangeDirectory((uint32_t)a_4b31c4);
-    return ((struct DriveManager *)(manager))->DriveManager_ChangeDirectory(relative_path);
+    ((struct DriveManager *)(manager))->ChangeDirectory((uint32_t)g_currentDirectoryPath);
+    return ((struct DriveManager *)(manager))->ChangeDirectory(relative_path);
 }
 
 /* 0x420ba0 */
-struct DriveNode * DriveManager::DriveManager_FindPathNode(const char *path)
+struct DriveNode * DriveManager::FindPathNode(const char *path)
 {
     struct DriveManager * manager = this;
-    struct CString local_str;
+    struct CString str;
     struct DriveNode *cur;
     int32_t path_length;
 
     cur = manager->list_head;
-    ((struct ObjUntyped *)(&local_str))->CString_Construct();
-    ((struct ObjUntyped *)(&local_str))->CString_AssignSz(path);
-    Path_Normalize(&local_str);
-    path_length = CString_Header(&local_str)->nDataLength;
+    ((struct ObjUntyped *)(&str))->CString_Construct();
+    ((struct ObjUntyped *)(&str))->CString_AssignSz(path);
+    Path_Normalize(&str);
+    path_length = CString_Header(&str)->nDataLength;
     while (cur != NULL) {
         if (path_length == cur->relative_path_length &&
-            lib_mbscmp(local_str.data, cur->relative_path.data) == 0) {
+            lib_mbscmp(str.data, cur->relative_path.data) == 0) {
             break;
         }
         cur = cur->next;
     }
-    ((struct ObjUntyped *)(&local_str))->CString_Destruct();
+    ((struct ObjUntyped *)(&str))->CString_Destruct();
     return cur;
 }
 
 /* 0x420c40 */
-uint32_t DriveManager::DriveManager_SearchDirectories(struct DriveNode *node)
+uint32_t DriveManager::SearchDirectories(struct DriveNode *node)
 {
     struct DriveManager * manager = this;
     if (manager->skip_working_directory == 0) {
@@ -299,13 +299,13 @@ uint32_t DriveManager::DriveNode_ProbeDirectory(CString *base_directory, struct 
     source_cursor = full_path;
     while ((*destination_cursor = *source_cursor++) != '\0')
         ++destination_cursor;
-    source_cursor = a_4b31c8;
+    source_cursor = g_allFilesPattern;
     while ((*destination_cursor++ = *source_cursor++) != '\0')
         ;
 
     file_match = ((struct ObjUntyped *)(&finder))->lib_CFileFind_FindFile(file_pattern, 0) &&
             ((struct ObjUntyped *)(&finder))->lib_CFileFind_FindNextFile();
-    ((struct CFileFind *)(&finder))->fn_46dd00();
+    ((struct CFileFind *)(&finder))->fn();
     return file_match;
 }
 
@@ -326,9 +326,9 @@ uint32_t ObjUntyped::DriveManager_ChdirDotThenPath(void)
     int32_t relative_path = (int32_t)this;
     uint32_t absolute_path;
 
-    absolute_path = (uint32_t)((struct DriveManager *)((int32_t)(uintptr_t)a_4fe4a0))->DriveManager_ChangeDirectory((uint32_t)(uintptr_t)a_4b31c4);
+    absolute_path = (uint32_t)((struct DriveManager *)((int32_t)(uintptr_t)g_driveManagerAddress))->ChangeDirectory((uint32_t)(uintptr_t)g_currentDirectoryPath);
     if (relative_path != 0) {
-        absolute_path = (uint32_t)((struct DriveManager *)((int32_t)(uintptr_t)a_4fe4a0))->DriveManager_ChangeDirectory((uint32_t)relative_path);
+        absolute_path = (uint32_t)((struct DriveManager *)((int32_t)(uintptr_t)g_driveManagerAddress))->ChangeDirectory((uint32_t)relative_path);
     }
     return absolute_path;
 }

@@ -34,7 +34,7 @@ int32_t ObjUntyped::Vehicle_GetWeaponCount(void)
 }
 
 /* 0x4466e0 */
-int32_t Sarge::Sarge_GetCurrentWeaponMapObjectCount(void)
+int32_t Sarge::GetCurrentWeaponMapObjectCount(void)
 {
     struct Sarge * sarge = this;
     if (sarge != NULL) {

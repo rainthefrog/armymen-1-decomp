@@ -177,7 +177,7 @@ uint32_t AM_FASTCALL Device_SetDwordProperty(void *device, uint32_t property_id,
 }
 
 /* 0x41f730 */
-uint32_t AM_STDCALL Joystick_CountButtonObject(int32_t object_record, uint32_t arg_2)
+uint32_t AM_STDCALL Joystick_CountButtonObject(int32_t object_record, uint32_t unknown_unused_argument)
 {
     const struct TextLineBuffer *buffer =
         (const struct TextLineBuffer *)(uintptr_t)object_record;
@@ -185,7 +185,7 @@ uint32_t AM_STDCALL Joystick_CountButtonObject(int32_t object_record, uint32_t a
     uint32_t byte_index;
     uint32_t guid_matches = 1;
 
-    (void)arg_2;
+    (void)unknown_unused_argument;
     for (byte_index = 0; byte_index < 0x10; ++byte_index) {
         if ((uint8_t)buffer->text[byte_index] != button_guid[byte_index]) {
             guid_matches = 0;
@@ -216,7 +216,7 @@ uint32_t AM_STDCALL Joystick_ConfigureEnumeratedDevice(int32_t instance_ptr, voi
                                   &joystick_device, NULL) != 0)
         return 1;
 
-    if (IDirectInputDevice_SetDataFormat(joystick_device, a_46c9a0) != 0)
+    if (IDirectInputDevice_SetDataFormat(joystick_device, g_joystickDataFormat) != 0)
         goto	release_device;
 
     g_joystickButtonCount = 0;
@@ -276,7 +276,7 @@ uint32_t Joystick_AcquireDevice(void)
 }
 
 /* 0x41f990 */
-uint32_t Input_ReadJoystickState_4fe178(void)
+uint32_t Joystick_SampleBaseline(void)
 {
     return ((struct ObjUntyped *)(g_joystickBaselineState))->Joystick_ReadState();
 }
@@ -634,31 +634,31 @@ uint32_t Joystick_PollAxisAssignments(void)
     ((struct ObjUntyped *)(g_joystickAssignmentState))->Joystick_ReadState();
     ((struct ObjUntyped *)(g_joystickAssignmentState))->Joystick_SubtractBaseline();
 
-    union InputPollFlags loc_c = {{0, 0, 0, 0, {0, 0}}};
-    union InputPollFlags loc_1c = {{0, 0, 0, 0, {0, 0}}};
+    union InputPollFlags axis_flags = {{0, 0, 0, 0, {0, 0}}};
+    union InputPollFlags axis_held_flags = {{0, 0, 0, 0, {0, 0}}};
     int32_t axis_y = (int32_t)g_joystickAssignmentY;
 
     if (axis_y > 100) {
-        loc_1c.bytes[0x0c] = 1;
-        loc_c.bytes[0x0c] = (int32_t)g_joystickAssignmentPreviousY <= 100;
+        axis_held_flags.bytes[0x0c] = 1;
+        axis_flags.bytes[0x0c] = (int32_t)g_joystickAssignmentPreviousY <= 100;
     } else if (axis_y < -100) {
-        loc_1c.bytes[0x0b] = 1;
-        loc_c.bytes[0x0b] = (int32_t)g_joystickAssignmentPreviousY >= -100;
+        axis_held_flags.bytes[0x0b] = 1;
+        axis_flags.bytes[0x0b] = (int32_t)g_joystickAssignmentPreviousY >= -100;
     }
 
     int32_t axis_x = (int32_t)g_joystickAssignmentX;
     if (axis_x > 100) {
-        loc_1c.bytes[0x09] = 1;
-        loc_c.bytes[0x09] = (int32_t)g_joystickAssignmentPreviousX <= 100;
+        axis_held_flags.bytes[0x09] = 1;
+        axis_flags.bytes[0x09] = (int32_t)g_joystickAssignmentPreviousX <= 100;
     } else if (axis_x < -100) {
-        loc_1c.bytes[0x0a] = 1;
-        loc_c.bytes[0x0a] = (int32_t)g_joystickAssignmentPreviousX >= -100;
+        axis_held_flags.bytes[0x0a] = 1;
+        axis_flags.bytes[0x0a] = (int32_t)g_joystickAssignmentPreviousX >= -100;
     }
 
-    loc_c.words.value_0 = 0;
-    loc_c.words.value_4 = 0;
-    loc_1c.words.value_0 = 0;
-    loc_1c.words.value_4 = 0;
+    axis_flags.words.value_0 = 0;
+    axis_flags.words.value_4 = 0;
+    axis_held_flags.words.value_0 = 0;
+    axis_held_flags.words.value_4 = 0;
 
     poll_result = g_firstJoystickHandler;
     if (poll_result != 0) {
@@ -667,7 +667,7 @@ uint32_t Joystick_PollAxisAssignments(void)
 
         do {
             uint8_t key = g_joystickPollBindings[binding_index].input_code;
-            if (loc_1c.bytes[key] != 0 && loc_c.bytes[key] != 0) {
+            if (axis_held_flags.bytes[key] != 0 && axis_flags.bytes[key] != 0) {
                 ((struct ObjUntyped *)((ecx_base & ~0xffu) | key))->Input_AssignJoystickBinding();
             }
             ++binding_index;
@@ -687,14 +687,14 @@ uint32_t ObjUntyped::Input_InitDirectInput(void)
     HRESULT setup_result;
 
     module_state = (struct AfxModuleState *)(uintptr_t)lib_AfxGetModuleState();
-    setup_result = fn_46da68_create((HINSTANCE)module_state->instance_handle, 0x500, &g_directInput, NULL);
+    setup_result = DirectInputCreateA_Thunk((HINSTANCE)module_state->instance_handle, 0x500, &g_directInput, NULL);
     if (setup_result != 0)
         return Input_ReturnInitFailure();
 
     setup_result = IDirectInput_CreateDevice(g_directInput, *(const GUID *)g_systemMouseGuid, &g_mouseDevice, NULL);
     if (setup_result != 0)
         return Input_ReturnInitFailure();
-    setup_result = IDirectInputDevice_SetDataFormat(g_mouseDevice, a_46da50);
+    setup_result = IDirectInputDevice_SetDataFormat(g_mouseDevice, g_mouseDataFormat);
     if (setup_result != 0)
         return Input_ReturnInitFailure();
     setup_result = IDirectInputDevice_SetCooperativeLevel(g_mouseDevice, (HWND)(uintptr_t)window_handle,
@@ -709,7 +709,7 @@ uint32_t ObjUntyped::Input_InitDirectInput(void)
     setup_result = IDirectInput_CreateDevice(g_directInput, *(const GUID *)g_systemKeyboardGuid, &g_keyboardDevice, NULL);
     if (setup_result != 0)
         return Input_ReturnInitFailure();
-    setup_result = IDirectInputDevice_SetDataFormat(g_keyboardDevice, a_46d9c0);
+    setup_result = IDirectInputDevice_SetDataFormat(g_keyboardDevice, g_keyboardDataFormat);
     if (setup_result != 0)
         return Input_ReturnInitFailure();
     setup_result = IDirectInputDevice_SetCooperativeLevel(g_keyboardDevice, (HWND)(uintptr_t)window_handle,
@@ -779,7 +779,7 @@ void Cursor_ReleaseResources(void)
 {
 
     if (g_cursorImage != 0) {
-        ((struct Image *)((struct Image *)&g_cursorImage))->Image_Release();
+        ((struct Image *)((struct Image *)&g_cursorImage))->Release();
     }
 
     if (g_cursorBackgroundSurface != NULL) {

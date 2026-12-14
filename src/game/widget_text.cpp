@@ -89,14 +89,14 @@ int32_t ObjUntyped::Widget_GetTextPosition(void)
 }
 
 /* 0x45cfa0 */
-uint32_t AM_FASTCALL Widget_SetFontIndex(struct Widget *group, uint32_t arg_2)
+uint32_t AM_FASTCALL Widget_SetFontIndex(struct Widget *group, uint32_t font_index)
 {
-    group->font_index = arg_2;
+    group->font_index = font_index;
     return 0;
 }
 
 /* 0x45cfb0 */
-uint32_t Widget::Widget_GetFontIndex(void)
+uint32_t Widget::GetFontIndex(void)
 {
     struct Widget * group = this;
     return group->font_index;
