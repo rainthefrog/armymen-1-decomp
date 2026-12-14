@@ -96,11 +96,13 @@ tools/inputs/     unpackers for the VC5 CD image and the DirectX 5 SDK installer
 
 Functions with an address marker in `src/`: 3034. Build result: see `tools/build/summary.py` output (0 compile errors, 0 unresolved symbols).
 
-## How the names and code were made
+## How this was made: AI-assisted
 
-The code was written from the behaviour of the binary and observation of the running game; names are accepted only with evidence from
-the binary (a string, an import, a constant, a runtime class name, a call pattern). Where there is none, a placeholder stays. No
-source code of the game was used.
+This code was produced with AI, directed and reviewed by a person. The exe was decompiled to pseudocode with Ghidra; AI turned
+that into C++ and proposed names, which were kept only with evidence from the binary (otherwise a placeholder stays). Functions
+were then checked against the original by running both and comparing results, and the code builds with Visual C++ 5, the
+compiler the game was originally made with. No original source code of the game was used. Paths the test runs never reach may
+still differ from the original.
 
 ## License
 
