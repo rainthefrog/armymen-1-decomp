@@ -2097,10 +2097,10 @@ void AM_FASTCALL Sarge_PickUpItem(struct Sarge *sarge, struct MapObject *pickup_
         goto	second;
     }
     switch (weapon_type) {
-    case 14:
+    case WEAPON_LURE:
         pickup_object->pickup_flags |= 0x04;
         break;
-    case WEAPON_TOWER_RIFLE:
+    case 22:
         if (OBJID_ARMY_PLUS1(sarge->object_id) == 1)
             Audio_StartSoundAtPercent(0x1394, 100);
         max_count = (int16_t)sarge->max_hit_points;

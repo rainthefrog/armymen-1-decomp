@@ -114,21 +114,23 @@ void AM_FASTCALL Hex_ParseBytes(uint8_t *output_bytes, char **string_cursor, int
 /* 0x432360 */
 uint32_t AM_FASTCALL Guid_ParseWideString(uint32_t wide_string, void *output_guid)
 {
-    char narrow_buffer;
-    char closing_brace;
-    void *guid_bytes = output_guid;
+    char *cursor;
+    char narrow_buffer[0x40];
+    uint8_t *guid_bytes = (uint8_t *)output_guid;
 
-    Text_ConvertWideToMultibyte(&narrow_buffer, (void *)(wide_string), 0x40);
-    if (narrow_buffer != 0x7b) {
+    cursor = narrow_buffer;
+    Text_ConvertWideToMultibyte(narrow_buffer, (void *)(wide_string), 0x40);
+    if (*cursor != 0x7b) {
         return E_FAIL;
     }
 
-    Hex_ParseBytes((unsigned char *)(4), (char ** )(1), 0, 0);
-    Hex_ParseBytes((unsigned char *)(2), (char ** )(1), 0, 0);
-    Hex_ParseBytes((unsigned char *)(2), (char ** )(1), 0, 0);
-    Hex_ParseBytes((unsigned char *)(8), 0, 0, 0);
+    cursor++;
+    Hex_ParseBytes(guid_bytes + 0, &cursor, 4, 1);
+    Hex_ParseBytes(guid_bytes + 4, &cursor, 2, 1);
+    Hex_ParseBytes(guid_bytes + 6, &cursor, 2, 1);
+    Hex_ParseBytes(guid_bytes + 8, &cursor, 8, 0);
 
-    if (closing_brace != 0x7d) {
+    if (*cursor != 0x7d) {
         ((int32_t *)guid_bytes)[0] = 0;
         ((int32_t *)guid_bytes)[1] = 0;
         ((int32_t *)guid_bytes)[2] = 0;

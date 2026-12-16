@@ -109,7 +109,7 @@ uint32_t ArmyItem::Object_AimAtLinkedTarget(void)
     uint32_t aim_updated = 0;
     struct Game *game = (struct Game *)(uintptr_t)army_item->link_object;
 
-    if ((game->flags & 0x08000000u) != 0 && ((struct ObjUntyped *)((int32_t)(uintptr_t)army_item))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull() != 0) {
+    if ((game->flags & 0x08000000u) != 0 && ((struct ObjUntyped *)((int32_t)(uintptr_t)army_item))->Object_GetTargetNodeTarget() != 0) {
         int32_t range_limit = (int32_t)((struct ObjUntyped *)((void *)army_item))->Object_GetWeaponRange();
         uint32_t linked_range = Game_GetFrameHandlerRange(game);
         if (range_limit < (int32_t)linked_range) {

@@ -157,7 +157,7 @@ uint32_t ObjUntyped::Vehicle_FollowPath(void)
     orig_target = self->target_position;
     target = orig_target;
     if (((struct ObjUntyped *)(vehicle))->Vehicle_IsTargetInRange() != 0) {
-        obj = (struct ObjectHeader *)((struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(vehicle))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull())->owner;
+        obj = (struct ObjectHeader *)((struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(vehicle))->Object_GetTargetNodeTarget())->owner;
         if (self->aim_mode_with_target == 3) {
             target = Point_SnapToCellCenter(obj->position);
             if (OBJID_TYPE((int32_t)obj->object_id) - 1 == OBJ_TYPE_VEHICLE - 1) {
@@ -347,7 +347,7 @@ uint32_t ObjUntyped::Vehicle_IsTargetInRange(void)
 {
     int32_t receiver = (int32_t)this;
     struct Vehicle *self = (struct Vehicle *)receiver;
-    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(receiver))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
+    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(receiver))->Object_GetTargetNodeTarget();
     struct ObjectHeader *target = NULL;
 
     if (node != NULL)
@@ -502,7 +502,7 @@ uint32_t Vehicle::AimAtTarget(void)
         return 0;
 
     int32_t vehicle = (int32_t)(intptr_t)self;
-    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(vehicle))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
+    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(vehicle))->Object_GetTargetNodeTarget();
     if (node == NULL)
         return 0;
 
@@ -628,7 +628,7 @@ void Sarge::ChooseMoveAction(void)
 
     if (((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Sarge_IsTargetInRange() != 0U) {
         const volatile struct TargetNode *target_node =
-            (const volatile struct TargetNode *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
+            (const volatile struct TargetNode *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Object_GetTargetNodeTarget();
         struct ObjectHeader *target_obj = (struct ObjectHeader *)target_node->owner;
         if (self->travel_target_mode == 3) {
             uint32_t snapped = Point_SnapToCellCenter(target_obj->position);
@@ -764,7 +764,7 @@ uint32_t ObjUntyped::Sarge_IsTargetInRange(void)
     uint8_t cl;
 
     ecx = sarge;
-    eax = ((struct ObjUntyped *)(ecx))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
+    eax = ((struct ObjUntyped *)(ecx))->Object_GetTargetNodeTarget();
     edi = 0;
     if (eax == 0) {
         goto	ret_zero;
@@ -906,7 +906,7 @@ void Sarge::AimWeapon(void)
         return;
     }
 
-    node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
+    node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)self))->Object_GetTargetNodeTarget();
     if (node == NULL) {
         return;
     }

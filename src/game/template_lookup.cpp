@@ -10,7 +10,7 @@
 #include "globals_auto.h"
 
 /* 0x4235c0 */
-uint32_t ObjUntyped::Template_FindByTypeAndIndex_Thunk(void)
+uint32_t ObjUntyped::Template_GetType2Entry(void)
 {
     uint32_t unknown_unused_argument = (uint32_t)this;
     return 0;

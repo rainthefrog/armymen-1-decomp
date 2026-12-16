@@ -1316,7 +1316,13 @@ struct Army * AM_FASTCALL Army_Get(int32_t index);
 #define WEAPON_MINE                  11
 #define WEAPON_EXPLOSIVE             12
 #define WEAPON_DETONATOR             13
-#define WEAPON_MINE_SWEEPER          21
-#define WEAPON_TOWER_RIFLE           22
+#define WEAPON_LURE                  14
+#define WEAPON_FLAG                  15
+#define WEAPON_GREEN_FLAG            16
+#define WEAPON_TAN_FLAG              17
+#define WEAPON_BLUE_FLAG             18
+#define WEAPON_GRAY_FLAG             19
+#define WEAPON_MINE_SWEEPER          20
+#define WEAPON_TOWER_RIFLE           21
 
 #endif

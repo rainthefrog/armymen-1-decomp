@@ -10,7 +10,7 @@
 #include "globals_auto.h"
 
 /* 0x45bbc0 */
-uint32_t Flag6975d0_Toggle(void)
+uint32_t Cheat_Occultation(void)
 {
     uint8_t previous_flag = g_suppressPrimarySargeSighting;
     uint8_t toggled_flag = (previous_flag == 0);
@@ -19,7 +19,7 @@ uint32_t Flag6975d0_Toggle(void)
 }
 
 /* 0x45bbe0 */
-uint32_t Flag6975d8_Toggle(void)
+uint32_t Cheat_Omniscient(void)
 {
     uint8_t previous_flag = g_allahMode;
     uint8_t toggled_flag = (previous_flag == 0);

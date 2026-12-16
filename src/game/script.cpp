@@ -986,7 +986,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 2;
+        return WEAPON_GRENADE;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1017,7 +1017,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 3;
+        return WEAPON_FLAME_THROWER;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1048,7 +1048,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 4;
+        return WEAPON_BAZOOKA;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1079,7 +1079,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 5;
+        return WEAPON_MORTAR;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1110,7 +1110,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 9;
+        return WEAPON_RIFLE;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1141,7 +1141,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 10;
+        return WEAPON_AUTO_RIFLE;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1172,7 +1172,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 11;
+        return WEAPON_MINE;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1203,7 +1203,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 12;
+        return WEAPON_EXPLOSIVE;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1234,7 +1234,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 13;
+        return WEAPON_DETONATOR;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1265,7 +1265,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 20;
+        return WEAPON_MINE_SWEEPER;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1296,7 +1296,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 14;
+        return WEAPON_LURE;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1327,7 +1327,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 15;
+        return WEAPON_FLAG;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1358,7 +1358,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 16;
+        return WEAPON_GREEN_FLAG;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1389,7 +1389,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 17;
+        return WEAPON_TAN_FLAG;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1420,7 +1420,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 18;
+        return WEAPON_BLUE_FLAG;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1451,7 +1451,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 19;
+        return WEAPON_GRAY_FLAG;
     }
 
     name_cursor = (const char *)weapon_name;
@@ -1482,7 +1482,7 @@ uint32_t ObjUntyped::Script_ParseWeaponType(void)
         }
     }
     if (comparison == 0) {
-        return 19;
+        return WEAPON_GRAY_FLAG;
     }
 
     return 0;

@@ -35,7 +35,7 @@ double AM_STDCALL Random_SampleRealRange(double lower_bound, double upper_bound)
 {
 
     uint32_t random_draw = lib_rand();
-    double random_scale = *(double *)g_randomScale;
+    double random_scale = g_randMaxReciprocal;
 
     double range_width = upper_bound - lower_bound;
     double range_sample = (double)random_draw * range_width * random_scale + lower_bound;

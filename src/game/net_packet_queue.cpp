@@ -161,92 +161,39 @@ uint32_t ObjUntyped::NetQueue_RecycleNodes(void)
 }
 
 /* 0x432910 */
-int32_t AM_FASTCALL NetQueue_SetMaskByPriority(void *queue, int32_t priority, int32_t mask, uint32_t unused_arg_4)
+struct NetQueueNode * AM_FASTCALL NetQueue_SetMaskBySequence(struct NetQueue *queue, int32_t sequence, int32_t set, uint32_t bits)
 {
-    struct NetConnection * mutex_obj;
-    mutex_obj = (struct NetConnection *)queue;
-    int32_t search_priority;
-    search_priority = priority;
-    int32_t return_code;
-    return_code = 0;
-    struct NetConnection *cur_node;
+    struct NetQueueNode *node;
 
-    imp_WaitForSingleObject((void *)(mutex_obj->leading_word), 0xffffffff);
-
-    cur_node = (struct NetConnection *)(mutex_obj->following_word);
-    if (cur_node == 0) {
-        goto	return_node;
-    }
-
-    while (1) {
-        if (cur_node->send_ring_index == search_priority) {
+    imp_WaitForSingleObject(queue->mutex, 0xffffffff);
+    for (node = queue->head; node != 0; node = node->next) {
+        if (node->priority == sequence)
             break;
-        }
-        cur_node = (struct NetConnection *)(cur_node->following_word);
-        if (cur_node == 0) {
-            goto	release_mutex;
-        }
     }
-
-    if (queue == 0) {
-        goto	release_mutex;
+    if (node != 0) {
+        if (set != 0)
+            node->mask |= bits;
+        else
+            node->mask &= ~bits;
     }
-
-    cur_node->receive_ring_index |= (uint32_t)mask;
-    goto	release_mutex;
-
-return_node:
-    return_code = (int32_t)cur_node;
-
-release_mutex:
-    imp_ReleaseMutex((void *)(mutex_obj->leading_word));
-    return return_code;
+    imp_ReleaseMutex(queue->mutex);
+    return node;
 }
 
 /* 0x432990 */
-uint32_t AM_FASTCALL NetQueue_CopyPacketByPriority(void *queue, int32_t priority, void *destination)
+void * AM_FASTCALL NetQueue_CopyPacketBySequence(struct NetQueue *queue, int32_t sequence, void *destination)
 {
-    struct NetConnection **mutex_handle = (struct NetConnection **)queue;
-    int32_t search_priority = priority;
-    void *packet_destination = destination;
+    struct NetQueueNode *node;
 
-    imp_WaitForSingleObject(*mutex_handle, 0xffffffff);
-
-    struct NetConnection *found = NULL;
-    struct NetConnection *node = (struct NetConnection *)(*mutex_handle)->receive_ring_index;
-    while (node != NULL) {
-        if (node->send_ring_index == search_priority) {
-            found = node;
+    imp_WaitForSingleObject(queue->mutex, 0xffffffff);
+    for (node = queue->head; node != 0; node = node->next) {
+        if (node->priority == sequence)
             break;
-        }
-        node = (struct NetConnection *)(node->receive_ring_index);
     }
-
-    if (found != NULL) {
-        uint32_t size = found->packet_size;
-        void *packet_source = (void *)(found->packet_buffer);
-
-        uint32_t word_count = size >> 2;
-        uint32_t byte_count = size & 3;
-
-        char *destination_cursor = (char *)packet_destination;
-        char *source_cursor = (char *)packet_source;
-
-        while (word_count--) {
-            *(int32_t *)destination_cursor = *(int32_t *)source_cursor;
-            destination_cursor += 4;
-            source_cursor += 4;
-        }
-
-        while (byte_count--) {
-            *destination_cursor++ = *source_cursor++;
-        }
-    }
-
-    imp_ReleaseMutex(*mutex_handle);
-
-    uint32_t copied_buffer = (uint32_t)(found != NULL ? packet_destination : 0);
-    return copied_buffer;
+    if (node != 0)
+        memcpy(destination, node->packet_buffer, node->packet_size);
+    imp_ReleaseMutex(queue->mutex);
+    return node != 0 ? destination : 0;
 }
 
 /* 0x432a00 */
@@ -396,7 +343,7 @@ int32_t ObjUntyped::Net_ReceivePacket(void)
         if (msg->ack_sequence > peer->acked_send_sequence && msg->ack_sequence < (uint32_t)local->next_send_sequence) {
             for (i = peer->acked_send_sequence + 1; i <= msg->ack_sequence; i++) {
                 struct NetQueueNode * n;
-                n = (struct NetQueueNode *)(uintptr_t)NetQueue_SetMaskByPriority(&g_sentPacketQueue, i, 0, user);
+                n = NetQueue_SetMaskBySequence(&g_sentPacketQueue, i, 0, user);
                 if (n != 0) {
                     Net_ClearSendSequenceMark((int32_t)(uintptr_t)peer, i);
                     ack_node(peer, n, now);
@@ -426,10 +373,10 @@ type12: {
         }
         do {
             struct NetReceiveHeader * s;
-            s = (struct NetReceiveHeader *)(uintptr_t)NetQueue_CopyPacketByPriority(&g_sentPacketQueue, i, (void *)&g_immediateResendPacket);
+            s = (struct NetReceiveHeader *)NetQueue_CopyPacketBySequence(&g_sentPacketQueue, i, (void *)&g_immediateResendPacket);
             if (s != 0) {
                 if ((int32_t)cnt >= 2) {
-                    NetQueue_SetMaskByPriority(&g_sentPacketQueue, i, 1, resend_mask);
+                    NetQueue_SetMaskBySequence(&g_sentPacketQueue, i, 1, resend_mask);
                 } else {
                     s->checksum = 0;
                     s->ack_sequence = peer->in_order_sequence;
@@ -438,7 +385,7 @@ type12: {
                     Net_MarkSequenceResent((struct NetPlayerRecord *)((int32_t)(uintptr_t)peer), i);
                     peer->resend_count++;
                     cnt++;
-                    NetQueue_SetMaskByPriority(&g_sentPacketQueue, i, 0, resend_mask);
+                    NetQueue_SetMaskBySequence(&g_sentPacketQueue, i, 0, resend_mask);
                 }
             }
             i++;
@@ -485,7 +432,7 @@ type12: {
             }
             for (i = peer->acked_send_sequence + 1; i <= msg->ack_sequence; i++) {
                 struct NetQueueNode * n;
-                n = (struct NetQueueNode *)(uintptr_t)NetQueue_SetMaskByPriority(&g_sentPacketQueue, i, 0, user);
+                n = NetQueue_SetMaskBySequence(&g_sentPacketQueue, i, 0, user);
                 if (n != 0) {
                     Net_ClearSendSequenceMark((int32_t)(uintptr_t)peer, i);
                     ack_node(peer, n, now);
@@ -760,7 +707,7 @@ int32_t AM_FASTCALL Net_SendPacket(void *packet_data, int32_t destination, uint3
 
     if (packet->packet_type == 11) {
         uint32_t player_mask = ((struct ObjUntyped *)((uint32_t)destination))->Net_GetPlayerSlotBit();
-        if (!NetQueue_SetMaskByPriority(&g_sentPacketQueue, (int32_t)packet->sequence, 1, player_mask)) {
+        if (!NetQueue_SetMaskBySequence(&g_sentPacketQueue, (int32_t)packet->sequence, 1, player_mask)) {
             struct NetQueueNode *node = (struct NetQueueNode *)(uintptr_t)((struct NetQueue *)(&g_packetQueue))->PopHead();
             if (node == NULL) {
                 Net_ReportQueueError();
@@ -1069,7 +1016,7 @@ uint32_t ObjUntyped::Net_RemovePlayer(void)
     if (id != g_netConnection->local_player_id) {
         uint32_t slot_bit = ((struct ObjUntyped *)(id))->Net_GetPlayerSlotBit();
         for (int32_t i = player->acked_send_sequence + 1; i <= local->next_send_sequence - 1; ++i) {
-            struct NetQueueNode *node = (struct NetQueueNode *)(uintptr_t)NetQueue_SetMaskByPriority(&g_sentPacketQueue, i, 0, slot_bit);
+            struct NetQueueNode *node = NetQueue_SetMaskBySequence(&g_sentPacketQueue, i, 0, slot_bit);
             if (node != NULL && (g_playerSlotMask & node->mask) == 0) {
                 NetQueue_RemoveNode(&g_sentPacketQueue, node);
                 NetQueue_Append(&g_packetQueue, node);

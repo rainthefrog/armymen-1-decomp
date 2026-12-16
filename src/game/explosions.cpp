@@ -645,7 +645,7 @@ uint32_t AM_FASTCALL Projectile_FindImpactAtPoint(struct tagPOINTS *sample_point
                 case WEAPON_HEAVY_MACHINE_GUN:
                 case WEAPON_RIFLE:
                 case WEAPON_AUTO_RIFLE:
-                case WEAPON_MINE_SWEEPER:
+                case WEAPON_TOWER_RIFLE:
                     value = Damage_DoubleWithinDirectionBounds(value, other->next_obj->direction_index,
                                       (struct Sprite *)potential_target);
                     break;

@@ -11,13 +11,12 @@
 #include "globals_auto.h"
 
 /* 0x423560 */
-uint32_t ObjUntyped::Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull(void)
+uint32_t ObjUntyped::Object_GetTargetNodeTarget(void)
 {
     int32_t receiver = (int32_t)this;
-    struct Game * const self_ = (struct Game *)receiver;
-    int32_t link_address = self_->sfx_enabled;
-    if (link_address != 0) {
-        return ((struct ObjUntyped *)(link_address))->GetDword10IfNonNull();
+    struct TargetNode *node = ((struct Vehicle *)(uintptr_t)receiver)->target_node;
+    if (node != 0) {
+        return ((struct ObjUntyped *)((int32_t)(uintptr_t)node))->TargetNode_GetTarget();
     }
     return 0;
 }

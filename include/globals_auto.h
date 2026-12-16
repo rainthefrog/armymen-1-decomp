@@ -5,7 +5,7 @@
 #define g_millisecondsToSeconds (*(uint32_t *)am_addr_0x4a08b8)
 #define g_lowTerrainDistanceScale (*(const double *)am_addr_0x4a08d8)
 #define g_highTerrainDistanceScale (*(const double *)am_addr_0x4a08e0)
-#define g_randomScale (*(uint32_t *)am_addr_0x4a0cb0)
+#define g_randMaxReciprocal (*(const double *)am_addr_0x4a0cb0)
 #define g_flameLaunchOffset (*(uint32_t *)am_addr_0x4a0ce0)
 #define g_msToSeconds (*(uint32_t *)am_addr_0x4a0ce8)
 #define g_turnSpeedScale (*(uint32_t *)am_addr_0x4a0d18)

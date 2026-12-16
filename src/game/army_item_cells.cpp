@@ -655,7 +655,7 @@ uint32_t ObjUntyped::MapObject_CheckWeaponAndSendFire(void)
     if (g_game->substate == PLAY_SETUP_SUB_STATE || weapon->use_count == 0 || ((struct Weapon *)(weapon))->IsReloaded() == 0)
         return 0;
 
-    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(object_address))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
+    struct TargetNode *node = (struct TargetNode *)(uintptr_t)((struct ObjUntyped *)(object_address))->Object_GetTargetNodeTarget();
     if (node == NULL)
         return 0;
 
@@ -698,7 +698,7 @@ uint32_t Armies_RefreshTargets(void)
         end = army->items_end;
         while ((uintptr_t)item < (uintptr_t)end) {
             if (item->deployment_state == 3 || item->deployment_state == 4 || item->deployment_state == 5) {
-                struct Vehicle *owner = (struct Vehicle *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)item))->Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull();
+                struct Vehicle *owner = (struct Vehicle *)(uintptr_t)((struct ObjUntyped *)((int32_t)(uintptr_t)item))->Object_GetTargetNodeTarget();
                 struct Trooper *obj = NULL;
                 if (owner != NULL) {
                     obj = (struct Trooper *)(uintptr_t)owner->cell_index;

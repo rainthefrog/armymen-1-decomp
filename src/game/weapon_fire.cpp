@@ -78,7 +78,7 @@ void AM_FASTCALL Weapon_DispatchFire(int32_t army, struct Weapon *obj, const str
         case WEAPON_LIGHT_MACHINE_GUN:
         case WEAPON_RIFLE:
         case WEAPON_AUTO_RIFLE:
-        case WEAPON_MINE_SWEEPER:
+        case WEAPON_TOWER_RIFLE:
             Effect_SpawnFlash(point->x, point->y, arg5, 0, id);
             result = Army_InitNextObjE4(army, obj, point->x, point->y, arg4, arg5, arg6, arg7, 0, id);
             break;

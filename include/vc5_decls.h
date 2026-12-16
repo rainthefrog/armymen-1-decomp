@@ -1168,8 +1168,8 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     int32_t Campaign_HasId(void); \
     uint32_t NodeList_RefreshFlaggedNodes(void); \
     uint32_t NodeList_UnlinkOwner(void); \
-    uint32_t Obj_CallGetDword10IfNonNull_OnField0x2cIfNonNull(void); \
-    uint32_t Template_FindByTypeAndIndex_Thunk(void); \
+    uint32_t Object_GetTargetNodeTarget(void); \
+    uint32_t Template_GetType2Entry(void); \
     void * Template_GetTrooperComposition(void); \
     void * Template_GetVehicleEntry(void); \
     void * Template_GetWeaponEntry(void); \
@@ -1281,7 +1281,7 @@ template <class M> inline M am_pmf_at(const void *p, M *) { M m; *(const void **
     int32_t TargetNode_GetOwnerHeading(void); \
     uint32_t Node_GetLinkedRecord(void); \
     uint32_t Obj_GetField0cOfPtr10_OrZero(void); \
-    uint32_t GetDword10IfNonNull(void); \
+    uint32_t TargetNode_GetTarget(void); \
     uint32_t Object_GetRangeByField0x04(void); \
     uint32_t Map_DrawCellMarker(void); \
     uint32_t Grid_IsCellAtTraceThreshold(void); \
@@ -3292,8 +3292,8 @@ double __stdcall Random_SampleRealRange(double arg_1, double arg_2);
 int32_t __fastcall Math_ApproximatePointDistance(void * arg_1, void * arg_2);
 uint32_t NetPacketQueue_Nop1(void);
 uint32_t __fastcall NetQueue_Append(struct NetQueue *queue, struct NetQueueNode *node);
-int32_t __fastcall NetQueue_SetMaskByPriority(void * arg_1, int32_t arg_2, int32_t arg_3, uint32_t arg_4);
-uint32_t __fastcall NetQueue_CopyPacketByPriority(void * arg_1, int32_t arg_2, void * arg_3);
+struct NetQueueNode * __fastcall NetQueue_SetMaskBySequence(struct NetQueue *queue, int32_t sequence, int32_t set, uint32_t bits);
+void * __fastcall NetQueue_CopyPacketBySequence(struct NetQueue *queue, int32_t sequence, void *destination);
 uint32_t __fastcall NetQueue_TakeResendPacket(void * arg_1, void * arg_2);
 void __fastcall NetQueue_RemoveNode(struct NetQueue *arg_1, struct NetQueueNode *arg_2);
 uint32_t Clock_GetTick(void);
@@ -3338,7 +3338,7 @@ uint32_t Overlay_DrawAndProcessCue(void);
 uint32_t __fastcall Unit_StoreFireAimOnce(void * arg_1, uint32_t arg_2);
 uint32_t __fastcall Unit_RefreshFireAim(void * arg_1, uint32_t arg_2);
 uint32_t __fastcall Action_TestHeightThreshold(uint32_t arg_1, int16_t arg_2);
-uint32_t ObjectCellGrid_Nop1(void);
+void ObjectCellGrid_Nop1(void);
 uint32_t __fastcall TargetGrid_AllocateCells(int32_t arg_1, int32_t arg_2);
 uint32_t TargetGrid_UpdateNodeTimers(void);
 void * __fastcall TargetGrid_FindNodeByObjectId(void * arg_1, void * arg_2, int32_t arg_3);
@@ -3550,8 +3550,8 @@ uint32_t __fastcall Pad_DispatchPendingExit(uint32_t arg_1, int32_t arg_2, uint3
 uint32_t __fastcall Pad_DispatchPendingEnter(uint32_t arg_1, int32_t arg_2, uint32_t arg_3, int32_t arg_4);
 uint32_t Script_Nop4(void);
 uint32_t Pad_ResetTables(void);
-uint32_t Flag6975d0_Toggle(void);
-uint32_t Flag6975d8_Toggle(void);
+uint32_t Cheat_Occultation(void);
+uint32_t Cheat_Omniscient(void);
 uint32_t Screen_Shutdown(void);
 int TitleScreenState_Handler0c(void);
 uint32_t Screen_UpdateFrame(void);

@@ -28,9 +28,8 @@ uint32_t TargetGrid_Init(void)
 }
 
 /* 0x43a3c0 */
-uint32_t ObjectCellGrid_Nop1(void)
+void ObjectCellGrid_Nop1(void)
 {
-    return 0;
 }
 
 /* 0x43a3d0 */
@@ -952,13 +951,12 @@ uint32_t ObjUntyped::Obj_GetField0cOfPtr10_OrZero(void)
 }
 
 /* 0x43b000 */
-uint32_t ObjUntyped::GetDword10IfNonNull(void)
+uint32_t ObjUntyped::TargetNode_GetTarget(void)
 {
     int32_t record = (int32_t)this;
     uint32_t result = 0;
     if (record != 0) {
-        struct NetConnection *obj = (struct NetConnection *)record;
-        result = obj->linked_record;
+        result = (uint32_t)(uintptr_t)((struct TargetNode *)(uintptr_t)record)->target;
     }
     return result;
 }
